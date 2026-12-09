@@ -2,6 +2,8 @@ module
 
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.TiedAlongGeneral
+public import AEC.Section8.LSNested83
+public import AEC.Section2.FiniteHull
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -20,6 +22,342 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-! ### The fixed language and the expanded samples (aec.tex 3346-3358)
+
+interpretation (Dec 8 night): the language is built concretely as sums of the symbol families the
+proof names; an expanded sample is a sample at a level of `R` with the carrier
+"occurrences of `Y`, the charts `Z` and `J + W` (with `J` inside it), the retraction indices and a
+sort of order-saturation points". -/
+
+namespace SampleExp83
+
+variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
+
+/-- Function symbols (3346-3352): the vertex `K`-symbols, the retraction evaluation, the chart
+evaluation maps, the coordinate functions and the vertex LS witness functions. -/
+inductive Fn (fs : W.template.FiniteSupport) : ℕ → Type u
+  | tau (v : S.Vertex) {n : ℕ} (f : K.τ.Functions n) : Fn fs n
+  | ret (v : S.Vertex) : Fn fs 2
+  | eval (s : Fin 2) (v : S.Vertex) (l : fs.Lab v) : Fn fs (fs.arity v l)
+  | coord (s : Fin 3) (k : ℕ) : Fn fs 1
+  | wit (v : S.Vertex) {n : ℕ} (f : (LS83.lsW K).Functions n) : Fn fs n
+
+/-- Relation symbols (3346-3347): the vertex `K`-relations, the mark, the chart sorts,
+representation tags, the inclusion, the saturation sort and the chart orders. -/
+inductive Rel (fs : W.template.FiniteSupport) : ℕ → Type u
+  | tau (v : S.Vertex) {n : ℕ} (r : K.τ.Relations n) : Rel fs n
+  | mark : Rel fs 1
+  | isChart (s : Fin 3) : Rel fs 1
+  | repTag (s : Fin 3) (v : S.Vertex) (l : fs.Lab v) : Rel fs 1
+  | isX : Rel fs 1
+  | sat : Rel fs 1
+  | chartLt (s : Fin 3) : Rel fs 2
+
+/-- The fixed language (3358 "This is one fixed set-sized finitary expansion"). -/
+def lang (fs : W.template.FiniteSupport) : FirstOrder.Language.{u, u} := ⟨Fn fs, Rel fs⟩
+
+variable (P : StationaryPrescription K S W) (R : Set Cardinal.{u})
+
+/-- The fixed language data. -/
+abbrev data (fs : W.template.FiniteSupport) : SampleLangData83G W P R where
+  L := lang fs
+  r := 2
+  sat := fun M _ => #{x : M // Language.Structure.RelMap (L := lang fs) (Rel.sat : Rel fs 1) ![x]}
+  red v := { onFunction := fun _ f => Fn.tau v f, onRelation := fun _ r => Rel.tau v r }
+  retFn v := Fn.ret v
+  retSlot := 1
+  markRel := Rel.mark
+  fs := fs
+  isChart s := Rel.isChart s
+  chartLt s := Rel.chartLt s
+  evalFn s v l := Fn.eval s v l
+  repTag s v l := Rel.repTag s v l
+  coord s k := Fn.coord s k
+  isX := Rel.isX
+  witW v := { onFunction := fun _ f => Fn.wit v f, onRelation := fun _ r => PEmpty.elim r }
+  satSort := Rel.sat
+  sat_def := fun _ _ => rfl
+
+variable {P}
+
+/-- A sample with its Corollary 6.16 family and the saturation bound. -/
+structure Ctx (W : WorkingScheme K S) (P : StationaryPrescription K S W) where
+  μ : Cardinal.{u}
+  Sm : Sample83G W P μ
+  AR : ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl
+  κ : Cardinal.{u}
+
+namespace Ctx
+
+open scoped Classical
+
+variable (C : Ctx W P)
+
+abbrev Occ := Occurrence K S (W.asSystem C.Sm.M.hμ C.Sm.M.Y)
+abbrev V (v : S.Vertex) := ((W.asSystem C.Sm.M.hμ C.Sm.M.Y).obj v).carrier
+abbrev Car := C.Occ ⊕ (C.Sm.Z.α ⊕ ((C.Sm.J.α ⊕ₗ C.Sm.Wo.α) ⊕ (C.AR.index ⊕ C.κ.out)))
+
+def occ (o : C.Occ) : C.Car := Sum.inl o
+def cZ (z : C.Sm.Z.α) : C.Car := Sum.inr (Sum.inl z)
+def cL (x : C.Sm.J.α ⊕ₗ C.Sm.Wo.α) : C.Car := Sum.inr (Sum.inr (Sum.inl x))
+def cJ (j : C.Sm.J.α) : C.Car := C.cL (toLex (Sum.inl j))
+def ix (i : C.AR.index) : C.Car := Sum.inr (Sum.inr (Sum.inr (Sum.inl i)))
+def se (a : C.κ.out) : C.Car := Sum.inr (Sum.inr (Sum.inr (Sum.inr a)))
+noncomputable def dflt : C.Car := C.cZ (Classical.arbitrary _)
+
+theorem occ_inj : Function.Injective C.occ := Sum.inl_injective
+theorem cZ_inj : Function.Injective C.cZ := Sum.inr_injective.comp Sum.inl_injective
+theorem cL_inj : Function.Injective C.cL :=
+  Sum.inr_injective.comp (Sum.inr_injective.comp Sum.inl_injective)
+theorem cJ_inj : Function.Injective C.cJ :=
+  C.cL_inj.comp (toLex.injective.comp Sum.inl_injective)
+theorem ix_inj : Function.Injective C.ix :=
+  Sum.inr_injective.comp (Sum.inr_injective.comp (Sum.inr_injective.comp Sum.inl_injective))
+theorem se_inj : Function.Injective C.se :=
+  Sum.inr_injective.comp (Sum.inr_injective.comp (Sum.inr_injective.comp Sum.inr_injective))
+
+theorem occ_v_inj {v : S.Vertex} {n : ℕ} {ys zs : Fin n → C.V v}
+    (h : (fun i => C.occ ⟨v, ys i⟩) = fun i => C.occ ⟨v, zs i⟩) : ys = zs := by
+  funext i
+  have := C.occ_inj (congrFun h i)
+  simpa using this
+
+/-- The tuple consists of occurrences at vertex `v`. -/
+def AtV (v : S.Vertex) {n : ℕ} (xs : Fin n → C.Car) : Prop :=
+  ∃ ys : Fin n → C.V v, xs = fun i => C.occ ⟨v, ys i⟩
+
+variable (fs : W.template.FiniteSupport)
+
+/-- The vertex LS witness structures (3352). -/
+@[instance_reducible]
+noncomputable def ws (v : S.Vertex) : (LS83.lsW K).Structure (C.V v) :=
+  LS83.witStr (fun A => chosenHull ((W.asSystem C.Sm.M.hμ C.Sm.M.Y).inK v) A)
+
+/-- Chosen representing labels (3347 "For each element of a chart choose a representing label
+and its finite list of positions"). -/
+noncomputable def repJ (v : S.Vertex) (x : ((W.asSystem C.Sm.M.hμ C.Sm.M.X).obj v).carrier) :
+    SupportTerm (fs.Lab v) (fs.arity v) C.Sm.J.α :=
+  (fs.realize_surjective v ((C.Sm.eJ v).symm x)).choose
+noncomputable def repZ (v : S.Vertex) (y : C.V v) : SupportTerm (fs.Lab v) (fs.arity v) C.Sm.Z.α :=
+  (fs.realize_surjective v ((C.Sm.eZ v).symm y)).choose
+noncomputable def repL (v : S.Vertex) (y : C.V v) :
+    SupportTerm (fs.Lab v) (fs.arity v) (C.Sm.J.α ⊕ₗ C.Sm.Wo.α) :=
+  (fs.realize_surjective v ((C.Sm.eL v).symm (C.Sm.toL.onVertex v y))).choose
+
+/-- The representation of an occurrence in chart `s`, as a label and positions in the carrier. -/
+noncomputable def repData (s : Fin 3) (o : C.Occ) :
+    Option (Σ l : fs.Lab o.1, Fin (fs.arity o.1 l) → C.Car) :=
+  if s = 0 then
+    (if h : ∃ x, o.2 = C.Sm.M.incl.onVertex o.1 x then
+      some ⟨(C.repJ fs o.1 h.choose).label, C.cJ ∘ (C.repJ fs o.1 h.choose).pos⟩ else none)
+  else if s = 1 then some ⟨(C.repZ fs o.1 o.2).label, C.cZ ∘ (C.repZ fs o.1 o.2).pos⟩
+  else some ⟨(C.repL fs o.1 o.2).label, C.cL ∘ (C.repL fs o.1 o.2).pos⟩
+
+theorem repData_zero (v : S.Vertex) (x : ((W.asSystem C.Sm.M.hμ C.Sm.M.X).obj v).carrier) :
+    C.repData fs 0 ⟨v, C.Sm.M.incl.onVertex v x⟩ =
+      some ⟨(C.repJ fs v x).label, C.cJ ∘ (C.repJ fs v x).pos⟩ := by
+  have h : ∃ x', C.Sm.M.incl.onVertex v x = C.Sm.M.incl.onVertex v x' := ⟨x, rfl⟩
+  rw [repData, if_pos rfl, dif_pos h]
+  rw [show h.choose = x from ((C.Sm.M.incl.onVertex v).injective h.choose_spec).symm]
+
+/-- Coordinate functions (3347 "coordinate functions have default values outside their arity"). -/
+noncomputable def coordO (s : Fin 3) (k : ℕ) (o : C.Occ) : C.Car :=
+  match C.repData fs s o with
+  | some ⟨l, c⟩ => if hk : k < fs.arity o.1 l then c ⟨k, hk⟩ else C.occ o
+  | none => C.occ o
+
+noncomputable def coordF (s : Fin 3) (k : ℕ) (m : C.Car) : C.Car :=
+  if h : ∃ o, m = C.occ o then C.coordO fs s k h.choose else m
+
+theorem coordF_occ (s : Fin 3) (k : ℕ) (o : C.Occ) :
+    C.coordF fs s k (C.occ o) = C.coordO fs s k o := by
+  have h : ∃ o', C.occ o = C.occ o' := ⟨o, rfl⟩
+  rw [coordF, dif_pos h]
+  rw [show h.choose = o from (C.occ_inj h.choose_spec).symm]
+
+/-- The chart evaluation maps (3346). -/
+noncomputable def evJ (v : S.Vertex) (l : fs.Lab v)
+    (p : {pos : Fin (fs.arity v l) → C.Sm.J.α // StrictMono pos}) : C.Car :=
+  C.occ ⟨v, C.Sm.M.incl.onVertex v (C.Sm.eJ v (fs.realize v ⟨l, p.1, p.2⟩))⟩
+noncomputable def evZ (v : S.Vertex) (l : fs.Lab v)
+    (p : {pos : Fin (fs.arity v l) → C.Sm.Z.α // StrictMono pos}) : C.Car :=
+  C.occ ⟨v, C.Sm.eZ v (fs.realize v ⟨l, p.1, p.2⟩)⟩
+noncomputable def evalF (s : Fin 2) (v : S.Vertex) (l : fs.Lab v)
+    (xs : Fin (fs.arity v l) → C.Car) : C.Car :=
+  if s = 0 then
+    (if h : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.J.α // StrictMono pos}, xs = C.cJ ∘ p.1 then
+      C.evJ fs v l h.choose else C.dflt)
+  else
+    (if h : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.Z.α // StrictMono pos}, xs = C.cZ ∘ p.1 then
+      C.evZ fs v l h.choose else C.dflt)
+
+/-- The retraction evaluation (3348). -/
+noncomputable def retF (v : S.Vertex) (xs : Fin 2 → C.Car) : C.Car :=
+  if h : ∃ p : C.AR.index × C.V v, xs = ![C.ix p.1, C.occ ⟨v, p.2⟩] then
+    C.occ ⟨v, C.Sm.M.incl.onVertex v ((C.AR.retr h.choose.1).onVertex v h.choose.2)⟩
+  else C.dflt
+
+/-- Interpretation of the function symbols. -/
+noncomputable def funMapF : ∀ {n : ℕ}, Fn (W := W) fs n → (Fin n → C.Car) → C.Car
+  | _, .tau v f, xs => if h : C.AtV v xs then
+      C.occ ⟨v, Language.Structure.funMap f h.choose⟩ else C.dflt
+  | _, .ret v, xs => C.retF v xs
+  | _, .eval s v l, xs => C.evalF fs s v l xs
+  | _, .coord s k, xs => C.coordF fs s k (xs 0)
+  | _, .wit v f, xs => if h : C.AtV v xs then
+      C.occ ⟨v, @Language.Structure.funMap _ _ (C.ws v) _ f h.choose⟩ else C.dflt
+
+/-- The chart sorts. -/
+def inChart (s : Fin 3) (m : C.Car) : Prop :=
+  if s = 0 then m ∈ Set.range C.cJ else if s = 1 then m ∈ Set.range C.cZ else m ∈ Set.range C.cL
+
+/-- The chart orders. -/
+def ltC (s : Fin 3) (a b : C.Car) : Prop :=
+  if s = 0 then ∃ a' b', a = C.cJ a' ∧ b = C.cJ b' ∧ a' < b'
+  else if s = 1 then ∃ a' b', a = C.cZ a' ∧ b = C.cZ b' ∧ a' < b'
+  else ∃ a' b', a = C.cL a' ∧ b = C.cL b' ∧ a' < b'
+
+/-- Interpretation of the relation symbols. -/
+def relMapF : ∀ {n : ℕ}, Rel (W := W) fs n → (Fin n → C.Car) → Prop
+  | _, .tau v r, xs => ∃ ys : _ → C.V v, xs = (fun i => C.occ ⟨v, ys i⟩) ∧
+      Language.Structure.RelMap r ys
+  | _, .mark, xs => ∃ k, xs 0 = C.occ (C.Sm.M.b k)
+  | _, .isChart s, xs => C.inChart s (xs 0)
+  | _, .repTag s v l, xs => ∃ y : C.V v, xs 0 = C.occ ⟨v, y⟩ ∧
+      ∃ c, C.repData fs s ⟨v, y⟩ = some ⟨l, c⟩
+  | _, .isX, xs => ∃ v x, xs 0 = C.occ ⟨v, C.Sm.M.incl.onVertex v x⟩
+  | _, .sat, xs => xs 0 ∈ Set.range C.se
+  | _, .chartLt s, xs => C.ltC s (xs 0) (xs 1)
+
+/-- The expanded sample. -/
+@[instance_reducible]
+noncomputable def str : (lang (W := W) fs).Structure C.Car where
+  funMap f xs := C.funMapF fs f xs
+  RelMap r xs := C.relMapF fs r xs
+
+theorem repData_one (o : C.Occ) :
+    C.repData fs 1 o = some ⟨(C.repZ fs o.1 o.2).label, C.cZ ∘ (C.repZ fs o.1 o.2).pos⟩ := by
+  rw [repData, if_neg (by decide), if_pos rfl]
+
+theorem repData_two (o : C.Occ) :
+    C.repData fs 2 o = some ⟨(C.repL fs o.1 o.2).label, C.cL ∘ (C.repL fs o.1 o.2).pos⟩ := by
+  rw [repData, if_neg (by decide), if_neg (by decide)]
+
+theorem coordO_some {s : Fin 3} {o : C.Occ} {l : fs.Lab o.1} {c : Fin (fs.arity o.1 l) → C.Car}
+    (h : C.repData fs s o = some ⟨l, c⟩) (k : ℕ) :
+    C.coordO fs s k o = if hk : k < fs.arity o.1 l then c ⟨k, hk⟩ else C.occ o := by
+  rw [coordO, h]
+
+theorem sat_eq : @SampleLangData83G.sat _ _ W P R (data P R fs) C.Car (C.str fs) = C.κ := by
+  change #{x : C.Car // C.relMapF fs Rel.sat ![x]} = C.κ
+  simp only [relMapF, Matrix.cons_val_zero]
+  exact (Cardinal.mk_range_eq C.se C.se_inj).trans (Cardinal.mk_out C.κ)
+
+/-- **The expanded sample satisfies the clauses of `Expands`** (3346-3358). -/
+theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
+    (sZ : OrderSat83.OrderSaturated C.κ C.Sm.Z.α) (sW : OrderSat83.OrderSaturated C.κ C.Sm.Wo.α) :
+    @SampleLangData83G.Expands _ _ W P R (data P R fs) C.Car (C.str fs) := by
+  let _ := C.str fs
+  have hsat := C.sat_eq (R := R) fs
+  refine ⟨C.μ, hR, C.Sm, C.occ, C.occ_inj, ?_, ?_, by rw [hsat]; exact sJ, by rw [hsat]; exact sZ,
+    by rw [hsat]; exact sW, ?_, ⟨C.cJ, C.cZ, C.cL, C.cJ_inj, C.cZ_inj, C.cL_inj, fun j => rfl,
+      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨C.ws, ?_, ?_⟩, C.AR, C.ix, C.ix_inj, ?_⟩
+  · intro v n fn xs
+    show C.occ _ = C.funMapF fs (Fn.tau v fn) (fun i => C.occ ⟨v, xs i⟩)
+    have h : C.AtV v (fun i => C.occ ⟨v, xs i⟩) := ⟨xs, rfl⟩
+    rw [funMapF, dif_pos h, ← C.occ_v_inj h.choose_spec]
+  · intro v n rl xs
+    show _ ↔ C.relMapF fs (Rel.tau v rl) (fun i => C.occ ⟨v, xs i⟩)
+    rw [relMapF]
+    exact ⟨fun h => ⟨xs, rfl, h⟩, fun ⟨ys, hys, h⟩ => by rwa [C.occ_v_inj hys]⟩
+  · intro y
+    show C.relMapF fs Rel.mark ![y] ↔ _
+    simp only [relMapF, Matrix.cons_val_zero]
+  · intro x
+    show C.inChart 0 (![x] 0) ↔ _
+    simp [inChart]
+  · intro x
+    show C.inChart 1 (![x] 0) ↔ _
+    simp [inChart]
+  · intro x
+    show C.inChart 2 (![x] 0) ↔ _
+    simp [inChart]
+  · intro a b
+    show C.ltC 0 (![C.cJ a, C.cJ b] 0) (![C.cJ a, C.cJ b] 1) ↔ _
+    simp [ltC, C.cJ_inj.eq_iff]
+  · intro a b
+    show C.ltC 1 (![C.cZ a, C.cZ b] 0) (![C.cZ a, C.cZ b] 1) ↔ _
+    simp [ltC, C.cZ_inj.eq_iff]
+  · intro a b
+    show C.ltC 2 (![C.cL a, C.cL b] 0) (![C.cL a, C.cL b] 1) ↔ _
+    simp [ltC, C.cL_inj.eq_iff]
+  · intro v l pos h
+    show C.evalF fs 0 v l (C.cJ ∘ pos) = _
+    have hh : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.J.α // StrictMono pos},
+        C.cJ ∘ pos = C.cJ ∘ p.1 := ⟨⟨pos, h⟩, rfl⟩
+    unfold evalF
+    rw [if_pos rfl, dif_pos hh]
+    rw [show hh.choose = ⟨pos, h⟩ from
+      Subtype.ext (funext fun i => C.cJ_inj (congrFun hh.choose_spec i)).symm]
+    rfl
+  · intro v l pos h
+    show C.evalF fs 1 v l (C.cZ ∘ pos) = _
+    have hh : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.Z.α // StrictMono pos},
+        C.cZ ∘ pos = C.cZ ∘ p.1 := ⟨⟨pos, h⟩, rfl⟩
+    unfold evalF
+    rw [if_neg (by decide), dif_pos hh]
+    rw [show hh.choose = ⟨pos, h⟩ from
+      Subtype.ext (funext fun i => C.cZ_inj (congrFun hh.choose_spec i)).symm]
+    rfl
+  · intro y
+    show C.relMapF fs Rel.isX ![y] ↔ _
+    simp only [relMapF, Matrix.cons_val_zero]
+  · intro v x
+    have hd := C.repData_zero fs v x
+    refine ⟨C.repJ fs v x, ⟨_, by simp, _, hd⟩, fun k => ?_, fun k hk => ?_,
+      (fs.realize_surjective v _).choose_spec⟩
+    · change C.coordF fs 0 k (C.occ _) = _
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_pos k.isLt
+    · change C.coordF fs 0 k (C.occ _) = _
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_neg (not_lt.2 hk)
+  · intro v y
+    have hd := C.repData_one fs ⟨v, y⟩
+    refine ⟨C.repZ fs v y, ⟨_, by simp, _, hd⟩, fun k => ?_, fun k hk => ?_,
+      (fs.realize_surjective v _).choose_spec⟩
+    · change C.coordF fs 1 k (C.occ _) = _
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_pos k.isLt
+    · change C.coordF fs 1 k (C.occ _) = _
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_neg (not_lt.2 hk)
+  · intro v y
+    have hd := C.repData_two fs ⟨v, y⟩
+    refine ⟨C.repL fs v y, ⟨_, by simp, _, hd⟩, fun k => ?_, fun k hk => ?_,
+      (fs.realize_surjective v _).choose_spec⟩
+    · change C.coordF fs 2 k (C.occ _) = _
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_pos k.isLt
+    · change C.coordF fs 2 k (C.occ _) = _
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_neg (not_lt.2 hk)
+  · intro v
+    exact LS83.lsClosed_lsStrCh _
+  · intro v n fn xs
+    show C.occ _ = C.funMapF fs (Fn.wit v fn) (fun i => C.occ ⟨v, xs i⟩)
+    have h : C.AtV v (fun i => C.occ ⟨v, xs i⟩) := ⟨xs, rfl⟩
+    rw [funMapF, dif_pos h, ← C.occ_v_inj h.choose_spec]
+  · intro i v y
+    show C.retF v ![C.ix i, C.occ ⟨v, y⟩] = _
+    have hh : ∃ p : C.AR.index × C.V v, ![C.ix i, C.occ ⟨v, y⟩] = ![C.ix p.1, C.occ ⟨v, p.2⟩] :=
+      ⟨(i, y), rfl⟩
+    rw [retF, dif_pos hh]
+    have e1 : hh.choose.1 = i := (C.ix_inj (by simpa using congrFun hh.choose_spec 0)).symm
+    have e2 : hh.choose.2 = y := by
+      have := C.occ_inj (show C.occ ⟨v, y⟩ = C.occ ⟨v, hh.choose.2⟩ by
+        simpa using congrFun hh.choose_spec 1)
+      simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at this
+      exact this.symm
+    rw [e1, e2]
+
+end Ctx
+end SampleExp83
+
 /-- **The fixed expansion of the samples, any scheme** (proof of Lemma 8.3, aec.tex 3346-3358):
 "Expand a sample by sorts for the orders and charts, chart evaluation maps, the inclusions, and the
 mark. ... Include a sort of retraction indices and an evaluation function for a family r_i: Y → X
@@ -27,7 +365,13 @@ from Corollary 6.16. ... Finally include finitary LS witness functions for the u
 K-vertices. ... This is one fixed set-sized finitary expansion." From high samples (the output of
 `infra_83_samples_high_general`) to the language bundle `SampleLang83G`.
 REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): the expansion half of
-`infra_83_samples_language_general`. -/
+`infra_83_samples_language_general`.
+interpretation (proof): the admissible structures are exactly the expanded samples
+(`SampleLangData83G.Expands`); at a demand κ the sample is taken at saturation κ' = max κ ℵ₀ and
+expanded on "occurrences of Y + Z + (J + W) + retraction indices + κ' saturation points"; the
+distinguished sequence is indexed by `Z` with slot 0 the chart `Z` and slot 1 (`retSlot`) distinct
+retraction indices through `#Z = μ = #index` (3361 "a long ordinal-indexed sequence bundling an
+increasing sequence in each order sort and a sequence of distinct retraction indices"). -/
 theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
@@ -41,7 +385,20 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
       OrderSat83.OrderSaturated κ Sm.Wo.α ∧
       Nonempty (ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl)) :
     Nonempty (SampleLang83G W P R) := by
-  sorry
+  classical
+  let fs := Classical.choice hpack.presentations.finiteSupport
+  refine ⟨SampleLang83G.mk (SampleExp83.data P R fs)
+    (fun M _ => (SampleExp83.data P R fs).Expands M) (fun κ => ?_) (fun _ _ h => h)⟩
+  obtain ⟨μ, hμR, -, hκμ, Sm, sJ, sZ, sW, ⟨AR⟩⟩ := hS (max κ ℵ₀) 0 (le_max_right _ _)
+  let C : SampleExp83.Ctx W P := ⟨μ, Sm, AR, max κ ℵ₀⟩
+  obtain ⟨e⟩ := Cardinal.eq.1 (Sm.cardZ.trans (Sm.level.symm.trans AR.index_card.symm))
+  refine ⟨Sm.Z.α, inferInstance, C.Car, C.str fs, C.expands_str R fs hμR sJ sZ sW, ?_, ?_,
+    fun a => ![C.cZ a, C.ix (e a)], fun i => ?_⟩
+  · rw [Sm.cardZ]; exact (le_max_left _ _).trans hκμ.le
+  · rw [C.sat_eq R fs]; exact le_max_left _ _
+  · fin_cases i
+    · exact C.cZ_inj
+    · exact C.ix_inj.comp e.injective
 
 end
 end AEC
