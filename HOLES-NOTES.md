@@ -5043,3 +5043,16 @@ The testing tail's `g` (`infra_72_testing_tail`, Proposition 6.3) does not depen
 
 ### infra_84_local_real_general proved (Dec 9)
 A bounded list already placed in `U_{H'}` and a bounded test extending it, witnessed in `C`, are realized at the level of `U_{H'}` by `IsSaturated.saturated` (Definition 5.2(3)). The same clause covers a candidate read in `T` or in `T'`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+Stopped at `infra_84_layout_type_general`. The statement (`AEC/Section8/infra_84_layout_type_general.lean`) is: for every `Infra84Frame` `F` there exists `B : Infra84Built F` such that for every `u` from `U` with `#ι < ν` and every `z` from `A_{H'}` with `#β < ν`,
+
+`SameGaloisType (B.jointT u z) (B.jointUH u z)`, the same for `B.jointT'` through `U ≃ U'`, and `DiagramEq` of both joint lists with the layout list.
+
+`Infra84Built` asks for `V ≤ C` covering the questioned `C`-tuple, `A_{H'}`, `V → A_{H'}` over `A`, `A_{H'} → C` over `V`, and layout (8) inside `U_{H'}` with the marginal of `b` equal to `P.assign` of `A_{H'}`. The frame supplies only the Lemma 8.4 arrows, the prescribed extensions over `C`, and the equal types over `C`. It does not assume a working package, categoricity, Lemma 8.3, or the strip, embedding, and Corollary 6.7 lemmas the paper uses to build that layout. With those hypotheses added, the construction is still the any-scheme port of `infra_84_layout_exists` (one vertex: Lemma 8.3(3), a level-`ν` hull, the strip, Corollary 6.7) followed by `general_lemma_7_2` for every bounded `u`. That port is not a theorem.
+
+### Handoff (Dec 9, after 61cf9c1d)
+- `e7ca1f11`: real split of the layout comparison. Only `infra_84_determine_general` concludes `Lemma84Conclusion`; it is the contrapositive of the small witness, with `k(σ) = g(max(σ, ℵ₀))`. `infra_84_placed_general` is the well-ordered clause of Lemma 6.4 (layout (8) has two well-ordered segments). `infra_84_thin_scheme_general` is the comparison `c ≤ k → k < ν → c < ν`.
+- `4d0193b1`: `infra_84_layout_bound_general` proved. Axioms the standard three.
+- `61cf9c1d`: `infra_84_local_real_general` proved. Axioms the standard three.
+- Sorry count 40. Done 1629.
+- Next leaf: `infra_84_layout_type_general` (column 1, Section 8). aec.tex 3411–3413: "The joint bounded diagrams of U and A_{H'} inside T are the diagrams of the natural layout U_H ∪ A_{H'} inside U_{H'}. (8) Indeed, each bounded tuple of U, together with b, is isolated over A, whereas the marginal of b over A_{H'} is the prescribed free extension. Lemma 7.2 determines its joint type. The argument applies both to (8) and to the specified image inside T'. It includes equalities between the two parts of the layout; an additional actual overlap is not ignored."
