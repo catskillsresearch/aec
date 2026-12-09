@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T16:47:14Z\
-**`sorry` tokens in `AEC/`:** 40 · 31 open · 28 blocked · 0 idk · 1622 done + 99 provisional · 1780 nodes.
+**Updated:** 2026-12-09T17:02:40Z\
+**`sorry` tokens in `AEC/`:** 39 · 30 open · 28 blocked · 0 idk · 1623 done + 99 provisional · 1780 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_bound_general` | open | done |
+| `infra_84_subobject_general` | open | done |
 
 ## Open now
 
@@ -48,7 +48,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_determine_general` | infra | 8.4 determination | `AEC/Section8/infra_84_determine_general.lean` |  |
-| `infra_84_subobject_general` | infra | 8.4 level-ν subobject | `AEC/Section8/infra_84_subobject_general.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -1554,7 +1553,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_bound_general` | infra | 8.4 testing bound |  |
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
-| blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_determine_general`, `infra_84_subobject_general` |
+| blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_determine_general` |
 | open | `infra_84_determine_general` | infra | 8.4 determination |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
@@ -1602,7 +1601,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_strip_into_C` | infra | 8.4 Cor 6.7 arrow form (L2) |  |
 | done | `infra_84_strip_into_C_general` | infra | 8.4 strip into C (general) |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
-| open | `infra_84_subobject_general` | infra | 8.4 level-ν subobject |  |
+| done | `infra_84_subobject_general` | infra | 8.4 level-ν subobject |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
 | done | `infra_84_thin_witness` | infra | 8.4 for P.scheme: designated witnesses under uniformly bounded relative rigidity |  |
