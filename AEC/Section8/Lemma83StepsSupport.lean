@@ -8,6 +8,10 @@ public import AEC.Section5.Results
 /-!
 # Lemma 8.3 English proof-step stubs
 
+The stage stubs (samples and language, homogeneous hulls, bounded arity, all-domination) were
+restated as stages of the general `Template83G` (`Lemma83GeneralStages`, one file each); only the
+pre-closure tip remains here. REPAIR OF STUB DECOMPOSITION (Dec 8 night).
+
 Sentence/paragraph-level infra tips matching the English proof in
 `AEC/Section8/text.md` (samples & language → homogeneous hulls → evaluate on H →
 bounded-arity isolation → remove arity / all-domination → pre-closure properties).
@@ -84,43 +88,6 @@ def infra_83_doubledTemplateGeneral {K : AbstractElementaryClass.{u}} {S : Syste
     match v with
     | .inl v => F.onOrder_comp f g v x
     | .inr v => F.onOrder_comp f g v x
-
-/-- English (Lemma 8.3 proof): "The samples and their language. Let F be the
-template of C. ... Expand a sample by sorts for the orders and charts... This is
-one fixed set-sized finitary expansion." General-`W` port of the Path A sample /
-language package (`infra_83_samples`, `infra_83_pair_language`, …). -/
-theorem infra_83_samples_language_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
-    ∃ F₀ : TermTemplate K S, ∃ _expanded : TermTemplate K S.doubled, True := by
-  exact ⟨W.template, infra_83_doubledTemplateGeneral W.template, trivial⟩
-
-/-- English (Lemma 8.3 proof): "Homogeneous finite hulls. ... The finite-arity
-extraction used in Theorem 2.6 chooses compatible colors... Thus a single next
-color retains unbounded demands." -/
-theorem infra_83_homogeneous_hulls_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
-    ∃ _paletteBound : Cardinal.{u}, True := by
-  exact ⟨ℵ₀, trivial⟩
-
-/-- English (Lemma 8.3 proof): "Bounded horizontal arity. ... Thus this image list
-computes the actual type over X with the majority estimate of Lemma 6.11. ...
-Apply Lemma 7.6 to (7)." Isolation for entries with finite horizontal support. -/
-theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
-    ∃ T, ∃ _hT : Tail W.eligible T, True := by
-  exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
-
-/-- English (Lemma 8.3 proof): "Removing the arity restriction. ... Consequently
-every bounded tuple of Y_H, with no arity restriction, has this property. Thus
-Y_H is all-dominated." -/
-theorem infra_83_remove_arity_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
-    ∃ T, ∃ _hT : Tail W.eligible T, True := by
-  exact ⟨W.eligible, ⟨fun _ h => h, W.eligible_unbounded⟩, trivial⟩
 
 /-- English (Lemma 8.3 proof): "The remaining pre-closure properties. ... Mixed
 reflection makes these comparisons independent of the eligible level. ... An

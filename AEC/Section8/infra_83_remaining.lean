@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.infra_83_from_values
 public import AEC.Section8.infra_83_value_iso
+public import AEC.Section8.infra_83_values_general
 
 /-!
 # Hole tip `infra_83_remaining`
@@ -23,7 +24,7 @@ open FirstOrder Cardinal
 
 /-- Lemma 8.3 (aec.tex 3339). REPAIR OF STUB DECOMPOSITION (Dec 8 night): take Lemma 8.2's class
 of same-level pair isomorphisms (`infra_83_value_iso`), evaluate the template inside it
-(`infra_83_evaluate_on_H_general`, "on a further class of sufficiently closed eligible levels"), and
+(`infra_83_values_general`, "on a further class of sufficiently closed eligible levels"), and
 read the arrows and isomorphisms off (`infra_83_from_values`). The standing hypotheses of Lemma 8.2
 (`[CategoricalUnbounded K]`, `hTA`, `hord`, `hElig`) are threaded. -/
 theorem infra_83_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -34,7 +35,7 @@ theorem infra_83_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     Lemma83Conclusion W P := by
   obtain ⟨T', hT', hIso⟩ := infra_83_value_iso W P hpack harr hiso hord hElig W.eligible hElig
   obtain ⟨F, T, hT, hTT', val, eX, eY, hV⟩ :=
-    infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig T' (hT'.trans hElig)
+    infra_83_values_general W P hpack harr hiso hTA hord hElig T' (hT'.trans hElig)
   exact infra_83_from_values W P hpack harr hiso F T val eX eY hV hT
     (fun M N hM hMN => hIso M N (hTT' hM) hMN)
 

@@ -100,11 +100,6 @@ theorem infra_83_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma83Conclusion W P := by
-  have := infra_83_samples_language_general W P hpack harr hiso
-  have := infra_83_homogeneous_hulls_general W P hpack harr hiso
-  have := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig W.eligible hElig
-  have := infra_83_bounded_arity_isolation_general W P hpack harr hiso
-  have := infra_83_remove_arity_general W P hpack harr hiso
   have := infra_83_preclosure_general W P hpack harr hiso
   exact infra_83_remaining W P hpack harr hiso hTA hord hElig
 /-- **Lemma 8.3** (The marked-pair template; restated cycle 101 to the English, see

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T03:44:57Z",
+ "updated": "2026-12-09T03:54:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
- "doneCount": 1601,
+ "sorryCount": 45,
+ "doneCount": 1597,
  "counts": {
   "open": 31,
-  "blocked": 27,
-  "provisional": 105,
-  "done": 1601,
+  "blocked": 28,
+  "provisional": 109,
+  "done": 1597,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 31,
-  "blocked": 27,
-  "provisional": 73,
-  "done": 1435,
+  "blocked": 28,
+  "provisional": 77,
+  "done": 1431,
   "idk": 0
  },
  "legend": {
@@ -44,19 +44,29 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_from_values",
-   "from": "open",
-   "to": "done"
+   "id": "infra_83_bounded_arity_isolation_general",
+   "from": "done",
+   "to": "provisional"
   },
   {
-   "id": "infra_83_value_iso",
-   "from": "open",
-   "to": "done"
+   "id": "infra_83_homogeneous_hulls_general",
+   "from": "done",
+   "to": "provisional"
   },
   {
-   "id": "infra_83_order_arrows",
+   "id": "infra_83_remove_arity_general",
+   "from": "done",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_83_samples_language_general",
+   "from": "done",
+   "to": "provisional"
+  },
+  {
+   "id": "infra_83_values_general",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -64,14 +74,14 @@
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 13,
+   "T4": 12,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 8,
+   "T4": 9,
    "T5": 2
   },
   "idk": {
@@ -37648,18 +37658,12 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_83_bounded_arity_isolation_general",
-    "infra_83_evaluate_on_H_general",
-    "infra_83_homogeneous_hulls_general",
     "infra_83_lemma_8_3_full_single",
     "infra_83_preclosure_general",
     "infra_83_remaining",
-    "infra_83_remove_arity_general",
-    "infra_83_samples_language_general",
     "lemma_8_2"
    ],
    "blockers": [
-    "infra_83_evaluate_on_H_general",
     "infra_83_remaining"
    ],
    "axioms": [
@@ -37687,10 +37691,10 @@
    "id": "infra_83_bounded_arity_isolation_general",
    "label": "8.3 bounded-arity isolation (general)",
    "section": 8,
-   "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "done",
+   "file": "AEC/Section8/infra_83_bounded_arity_isolation_general.lean",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -37705,6 +37709,7 @@
    "blockers": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39067,12 +39072,9 @@
    "deps": [
     "infra_83_lemma_8_3_full_single",
     "infra_83_template_presents_pair",
-    "infra_83_value_pair",
-    "infra_83_values_general"
+    "infra_83_value_pair"
    ],
-   "blockers": [
-    "infra_83_values_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "sorryAx",
@@ -39781,10 +39783,10 @@
    "id": "infra_83_homogeneous_hulls_general",
    "label": "8.3 homogeneous finite hulls (general)",
    "section": 8,
-   "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "done",
+   "file": "AEC/Section8/infra_83_homogeneous_hulls_general.lean",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -39800,6 +39802,7 @@
    "blockers": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -43512,7 +43515,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_83_evaluate_on_H_general"
+    "infra_83_values_general"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -43528,9 +43531,9 @@
     }
    },
    "deps": [
-    "infra_83_evaluate_on_H_general",
     "infra_83_from_values",
-    "infra_83_value_iso"
+    "infra_83_value_iso",
+    "infra_83_values_general"
    ],
    "column": 1,
    "axioms": [
@@ -43545,10 +43548,10 @@
    "id": "infra_83_remove_arity_general",
    "label": "8.3 remove arity / all-domination (general)",
    "section": 8,
-   "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "done",
+   "file": "AEC/Section8/infra_83_remove_arity_general.lean",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -43563,6 +43566,7 @@
    "blockers": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -44422,10 +44426,10 @@
    "id": "infra_83_samples_language_general",
    "label": "8.3 samples & language (general)",
    "section": 8,
-   "file": "AEC/Section8/Lemma83Steps.lean",
-   "status": "done",
+   "file": "AEC/Section8/infra_83_samples_language_general.lean",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Closed: W.template with doubled packaging copy (True residual).",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed: W.template with doubled packaging copy (True residual).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -44442,6 +44446,7 @@
    "blockers": [],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46097,9 +46102,9 @@
    "label": "Lem 8.3 values on a well-order",
    "section": 8,
    "file": "AEC/Section8/infra_83_values_general.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "The doubled template evaluates on a well-order to a marked pair of that cardinality.",
+   "detail": "TRANSITIVE-BLOCKED on infra_83_bounded_arity_isolation_general, infra_83_evaluate_on_H_general, infra_83_homogeneous_hulls_general, infra_83_remove_arity_general, infra_83_samples_language_general, infra_83_vertex_ls_general. The doubled template evaluates on a well-order to a marked pair of that cardinality.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -46108,9 +46113,23 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_83_bounded_arity_isolation_general",
+    "infra_83_evaluate_on_H_general",
+    "infra_83_homogeneous_hulls_general",
+    "infra_83_remove_arity_general",
+    "infra_83_samples_language_general",
+    "infra_83_vertex_ls_general"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_83_bounded_arity_isolation_general",
+    "infra_83_evaluate_on_H_general",
+    "infra_83_homogeneous_hulls_general",
+    "infra_83_remove_arity_general",
+    "infra_83_samples_language_general",
+    "infra_83_vertex_ls_general"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -46130,7 +46149,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_values_realize_down",
@@ -46204,6 +46223,34 @@
     "infra_83_ls_system"
    ],
    "blockers": []
+  },
+  {
+   "id": "infra_83_vertex_ls_general",
+   "label": "8.3 vertex LS witnesses (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_vertex_ls_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The vertex LS witnesses prove X_H → Y_H → L_H componentwise strong, also for maps induced by order embeddings of H.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 vertex LS witnesses (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_83_wellOrder_into_saturated",
@@ -46639,7 +46686,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48410,7 +48457,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49261,7 +49308,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_above",
@@ -49301,7 +49348,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_assemble",
@@ -49611,7 +49658,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -50177,7 +50224,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -61884,11 +61931,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_samples_language_general",
-   "to": "infra_83_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_type_colors",
    "to": "infra_83_homogeneous_hulls_general",
    "kind": "hard"
@@ -61896,11 +61938,6 @@
   {
    "from": "infra_83_color_tower",
    "to": "infra_83_homogeneous_hulls_general",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_homogeneous_hulls_general",
-   "to": "infra_83_assemble",
    "kind": "hard"
   },
   {
@@ -61919,28 +61956,13 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_evaluate_on_H_general",
-   "to": "infra_83_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_isolation_of_matched_tuple",
    "to": "infra_83_bounded_arity_isolation_general",
    "kind": "hard"
   },
   {
-   "from": "infra_83_bounded_arity_isolation_general",
-   "to": "infra_83_assemble",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_dominated_of_bounded_lists_at",
    "to": "infra_83_remove_arity_general",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_remove_arity_general",
-   "to": "infra_83_assemble",
    "kind": "hard"
   },
   {
@@ -64065,16 +64087,6 @@
   {
    "from": "infra_82_mixed_reflect_above",
    "to": "infra_82_mixed_reflect_general",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_values_general",
-   "to": "infra_83_evaluate_on_H_general",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_83_evaluate_on_H_general",
-   "to": "infra_83_remaining",
    "kind": "hard"
   },
   {
@@ -67658,6 +67670,41 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_samples_language_general",
+   "to": "infra_83_values_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_homogeneous_hulls_general",
+   "to": "infra_83_values_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_evaluate_on_H_general",
+   "to": "infra_83_values_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_vertex_ls_general",
+   "to": "infra_83_values_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bounded_arity_isolation_general",
+   "to": "infra_83_values_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_remove_arity_general",
+   "to": "infra_83_values_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_values_general",
+   "to": "infra_83_remaining",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -67800,11 +67847,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_values_general",
-  "infra_84_core",
-  "infra_85_core",
-  "infra_86_scheme",
-  "infra_9_1_above",
+  "infra_83_vertex_ls_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

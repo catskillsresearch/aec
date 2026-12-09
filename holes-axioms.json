@@ -4797,6 +4797,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_bounded_arity_isolation_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_bounded_list_match": [
    "propext",
    "Classical.choice",
@@ -5115,6 +5121,12 @@
   ],
   "infra_83_good_of_closure": [],
   "infra_83_good_of_ret_eval": [],
+  "infra_83_homogeneous_hulls_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_hull_card_le": [
    "propext",
    "Classical.choice",
@@ -5586,6 +5598,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_remove_arity_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_retSampleLike_good": [
    "propext",
    "Classical.choice",
@@ -5703,6 +5721,12 @@
   ],
   "infra_83_samples_core": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_samples_language_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5943,6 +5967,12 @@
   ],
   "infra_83_values_realize_of_cofinal": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_vertex_ls_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7079,7 +7109,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T03:44:57Z",
+ "generated": "2026-12-09T03:54:14Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8021,6 +8051,7 @@
   "infra_83_arrow_of_model_chain_seq": "theorem",
   "infra_83_arrow_of_substructure_cover": "theorem",
   "infra_83_assemble": "theorem",
+  "infra_83_bounded_arity_isolation_general": "theorem",
   "infra_83_bounded_list_match": "theorem",
   "infra_83_bundleOf_orderMap": "theorem",
   "infra_83_bundleOf_placeSucc": "theorem",
@@ -8086,6 +8117,7 @@
   "infra_83_good_codes_of_match": "theorem",
   "infra_83_good_of_closure": "theorem",
   "infra_83_good_of_ret_eval": "theorem",
+  "infra_83_homogeneous_hulls_general": "theorem",
   "infra_83_hull_card_le": "theorem",
   "infra_83_hull_card_le_finite": "theorem",
   "infra_83_hull_emb_const": "theorem",
@@ -8182,6 +8214,7 @@
   "infra_83_reindex": "theorem",
   "infra_83_relIso_piece_iff": "theorem",
   "infra_83_remaining": "theorem",
+  "infra_83_remove_arity_general": "theorem",
   "infra_83_retSampleLike_good": "theorem",
   "infra_83_retSample_Y_link": "theorem",
   "infra_83_ret_Xsort": "theorem",
@@ -8206,6 +8239,7 @@
   "infra_83_sample_toA": "theorem",
   "infra_83_sample_tp_orderMap": "theorem",
   "infra_83_samples_core": "theorem",
+  "infra_83_samples_language_general": "theorem",
   "infra_83_samples_order_exists": "theorem",
   "infra_83_samples_retractions": "theorem",
   "infra_83_samples_saturated_strip": "theorem",
@@ -8254,6 +8288,7 @@
   "infra_83_values_general": "theorem",
   "infra_83_values_realize_down": "theorem",
   "infra_83_values_realize_of_cofinal": "theorem",
+  "infra_83_vertex_ls_general": "theorem",
   "infra_83_wellOrder_into_saturated": "theorem",
   "infra_83_witness_strong": "theorem",
   "infra_83_yHullSet_chart": "theorem",

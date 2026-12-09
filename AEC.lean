@@ -486,3 +486,11 @@ public import AEC.Section8.infra_82_reflect_small_type
 public import AEC.Section8.Lemma83GeneralBundle
 public import AEC.Section8.infra_83_order_arrows
 public import AEC.Section8.infra_83_value_iso
+public import AEC.Section8.infra_83_evaluate_on_H_general
+public import AEC.Section8.infra_83_values_general
+public import AEC.Section8.infra_83_remove_arity_general
+public import AEC.Section8.infra_83_bounded_arity_isolation_general
+public import AEC.Section8.infra_83_vertex_ls_general
+public import AEC.Section8.infra_83_homogeneous_hulls_general
+public import AEC.Section8.infra_83_samples_language_general
+public import AEC.Section8.Lemma83GeneralStages

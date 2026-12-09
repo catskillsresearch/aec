@@ -1,8 +1,11 @@
 module
 
-public import AEC.Section8.Lemma83StepsSupport
-public import AEC.Section8.Lemma83GeneralBundle
-public import AEC.Section8.TiedAlongGeneral
+public import AEC.Section8.infra_83_samples_language_general
+public import AEC.Section8.infra_83_homogeneous_hulls_general
+public import AEC.Section8.infra_83_evaluate_on_H_general
+public import AEC.Section8.infra_83_vertex_ls_general
+public import AEC.Section8.infra_83_bounded_arity_isolation_general
+public import AEC.Section8.infra_83_remove_arity_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -57,7 +60,14 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
           (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inr v)).carrier ≃[K.τ]
             ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier,
         Lemma83Values W P F T val eX eY := by
-  sorry
+  -- the stages of the English proof, in order
+  obtain ⟨SL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig R hR
+  obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig R hR SL
+  obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig R hR SL Hc
+  have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig R hR D
+  have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig R hR D hLS
+  have hAD := infra_83_remove_arity_general W P hpack harr hiso hTA hord hElig R hR D hLS hBA
+  exact ⟨D.F, D.T, D.hT, D.hTR, _, _, _, D.values hLS hBA hAD⟩
 
 end
 end AEC
