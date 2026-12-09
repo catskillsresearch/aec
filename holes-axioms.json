@@ -454,7 +454,6 @@
   ],
   "general_theorem_7_13_scheme": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1117,7 +1116,6 @@
   ],
   "infra_11_11_dominated": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2715,13 +2713,11 @@
   ],
   "infra_713s_cont_whole": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_713s_continuity": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2742,13 +2738,11 @@
   ],
   "infra_713s_lift": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_713s_lift_det": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2764,13 +2758,11 @@
   ],
   "infra_713s_unique": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_713s_wf_claim": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2791,7 +2783,6 @@
   ],
   "infra_713s_wf_sc_bc": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2802,25 +2793,21 @@
   ],
   "infra_713s_wf_sc_prod": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_713s_wf_step": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_713s_wf_succ": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_713s_witness": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -2841,7 +2828,6 @@
   ],
   "infra_713s_wt_free": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7070,7 +7056,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T02:15:02Z",
+ "generated": "2026-12-09T02:17:31Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

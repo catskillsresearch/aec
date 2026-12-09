@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-09T02:15:02Z",
+ "updated": "2026-12-09T02:17:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 45,
- "doneCount": 1561,
+ "sorryCount": 44,
+ "doneCount": 1575,
  "counts": {
   "open": 35,
-  "blocked": 38,
-  "provisional": 122,
-  "done": 1561,
+  "blocked": 27,
+  "provisional": 119,
+  "done": 1575,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
-  "blocked": 1,
+  "blocked": 0,
   "provisional": 33,
-  "done": 164,
+  "done": 165,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 35,
-  "blocked": 37,
-  "provisional": 89,
-  "done": 1397,
+  "blocked": 27,
+  "provisional": 86,
+  "done": 1410,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,78 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wf_sc_pair",
+   "id": "general_theorem_7_13_scheme",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_11_dominated",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_fb_product",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_713s_cont_whole",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_continuity",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_lift",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_lift_det",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_unique",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wf_claim",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wf_sc_bc",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wf_sc_prod",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wf_step",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wf_succ",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_witness",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_713s_wt_free",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -59,9 +129,9 @@
   },
   "blocked": {
    "T1": 0,
-   "T2": 2,
+   "T2": 1,
    "T3": 6,
-   "T4": 12,
+   "T4": 8,
    "T5": 2
   },
   "idk": {
@@ -4208,7 +4278,7 @@
    "label": "Theorem 7.13, arbitrary working scheme",
    "section": 7,
    "file": "AEC/Section7/GeneralTheorem713Scheme.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3270, all clauses for any working scheme (aec.tex 2802). Assembled from infra_713s_unique/lift/continuity; clause (3) from general_theorem_7_9_scheme (bounded marginal satisfying Def 7.7, and its Prop 7.5 embedding into the list's host).",
    "path": "main",
@@ -4219,11 +4289,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_continuity",
-    "infra_713s_lift",
-    "infra_713s_unique"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_theorem_7_9_scheme",
@@ -4234,7 +4300,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -7725,7 +7790,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8054,7 +8119,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 6,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8517,7 +8582,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8601,7 +8666,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8760,7 +8825,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -9298,7 +9363,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9469,7 +9534,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10245,7 +10310,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 4
   },
   {
    "id": "infra_11_10_tb_common",
@@ -10334,7 +10399,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 6
   },
   {
    "id": "infra_11_10_tree",
@@ -10378,7 +10443,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 6
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10412,7 +10477,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 5
   },
   {
    "id": "infra_11_10_zero",
@@ -10460,7 +10525,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 6
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10492,7 +10557,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 4
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -10534,7 +10599,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10824,7 +10889,7 @@
    "label": "Claim 11.11 dominated hull",
    "section": 11,
    "file": "AEC/Section11/infra_11_11_dominated.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "On a tail where finite fresh tuples are tied products, the bounded clause holds on the eligible subclass of Theorem 7.13's levels (aec.tex 3270 'at a sufficiently closed eligible level'); proved from fresh_pi, fresh_one, alldom_reindex and general_theorem_7_13_scheme.",
    "path": "main",
@@ -10835,9 +10900,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "general_theorem_7_13_scheme"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_theorem_7_13_scheme",
@@ -10848,7 +10911,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -10904,7 +10966,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 7
   },
   {
    "id": "infra_11_11_fresh_one",
@@ -11089,7 +11151,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 10,
+   "column": 7,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11163,7 +11225,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_11_dominated",
     "infra_11_11_free_lift",
     "infra_11_11_product"
    ],
@@ -11522,7 +11583,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_11_12_chosen",
@@ -11569,7 +11630,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 9
   },
   {
    "id": "infra_11_12_closure",
@@ -11665,7 +11726,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 7
   },
   {
    "id": "infra_11_12_cu_reflect",
@@ -11693,7 +11754,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 7
   },
   {
    "id": "infra_11_12_cu_span",
@@ -11721,7 +11782,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 7
   },
   {
    "id": "infra_11_12_fb_contra",
@@ -11778,14 +11839,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_11_12_fb_product",
    "label": "11.12 some a_n and d have product over X (G_L)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_product.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 4528-4534: witnessing chain of Thm 7.13 inside U, Prop 6.13 at cofinality ω, base change Prop 6.12: a_n and d have product over X (General.IsProductTied).",
    "path": "main",
@@ -11796,9 +11857,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "general_theorem_7_13_scheme"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_theorem_7_13_scheme",
@@ -11812,7 +11871,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_11_12_fh_image",
@@ -11840,7 +11899,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_11_12_fh_scheme",
@@ -11870,7 +11929,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_11_12_finite",
@@ -11964,7 +12023,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 9
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12049,7 +12108,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 9
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12379,7 +12438,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 7
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -12455,7 +12514,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 8
   },
   {
    "id": "infra_11_13_embed",
@@ -12501,7 +12560,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 9
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -12997,7 +13056,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 10
   },
   {
    "id": "infra_11_5_glue_pointed",
@@ -13027,7 +13086,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12
+   "column": 9
   },
   {
    "id": "infra_11_5_glue_system",
@@ -13337,7 +13396,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 7,
+   "column": 4,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13420,7 +13479,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 8,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13451,7 +13510,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 8,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13483,7 +13542,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 8,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13538,7 +13597,7 @@
     "theorem_2_6"
    ],
    "idk": false,
-   "column": 8,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13763,7 +13822,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 9,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14186,7 +14245,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 13
+   "column": 10
   },
   {
    "id": "infra_11_9_setup",
@@ -14546,7 +14605,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 10
   },
   {
    "id": "infra_12_3_above",
@@ -16354,7 +16413,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 11
   },
   {
    "id": "infra_14_4_assemble",
@@ -16705,7 +16764,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14
+   "column": 11
   },
   {
    "id": "infra_14_4_zero_system",
@@ -16979,7 +17038,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 12
   },
   {
    "id": "infra_14_5_remaining",
@@ -23404,7 +23463,7 @@
    "label": "Thm 7.13 continuity: finite data determine the whole lift",
    "section": 7,
    "file": "AEC/Section7/infra_713s_cont_whole.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3077 'These finite data are precisely the finite data of the free lift of the original whole marginal. By the first assertion they determine its whole type at the union.'",
    "path": "main",
@@ -23415,9 +23474,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_lift_det"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_610s_exist",
@@ -23429,7 +23486,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23440,7 +23496,7 @@
    "label": "Theorem 7.13 (2), arbitrary scheme",
    "section": 7,
    "file": "AEC/Section7/infra_713s_continuity.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3077: 'For continuity, take the actual coupled chain in Definition 7.7 … By the first assertion they determine its whole type at the union.' General-scheme version of infra_713_continuity_same_level / _up.",
    "path": "main",
@@ -23451,9 +23507,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_cont_whole"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_cont_finite",
@@ -23462,7 +23516,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23573,7 +23626,7 @@
    "label": "Theorem 7.13 (1b), arbitrary scheme",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075: 'The finite projections of a free lift are the free lifts of the finite projections, by Proposition 6.12 … Applying witnessed uniqueness at the receiving base proves the first assertion.' General-scheme version of infra_713_lift.",
    "path": "main",
@@ -23584,9 +23637,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_lift_det"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_lift_det",
@@ -23595,7 +23646,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23618,7 +23668,7 @@
    "label": "Thm 7.13 (scheme): the lift is determined by its finite projections",
    "section": 7,
    "file": "AEC/Section7/infra_713s_lift_det.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075 'Applying witnessed uniqueness at the receiving base proves the first assertion'.",
    "path": "main",
@@ -23629,9 +23679,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_unique"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_cf_project",
@@ -23641,7 +23689,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23716,7 +23763,7 @@
    "label": "Theorem 7.13 (1a), arbitrary scheme",
    "section": 7,
    "file": "AEC/Section7/infra_713s_unique.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3075: 'Lemma 7.12 supplies witnesses for any actual list with the specified finite products and identifies their whole types.' General-scheme version of infra_713_unique.",
    "path": "main",
@@ -23727,9 +23774,7 @@
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_witness"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_witness",
@@ -23738,7 +23783,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23761,7 +23805,7 @@
    "label": "Lemma 7.11 (scheme, pre-chain): induction on the stage",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wf_claim.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3058 'If a finite tuple x in an actual coupling has product over A with every finite selection of the accumulated b_i, then tp(x/M_delta) is free from A.' 3060 'Induct on the stage.'",
    "path": "main",
@@ -23772,9 +23816,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wf_succ"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wf_first",
@@ -23784,7 +23826,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23884,7 +23925,7 @@
    "label": "Lemma 7.11 (scheme): successor, free base change of x ⊗ b_i",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wf_sc_bc.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3060 'Products lift freely by Proposition 6.12; hence x and b_i still have product over M_i.'",
    "path": "main",
@@ -23897,11 +23938,14 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_610s_exist",
+    "infra_612s_base_change",
+    "infra_75s_target_push"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23946,9 +23990,9 @@
    "label": "Lemma 7.11 (scheme): successor, product over M_i",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wf_sc_prod.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3060 'The induction hypothesis applied to this tuple says that its joint type over M_i is free from A. Products lift freely by Proposition 6.12; hence x and b_i still have product over M_i.'",
+   "detail": "aec.tex 3060 'The induction hypothesis applied to this tuple says that its joint type over M_i is free from A. Products lift freely by Proposition 6.12; hence x and b_i still have product over M_i.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -23957,9 +24001,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_713s_wf_sc_bc"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wf_sc_bc",
@@ -23968,7 +24010,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23979,7 +24020,7 @@
    "label": "Lemma 7.12(1) (scheme): one freeness step",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wf_step.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3062 'At stage i, finite domination makes the actual b_i free over M_i from A: its products with finite selections of previous marks are still the original ones, since arrows preserve types.'",
    "path": "main",
@@ -23990,9 +24031,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wf_claim"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wf_claim",
@@ -24001,7 +24040,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24012,7 +24050,7 @@
    "label": "Lemma 7.11 (scheme): successor stage",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wf_succ.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3060 'Proposition 7.5, applied to the all-dominated increment M_{i+1}, makes x/M_{i+1} free from M_i. Transitivity makes it free from A.'",
    "path": "main",
@@ -24023,9 +24061,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wf_sc_prod"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_proposition_7_5_scheme_product_free",
@@ -24035,7 +24071,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24046,9 +24081,9 @@
    "label": "Lemma 7.12 (scheme): witnessing chains exist",
    "section": 7,
    "file": "AEC/Section7/infra_713s_witness.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3075 'Lemma 7.12 supplies witnesses for any actual list with the specified finite products'; general-scheme form of general_lemma_7_12 (existence).",
+   "detail": "aec.tex 3075 'Lemma 7.12 supplies witnesses for any actual list with the specified finite products'; general-scheme form of general_lemma_7_12 (existence).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24057,9 +24092,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_713s_wt_free"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_theorem_7_9_scheme",
@@ -24070,7 +24103,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -24174,9 +24206,9 @@
    "label": "Lemma 7.12(1) (scheme): freeness of the marks",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wt_free.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3062 'At stage i, finite domination makes the actual b_i free over M_i from A: its products with finite selections of previous marks are still the original ones, since arrows preserve types.'",
+   "detail": "aec.tex 3062 'At stage i, finite domination makes the actual b_i free over M_i from A: its products with finite selections of previous marks are still the original ones, since arrows preserve types.'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -24185,9 +24217,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_713s_wf_step"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wf_step"
@@ -24195,7 +24225,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -67340,6 +67369,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_610s_exist",
+   "to": "infra_713s_wf_sc_bc",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_612s_base_change",
+   "to": "infra_713s_wf_sc_bc",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_75s_target_push",
+   "to": "infra_713s_wf_sc_bc",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -67477,10 +67521,11 @@
  ],
  "frontier": [
   "infra_10_7_prime_hull",
+  "infra_10_7_st_chain",
+  "infra_10_7_st_local",
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_713s_wf_sc_bc",
   "infra_82_mixed_preserve_compute_type",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image_test",
@@ -67494,5 +67539,5 @@
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 15
+ "columnCount": 12
 }
