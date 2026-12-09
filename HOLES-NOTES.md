@@ -4405,3 +4405,6 @@ aec.tex 3339: "There is a fixed set-sized finitary term template F^b such that, 
   - `infra_83_from_values` (now proved): clause (3) takes the value at `M.μ.ord.ToType`.
   - `infra_83_remaining` (proved): `value_iso` with `R := W.eligible`, then `evaluate_on_H` inside it, then `from_values`.
 - Threaded `[CategoricalUnbounded K]`, `hTA`, `hord`, `hElig` through `infra_83_remaining`, `infra_83_assemble`, `lemma_8_3`: the standing hypotheses of Lemma 8.2 (aec.tex 3301, 3303), which the proof of 8.3 uses (3351 "Proposition 6.15 ... puts Y over X into L").
+
+### infra_83_value_iso proved (Dec 8 night)
+Proved from infra_82_mixed_reflect_homo with empty lists (W.diagram_empty; Definition 5.2 "Consequently all objects at any one eligible level are isomorphic") and infra_82_iso_extend_eligible (Lemma 8.2, aec.tex 3317 "An isomorphism e: X ≃ X' extends to an isomorphism (X, Y, b) ≃ (X', Y', b')"). The class is the extension class cut at the reflect_homo threshold (eligibleTail). No new hypotheses.

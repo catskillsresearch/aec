@@ -37,7 +37,22 @@ theorem infra_83_value_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
       ∃ arr : MarkedArrow K S W P M N,
         (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
         ∀ v, Function.Bijective (arr.onY.onVertex v) := by
-  sorry
+  classical
+  obtain ⟨T, hT, hext⟩ := infra_82_iso_extend_eligible W P hpack harr hiso hord hElig R hR
+  obtain ⟨θ, hθ⟩ := infra_82_mixed_reflect_homo W P hpack harr hiso R hR
+  refine ⟨eligibleTail T θ, hT.tail θ, fun M N hM hMN => ?_⟩
+  have hMT : M.μ ∈ T := hM.1
+  have hNT : N.μ ∈ T := hMN ▸ hMT
+  have h0 : #PEmpty.{u + 1} < M.μ := by
+    rw [Cardinal.mk_eq_zero]
+    exact Cardinal.aleph0_pos.trans_le (W.eligible_infinite M.μ M.hμ)
+  -- "Consequently all objects at any one eligible level are isomorphic" (Definition 5.2): the
+  -- empty lists realize the same diagram, so the bases are isomorphic by a permitted arrow.
+  obtain ⟨e, hperm, hbij, -⟩ := hθ M N (hT.1 hMT) hM.2 hMN
+    (fun i : PEmpty.{u + 1} => i.elim) (fun i => i.elim) h0 (W.diagram_empty _ _)
+  -- Lemma 8.2 (3317): "An isomorphism e: X ≃ X' extends to an isomorphism (X, Y, b) ≃ (X', Y', b')".
+  obtain ⟨arr, harr', hY⟩ := hext M N e hMT hNT hbij hperm
+  exact ⟨arr, fun v => harr' ▸ hbij v, hY⟩
 
 end
 end AEC
