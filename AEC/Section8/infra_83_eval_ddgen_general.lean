@@ -32,9 +32,9 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): supplies `Template83G.dd
 theorem infra_83_eval_ddgen_general {DD : DistinguishedData W}
     (hSL : DDFixedAt DD SL.pres SL.ft) :
     (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T),
-      DDHostClause DD SL.ft (Xo Hc A SL.pres I hI) (eXo Hc A SL.pres I hI)) ∧
+      DDHostClause DD SL.ft hSL.choose (Xo Hc A SL.pres I hI) (eXo Hc A SL.pres I hI)) ∧
     (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T),
-      DDHostClause DD SL.ft (Lo Hc A SL.pres I hI) (eLo Hc A SL.pres I hI)) := by
+      DDHostClause DD SL.ft hSL.choose (Lo Hc A SL.pres I hI) (eLo Hc A SL.pres I hI)) := by
   sorry
 
 end Charts83G

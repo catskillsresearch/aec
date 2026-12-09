@@ -33,7 +33,9 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): piece of `infra_83_ba_ma
 (as `infra_83_toA_arrow` for one vertex; strongness and specified maps as in `transport83`).
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hSL : DDFixedAt DD SL.pres SL.ft` is the
 hypothesis of `infra_83_evaluate_on_H_general` (Definition 5.2(2), aec.tex 2103 "Fixed distinguished
-data are included in this request"). -/
+data are included in this request").
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hElab : E.lab = hSL.choose` is not a paper
+hypothesis. `ExpWit83.ofExpands` is the only constructor of `E`, and it sets `lab := hSL.choose`. -/
 theorem infra_83_bm_toA_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
@@ -42,6 +44,7 @@ theorem infra_83_bm_toA_general {K : AbstractElementaryClass.{u}} {S : SystemSha
     (hSL : DDFixedAt DD SL.pres SL.ft)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T)
     {M : Type u} [SL.L.Structure M] (E : ExpWit83 SL.toSampleLangData83G DD M)
+    (hElab : E.lab = hSL.choose)
     (φJ : (D.JH I hI).α ↪o E.Sm.J.α) (φW : (D.WH I hI).α ↪o E.Sm.Wo.α) :
     ∃ (toA : SystemArrow K S (W.asSystem (D.hT.1 hI) (D.X I hI)) (W.asSystem E.Sm.M.hμ E.Sm.M.X))
       (htoA : W.permitted (X := D.X I hI) (Y := E.Sm.M.X) toA)
@@ -57,13 +60,13 @@ theorem infra_83_bm_toA_general {K : AbstractElementaryClass.{u}} {S : SystemSha
     (D.genX I hI) E.Sm.eJ (D.genX_edge I hI) (fun i j h x => E.Sm.eJ_edge h x)
   have hsA := infra_83_bm_tr_strong_general D hLS toA
   have hdA := infra_83_bm_tr_dd_general W hSL φJ (D.genX I hI) E.Sm.eJ toA hA
-    (D.ddGenX I hI) E.ddX
+    (D.ddGenX hSL I hI) (hElab ▸ E.ddX)
   obtain ⟨G, hGeq⟩ := infra_83_bm_tr_arrow_general W (D.LH I hI) E.Sm.L
     (Charts83G.lexSumEmb83 φJ φW) (D.genL I hI) E.Sm.eL
     (D.genL_edge I hI) (fun i j h x => E.Sm.eL_edge h x)
   have hsG := infra_83_bm_tr_strong_general D hLS G
   have hdG := infra_83_bm_tr_dd_general W hSL (Charts83G.lexSumEmb83 φJ φW)
-    (D.genL I hI) E.Sm.eL G hGeq (D.ddGenL I hI) E.ddL
+    (D.genL I hI) E.Sm.eL G hGeq (D.ddGenL hSL I hI) (hElab ▸ E.ddL)
   have hcomm := infra_83_bm_tr_comm_general D I hI E φJ φW toA G hA hGeq
   exact ⟨toA, (harr _ _ toA).2 ⟨hsA, hdA⟩, G, (harr _ _ G).2 ⟨hsG, hdG⟩, hA, hGeq, hcomm⟩
 

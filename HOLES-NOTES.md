@@ -4749,7 +4749,7 @@ English 3382: "The host-order embedding identifies u with u_* and embeds X_H int
 
 ### infra_83_bm_tr_dd_general restated (Dec 9) — REPAIR OF STUB DECOMPOSITION (not of the paper)
 aec.tex 2103: "Fixed distinguished data are included in this request." aec.tex 3341: "choose a pair X = F(J)". aec.tex 3343: "L = F(J + W)". aec.tex 3364: "X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)."
-- `DDHostClause`: `σ : DD.idx ≃ ft.ι` with `DD.lab i = hfix.choose (σ i)` and `DD.dat i = ⟨ft.vtx, e (realize (ft.term))⟩`.
+- `DDHostClause`: `σ : DD.idx ≃ ft.ι` with `DD.lab i = label (σ i)` and `DD.dat i = ⟨ft.vtx, e (realize (ft.term))⟩`. Fix (after dc0bdd0c): `DDHostClause` took `∃ N hfix`, so the clauses on `X` and `Y` could read labels through different functions and `DistinguishedData.Preserves` (`lab Y (σ i) = lab X i`) was unprovable. The label function is now a parameter; uses pass `hSL.choose`; `ExpWit83` stores one `lab` field, set to `hSL.choose` by `ofExpands`.
 - `infra_83_bm_tr_dd_general` takes `hfixX` and `hfixY` of that form (body still `sorry`).
 - `Template83G.ddGenX` / `ddGenL` hold the template clauses. `infra_83_eval_ddgen_general` (sorry) supplies them in `infra_83_eval_template_general`. In the canonical template `X = Xo = N.pres` and `genX = eXo = N.e` (and the same for `L`).
 - `ExpWit83` gains `ddX` and `ddL` (not a `DD` parameter of `Sample83G`). `SampleLang83G.dd_eval` only equates the two chart evaluations of a fixed term, so it does not fill the clauses. `infra_83_bm_sample_dd_general` (sorry) supplies them; `ExpWit83.ofExpands` now takes `hSL` and calls that stub. For `L`, the clause is `hSL` with `eL = N.e`. For `X`, transport along the permitted iso with `eJ = e ∘ N.e` (`Section8Arrows`).

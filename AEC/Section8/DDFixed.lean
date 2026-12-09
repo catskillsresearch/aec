@@ -125,21 +125,23 @@ theorem ddfix_agree {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W :
 
 /-- **Fixed data read through a chart identification** (Definition 5.2(2)).
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): an equivalence `σ : DD.idx X ≃ ft.ι`
-with `DD.dat i = ⟨ft.vtx, e (realize (ft.term))⟩` and labels `hfix.choose (σ i)` (aec.tex 2103
+with `DD.dat i = ⟨ft.vtx, e (realize (ft.term))⟩` and labels `label (σ i)` (aec.tex 2103
 "Fixed distinguished data are included in this request"; aec.tex 3341 "choose a pair X = F(J)";
-aec.tex 3343 "L = F(J + W)"; aec.tex 3364 "X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)"). -/
+aec.tex 3343 "L = F(J + W)"; aec.tex 3364 "X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)").
+The label function is a parameter so that every clause fed to one arrow reads labels through the
+same function; the uses pass `hSL.choose` for `hSL : DDFixedAt DD SL.pres SL.ft` (by proof
+irrelevance any proof gives the same function). -/
 def DDHostClause {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (DD : DistinguishedData W)
-    {fs : W.template.FiniteSupport} (ft : FixedTerms fs)
+    {fs : W.template.FiniteSupport} (ft : FixedTerms fs) (label : ft.ι → DD.Label)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X : W.Object μ hμ)
     {α : Type u} [LinearOrder α] [Nonempty α]
     (e : ∀ v, ((W.template.present α).obj v).carrier ≃[K.τ]
       ((W.asSystem hμ X).obj v).carrier) : Prop :=
-  ∃ (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))
-    (hfix : DDFixedAt DD N ft) (σ : DD.idx X ≃ ft.ι), ∀ i,
-      DD.lab X i = hfix.choose (σ i) ∧
-      DD.dat X i = ⟨ft.vtx (σ i),
-        e (ft.vtx (σ i)) (fs.realize (ft.vtx (σ i)) (ft.term (σ i)))⟩
+  ∃ σ : DD.idx X ≃ ft.ι, ∀ i,
+    DD.lab X i = label (σ i) ∧
+    DD.dat X i = ⟨ft.vtx (σ i),
+      e (ft.vtx (σ i)) (fs.realize (ft.vtx (σ i)) (ft.term (σ i)))⟩
 
 end
 end AEC

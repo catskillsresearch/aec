@@ -90,10 +90,10 @@ theorem infra_83_ba_match_general {K : AbstractElementaryClass.{u}}
   have hW : #(D.WH I hI).α < Order.succ m :=
     ((le_max_right _ _).trans (le_max_left _ _)).trans_lt (Order.lt_succ m)
   obtain ⟨B⟩ := infra_83_bm_sample_general D.toEvalCol83G I hI N (Order.succ m)
-  obtain ⟨E⟩ := ExpWit83.ofExpands hSL (SL.expands B.M B.adm)
+  obtain ⟨E, hElab⟩ := ExpWit83.ofExpands hSL (SL.expands B.M B.adm)
   obtain ⟨φJ, φW, hm⟩ := infra_83_bm_charts_general D I hI N (by omega) _ B E hJ hW
   obtain ⟨toA, htoA, G, hG, -, hGdef, hcomm⟩ :=
-    infra_83_bm_toA_general W hpack harr hord D hLS hSL I hI E φJ φW
+    infra_83_bm_toA_general W hpack harr hord D hLS hSL I hI E hElab φJ φW
   obtain ⟨jdx, hjinj, hjdx⟩ := infra_83_bm_ret_general D.toEvalCol83G I hI N _ B E (by omega)
   obtain ⟨σ, hσ⟩ := infra_83_bm_mark_general D I hI N _ B E (by omega)
   have hcs : ∀ k, ∃ s : Finset I, s.Nonempty ∧ s.card ≤ q ∧

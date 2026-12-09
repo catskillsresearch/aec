@@ -512,10 +512,12 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   `L_H` are the fixed terms, read through `genX` and `genL` (aec.tex 2103 "Fixed distinguished data
   are included in this request"; aec.tex 3364 "X_H = F(J_H), ... L_H = F(J_H + W_H)"; aec.tex 3341
   "choose a pair X = F(J)"; aec.tex 3343 "L = F(J + W)"). Filled by `infra_83_eval_ddgen_general`. -/
-  ddGenX : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
-    DDHostClause DD SL.ft (X I hI) (genX I hI)
-  ddGenL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
-    DDHostClause DD SL.ft (LH I hI) (genL I hI)
+  ddGenX : ∀ (hSL : DDFixedAt DD SL.pres SL.ft)
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    DDHostClause DD SL.ft hSL.choose (X I hI) (genX I hI)
+  ddGenL : ∀ (hSL : DDFixedAt DD SL.pres SL.ft)
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    DDHostClause DD SL.ft hSL.choose (LH I hI) (genL I hI)
   genXL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v x,
     (toLH I hI).onVertex v ((incl I hI).onVertex v (genX I hI v x)) =
       genL I hI v ((W.template.onOrder (sumLexEmbedLeftIncl (JH I hI).α (WH I hI).α)).onVertex v x)

@@ -45,7 +45,8 @@ theorem infra_83_bm_tr_dd_general {K : AbstractElementaryClass.{u}} {S : SystemS
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
     (hf : ∀ v x, f.onVertex v (eX v x) =
       eY v ((W.template.onOrder φ).onVertex v x))
-    (hfixX : DDHostClause DD SL.ft X eX) (hfixY : DDHostClause DD SL.ft Y eY) :
+    (hfixX : DDHostClause DD SL.ft hSL.choose X eX)
+    (hfixY : DDHostClause DD SL.ft hSL.choose Y eY) :
     DD.Preserves f := by
   sorry
 

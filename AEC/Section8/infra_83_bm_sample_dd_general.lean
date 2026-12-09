@@ -30,7 +30,8 @@ theorem infra_83_bm_sample_dd_general {K : AbstractElementaryClass.{u}} {S : Sys
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R}
     (hSL : DDFixedAt DD SL.pres SL.ft) {μ : Cardinal.{u}} (Sm : Sample83G W P μ) :
-    DDHostClause DD SL.ft Sm.M.X Sm.eJ ∧ DDHostClause DD SL.ft Sm.L Sm.eL := by
+    DDHostClause DD SL.ft hSL.choose Sm.M.X Sm.eJ ∧
+      DDHostClause DD SL.ft hSL.choose Sm.L Sm.eL := by
   sorry
 
 end
