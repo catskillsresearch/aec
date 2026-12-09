@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T18:31:59Z",
+ "updated": "2026-12-09T18:33:56Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 1629,
+ "sorryCount": 47,
+ "doneCount": 1630,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 32,
   "provisional": 102,
-  "done": 1629,
+  "done": 1630,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 32,
   "provisional": 71,
-  "done": 1461,
+  "done": 1462,
   "idk": 0
  },
  "legend": {
@@ -44,29 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_layout_type_general",
+   "id": "infra_84_iso_over_A",
    "from": "open",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_84_built",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_84_joint_T",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_84_joint_Tprime",
-   "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_84_joint_diag",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -47041,7 +47021,7 @@
    "file": "AEC/Section8/infra_84_built.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_built_V, infra_84_built_embed, infra_84_built_marg, infra_84_built_strip. Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
+   "detail": "Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47408,7 +47388,7 @@
    "label": "8.4 isolation over A",
    "section": 8,
    "file": "AEC/Section8/infra_84_iso_over_A.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "(b, u) is isolated over A relative to b.",
    "path": "main",
@@ -47417,7 +47397,7 @@
    "paper": "8.4 isolation over A",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47425,7 +47405,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47438,7 +47417,7 @@
    "file": "AEC/Section8/infra_84_joint_T.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_built_marg, infra_84_iso_over_A. Lemma 7.2: the joint type in T equals the type in layout (8).",
+   "detail": "Lemma 7.2: the joint type in T equals the type in layout (8).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47448,8 +47427,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_84_built_marg",
-    "infra_84_iso_over_A"
+    "infra_84_built_marg"
    ],
    "declKind": "theorem",
    "deps": [
@@ -47472,7 +47450,7 @@
    "file": "AEC/Section8/infra_84_joint_Tprime.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_built_marg, infra_84_iso_over_A. The same joint type in T' through U ≃ U'.",
+   "detail": "The same joint type in T' through U ≃ U'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47482,8 +47460,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_84_built_marg",
-    "infra_84_iso_over_A"
+    "infra_84_built_marg"
    ],
    "declKind": "theorem",
    "deps": [
@@ -47506,7 +47483,7 @@
    "file": "AEC/Section8/infra_84_joint_diag.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_T, infra_84_joint_Tprime. Equal joint types give equal diagrams of the concatenated lists.",
+   "detail": "Equal joint types give equal diagrams of the concatenated lists.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -48215,7 +48192,6 @@
     "infra_84_built_embed",
     "infra_84_built_marg",
     "infra_84_built_strip",
-    "infra_84_iso_over_A",
     "infra_84_joint_T",
     "infra_84_joint_Tprime",
     "infra_84_joint_diag"
@@ -69446,7 +69422,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_84_built_marg",
-  "infra_84_iso_over_A",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

@@ -6171,7 +6171,6 @@
   ],
   "infra_84_iso_over_A": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7300,7 +7299,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T18:31:59Z",
+ "generated": "2026-12-09T18:33:56Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

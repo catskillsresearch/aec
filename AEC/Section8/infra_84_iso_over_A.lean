@@ -29,8 +29,8 @@ theorem infra_84_iso_over_A {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} (F : Infra84Frame W P)
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)) (hu : #ι < F.ν) :
     IsRelativelyIsolated (uIdx := F.M.bIdx) (cIdx := ι)
-      (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)) (Equiv.refl (F.M.bIdx ⊕ ι)) := by
-  sorry
+      (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)) (Equiv.refl (F.M.bIdx ⊕ ι)) :=
+  F.M.dominated ι u (F.hM.symm ▸ hu)
 
 end
 end AEC
