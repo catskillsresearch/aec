@@ -7,6 +7,7 @@ public import AEC.Section7.AllDominated
 public import AEC.Section7.RelativeIsolation
 public import AEC.Section8.OrderSat83
 public import AEC.Section8.LSSystem83
+public import AEC.Section6.ApproximateRetraction
 
 /-!
 # Lemma 8.3, any scheme: the stage data (general `Template83Data`)
@@ -52,6 +53,13 @@ structure NOrd83 : Type (u + 1) where
   [ne : Nonempty α]
 
 attribute [instance] NOrd83.lo NOrd83.ne
+
+/-- `x` lies in the value of the template on the finite suborder `s` (its horizontal support is
+contained in `s`; 3372 "a term representation using at most q horizontal indices"). -/
+def InSupp83 {K : AbstractElementaryClass.{u}} {T : SystemShape.{u}} (F : TermTemplate K T)
+    (I : Type u) [LinearOrder I] [Nonempty I] (s : Finset I) (w : T.Vertex)
+    (x : ((F.present I).obj w).carrier) : Prop :=
+  ∃ (_ : Nonempty {a // a ∈ s}), ∃ y, (F.onOrder (OrderEmbedding.subtype (· ∈ s))).onVertex w y = x
 
 /-- **A sample** (proof of Lemma 8.3, 3341-3346): "At arbitrarily high closed input levels choose
 a pair X = F(J) ≤ Y, Y ≃ F(Z), with Y all-dominated over X + b. ... We may take J, Z, and a further
@@ -111,6 +119,16 @@ structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   sat : ∀ (M : Type u) [L.Structure M], Cardinal.{u}
   /-- the per-vertex reduct: vertex `v`'s `K`-structure is read through `red v` -/
   red : S.Vertex → (K.τ →ᴸ L)
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 8 night, step 1; not of the paper): the retraction
+  evaluation (3348 "Include a sort of retraction indices and an evaluation function for a family
+  r_i: Y → X from Corollary 6.16. Distinct indices are retained as distinct indices, even if two
+  of their maps happen to be equal"): `retFn v (i, y) = r_i(y)` at vertex `v`; slot `retSlot` of
+  the distinguished sequence holds retraction indices -/
+  retFn : S.Vertex → L.Functions 2
+  retSlot : Fin r
+  /-- REPAIR OF STUB DECOMPOSITION (step 1): the mark as a sort (3346 "Expand a sample by sorts
+  for the orders and charts, chart evaluation maps, the inclusions, and the mark") -/
+  markRel : L.Relations 1
   large : ∀ κ : Cardinal.{u}, ∃ (α : Type u) (_ : LinearOrder α) (M : Type u)
     (_ : L.Structure M), Adm M ∧ κ ≤ #α ∧ κ ≤ sat M ∧
     ∃ base : α → Fin r → M, ∀ i, Function.Injective fun a => base a i
@@ -124,7 +142,12 @@ structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         Language.Structure.RelMap rl xs ↔
           Language.Structure.RelMap ((red v).onRelation rl) (fun i => occ ⟨v, xs i⟩)) ∧
       OrderSat83.OrderSaturated (sat M) Sm.J.α ∧ OrderSat83.OrderSaturated (sat M) Sm.Z.α ∧
-      OrderSat83.OrderSaturated (sat M) Sm.Wo.α
+      OrderSat83.OrderSaturated (sat M) Sm.Wo.α ∧
+      (∀ y, Language.Structure.RelMap markRel ![y] ↔ ∃ k, y = occ (Sm.M.b k)) ∧
+      ∃ (AR : ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) (ix : AR.index → M),
+        Function.Injective ix ∧ ∀ i v y,
+          Language.Structure.funMap (retFn v) ![ix i, occ ⟨v, y⟩] =
+            occ ⟨v, Sm.M.incl.onVertex v ((AR.retr i).onVertex v y)⟩
 
 /-- **Homogeneous finite hulls** (3360): "The finite-arity extraction used in Theorem 2.6 chooses
 compatible colors at all finite arities while retaining arbitrarily large homogeneous samples."
@@ -265,6 +288,57 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     ∃ σ : DD.idx (Y I hI) ≃ DD.idx (Y J hJ), ∀ i, DD.lab _ (σ i) = DD.lab _ i ∧
       (⟨(DD.dat _ i).1, eY J hJ _ ((F.onOrder f).onVertex (Sum.inr _)
         ((eY I hI _).symm (DD.dat _ i).2))⟩ : Occurrence K S _) = DD.dat _ (σ i)
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 8 night, step 1; not of the paper): the retractions as
+  expansion data (3348 "an evaluation function for a family r_i: Y → X from Corollary 6.16";
+  3376 "The positions representing r_i(u) in J_H, for the λ distinguished retraction indices"):
+  `ret I hI i` evaluates the expansion's `retFn` at the `i`-th distinguished retraction index -/
+  ret : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), I → ∀ v,
+    ((W.asSystem (hT.1 hI) (Y I hI)).obj v).carrier → ((W.asSystem (hT.1 hI) (X I hI)).obj v).carrier
+  hretEval : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) i v y,
+    (⟨v, (incl I hI).onVertex v (ret I hI i v y)⟩ : Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))) =
+      @Language.Structure.funMap SL.L _ (lstr I hI) 2 (SL.retFn v) ![seq I hI i SL.retSlot, ⟨v, y⟩]
+  /-- the mark as expansion data (3346 "... the inclusions, and the mark") -/
+  hmarkRel : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) y,
+    @Language.Structure.RelMap SL.L _ (lstr I hI) 1 SL.markRel ![y] ↔ y ∈ Set.range (b I hI)
+  /-- the mark is named by closed terms: it lies in the value on every nonempty finite suborder -/
+  markSupp : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) k
+      (s : Finset I), s.Nonempty →
+    InSupp83 F I s (Sum.inr (b I hI k).1) ((eY I hI _).symm (b I hI k).2)
+  /-- finitary terms (3387 "Every term has finite arity"): every element of `Y_H` has finite
+  horizontal support -/
+  finitary : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T)
+      (y : Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))),
+    ∃ s : Finset I, InSupp83 F I s (Sum.inr y.1) ((eY I hI y.1).symm y.2)
+  /-- 3376 "The positions representing r_i(u) in J_H ... require only the additional index i" -/
+  retSupp : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) i v y
+      (s : Finset I), InSupp83 F I s (Sum.inr v) ((eY I hI v).symm y) →
+    InSupp83 F I (insert i s) (Sum.inl v) ((eX I hI v).symm (ret I hI i v y))
+  /-- horizontal supports of the chart positions of `J_H`, `W_H`, `Z_H` -/
+  suppJ : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    (JH I hI).α → Finset I
+  suppW : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    (WH I hI).α → Finset I
+  suppZ : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    (ZH I hI).α → Finset I
+  /-- representation equalities for horizontal supports (3364 "The evaluation and representation
+  functions give both directions of generation"; 3366 "Representation equalities concern fixed
+  finite tuples of terms"; 3374 "Coordinate functions and representations preserve finite support.
+  Thus the positions representing u in J_H + W_H use a fixed finite number of indices per
+  position"): an element supported in `s` is generated by chart positions supported in `s` -/
+  repX : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v x
+      (s : Finset I), InSupp83 F I s (Sum.inl v) ((eX I hI v).symm x) →
+    ∃ Q : Finset (JH I hI).α, (∀ z ∈ Q, suppJ I hI z ⊆ s) ∧
+      InSupp83 W.template (JH I hI).α Q v ((genX I hI v).symm x)
+  repY : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v y
+      (s : Finset I), InSupp83 F I s (Sum.inr v) ((eY I hI v).symm y) →
+    ∃ Q : Finset (ZH I hI).α, (∀ z ∈ Q, suppZ I hI z ⊆ s) ∧
+      InSupp83 W.template (ZH I hI).α Q v ((genY I hI v).symm y)
+  repL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v y
+      (s : Finset I), InSupp83 F I s (Sum.inr v) ((eY I hI v).symm y) →
+    ∃ Q : Finset ((JH I hI).α ⊕ₗ (WH I hI).α),
+      (∀ z ∈ Q, Sum.elim (suppJ I hI) (suppW I hI) (ofLex z) ⊆ s) ∧
+      InSupp83 W.template ((JH I hI).α ⊕ₗ (WH I hI).α) Q v
+        ((genL I hI v).symm ((toLH I hI).onVertex v y))
 
 namespace Template83G
 
