@@ -4514,3 +4514,6 @@ interpretation: `Y_I` is taken as `N.pres Z_I` itself (3364 "Y_H ≃ F(Z_H)"; an
 
 ### infra_83_chart_order_general proved (Dec 9)
 From `SL.expands`: the chart sorts are the ranges of the injective chart maps cJ, cZ, cL with `chartLt` matching the orders of J, Z, J + W (3346 "Expand a sample by sorts for the orders and charts"); the relation is pulled back along the chart map (`sto_of_chart`). No new hypotheses.
+
+### infra_83_colMap_functor proved (Dec 9)
+On generators `ι_s x` (`OCol83.iota_surj`, `colMap_iota`): the image index sets agree (`Finset.map` of the identity; `imageIndex_trans`) and order embeddings between finite ordinals of equal size are equal (`StrictMono.eq_id`), so `iota_cast83` identifies both sides; composition by `hcomp`. Model-independent, about the shared `OCol83`.
