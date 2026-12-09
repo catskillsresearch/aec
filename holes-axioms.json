@@ -377,6 +377,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "general_lemma_7_2_mixed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "general_lemma_7_6": [
    "propext",
    "Classical.choice",
@@ -6176,6 +6181,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_joint_C": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_joint_T": [
    "propext",
    "sorryAx",
@@ -6188,8 +6199,26 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_joint_U": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_joint_diag": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_joint_params": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_joint_restrict": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7310,7 +7339,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T19:32:34Z",
+ "generated": "2026-12-09T19:51:55Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7386,6 +7415,7 @@
   "general_lemma_7_11": "theorem",
   "general_lemma_7_12": "theorem",
   "general_lemma_7_2": "theorem",
+  "general_lemma_7_2_mixed": "theorem",
   "general_lemma_7_6": "theorem",
   "general_levelClosure": "theorem",
   "general_proposition_6_12_scheme": "theorem",
@@ -8529,9 +8559,13 @@
   "infra_84_embed_general": "theorem",
   "infra_84_generator_transfer_iff": "theorem",
   "infra_84_iso_over_A": "theorem",
+  "infra_84_joint_C": "theorem",
   "infra_84_joint_T": "theorem",
   "infra_84_joint_Tprime": "theorem",
+  "infra_84_joint_U": "theorem",
   "infra_84_joint_diag": "theorem",
+  "infra_84_joint_params": "theorem",
+  "infra_84_joint_restrict": "theorem",
   "infra_84_joint_tests_single": "theorem",
   "infra_84_layout_agree_presented": "theorem",
   "infra_84_layout_agree_single": "theorem",

@@ -232,6 +232,7 @@ public import AEC.Section7.GeneralPlacedTesting
 public import AEC.Section7.GeneralCompactPlacement
 public import AEC.Section6.General615
 public import AEC.Section7.GeneralPackage
+public import AEC.Section7.general_lemma_7_2_mixed
 public import AEC.Section7.GeneralTheorem79Scheme
 public import AEC.Section7.GeneralTheorem713Scheme
 public import AEC.Section7.GeneralPresentationF
@@ -545,6 +546,10 @@ public import AEC.Section8.infra_84_built_embed
 public import AEC.Section8.infra_84_built_marg
 public import AEC.Section8.infra_84_built
 public import AEC.Section8.infra_84_iso_over_A
+public import AEC.Section8.infra_84_joint_U
+public import AEC.Section8.infra_84_joint_C
+public import AEC.Section8.infra_84_joint_restrict
+public import AEC.Section8.infra_84_joint_params
 public import AEC.Section8.infra_84_joint_T
 public import AEC.Section8.infra_84_joint_Tprime
 public import AEC.Section8.infra_84_align_common

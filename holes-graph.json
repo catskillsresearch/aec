@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-09T19:32:34Z",
+ "updated": "2026-12-09T19:51:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 1636,
+ "sorryCount": 49,
+ "doneCount": 1637,
  "counts": {
   "open": 32,
-  "blocked": 29,
+  "blocked": 33,
   "provisional": 103,
-  "done": 1636,
+  "done": 1637,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "provisional": 31,
-  "done": 168,
+  "done": 169,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 32,
-  "blocked": 29,
+  "blocked": 33,
   "provisional": 72,
   "done": 1468,
   "idk": 0
@@ -44,14 +44,29 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_built_embed",
-   "from": "blocked",
-   "to": "open"
+   "id": "infra_84_joint_T",
+   "from": "open",
+   "to": "blocked"
   },
   {
-   "id": "infra_84_strip_iso",
+   "id": "infra_84_joint_Tprime",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "general_lemma_7_2_mixed",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_84_joint_restrict",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_joint_params",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -3553,6 +3568,36 @@
     }
    },
    "column": 1
+  },
+  {
+   "id": "general_lemma_7_2_mixed",
+   "label": "7.2 mixed levels",
+   "section": 7,
+   "file": "AEC/Section7/general_lemma_7_2_mixed.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "The second assertion of Lemma 7.2 when A sits at a smaller level than B.",
+   "path": "main",
+   "kind": "goal",
+   "paperGoal": true,
+   "paper": "7.2 mixed levels",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_72s_mixed_isolated",
+    "infra_72s_tied_of_isolated_mixed"
+   ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 7
   },
   {
    "id": "general_lemma_7_6",
@@ -47079,7 +47124,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_84_built_V",
@@ -47136,7 +47181,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_84_built_marg",
@@ -47439,13 +47484,43 @@
    "column": 1
   },
   {
+   "id": "infra_84_joint_C",
+   "label": "8.4 mixed free lift in T",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_C.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Inside T, tp(b, u/C) is the mixed free lift of tp(b, u/A).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 mixed free lift in T",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_7_2_mixed"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_joint_T",
    "label": "8.4 joint type in T",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_T.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Lemma 7.2: the joint type in T equals the type in layout (8).",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_params. Lemma 7.2: the joint type in T equals the type in layout (8).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47454,11 +47529,14 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_joint_params"
+   ],
    "declKind": "theorem",
    "deps": [
     "infra_84_built_marg",
     "infra_84_iso_over_A",
+    "infra_84_joint_params",
     "infra_84_lift_mu"
    ],
    "idk": false,
@@ -47468,16 +47546,16 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_84_joint_Tprime",
    "label": "8.4 joint type in T'",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_Tprime.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "The same joint type in T' through U ≃ U'.",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_params. The same joint type in T' through U ≃ U'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47486,12 +47564,45 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_joint_params"
+   ],
    "declKind": "theorem",
    "deps": [
     "infra_84_built_marg",
     "infra_84_iso_over_A",
+    "infra_84_joint_params",
     "infra_84_lift_mu"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 4
+  },
+  {
+   "id": "infra_84_joint_U",
+   "label": "8.4 free lift in the layout",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_U.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Inside U_H', tp(b, u/A_H') is the free lift of tp(b, u/A).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 free lift in the layout",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_7_2"
    ],
    "idk": false,
    "axioms": [
@@ -47531,6 +47642,72 @@
    "idk": false,
    "axioms": [
     "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_84_joint_params",
+   "label": "8.4 joint with parameters",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_params.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_U, infra_84_joint_restrict. Equal types over A_H' give equal joints with a tuple of A_H'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 joint with parameters",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_84_joint_U",
+    "infra_84_joint_restrict"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_joint_U",
+    "infra_84_joint_restrict"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_84_joint_restrict",
+   "label": "8.4 restrict the free lift",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_restrict.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_C. The mixed free lift over C restricts along A_H' to C.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 restrict the free lift",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_84_joint_C"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_joint_C"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -48921,7 +49098,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_84_strip_extension",
@@ -49603,7 +49780,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50451,7 +50628,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_9_1_above",
@@ -50491,7 +50668,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_9_1_assemble",
@@ -50801,7 +50978,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_9_2_assemble",
@@ -51367,7 +51544,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69376,6 +69553,51 @@
    "kind": "hard"
   },
   {
+   "from": "infra_72s_tied_of_isolated_mixed",
+   "to": "general_lemma_7_2_mixed",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_72s_mixed_isolated",
+   "to": "general_lemma_7_2_mixed",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_2",
+   "to": "infra_84_joint_U",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_2_mixed",
+   "to": "infra_84_joint_C",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_C",
+   "to": "infra_84_joint_restrict",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_restrict",
+   "to": "infra_84_joint_params",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_U",
+   "to": "infra_84_joint_params",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_params",
+   "to": "infra_84_joint_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_params",
+   "to": "infra_84_joint_Tprime",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69518,7 +69740,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_built_embed",
+  "infra_84_joint_C",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

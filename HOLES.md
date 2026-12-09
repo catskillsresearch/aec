@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T19:32:34Z\
-**`sorry` tokens in `AEC/`:** 43 · 32 open · 29 blocked · 0 idk · 1636 done + 103 provisional · 1800 nodes.
+**Updated:** 2026-12-09T19:51:55Z\
+**`sorry` tokens in `AEC/`:** 49 · 32 open · 33 blocked · 0 idk · 1637 done + 103 provisional · 1805 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_built_embed` | blocked | open |
-| `infra_84_strip_iso` | open | done |
+| `infra_84_joint_T` | open | blocked |
+| `infra_84_joint_Tprime` | open | blocked |
+| `general_lemma_7_2_mixed` | open | done |
+| `infra_84_joint_restrict` | open | blocked |
+| `infra_84_joint_params` | open | blocked |
 
 ## Open now
 
@@ -49,8 +52,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
-| `infra_84_joint_T` | infra | 8.4 joint type in T | `AEC/Section8/infra_84_joint_T.lean` |  |
-| `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `AEC/Section8/infra_84_joint_Tprime.lean` |  |
+| `infra_84_joint_C` | infra | 8.4 mixed free lift in T | `AEC/Section8/infra_84_joint_C.lean` |  |
+| `infra_84_joint_U` | infra | 8.4 free lift in the layout | `AEC/Section8/infra_84_joint_U.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -146,6 +149,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `general_lemma_7_11` | Lem 7.11 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_7_12` | Lem 7.12 (Path A only) | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_lemma_7_2` | general Lemma 7.2 | `AEC/Section7/GeneralPackage.lean` |  |
+| done | `general_lemma_7_2_mixed` | 7.2 mixed levels | `AEC/Section7/general_lemma_7_2_mixed.lean` |  |
 | done | `general_lemma_7_6` | general Lemma 7.6 | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_levelClosure` | general level closure | `AEC/Section7/GeneralPackage.lean` |  |
 | done | `general_presentationData_F` | G = F presentation data (Lemma 5.4) | `AEC/Section7/GeneralPresentationF.lean` |  |
@@ -538,6 +542,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
 | done | `fid_79_clauses` | fid | fid_79_clauses |  |
+| done | `general_lemma_7_2_mixed` | goal | 7.2 mixed levels |  |
 | done | `general_proposition_7_5_scheme_embed` | goal | Prop 7.5(1) (any scheme) embedding |  |
 | done | `general_proposition_7_5_scheme_product_free` | goal | Prop 7.5 (3) (scheme): product with the mark gives freeness over Y |  |
 | done | `general_proposition_7_8_scheme` | goal | Prop 7.8 (arbitrary working scheme) |  |
@@ -1569,9 +1574,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
 | done | `infra_84_iso_over_A` | infra | 8.4 isolation over A |  |
-| open | `infra_84_joint_T` | infra | 8.4 joint type in T |  |
-| open | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' |  |
+| open | `infra_84_joint_C` | infra | 8.4 mixed free lift in T |  |
+| blocked | `infra_84_joint_T` | infra | 8.4 joint type in T | `infra_84_joint_params` |
+| blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
+| open | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
 | provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
+| blocked | `infra_84_joint_params` | infra | 8.4 joint with parameters | `infra_84_joint_U`, `infra_84_joint_restrict` |
+| blocked | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift | `infra_84_joint_C` |
 | done | `infra_84_joint_tests_single` | infra | 8.4 candidate placements and small host witnesses for a bounded layout reading |  |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
 | done | `infra_84_layout_agree_single` | infra | Lemma 8.4 (P.scheme): over a layout object charted onto E(I1 +lex I2), the Lemma 7.2 extensions have lifting placements with the same full comparison |  |
