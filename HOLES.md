@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T22:11:49Z\
+**Updated:** 2026-12-09T22:35:30Z\
 **`sorry` tokens in `AEC/`:** 51 · 33 open · 34 blocked · 0 idk · 1645 done + 104 provisional · 1816 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -53,8 +53,8 @@ _None._
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
 | `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
 | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
-| `infra_freeLift_congr_src` | infra | free lift transported along the source type | `AEC/Section6/FreeExtension.lean` |  |
-| `infra_freeLift_congr_tgt` | infra | free lift transported along the target type | `AEC/Section6/FreeExtension.lean` |  |
+| `infra_freeLift_congr_src` | infra | free lift transported along the source type | `AEC/Section6/infra_freeLift_congr_src.lean` |  |
+| `infra_freeLift_push_tgt` | infra | free lift pushed along the target host | `AEC/Section6/infra_freeLift_push_tgt.lean` |  |
 
 ## Blocked (IDK)
 
@@ -515,7 +515,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78_copies_persist_at_limits` | infra | Prop 7.8: copies persist over X_i at cf > lambda limits |  |
 | done | `infra_78_tied_local_character` | infra | Tied local character + base monotonicity (Prop 6.13 tied form) |  |
 | open | `infra_freeLift_congr_src` | infra | free lift transported along the source type |  |
-| open | `infra_freeLift_congr_tgt` | infra | free lift transported along the target type |  |
+| open | `infra_freeLift_push_tgt` | infra | free lift pushed along the target host |  |
 | done | `infra_general_tail_closed_under_subclass` | infra | general_tail_closed_under strengthened to EligibleSubclass |  |
 | done | `lemma_6_1` | goal | Lem 6.1 |  |
 | done | `lemma_6_11` | goal | Lem 6.11 |  |
@@ -531,19 +531,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -961,6 +948,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1581,7 +1581,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
 | blocked | `infra_84_joint_U` | infra | 8.4 free lift in the layout | `infra_84_joint_U_marg` |
 | done | `infra_84_joint_U_ext` | infra | 8.4 layout extends the joint |  |
-| blocked | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' | `infra_freeLift_congr_src`, `infra_freeLift_congr_tgt` |
+| blocked | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' | `infra_freeLift_congr_src`, `infra_freeLift_push_tgt` |
 | provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
 | blocked | `infra_84_joint_params` | infra | 8.4 joint with parameters | `infra_84_joint_U`, `infra_84_joint_restrict` |
 | provisional | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift | `infra_84_joint_C` |

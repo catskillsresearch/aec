@@ -2418,7 +2418,7 @@ infra_countable_back_and_forth --> proposition_4_3
 infra_eligible_reclass --> infra_named_working_scheme
 infra_eligible_reclass --> proposition_5_7
 infra_freeLift_congr_src --> infra_84_joint_U_marg
-infra_freeLift_congr_tgt --> infra_84_joint_U_marg
+infra_freeLift_push_tgt --> infra_84_joint_U_marg
 infra_galois_transport_permitted --> infra_83_ba_mark_transport_general
 infra_general_tail_closed_under_subclass --> infra_72s_ret_subclass
 infra_named_working_package --> proposition_5_7

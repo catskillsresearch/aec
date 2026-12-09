@@ -5333,3 +5333,9 @@ The planned assembly is `MarkedPair.realizes`, `StationaryPrescription.along`, `
 - `infra_84_joint_U_marg` stays sorry. `infra_84_joint_C` is open.
 - Sorry count 51. Done 1645.
 - Next leaf: `infra_84_joint_C` (column 1, Section 8). aec.tex 3405 and 3412: inside `T`, the joint with the mark is the mixed free lift over `C`. `F.ready.mixed` is mixed Lemma 7.2. The extension type is the host arrow `uT` (`hsq`). `infra_85_core` was not started.
+
+### Free-lift transport restated (stubs, Dec 9)
+
+REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2710 is Theorem 6.10. aec.tex 2105: an arrow "sends every list to a D-equal list under every arrow".
+
+`infra_freeLift_congr_src` and `infra_freeLift_congr_tgt` left `FreeExtension.lean`. The target step is now `infra_freeLift_push_tgt`: a permitted arrow of the host pushes the tuple (`incl ≫ h`, entries `h.mapOcc`), and `diagram_preserved` needs `#idx` and the named sequence's `τ` below both levels of that arrow. The source step keeps the Galois move and adds `IsWorkingPackage`, `General.AmalgamationAt` at the host level, `#p.idx < μ`, and `I.τ < μ`, with both hosts at level `μ`. `infra_84_joint_U_marg` takes `hpack`, the ready predicate, amalgamation at `M.μ`, `#b < μ`, and `ℵ₀ < μ`. Those are the ready-level data of `lemma_8_4`.

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:11:49Z",
+ "updated": "2026-12-09T22:35:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 51,
  "doneCount": 1645,
@@ -47752,12 +47752,12 @@
    "holes": [],
    "blockers": [
     "infra_freeLift_congr_src",
-    "infra_freeLift_congr_tgt"
+    "infra_freeLift_push_tgt"
    ],
    "declKind": "theorem",
    "deps": [
     "infra_freeLift_congr_src",
-    "infra_freeLift_congr_tgt"
+    "infra_freeLift_push_tgt"
    ],
    "idk": false,
    "axioms": [
@@ -52813,10 +52813,10 @@
    "id": "infra_freeLift_congr_src",
    "label": "free lift transported along the source type",
    "section": 6,
-   "file": "AEC/Section6/FreeExtension.lean",
+   "file": "AEC/Section6/infra_freeLift_congr_src.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Internal: IsFreeLift moves across SameGaloisType of the source tuple. Not a paper statement.",
+   "detail": "Internal: IsFreeLift moves across SameGaloisType of the source, using amalgamation and a host-level bound on the sequence. Not a paper statement.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -52838,17 +52838,17 @@
    "column": 1
   },
   {
-   "id": "infra_freeLift_congr_tgt",
-   "label": "free lift transported along the target type",
+   "id": "infra_freeLift_push_tgt",
+   "label": "free lift pushed along the target host",
    "section": 6,
-   "file": "AEC/Section6/FreeExtension.lean",
+   "file": "AEC/Section6/infra_freeLift_push_tgt.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Internal: IsFreeLift moves across SameGaloisType of the target tuple. Not a paper statement.",
+   "detail": "Internal: push IsFreeLift along a permitted arrow of the target host. Not a paper statement.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "free lift transported along the target type",
+   "paper": "free lift pushed along the target host",
    "sectionTitle": "Section 6",
    "verified": false,
    "sorryCount": 1,
@@ -69986,7 +69986,7 @@
    "kind": "hard"
   },
   {
-   "from": "infra_freeLift_congr_tgt",
+   "from": "infra_freeLift_push_tgt",
    "to": "infra_84_joint_U_marg",
    "kind": "hard"
   },
@@ -70147,7 +70147,7 @@
   "infra_9_7_above",
   "infra_9_8_above",
   "infra_freeLift_congr_src",
-  "infra_freeLift_congr_tgt"
+  "infra_freeLift_push_tgt"
  ],
  "columnCount": 12
 }

@@ -117,6 +117,8 @@ public import AEC.Section6.ApproximateRetraction
 public import AEC.Section6.infra_615s_level_iso
 public import AEC.Section6.ApproximationSequence
 public import AEC.Section6.FreeExtension
+public import AEC.Section6.infra_freeLift_congr_src
+public import AEC.Section6.infra_freeLift_push_tgt
 public import AEC.Section6.LargerLevelRealization
 public import AEC.Section6.MajorityValue
 public import AEC.Section6.LayoutTesting
