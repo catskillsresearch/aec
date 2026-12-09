@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T23:00:48Z",
+ "updated": "2026-12-09T23:02:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 50,
- "doneCount": 1646,
+ "sorryCount": 49,
+ "doneCount": 1647,
  "counts": {
   "open": 32,
-  "blocked": 34,
+  "blocked": 33,
   "provisional": 104,
-  "done": 1646,
+  "done": 1647,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 32,
-  "blocked": 34,
+  "blocked": 33,
   "provisional": 73,
-  "done": 1477,
+  "done": 1478,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,18 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_84_joint_U_marg",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_freeLift_push_tgt",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -47183,7 +47194,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_84_built_V",
@@ -47240,7 +47251,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_built_marg",
@@ -47573,7 +47584,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_C_marg",
@@ -47635,7 +47646,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_84_joint_Tprime",
@@ -47670,7 +47681,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_84_joint_U",
@@ -47705,7 +47716,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_U_ext",
@@ -47739,7 +47750,7 @@
    "label": "8.4 free marginal over A_H'",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_U_marg.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "REPAIR OF STUB DECOMPOSITION: the b-marginal over A_H' is the free lift of b/A",
    "path": "main",
@@ -47750,9 +47761,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_freeLift_push_tgt"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_freeLift_congr_src",
@@ -47765,7 +47774,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_joint_diag",
@@ -47833,7 +47842,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_joint_restrict",
@@ -49285,7 +49294,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_84_strip_extension",
@@ -49999,7 +50008,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50847,7 +50856,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_1_above",
@@ -50887,7 +50896,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_1_assemble",
@@ -51197,7 +51206,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_9_2_assemble",
@@ -51763,7 +51772,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52840,7 +52849,7 @@
    "label": "free lift pushed along the target host",
    "section": 6,
    "file": "AEC/Section6/infra_freeLift_push_tgt.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Internal: push IsFreeLift along a permitted arrow of the target host. Not a paper statement.",
    "path": "main",
@@ -52849,14 +52858,13 @@
    "paper": "free lift pushed along the target host",
    "sectionTitle": "Section 6",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -70141,10 +70149,10 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
+  "infra_84_joint_U_marg",
   "infra_9_6_above",
   "infra_9_7_above",
-  "infra_9_8_above",
-  "infra_freeLift_push_tgt"
+  "infra_9_8_above"
  ],
  "columnCount": 12
 }

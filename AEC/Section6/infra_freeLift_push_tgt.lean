@@ -3,6 +3,7 @@ module
 public import AEC.Section6.FreeExtension
 public import AEC.Section5.NamedWorkingScheme
 public import AEC.Section7.GeneralIsolation
+public import AEC.Section7.infra_79s_galois_trans
 
 /-!
 - result: Theorem 6.10, internal lemma
@@ -58,7 +59,56 @@ theorem infra_freeLift_push_tgt {K : AbstractElementaryClass.{u}} {S : SystemSha
       (⟨ρ, hρ, H', SystemArrow.comp q.incl g, W.comp q.incl g q.incl_arrow hg, q.idx,
           fun i => g.mapOcc (q.val i)⟩ : TupleOver K S W hν B)
       f hf e := by
-  sorry
+  classical
+  let qR := q.restrict f hf
+  let qPush : TupleOver K S W hν B :=
+    ⟨ρ, hρ, H', SystemArrow.comp q.incl g, W.comp q.incl g q.incl_arrow hg, q.idx,
+      fun i => g.mapOcc (q.val i)⟩
+  let qPR := qPush.restrict f hf
+  have hMove : SameGaloisType qR qPR (Equiv.refl q.idx) (Equiv.refl q.idx) := by
+    dsimp only [qR, qPR]
+    refine ⟨ρ, hρ, H', g, SystemArrow.refl (W.asSystem hρ H'), hg,
+      W.structural_iso _ _ _ (W.isStructIso_refl _), ?_, ?_⟩
+    · intro v
+      dsimp only [TupleOver.restrict, SystemArrow.comp, SystemArrow.refl, qPush]
+      have hr := Language.Embedding.refl_comp
+        (((g.onVertex v).comp (q.incl.onVertex v)).comp (f.onVertex v))
+      refine Eq.trans hr.symm ?_
+      exact (Language.Embedding.comp_assoc (f.onVertex v) (q.incl.onVertex v) (g.onVertex v)).symm
+    · intro i
+      simp only [Equiv.refl_symm, SystemArrow.refl, SystemArrow.mapOcc, TupleOver.restrict]
+      exact Sigma.ext rfl (heq_of_eq (Language.Embedding.refl_apply _).symm)
+  have hhost : qR.ν = q.ν := rfl
+  have hpush : qPR.ν ≤ q.ν := le_of_eq hlevel
+  have hGal' := infra_79s_trans_at (W := W) hW hap hhost hpq hpush hGal hMove
+  refine ⟨hGal', I, ?_⟩
+  intro ι Z hι
+  obtain ⟨Z0, xs, hxs⟩ := hmaj Z hι
+  refine ⟨Z0, fun t => g.mapOcc (xs t), ?_⟩
+  unfold IsMajorityValue at hxs ⊢
+  have hjointν : #(p.idx ⊕ ι) < q.ν := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt (W.eligible_infinite _ q.hν) hidxν (hι.trans_lt hτν)
+  have hjointρ : #(p.idx ⊕ ι) < ρ := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt (W.eligible_infinite _ hρ) hidxρ (hι.trans_lt hτρ)
+  have hpres := W.diagram_preserved q.host H' g hg xs hjointν hjointρ
+  have hlist : (fun t => ⟨(xs t).1, g.onVertex (xs t).1 (xs t).2⟩) =
+      fun t => g.mapOcc (xs t) := by
+    funext t
+    simp [SystemArrow.mapOcc]
+  rw [hlist] at hpres
+  refine le_trans ?_ hxs
+  refine Cardinal.mk_le_of_injective
+    (f := fun s : {i : I.κIndex // ¬ W.DiagramEq (X := A) (Y := H')
+        (seqJoint (I.family i) Z0) (fun t => g.mapOcc (xs t))} =>
+      ⟨s.1, fun hgood => s.2 (W.diagram_trans A q.host H'
+        (seqJoint (I.family s.1) Z0) xs (fun t => g.mapOcc (xs t)) hgood hpres)⟩)
+    ?_
+  intro s₁ s₂ hs
+  apply Subtype.ext
+  have hval := congrArg Subtype.val hs
+  exact hval
 
 end
 end AEC

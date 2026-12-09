@@ -5366,3 +5366,6 @@ The Galois conjunct is `SameGaloisType p (qPush.restrict f) e (Equiv.refl _)`. A
 REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2643: "At sufficiently closed levels, C has amalgamation."
 
 Read-only check of `layU`. `Infra84Built.UH` is a `W.Object F.M.μ F.M.hμ`, and `layU` is a `SystemArrow` from `W.asSystem F.M.hμ F.M.Y` to `W.asSystem F.M.hμ UH`. Both ends are at level `F.M.μ`. `Infra84Frame.hM` says `M.μ = ν`. The arrow is same-level, so `General.AmalgamationAt` at `q.hν` is the right hypothesis, not a mixed amalgamation. `infra_84_joint_U_marg` already takes that hypothesis at `F.M.hμ` and passes it to the push. The push also records `ρ = q.ν` and `p.ν ≤ q.ν`, which `infra_79s_trans_at` uses at that level.
+
+### infra_freeLift_push_tgt proved (Dec 9)
+The witness `(g, refl)` shows `q.restrict f` and the pushed tuple, read back over `A`, have the same Galois type. The inclusion is `f ≫ q.incl ≫ g` by `Language.Embedding.comp_assoc`. `infra_79s_trans_at` at `q.ν`, using `hap`, attaches the free lift's witness `p ~ q.restrict f`. Each majority list is pushed by `diagram_preserved`; the joint `p.idx ⊕ ι` is shorter than both levels because `#p.idx` and `I.τ` are. Axioms `propext`, `Classical.choice`, `Quot.sound`.
