@@ -4872,7 +4872,15 @@ No existing lemma turns `InSupp83` on `Sum.inl` into `InSupp83` on `Sum.inr` alo
 English (aec.tex 3376, 3383): the inclusion `X_H → Y_H` is the specified edge of the presentation (`hpres`), and `onOrder` commutes with that edge. A supported element of `F(J)` therefore stays supported, on the same finite suborder, after the inclusion into `F(Z)`. The round-trip is `Language.Equiv.apply_symm_apply`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
 ### infra_83_bm_img_sample_general proved (Dec 9)
-English (aec.tex 3376, 3383): `hretEval` says the `Y_H` occurrence of `r_i(y)` is `retFn` at the inserted index `i` applied to a term for `y`. Relabeling that term from `s` to `insert i s` does not change its value. In the sample, the new variable is `E.ix (jdx i)` by `hjdx`, the lifted term is `E.occ ⟨y.1, ys⟩` by `hys`, and `ExpWit83.retEval` is the actual retraction. Axioms `propext`, `Classical.choice`, `Quot.sound`. `infra_83_bm_img_general` is then sorry-free.
+English (aec.tex 3376, 3383): `hretEval` says the `Y_H` occurrence of `r_i(y)` is `retFn` at the inserted index `i` applied to a term for `y`. Relabeling that term from `s` to `insert i s` does not change its value. In the sample, the new variable is `E.ix (jdx i)` by `hjdx`, the lifted term is `E.occ ⟨y.1, ys⟩` by `hys`, and `ExpWit83.retEval` is the actual retraction. Axioms `propext`, `Classical.choice`, `Quot.sound`. `infra_83_bm_img_general` is sorry-free (same three axioms). `infra_83_ba_match_general` was blocked only on this image lemma, so it is done.
+
+### Handoff (Dec 9, after 01ee1b72)
+- `76c4aa12`: pre-split `infra_83_bm_img_general`. No existing `InSupp83` lemma carries support along `incl`, so `infra_83_insupp_incl_general` is that fact and `infra_83_bm_img_sample_general` is the `retFn` / `retEval` identity. The parent is proved from them, `retSupp`, `infra_83_bm_elem_general`, `hcomm`, and `Language.Embedding` injectivity of `toL` and `M.incl`. Statement unchanged. No third stub.
+- `3e331a4e`: inclusion-support proved from `hpres` and `onOrder.comm`. Round-trip `Language.Equiv.apply_symm_apply`. Axioms the standard three.
+- `01ee1b72`: sample retraction proved. Axioms the standard three. `infra_83_bm_img_general` and `infra_83_ba_match_general` are sorry-free and done.
+- Sorry count 40. Done 1604. Board check 0 problems.
+- Quotes: aec.tex 3383 "The images of u_* under the λ selected actual retractions belong to the embedded X_H, because their representing positions were included in the partial matching"; aec.tex 3376 "The positions representing r_i(u) in J_H ... require only the additional index i."
+- Next leaf: `infra_83_ba_mark_general` (now column 1; aec.tex 3379 "The mixed stationary prescription first shows that the mark in Y_H realizes p_{X_H}"). It produces `realEq : bIdx ≃ assign.idx` and `SameGaloisType` of the mark tuple with `P.assign`.
 
 ### Handoff (Dec 9, after 642ab767)
 - `c0069dba`: pre-split `infra_83_bm_elem_rep_image_general` into `infra_83_bm_elem_rep_label_general` and `infra_83_bm_elem_rep_coord_general`. The coordinate equality is stated after `u.label = t'.label`, with `Fin.cast` along `hlab.symm`, so `SupportTerm.ext_of_label_eq` applies. Statement of the image lemma unchanged. Edges into it.
