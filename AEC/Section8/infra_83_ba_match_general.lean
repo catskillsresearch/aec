@@ -60,7 +60,7 @@ theorem infra_83_ba_match_general {K : AbstractElementaryClass.{u}}
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
-    (hLS : D.VertexLS)
+    (hLS : D.VertexLS) (hSL : DDFixedAt DD SL.pres SL.ft)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T) (q : ℕ)
     (cIdx : Type u) (c : cIdx → Occurrence K S (W.asSystem (D.hT.1 hI) (D.Y I hI)))
     (hc : #cIdx < #I) (hq : ∀ k, D.HorizSupport I hI q (c k)) :
@@ -93,7 +93,7 @@ theorem infra_83_ba_match_general {K : AbstractElementaryClass.{u}}
   obtain ⟨E⟩ := ExpWit83.ofExpands (SL.expands B.M B.adm)
   obtain ⟨φJ, φW, hm⟩ := infra_83_bm_charts_general D I hI N (by omega) _ B E hJ hW
   obtain ⟨toA, htoA, G, hG, -, hGdef, hcomm⟩ :=
-    infra_83_bm_toA_general W hpack harr hord D hLS I hI E φJ φW
+    infra_83_bm_toA_general W hpack harr hord D hLS hSL I hI E φJ φW
   obtain ⟨jdx, hjinj, hjdx⟩ := infra_83_bm_ret_general D.toEvalCol83G I hI N _ B E (by omega)
   obtain ⟨σ, hσ⟩ := infra_83_bm_mark_general D I hI N _ B E (by omega)
   have hcs : ∀ k, ∃ s : Finset I, s.Nonempty ∧ s.card ≤ q ∧

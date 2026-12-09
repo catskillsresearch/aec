@@ -75,7 +75,7 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
   obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR6 SL Hc hSL
   have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig _ hR6 D
   have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR6 D
-    hLS (H5.mono fun _ h => (hE6.1 h).2)
+    hLS hSL (H5.mono fun _ h => (hE6.1 h).2)
   have hAD := infra_83_remove_arity_general W P hpack harr hiso hTA hord hElig _ hR6 D hLS hBA hRA
   exact ⟨D.F, D.T, D.hT, fun _ h => (hE6.1 (D.hTR h)).1, _, _, _, D.values hLS hBA hAD⟩
 

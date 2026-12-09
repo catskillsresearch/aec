@@ -40,12 +40,13 @@ theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
-    (hLS : D.VertexLS) (hmatch : MatchedIsolation83 W R) : D.BoundedArity hLS := by
+    (hLS : D.VertexLS) (hSL : DDFixedAt DD SL.pres SL.ft)
+    (hmatch : MatchedIsolation83 W R) : D.BoundedArity hLS := by
   intro I _ _ _ hI
   refine ⟨infra_83_ba_mark_general W P hpack harr hiso hTA hord hElig R hR D hLS I hI,
     fun q cIdx c hc hq => ?_⟩
   obtain ⟨l, hl, hlR, hIl, A, U, toA, htoA, incl, hincl, ι, r, hr, hι, halm, dU, hd, himg, hExt,
-    hIso⟩ := infra_83_ba_match_general W P hpack harr hiso hTA hord hElig R hR D hLS I hI q cIdx c
+    hIso⟩ := infra_83_ba_match_general W P hpack harr hiso hTA hord hElig R hR D hLS hSL I hI q cIdx c
       hc hq
   exact hmatch #I l (D.hT.1 hI) hl (D.hTR hI) hlR hIl A U (D.X I hI) (D.Y I hI) toA htoA incl hincl
     (D.incl I hI) (hLS.1 I hI).1 r hr hι halm _ dU hd himg hExt hIso

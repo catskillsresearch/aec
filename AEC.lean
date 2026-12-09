@@ -536,6 +536,10 @@ public import AEC.Section8.infra_83_bm_ret_general
 public import AEC.Section8.infra_83_bm_chart_dom_general
 public import AEC.Section8.infra_83_bm_chart_mono_general
 public import AEC.Section8.infra_83_bm_charts_general
+public import AEC.Section8.infra_83_bm_tr_arrow_general
+public import AEC.Section8.infra_83_bm_tr_strong_general
+public import AEC.Section8.infra_83_bm_tr_dd_general
+public import AEC.Section8.infra_83_bm_tr_comm_general
 public import AEC.Section8.infra_83_bm_toA_general
 public import AEC.Section8.infra_83_bm_elem_general
 public import AEC.Section8.infra_83_bm_img_general

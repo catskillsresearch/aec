@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T11:46:00Z",
+ "updated": "2026-12-09T11:59:41Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
+ "sorryCount": 46,
  "doneCount": 1640,
  "counts": {
-  "open": 34,
-  "blocked": 29,
+  "open": 37,
+  "blocked": 30,
   "provisional": 105,
   "done": 1640,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
-  "blocked": 29,
+  "open": 37,
+  "blocked": 30,
   "provisional": 73,
   "done": 1473,
   "idk": 0
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_chart_mono_general",
+   "id": "infra_83_bm_toA_general",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_bm_charts_general",
-   "from": "blocked",
-   "to": "done"
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -37898,7 +37893,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_83_ba_match_general",
@@ -37937,7 +37932,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_83_bm_chart_dom_general",
@@ -38045,7 +38040,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_bm_img_general",
@@ -38072,7 +38067,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_bm_mark_general",
@@ -38157,13 +38152,131 @@
    "label": "Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_toA_general.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'; 3368",
+   "detail": "TRANSITIVE-BLOCKED on infra_83_bm_tr_arrow_general, infra_83_bm_tr_comm_general, infra_83_bm_tr_dd_general, infra_83_bm_tr_strong_general. aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'; 3368",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_bm_tr_arrow_general",
+    "infra_83_bm_tr_comm_general",
+    "infra_83_bm_tr_dd_general",
+    "infra_83_bm_tr_strong_general"
+   ],
+   "blockers": [
+    "infra_83_bm_tr_arrow_general",
+    "infra_83_bm_tr_comm_general",
+    "infra_83_bm_tr_dd_general",
+    "infra_83_bm_tr_strong_general"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 2
+  },
+  {
+   "id": "infra_83_bm_tr_arrow_general",
+   "label": "Lemma 8.3 (scheme): the host-order arrow induced by a chart embedding",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_tr_arrow_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'; aec.tex 2103 'Substitution of positions along an order embedding induces an arrow'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the host-order arrow induced by a chart embedding",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_tr_comm_general",
+   "label": "Lemma 8.3 (scheme): the host-order arrows commute with the inclusions",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_tr_comm_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3382 'The host-order embedding identifies u with u_* and embeds X_H into X'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the host-order arrows commute with the inclusions",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_tr_dd_general",
+   "label": "Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_tr_dd_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2103 'Fixed distinguished data are included in this request'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_bm_tr_strong_general",
+   "label": "Lemma 8.3 (scheme): the host-order arrow is componentwise strong",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_tr_strong_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3368-3370 'Since arrows of C are componentwise, these are underlying arrows'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the host-order arrow is componentwise strong",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
@@ -47369,7 +47482,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_83_values_realize_down",
@@ -47905,7 +48018,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -49676,7 +49789,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50527,7 +50640,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_1_above",
@@ -50567,7 +50680,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_1_assemble",
@@ -50877,7 +50990,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 5
   },
   {
    "id": "infra_9_2_assemble",
@@ -51443,7 +51556,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69289,6 +69402,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_bm_tr_arrow_general",
+   "to": "infra_83_bm_toA_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_tr_strong_general",
+   "to": "infra_83_bm_toA_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_tr_dd_general",
+   "to": "infra_83_bm_toA_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_tr_comm_general",
+   "to": "infra_83_bm_toA_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69431,9 +69564,10 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_elem_general",
-  "infra_83_bm_img_general",
-  "infra_83_bm_toA_general",
+  "infra_83_bm_tr_arrow_general",
+  "infra_83_bm_tr_comm_general",
+  "infra_83_bm_tr_dd_general",
+  "infra_83_bm_tr_strong_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
