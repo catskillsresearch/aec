@@ -6126,7 +6126,6 @@
   ],
   "infra_84_built_strip": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7297,7 +7296,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T18:46:45Z",
+ "generated": "2026-12-09T18:49:29Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

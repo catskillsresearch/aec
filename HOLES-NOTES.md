@@ -5080,6 +5080,9 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2643: "At sufficiently 
 ### infra_84_built_marg proved (Dec 9)
 `b/C` is `P.assign C`. Restricting along `A_{H'} → C` and using `P.TiedAlongGeneral` puts both the prescribed type of `A_{H'}` and the restricted mark over `A_{H'}`. `infra_79s_trans_at` composes them at level `μ`, where amalgamation is assumed. The `T'` reading is the same with `b'` through `U ≃ U'`. The reindex of the mark's coordinates uses `Equiv.symm_trans_apply` and `Equiv.symm_apply_apply`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
+### infra_84_built_strip proved (Dec 9)
+Lemma 8.3 presents `(A, U, b)` as the value on a well-order `I` of size `ν`. `stripAppend_card` keeps `I` followed by the universal strip at size `ν`, and that order is well-founded, so the order-embedding clause of Lemma 8.3 supplies the marked arrow `F^b(H) → F^b(H')`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
 ### Handoff (Dec 9, after e60924ef)
 - `a614f526`: split of `infra_84_layout_type_general`. The comparisons are stated on a tail where Lemma 8.3 holds (aec.tex 3399, 3407). Only the assembly states all four conjuncts.
 - `4917f87b`: `infra_84_iso_over_A` proved from `MarkedPair.dominated`. Axioms the standard three.
