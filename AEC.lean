@@ -512,6 +512,7 @@ public import AEC.Section8.infra_83_eval_dd_incl_general
 public import AEC.Section8.infra_83_eval_dd_maps_general
 public import AEC.Section8.infra_83_eval_supp_general
 public import AEC.Section8.infra_83_eval_chartlink_general
+public import AEC.Section8.Lemma83GeneralChartEls
 public import AEC.Section8.infra_83_sample_transfer_general
 public import AEC.Section8.infra_83_values_general
 public import AEC.Section8.infra_83_remove_arity_general

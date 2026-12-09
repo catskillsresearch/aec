@@ -69,9 +69,9 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
   open Charts83G in
   obtain ⟨d1, d2, d3, d4⟩ := infra_83_eval_dd_general (DD := DD) Hc A TT.N harr
   open Charts83G in
-  obtain ⟨sJ, sW, sZ, hfin, rX, rY, rL⟩ := infra_83_eval_supp_general (DD := DD) Hc A TT.N
+  obtain ⟨hfin, rX, rL⟩ := infra_83_eval_supp_general (DD := DD) Hc A TT.N
   open Charts83G in
-  obtain ⟨cJ, cW, hlink⟩ := infra_83_eval_chartlink_general (DD := DD) Hc A TT.N sJ sW
+  have hlink := infra_83_eval_chartlink_general (DD := DD) Hc A
   refine ⟨A.T, A.hT, subset_rfl,
     { toEvalCol83G := A.restrict A.T A.hT subset_rfl
       F := Charts83G.FbT Hc
@@ -109,9 +109,8 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       ddIncl := d1, ddL := d2, ddOrdX := d3, ddOrdY := d4
       ret := ret, hretEval := hrE, hmarkC := hmR, markSupp := hmS
       finitary := hfin, retSupp := hrS
-      suppJ := sJ, suppW := sW, suppZ := sZ
-      repX := rX, repY := rY, repL := rL
-      cJH := cJ, cWH := cW, chartLink := hlink }, rfl⟩
+      cJH := Charts83G.cH Hc A 0, cWH := Charts83G.cH Hc A 2, chartLink := hlink
+      repX := rX, repL := rL }, rfl⟩
 
 end
 end AEC
