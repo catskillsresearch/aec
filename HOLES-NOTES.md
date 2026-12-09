@@ -4293,3 +4293,19 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   The single-model file is left as is (rewriting it as a corollary would need a StrongSub↔Over bridge for every
   statement and removes no sorry). interpretation: the pre-chain's `top` is the host `L.host` with `listToTop = id`
   (the "common ambient"), as in the single-model proof. No size hypothesis is used (see the `wt_limit` repair).
+
+- `infra_713s_wt_free` pre-decomposed (Dec 8 evening) and assembled by well-founded induction from `infra_713s_wf_step`
+  (single-model `infra_712_free_marks_of_step`). Stubs, each mirroring a single-model piece: `infra_713s_wf_first`
+  (`claim_first`), `infra_713s_wf_limit` (`claim_limit`, via `infra_613s_local` + `infra_613s_trans`), `infra_713s_wf_sc_prod`
+  (`infra_711_succ_product`), `infra_713s_wf_succ` (`infra_711_successor_of_product`, via
+  `general_proposition_7_5_scheme_product_free` + `infra_613s_trans`), `infra_713s_wf_claim` (`claim_all`/`infra_711_at_level`),
+  `infra_713s_wf_products` (`infra_712_products`), `infra_713s_wf_step` (`infra_712_free_step_of_products`); vocabulary
+  (`selectionOver`, `jointWith`, `prodBelow`, `freeAt`, `Claim`, `markTuple`) in `infra_713s_wf_defs`, copied onto
+  `General.TiedListPreChain`.
+  interpretation: Lemma 7.11 (aec.tex 3058, "Suppose (M_i)_{i ≤ δ} is an all-dominated-increment chain ... Induct on the
+  stage") is stated on the *pre-chain* at stage `k`, and the freeness of the marks below `k` (a field of a witnessing
+  chain, line 3053) enters the successor step as the hypothesis `C.FreeAt i0`. This replaces the single-model truncation
+  `TupleList.below`/`truncate`/`free_pull` (≈170 lines) that turned the pre-chain below `i` into a full witnessing chain;
+  the paper's claim at stage `k` only uses the stages `≤ k`, so nothing is lost. `wf_products` needs no freeness: the
+  products are over `A` (3062 "its products with finite selections of previous marks are still the original ones,
+  since arrows preserve types").

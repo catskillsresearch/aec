@@ -382,6 +382,14 @@ public import AEC.Section7.infra_78s_scc_pair
 public import AEC.Section7.infra_78s_scc_copy
 public import AEC.Section7.infra_78s_sc_close
 public import AEC.Section7.infra_713s_wt_free
+public import AEC.Section7.infra_713s_wf_defs
+public import AEC.Section7.infra_713s_wf_first
+public import AEC.Section7.infra_713s_wf_limit
+public import AEC.Section7.infra_713s_wf_sc_prod
+public import AEC.Section7.infra_713s_wf_succ
+public import AEC.Section7.infra_713s_wf_claim
+public import AEC.Section7.infra_713s_wf_products
+public import AEC.Section7.infra_713s_wf_step
 public import AEC.Section7.infra_713s_wt_prechain
 public import AEC.Section7.infra_713s_wt_limit
 public import AEC.Section7.infra_713s_wt_succ
