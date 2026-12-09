@@ -47,7 +47,11 @@ theorem hfun : (∀ (I : Type u) [LinearOrder I],
       (infra_83_colMap_functor _ (hG_id Hc 1) (hG_comp Hc 1)).2 _ _ _ f g⟩⟩
 
 /-- The chosen transports. -/
-noncomputable def XY : XYTrans83G Hc := Classical.choice (infra_83_XY_transport_general Hc)
+noncomputable def XY : XYTrans83G Hc := Classical.choose (infra_83_XY_transport_general Hc)
+
+/-- The chosen transports are the term-defined ones (REPAIR OF STUB DECOMPOSITION, Dec 9). -/
+theorem XY_spec : IsXYι Hc (XY Hc).ι ∧ IsXYlam Hc (XY Hc).lam :=
+  Classical.choose_spec (infra_83_XY_transport_general Hc)
 
 /-- **The new template `F^b`.** -/
 noncomputable def FbT : TermTemplate K S.doubled := Fb Hc (XY Hc) (hfun Hc)

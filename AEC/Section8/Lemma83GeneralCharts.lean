@@ -118,7 +118,7 @@ theorem inK_slot (t : Fin 3) (k : ℕ) (a : Fin (k + 1)) :
   fin_cases t
   · exact ⟨h.1 rfl, fun h' => by simp at h'⟩
   · exact ⟨h.2.1 rfl, fun h' => by simp at h'⟩
-  · exact ⟨(h.2.2 rfl).1, fun _ => (h.2.2 rfl).2⟩
+  · exact ⟨(h.2.2.1 rfl).1, fun _ => (h.2.2.1 rfl).2⟩
 
 /-- The slot entry at position `a` as an element of the chart sort. -/
 noncomputable def slotEl (t : Fin 3) (k : ℕ) (a : Fin (k + 1)) : G Hc t k :=

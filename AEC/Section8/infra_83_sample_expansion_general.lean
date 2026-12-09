@@ -54,6 +54,7 @@ inductive Rel (fs : W.template.FiniteSupport) : ℕ → Type u
   | sat : Rel fs 1
   | chartLt (s : Fin 3) : Rel fs 2
   | vtx (v : S.Vertex) : Rel fs 1
+  | isRet : Rel fs 1
 
 /-- The fixed language (3358 "This is one fixed set-sized finitary expansion"). -/
 def lang (fs : W.template.FiniteSupport) : FirstOrder.Language.{u, u} := ⟨Fn fs, Rel fs⟩
@@ -84,6 +85,7 @@ abbrev data (fs : W.template.FiniteSupport) : SampleLangData83G W P R where
   sat_def := fun _ _ => rfl
   markC j := Fn.markC j.1
   vtx v := Rel.vtx v
+  isRet := Rel.isRet
 
 variable {P}
 
@@ -252,6 +254,7 @@ def relMapF : ∀ {n : ℕ}, Rel (W := W) fs n → (Fin n → C.Car) → Prop
   | _, .sat, xs => xs 0 ∈ Set.range C.se
   | _, .chartLt s, xs => C.ltC s (xs 0) (xs 1)
   | _, .vtx v, xs => ∃ y : C.V v, xs 0 = C.occ ⟨v, y⟩
+  | _, .isRet, xs => xs 0 ∈ Set.range C.ix
 
 /-- The expanded sample. -/
 @[instance_reducible]
@@ -285,7 +288,7 @@ theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.
   have hsat := C.sat_eq (R := R) fs
   refine ⟨C.μ, hR, C.Sm, C.occ, C.occ_inj, ?_, ?_, by rw [hsat]; exact sJ, by rw [hsat]; exact sZ,
     by rw [hsat]; exact sW, ?_, ⟨C.cJ, C.cZ, C.cL, C.cJ_inj, C.cZ_inj, C.cL_inj, fun j => rfl,
-      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨C.ws, ?_, ?_⟩, ⟨C.AR, C.ix, C.ix_inj, ?_⟩,
+      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨C.ws, ?_, ?_⟩, ⟨C.AR, C.ix, C.ix_inj, ?_, fun x => ?_⟩,
     fun j => ?_, fun v x => ?_⟩
   · intro v n fn xs
     show C.occ _ = C.funMapF fs (Fn.tau v fn) (fun i => C.occ ⟨v, xs i⟩)
@@ -386,6 +389,8 @@ theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.
       simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at this
       exact this.symm
     rw [e1, e2]
+  · show C.relMapF fs Rel.isRet ![x] ↔ _
+    simp only [relMapF, Matrix.cons_val_zero]
   · show C.funMapF fs (Fn.markC j.1) _ = _
     rw [funMapF, dif_pos j.2]
   · show C.relMapF fs (Rel.vtx v) ![x] ↔ _
@@ -452,12 +457,15 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
       Sum.inr_ne_inl (toLex.injective (C.cL_inj h))
     refine ((SampleExp83.data P R fs).realize_slotθ (M := C.Car) i _).2 ?_
     fin_cases i
-    · exact ⟨by simp, fun _ => show C.inChart 1 _ from by simp [SampleExp83.Ctx.inChart], by simp⟩
-    · exact ⟨by simp, by simp, by simp⟩
-    · exact ⟨fun _ => show C.inChart 0 _ from by simp [SampleExp83.Ctx.inChart], by simp, by simp⟩
+    · exact ⟨by simp, fun _ => show C.inChart 1 _ from by simp [SampleExp83.Ctx.inChart], by simp,
+        by simp⟩
+    · exact ⟨by simp, by simp, by simp, fun _ => show _ ∈ Set.range C.ix from ⟨_, rfl⟩⟩
+    · exact ⟨fun _ => show C.inChart 0 _ from by simp [SampleExp83.Ctx.inChart], by simp, by simp,
+        by simp⟩
     · refine ⟨by simp, by simp, fun _ => ⟨show C.inChart 2 _ from by simp [SampleExp83.Ctx.inChart],
         show ¬ C.inChart 0 _ from by
-          simp only [SampleExp83.Ctx.inChart, if_true]; exact fun ⟨j, hj⟩ => hJW _ j hj.symm⟩⟩
+          simp only [SampleExp83.Ctx.inChart, if_true]; exact fun ⟨j, hj⟩ => hJW _ j hj.symm⟩,
+        by simp⟩
   · refine ((SampleExp83.data P R fs).realize_slotρ (M := C.Car) i _ _).2 ?_
     fin_cases i
     · exact ⟨by simp, fun _ => show C.ltC 1 _ _ from by

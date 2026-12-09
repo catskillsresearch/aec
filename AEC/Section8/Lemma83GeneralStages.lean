@@ -181,6 +181,12 @@ structure SampleLangData83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   hulls of the evaluation need not contain the mark, nor fix its vertices. -/
   markC : Fin P.n → L.Functions 0
   vtx : S.Vertex → L.Relations 1
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the sort of retraction indices
+  (3348 "Include a sort of retraction indices and an evaluation function for a family r_i: Y → X
+  from Corollary 6.16"; 3361 "a sequence of distinct retraction indices"). Without it the
+  `retSlot` entries of a homogeneous bundle need not be retraction indices, and `retFn` on them
+  is uncontrolled. -/
+  isRet : L.Relations 1
 
 /-- The slot formulas of the distinguished sequence (REPAIR OF STUB DECOMPOSITION, Dec 9; 3361
 "bundling an increasing sequence in each order sort"): a `jSlot` entry is a chart-`J` position, a
@@ -191,7 +197,8 @@ def SampleLangData83G.slotθ {K : AbstractElementaryClass.{u}} {S : SystemShape.
   (if i = D.jSlot then (D.isChart 0).formula₁ (Language.Term.var 0) else ⊤) ⊓
   (if i = D.zSlot then (D.isChart 1).formula₁ (Language.Term.var 0) else ⊤) ⊓
   (if i = D.wSlot then (D.isChart 2).formula₁ (Language.Term.var 0) ⊓
-    ∼((D.isChart 0).formula₁ (Language.Term.var 0)) else ⊤)
+    ∼((D.isChart 0).formula₁ (Language.Term.var 0)) else ⊤) ⊓
+  (if i = D.retSlot then D.isRet.formula₁ (Language.Term.var 0) else ⊤)
 
 /-- The increasing-pair formulas of the distinguished sequence (REPAIR OF STUB DECOMPOSITION,
 Dec 9; 3361 "an increasing sequence in each order sort"). -/
@@ -209,10 +216,11 @@ theorem SampleLangData83G.realize_slotθ {K : AbstractElementaryClass.{u}} {S : 
       (i = D.jSlot → Language.Structure.RelMap (D.isChart 0) ![x]) ∧
       (i = D.zSlot → Language.Structure.RelMap (D.isChart 1) ![x]) ∧
       (i = D.wSlot → Language.Structure.RelMap (D.isChart 2) ![x] ∧
-        ¬ Language.Structure.RelMap (D.isChart 0) ![x]) := by
+        ¬ Language.Structure.RelMap (D.isChart 0) ![x]) ∧
+      (i = D.retSlot → Language.Structure.RelMap D.isRet ![x]) := by
   unfold SampleLangData83G.slotθ
   simp only [Language.Formula.realize_inf, and_assoc]
-  refine and_congr ?_ (and_congr ?_ ?_) <;> split_ifs with h <;> simp [h]
+  refine and_congr ?_ (and_congr ?_ (and_congr ?_ ?_)) <;> split_ifs with h <;> simp [h]
 
 theorem SampleLangData83G.realize_slotρ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
@@ -292,9 +300,11 @@ def SampleLangData83G.Expands {K : AbstractElementaryClass.{u}} {S : SystemShape
           occ ⟨v, @Language.Structure.funMap _ _ (ws v) _ fn xs⟩ =
             Language.Structure.funMap ((D.witW v).onFunction fn) (fun i => occ ⟨v, xs i⟩)) ∧
       (∃ (AR : ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) (ix : AR.index → M),
-        Function.Injective ix ∧ ∀ i v y,
+        Function.Injective ix ∧ (∀ i v y,
           Language.Structure.funMap (D.retFn v) ![ix i, occ ⟨v, y⟩] =
             occ ⟨v, Sm.M.incl.onVertex v ((AR.retr i).onVertex v y)⟩) ∧
+        -- REPAIR OF STUB DECOMPOSITION (Dec 9): the sort of retraction indices (3348)
+        ∀ x, Language.Structure.RelMap D.isRet ![x] ↔ x ∈ Set.range ix) ∧
       -- REPAIR OF STUB DECOMPOSITION (Dec 9): the designated mark entries and the vertex sorts
       (∀ j : Fin P.n, Language.Structure.funMap (D.markC j) ![] =
         occ (Sm.M.b ((Sm.M.realEq.trans (P.arity Sm.M.hμ Sm.M.X)).symm j))) ∧

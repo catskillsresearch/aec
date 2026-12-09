@@ -35,12 +35,17 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): leaf of `infra_83_eval_t
 proved from the pieces (a) `infra_83_XY_embed_general`, (b) `infra_83_XY_strong_general`,
 (c) `infra_83_XY_natural_general`, (d) `infra_83_XY_lam_general`.
 interpretation: the transports are stated on every nonempty order (a template is defined on all
-of them, Definition 5.2); they are term-defined, so the witness covers apply on any order. -/
-theorem infra_83_XY_transport_general (Hc : Hulls83G SL) : Nonempty (XYTrans83G Hc) := by
+of them, Definition 5.2); they are term-defined, so the witness covers apply on any order.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the transports are stated together with
+their defining relations (`IsXYι`, `IsXYlam`: 3364 "The evaluation and representation functions
+give both directions of generation"), since the retraction, support and chart leaves of the
+evaluation are statements about these term-defined maps, not about arbitrary ones. -/
+theorem infra_83_XY_transport_general (Hc : Hulls83G SL) :
+    ∃ XY : XYTrans83G Hc, IsXYι Hc XY.ι ∧ IsXYlam Hc XY.lam := by
   obtain ⟨ι, lam, hι, hlam⟩ := infra_83_XY_embed_general Hc
   obtain ⟨hsι, hsl⟩ := infra_83_XY_strong_general Hc ι lam hι hlam
   obtain ⟨heι, hel, hn⟩ := infra_83_XY_natural_general Hc ι lam hι hlam
-  exact ⟨⟨ι, lam, hsι, hsl, heι, hel, hn, infra_83_XY_lam_general Hc ι lam hι hlam⟩⟩
+  exact ⟨⟨ι, lam, hsι, hsl, heι, hel, hn, infra_83_XY_lam_general Hc ι lam hι hlam⟩, hι, hlam⟩
 
 end Charts83G
 end AEC
