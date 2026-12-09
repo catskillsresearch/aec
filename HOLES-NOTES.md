@@ -4784,6 +4784,15 @@ aec.tex 3341: "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)". aec.tex 3343: "L = F(J
 - `infra_83_samples_high_general` proves `Sm.PresBy TT.N`: `e` is the permitted bijection `N.pres J → M.X`, and `eL` is `N.e` so the `L` arrow is the identity (`W.isStructIso_refl`). The hypothesis `hS` of `infra_83_sample_expansion_general` carries the same conjunct.
 - `Adm` is now `(∃ Sm, ExpandsBy ∧ PresBy N) ∧ DDEval`. `expands` forgets `PresBy`. `expandsDD` takes `Section8Arrows W DD`. `ofExpands` and `ba_match` pass `harr`. `infra_83_sample_dd_host_general` takes that arrow hypothesis and a `PresBy` witness. Body still `sorry`.
 
+### infra_83_sample_dd_host_general fill attempted (Dec 9)
+The setup is the one in `infra_83_eval_ddgen_general`: `hSL.choose_spec` at `J` (and at `J ⊕ₗ W`) plus `Section8Arrows` giving `DD.Preserves e`. Labels match. The data goal reduces to an index identity `(σY.symm.trans σX) (σY j) = σX j`. After `Equiv.trans_apply` the two sides are `σX (σY.symm (σY (σY.symm i)))` and `σX (σY.symm i)`, and `Equiv.symm_apply_apply` does not make them definitionally equal, so `rfl` fails. Sorry restored.
+
+### Handoff (Dec 9, after 0b6dac1d)
+- `0b6dac1d`: `Sample83G.PresBy` (DD-free). Proved for the samples from `infra_83_samples_high_general` (`e` permitted on `J`, identity on `L = N.pres (J ⊕ₗ W)`). `Adm` carries `PresBy`. `expandsDD` and `infra_83_sample_dd_host_general` take `Section8Arrows`. Sorry count 43. Board check 0 problems.
+- Fill of `infra_83_sample_dd_host_general` stopped on the index identity above. Sorry restored.
+- Quotes: aec.tex 2103 "Fixed distinguished data are included in this request."; aec.tex 3341 "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)"; aec.tex 3343 "L = F(J + W)".
+- Next leaf: close that index step (or avoid `σ.trans` by stating the clause on `σY j`), then `infra_83_bm_elem_general`.
+
 ### infra_83_sample_dd_host_general still sorry (Dec 9)
 `expandsDD` asks the clause for every `M` with `Adm M`. For the constructed language, `Adm` is `Expands ∧ DDEval`, and `Expands` is some `Sample83G`, not necessarily the one built in `infra_83_samples_high_general`. That construction does have the shape the fill needs: `L = TT.N.pres (stripAppend J Wo)`, `eL = TT.N.e`, and `eJ v = equivOfBijective (e.onVertex v) ∘ TT.N.e` where `e : TT.N.pres J → M.X` is permitted and bijective (`infra_82_exists_eligible`), so `Section8Arrows` gives `DD.Preserves e`. `hSL.choose_spec` is then the clause for `L`, and the `X` clause is that data pushed along `e`. An arbitrary proof of `Expands` does not carry `e`. Sorry left in place.
 
