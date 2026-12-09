@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T21:52:50Z\
-**`sorry` tokens in `AEC/`:** 54 · 34 open · 35 blocked · 0 idk · 1643 done + 104 provisional · 1816 nodes.
+**Updated:** 2026-12-09T21:55:43Z\
+**`sorry` tokens in `AEC/`:** 53 · 33 open · 35 blocked · 0 idk · 1644 done + 104 provisional · 1816 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_ready_subclass` | open | done |
-| `infra_84_tail` | blocked | open |
+| `infra_84_tail` | open | done |
 
 ## Open now
 
@@ -50,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
 | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C | `AEC/Section8/infra_84_joint_C_marg.lean` |  |
-| `infra_84_tail` | infra | 8.4 chained tail | `AEC/Section8/infra_84_tail.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -1574,16 +1572,16 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
 | provisional | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_determine_general` |
-| provisional | `infra_84_determine_general` | infra | 8.4 determination | `infra_84_layout_type_general`, `infra_84_small_witness_general`, `infra_84_tail` |
+| provisional | `infra_84_determine_general` | infra | 8.4 determination | `infra_84_layout_type_general`, `infra_84_small_witness_general` |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
 | done | `infra_84_iso_over_A` | infra | 8.4 isolation over A |  |
-| blocked | `infra_84_joint_C` | infra | 8.4 mixed free lift in T | `infra_84_joint_C_marg`, `infra_84_tail` |
+| blocked | `infra_84_joint_C` | infra | 8.4 mixed free lift in T | `infra_84_joint_C_marg` |
 | open | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C |  |
 | blocked | `infra_84_joint_T` | infra | 8.4 joint type in T | `infra_84_joint_params` |
 | blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
-| blocked | `infra_84_joint_U` | infra | 8.4 free lift in the layout | `infra_84_joint_U_marg`, `infra_84_tail` |
+| blocked | `infra_84_joint_U` | infra | 8.4 free lift in the layout | `infra_84_joint_U_marg` |
 | done | `infra_84_joint_U_ext` | infra | 8.4 layout extends the joint |  |
 | blocked | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' | `infra_freeLift_congr_src`, `infra_freeLift_congr_tgt` |
 | provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
@@ -1642,7 +1640,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_strip_iso` | infra | 8.4 strip presentation iso |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_subobject_general` | infra | 8.4 level-ν subobject |  |
-| open | `infra_84_tail` | infra | 8.4 chained tail |  |
+| done | `infra_84_tail` | infra | 8.4 chained tail |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
 | done | `infra_84_thin_scheme_general` | infra | 8.4 thin witness |  |

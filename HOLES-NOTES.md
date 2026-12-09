@@ -5290,3 +5290,16 @@ The class is `eligibleTail` of `infra_general_tail_closed_under_subclass` at `su
 
 ### infra_84_ready_subclass proved (Dec 9)
 The class is the retraction subclass of the mixed tail of Corollary 6.7's subclass of the strip testing tail, cut by `eligibleTail` at `succ (succ ℵ₀)`. Same-level Lemma 7.2 is `isolation_free` at `ℵ₀` and `isolation_restrict`. The mixed clause is `infra_72s_tied_of_isolated_mixed`. Readiness is the whole class. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+### infra_84_tail proved (Dec 9)
+`infra_84_ready_subclass` is the eligible class `E`. `infra_83_value_iso` cuts it to a subclass on which marked pairs at one level are isomorphic, and `infra_83_values_general` builds the template there, so `D.T ⊆ E`. Readiness restricts from `E` to `D.T`. The order arrows are `infra_83_order_arrows`, and the presentation clause is the one in `infra_83_from_values`. `infra_84_determine_general` uses this `D`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+`infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` still depend on `sorryAx`, because the joint-type steps are unfinished. The other axioms are the standard three.
+
+### Handoff (Dec 9, after e492e26c)
+- `46d2087a`: stubs. Ready subclass before Lemma 8.3; free-lift transport. The prompt is `scratch/NEXT-PROMPT-84.md`.
+- `6e8aff1c`: `infra_72s_ret_subclass` proved. Axioms the standard three.
+- `e492e26c`: `infra_84_ready_subclass` proved. Axioms the standard three.
+- The following commit proves `infra_84_tail`: `D` is `infra_83_values_general` on the ready class. Axioms the standard three.
+- Sorry count 53. Done 1644, before that tail commit is counted.
+- Next leaf: `infra_freeLift_congr_src` (column 1, Section 6). Move `ApproximationSequence` and `IsMajorityValue` across `SameGaloisType p p' e' (Equiv.refl _)`, and reindex the free-lift equivalence by `e'.symm.trans e`. Then `infra_freeLift_congr_tgt`. `joint_U_marg` is `MarkedPair.realizes`, `StationaryPrescription.along`, `Infra84Built.hfree`, and these two. No mixed transport was added. The strip steps (s1)–(s4) are in `scratch/NEXT-PROMPT-84.md`. `infra_85_core` was not started.
