@@ -33,8 +33,6 @@ exactly the same type as in the repo.
 
 | file | original location | lines | defs (full) | lemmas (admit) | compiles | cited-result warnings |
 |---|---|---:|---:|---:|---|---|
-| `general_proposition_7_5_scheme_embed.lean` | `AEC/Section7/general_proposition_7_5_scheme_embed.lean`:31 | 2648 | 110 | 26 | yes | needs general-scheme Theorem 7.9; repo has only the one-vertex / single-model case (a) spurious parent-cite: the doc says 'cited by Theorem 7.9'; 7.9 depends on this hole. Generator now ignores 'cited by' notes |
-| `infra_10_6_pB_lift_tied.lean` | `AEC/Section10/infra_10_6_pB_lift_tied.lean`:24 | 2426 | 98 | 28 | yes | — |
 | `infra_10_6_scheme.lean` | `AEC/Section10/infra_10_6_scheme.lean`:23 | 1735 | 63 | 6 | yes | — |
 | `infra_10_7_st_chain.lean` | `AEC/Section10/infra_10_7_st_chain.lean`:23 | 3231 | 133 | 29 | yes | — |
 | `infra_10_7_st_local.lean` | `AEC/Section10/infra_10_7_st_local.lean`:23 | 2341 | 93 | 26 | yes | — |
@@ -44,7 +42,6 @@ exactly the same type as in the repo.
 | `infra_11_10_zero_ktype.lean` | `AEC/Section11/infra_11_10_zero_ktype.lean`:29 | 2091 | 83 | 9 | yes | cites Proposition 10.7, which is still OPEN in the repo (b) real gap: board edge proposition_10_7 -> infra_11_10_zero_ktype added; cites Corollary 10.10, which is still OPEN in the repo (b) real gap: board edge corollary_10_10 -> infra_11_10_zero_ktype added |
 | `infra_11_11_free_lift.lean` | `AEC/Section11/infra_11_11_free_lift.lean`:23 | 1499 | 69 | 1 | yes | — |
 | `infra_11_11_product_pos.lean` | `AEC/Section11/infra_11_11_product_pos.lean`:23 | 2474 | 109 | 6 | yes | cites Claim 11.10, which is still OPEN in the repo (b) real gap: board edge claim_11_10 -> infra_11_11_product_pos added |
-| `infra_11_11_type_bridge.lean` | `AEC/Section11/infra_11_11_type_bridge.lean`:26 | 1545 | 67 | 1 | yes | cites Proposition 11.7, which is still OPEN in the repo (a) spurious: only the arrow convention of Prop 11.7 is referenced, and it is the GLSchemeData.permitted_iff hypothesis |
 | `infra_11_12_chosen.lean` | `AEC/Section11/infra_11_12_chosen.lean`:23 | 687 | 37 | 0 | yes | — |
 | `infra_11_12_finite_bound.lean` | `AEC/Section11/infra_11_12_finite_bound.lean`:23 | 2173 | 99 | 23 | yes | — |
 | `infra_11_12_finite_hull.lean` | `AEC/Section11/infra_11_12_finite_hull.lean`:23 | 2950 | 130 | 26 | yes | — |
@@ -58,28 +55,7 @@ exactly the same type as in the repo.
 | `infra_14_3_step.lean` | `AEC/Section14/infra_14_3_step.lean`:23 | 739 | 33 | 1 | yes | cites Theorem 12.2, which is still OPEN in the repo (b) real gap: board edge theorem_12_2 -> infra_14_3_step added |
 | `infra_14_5_point.lean` | `AEC/Section14/infra_14_5_point.lean`:28 | 2181 | 83 | 11 | yes | cites Proposition 10.6, which is still OPEN in the repo (b) real gap: board edge proposition_10_6 -> infra_14_5_point added; cites Proposition 10.2, which is still OPEN in the repo (b) real gap: board edge proposition_10_2 -> infra_14_5_point added; cites Corollary 14.4, which is still OPEN in the repo (b) real gap: board edge corollary_14_4 -> infra_14_5_point added; cites Corollary 10.10, which is still OPEN in the repo (b) real gap: board edge corollary_10_10 -> infra_14_5_point added |
 | `infra_10_7_prime_hull.lean` | `AEC/Section10/infra_10_7_prime_hull.lean`:31 | 1862 | 71 | 7 | yes | cites Proposition 10.7, which is still OPEN in the repo (a) spurious: the doc says 'used at ... (Proposition 10.7)'; this hole is used by 10.7 |
-| `infra_713s_cont_finite.lean` | `AEC/Section7/infra_713s_cont_finite.lean`:24 | 2642 | 118 | 24 | yes | — |
-| `infra_713s_cont_whole.lean` | `AEC/Section7/infra_713s_cont_whole.lean`:24 | 2641 | 118 | 24 | yes | — |
-| `infra_713s_lift.lean` | `AEC/Section7/infra_713s_lift.lean`:26 | 2408 | 98 | 23 | yes | needs general-scheme Proposition 6.12; repo has only the one-vertex / single-model case (a) spurious for this file: it is assembled from infra_713s_lift_proj (the Prop 6.12 step) and infra_713s_lift_det |
-| `infra_713s_witness.lean` | `AEC/Section7/infra_713s_witness.lean`:23 | 2898 | 125 | 26 | yes | needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case (a) spurious: this hole is itself the general-scheme Lemma 7.12 (existence) |
-| `infra_713s_witness_unique.lean` | `AEC/Section7/infra_713s_witness_unique.lean`:23 | 2902 | 125 | 26 | yes | needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case (a) spurious: this hole is itself the general-scheme Lemma 7.12 (uniqueness) |
-| `infra_78s_pair.lean` | `AEC/Section7/infra_78s_pair.lean`:23 | 1768 | 74 | 2 | yes | — |
-| `infra_78s_rename_iso.lean` | `AEC/Section7/infra_78s_rename_iso.lean`:23 | 901 | 31 | 0 | yes | — |
-| `infra_79s_galois_trans.lean` | `AEC/Section7/infra_79s_galois_trans.lean`:23 | 2472 | 106 | 24 | yes | needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case (b) real gap: board edge general_proposition_7_8_scheme -> infra_79s_galois_trans added |
-| `infra_79s_identify.lean` | `AEC/Section7/infra_79s_identify.lean`:27 | 1039 | 38 | 0 | yes | — |
-| `infra_79s_lift_base.lean` | `AEC/Section7/infra_79s_lift_base.lean`:23 | 801 | 28 | 0 | yes | — |
-| `infra_79s_lift_continuity.lean` | `AEC/Section7/infra_79s_lift_continuity.lean`:23 | 2483 | 109 | 24 | yes | — |
-| `infra_79s_lift_free.lean` | `AEC/Section7/infra_79s_lift_free.lean`:23 | 1909 | 80 | 22 | yes | needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case (b) real: this hole is the general mixed tied-free lift (general Thm 6.10); no board node for a general 6.10, so no edge |
-| `infra_79s_m76_approx.lean` | `AEC/Section7/infra_79s_m76_approx.lean`:23 | 1017 | 38 | 0 | yes | — |
-| `infra_79s_m76_fragment.lean` | `AEC/Section7/infra_79s_m76_fragment.lean`:23 | 2233 | 95 | 25 | yes | — |
-| `infra_79s_m76_marginal.lean` | `AEC/Section7/infra_79s_m76_marginal.lean`:23 | 1018 | 38 | 0 | yes | — |
-| `infra_79s_m76_restrict.lean` | `AEC/Section7/infra_79s_m76_restrict.lean`:23 | 989 | 37 | 0 | yes | — |
-| `infra_79s_rp_closure.lean` | `AEC/Section7/infra_79s_rp_closure.lean`:23 | 818 | 28 | 0 | yes | — |
-| `infra_79s_rp_family.lean` | `AEC/Section7/infra_79s_rp_family.lean`:23 | 1764 | 72 | 24 | yes | — |
-| `infra_79s_tied_congr.lean` | `AEC/Section7/infra_79s_tied_congr.lean`:23 | 985 | 37 | 0 | yes | — |
-| `infra_79s_tied_type.lean` | `AEC/Section7/infra_79s_tied_type.lean`:23 | 2477 | 106 | 24 | yes | needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case (b) real gap: board edge general_proposition_7_8_scheme -> infra_79s_tied_type added |
 | `infra_82_mixed_preserve_compute_type.lean` | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean`:23 | 1287 | 52 | 0 | yes | — |
-| `infra_82_mixed_preserve_lift_list.lean` | `AEC/Section8/infra_82_mixed_preserve_lift_list.lean`:23 | 2490 | 104 | 26 | yes | — |
 | `infra_82_mixed_reflect_types.lean` | `AEC/Section8/infra_82_mixed_reflect_types.lean`:23 | 1200 | 48 | 0 | yes | — |
 | `infra_82_orbit_same_level_image_test.lean` | `AEC/Section8/infra_82_orbit_same_level_image_test.lean`:23 | 1270 | 50 | 0 | yes | — |
 | `infra_83_from_values.lean` | `AEC/Section8/infra_83_from_values.lean`:24 | 1330 | 49 | 0 | yes | — |

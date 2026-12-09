@@ -1,16 +1,6 @@
 {
  "files": [
   {
-   "file": "infra_82_mark_push_tied.lean",
-   "hole": "AEC.infra_82_mark_push_tied",
-   "orig": "AEC/Section8/infra_82_mark_push_tied.lean",
-   "line": 24,
-   "lines": 2342,
-   "nfull": 96,
-   "nstmt": 26,
-   "flags": []
-  },
-  {
    "file": "infra_9_3_succ.lean",
    "hole": "AEC.infra_9_3_succ",
    "orig": "AEC/Section9/infra_9_3_succ.lean",
@@ -23,34 +13,12 @@
    ]
   },
   {
-   "file": "infra_10_1_moved_realization.lean",
-   "hole": "AEC.infra_10_1_moved_realization",
-   "orig": "AEC/Section10/infra_10_1_moved_realization.lean",
-   "line": 23,
-   "lines": 1789,
-   "nfull": 73,
-   "nstmt": 22,
-   "flags": [
-    "needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case"
-   ]
-  },
-  {
    "file": "infra_9_1_above.lean",
    "hole": "AEC.infra_9_1_above",
    "orig": "AEC/Section9/infra_9_1_above.lean",
    "line": 23,
    "lines": 1078,
    "nfull": 42,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_78s_rename_iso.lean",
-   "hole": "AEC.infra_78s_rename_iso",
-   "orig": "AEC/Section7/infra_78s_rename_iso.lean",
-   "line": 23,
-   "lines": 901,
-   "nfull": 31,
    "nstmt": 0,
    "flags": []
   },
@@ -65,16 +33,6 @@
    "flags": []
   },
   {
-   "file": "infra_82_mixed_mark_pos.lean",
-   "hole": "AEC.infra_82_mixed_mark_pos",
-   "orig": "AEC/Section8/infra_82_mixed_mark_pos.lean",
-   "line": 23,
-   "lines": 2477,
-   "nfull": 104,
-   "nstmt": 26,
-   "flags": []
-  },
-  {
    "file": "infra_9_6_above.lean",
    "hole": "AEC.infra_9_6_above",
    "orig": "AEC/Section9/infra_9_6_above.lean",
@@ -82,16 +40,6 @@
    "lines": 963,
    "nfull": 36,
    "nstmt": 1,
-   "flags": []
-  },
-  {
-   "file": "infra_79s_m76_restrict.lean",
-   "hole": "AEC.infra_79s_m76_restrict",
-   "orig": "AEC/Section7/infra_79s_m76_restrict.lean",
-   "line": 23,
-   "lines": 989,
-   "nfull": 37,
-   "nstmt": 0,
    "flags": []
   },
   {
@@ -103,38 +51,6 @@
    "nfull": 45,
    "nstmt": 0,
    "flags": []
-  },
-  {
-   "file": "infra_79s_m76_marginal.lean",
-   "hole": "AEC.infra_79s_m76_marginal",
-   "orig": "AEC/Section7/infra_79s_m76_marginal.lean",
-   "line": 23,
-   "lines": 1018,
-   "nfull": 38,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_79s_rp_closure.lean",
-   "hole": "AEC.infra_79s_rp_closure",
-   "orig": "AEC/Section7/infra_79s_rp_closure.lean",
-   "line": 23,
-   "lines": 818,
-   "nfull": 28,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_79s_galois_trans.lean",
-   "hole": "AEC.infra_79s_galois_trans",
-   "orig": "AEC/Section7/infra_79s_galois_trans.lean",
-   "line": 23,
-   "lines": 2472,
-   "nfull": 106,
-   "nstmt": 24,
-   "flags": [
-    "needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case"
-   ]
   },
   {
    "file": "infra_9_7_above.lean",
@@ -177,18 +93,6 @@
    "flags": []
   },
   {
-   "file": "infra_79s_lift_free.lean",
-   "hole": "AEC.infra_79s_lift_free",
-   "orig": "AEC/Section7/infra_79s_lift_free.lean",
-   "line": 23,
-   "lines": 1909,
-   "nfull": 80,
-   "nstmt": 22,
-   "flags": [
-    "needs general-scheme Theorem 6.10; repo has only the one-vertex / single-model case"
-   ]
-  },
-  {
    "file": "infra_9_2_above.lean",
    "hole": "AEC.infra_9_2_above",
    "orig": "AEC/Section9/infra_9_2_above.lean",
@@ -211,52 +115,12 @@
    "flags": []
   },
   {
-   "file": "infra_78s_pair.lean",
-   "hole": "AEC.infra_78s_pair",
-   "orig": "AEC/Section7/infra_78s_pair.lean",
-   "line": 23,
-   "lines": 1768,
-   "nfull": 74,
-   "nstmt": 2,
-   "flags": []
-  },
-  {
-   "file": "infra_713s_cont_finite.lean",
-   "hole": "AEC.infra_713s_cont_finite",
-   "orig": "AEC/Section7/infra_713s_cont_finite.lean",
-   "line": 24,
-   "lines": 2642,
-   "nfull": 118,
-   "nstmt": 24,
-   "flags": []
-  },
-  {
    "file": "infra_12_6_above.lean",
    "hole": "AEC.infra_12_6_above",
    "orig": "AEC/Section12/infra_12_6_above.lean",
    "line": 23,
    "lines": 504,
    "nfull": 16,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_10_2_type.lean",
-   "hole": "AEC.infra_10_2_type",
-   "orig": "AEC/Section10/infra_10_2_type.lean",
-   "line": 23,
-   "lines": 976,
-   "nfull": 38,
-   "nstmt": 4,
-   "flags": []
-  },
-  {
-   "file": "infra_79s_m76_approx.lean",
-   "hole": "AEC.infra_79s_m76_approx",
-   "orig": "AEC/Section7/infra_79s_m76_approx.lean",
-   "line": 23,
-   "lines": 1017,
-   "nfull": 38,
    "nstmt": 0,
    "flags": []
   },
@@ -278,16 +142,6 @@
    "lines": 3231,
    "nfull": 133,
    "nstmt": 29,
-   "flags": []
-  },
-  {
-   "file": "infra_79s_tied_congr.lean",
-   "hole": "AEC.infra_79s_tied_congr",
-   "orig": "AEC/Section7/infra_79s_tied_congr.lean",
-   "line": 23,
-   "lines": 985,
-   "nfull": 37,
-   "nstmt": 0,
    "flags": []
   },
   {
@@ -343,28 +197,6 @@
    ]
   },
   {
-   "file": "infra_11_12_bounded.lean",
-   "hole": "AEC.infra_11_12_bounded",
-   "orig": "AEC/Section11/infra_11_12_bounded.lean",
-   "line": 23,
-   "lines": 685,
-   "nfull": 37,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_11_11_type_bridge.lean",
-   "hole": "AEC.infra_11_11_type_bridge",
-   "orig": "AEC/Section11/infra_11_11_type_bridge.lean",
-   "line": 26,
-   "lines": 1545,
-   "nfull": 67,
-   "nstmt": 1,
-   "flags": [
-    "cites Proposition 11.7, which is still OPEN in the repo"
-   ]
-  },
-  {
    "file": "infra_82_mixed_preserve_compute_type.lean",
    "hole": "AEC.infra_82_mixed_preserve_compute_type",
    "orig": "AEC/Section8/infra_82_mixed_preserve_compute_type.lean",
@@ -385,46 +217,12 @@
    "flags": []
   },
   {
-   "file": "general_proposition_7_5_scheme_embed.lean",
-   "hole": "AEC.general_proposition_7_5_scheme_embed",
-   "orig": "AEC/Section7/general_proposition_7_5_scheme_embed.lean",
-   "line": 31,
-   "lines": 2648,
-   "nfull": 110,
-   "nstmt": 26,
-   "flags": [
-    "needs general-scheme Theorem 7.9; repo has only the one-vertex / single-model case"
-   ]
-  },
-  {
    "file": "infra_11_10_tree.lean",
    "hole": "AEC.infra_11_10_tree",
    "orig": "AEC/Section11/infra_11_10_tree.lean",
    "line": 23,
    "lines": 777,
    "nfull": 41,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_79s_tied_type.lean",
-   "hole": "AEC.infra_79s_tied_type",
-   "orig": "AEC/Section7/infra_79s_tied_type.lean",
-   "line": 23,
-   "lines": 2477,
-   "nfull": 106,
-   "nstmt": 24,
-   "flags": [
-    "needs general-scheme Proposition 7.8; repo has only the one-vertex / single-model case"
-   ]
-  },
-  {
-   "file": "infra_79s_identify.lean",
-   "hole": "AEC.infra_79s_identify",
-   "orig": "AEC/Section7/infra_79s_identify.lean",
-   "line": 27,
-   "lines": 1039,
-   "nfull": 38,
    "nstmt": 0,
    "flags": []
   },
@@ -466,16 +264,6 @@
    "flags": []
   },
   {
-   "file": "infra_82_mixed_preserve_lift_list.lean",
-   "hole": "AEC.infra_82_mixed_preserve_lift_list",
-   "orig": "AEC/Section8/infra_82_mixed_preserve_lift_list.lean",
-   "line": 23,
-   "lines": 2490,
-   "nfull": 104,
-   "nstmt": 26,
-   "flags": []
-  },
-  {
    "file": "infra_10_7_prime_hull.lean",
    "hole": "AEC.infra_10_7_prime_hull",
    "orig": "AEC/Section10/infra_10_7_prime_hull.lean",
@@ -499,26 +287,6 @@
     "cites Proposition 10.7, which is still OPEN in the repo",
     "cites Corollary 10.10, which is still OPEN in the repo"
    ]
-  },
-  {
-   "file": "infra_11_10_separating.lean",
-   "hole": "AEC.infra_11_10_separating",
-   "orig": "AEC/Section11/infra_11_10_separating.lean",
-   "line": 23,
-   "lines": 737,
-   "nfull": 37,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_10_6_pB_lift_tied.lean",
-   "hole": "AEC.infra_10_6_pB_lift_tied",
-   "orig": "AEC/Section10/infra_10_6_pB_lift_tied.lean",
-   "line": 24,
-   "lines": 2426,
-   "nfull": 98,
-   "nstmt": 28,
-   "flags": []
   },
   {
    "file": "infra_10_7_st_local.lean",
@@ -583,28 +351,6 @@
    ]
   },
   {
-   "file": "infra_79s_rp_family.lean",
-   "hole": "AEC.infra_79s_rp_family",
-   "orig": "AEC/Section7/infra_79s_rp_family.lean",
-   "line": 23,
-   "lines": 1764,
-   "nfull": 72,
-   "nstmt": 24,
-   "flags": []
-  },
-  {
-   "file": "infra_713s_witness_unique.lean",
-   "hole": "AEC.infra_713s_witness_unique",
-   "orig": "AEC/Section7/infra_713s_witness_unique.lean",
-   "line": 23,
-   "lines": 2902,
-   "nfull": 125,
-   "nstmt": 26,
-   "flags": [
-    "needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case"
-   ]
-  },
-  {
    "file": "infra_11_7_objects.lean",
    "hole": "AEC.infra_11_7_objects",
    "orig": "AEC/Section11/infra_11_7_objects.lean",
@@ -627,44 +373,12 @@
    "flags": []
   },
   {
-   "file": "infra_79s_lift_base.lean",
-   "hole": "AEC.infra_79s_lift_base",
-   "orig": "AEC/Section7/infra_79s_lift_base.lean",
-   "line": 23,
-   "lines": 801,
-   "nfull": 28,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
    "file": "infra_12_2_step.lean",
    "hole": "AEC.infra_12_2_step",
    "orig": "AEC/Section12/infra_12_2_step.lean",
    "line": 23,
    "lines": 643,
    "nfull": 31,
-   "nstmt": 0,
-   "flags": []
-  },
-  {
-   "file": "infra_713s_witness.lean",
-   "hole": "AEC.infra_713s_witness",
-   "orig": "AEC/Section7/infra_713s_witness.lean",
-   "line": 23,
-   "lines": 2898,
-   "nfull": 125,
-   "nstmt": 26,
-   "flags": [
-    "needs general-scheme Lemma 7.12; repo has only the one-vertex / single-model case"
-   ]
-  },
-  {
-   "file": "infra_82_mark_reflect_general.lean",
-   "hole": "AEC.infra_82_mark_reflect_general",
-   "orig": "AEC/Section8/ReflectGeneral.lean",
-   "line": 174,
-   "lines": 1207,
-   "nfull": 48,
    "nstmt": 0,
    "flags": []
   },
@@ -691,36 +405,6 @@
    ]
   },
   {
-   "file": "infra_79s_m76_fragment.lean",
-   "hole": "AEC.infra_79s_m76_fragment",
-   "orig": "AEC/Section7/infra_79s_m76_fragment.lean",
-   "line": 23,
-   "lines": 2233,
-   "nfull": 95,
-   "nstmt": 25,
-   "flags": []
-  },
-  {
-   "file": "infra_713s_cont_whole.lean",
-   "hole": "AEC.infra_713s_cont_whole",
-   "orig": "AEC/Section7/infra_713s_cont_whole.lean",
-   "line": 24,
-   "lines": 2641,
-   "nfull": 118,
-   "nstmt": 24,
-   "flags": []
-  },
-  {
-   "file": "infra_11_10_orbit_bound.lean",
-   "hole": "AEC.infra_11_10_orbit_bound",
-   "orig": "AEC/Section11/infra_11_10_orbit_bound.lean",
-   "line": 23,
-   "lines": 1102,
-   "nfull": 48,
-   "nstmt": 3,
-   "flags": []
-  },
-  {
    "file": "infra_10_6_scheme.lean",
    "hole": "AEC.infra_10_6_scheme",
    "orig": "AEC/Section10/infra_10_6_scheme.lean",
@@ -728,28 +412,6 @@
    "lines": 1735,
    "nfull": 63,
    "nstmt": 6,
-   "flags": []
-  },
-  {
-   "file": "infra_713s_lift.lean",
-   "hole": "AEC.infra_713s_lift",
-   "orig": "AEC/Section7/infra_713s_lift.lean",
-   "line": 26,
-   "lines": 2408,
-   "nfull": 98,
-   "nstmt": 23,
-   "flags": [
-    "needs general-scheme Proposition 6.12; repo has only the one-vertex / single-model case"
-   ]
-  },
-  {
-   "file": "infra_79s_lift_continuity.lean",
-   "hole": "AEC.infra_79s_lift_continuity",
-   "orig": "AEC/Section7/infra_79s_lift_continuity.lean",
-   "line": 23,
-   "lines": 2483,
-   "nfull": 109,
-   "nstmt": 24,
    "flags": []
   }
  ],
