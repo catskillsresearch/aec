@@ -3006,6 +3006,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_72s_diagonal": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_72s_mi_over_A": [
    "propext",
    "Classical.choice",
@@ -6192,6 +6198,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_joint_C_marg": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_joint_T": [
    "propext",
    "sorryAx",
@@ -6205,6 +6217,18 @@
    "Quot.sound"
   ],
   "infra_84_joint_U": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_joint_U_ext": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_joint_U_marg": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6486,6 +6510,12 @@
   ],
   "infra_84_subobject_general": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_tail": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7343,7 +7373,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T20:03:08Z",
+ "generated": "2026-12-09T20:51:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7927,6 +7957,7 @@
   "infra_72_tied_of_isolated_mixed": "theorem",
   "infra_72_tied_of_isolated_scheme": "theorem",
   "infra_72_tied_of_isolated_scheme_pos": "theorem",
+  "infra_72s_diagonal": "theorem",
   "infra_72s_mi_over_A": "theorem",
   "infra_72s_mixed_answer": "theorem",
   "infra_72s_mixed_ext": "theorem",
@@ -8565,9 +8596,12 @@
   "infra_84_generator_transfer_iff": "theorem",
   "infra_84_iso_over_A": "theorem",
   "infra_84_joint_C": "theorem",
+  "infra_84_joint_C_marg": "theorem",
   "infra_84_joint_T": "theorem",
   "infra_84_joint_Tprime": "theorem",
   "infra_84_joint_U": "theorem",
+  "infra_84_joint_U_ext": "theorem",
+  "infra_84_joint_U_marg": "theorem",
   "infra_84_joint_diag": "theorem",
   "infra_84_joint_params": "theorem",
   "infra_84_joint_restrict": "theorem",
@@ -8623,6 +8657,7 @@
   "infra_84_strip_iso": "theorem",
   "infra_84_strip_realize_single": "theorem",
   "infra_84_subobject_general": "theorem",
+  "infra_84_tail": "theorem",
   "infra_84_term_generation_single": "theorem",
   "infra_84_tests_of_sameGaloisType": "theorem",
   "infra_84_thin_scheme_general": "theorem",

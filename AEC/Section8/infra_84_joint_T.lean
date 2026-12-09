@@ -34,7 +34,7 @@ theorem infra_84_joint_T {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (hu : #ι < F.ν)
     (_hiso : IsRelativelyIsolated (uIdx := F.M.bIdx) (cIdx := ι)
       (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)) (Equiv.refl (F.M.bIdx ⊕ ι)))
-    {β : Type u} (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH)) (hz : #β < F.ν) :
+    {β : Type u} (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) (hz : #β < F.ν) :
     SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) := by
   sorry
 

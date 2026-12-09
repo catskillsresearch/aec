@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.Lemma84Route
+public import AEC.Section7.infra_72s_diagonal
+public import AEC.Section7.infra_72_testing_tail
 
 /-!
 One questioned comparison of Lemma 8.4 (aec.tex 3409–3416), and the objects the proof
@@ -16,6 +18,25 @@ section
 universe u
 
 open FirstOrder Cardinal
+
+/-- interpretation (aec.tex 3401, 3420). A tail inside an eligible class on which Lemma 7.2
+applies at every infinite `σ` below the level, the universal-strip testing tail contains the
+class, and Corollary 6.7 applies between its levels. The strip tail's testing function
+closes `ν` under `g(max(σ, ℵ₀))`. -/
+structure Infra84Ready {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (T5 T : Set Cardinal.{u}) : Prop where
+  same : ∀ σ, ℵ₀ ≤ σ → ∀ μ, μ ∈ T → σ < μ → Lemma72SameLevel W σ μ
+  mixed : ∀ σ, ℵ₀ ≤ σ → ∀ ν μ, ν ∈ T → μ ∈ T → σ < ν → ν ≤ μ →
+    Lemma72Mixed W σ ν μ
+  hembed : ∃ TT : Infra72TestingTail W T5, T ⊆ TT.T
+  h67 : ∀ {ν μ : Cardinal.{u}}, ν ∈ T → μ ∈ T →
+    ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν < μ →
+    ∀ (A B : W.Object ν hν) (N : W.Object μ hμ)
+      (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hν B))
+      (i : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ N)),
+      W.permitted (X := A) (Y := B) f → W.permitted (X := A) (Y := N) i →
+      ∃ gArrow : SystemArrow K S (W.asSystem hν B) (W.asSystem hμ N),
+        W.permitted (X := B) (Y := N) gArrow ∧ SystemArrow.comp f gArrow = i
 
 /-- The data of one Lemma 8.4 comparison, before the layout is built.
 
@@ -78,6 +99,11 @@ structure Infra84Frame {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   ZU : questU → Occurrence K S (W.asSystem M.hμ M.Y)
   ZC : questC → Occurrence K S (W.asSystem hμ C)
   hquest : #questU + #questC < ν
+  /-- interpretation (aec.tex 3401, 3420): `ν` and `μ` lie on the chained tail. -/
+  T : Set Cardinal.{u}
+  hνT : ν ∈ T
+  hμT : μ ∈ T
+  ready : Infra84Ready W W.eligible T
 
 /-- The joint list of a candidate `v` with a test from `U` and `C`, read in `T`. -/
 abbrev Infra84Frame.candT {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -147,6 +173,14 @@ theorem Lemma83Data.of {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨template, T, hT, val, eX, eY, hvalues, harrows, hpresent⟩ := h
   exact ⟨⟨template, T, hT, val, eX, eY, hvalues, harrows, hpresent⟩⟩
 
+/-- `D.val` with the order instances supplied as arguments, so a later structure can name
+the value without those instances being in scope. -/
+def Lemma83Data.valOf {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} (D : Lemma83Data W P)
+    (I : Type u) (lin : LinearOrder I) (wf : WellFoundedLT I) (ne : Nonempty I)
+    (hI : #I ∈ D.T) : MarkedPair K S W P :=
+  @Lemma83Data.val K S W P D I lin wf ne hI
+
 /-- Objects built for the questioned test (aec.tex 3407–3411). `V` contains the `C`-part
 over `A`. `AH` is `A_{H'}`. `emb` is `V → A_{H'}` over `A`, and `jAH` is Corollary 6.7's
 `A_{H'} → C` over `V`. `UH` is `U_{H'}`, with layout (8) the two arrows `layU`, `layA`
@@ -161,26 +195,6 @@ structure Infra84Built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   hjVC : W.permitted (X := V) (Y := F.C) jVC
   hV : SystemArrow.comp iAV jVC = F.aC
   hcover : ∀ a, ∃ y : Occurrence K S (W.asSystem F.M.hμ V), F.ZC a = jVC.mapOcc y
-  AH : W.Object F.M.μ F.M.hμ
-  emb : SystemArrow K S (W.asSystem F.M.hμ V) (W.asSystem F.M.hμ AH)
-  hemb : W.permitted (X := V) (Y := AH) emb
-  aAH : SystemArrow K S (W.asSystem F.M.hμ F.M.X) (W.asSystem F.M.hμ AH)
-  haAH : W.permitted (X := F.M.X) (Y := AH) aAH
-  htri : SystemArrow.comp iAV emb = aAH
-  jAH : SystemArrow K S (W.asSystem F.M.hμ AH) (W.asSystem F.hμ F.C)
-  hjAH : W.permitted (X := AH) (Y := F.C) jAH
-  hcor : SystemArrow.comp emb jAH = jVC
-  UH : W.Object F.M.μ F.M.hμ
-  layU : SystemArrow K S (W.asSystem F.M.hμ F.M.Y) (W.asSystem F.M.hμ UH)
-  hlayU : W.permitted (X := F.M.Y) (Y := UH) layU
-  layA : SystemArrow K S (W.asSystem F.M.hμ AH) (W.asSystem F.M.hμ UH)
-  hlayA : W.permitted (X := AH) (Y := UH) layA
-  hglue : SystemArrow.comp F.M.incl layU = SystemArrow.comp aAH layA
-  hfree : ∃ e1 : F.M.bIdx ≃ (P.assign F.M.hμ AH).idx,
-    SameGaloisType
-      (⟨F.M.μ, F.M.hμ, UH, layA, hlayA, F.M.bIdx, fun j => layU.mapOcc (F.M.b j)⟩ :
-        TupleOver K S W F.M.hμ AH)
-      (P.assign F.M.hμ AH) e1 (Equiv.refl _)
   /-- Lemma 8.3's data. `H` presents `(A, U, b)` and `H'` is `H` with the universal strip. -/
   D : Lemma83Data W P
   H : Type u
@@ -191,8 +205,7 @@ structure Infra84Built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   hcardH : #H = F.ν
   /-- aec.tex 3407: present `(A, U, b)` as `F^b(H)`. The marked arrow is vertexwise bijective and
   carries the mark (`MarkedArrow.preserves_mark`). -/
-  presIso : MarkedArrow K S W P F.M
-    (@Lemma83Data.val K S W P D H linH wfH neH hH)
+  presIso : MarkedArrow K S W P F.M (D.valOf H linH wfH neH hH)
   presX : ∀ v, Function.Bijective (presIso.onX.onVertex v)
   presY : ∀ v, Function.Bijective (presIso.onY.onVertex v)
   H' : Type u
@@ -203,24 +216,77 @@ structure Infra84Built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   hcardH' : #H' = F.ν
   /-- `H ↪o H'`, the universal strip appended to `H`. -/
   stripEmb : @OrderEmbedding H H' linH.toLE linH'.toLE
-  /-- The template arrow `F^b(H) → F^b(H')` (aec.tex 3369, mixed sizes). -/
+  /-- The template arrow `F^b(H) → F^b(H')` (aec.tex 3369, mixed sizes). `aAH` is
+  `presIso.onX ≫ step.onX` (REPAIR OF STUB DECOMPOSITION, aec.tex 3407). -/
   step : MarkedArrow K S W P
-    (@Lemma83Data.val K S W P D H linH wfH neH hH)
-    (@Lemma83Data.val K S W P D H' linH' wfH' neH' hH')
+    (D.valOf H linH wfH neH hH) (D.valOf H' linH' wfH' neH' hH')
   /-- `(D.val H').μ = ν = M.μ`, so the value's objects live at the level of `A`. -/
-  hlev' : (@Lemma83Data.val K S W P D H' linH' wfH' neH' hH').μ = F.M.μ
-  /-- `A_{H'}` is the base of the Lemma 8.3 value at `H'`. -/
-  hAH : HEq AH (@Lemma83Data.val K S W P D H' linH' wfH' neH' hH').X
+  hlev' : (D.valOf H' linH' wfH' neH' hH').μ = F.M.μ
+  emb : SystemArrow K S (W.asSystem F.M.hμ V)
+    (W.asSystem (D.valOf H' linH' wfH' neH' hH').hμ (D.valOf H' linH' wfH' neH' hH').X)
+  hemb : W.permitted (X := V) (Y := (D.valOf H' linH' wfH' neH' hH').X) emb
+  /-- `V → A_{H'}` over `A`: the composite is the template arrow precomposed with the
+  presentation of `A`. -/
+  htri : SystemArrow.comp iAV emb = SystemArrow.comp presIso.onX step.onX
+  jAH : SystemArrow K S
+    (W.asSystem (D.valOf H' linH' wfH' neH' hH').hμ (D.valOf H' linH' wfH' neH' hH').X)
+    (W.asSystem F.hμ F.C)
+  hjAH : W.permitted (X := (D.valOf H' linH' wfH' neH' hH').X) (Y := F.C) jAH
+  hcor : SystemArrow.comp emb jAH = jVC
+  UH : W.Object F.M.μ F.M.hμ
+  layU : SystemArrow K S (W.asSystem F.M.hμ F.M.Y) (W.asSystem F.M.hμ UH)
+  hlayU : W.permitted (X := F.M.Y) (Y := UH) layU
+  layA : SystemArrow K S
+    (W.asSystem (D.valOf H' linH' wfH' neH' hH').hμ (D.valOf H' linH' wfH' neH' hH').X)
+    (W.asSystem F.M.hμ UH)
+  hlayA : W.permitted (X := (D.valOf H' linH' wfH' neH' hH').X) (Y := UH) layA
+  hglue : SystemArrow.comp F.M.incl layU =
+    SystemArrow.comp (SystemArrow.comp presIso.onX step.onX) layA
+  hfree : ∃ e1 : F.M.bIdx ≃
+      (P.assign (D.valOf H' linH' wfH' neH' hH').hμ (D.valOf H' linH' wfH' neH' hH').X).idx,
+    SameGaloisType
+      (⟨F.M.μ, F.M.hμ, UH, layA, hlayA, F.M.bIdx, fun j => layU.mapOcc (F.M.b j)⟩ :
+        TupleOver K S W (D.valOf H' linH' wfH' neH' hH').hμ
+          (D.valOf H' linH' wfH' neH' hH').X)
+      (P.assign (D.valOf H' linH' wfH' neH' hH').hμ (D.valOf H' linH' wfH' neH' hH').X)
+      e1 (Equiv.refl _)
   /-- `U_{H'}` is the extension of the Lemma 8.3 value at `H'`. -/
-  hUH : HEq UH (@Lemma83Data.val K S W P D H' linH' wfH' neH' hH').Y
+  hUH : HEq UH (D.valOf H' linH' wfH' neH' hH').Y
+
+/-- `A_{H'}` is the base of `D.val H'` (aec.tex 3407). REPAIR OF STUB DECOMPOSITION:
+this is the value, not a field identified with it by `HEq`. -/
+def Infra84Built.base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) : MarkedPair K S W P :=
+  B.D.valOf B.H' B.linH' B.wfH' B.neH' B.hH'
+
+/-- `A_{H'} = (D.val H').X`. -/
+def Infra84Built.AH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) : W.Object B.base.μ B.base.hμ :=
+  B.base.X
+
+/-- `A → A_{H'}` is the template arrow of the strip, precomposed with the presentation
+of `A` (aec.tex 3407, the arrow clause of Lemma 8.3). -/
+def Infra84Built.aAH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) :
+    SystemArrow K S (W.asSystem F.M.hμ F.M.X) (W.asSystem B.base.hμ B.AH) :=
+  SystemArrow.comp B.presIso.onX B.step.onX
+
+theorem Infra84Built.haAH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) :
+    W.permitted (X := F.M.X) (Y := B.AH) B.aAH :=
+  W.comp B.presIso.onX B.step.onX B.presIso.onX_arrow B.step.onX_arrow
 
 /-- `(u, b)` with a tuple `z` of `A_{H'}`, read in `T` over `A_{H'}`. -/
 def Infra84Built.jointT {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {F : Infra84Frame W P} (B : Infra84Built F) {ι β : Type u}
     (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
-    (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH)) :
-    TupleOver K S W F.M.hμ B.AH :=
+    (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) :
+    TupleOver K S W B.base.hμ B.AH :=
   ⟨F.μ, F.hμ, F.Tt, SystemArrow.comp B.jAH F.cT, W.comp B.jAH F.cT B.hjAH F.hcT,
     (ι ⊕ F.M.bIdx) ⊕ β,
     Sum.elim
@@ -232,8 +298,8 @@ def Infra84Built.jointT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {F : Infra84Frame W P} (B : Infra84Built F) {ι β : Type u}
     (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
-    (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH)) :
-    TupleOver K S W F.M.hμ B.AH :=
+    (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) :
+    TupleOver K S W B.base.hμ B.AH :=
   ⟨F.μ, F.hμ, F.Tt', SystemArrow.comp B.jAH F.cT', W.comp B.jAH F.cT' B.hjAH F.hcT',
     (ι ⊕ F.M.bIdx) ⊕ β,
     Sum.elim
@@ -244,21 +310,21 @@ def Infra84Built.jointT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 /-- The mark `b` read in `T` over `A_{H'}`. -/
 def Infra84Built.markT {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W F.M.hμ B.AH :=
+    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W B.base.hμ B.AH :=
   ⟨F.μ, F.hμ, F.Tt, SystemArrow.comp B.jAH F.cT, W.comp B.jAH F.cT B.hjAH F.hcT,
     F.M.bIdx, fun j => F.uT.mapOcc (F.M.b j)⟩
 
 /-- The mark `b'` read in `T'` over `A_{H'}`, through `U ≃ U'`. -/
 def Infra84Built.markT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W F.M.hμ B.AH :=
+    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W B.base.hμ B.AH :=
   ⟨F.μ, F.hμ, F.Tt', SystemArrow.comp B.jAH F.cT', W.comp B.jAH F.cT' B.hjAH F.hcT',
     F.M.bIdx, fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j))⟩
 
 /-- The mark read in layout (8), over `A_{H'}`. This is the tuple in `hfree`. -/
 def Infra84Built.markUH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W F.M.hμ B.AH :=
+    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W B.base.hμ B.AH :=
   ⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx, fun j => B.layU.mapOcc (F.M.b j)⟩
 
 /-- The `T` and `T'` readings of "the marginal of `b` over `A_{H'}` is the prescribed type."
@@ -266,10 +332,10 @@ The layout reading is `Infra84Built.hfree`. -/
 def Infra84Marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {F : Infra84Frame W P} (B : Infra84Built F) : Prop :=
-  (∃ e1 : F.M.bIdx ≃ (P.assign F.M.hμ B.AH).idx,
-      SameGaloisType B.markT (P.assign F.M.hμ B.AH) e1 (Equiv.refl _)) ∧
-    ∃ e1 : F.M.bIdx ≃ (P.assign F.M.hμ B.AH).idx,
-      SameGaloisType B.markT' (P.assign F.M.hμ B.AH) e1 (Equiv.refl _)
+  (∃ e1 : F.M.bIdx ≃ (P.assign B.base.hμ B.AH).idx,
+      SameGaloisType B.markT (P.assign B.base.hμ B.AH) e1 (Equiv.refl _)) ∧
+    ∃ e1 : F.M.bIdx ≃ (P.assign B.base.hμ B.AH).idx,
+      SameGaloisType B.markT' (P.assign B.base.hμ B.AH) e1 (Equiv.refl _)
 
 /-- `V ≤ C` at the level of `A`, containing `A` and the questioned tuple from `C`
 (aec.tex 3407). -/
@@ -289,8 +355,8 @@ def Infra84Built.jointUH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {F : Infra84Frame W P} (B : Infra84Built F) {ι β : Type u}
     (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
-    (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH)) :
-    TupleOver K S W F.M.hμ B.AH :=
+    (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) :
+    TupleOver K S W B.base.hμ B.AH :=
   ⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, (ι ⊕ F.M.bIdx) ⊕ β,
     Sum.elim
       (Sum.elim (fun i => B.layU.mapOcc (u i)) (fun j => B.layU.mapOcc (F.M.b j)))

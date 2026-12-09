@@ -5136,6 +5136,15 @@ aec.tex 3407: "The base presentation of the pair template is a natural term pres
 - Sorry count 48. Done 1638.
 - Next leaf: `infra_84_joint_U` (column 1, Section 8). aec.tex 3412: "each bounded tuple of U, together with b, is isolated over A, whereas the marginal of b over A_{H'} is the prescribed free extension. Lemma 7.2 determines its joint type." The level `ν` has to lie on the tail `general_lemma_7_2` returns. `infra_85_core` was not started. aec.tex 3423: "At further sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level."
 
+### Lemma 8.4 tail against σ (Dec 9)
+interpretation of aec.tex 3401 "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds" and aec.tex 3420 "Close ν under the testing and placement costs for this fixed layout."
+
+`Lemma84Conclusion` is `∃ T, ∃ k, ∀ ν ∈ T, ∀ σ, σ < ν → k ν σ < ν ∧ …`. The tail is chosen before `σ`. The Lemma 7.2 tuple `(b, u)` in `infra_84_joint_U` is bounded by `hu : #ι < F.ν`, not by `σ`. `general_lemma_7_2` and `general_lemma_7_2_mixed` each take one `σ` and return a tail on which the lemma applies to tuples of size at most that `σ` (`retAmalgamationTail` of a class closed under `succ (succ σ)`, and the mixed chain through `infra_72s_tied_of_isolated_mixed`). A level `ν` has to lie on that tail for every infinite `σ < ν`.
+
+`infra_84_diagonal_tail` (`Lemma84Single.lean`) closes `recursionClosedLevels` for a single model. `general_tail_closed_under` closes one bound function `g(σ) < μ` for every `σ < μ`. Neither is membership in the `σ`-dependent Lemma 7.2 tail. The any-scheme diagonal is `infra_72s_diagonal`. `D.T` is only a `Tail`, while Lemma 7.2 takes an `EligibleSubclass`, so `infra_84_tail` starts from `W.eligible` and returns a tail contained in `D.T`.
+
+`A_{H'}` is `(D.val H').X`. `aAH` is `presIso.onX ≫ step.onX`. `hAH` is deleted.
+
 ### infra_84_joint_restrict proved (Dec 9)
 Instance of `infra_72s_tiedFree_restrict_factor` along `A → A_{H'} → C`, using `B.aAH ≫ B.jAH = F.aC`. The mark index is finite, so together with `#ι < ν` the joint index is below `ν`. The conclusion is `IsTiedFreeMixed`, the predicate the general lemma produces. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 

@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T20:03:08Z",
+ "updated": "2026-12-09T20:51:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
+ "sorryCount": 54,
  "doneCount": 1638,
  "counts": {
-  "open": 32,
-  "blocked": 32,
+  "open": 34,
+  "blocked": 35,
   "provisional": 104,
   "done": 1638,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
-  "blocked": 32,
+  "open": 34,
+  "blocked": 35,
   "provisional": 73,
   "done": 1469,
   "idk": 0
@@ -44,9 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_joint_restrict",
-   "from": "blocked",
-   "to": "provisional"
+   "id": "infra_84_joint_C",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_joint_U",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_tail",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -25179,6 +25189,37 @@
    }
   },
   {
+   "id": "infra_72s_diagonal",
+   "label": "7.2 at every bound below the level",
+   "section": 7,
+   "file": "AEC/Section7/infra_72s_diagonal.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "interpretation of aec.tex 3401 and 3420: one tail on which Lemma 7.2 applies for every infinite sigma below the level",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "7.2 at every bound below the level",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "general_lemma_7_2",
+    "general_lemma_7_2_mixed"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1
+  },
+  {
    "id": "infra_72s_mi_over_A",
    "label": "Lem 7.2(2) Moreover, mixed, any scheme: competitor read over A",
    "section": 7,
@@ -47131,7 +47172,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_84_built_V",
@@ -47188,7 +47229,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_84_built_marg",
@@ -47364,7 +47405,8 @@
    "holes": [],
    "blockers": [
     "infra_84_layout_type_general",
-    "infra_84_small_witness_general"
+    "infra_84_small_witness_general",
+    "infra_84_tail"
    ],
    "declKind": "theorem",
    "deps": [
@@ -47375,6 +47417,7 @@
     "infra_84_local_sat_general",
     "infra_84_placed_general",
     "infra_84_small_witness_general",
+    "infra_84_tail",
     "infra_84_thin_scheme_general"
    ],
    "idk": false,
@@ -47495,9 +47538,9 @@
    "label": "8.4 mixed free lift in T",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_C.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Inside T, tp(b, u/C) is the mixed free lift of tp(b, u/A).",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_C_marg, infra_84_tail. Inside T, tp(b, u/C) is the mixed free lift of tp(b, u/A).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47506,10 +47549,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_joint_C_marg",
+    "infra_84_tail"
+   ],
    "declKind": "theorem",
    "deps": [
-    "general_lemma_7_2_mixed"
+    "general_lemma_7_2_mixed",
+    "infra_84_joint_C_marg",
+    "infra_84_tail"
    ],
    "idk": false,
    "axioms": [
@@ -47518,7 +47566,35 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
+  },
+  {
+   "id": "infra_84_joint_C_marg",
+   "label": "8.4 mixed marginal over C",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_C_marg.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "REPAIR OF STUB DECOMPOSITION: b/C is the mixed free lift; the frame already has the prescribed type",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 mixed marginal over C",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
   },
   {
    "id": "infra_84_joint_T",
@@ -47553,7 +47629,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_84_joint_Tprime",
@@ -47588,16 +47664,16 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_84_joint_U",
    "label": "8.4 free lift in the layout",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_U.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Inside U_H', tp(b, u/A_H') is the free lift of tp(b, u/A).",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_U_ext, infra_84_joint_U_marg, infra_84_tail. Inside U_H', tp(b, u/A_H') is the free lift of tp(b, u/A).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47606,10 +47682,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_joint_U_ext",
+    "infra_84_joint_U_marg",
+    "infra_84_tail"
+   ],
    "declKind": "theorem",
    "deps": [
-    "general_lemma_7_2"
+    "general_lemma_7_2",
+    "infra_84_joint_U_ext",
+    "infra_84_joint_U_marg",
+    "infra_84_tail"
    ],
    "idk": false,
    "axioms": [
@@ -47618,7 +47701,63 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
+  },
+  {
+   "id": "infra_84_joint_U_ext",
+   "label": "8.4 layout extends the joint",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_U_ext.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "REPAIR OF STUB DECOMPOSITION: the tuple in U_H' restricts along the template arrow to tp(b, u/A)",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layout extends the joint",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_84_joint_U_marg",
+   "label": "8.4 free marginal over A_H'",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_U_marg.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "REPAIR OF STUB DECOMPOSITION: the b-marginal over A_H' is the free lift of b/A",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 free marginal over A_H'",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
   },
   {
    "id": "infra_84_joint_diag",
@@ -47686,7 +47825,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_84_joint_restrict",
@@ -49105,7 +49244,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_84_strip_extension",
@@ -49372,6 +49511,40 @@
     "Quot.sound"
    ],
    "column": 1
+  },
+  {
+   "id": "infra_84_tail",
+   "label": "8.4 chained tail",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_tail.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_72s_diagonal. interpretation of aec.tex 3401 and 3420: cut D.T by the Lemma 7.2 diagonal, the strip testing tail, and Corollary 6.7",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 chained tail",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_72s_diagonal"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_72s_diagonal",
+    "infra_84_cor67_general",
+    "infra_84_embed_general"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
   },
   {
    "id": "infra_84_term_generation_single",
@@ -49787,7 +49960,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50635,7 +50808,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_9_1_above",
@@ -50675,7 +50848,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_9_1_assemble",
@@ -50985,7 +51158,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_9_2_assemble",
@@ -51551,7 +51724,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69610,6 +69783,61 @@
    "kind": "hard"
   },
   {
+   "from": "general_lemma_7_2",
+   "to": "infra_72s_diagonal",
+   "kind": "hard"
+  },
+  {
+   "from": "general_lemma_7_2_mixed",
+   "to": "infra_72s_diagonal",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_72s_diagonal",
+   "to": "infra_84_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_embed_general",
+   "to": "infra_84_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_cor67_general",
+   "to": "infra_84_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_tail",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_tail",
+   "to": "infra_84_joint_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_tail",
+   "to": "infra_84_joint_C",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_U_ext",
+   "to": "infra_84_joint_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_U_marg",
+   "to": "infra_84_joint_U",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_C_marg",
+   "to": "infra_84_joint_C",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69752,8 +69980,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_joint_C",
-  "infra_84_joint_U",
+  "infra_72s_diagonal",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

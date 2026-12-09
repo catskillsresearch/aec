@@ -40,7 +40,7 @@ theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : Syst
       ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
         ∃ B : Infra84Built F,
           ∀ {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)), #ι < F.ν →
-          ∀ {β : Type u} (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH)), #β < F.ν →
+          ∀ {β : Type u} (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)), #β < F.ν →
             SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
             SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
             W.DiagramEq (X := F.Tt) (Y := B.UH) (B.jointT u z).val (B.jointUH u z).val ∧

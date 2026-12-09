@@ -1,0 +1,40 @@
+module
+
+public import AEC.Section8.Lemma84Layout
+
+/-!
+- result: Lemma 8.4 (Testing beside an isolated small upper object)
+- source: aec.tex:3412
+- step: The layout extends tp(b, u/A) along A → A_{H'}.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- REPAIR OF STUB DECOMPOSITION (aec.tex 3411–3412). The tuple of `(b, u)` in `U_{H'}`
+restricts along `A → A_{H'}` to `tp(b, u/A)`. The arrow is the template arrow
+(`presIso.onX ≫ step.onX`), and the values are the images under the `Y`-clause of that
+arrow. -/
+theorem infra_84_joint_U_ext {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F)
+    {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
+    (_hu : #ι < F.ν) :
+    SameGaloisType
+      (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
+      ((⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
+          Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩ :
+          TupleOver K S W B.base.hμ B.AH).restrict B.aAH B.haAH)
+      (Equiv.refl _) (Equiv.refl _) := by
+  sorry
+
+end
+end AEC

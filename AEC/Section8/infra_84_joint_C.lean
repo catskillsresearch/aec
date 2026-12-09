@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma84Layout
+public import AEC.Section8.infra_84_joint_C_marg
 public import AEC.Section7.general_lemma_7_2_mixed
 
 /-!
@@ -29,7 +30,12 @@ theorem infra_84_joint_C {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (hu : #ι < F.ν)
     (hiso : IsRelativelyIsolated (uIdx := F.M.bIdx) (cIdx := ι)
-      (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)) (Equiv.refl (F.M.bIdx ⊕ ι))) :
+      (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)) (Equiv.refl (F.M.bIdx ⊕ ι)))
+    (hmarg : General.IsTiedFreeMixed F.aC
+      (asTuple F.M.incl F.M.incl_arrow F.M.b)
+      (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx, fun j => F.uT.mapOcc (F.M.b j)⟩ :
+        TupleOver K S W F.hμ F.C)
+      (Equiv.refl F.M.bIdx)) :
     General.IsTiedFreeMixed F.aC
       (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
       (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
@@ -45,7 +51,13 @@ theorem infra_84_joint_Cprime {K : AbstractElementaryClass.{u}} {S : SystemShape
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (hu : #ι < F.ν)
     (hiso : IsRelativelyIsolated (uIdx := F.M.bIdx) (cIdx := ι)
-      (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)) (Equiv.refl (F.M.bIdx ⊕ ι))) :
+      (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)) (Equiv.refl (F.M.bIdx ⊕ ι)))
+    (hmarg : General.IsTiedFreeMixed F.aC'
+      (asTuple F.M'.incl F.M'.incl_arrow (fun j => F.iso.onY.mapOcc (F.M.b j)))
+      (⟨F.μ, F.hμ, F.Tt', F.cT', F.hcT', F.M.bIdx,
+          fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j))⟩ :
+        TupleOver K S W F.hμ F.C)
+      (Equiv.refl F.M.bIdx)) :
     General.IsTiedFreeMixed F.aC'
       (asTuple F.M'.incl F.M'.incl_arrow
         (seqJoint (fun j => F.iso.onY.mapOcc (F.M.b j)) (fun i => F.iso.onY.mapOcc (u i))))

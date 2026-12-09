@@ -33,9 +33,9 @@ theorem infra_84_align_common {K : AbstractElementaryClass.{u}} {S : SystemShape
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {F : Infra84Frame W P} (B : Infra84Built F)
     {ι β : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
-    (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH)) :
+    (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) :
     let e := infra84AlignE ι F.M.bIdx β
-    let Z : PEmpty.{u + 1} → Occurrence K S (W.asSystem F.M.hμ B.AH) := fun p => p.elim
+    let Z : PEmpty.{u + 1} → Occurrence K S (W.asSystem B.base.hμ B.AH) := fun p => p.elim
     (alignJoint (Equiv.refl ((ι ⊕ F.M.bIdx) ⊕ β))
         (typeJoint (p := B.jointT u z) Z)) ∘ e = (B.jointT u z).val ∧
     (alignJoint (Equiv.refl ((ι ⊕ F.M.bIdx) ⊕ β))

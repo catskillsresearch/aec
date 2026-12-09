@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T20:03:08Z\
-**`sorry` tokens in `AEC/`:** 48 · 32 open · 32 blocked · 0 idk · 1638 done + 104 provisional · 1806 nodes.
+**Updated:** 2026-12-09T20:51:00Z\
+**`sorry` tokens in `AEC/`:** 54 · 34 open · 35 blocked · 0 idk · 1638 done + 104 provisional · 1811 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_joint_restrict` | blocked | provisional |
+| `infra_84_joint_C` | open | blocked |
+| `infra_84_joint_U` | open | blocked |
+| `infra_84_tail` | open | blocked |
 
 ## Open now
 
@@ -47,9 +49,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
+| `infra_72s_diagonal` | infra | 7.2 at every bound below the level | `AEC/Section7/infra_72s_diagonal.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
-| `infra_84_joint_C` | infra | 8.4 mixed free lift in T | `AEC/Section8/infra_84_joint_C.lean` |  |
-| `infra_84_joint_U` | infra | 8.4 free lift in the layout | `AEC/Section8/infra_84_joint_U.lean` |  |
+| `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C | `AEC/Section8/infra_84_joint_C_marg.lean` |  |
+| `infra_84_joint_U_ext` | infra | 8.4 layout extends the joint | `AEC/Section8/infra_84_joint_U_ext.lean` |  |
+| `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' | `AEC/Section8/infra_84_joint_U_marg.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -534,6 +538,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -660,6 +677,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_over_B_isolation` | infra | Infra 7.2 over-B isolation |  |
 | done | `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme |  |
 | done | `infra_72_tied_of_isolated_scheme_pos` | infra | Lem 7.2 tied extension with extra points |  |
+| open | `infra_72s_diagonal` | infra | 7.2 at every bound below the level |  |
 | done | `infra_72s_mi_over_A` | infra | Lem 7.2(2) Moreover, mixed, any scheme: competitor read over A |  |
 | done | `infra_72s_mixed_answer` | infra | Lem 7.2 mixed (scheme): answer in the sections carried back to the host of qB |  |
 | done | `infra_72s_mixed_ext` | infra | Lem 7.2 mixed (scheme): extension hypothesis read in the level-ν sections |  |
@@ -944,19 +962,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1566,15 +1571,18 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
 | provisional | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_determine_general` |
-| provisional | `infra_84_determine_general` | infra | 8.4 determination | `infra_84_layout_type_general`, `infra_84_small_witness_general` |
+| provisional | `infra_84_determine_general` | infra | 8.4 determination | `infra_84_layout_type_general`, `infra_84_small_witness_general`, `infra_84_tail` |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
 | done | `infra_84_iso_over_A` | infra | 8.4 isolation over A |  |
-| open | `infra_84_joint_C` | infra | 8.4 mixed free lift in T |  |
+| blocked | `infra_84_joint_C` | infra | 8.4 mixed free lift in T | `infra_84_joint_C_marg`, `infra_84_tail` |
+| open | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C |  |
 | blocked | `infra_84_joint_T` | infra | 8.4 joint type in T | `infra_84_joint_params` |
 | blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
-| open | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
+| blocked | `infra_84_joint_U` | infra | 8.4 free lift in the layout | `infra_84_joint_U_ext`, `infra_84_joint_U_marg`, `infra_84_tail` |
+| open | `infra_84_joint_U_ext` | infra | 8.4 layout extends the joint |  |
+| open | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' |  |
 | provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
 | blocked | `infra_84_joint_params` | infra | 8.4 joint with parameters | `infra_84_joint_U`, `infra_84_joint_restrict` |
 | provisional | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift | `infra_84_joint_C` |
@@ -1630,6 +1638,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_strip_iso` | infra | 8.4 strip presentation iso |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_subobject_general` | infra | 8.4 level-ν subobject |  |
+| blocked | `infra_84_tail` | infra | 8.4 chained tail | `infra_72s_diagonal` |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
 | done | `infra_84_thin_scheme_general` | infra | 8.4 thin witness |  |

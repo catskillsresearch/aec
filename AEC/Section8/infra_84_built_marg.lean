@@ -32,9 +32,9 @@ theorem infra_84_built_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral) {F : Infra84Frame W P}
     (B : Infra84Built F) (hap : General.AmalgamationAt W F.hμ) : Infra84Marg B := by
   have hμle : F.M.μ ≤ F.μ := F.hM.symm ▸ F.hνμ.le
-  have hpν : (P.assign F.M.hμ B.AH).ν ≤ F.μ := by
+  have hpν : (P.assign B.base.hμ B.AH).ν ≤ F.μ := by
     rw [P.assign_level]
-    exact hμle
+    exact B.hlev'.symm ▸ hμle
   have one
       {Tt : W.Object F.μ F.hμ}
       (cT : SystemArrow K S (W.asSystem F.hμ F.C) (W.asSystem F.hμ Tt))
@@ -44,11 +44,11 @@ theorem infra_84_built_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{
       (hb : SameGaloisType
         (⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩ : TupleOver K S W F.hμ F.C)
         (P.assign F.hμ F.C) e (Equiv.refl _)) :
-      ∃ e1 : F.M.bIdx ≃ (P.assign F.M.hμ B.AH).idx,
+      ∃ e1 : F.M.bIdx ≃ (P.assign B.base.hμ B.AH).idx,
         SameGaloisType
           ((⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩ : TupleOver K S W F.hμ F.C).restrict
             B.jAH B.hjAH)
-          (P.assign F.M.hμ B.AH) e1 (Equiv.refl _) := by
+          (P.assign B.base.hμ B.AH) e1 (Equiv.refl _) := by
     let bC : TupleOver K S W F.hμ F.C := ⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩
     let r1 := (P.assign F.hμ F.C).restrict B.jAH B.hjAH
     have hr1 : r1.ν = F.μ := by
@@ -58,7 +58,7 @@ theorem infra_84_built_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     obtain ⟨hTied, -⟩ := hTA B.AH F.C B.jAH B.hjAH
     have htrans := infra_79s_trans_at hpack hap hr1 hpν (le_refl F.μ) hTied
       (SameGaloisType.symm hres)
-    let eTA := (P.arity F.M.hμ B.AH).trans (P.arity F.hμ F.C).symm
+    let eTA := (P.arity B.base.hμ B.AH).trans (P.arity F.hμ F.C).symm
     refine ⟨e.trans eTA.symm, ?_⟩
     exact infra_79s_sameGalois_reindex (SameGaloisType.symm htrans) eTA.symm
       (e.trans eTA.symm) (Equiv.refl _)

@@ -43,6 +43,8 @@ theorem infra_84_joint_restrict {K : AbstractElementaryClass.{u}} {S : SystemSha
         TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH)
       (Equiv.refl (F.M.bIdx ⊕ ι)) := by
   have hlev : F.M.μ ≤ F.μ := F.hM.symm ▸ F.hνμ.le
+  have hνν' : F.M.μ ≤ B.base.μ := le_of_eq B.hlev'.symm
+  have hν'μ : B.base.μ ≤ F.μ := B.hlev'.symm ▸ hlev
   have hι : #ι < F.M.μ := F.hM.symm ▸ hu
   have hidx : #(F.M.bIdx ⊕ ι) < F.M.μ := by
     haveI : Finite F.M.bIdx :=
@@ -50,7 +52,7 @@ theorem infra_84_joint_restrict {K : AbstractElementaryClass.{u}} {S : SystemSha
     have hb : #F.M.bIdx < ℵ₀ := Cardinal.lt_aleph0_of_finite _
     rw [mk_sum, lift_id, lift_id]
     exact add_lt_of_lt (W.eligible_infinite _ F.M.hμ) (hb.trans_le (W.eligible_infinite _ F.M.hμ)) hι
-  exact infra_72s_tiedFree_restrict_factor (le_refl F.M.μ) hlev F.aC F.haC B.aAH B.haAH
+  exact infra_72s_tiedFree_restrict_factor hνν' hν'μ F.aC F.haC B.aAH B.haAH
     B.jAH B.hjAH hfact (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
     (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
       Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :

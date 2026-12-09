@@ -233,6 +233,7 @@ public import AEC.Section7.GeneralCompactPlacement
 public import AEC.Section6.General615
 public import AEC.Section7.GeneralPackage
 public import AEC.Section7.general_lemma_7_2_mixed
+public import AEC.Section7.infra_72s_diagonal
 public import AEC.Section7.GeneralTheorem79Scheme
 public import AEC.Section7.GeneralTheorem713Scheme
 public import AEC.Section7.GeneralPresentationF
@@ -538,6 +539,7 @@ public import AEC.Section8.infra_84_strip_general
 public import AEC.Section8.infra_84_embed_general
 public import AEC.Section8.infra_84_cor67_general
 public import AEC.Section8.infra_84_bound_general
+public import AEC.Section8.infra_84_tail
 public import AEC.Section8.infra_84_determine_general
 public import AEC.Section8.infra_84_built_V
 public import AEC.Section8.infra_84_built_strip
@@ -547,7 +549,10 @@ public import AEC.Section8.infra_84_built_embed
 public import AEC.Section8.infra_84_built_marg
 public import AEC.Section8.infra_84_built
 public import AEC.Section8.infra_84_iso_over_A
+public import AEC.Section8.infra_84_joint_U_ext
+public import AEC.Section8.infra_84_joint_U_marg
 public import AEC.Section8.infra_84_joint_U
+public import AEC.Section8.infra_84_joint_C_marg
 public import AEC.Section8.infra_84_joint_C
 public import AEC.Section8.infra_84_joint_restrict
 public import AEC.Section8.infra_84_joint_params

@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma84Layout
+public import AEC.Section8.infra_84_tail
 public import AEC.Section8.infra_84_small_witness_general
 public import AEC.Section8.infra_84_layout_bound_general
 public import AEC.Section8.infra_84_thin_scheme_general
@@ -39,12 +40,17 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     (hpres : Lemma83Conclusion W P) (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) (hbound : Infra84Bound W) :
     Lemma84Conclusion W P := by
-  obtain ⟨TT, hT, -, hlt⟩ :=
-    infra_84_layout_bound_general W _hpack W.eligible _hElig
+  obtain ⟨D⟩ := Lemma83Data.of hpres
+  obtain ⟨T, hT, -, hready⟩ := infra_84_tail W _hpack _hElig D
+  obtain ⟨TT, hsubTT⟩ := hready.hembed
   let k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} := fun _ σ => TT.g (max σ ℵ₀)
-  refine ⟨TT.T, hT, k, ?_⟩
+  refine ⟨T, hT, k, ?_⟩
   intro ν hν σ hσ
-  refine ⟨hlt ν hν σ hσ, ?_⟩
+  have hlt : TT.g (max σ ℵ₀) < ν := by
+    have hνTT : ν ∈ TT.T := hsubTT hν
+    have hν0 : ℵ₀ < ν := (TT.mem hνTT).2.1
+    exact (TT.mem hνTT).2.2 (max σ ℵ₀) (le_max_right _ _) (max_lt hσ hν0)
+  refine ⟨hlt, ?_⟩
   intro μ hμ hνμ M M' hM hM' iso isoX isoY C Tt Tt' aC aC' cT cT' uT uT'
     haC haC' hcT hcT' huT huT' hfix hsq hsq' hb hb' htypes α v v' hα hAgree
     ιU ιC ZU ZC hbig
@@ -59,12 +65,13 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     hfix := hfix, hsq := hsq, hsq' := hsq'
     hb := hb, hb' := hb', htypes := htypes
     questU := ιU, questC := ιC, ZU := ZU, ZC := ZC, hquest := hbig
+    T := T, hνT := hν, hμT := hμ, ready := hready
   }
   obtain ⟨ιU', ιC', ZU', ZC', _AH, _jAH, -, hle, -, hdis'⟩ :=
     infra_84_small_witness_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
-      hpres hsub hstrip hembed h67 hbound TT F hν σ hσ v v' hα hdis
+      hpres hsub hstrip hembed h67 hbound TT F (hsubTT hν) σ hσ v v' hα hdis
   have hclose : #ιU' + #ιC' ≤ k ν σ ∧ #ιU' + #ιC' < ν :=
-    ⟨hle, infra_84_thin_scheme_general hle (hlt ν hν σ hσ)⟩
+    ⟨hle, infra_84_thin_scheme_general hle hlt⟩
   exact hdis' (hAgree ZU' ZC' hclose.1)
 
 end

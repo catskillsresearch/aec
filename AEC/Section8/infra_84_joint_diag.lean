@@ -32,7 +32,7 @@ theorem infra_84_joint_diag {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     {F : Infra84Frame W P} (B : Infra84Built F)
     {ι β : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (hu : #ι < F.ν)
-    (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH))
+    (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH))
     (hz : #β < F.ν)
     (hT : SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _))
     (hT' : SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _)) :
@@ -55,7 +55,7 @@ theorem infra_84_joint_diag {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     Cardinal.mk_congr (Equiv.sumEmpty ((ι ⊕ F.M.bIdx) ⊕ β) PEmpty.{u + 1})
   have hboundν : #(((ι ⊕ F.M.bIdx) ⊕ β) ⊕ PEmpty.{u + 1}) < F.ν := hempty ▸ hσ
   have hboundμ : #(((ι ⊕ F.M.bIdx) ⊕ β) ⊕ PEmpty.{u + 1}) < F.μ := hboundν.trans F.hνμ
-  let Z : PEmpty.{u + 1} → Occurrence K S (W.asSystem F.M.hμ B.AH) := fun p => p.elim
+  let Z : PEmpty.{u + 1} → Occurrence K S (W.asSystem B.base.hμ B.AH) := fun p => p.elim
   have hidxT : (B.jointT u z).idx = ((ι ⊕ F.M.bIdx) ⊕ β) := rfl
   have hidxT' : (B.jointT' u z).idx = ((ι ⊕ F.M.bIdx) ⊕ β) := rfl
   have d := infra_79s_diagramEq_of_sameGalois hT Z

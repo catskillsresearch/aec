@@ -29,7 +29,7 @@ theorem infra_84_joint_params {K : AbstractElementaryClass.{u}} {S : SystemShape
     {F : Infra84Frame W P} (B : Infra84Built F)
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (hu : #ι < F.ν)
-    {β : Type u} (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH))
+    {β : Type u} (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH))
     (hz : #β < F.ν)
     (hTU : SameGaloisType
       ((⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
@@ -37,7 +37,7 @@ theorem infra_84_joint_params {K : AbstractElementaryClass.{u}} {S : SystemShape
         TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH)
       (⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩ :
-        TupleOver K S W F.M.hμ B.AH)
+        TupleOver K S W B.base.hμ B.AH)
       (Equiv.refl _) (Equiv.refl _)) :
     SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) := by
   sorry
@@ -48,7 +48,7 @@ theorem infra_84_joint_params_prime {K : AbstractElementaryClass.{u}} {S : Syste
     {F : Infra84Frame W P} (B : Infra84Built F)
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (hu : #ι < F.ν)
-    {β : Type u} (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH))
+    {β : Type u} (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH))
     (hz : #β < F.ν)
     (hTU : SameGaloisType
       ((⟨F.μ, F.hμ, F.Tt', F.cT', F.hcT', F.M.bIdx ⊕ ι,
@@ -57,7 +57,7 @@ theorem infra_84_joint_params_prime {K : AbstractElementaryClass.{u}} {S : Syste
         TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH)
       (⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩ :
-        TupleOver K S W F.M.hμ B.AH)
+        TupleOver K S W B.base.hμ B.AH)
       (Equiv.refl _) (Equiv.refl _)) :
     SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) := by
   sorry
