@@ -5070,7 +5070,6 @@
   ],
   "infra_83_eval_occ_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7236,7 +7235,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T06:37:08Z",
+ "generated": "2026-12-09T06:50:59Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

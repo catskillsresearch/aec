@@ -59,11 +59,11 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
   classical
   obtain ⟨TT⟩ := infra_72_testing_tail W hpack R hR
   open Charts83G in
-  obtain ⟨occH, hinj, hrF, hrR⟩ := infra_83_eval_occ_general (DD := DD) Hc A TT.N
+  obtain ⟨hinj, hrF, hrR⟩ := infra_83_eval_occ_general Hc A TT.N
   open Charts83G in
-  obtain ⟨bIdx, b, realEq, hmk, hmR, hmS⟩ := infra_83_eval_mark_general (DD := DD) Hc A TT.N occH
+  obtain ⟨bIdx, b, realEq, hmk, hmR, hmS⟩ := infra_83_eval_mark_general (DD := DD) Hc A TT.N
   open Charts83G in
-  obtain ⟨ret, hrE, hrS⟩ := infra_83_eval_ret_general (DD := DD) Hc A TT.N occH
+  obtain ⟨ret, hrE, hrS⟩ := infra_83_eval_ret_general (DD := DD) Hc A TT.N
   open Charts83G in
   obtain ⟨w1, w2, w3⟩ := infra_83_eval_wit_general (DD := DD) Hc A TT.N
   open Charts83G in
@@ -104,7 +104,7 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
               (Charts83G.eXo Hc A TT.N I hI v x)))))) = _
         rw [Language.Equiv.symm_apply_apply, Language.Equiv.symm_apply_apply,
           (Charts83G.XY Hc).lam_ι]
-      occH := occH, occH_inj := hinj, hredF := hrF, hredR := hrR
+      occH := Charts83G.occo Hc A TT.N, occH_inj := hinj, hredF := hrF, hredR := hrR
       witIncl := w1, witL := w2, witOrd := w3
       ddIncl := d1, ddL := d2, ddOrdX := d3, ddOrdY := d4
       ret := ret, hretEval := hrE, hmarkRel := hmR, markSupp := hmS

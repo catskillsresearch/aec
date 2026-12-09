@@ -9,7 +9,8 @@ public import AEC.Section8.LSSystem83
 Model-independent (used for `X_H → Y_H → L_H`, aec.tex 3364-3368). If `F` has finite support,
 every point of `F(J_I)` (`J_I` the colimit of `H` over the finite supports of `I`) comes from one
 `F(H_k)`; compatible `τ`-embeddings `θ_k : F(H_k) → F(H'_k)` followed by compatible order maps
-`κ_s : H'_k → T` glue to one `τ`-embedding `F(J_I) → F(T)`.
+`κ_s : H'_k → T` glue to one `τ`-embedding `F(J_I) → F(T)`. Compatible maps of sets on the finite
+levels descend to `F(J_I)` (`template_desc`, used for the occurrences of `Y_H` in `EH`).
 -/
 
 @[expose] public section
@@ -97,6 +98,30 @@ theorem template_common {n : ℕ} (x : Fin n → ((F.present (ColH h hcomp I)).o
     (Finset.le_sup (f := fun i => (s i).1) (Finset.mem_univ i)).trans (Finset.subset_insert _ _)
   exact ⟨U, fun i => (F.onOrder (phiH h I (hsub i))).onVertex v (y i), fun i => by
     rw [template_lift F h hid hcomp I v (hsub i), hy]⟩
+
+include fs in
+/-- **Maps out of `F` of a chart colimit** (model-independent): a family of maps on the finite
+levels, compatible along inclusions of supports, descends to `F(J_I)`. -/
+theorem template_desc {X : Type*}
+    (f : ∀ s : Idx I, ((F.present (H s.1.card.pred)).obj v).carrier → X)
+    (hf : ∀ {s t : Idx I} (hst : s.1 ⊆ t.1) y, f t ((F.onOrder (phiH h I hst)).onVertex v y) = f s y) :
+    ∃ g : ((F.present (ColH h hcomp I)).obj v).carrier → X, ∀ (s : Idx I) y,
+      g ((F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)).onVertex v y) =
+        f s y := by
+  classical
+  let io := fun s : Idx I => F.onOrder (iota (phiH h I) (phiH_comp h hcomp I) (phiH_id h hid I) s)
+  choose sx yx hyx using fun x => template_cover F fs h hid hcomp I v x
+  refine ⟨fun x => f (sx x) (yx x), fun s y => ?_⟩
+  let x := (io s).onVertex v y
+  let U : Idx I := up s (sx x)
+  have h1 : s.1 ⊆ U.1 := Finset.subset_union_left
+  have h2 : (sx x).1 ⊆ U.1 := Finset.subset_union_right
+  have e : (F.onOrder (phiH h I h1)).onVertex v y = (F.onOrder (phiH h I h2)).onVertex v (yx x) := by
+    apply ((io U).onVertex v).injective
+    show (io U).onVertex v _ = (io U).onVertex v _
+    rw [template_lift F h hid hcomp I v h1, template_lift F h hid hcomp I v h2, hyx]
+  show f (sx x) (yx x) = _
+  rw [← hf h2, ← e, hf h1]
 
 variable {H' : ℕ → Type u} [∀ k, LinearOrder (H' k)] [∀ k, Nonempty (H' k)]
   (h' : ∀ {k l : ℕ}, (Fin (k + 1) ↪o Fin (l + 1)) → H' k ↪o H' l)

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T06:37:08Z",
+ "updated": "2026-12-09T06:50:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 49,
- "doneCount": 1614,
+ "sorryCount": 48,
+ "doneCount": 1615,
  "counts": {
-  "open": 39,
+  "open": 38,
   "blocked": 29,
   "provisional": 107,
-  "done": 1614,
+  "done": 1615,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 39,
+  "open": 38,
   "blocked": 29,
   "provisional": 75,
-  "done": 1448,
+  "done": 1449,
   "idk": 0
  },
  "legend": {
@@ -44,13 +44,8 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_XY_lam_general",
+   "id": "infra_83_eval_occ_general",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_XY_transport_general",
-   "from": "blocked",
    "to": "done"
   }
  ],
@@ -38014,7 +38009,7 @@
    "id": "infra_83_bundleOf_placeSucc",
    "label": "Sample bundles enumerated by s ⊆ t agree along the position map",
    "section": 8,
-   "file": "AEC/Section8/Lemma83Isolation.lean",
+   "file": "AEC/Section8/BundlePlace83.lean",
    "status": "done",
    "blocker": null,
    "detail": "Cycle 117: proved.",
@@ -39448,7 +39443,9 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_83_eval_occ_general"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -39465,7 +39462,7 @@
    "label": "Lemma 8.3 (scheme): occurrences of Y_H in the expansion, vertex reducts",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_occ_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3346, 3364",
    "path": "main",
@@ -39476,11 +39473,12 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_83_bundleOf_placeSucc"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39504,7 +39502,9 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_83_eval_occ_general"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
@@ -39577,7 +39577,6 @@
     "infra_83_eval_chartlink_general",
     "infra_83_eval_dd_general",
     "infra_83_eval_mark_general",
-    "infra_83_eval_occ_general",
     "infra_83_eval_ret_general",
     "infra_83_eval_supp_general",
     "infra_83_eval_wit_general"
@@ -42093,7 +42092,7 @@
    "id": "infra_83_orderEmbOfFin_placeSucc",
    "label": "Position maps of supports commute with increasing enumerations",
    "section": 8,
-   "file": "AEC/Section8/Lemma83Isolation.lean",
+   "file": "AEC/Section8/BundlePlace83.lean",
    "status": "done",
    "blocker": null,
    "detail": "Cycle 117: proved.",
@@ -68540,6 +68539,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_bundleOf_placeSucc",
+   "to": "infra_83_eval_occ_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_occ_general",
+   "to": "infra_83_eval_mark_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_occ_general",
+   "to": "infra_83_eval_ret_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68685,7 +68699,6 @@
   "infra_83_eval_chartlink_general",
   "infra_83_eval_dd_general",
   "infra_83_eval_mark_general",
-  "infra_83_eval_occ_general",
   "infra_83_eval_ret_general",
   "infra_83_eval_supp_general",
   "infra_83_eval_wit_general",

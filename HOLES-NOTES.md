@@ -4545,3 +4545,10 @@ English 3368-3369: "They also prove this for maps induced by order embeddings of
 
 ### infra_83_XY_lam_general proved (Dec 9); infra_83_XY_transport_general now sorry-free
 English 3364-3368: "L_H = F(J_H + W_H) ... X_H → Y_H → L_H componentwise strong over X_H → L_H." At each finite level `λ_k ∘ ι_k = F(inl)` (`level_emb2`): in the witness sample `toL ∘ incl ∘ eJ = eL ∘ F(inl)` (`Sample83G.overX`) and `e02 ∘ inl = inl ∘ e0`; the glued maps follow from `relJZ_to`/`relZL_of`. No new decisions.
+
+### infra_83_eval_occ_general proved (Dec 9)
+English 3346 "Expand a sample by sorts for the orders and charts, chart evaluation maps, the inclusions, and the mark"; 3363-3365 "evaluate the extracted term data on H ... Y_H ≃ F(Z_H). Representation equalities concern fixed finite tuples of terms and therefore hold in actual homogeneous samples."
+- Finite level (`level_occ`): in the expanded witness sample of level k (`SL.expands` on `Hull83.witB`), a point of F(G 1 k) goes to the hull element `evalFn 1 v l (positions)` of any representative; its value is `occ ⟨v, eZ (F(e1) ρ)⟩`, so the map is well defined, injective on occurrences, and commutes with `funMap`/`RelMap` through `SL.red`. Carried by the hull maps (`ocL_map`).
+- In `EH`: the hull of size |s| embeds by `Es s = hullEmb (bundleOf seq s) ∘ hullMapEmb id` (types agree by `A.evaluates` and `witB.tp`), compatible along supports (`Es_compat`, `infra_83_bundleOf_placeSucc`). New model-independent `OCol83.template_desc` (TemplateColim83): compatible maps of sets on the finite levels descend to F of the chart colimit; this gives `occo`.
+- REPAIR OF STUB DECOMPOSITION (not of the paper): `infra_83_eval_occ_general` is stated for the constructed map `occo` instead of an existential, and `infra_83_eval_mark_general`/`infra_83_eval_ret_general` take `occo` instead of an arbitrary `occH` parameter (their clauses `hmarkRel`, `hretEval` are false for an arbitrary map).
+- `infra_83_orderEmbOfFin_placeSucc`, `infra_83_bundleOf_placeSucc` moved unchanged from `Lemma83Isolation` to the new model-independent `BundlePlace83` (the any-scheme file cannot import the single-model assembly). No new hypotheses.
