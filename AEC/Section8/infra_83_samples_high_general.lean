@@ -138,8 +138,9 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
       OrderSat83.OrderSaturated κ Sm.J.α ∧ OrderSat83.OrderSaturated κ Sm.Z.α ∧
       OrderSat83.OrderSaturated κ Sm.Wo.α ∧
       Nonempty (ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) ∧
-      ∀ j : ft.ι, Sm.M.incl.onVertex (ft.vtx j) (Sm.eJ (ft.vtx j) (fs.realize _ (ft.term j))) =
-        Sm.eZ (ft.vtx j) (fs.realize _ (ft.term j)) := by
+      (∀ j : ft.ι, Sm.M.incl.onVertex (ft.vtx j) (Sm.eJ (ft.vtx j) (fs.realize _ (ft.term j))) =
+        Sm.eZ (ft.vtx j) (fs.realize _ (ft.term j))) ∧
+      Sm.PresBy N := by
   classical
   -- REPAIR OF STUB DECOMPOSITION (Dec 9): the samples are presented by a presentation with fixed
   -- distinguished data (Definition 5.2(2), aec.tex 2103; aec.tex 4072; `DDFixedPres`)
@@ -189,7 +190,7 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
   -- the Corollary 6.16 family (3348)
   obtain ⟨AR⟩ := TT.retract hμT M.X M.Y M.incl M.incl_arrow
   obtain ⟨χ⟩ := Cardinal.eq.1 (hWc.trans (mk_lvlOrder hμ0).symm)
-  refine ⟨M.μ, TT.subclass.1 hμT, (le_max_left _ _).trans hθμ, hκμ,
+  let Sm : Sample83G W P M.μ :=
     { M := M, level := rfl, J := ⟨J⟩, Z := ⟨Z⟩, Wo := ⟨Wo⟩, padJ := hJp, padZ := hZp,
       padW := hWp, denseJ := hJd, denseZ := hZd, denseW := hWd, cardJ := hJc, cardZ := hZc,
       cardW := hWc, strip := fun w => fib (χ w),
@@ -210,8 +211,14 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
       eZ_edge := fun {i j} h x => by
         rw [heZ, heZ, ← TT.N.e_edge]
         exact (congrFun (congrArg DFunLike.coe (φZ.comm h)) _).symm
-      eL_edge := fun {i j} h x => TT.N.e_edge M.hμ (stripAppend J Wo) hJWc h x }, hJs, hZs, hWs, ⟨AR⟩,
-    fun j => ?_⟩
+      eL_edge := fun {i j} h x => TT.N.e_edge M.hμ (stripAppend J Wo) hJWc h x }
+  have hPres : Sm.PresBy TT.N := by
+    refine ⟨⟨⟨hJp⟩, Sm.cardJ, ⟨e, he, fun v x => rfl⟩⟩,
+      ⟨inferInstance, hJWc,
+        ⟨SystemArrow.refl (W.asSystem M.hμ Sm.L),
+          W.structural_iso _ _ _ (W.isStructIso_refl _), fun v x => rfl⟩⟩⟩
+  refine ⟨M.μ, TT.subclass.1 hμT, (le_max_left _ _).trans hθμ, hκμ, Sm, hJs, hZs, hWs, ⟨AR⟩,
+    fun j => ?_, hPres⟩
   -- the fixed data of `X = F(J)` and `Y ≃ F(Z)` agree (`Section8Arrows`: `incl ∘ e` and `φZ` are
   -- arrows of `C`)
   show M.incl.onVertex _ (e.onVertex _ (TT.N.e M.hμ J hJc _ _)) = _

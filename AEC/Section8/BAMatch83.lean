@@ -93,10 +93,10 @@ structure ExpWit83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 theorem ExpWit83.ofExpands {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {SL : SampleLang83G W P R} {DD : DistinguishedData W}
-    (hSL : DDFixedAt DD SL.pres SL.ft)
+    (hSL : DDFixedAt DD SL.pres SL.ft) (harr : Section8Arrows W DD)
     {M : Type u} [SL.L.Structure M] (hadm : SL.Adm M) :
     ∃ E : ExpWit83 SL.toSampleLangData83G DD M, E.lab = hSL.choose := by
-  obtain ⟨μ, hμ, Sm, hBy, ddX, ddL⟩ := SL.expandsDD DD hSL M hadm
+  obtain ⟨μ, hμ, Sm, hBy, ddX, ddL⟩ := SL.expandsDD DD hSL harr M hadm
   obtain ⟨occ, hocc, -, -, hJ, -, hW, -,
     ⟨cJ, cZ, cL, iJ, -, iL, hinl, c0, -, c2, l0, -, l2, -, -, -, -, -, r2⟩, -,
     ⟨AR, ix, hix, hret, hisR⟩, hmC, hvtx⟩ := hBy

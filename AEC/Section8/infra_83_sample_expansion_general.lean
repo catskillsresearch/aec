@@ -283,12 +283,12 @@ theorem sat_eq : @SampleLangData83G.sat _ _ W P R (data P R fs ft) C.Car (C.str 
   exact (Cardinal.mk_range_eq C.se C.se_inj).trans (Cardinal.mk_out C.κ)
 
 /-- **The expanded sample satisfies the clauses of `Expands`** (3346-3358). -/
-theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
+theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
     (sZ : OrderSat83.OrderSaturated C.κ C.Sm.Z.α) (sW : OrderSat83.OrderSaturated C.κ C.Sm.Wo.α) :
-    @SampleLangData83G.Expands _ _ W P R (data P R fs ft) C.Car (C.str fs) := by
+    @SampleLangData83G.ExpandsBy _ _ W P R (data P R fs ft) C.Car (C.str fs) C.μ C.Sm := by
   let _ := C.str fs
   have hsat := C.sat_eq (R := R) (ft := ft) fs
-  refine ⟨C.μ, hR, C.Sm, C.occ, C.occ_inj, ?_, ?_, by rw [hsat]; exact sJ, by rw [hsat]; exact sZ,
+  refine ⟨C.occ, C.occ_inj, ?_, ?_, by rw [hsat]; exact sJ, by rw [hsat]; exact sZ,
     by rw [hsat]; exact sW, ?_, ⟨C.cJ, C.cZ, C.cL, C.cJ_inj, C.cZ_inj, C.cL_inj, fun j => rfl,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨C.ws, ?_, ?_⟩, ⟨C.AR, C.ix, C.ix_inj, ?_, fun x => ?_⟩,
     fun j => ?_, fun v x => ?_⟩
@@ -451,16 +451,25 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
       OrderSat83.OrderSaturated κ Sm.J.α ∧ OrderSat83.OrderSaturated κ Sm.Z.α ∧
       OrderSat83.OrderSaturated κ Sm.Wo.α ∧
       Nonempty (ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) ∧
-      ∀ j : ft.ι, Sm.M.incl.onVertex (ft.vtx j) (Sm.eJ (ft.vtx j) (fs.realize _ (ft.term j))) =
-        Sm.eZ (ft.vtx j) (fs.realize _ (ft.term j))) :
+      (∀ j : ft.ι, Sm.M.incl.onVertex (ft.vtx j) (Sm.eJ (ft.vtx j) (fs.realize _ (ft.term j))) =
+        Sm.eZ (ft.vtx j) (fs.realize _ (ft.term j))) ∧
+      Sm.PresBy N) :
     ∃ SL : SampleLang83G W P R, DDFixedAt DD SL.pres SL.ft := by
   classical
   refine ⟨SampleLang83G.mk (SampleExp83.data P R fs ft)
-    (fun M _ => (SampleExp83.data P R fs ft).Expands M ∧ (SampleExp83.data P R fs ft).DDEval M)
-    (fun κ => ?_) (fun _ _ h => h.1) N (fun _ _ h => h.2)
-    (fun DD' hSL M _ hAdm =>
-      infra_83_sample_dd_host_general (SampleExp83.data P R fs ft) N hSL (M := M) hAdm), hN⟩
-  obtain ⟨μ, hμR, -, hκμ, Sm, sJ, sZ, sW, ⟨AR⟩, hdd⟩ := hS (max κ ℵ₀) 0 (le_max_right _ _)
+    (fun M _ =>
+      (∃ μ ∈ R, ∃ Sm : Sample83G W P μ,
+        (SampleExp83.data P R fs ft).ExpandsBy M μ Sm ∧ Sm.PresBy N) ∧
+      (SampleExp83.data P R fs ft).DDEval M)
+    (fun κ => ?_)
+    (fun _ _ h => by
+      obtain ⟨μ, hμ, Sm, hBy, -⟩ := h.1
+      exact ⟨μ, hμ, Sm, hBy⟩)
+    N (fun _ _ h => h.2)
+    (fun DD' hSL harr' M _ hAdm =>
+      infra_83_sample_dd_host_general (SampleExp83.data P R fs ft) N harr' hSL (M := M) hAdm.1), hN⟩
+  obtain ⟨μ, hμR, -, hκμ, Sm, sJ, sZ, sW, ⟨AR⟩, hdd, hPres⟩ :=
+    hS (max κ ℵ₀) 0 (le_max_right _ _)
   let C : SampleExp83.Ctx W P := ⟨μ, Sm, AR, max κ ℵ₀⟩
   -- REPAIR OF STUB DECOMPOSITION (Dec 9): the distinguished sequence is indexed by the initial
   -- ordinal of `μ`, increasing in each chart (slots `zSlot = 0`, `jSlot = 2`, `wSlot = 3`) through
@@ -473,7 +482,7 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
   obtain ⟨e⟩ := Cardinal.eq.1 (hα.trans (Sm.level.symm.trans AR.index_card.symm))
   let _ := C.str fs
   refine ⟨μ.ord.ToType, inferInstance, inferInstance, C.Car, C.str fs,
-    ⟨C.expands_str R fs hμR sJ sZ sW, C.ddEval_str R fs hdd⟩, ?_, ?_,
+    ⟨⟨μ, hμR, Sm, C.expands_str R fs sJ sZ sW, hPres⟩, C.ddEval_str R fs hdd⟩, ?_, ?_,
     fun a => ![C.cZ (fz a), C.ix (e a), C.cJ (fj a), C.cL (toLex (Sum.inr (fw a)))],
     fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · rw [hα]; exact (le_max_left _ _).trans hκμ.le

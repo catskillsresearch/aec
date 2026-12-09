@@ -108,6 +108,30 @@ structure Sample83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   eL_edge : ∀ {i j : S.Vertex} (h : S.specified i j) x,
     (W.asSystem M.hμ L).edge h (eL i x) = eL j ((W.template.present (J.α ⊕ₗ Wo.α)).edge h x)
 
+/-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the sample is presented by `N`
+(aec.tex 3341 "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)"; aec.tex 3343 "L = F(J + W)").
+`eJ` is an arrow of `W` applied to `N.e` on `J`; `eL` is an arrow of `W` applied to `N.e` on
+`J ⊕ₗ W`. No distinguished data. -/
+def Sample83G.PresBy {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {μ : Cardinal.{u}}
+    {fs : W.template.FiniteSupport}
+    (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))
+    (Sm : Sample83G W P μ) : Prop :=
+  (∃ (hpad : Fact (IsPadded Sm.J.α)) (hJ : #Sm.J.α = Sm.M.μ),
+    letI : Fact (IsPadded Sm.J.α) := hpad
+    ∃ e : SystemArrow K S
+        (W.asSystem Sm.M.hμ (N.pres Sm.M.hμ Sm.J.α hJ))
+        (W.asSystem Sm.M.hμ Sm.M.X),
+      W.permitted (X := N.pres Sm.M.hμ Sm.J.α hJ) (Y := Sm.M.X) e ∧
+      ∀ v x, Sm.eJ v x = e.onVertex v (N.e Sm.M.hμ Sm.J.α hJ v x)) ∧
+  (∃ (hpad : Fact (IsPadded (Sm.J.α ⊕ₗ Sm.Wo.α))) (hLW : #(Sm.J.α ⊕ₗ Sm.Wo.α) = Sm.M.μ),
+    letI : Fact (IsPadded (Sm.J.α ⊕ₗ Sm.Wo.α)) := hpad
+    ∃ g : SystemArrow K S
+        (W.asSystem Sm.M.hμ (N.pres Sm.M.hμ (Sm.J.α ⊕ₗ Sm.Wo.α) hLW))
+        (W.asSystem Sm.M.hμ Sm.L),
+      W.permitted (X := N.pres Sm.M.hμ (Sm.J.α ⊕ₗ Sm.Wo.α) hLW) (Y := Sm.L) g ∧
+      ∀ v x, Sm.eL v x = g.onVertex v (N.e Sm.M.hμ (Sm.J.α ⊕ₗ Sm.Wo.α) hLW v x))
+
 /-- **The samples and their language: the fixed language** (data part of `SampleLang83G`) (3346-3358): "Expand a sample by sorts for the orders and
 charts, chart evaluation maps, the inclusions, and the mark. ... This is one fixed set-sized
 finitary expansion." `Adm` marks the expanded samples; `large` is the availability of arbitrarily
@@ -361,7 +385,7 @@ structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   The clause is for every `DD` whose data are fixed on `pres`. Filled by
   `infra_83_sample_dd_host_general`. -/
   expandsDD : ∀ (DD : DistinguishedData W) (hSL : DDFixedAt DD pres ft)
-    (M : Type u) [L.Structure M], Adm M →
+    (harr : Section8Arrows W DD) (M : Type u) [L.Structure M], Adm M →
       ∃ μ ∈ R, ∃ Sm : Sample83G W P μ, toSampleLangData83G.ExpandsBy M μ Sm ∧
         DDHostClause DD ft hSL.choose Sm.M.X Sm.eJ ∧
         DDHostClause DD ft hSL.choose Sm.L Sm.eL

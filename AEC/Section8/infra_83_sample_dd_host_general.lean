@@ -30,8 +30,9 @@ theorem infra_83_sample_dd_host_general {K : AbstractElementaryClass.{u}} {S : S
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     (D : SampleLangData83G W P R)
     (N : General.NaturalPresentation W D.fs (fun J _ => IsPadded J))
-    {DD : DistinguishedData W} (hSL : DDFixedAt DD N D.ft)
-    {M : Type u} [D.L.Structure M] (hAdm : D.Expands M ∧ D.DDEval M) :
+    {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hSL : DDFixedAt DD N D.ft)
+    {M : Type u} [D.L.Structure M]
+    (h : ∃ μ ∈ R, ∃ Sm : Sample83G W P μ, D.ExpandsBy M μ Sm ∧ Sm.PresBy N) :
     ∃ μ ∈ R, ∃ Sm : Sample83G W P μ, D.ExpandsBy M μ Sm ∧
       DDHostClause DD D.ft hSL.choose Sm.M.X Sm.eJ ∧
       DDHostClause DD D.ft hSL.choose Sm.L Sm.eL := by

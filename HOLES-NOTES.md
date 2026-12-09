@@ -4778,6 +4778,12 @@ aec.tex 2103: "Fixed distinguished data are included in this request." aec.tex 3
 - `SampleLangData83G.ExpandsBy` is the body of `Expands` after `∃ Sm`; `Expands` is `∃ μ ∈ R, ∃ Sm, ExpandsBy`.
 - `SampleLang83G.expandsDD` is the fixed-data clause for the sample that witnesses an admissible structure. `infra_83_sample_dd_host_general` (sorry) supplies it. Deleted `infra_83_bm_sample_dd_general`: it quantified over an arbitrary `Sample83G`, and an automorphism of `X` moving a distinguished entry is a counterexample.
 
+### Samples are presented by N (Dec 9) — REPAIR OF STUB DECOMPOSITION (not of the paper)
+aec.tex 3341: "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)". aec.tex 3343: "L = F(J + W)". aec.tex 2103: "Fixed distinguished data are included in this request."
+- `Sample83G.PresBy N`: `eJ` is an arrow of `W` applied to `N.e` on `J`, and `eL` is an arrow of `W` applied to `N.e` on `J ⊕ₗ W`. No distinguished data.
+- `infra_83_samples_high_general` proves `Sm.PresBy TT.N`: `e` is the permitted bijection `N.pres J → M.X`, and `eL` is `N.e` so the `L` arrow is the identity (`W.isStructIso_refl`). The hypothesis `hS` of `infra_83_sample_expansion_general` carries the same conjunct.
+- `Adm` is now `(∃ Sm, ExpandsBy ∧ PresBy N) ∧ DDEval`. `expands` forgets `PresBy`. `expandsDD` takes `Section8Arrows W DD`. `ofExpands` and `ba_match` pass `harr`. `infra_83_sample_dd_host_general` takes that arrow hypothesis and a `PresBy` witness. Body still `sorry`.
+
 ### infra_83_sample_dd_host_general still sorry (Dec 9)
 `expandsDD` asks the clause for every `M` with `Adm M`. For the constructed language, `Adm` is `Expands ∧ DDEval`, and `Expands` is some `Sample83G`, not necessarily the one built in `infra_83_samples_high_general`. That construction does have the shape the fill needs: `L = TT.N.pres (stripAppend J Wo)`, `eL = TT.N.e`, and `eJ v = equivOfBijective (e.onVertex v) ∘ TT.N.e` where `e : TT.N.pres J → M.X` is permitted and bijective (`infra_82_exists_eligible`), so `Section8Arrows` gives `DD.Preserves e`. `hSL.choose_spec` is then the clause for `L`, and the `X` clause is that data pushed along `e`. An arbitrary proof of `Expands` does not carry `e`. Sorry left in place.
 
