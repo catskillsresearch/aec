@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T00:32:13Z\
-**`sorry` tokens in `AEC/`:** 48 · 38 open · 42 blocked · 0 idk · 1532 done + 125 provisional · 1737 nodes.
+**Updated:** 2026-12-09T00:35:48Z\
+**`sorry` tokens in `AEC/`:** 47 · 37 open · 42 blocked · 0 idk · 1533 done + 125 provisional · 1737 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_el_inv5` | open | provisional |
+| `infra_78s_el_inv5_fin` | open | done |
 
 ## Open now
 
@@ -48,7 +48,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_78s_eb_succ` | infra | Prop 7.8 (scheme): the successor step — bookkeeping closures and the dichotomy (Prop 7.3, type-identifying amalgamation) | `AEC/Section7/infra_78s_eb_succ.lean` |  |
-| `infra_78s_el_inv5_fin` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, finite mark | `AEC/Section7/infra_78s_el_inv5_fin.lean` |  |
 | `infra_78s_el_inv5_tied` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, bounded mark with Definition 7.7 | `AEC/Section7/infra_78s_el_inv5_tied.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
@@ -827,8 +826,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_78s_eb_succ` | infra | Prop 7.8 (scheme): the successor step — bookkeeping closures and the dichotomy (Prop 7.3, type-identifying amalgamation) |  |
 | done | `infra_78s_el_cocone` | infra | Prop 7.8 (scheme): the union pair at a limit stage of the matrix |  |
 | done | `infra_78s_el_galois` | infra | Prop 7.8 (scheme): the mark keeps realizing p in the union pair |  |
-| provisional | `infra_78s_el_inv5` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage | `infra_78s_el_inv5_fin`, `infra_78s_el_inv5_tied` |
-| open | `infra_78s_el_inv5_fin` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, finite mark |  |
+| provisional | `infra_78s_el_inv5` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage | `infra_78s_el_inv5_tied` |
+| done | `infra_78s_el_inv5_fin` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, finite mark |  |
 | open | `infra_78s_el_inv5_tied` | infra | Prop 7.8 (scheme): invariant (5) at a limit stage, bounded mark with Definition 7.7 |  |
 | provisional | `infra_78s_en_build` | infra | Prop 7.8 (scheme): the ρ⁺ recursion of pairs X_i ≤ Y_i with bookkeeping, requirements 1, 2 and the successor dichotomy | `infra_78s_eb_matrix` |
 | done | `infra_78s_en_levels` | infra | Prop 7.8 (scheme): the levels λ < ρ = ρ^λ, ρ⁺ < κ |  |

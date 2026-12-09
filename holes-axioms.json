@@ -3705,7 +3705,6 @@
   ],
   "infra_78s_el_inv5_fin": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6986,7 +6985,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T00:32:13Z",
+ "generated": "2026-12-09T00:35:48Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

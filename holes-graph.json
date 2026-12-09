@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T00:32:13Z",
+ "updated": "2026-12-09T00:35:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 1532,
+ "sorryCount": 47,
+ "doneCount": 1533,
  "counts": {
-  "open": 38,
+  "open": 37,
   "blocked": 42,
   "provisional": 125,
-  "done": 1532,
+  "done": 1533,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 38,
+  "open": 37,
   "blocked": 38,
   "provisional": 92,
-  "done": 1371,
+  "done": 1372,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_78s_el_inv5",
+   "id": "infra_78s_el_inv5_fin",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -29955,7 +29955,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_78s_el_inv5_fin",
     "infra_78s_el_inv5_tied"
    ],
    "declKind": "theorem",
@@ -29977,7 +29976,7 @@
    "label": "Prop 7.8 (scheme): invariant (5) at a limit stage, finite mark",
    "section": 7,
    "file": "AEC/Section7/infra_78s_el_inv5_fin.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 2973 'Definition 7.7 preserves the marginal invariant'; finite mark: local character and transitivity (cf. 3077)",
    "path": "main",
@@ -29985,16 +29984,18 @@
    "paperGoal": false,
    "paper": "Prop 7.8 (scheme): invariant (5) at a limit stage, finite mark",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_613s_local",
+    "infra_79s_tied_trans"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -66519,6 +66520,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_613s_local",
+   "to": "infra_78s_el_inv5_fin",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_tied_trans",
+   "to": "infra_78s_el_inv5_fin",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66660,7 +66671,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_78s_eb_succ",
-  "infra_78s_el_inv5_fin",
   "infra_78s_el_inv5_tied",
   "infra_9_6_above",
   "infra_9_7_above",

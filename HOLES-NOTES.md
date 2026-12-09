@@ -4198,3 +4198,10 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   closed eligible level to which p is freely lifted"), while the stub's level κ ranges over a subclass T fixed
   before p; the matrix level must be chosen in `T_p` (2942 "Choose a much larger eligible level κ"), which the
   current statements of the 7.8 engine stack (eb_limit / eb_matrix / en_build / engine, κ ∈ T) do not express.
+- `infra_78s_el_inv5_fin` proved (Dec 8): aec.tex 2973 "Definition 7.7 preserves the marginal invariant", for a
+  finite mark by local character and transitivity (cf. 3077 "Its actual free evaluations at the proper stages
+  persist at the union by local character and transitivity"). The stages below the limit form a
+  `SameLevelChain` over X_∞ (ordinal indexing by the Bookkeeping lemmas `infra_78_stg`/`_lt`/`_mono`/`_surj`/
+  `_ord_limit`, reused unchanged); Proposition 6.13 (`infra_613s_local`) makes the mark free over X_∞ from some
+  stage; that stage's invariant (5) is read in Y_∞ (`infra_79s_tiedFreeMixed_right_congr`) and composed
+  (`infra_79s_tied_trans`). Not a repair.
