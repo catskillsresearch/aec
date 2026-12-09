@@ -5248,3 +5248,22 @@ REPAIR OF STUB DECOMPOSITION. aec.tex 2132: the intersection with the bound-clos
 
 ### infra_72s_diagonal proved (Dec 9)
 The mixed tail `infra_72s_tied_of_isolated_mixed` is an `EligibleSubclass`. `eligibleTail` at `succ (succ ℵ₀)` stays one. `retAmalgamationTail` of that class is a `Tail`. At each of its levels, `General.isolation_free` with `σ := ℵ₀` and `General.isolation_restrict` are the two conjuncts of `Lemma72SameLevel`, as in `general_lemma_7_2` (`GeneralPackage.lean`). The mixed clause is the tied-free conclusion for every pair in the tail and every tuple of size `< ν`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+### infra_84_tail left sorry (Dec 9)
+The statement is unchanged and still `sorry`:
+
+`infra_84_tail` takes `hElig : EligibleSubclass W.eligible W.eligible` and an arbitrary `D : Lemma83Data W P`, and concludes `∃ T, Tail W.eligible T ∧ T ⊆ D.T ∧ Infra84Ready W W.eligible T`.
+
+After the eligible-subclass prefix (`TT.subclass`, Corollary 6.7) and `eligibleTail _ (succ (succ ℵ₀))`, the two Tail-valued pieces are `retAmalgamationTail` of that class and `D.T`. `infra_general_tail_closed_under_subclass` makes the closure points of `general_tail_closed_under` an `EligibleSubclass`, and `retAmalgamationTail` is a threshold of that closure (`general_proposition_6_15`, then `{μ | labelSup fs < μ}`), so that side can be fed to a function that accepts an `EligibleSubclass`. `D.T` cannot. `Lemma83Data.hT` is only a `Tail`. `EvalCol83G.restrict` builds a `Lemma83Data` on any unbounded subset of a real Lemma 8.3 tail, including one that misses the testing class. An `EligibleSubclass` and that `Tail` need not meet in an unbounded set, so `T ⊆ D.T` is not provable from the hypotheses. Sorry left in place.
+
+`infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` each still depend on `sorryAx` (together with `propext`, `Classical.choice`, `Quot.sound`).
+
+No strip steps labelled (s1)–(s4) are in `HOLES-NOTES.md` or `scratch/NEXT-PROMPT.md`.
+
+### Handoff (Dec 9, after 2a43a570)
+- `69165db9`: the diagonal returns a `Tail`, and `infra_general_tail_closed_under_subclass` is stubbed. `Lemma72SameLevel` also records `isolation_restrict`.
+- `c3d1c71c`: `infra_72s_diagonal` proved. Axioms the standard three.
+- `2a43a570`: the bound-closure set is an `EligibleSubclass`. Axioms the standard three. `general_tail_closed_under` stays the proved `Tail` form.
+- `infra_84_tail` stays sorry. The statement asks for a subtail of an arbitrary `Lemma83Data.T`.
+- Sorry count 52. Done 1641.
+- Next leaf: `infra_84_joint_U_marg` (column 1, Section 8, no hard predecessor). aec.tex 3412: "the marginal of b over A_{H'} is the prescribed free extension." `MarkedPair.realizes` identifies `b/A` with `P.assign` of `A`, `StationaryPrescription.along` is the free lift of that assignment along `B.aAH`, and `Infra84Built.hfree` identifies the marginal in `U_{H'}` with `P.assign` of `A_{H'}`. The missing step is transport of `IsFreeLift` along those two `SameGaloisType`s, including the approximation sequence. `infra_85_core` was not started. aec.tex 3423: "At further sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level."
