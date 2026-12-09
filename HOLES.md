@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T11:43:05Z\
-**`sorry` tokens in `AEC/`:** 44 · 35 open · 30 blocked · 0 idk · 1638 done + 105 provisional · 1808 nodes.
+**Updated:** 2026-12-09T11:46:00Z\
+**`sorry` tokens in `AEC/`:** 43 · 34 open · 29 blocked · 0 idk · 1640 done + 105 provisional · 1808 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_bm_chart_dom_general` | open | done |
+| `infra_83_bm_chart_mono_general` | open | done |
+| `infra_83_bm_charts_general` | blocked | done |
 
 ## Open now
 
@@ -48,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
-| `infra_83_bm_chart_mono_general` | infra | Lemma 8.3 (scheme): the partial chart match is an order embedding | `AEC/Section8/infra_83_bm_chart_mono_general.lean` |  |
 | `infra_83_bm_elem_general` | infra | Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_* | `AEC/Section8/infra_83_bm_elem_general.lean` |  |
 | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `AEC/Section8/infra_83_bm_img_general.lean` |  |
 | `infra_83_bm_toA_general` | infra | Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L | `AEC/Section8/infra_83_bm_toA_general.lean` |  |
@@ -1208,10 +1208,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
 | provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_remaining` |
 | open | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) |  |
-| blocked | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `infra_83_bm_charts_general`, `infra_83_bm_elem_general`, `infra_83_bm_img_general`, `infra_83_bm_toA_general` |
+| blocked | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `infra_83_bm_elem_general`, `infra_83_bm_img_general`, `infra_83_bm_toA_general` |
 | done | `infra_83_bm_chart_dom_general` | infra | Lemma 8.3 (scheme): the partial chart match is a function on term-named positions |  |
-| open | `infra_83_bm_chart_mono_general` | infra | Lemma 8.3 (scheme): the partial chart match is an order embedding |  |
-| blocked | `infra_83_bm_charts_general` | infra | Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W | `infra_83_bm_chart_mono_general` |
+| done | `infra_83_bm_chart_mono_general` | infra | Lemma 8.3 (scheme): the partial chart match is an order embedding |  |
+| done | `infra_83_bm_charts_general` | infra | Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W |  |
 | open | `infra_83_bm_elem_general` | infra | Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_* |  |
 | open | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H |  |
 | done | `infra_83_bm_mark_general` | infra | Lemma 8.3 (scheme): the matched mark is the sample mark |  |

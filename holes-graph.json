@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T11:43:05Z",
+ "updated": "2026-12-09T11:46:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1638,
+ "sorryCount": 43,
+ "doneCount": 1640,
  "counts": {
-  "open": 35,
-  "blocked": 30,
+  "open": 34,
+  "blocked": 29,
   "provisional": 105,
-  "done": 1638,
+  "done": 1640,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 35,
-  "blocked": 30,
+  "open": 34,
+  "blocked": 29,
   "provisional": 73,
-  "done": 1471,
+  "done": 1473,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_chart_dom_general",
+   "id": "infra_83_bm_chart_mono_general",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_bm_charts_general",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -37893,7 +37898,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_ba_match_general",
@@ -37921,7 +37926,6 @@
     "infra_83_bm_toA_general"
    ],
    "blockers": [
-    "infra_83_bm_charts_general",
     "infra_83_bm_elem_general",
     "infra_83_bm_img_general",
     "infra_83_bm_toA_general"
@@ -37933,7 +37937,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_bm_chart_dom_general",
@@ -37966,7 +37970,7 @@
    "label": "Lemma 8.3 (scheme): the partial chart match is an order embedding",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_chart_mono_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3376-3381 'Comparing two such positions requires at most twice a fixed finite arity. ... The initial partial maps are order embeddings by the recorded comparisons.'",
    "path": "main",
@@ -37981,7 +37985,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -37993,7 +37996,7 @@
    "label": "Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_charts_general.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3379-3381 'Extend the partial matches to embeddings of the entire orders J_H, W_H into the respective sample orders'",
    "path": "main",
@@ -38008,12 +38011,9 @@
     "infra_83_bm_chart_dom_general",
     "infra_83_bm_chart_mono_general"
    ],
-   "blockers": [
-    "infra_83_bm_chart_mono_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -38045,7 +38045,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_bm_img_general",
@@ -38072,7 +38072,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_bm_mark_general",
@@ -38177,7 +38177,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_bounded_arity_isolation_general",
@@ -47369,7 +47369,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_83_values_realize_down",
@@ -47905,7 +47905,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -49676,7 +49676,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50527,7 +50527,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -50567,7 +50567,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -50877,7 +50877,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -51443,7 +51443,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69431,7 +69431,9 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_chart_mono_general",
+  "infra_83_bm_elem_general",
+  "infra_83_bm_img_general",
+  "infra_83_bm_toA_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

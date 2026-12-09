@@ -4851,13 +4851,11 @@
   ],
   "infra_83_bm_chart_mono_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_bm_charts_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7326,7 +7324,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T11:43:05Z",
+ "generated": "2026-12-09T11:46:00Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
