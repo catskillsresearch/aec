@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T21:49:03Z\
-**`sorry` tokens in `AEC/`:** 56 · 34 open · 37 blocked · 0 idk · 1641 done + 104 provisional · 1816 nodes.
+**Updated:** 2026-12-09T21:51:45Z\
+**`sorry` tokens in `AEC/`:** 55 · 34 open · 36 blocked · 0 idk · 1642 done + 104 provisional · 1816 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_joint_U_marg` | open | blocked |
-| `infra_84_tail` | open | blocked |
-| `infra_84_ready_subclass` | open | blocked |
+| `infra_72s_ret_subclass` | open | done |
+| `infra_84_ready_subclass` | blocked | open |
 
 ## Open now
 
@@ -49,9 +48,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_72s_ret_subclass` | infra | retraction tail as an eligible subclass | `AEC/Section7/infra_72s_ret_subclass.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
 | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C | `AEC/Section8/infra_84_joint_C_marg.lean` |  |
+| `infra_84_ready_subclass` | infra | Lemma 8.4 ready on an eligible subclass | `AEC/Section8/infra_84_ready_subclass.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -674,7 +673,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72s_mixed_isolated` | infra | Lem 7.2(2) Moreover clause, mixed-level form, any scheme |  |
 | done | `infra_72s_mixed_marg` | infra | Lem 7.2 mixed (scheme): marginal tp(u/B) = tp(u/A)_{B^fr} read in the level-ν sections |  |
 | done | `infra_72s_mixed_move` | infra | Lem 7.2 mixed (scheme): a query from B read in a level-ν section B₀ |  |
-| open | `infra_72s_ret_subclass` | infra | retraction tail as an eligible subclass |  |
+| done | `infra_72s_ret_subclass` | infra | retraction tail as an eligible subclass |  |
 | done | `infra_72s_tiedFree_restrict_factor` | infra | 7.2 restrict mixed lift |  |
 | done | `infra_72s_tied_of_isolated_mixed` | infra | Lem 7.2(2) mixed-level form, any scheme |  |
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
@@ -1627,7 +1626,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_present_Fb_general` | infra | 8.4 present as F^b(H) (general) |  |
 | done | `infra_84_present_general` | infra | 8.4 present the pair |  |
 | done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
-| blocked | `infra_84_ready_subclass` | infra | Lemma 8.4 ready on an eligible subclass | `infra_72s_ret_subclass` |
+| open | `infra_84_ready_subclass` | infra | Lemma 8.4 ready on an eligible subclass |  |
 | provisional | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble | `infra_84_core` |
 | done | `infra_84_sameD_of_eq` | infra | Pointwise rewriting in D-diagram equality |  |
 | done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |

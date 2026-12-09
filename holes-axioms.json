@@ -3043,7 +3043,6 @@
   ],
   "infra_72s_ret_subclass": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7400,7 +7399,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T21:49:03Z",
+ "generated": "2026-12-09T21:51:45Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -5284,3 +5284,6 @@ Read-only check of the pieces:
 None of the four is a `Tail` that cannot be an eligible subclass. `infra_84_ready_subclass` asks for `Infra84Ready` on the whole eligible subclass. `infra_84_tail` builds `D` by `infra_83_values_general` on that class, so `D.T ⊆ E`, and readiness is on `D.T`. `infra_84_determine_general` uses that `D` instead of `Lemma83Data.of hpres`.
 
 `infra_freeLift_congr_src` and `infra_freeLift_congr_tgt` live next to `IsFreeLift` (`AEC/Section6/FreeExtension.lean`). Each concludes one free lift, not the marginal of Lemma 8.4. `joint_U_marg` is `MarkedPair.realizes`, `StationaryPrescription.along`, `Infra84Built.hfree`, and these two. `IsTiedFreeMixed` is a different predicate. No mixed transport is added in this stub; `joint_C_marg` adds one only if the fill cannot read the marginal off `IsFreeLift`.
+
+### infra_72s_ret_subclass proved (Dec 9)
+The class is `eligibleTail` of `infra_general_tail_closed_under_subclass` at `succ (labelSup fs)`. At each such level the amalgam and the approximate retraction are the argument of `retAmalgamationTail`, with the strip arrow from `general_615_tower_exhaust`. `retAmalgamationTail` is unchanged. Axioms `propext`, `Classical.choice`, `Quot.sound`.
