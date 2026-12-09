@@ -29,7 +29,14 @@ is a commuting pair of componentwise strong embeddings taking the mark to the ma
 marks are named in the fixed expanded language, 3351 "Expand a sample by sorts for the orders and
 charts"). REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): introduced so that
 `infra_83_values_general` states the first sentence of Lemma 8.3 and `infra_83_from_values` the
-remaining two. -/
+remaining two.
+Third clause, REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): the transported
+`F^b(f)` are arrows of `C` on both components (componentwise strong, preserving the specified maps
+and the distinguished data, `Section8Arrows`, 3301 "C is a working scheme whose arrows are
+precisely the componentwise strong embeddings preserving its specified maps and distinguished
+data"). The proof's template is built from the template of `C` (3341 "Let F be the template of
+C"), whose order arrows are arrows of `C`; without this clause `infra_83_order_arrows` could not
+show its arrows are `W.permitted`, since the old bundle said nothing about distinguished data. -/
 def Lemma83Values {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (F : TermTemplate K S.doubled) (T : Set Cardinal.{u})
@@ -59,7 +66,19 @@ def Lemma83Values {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (hI : #I ∈ T) (hJ : #J ∈ T),
     ∃ σ : (val I hI).bIdx ≃ (val J hJ).bIdx, ∀ k,
       (val J hJ).b (σ k) = ⟨((val I hI).b k).1, eY J hJ _
-        ((F.onOrder f).onVertex (Sum.inr _) ((eY I hI _).symm ((val I hI).b k).2))⟩)
+        ((F.onOrder f).onVertex (Sum.inr _) ((eY I hI _).symm ((val I hI).b k).2))⟩) ∧
+  -- the transported `F^b(f)` are arrows of the scheme on both components
+  (∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+      [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+      (hI : #I ∈ T) (hJ : #J ∈ T),
+    (∃ gX : SystemArrow K S (W.asSystem (val I hI).hμ (val I hI).X)
+        (W.asSystem (val J hJ).hμ (val J hJ).X),
+      W.permitted (X := (val I hI).X) (Y := (val J hJ).X) gX ∧
+      ∀ v x, gX.onVertex v (eX I hI v x) = eX J hJ v ((F.onOrder f).onVertex (Sum.inl v) x)) ∧
+    (∃ gY : SystemArrow K S (W.asSystem (val I hI).hμ (val I hI).Y)
+        (W.asSystem (val J hJ).hμ (val J hJ).Y),
+      W.permitted (X := (val I hI).Y) (Y := (val J hJ).Y) gY ∧
+      ∀ v x, gY.onVertex v (eY I hI v x) = eY J hJ v ((F.onOrder f).onVertex (Sum.inr v) x)))
 
 end
 end AEC

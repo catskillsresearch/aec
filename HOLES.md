@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T03:42:05Z\
-**`sorry` tokens in `AEC/`:** 41 · 32 open · 27 blocked · 0 idk · 1598 done + 105 provisional · 1762 nodes.
+**Updated:** 2026-12-09T03:44:57Z\
+**`sorry` tokens in `AEC/`:** 40 · 31 open · 27 blocked · 0 idk · 1601 done + 105 provisional · 1764 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,11 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_83_from_values` | open | done |
+| `infra_83_value_iso` | open | done |
+| `infra_83_order_arrows` | open | done |
 
 ## Open now
 
@@ -45,7 +49,6 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
 | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `AEC/Section8/infra_83_values_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
@@ -1257,7 +1260,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_expansion_transport` | infra | Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values) |  |
 | done | `infra_83_finPieces_pieces` | infra | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) |  |
 | done | `infra_83_finite_support` | infra | Finite supports in F(Z): every element of an order presentation value F(Z) has a finite support s, lying in F(S) for every nonempty S containing s (realize_surjective, realize_map); supplies the support sets of piece_of_support |  |
-| open | `infra_83_from_values` | infra | Lem 8.3 presentation of the values |  |
+| done | `infra_83_from_values` | infra | Lem 8.3 presentation of the values |  |
 | done | `infra_83_full_single_of_bounded_lists` | infra | Lemma 8.3 (full_single) reduces to, at each closed well-ordered level: realization of the prescription by the template mark, plus strong monotone covering finite-support pieces of Y_I of size <= lam < #I over an index type with exhaustion D n (|D n| < #I) such that each nested bounded-width list is isolated with the mark relative to it over X_I |  |
 | done | `infra_83_full_single_of_dominated` | infra | Lemma 8.3 from the pair-language templates once, at each closed well-ordered level, the template mark realizes the prescription and is all-dominated over X_I (equivalent to the primeness form) |  |
 | done | `infra_83_full_single_of_dominated_target` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and Y_I maps over X_I into some V where the image of the mark is all-dominated (pulled back by dominated_pull) |  |
@@ -1349,6 +1352,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_orderPieces_cocone_bij` | infra | Covering order cocones make (F∘H)(I) → F(J) a strong bijection |  |
 | done | `infra_83_orderPieces_hom` | infra | F along functors of orders: natural order embeddings g_k induce strong PiecesHom k ↦ F(g_k) |  |
 | done | `infra_83_orderPieces_iso_limit` | infra | F faithful on order embeddings; F(order iso) surjective; natural order isos give strong bijective maps of EM values of F-along-order functors |  |
+| done | `infra_83_order_arrows` | infra | Lem 8.3 order arrows |  |
 | done | `infra_83_order_arrows_mixed` | infra | Lemma 8.3(2) cross-level order arrows for P.scheme |  |
 | done | `infra_83_order_colimit` | infra | Directed colimit J_I of a functor of linear orders over finite supports of I: linear order, compatible order embeddings ι_s, F(ι_s) cover F(J_I) |  |
 | done | `infra_83_order_colimit_card` | infra | Size of J_I: #J_I ≤ #(finite supports)·κ; coherent strictly increasing coordinates give I ↪o J_I |  |
@@ -1428,7 +1432,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_realizes_reindex` | infra | If b' realizes p with identity index maps, b' o e realizes p through the bijection e (companion of dominated_reindex for feeding Theorem 7.9 existence into full_single_of_realization_target) |  |
 | done | `infra_83_reindex` | infra | Lemma 8.3, 3g.13c.4: reindexing E(C) into E(A) along an order embedding whose range contains C |  |
 | done | `infra_83_relIso_piece_iff` | infra | Relative isolation is local to pieces: for a piece X <= Y_u <= Y holding a preimage d of (b, c), tp(b, c/X) in Y is isolated relative to b iff tp(d/X) in Y_u is (relIso_push / relIso_pull) |  |
-| provisional | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `infra_83_evaluate_on_H_general`, `infra_83_from_values` |
+| provisional | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `infra_83_evaluate_on_H_general` |
 | done | `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) |  |
 | done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
 | done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
@@ -1520,6 +1524,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_type_colors` | infra | Lemma 8.3 proof: type colors of samples in an expanded language (thinning-closed, sub-tuple restriction, coherent extraction) |  |
 | done | `infra_83_type_hull_pieces` | infra | Lemma 8.3 proof: term hulls of tuples and the L-level template pieces read off coherent types |  |
 | done | `infra_83_value_arrow` | infra | Lemma 8.3 proof: template maps F_X(f), F_Y(f) transport to strong commuting arrows of the value pairs (clause (2) without marks) |  |
+| done | `infra_83_value_iso` | infra | Lem 8.3 same-level values isomorphic |  |
 | done | `infra_83_value_object` | infra | Lemma 8.3 proof: template values F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) are scheme objects (SMObject) at the level |I| |  |
 | done | `infra_83_value_pair` | infra | Lemma 8.3 proof: template inclusion F_X(I) → F_Y(I) as a strong inclusion of scheme objects X ⊆ Y at level |I| |  |
 | open | `infra_83_values_general` | infra | Lem 8.3 values on a well-order |  |

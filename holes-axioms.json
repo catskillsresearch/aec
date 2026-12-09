@@ -5010,7 +5010,6 @@
   ],
   "infra_83_from_values": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5334,6 +5333,11 @@
    "Quot.sound"
   ],
   "infra_83_orderEmbOfFin_placeSucc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_order_arrows": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -5907,6 +5911,11 @@
    "Quot.sound"
   ],
   "infra_83_value_arrow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_value_iso": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -7070,7 +7079,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T03:42:05Z",
+ "generated": "2026-12-09T03:44:57Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8122,6 +8131,7 @@
   "infra_83_nested_lists": "theorem",
   "infra_83_one_match_of_piece": "theorem",
   "infra_83_orderEmbOfFin_placeSucc": "theorem",
+  "infra_83_order_arrows": "theorem",
   "infra_83_padded_dense_exists": "theorem",
   "infra_83_pair2_samples": "theorem",
   "infra_83_pair2_template": "theorem",
@@ -8238,6 +8248,7 @@
   "infra_83_top_of_order": "theorem",
   "infra_83_tuple_match_of_piece_arrow": "theorem",
   "infra_83_value_arrow": "theorem",
+  "infra_83_value_iso": "theorem",
   "infra_83_value_object": "theorem",
   "infra_83_value_pair": "theorem",
   "infra_83_values_general": "theorem",

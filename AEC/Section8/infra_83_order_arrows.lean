@@ -47,7 +47,28 @@ theorem infra_83_order_arrows {K : AbstractElementaryClass.{u}} {S : SystemShape
           eX J hJ v ((F.onOrder f).onVertex (Sum.inl v) x)) ∧
         (∀ v x, arr.onY.onVertex v (eY I hI v x) =
           eY J hJ v ((F.onOrder f).onVertex (Sum.inr v) x)) := by
-  sorry
+  classical
+  intro I J _ _ _ _ _ _ f hI hJ
+  obtain ⟨σ, hσ⟩ := hV.2.1 I J f hI hJ
+  obtain ⟨⟨gX, hgX, hX⟩, ⟨gY, hgY, hY⟩⟩ := hV.2.2 I J f hI hJ
+  refine ⟨⟨gX, gY, hgX, hgY, ?_, σ, ?_⟩, hX, hY⟩
+  · -- the pair commutes: `F^b(f)` is a system arrow of the doubled shape, so it commutes
+    -- with the inclusion edge `inl v → inr v`, which the presentations carry to `incl`
+    refine SystemArrow.ext fun v => ?_
+    ext y
+    obtain ⟨x, rfl⟩ := (eX I hI v).surjective y
+    have hc := DFunLike.congr_fun ((F.onOrder f).comm
+      (show S.doubled.specified (Sum.inl v) (Sum.inr v) from rfl)) x
+    simp only [Language.Embedding.comp_apply] at hc
+    show gY.onVertex v ((val I hI).incl.onVertex v (eX I hI v x)) =
+      (val J hJ).incl.onVertex v (gX.onVertex v (eX I hI v x))
+    rw [(hV.1 I hI).2.1, hY, hX, (hV.1 J hJ).2.1, hc]
+  · -- the mark goes to the mark (`Lemma83Values`, mark clause)
+    intro k
+    rw [hσ k]
+    refine Sigma.ext rfl (heq_of_eq ?_)
+    conv_lhs => rw [← (eY I hI _).apply_symm_apply ((val I hI).b k).2]
+    exact hY _ _
 
 end
 end AEC

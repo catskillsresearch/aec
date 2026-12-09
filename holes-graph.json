@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T03:42:05Z",
+ "updated": "2026-12-09T03:44:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 41,
- "doneCount": 1598,
+ "sorryCount": 40,
+ "doneCount": 1601,
  "counts": {
-  "open": 32,
+  "open": 31,
   "blocked": 27,
   "provisional": 105,
-  "done": 1598,
+  "done": 1601,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 31,
   "blocked": 27,
   "provisional": 73,
-  "done": 1432,
+  "done": 1435,
   "idk": 0
  },
  "legend": {
@@ -42,13 +42,29 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_83_from_values",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_value_iso",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_order_arrows",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 14,
+   "T4": 13,
    "T5": 4
   },
   "blocked": {
@@ -39184,7 +39200,7 @@
    "label": "Lem 8.3 presentation of the values",
    "section": 8,
    "file": "AEC/Section8/infra_83_from_values.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The evaluated marked pairs present the template and every marked pair is a value.",
    "path": "main",
@@ -39197,11 +39213,12 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_83_order_arrows"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -41571,6 +41588,33 @@
    "blockers": []
   },
   {
+   "id": "infra_83_order_arrows",
+   "label": "Lem 8.3 order arrows",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_order_arrows.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Order embeddings give the componentwise arrows of Definition 8.1, also between such levels.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.3 order arrows",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_83_order_arrows_mixed",
    "label": "Lemma 8.3(2) cross-level order arrows for P.scheme",
    "section": 8,
@@ -43468,8 +43512,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_83_evaluate_on_H_general",
-    "infra_83_from_values"
+    "infra_83_evaluate_on_H_general"
    ],
    "declKind": "theorem",
    "difficulty": {
@@ -43486,7 +43529,8 @@
    },
    "deps": [
     "infra_83_evaluate_on_H_general",
-    "infra_83_from_values"
+    "infra_83_from_values",
+    "infra_83_value_iso"
    ],
    "column": 1,
    "axioms": [
@@ -45967,6 +46011,36 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_value_iso",
+   "label": "Lem 8.3 same-level values isomorphic",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_value_iso.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "Every marked pair at a level is isomorphic to a value of this template of that size (via Lemma 8.2).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.3 same-level values isomorphic",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_82_iso_extend_general",
+    "infra_82_mixed_reflect_homo"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_83_value_object",
@@ -67564,6 +67638,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_82_iso_extend_general",
+   "to": "infra_83_value_iso",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_reflect_homo",
+   "to": "infra_83_value_iso",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_value_iso",
+   "to": "infra_83_remaining",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_order_arrows",
+   "to": "infra_83_from_values",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -67706,7 +67800,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_from_values",
   "infra_83_values_general",
   "infra_84_core",
   "infra_85_core",
