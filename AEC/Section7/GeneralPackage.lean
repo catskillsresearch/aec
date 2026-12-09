@@ -333,7 +333,7 @@ theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShap
 
 /-- Move a query over a bounded list in the smaller base. The same move works for
 every row embedded in that list. -/
-private theorem retMoveRows {S : SystemShape.{u}} {W : WorkingScheme K S}
+theorem retMoveRows {S : SystemShape.{u}} {W : WorkingScheme K S}
     (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}} (C : General.LevelClosure W T5)
     {ν μ : Cardinal.{u}} (hνC : ν ∈ C.tail) (hν0 : ℵ₀ < ν) (hνμ : ν ≤ μ)
     {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible} {A' : W.Object ν hν} {A : W.Object μ hμ}

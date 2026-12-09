@@ -5188,7 +5188,6 @@
   ],
   "infra_83_isolation_matched_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7134,7 +7133,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T04:51:01Z",
+ "generated": "2026-12-09T05:01:34Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

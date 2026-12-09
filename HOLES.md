@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T04:51:01Z\
-**`sorry` tokens in `AEC/`:** 44 · 33 open · 28 blocked · 0 idk · 1602 done + 107 provisional · 1770 nodes.
+**Updated:** 2026-12-09T05:01:34Z\
+**`sorry` tokens in `AEC/`:** 43 · 32 open · 28 blocked · 0 idk · 1603 done + 107 provisional · 1770 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_83_isolation_matched_general` | open | done |
 
 ## Open now
 
@@ -47,7 +49,6 @@ _None._
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
-| `infra_83_isolation_matched_general` | infra | 8.3 isolation from a matched tuple (general) | `AEC/Section8/infra_83_isolation_matched_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1301,7 +1302,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_hull_range` | infra | Lemma 8.3, 3g.12 (open): the Y-hull image lies in F[M.Y]: g(m_s(yHull x')) in range F |  |
 | done | `infra_83_hullstrong_substructures` | infra | Lemma 8.3 proof: vertex LS witnesses — strong closed substructures give HullStrong |  |
 | done | `infra_83_isolation_descend_pair` | infra | Lemma 8.3 proof (P.scheme): 'the actual sample pair is all-dominated' — Lemma 7.6 applied to (7) along an arrow of pairs: bounded tuples with tied-free lift have tp(b,c/X) isolated relative to b; and all-domination descends when (7) holds for every bounded tuple |  |
-| open | `infra_83_isolation_matched_general` | infra | 8.3 isolation from a matched tuple (general) |  |
+| done | `infra_83_isolation_matched_general` | infra | 8.3 isolation from a matched tuple (general) |  |
 | done | `infra_83_isolation_of_matched_tuple` | infra | Bounded-arity step for one matched tuple: X_H -> X by toA, u in Y_H identified with u* in the sample (Galois type over X_H), only retraction images of u* in toA[X_H], tp(u*/X) isolated rel b* => tp(u/X_H) isolated rel b (tuple (7) + left congr + mixed Lemma 7.6); no arrow of Y_H |  |
 | done | `infra_83_joint_S3_good` | infra | Joint ret-admitted samples (homogeneous through n, size ≥ κ) live in structures where every finite part of X is fixed by μ codes whose ret-translates send Y into X |  |
 | done | `infra_83_joint_demand` | infra | Lemma 8.3 proof: coherent color extraction retaining size and order saturation as one cardinal demand |  |
@@ -1530,7 +1531,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_value_iso` | infra | Lem 8.3 same-level values isomorphic |  |
 | done | `infra_83_value_object` | infra | Lemma 8.3 proof: template values F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) are scheme objects (SMObject) at the level |I| |  |
 | done | `infra_83_value_pair` | infra | Lemma 8.3 proof: template inclusion F_X(I) → F_Y(I) as a strong inclusion of scheme objects X ⊆ Y at level |I| |  |
-| blocked | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `infra_83_bounded_arity_isolation_general`, `infra_83_evaluate_on_H_general`, `infra_83_isolation_matched_general`, `infra_83_remove_arity_general` |
+| blocked | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `infra_83_bounded_arity_isolation_general`, `infra_83_evaluate_on_H_general`, `infra_83_remove_arity_general` |
 | done | `infra_83_values_realize_down` | infra | Lemma 8.3 proof (P.scheme): for the pair template, realizing p propagates from the value at J to the value at every I embedding into J (across levels) |  |
 | done | `infra_83_values_realize_of_cofinal` | infra | Lemma 8.3 proof (P.scheme): template values realize p on all eligible well-orders once they do on all well-orders of a cofinal class of eligible levels |  |
 | done | `infra_83_vertex_ls_expansion` | infra | Lemma 8.3 proof: LS witness expansion — expand sample structures by <= ls K functions so every closed substructure is strong (Shelah presentation-style, finite-subset directed LS system) |  |

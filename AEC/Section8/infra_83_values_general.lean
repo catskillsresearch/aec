@@ -63,8 +63,9 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
   -- the stages of the English proof, in order; the levels are cut down to those closed enough
   -- for the isolation step (REPAIR OF STUB DECOMPOSITION, Dec 8 night: 3363 "Let H be a
   -- well-order of a sufficiently closed input size λ")
-  obtain ⟨T5, hT5, H5⟩ := infra_83_isolation_matched_general W hpack
-  have hR5 : EligibleSubclass W.eligible (R ∩ T5) := EligibleSubclass.inter hR hT5
+  obtain ⟨T5, hT5, H5⟩ := infra_83_isolation_matched_general W hpack R hR
+  have hR5 : EligibleSubclass W.eligible (R ∩ T5) :=
+    EligibleSubclass.inter hR ⟨fun _ h => hR.1 (hT5.1 h), hT5.2⟩
   obtain ⟨SL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR5
   obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig _ hR5 SL
   obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR5 SL Hc
