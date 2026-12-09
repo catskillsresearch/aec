@@ -4849,6 +4849,16 @@ aec.tex 3374: "the positions representing u in J_H + W_H." aec.tex 3378: "The sp
 ### infra_83_bm_elem_rep_host_general proved (Dec 9)
 English (aec.tex 3374): "the positions representing u in J_H + W_H." This is the field `Template83G.repLH`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
+### Handoff (Dec 9, after a1abdb6a)
+- `bcbdfd4c`: pre-split `infra_83_bm_elem_term_general` into `infra_83_bm_elem_term_exists_general` and one transfer lemma `infra_83_bm_elem_term_transfer_general` (the vertex sort and equality of terms are the same fact: any formula over the bundle of `s` transfers). Statement unchanged. Edges into `infra_83_bm_elem_term_general`.
+- `bc70eb64`: transfer proved from `BMSample83.transfer` (`2|s| ≤ N` gives `|s| ≤ N`). Axioms the standard three.
+- `abcce4ad`: existence proved from `Template83G.occTerm` (`tH` is that term in the evaluation). Axioms the standard three. `infra_83_bm_elem_term_general` is sorry-free and done.
+- `84aef27f`: pre-split `infra_83_bm_elem_rep_general`. The second conjunct is the long half. `infra_83_bm_elem_rep_host_general` is `repLH`; `infra_83_bm_elem_rep_image_general` pushes that term along `lexSumEmb83 φJ φW`. Statement unchanged. Edges into `infra_83_bm_elem_rep_general`.
+- `a1abdb6a`: host conjunct proved by `exact D.repLH`. Axioms the standard three.
+- Sorry count 42. Done 1595. Board check 0 problems. `infra_83_bm_elem_rep_general` and `infra_83_bm_elem_general` stay provisional on `infra_83_bm_elem_rep_image_general`.
+- Quotes: aec.tex 3374 "the positions representing u in J_H + W_H"; aec.tex 3378 "The specified positions match those representing an actual tuple u_* ∈ Y"; aec.tex 3382 "The host-order embedding identifies u with u_*."
+- Next leaf: `infra_83_bm_elem_rep_image_general`. Plan: transfer `repTag` and `coord` along `ht`/`hys` by `infra_83_bm_elem_term_transfer_general`; the coordinates are chart positions, sent by `BMChartMatch83`; `ExpWit83.repL` has a unique label and those coordinates, so the image term is that representation and `realize` matches `eL⁻¹ (toL ys)`.
+
 ### infra_83_bm_elem_term_exists_general proved (Dec 9)
 English (aec.tex 3378): "The specified positions match those representing an actual tuple u_* ∈ Y." `Template83G.occTerm` supplies the term over the bundle of `s`, and `EvalCol83G.tH` is that term read in the evaluation. Axioms `propext`, `Classical.choice`, `Quot.sound`. `infra_83_bm_elem_term_general` is then sorry-free.
 
