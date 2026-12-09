@@ -378,6 +378,8 @@ public import AEC.Section7.infra_78s_anchors
 public import AEC.Section7.infra_78s_eb_engine
 public import AEC.Section7.infra_78s_eb_seed
 public import AEC.Section7.infra_78s_sc_dich
+public import AEC.Section7.infra_78s_scc_pair
+public import AEC.Section7.infra_78s_scc_copy
 public import AEC.Section7.infra_78s_sc_close
 public import AEC.Section7.infra_78s_eb_succ
 public import AEC.Section7.infra_78s_el_cocone

@@ -4242,3 +4242,12 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   `Y_{i+1}`; the mark type is kept (`infra_78s_el_galois`), (5) by transitivity (`infra_79s_tied_trans`) and
   right congruence, and the nonfreeness transfers to the new pair by left/right congruence. With no failing
   list the stage is kept (identity step; the dichotomy holds vacuously). Not a repair.
+- `infra_78s_sc_close` pre-decomposed and assembled (Dec 8), sorry-free: `infra_78s_scc_pair` (2969 "Mixed
+  Löwenheim--Skolem supplies the requested level-λ pairs": a level-λ pair inside the level-κ pair covering two
+  sets of size ≤ λ) and `infra_78s_scc_copy` (2969 "Lemma 6.9 supplies copies of each top list in the current
+  base ... with the displayed exception estimate": λ copies of one list). Assembly (2969 "There are at most
+  ρ^λ = ρ of them ... Their total number of coordinates is at most ρ"): the pair requests are indexed by
+  pairs of subsets of size ≤ λ of R_i, S_i (≤ ρ^λ = ρ); the list requests by one representative per
+  (subset U of λ, values U → S_i) (≤ 2^λ·ρ^λ = ρ), any list d : J → S_i being a reindexing of its
+  representative (`diagram_reindex`). The new stage keeps the pair and enlarges R, S only, so the dichotomy
+  is kept. Interpretation (representatives for the list types J), not a repair.

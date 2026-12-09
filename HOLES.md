@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T01:02:12Z\
-**`sorry` tokens in `AEC/`:** 46 · 36 open · 42 blocked · 0 idk · 1537 done + 124 provisional · 1739 nodes.
+**Updated:** 2026-12-09T01:11:04Z\
+**`sorry` tokens in `AEC/`:** 47 · 37 open · 42 blocked · 0 idk · 1537 done + 125 provisional · 1741 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_78s_sc_dich` | open | done |
+| `infra_78s_sc_close` | open | provisional |
 
 ## Open now
 
@@ -47,7 +47,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_78s_sc_close` | infra | Prop 7.8 (scheme): the successor bookkeeping closure | `AEC/Section7/infra_78s_sc_close.lean` |  |
+| `infra_78s_scc_copy` | infra | Prop 7.8 (scheme): Lemma 6.9 copies of a top list | `AEC/Section7/infra_78s_scc_copy.lean` |  |
+| `infra_78s_scc_pair` | infra | Prop 7.8 (scheme): mixed Löwenheim–Skolem pairs | `AEC/Section7/infra_78s_scc_pair.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -844,8 +845,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_78s_sb_select` | infra | Prop 7.8 (scheme): a bounded subsequence of the copies, below the limit cardinal λ |  |
 | done | `infra_78s_sb_step` | infra | Prop 7.8 (scheme): one step of the θ⁺-chain — a level-λ pair inside R_i, S_i holding the requested sets, with λ copies in its base of every bounded list from the requested top set |  |
 | done | `infra_78s_sb_union` | infra | Prop 7.8 (scheme): the union pair A ≤ U of an increasing chain of level-λ pairs inside X_i ≤ Y_i |  |
-| open | `infra_78s_sc_close` | infra | Prop 7.8 (scheme): the successor bookkeeping closure |  |
+| provisional | `infra_78s_sc_close` | infra | Prop 7.8 (scheme): the successor bookkeeping closure | `infra_78s_scc_copy`, `infra_78s_scc_pair` |
 | done | `infra_78s_sc_dich` | infra | Prop 7.8 (scheme): the successor extension with the dichotomy |  |
+| open | `infra_78s_scc_copy` | infra | Prop 7.8 (scheme): Lemma 6.9 copies of a top list |  |
+| open | `infra_78s_scc_pair` | infra | Prop 7.8 (scheme): mixed Löwenheim–Skolem pairs |  |
 | done | `infra_78s_sh_build` | infra | Prop 7.8 (scheme): the θ⁺-chain of level-λ pairs inside X_i ≤ Y_i and its union A ≤ U, with bounded copies of every small subtuple inside A |  |
 | done | `infra_78s_sh_majority` | infra | Prop 7.8 (scheme): majority characterization of free extension at mixed level (tp(b, c/X_i) = tp(b, c/A)^fr_{X_i}) |  |
 | done | `infra_78s_shrink` | infra | Prop 7.8 (scheme): shrink to a level-λ pair A ≤ U with freeness and isolation over A |  |
