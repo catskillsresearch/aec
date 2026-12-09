@@ -4910,3 +4910,25 @@ English (aec.tex 3378): "The specified positions match those representing an act
 - Sorry count 43. Board check 0 problems. Done 1591. `infra_83_bm_elem_general` is provisional on the two remaining stubs.
 - Quotes: aec.tex 2103 "Fixed distinguished data are included in this request."; aec.tex 3341 "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)"; aec.tex 3343 "L = F(J + W)".
 - Next leaf: `infra_83_bm_elem_term_general` (occTerm, vtxH, transfer of the term through `B.tv` and `ExpWit83.vtx`). Then `infra_83_bm_elem_rep_general` (repLH, ExpWit83.repL, BMChartMatch83).
+
+### ba_mark route (Dec 9)
+aec.tex 3379: "The host-order embedding identifies u with u_* and embeds X_H into X. The mixed stationary prescription first shows that the mark in Y_H realizes p_{X_H}." aec.tex 3303 (Definition 8.1): "for every arrow X → X', including an arrow between eligible levels, p_{X'} is the free extension of p_X, after identifying the base by that arrow."
+
+(1) `SameGaloisType t1 t2 e1 e2` (`AEC/Section6/TupleOver.lean`) is an amalgam over the common base. It asks for an eligible object `top` and two permitted arrows `f1`, `f2` from the two hosts into `top` such that `f1 ∘ incl1 = f2 ∘ incl2` on every vertex, and such that `f1` and `f2` carry corresponding tuple entries to the same occurrence of `top` (indices matched by `e1`, `e2`). For `infra_83_ba_mark_general` the two tuples are `asTuple (D.incl) (D.b)`, the mark of `Y_H` over `X_H`, and `P.assign (D.X I hI)`, the prescribed type `p_{X_H}`.
+
+(2) The sample half is `MarkedPair.realizes` (`AEC/Section8/MarkedPair.lean`): a marked pair stores `SameGaloisType (asTuple incl b) (P.assign X) realEq refl`. `Sample83G.M` is such a pair. Grep of `assign` in `infra_83_samples*.lean` and `BAMatch83.lean` finds nothing; the fact is on the pair, not on the expansion. `StationaryPrescription.TiedAlongGeneral` (`AEC/Section8/TiedAlongGeneral.lean`) then says that for a permitted arrow `f`, `SameGaloisType (P.assign X) ((P.assign Y).restrict f) (arity X ≃ arity Y) refl`. Applied to `toA : X_H → sample X` from `infra_83_bm_toA_general`, that is "u_* realizes p_{X_H} over toA(X_H)", once the sample's `realizes` is restricted along `toA` (`TupleOver.restrict` in `AEC/Section6/FreeExtension.lean`; symmetry and `SameGaloisType.trans_via` exist).
+
+(3) Nothing supplies `tp(b / X_H) = tp(u_* / toA(X_H))`.
+- `D.VertexLS` and aec.tex 3373 "Each witness model is an isomorphic copy of its sample model" are the finite vertex LS models used to prove `X_H → Y_H → L_H` componentwise strong. They are not an arrow of a model containing all of `X_H` and the mark.
+- `markSupp` and `hmarkC`: the mark is a closed constant (`markC`), so it lies in the value on every nonempty finite suborder. That places the entries; it does not identify their type over the whole of `X_H` with a sample mark.
+- `hmark`: an order embedding of `H` carries the mark to the mark. Naturality between index orders, not a comparison with the sample along `toA`.
+- `infra_82_mixed_preserve_lift_mark` is tied freeness of a mark along a `MarkedArrow` between two `MarkedPair`s. `(X_H, Y_H, b)` becomes a `MarkedPair` only in `Template83G.val`, which chooses `realEq` from `BoundedArity`, whose first conjunct is this theorem.
+- Grep of `SameGaloisType` with `mark` or `asTuple` in `AEC/Section8` finds no lemma identifying `asTuple D.incl D.b` with a sample tuple. The homogeneous data kept on `Hull83.ColorSample` are colors of finite tuples, not `MarkedPair.realizes`.
+
+### POSSIBLE GAP IN ENGLISH PROOF (3379)
+The sentence says the prescription shows that the mark in `Y_H` realizes `p_{X_H}`. The prescription gives that fact for a marked pair, and free extension of `p` along an arrow (3303). The construction does not provide an arrow, or a strong submodel containing the mark and all of `X_H`, into a sample `Y` sending `b` to `u_*`. The finite witness copies and the closed-term mark do not state that identification. No hypothesis was added and no stub was cut around it. `infra_83_ba_mark_general` stays `sorry`.
+
+### Handoff (Dec 9, after 52252c1b)
+- STEP 0 decision: POSSIBLE GAP IN ENGLISH PROOF (3379). Notes only. No statement change, no stubs.
+- Sorry count unchanged (40 at `52252c1b`). Done 1604. `infra_83_ba_mark_general` remains the column-1 leaf.
+- The missing statement: an identification of `tp(b / X_H)` in `Y_H` with `tp(u_* / toA(X_H))` in a sample `Y` whose mark realizes `p`, through a permitted arrow of a strong submodel containing `b` and `X_H` that sends `b` to `u_*` and extends `toA`.
