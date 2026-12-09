@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T13:39:32Z\
-**`sorry` tokens in `AEC/`:** 43 · 34 open · 33 blocked · 0 idk · 1583 done + 107 provisional · 1757 nodes.
+**Updated:** 2026-12-09T14:11:07Z\
+**`sorry` tokens in `AEC/`:** 42 · 33 open · 29 blocked · 0 idk · 1590 done + 105 provisional · 1757 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,15 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_83_eval_dd_general` | blocked | done |
+| `infra_83_eval_dd_incl_general` | blocked | done |
+| `infra_83_eval_template_general` | blocked | done |
+| `infra_83_evaluate_on_H_general` | provisional | done |
+| `infra_83_sample_dd_host_general` | open | done |
+| `infra_83_sample_expansion_general` | blocked | done |
+| `infra_83_samples_language_general` | provisional | done |
 
 ## Open now
 
@@ -48,7 +56,6 @@ _None._
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_bm_elem_general` | infra | Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_* | `AEC/Section8/infra_83_bm_elem_general.lean` |  |
 | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `AEC/Section8/infra_83_bm_img_general.lean` |  |
-| `infra_83_sample_dd_host_general` | infra | Lemma 8.3 (scheme): constructed samples carry the fixed distinguished data | `AEC/Section8/infra_83_sample_dd_host_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1260,8 +1267,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_embed_of_lists` | infra | List-based tower (Prop 7.5(1) without strong-submodel stages): if Y is covered by a directed family of strong witness substructures each inside one of nested small lists s n, and every (b, s n) is isolated relative to b over X, then Y maps over X into every N realizing tp(b/X), b to b' (element-wise map from consistent realizations; strong on each witness via the Galois amalgam; glued by arrow_of_substructure_cover) |  |
 | done | `infra_83_eval_chartlink_general` | infra | Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports |  |
 | done | `infra_83_eval_colours_general` | infra | 8.3 colours evaluated on H (general) |  |
-| blocked | `infra_83_eval_dd_general` | infra | Lemma 8.3 (scheme): distinguished data carried by the evaluated maps | `infra_83_eval_dd_incl_general` |
-| blocked | `infra_83_eval_dd_incl_general` | infra | Lemma 8.3 (scheme): the inclusion and Y_H -> L_H carry the distinguished data | `infra_83_samples_language_general` |
+| done | `infra_83_eval_dd_general` | infra | Lemma 8.3 (scheme): distinguished data carried by the evaluated maps |  |
+| done | `infra_83_eval_dd_incl_general` | infra | Lemma 8.3 (scheme): the inclusion and Y_H -> L_H carry the distinguished data |  |
 | done | `infra_83_eval_dd_maps_general` | infra | Lemma 8.3 (scheme): the order maps of the evaluation carry the distinguished data |  |
 | done | `infra_83_eval_ddgen_general` | infra | Lemma 8.3 (scheme): template charts carry the fixed distinguished data |  |
 | done | `infra_83_eval_mark_general` | infra | Lemma 8.3 (scheme): the mark of Y_H, carried by F^b(f), named by closed terms |  |
@@ -1270,9 +1277,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_eval_ret_general` | infra | Lemma 8.3 (scheme): retractions of the evaluation and their supports |  |
 | done | `infra_83_eval_small_general` | infra | Lemma 8.3 (scheme): values of F^b on finite suborders are bounded below the level |  |
 | done | `infra_83_eval_supp_general` | infra | Lemma 8.3 (scheme): horizontal supports and representation equalities |  |
-| blocked | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) | `infra_83_eval_dd_general` |
+| done | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) |  |
 | done | `infra_83_eval_wit_general` | infra | Lemma 8.3 (scheme): vertex LS witness covers of the evaluated maps |  |
-| provisional | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `infra_83_eval_template_general` |
+| done | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) |  |
 | done | `infra_83_exists_gap` | infra | A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip |  |
 | done | `infra_83_finPieces_pieces` | infra | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) |  |
 | done | `infra_83_from_values` | infra | Lem 8.3 presentation of the values |  |
@@ -1456,8 +1463,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_retr_fix_small` | infra | For Z ⊆ X, all but at most |Z| + ℵ₀ Cor 6.16 retractions fix Z pointwise (paper's (7) majority setup) |  |
 | done | `infra_83_retr_majority` | infra | Of κ retained retractions, exactly κ fix a set Z with |Z| + ℵ₀ < κ pointwise (majority setup of (7) with Lemma 6.11) |  |
 | done | `infra_83_retraction_subfamily` | infra | Sub-families of exactly nu members of a Corollary 6.16 approximate retraction family, chosen from a set of >= nu indices, still almost fix the base |  |
-| open | `infra_83_sample_dd_host_general` | infra | Lemma 8.3 (scheme): constructed samples carry the fixed distinguished data |  |
-| blocked | `infra_83_sample_expansion_general` | infra | 8.3 sample expansion (general) | `infra_83_sample_dd_host_general` |
+| done | `infra_83_sample_dd_host_general` | infra | Lemma 8.3 (scheme): constructed samples carry the fixed distinguished data |  |
+| done | `infra_83_sample_expansion_general` | infra | 8.3 sample expansion (general) |  |
 | done | `infra_83_sample_mark_clause` | infra | Lemma 8.3, 3g.1: the sample is expanded by the mark (RetSampleLike/RetSampleLikeQ/SampleData83 carry g(mark constant i) = F(markY M i)) |  |
 | done | `infra_83_sample_toA` | infra | Carrier map of toA: for e0 : J0 -> J, eX o F(e0) : F(J0) -> X of a ret-sample is a strong tau-embedding with F(incl(phi x)) = F(emb)(F(e0) x) |  |
 | done | `infra_83_sample_tp_orderMap` | infra | Homogeneous samples restricted along I ↪o S.α have the template bundle colors |  |
@@ -1465,7 +1472,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_samples` | infra | Lemma 8.3 proof (P.scheme): samples X = F(J) <= Y ~ F(Z), Y all-dominated over X+b, Y over X into L = F(J+W) (Prop 6.15 presentation-invariant), padded dense orders |  |
 | done | `infra_83_samples_core` | infra | Lemma 8.3 proof (P.scheme): sample marked pair with base P.E(J), Y ~ P.E(Z), Y strongly into L = P.E(J +lex W) over the base |  |
 | done | `infra_83_samples_high_general` | infra | 8.3 high samples (general) |  |
-| provisional | `infra_83_samples_language_general` | infra | 8.3 samples & language (general) | `infra_83_sample_expansion_general` |
+| done | `infra_83_samples_language_general` | infra | 8.3 samples & language (general) |  |
 | done | `infra_83_samples_order_exists` | infra | Lemma 8.3 proof (P.scheme): some W gives P.E(J +lex W) a categorical size >= t(mu) |  |
 | done | `infra_83_samples_retractions` | infra | Lemma 8.3 proof (P.scheme): every marked pair at a 6.15-closed level carries a Cor 6.16 retraction family Y -> X |  |
 | done | `infra_83_samples_saturated_strip` | infra | Lemma 8.3 proof (P.scheme): sample marked pair over a kappa-saturated J with Y strongly into P.E(A + W + A^c) with (A, A^c) a genuine gap of J (infra_83_exists_gap) over the base, W the saturated padded strip (Proposition 6.15 in its presentation-invariant form), the enlargement kappa-order-saturated |  |
@@ -1519,7 +1526,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_value_iso` | infra | Lem 8.3 same-level values isomorphic |  |
 | done | `infra_83_value_object` | infra | Lemma 8.3 proof: template values F_X(I) ≅ F(J_I), F_Y(I) ≅ F(Z_I) are scheme objects (SMObject) at the level |I| |  |
 | done | `infra_83_value_pair` | infra | Lemma 8.3 proof: template inclusion F_X(I) → F_Y(I) as a strong inclusion of scheme objects X ⊆ Y at level |I| |  |
-| blocked | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `infra_83_bounded_arity_isolation_general`, `infra_83_evaluate_on_H_general`, `infra_83_samples_language_general` |
+| blocked | `infra_83_values_general` | infra | Lem 8.3 values on a well-order | `infra_83_bounded_arity_isolation_general` |
 | done | `infra_83_values_realize_down` | infra | Lemma 8.3 proof (P.scheme): for the pair template, realizing p propagates from the value at J to the value at every I embedding into J (across levels) |  |
 | done | `infra_83_values_realize_of_cofinal` | infra | Lemma 8.3 proof (P.scheme): template values realize p on all eligible well-orders once they do on all well-orders of a cofinal class of eligible levels |  |
 | done | `infra_83_vertex_ls_expansion` | infra | Lemma 8.3 proof: LS witness expansion — expand sample structures by <= ls K functions so every closed substructure is strong (Shelah presentation-style, finite-subset directed LS system) |  |

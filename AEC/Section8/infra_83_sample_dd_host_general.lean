@@ -36,7 +36,41 @@ theorem infra_83_sample_dd_host_general {K : AbstractElementaryClass.{u}} {S : S
     ∃ μ ∈ R, ∃ Sm : Sample83G W P μ, D.ExpandsBy M μ Sm ∧
       DDHostClause DD D.ft hSL.choose Sm.M.X Sm.eJ ∧
       DDHostClause DD D.ft hSL.choose Sm.L Sm.eL := by
-  sorry
+  obtain ⟨μ, hμR, Sm, hBy, hPres⟩ := h
+  obtain ⟨⟨hpadJ, hJ, e, he, heJ⟩, ⟨hpadL, hLW, g, hg, heL⟩⟩ := hPres
+  refine ⟨μ, hμR, Sm, hBy, ?_, ?_⟩
+  · have : Fact (IsPadded Sm.J.α) := hpadJ
+    obtain ⟨-, hall⟩ := hSL.choose_spec
+    obtain ⟨σ0, hσ0⟩ := hall Sm.M.hμ Sm.J.α hJ
+    obtain ⟨σ1, hσ1⟩ := ((harr (N.pres Sm.M.hμ Sm.J.α hJ) Sm.M.X e).1 he).2
+    refine ⟨σ1.symm.trans σ0, fun i => ⟨?_, ?_⟩⟩
+    · rw [Equiv.trans_apply σ1.symm σ0 i]
+      have h1 := (hσ1 (σ1.symm i)).1
+      rw [Equiv.apply_symm_apply] at h1
+      exact h1.trans (hσ0 (σ1.symm i)).1
+    · rw [← σ1.apply_symm_apply i]
+      have hd := (hσ1 (σ1.symm i)).2
+      have hdat := (hσ0 (σ1.symm i)).2
+      rw [← hd, hdat, SystemArrow.mapOcc_mk]
+      have hidx : (σ1.symm.trans σ0) (σ1 (σ1.symm i)) = σ0 (σ1.symm i) := by
+        simp only [Equiv.trans_apply, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
+      rw [hidx, heJ]
+  · have : Fact (IsPadded (Sm.J.α ⊕ₗ Sm.Wo.α)) := hpadL
+    obtain ⟨-, hall⟩ := hSL.choose_spec
+    obtain ⟨σ0, hσ0⟩ := hall Sm.M.hμ (Sm.J.α ⊕ₗ Sm.Wo.α) hLW
+    obtain ⟨σ1, hσ1⟩ := ((harr (N.pres Sm.M.hμ (Sm.J.α ⊕ₗ Sm.Wo.α) hLW) Sm.L g).1 hg).2
+    refine ⟨σ1.symm.trans σ0, fun i => ⟨?_, ?_⟩⟩
+    · rw [Equiv.trans_apply σ1.symm σ0 i]
+      have h1 := (hσ1 (σ1.symm i)).1
+      rw [Equiv.apply_symm_apply] at h1
+      exact h1.trans (hσ0 (σ1.symm i)).1
+    · rw [← σ1.apply_symm_apply i]
+      have hd := (hσ1 (σ1.symm i)).2
+      have hdat := (hσ0 (σ1.symm i)).2
+      rw [← hd, hdat, SystemArrow.mapOcc_mk]
+      have hidx : (σ1.symm.trans σ0) (σ1 (σ1.symm i)) = σ0 (σ1.symm i) := by
+        simp only [Equiv.trans_apply, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
+      rw [hidx, heL]
 
 end
 end AEC

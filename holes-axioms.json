@@ -5710,13 +5710,11 @@
   ],
   "infra_83_sample_dd_host_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_sample_expansion_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5747,7 +5745,6 @@
   ],
   "infra_83_samples_language_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7100,7 +7097,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T13:39:32Z",
+ "generated": "2026-12-09T14:11:07Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
