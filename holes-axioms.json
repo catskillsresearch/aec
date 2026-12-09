@@ -5085,6 +5085,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_eval_small_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_eval_supp_general": [
    "propext",
    "Classical.choice",
@@ -5092,6 +5098,7 @@
   ],
   "infra_83_eval_template_general": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5102,6 +5109,7 @@
   ],
   "infra_83_evaluate_on_H_general": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7263,7 +7271,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T08:39:48Z",
+ "generated": "2026-12-09T08:45:12Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8262,6 +8270,7 @@
   "infra_83_eval_mark_general": "theorem",
   "infra_83_eval_occ_general": "theorem",
   "infra_83_eval_ret_general": "theorem",
+  "infra_83_eval_small_general": "theorem",
   "infra_83_eval_supp_general": "theorem",
   "infra_83_eval_template_general": "theorem",
   "infra_83_eval_wit_general": "theorem",

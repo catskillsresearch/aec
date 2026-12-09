@@ -491,6 +491,7 @@ public import AEC.Section8.infra_83_order_arrows
 public import AEC.Section8.infra_83_value_iso
 public import AEC.Section8.infra_83_evaluate_on_H_general
 public import AEC.Section8.infra_83_eval_colours_general
+public import AEC.Section8.infra_83_eval_small_general
 public import AEC.Section8.infra_83_eval_template_general
 public import AEC.Section8.Lemma83GeneralCharts
 public import AEC.Section8.Lemma83GeneralChartsObj

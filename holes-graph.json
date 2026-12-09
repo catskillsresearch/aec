@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T08:39:48Z",
+ "updated": "2026-12-09T08:45:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 1629,
+ "sorryCount": 43,
+ "doneCount": 1627,
  "counts": {
-  "open": 33,
-  "blocked": 28,
-  "provisional": 106,
-  "done": 1629,
+  "open": 34,
+  "blocked": 29,
+  "provisional": 107,
+  "done": 1627,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
-  "blocked": 28,
-  "provisional": 74,
-  "done": 1463,
+  "open": 34,
+  "blocked": 29,
+  "provisional": 75,
+  "done": 1461,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ra_target_general",
-   "from": "open",
-   "to": "done"
+   "id": "infra_83_eval_template_general",
+   "from": "done",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_83_evaluate_on_H_general",
+   "from": "done",
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -37864,7 +37869,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_ba_match_general",
@@ -37891,7 +37896,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_bounded_arity_isolation_general",
@@ -39579,6 +39584,34 @@
    "idk": false
   },
   {
+   "id": "infra_83_eval_small_general",
+   "label": "Lemma 8.3 (scheme): values of F^b on finite suborders are bounded below the level",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_small_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3339 'a fixed set-sized finitary term template F^b'; 3388 'Choose nested bounded lists exhausting Y_H'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): values of F^b on finite suborders are bounded below the level",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
    "id": "infra_83_eval_supp_general",
    "label": "Lemma 8.3 (scheme): horizontal supports and representation equalities",
    "section": 8,
@@ -39616,7 +39649,7 @@
    "label": "8.3 template read off the evaluation on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_template_general.lean",
-   "status": "done",
+   "status": "blocked",
    "blocker": null,
    "detail": "aec.tex 3362-3370: J_H, Z_H, W_H, X_H = F(J_H), Y_H = F(Z_H), L_H = F(J_H+W_H), presentation by F^b, reducts, witness covers, distinguished data, retractions, supports.",
    "path": "main",
@@ -39637,17 +39670,21 @@
     "infra_83_eval_mark_general",
     "infra_83_eval_occ_general",
     "infra_83_eval_ret_general",
+    "infra_83_eval_small_general",
     "infra_83_eval_supp_general",
     "infra_83_eval_wit_general"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_eval_small_general"
+   ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3,
+   "column": 2,
    "idk": false
   },
   {
@@ -39682,9 +39719,9 @@
    "label": "8.3 evaluate template on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_evaluate_on_H_general.lean",
-   "status": "done",
+   "status": "provisional",
    "blocker": null,
-   "detail": "needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -39700,9 +39737,12 @@
     "infra_83_template_presents_pair",
     "infra_83_value_pair"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_eval_template_general"
+   ],
    "axioms": [
     "propext",
+    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -43924,7 +43964,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_ra_pullback_general",
@@ -46998,6 +47038,7 @@
    "holes": [],
    "blockers": [
     "infra_83_bounded_arity_isolation_general",
+    "infra_83_evaluate_on_H_general",
     "infra_83_remove_arity_general"
    ],
    "declKind": "theorem",
@@ -47029,7 +47070,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_83_values_realize_down",
@@ -47565,7 +47606,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -49336,7 +49377,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50187,7 +50228,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -50227,7 +50268,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -50537,7 +50578,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -51103,7 +51144,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -68869,6 +68910,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_eval_small_general",
+   "to": "infra_83_eval_template_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69011,9 +69057,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_ba_mark_general",
-  "infra_83_ba_match_general",
-  "infra_83_ra_exhaust_general",
+  "infra_83_eval_small_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

@@ -10,6 +10,7 @@ public import AEC.Section8.infra_83_eval_wit_general
 public import AEC.Section8.infra_83_eval_dd_general
 public import AEC.Section8.infra_83_eval_supp_general
 public import AEC.Section8.infra_83_eval_chartlink_general
+public import AEC.Section8.infra_83_eval_small_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -109,7 +110,7 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       witIncl := w1, witL := w2, witOrd := w3
       ddIncl := d1, ddL := d2, ddOrdX := d3, ddOrdY := d4
       ret := ret, hretEval := hrE, hmarkC := hmR, markSupp := hmS
-      finitary := hfin, retSupp := hrS
+      finitary := hfin, smallF := Charts83G.infra_83_eval_small_general Hc A, retSupp := hrS
       cJH := Charts83G.cH Hc A 0, cWH := Charts83G.cH Hc A 2, chartLink := hlink
       repX := rX, repL := rL }, rfl⟩
 

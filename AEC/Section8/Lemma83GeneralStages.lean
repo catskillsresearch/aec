@@ -392,14 +392,15 @@ so that the evaluation on `H` can sit at the level `#H`.
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `|L| < λ` (was `|L| ≤ λ`): the arity-removal
 step needs bounded stages of bounded horizontal arity (3388-3389 "Choose nested bounded lists
 exhausting Y_H in countably many steps ... increase a cardinal bound cofinally to λ"), and the
-values of `F^b` on finite suborders have size at most `|L| + ℵ₀`. -/
+values of `F^b` on finite suborders have size below `λ`; likewise `|Lab v| < λ` for the labels of
+the template of `C` (3339 "a fixed set-sized finitary term template"), which bound those values. -/
 structure EvalCol83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Type (u + 1) where
   T : Set Cardinal.{u}
   hT : Tail W.eligible T
   hTR : T ⊆ R
-  hTL : ∀ μ ∈ T, ℵ₀ ≤ μ ∧ SL.L.card < μ
+  hTL : ∀ μ ∈ T, ℵ₀ ≤ μ ∧ SL.L.card < μ ∧ ∀ v, #(SL.fs.Lab v) < μ
   EH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), Type u
   lstr : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), SL.L.Structure (EH I hI)
   seq : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), I → Fin SL.r → EH I hI
@@ -565,6 +566,14 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   finitary : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T)
       (y : Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))),
     ∃ s : Finset I, InSupp83 F I s (Sum.inr y.1) ((eY I hI y.1).symm y.2)
+  /-- the values of `F^b` on finite suborders are bounded (3388 "Choose nested bounded lists
+  exhausting Y_H"; 3339 "a fixed set-sized finitary term template"; 3363 "a sufficiently closed
+  input size λ").
+  REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): needed by `infra_83_ra_exhaust_general`,
+  whose stages are unions of such values over bounded sets of finite supports. -/
+  smallF : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T)
+    (s : Finset I) [Nonempty {x // x ∈ s}] (v : S.Vertex),
+    #((F.present {x // x ∈ s}).obj (Sum.inr v)).carrier < #I
   /-- 3376 "The positions representing r_i(u) in J_H ... require only the additional index i" -/
   retSupp : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) i v y
       (s : Finset I), InSupp83 F I s (Sum.inr v) ((eY I hI v).symm y) →

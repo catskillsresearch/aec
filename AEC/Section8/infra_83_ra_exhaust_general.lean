@@ -30,6 +30,8 @@ of H. Their enumerated entries still have uniformly finite horizontal arity per 
 of term depth." Stage `n` has size below `#I`, its entries have horizontal support at most `q n`
 (`Template83G.HorizSupport`), and the vertex witness models (values of `F^b` on finite suborders)
 are each enumerated inside one stage (`StageCover83`).
+Bounded stages use `Template83G.smallF` (values of `F^b` on finite suborders are bounded) and
+`EvalCol83G.hTL` (`ℵ₀ ≤ #I`); countable cofinality is `hcof`.
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): second piece of
 `infra_83_remove_arity_general`. -/
 theorem infra_83_ra_exhaust_general {K : AbstractElementaryClass.{u}}

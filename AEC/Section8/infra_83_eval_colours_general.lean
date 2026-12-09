@@ -161,14 +161,20 @@ theorem infra_83_eval_colours_general {K : AbstractElementaryClass.{u}}
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) :
     Nonempty (EvalCol83G SL Hc) := by
   classical
-  let T : Set Cardinal.{u} := {μ | μ ∈ R ∧ ℵ₀ ≤ μ ∧ SL.L.card < μ}
+  let T : Set Cardinal.{u} :=
+    {μ | μ ∈ R ∧ ℵ₀ ≤ μ ∧ SL.L.card < μ ∧ ∀ v, #(SL.fs.Lab v) < μ}
   have hT : Tail W.eligible T := by
     refine ⟨fun μ hμ => hR.1 hμ.1, fun κ => ?_⟩
-    obtain ⟨μ, hle, hμ⟩ := hR.2.1 (max κ (max ℵ₀ (Order.succ SL.L.card)))
+    let κL : Cardinal.{u} := ⨆ v, #(SL.fs.Lab v)
+    have hκL : ∀ v, #(SL.fs.Lab v) ≤ κL := fun v => le_ciSup Cardinal.bddAbove_of_small v
+    obtain ⟨μ, hle, hμ⟩ := hR.2.1 (max κ (max ℵ₀ (Order.succ (max SL.L.card κL))))
+    have h2 : Order.succ (max SL.L.card κL) ≤ μ :=
+      le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hle
+    have h3 : max SL.L.card κL < μ := lt_of_lt_of_le (Order.lt_succ_of_not_isMax (not_isMax _)) h2
     exact ⟨μ, le_trans (le_max_left _ _) hle, hμ,
       le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hle,
-      lt_of_lt_of_le (Order.lt_succ_of_not_isMax (not_isMax _))
-        (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hle)⟩
+      lt_of_le_of_lt (le_max_left _ _) h3,
+      fun v => lt_of_le_of_lt ((hκL v).trans (le_max_right _ _)) h3⟩
   let e : ∀ (I : Type u) [LinearOrder I], EvalOn83G SL Hc I := fun I _ =>
     Classical.choice (evalOn83G_nonempty SL Hc I)
   exact ⟨⟨T, hT, fun μ hμ => hμ.1, fun μ hμ => hμ.2, fun I _ _ _ _ => (e I).E,
