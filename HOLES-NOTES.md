@@ -5098,6 +5098,11 @@ Each concludes `SameGaloisType` of `B.jointT u z` (hosted in `T` at level `μ`) 
 ### infra_84_built left sorry (Dec 9)
 The statement is: on a tail contained in the Lemma 8.3 tail and in an amalgamation subclass, every frame with both levels in the tail has an `Infra84Built` and the `T`/`T'` marginals. `infra_84_built_V` supplies `V ≤ C` over `A = F.M.X`. `infra_84_built_strip` supplies `A_{H'}` and `U_{H'}` as the Lemma 8.3 value of `H` followed by the universal strip, and the marked arrow from `F.M`. `infra_84_built_embed` supplies `V → G(J ⊕ strip)` and `G(J ⊕ strip) → C`, where `G` is the presentation object `TT.N.pres`, and the triangle `f ≫ emb` starts at `G(J)`. Nothing identifies `G(J)` with `F.M.X`, or `G(J ⊕ strip)` with `(D.val (stripAppend …)).X`. The layout triangle `iAV ≫ emb = aAH` therefore cannot be formed: `iAV` starts at `F.M.X` and the embedding triangle starts at `G(J)`. Sorry left in place. The statement was not restated.
 
+### infra_84_joint_T and infra_84_joint_Tprime left sorry, after the lift (Dec 9)
+`infra_84_joint_T` states: for a built layout `B`, the marginals, `#ι < ν`, isolation of `(b, u)` over `A`, and `#β < ν`,
+`SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _)`.
+`infra_84_joint_Tprime` is the same with `B.jointT'`. `general_lemma_7_2` is single-level, so the comparison was routed through `infra_84_lift_mu`. That lemma returns a marked arrow `D.val(H') → D.val(H'')` with `#H'' = μ`. `Infra84Built` does not record that `B.UH` is `D.val(H').Y`, so there is no permitted arrow `B.UH → U_{H''}` to which `infra_galois_transport_permitted` applies, and no arrow was added from `U_{H'}` to `T`. `general_lemma_7_2` concludes `IsFreeLift`, whose Galois conjunct identifies a tuple with the restriction of another along a base arrow; it does not identify `B.jointT` with `B.jointUH`. Sorry left in place. The statements were not restated. `joint_Tprime` is the same gap, read through `U ≃ U'`.
+
 ### infra_84_joint_diag proved (Dec 9)
 `infra_79s_diagramEq_of_sameGalois` identifies the diagrams of the `alignJoint` lists on one index, the joint index plus an empty parameter list. `infra_84_align_common` says each of those lists, composed with one shared `e`, is the concatenated `.val` list. `infra_79s_dEq_transport` carries the diagram along that `e`. The index is shorter than both host levels: `#ι < ν`, `#β < ν`, the mark is finite, and `ν` is infinite, with `ν < μ` for the host in `T`. Axioms `propext`, `Classical.choice`, `Quot.sound`. The node stays provisional while `infra_84_joint_T` and `infra_84_joint_Tprime` are unfinished.
 
@@ -5109,6 +5114,16 @@ One equivalence `e`, built as `Equiv.sumEmpty` at the index `(ι ⊕ bIdx) ⊕ �
 
 ### infra_84_lift_mu and infra_84_align_common (stubs, Dec 9)
 REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a well-order `H'` of size `ν` to `H' ⊕ₗ lvlOrder μ` and takes the Lemma 8.3 marked arrow (aec.tex 3369, mixed sizes). `infra_84_align_common` is one equivalence `e : (ι ⊕ bIdx) ⊕ β ≃ ((ι ⊕ bIdx) ⊕ β) ⊕ PEmpty`, shared by the `T`, `T'`, and layout lists.
+
+### Handoff (Dec 9, after 1b5bcd14)
+- `74b422ff`: `infra_84_built_embed` proved for the strip presentation `G(J)`, not an arbitrary `A_{H'}`. Axioms the standard three.
+- `23f2ad13`: stubs `infra_84_lift_mu` and `infra_84_align_common`. `general_lemma_7_2` is single-level (`q.ν = μ` and `qB.ν = μ`).
+- `5bceea89`: `infra_84_lift_mu` proved. `H'' = H' ⊕ₗ lvlOrder μ`. Axioms the standard three.
+- `1b5bcd14`: `infra_84_align_common` and `infra_84_joint_diag` proved. The diagram node is provisional on `infra_84_joint_T` and `infra_84_joint_Tprime`. Axioms the standard three.
+- `infra_84_built` stays sorry. `G(J)` is not identified with `F.M.X`, and `G(J ⊕ strip)` is not identified with the Lemma 8.3 value of the strip.
+- `infra_84_layout_type_general` is not closed. `infra_84_determine_general` and `lemma_8_4` are not sorry-free; both still depend on `sorryAx`.
+- Sorry count 42. Done 1636. Provisional 103.
+- Next leaf: `infra_84_joint_T` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `infra_84_built` is the other open column-1 node in Section 8. `infra_85_core` was not started.
 
 ### Handoff (Dec 9, after 83978b7e)
 - `b9237a9e`: the layout tail is an amalgamation subclass (aec.tex 2643, 3399). `infra_84_built_marg` takes `General.AmalgamationAt` at `μ`.
