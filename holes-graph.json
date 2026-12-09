@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T01:55:11Z",
+ "updated": "2026-12-09T02:05:37Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 1557,
+ "sorryCount": 47,
+ "doneCount": 1558,
  "counts": {
-  "open": 38,
+  "open": 37,
   "blocked": 39,
   "provisional": 122,
-  "done": 1557,
+  "done": 1558,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 38,
+  "open": 37,
   "blocked": 38,
   "provisional": 89,
-  "done": 1393,
+  "done": 1394,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wf_sc_bc",
-   "from": "blocked",
-   "to": "open"
+   "id": "infra_713s_wp_transfer",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -23866,8 +23866,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_713s_wp_list",
-    "infra_713s_wp_transfer"
+    "infra_713s_wp_list"
    ],
    "declKind": "theorem",
    "deps": [
@@ -24139,7 +24138,7 @@
    "label": "Lemma 7.12(1) (scheme): transfer of tied products along Galois identifications",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wp_transfer.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3062 'still the original ones, since arrows preserve types'",
    "path": "main",
@@ -24152,11 +24151,12 @@
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_79s_galois_trans"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -67265,6 +67265,11 @@
   {
    "from": "infra_713s_wp_transfer",
    "to": "infra_713s_wf_products",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_galois_trans",
+   "to": "infra_713s_wp_transfer",
    "kind": "hard"
   },
   {
