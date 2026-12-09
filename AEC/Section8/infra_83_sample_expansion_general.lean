@@ -41,6 +41,7 @@ inductive Fn (fs : W.template.FiniteSupport) : ℕ → Type u
   | eval (s : Fin 2) (v : S.Vertex) (l : fs.Lab v) : Fn fs (fs.arity v l)
   | coord (s : Fin 3) (k : ℕ) : Fn fs 1
   | wit (v : S.Vertex) {n : ℕ} (f : (LS83.lsW K).Functions n) : Fn fs n
+  | markC (j : ℕ) : Fn fs 0
 
 /-- Relation symbols (3346-3347): the vertex `K`-relations, the mark, the chart sorts,
 representation tags, the inclusion, the saturation sort and the chart orders. -/
@@ -52,6 +53,7 @@ inductive Rel (fs : W.template.FiniteSupport) : ℕ → Type u
   | isX : Rel fs 1
   | sat : Rel fs 1
   | chartLt (s : Fin 3) : Rel fs 2
+  | vtx (v : S.Vertex) : Rel fs 1
 
 /-- The fixed language (3358 "This is one fixed set-sized finitary expansion"). -/
 def lang (fs : W.template.FiniteSupport) : FirstOrder.Language.{u, u} := ⟨Fn fs, Rel fs⟩
@@ -80,6 +82,8 @@ abbrev data (fs : W.template.FiniteSupport) : SampleLangData83G W P R where
   witW v := { onFunction := fun _ f => Fn.wit v f, onRelation := fun _ r => PEmpty.elim r }
   satSort := Rel.sat
   sat_def := fun _ _ => rfl
+  markC j := Fn.markC j.1
+  vtx v := Rel.vtx v
 
 variable {P}
 
@@ -223,6 +227,8 @@ noncomputable def funMapF : ∀ {n : ℕ}, Fn (W := W) fs n → (Fin n → C.Car
   | _, .coord s k, xs => C.coordF fs s k (xs 0)
   | _, .wit v f, xs => if h : C.AtV v xs then
       C.occ ⟨v, @Language.Structure.funMap _ _ (C.ws v) _ f h.choose⟩ else C.dflt
+  | _, .markC j, _ => if hj : j < P.n then
+      C.occ (C.Sm.M.b ((C.Sm.M.realEq.trans (P.arity C.Sm.M.hμ C.Sm.M.X)).symm ⟨j, hj⟩)) else C.dflt
 
 /-- The chart sorts. -/
 def inChart (s : Fin 3) (m : C.Car) : Prop :=
@@ -245,6 +251,7 @@ def relMapF : ∀ {n : ℕ}, Rel (W := W) fs n → (Fin n → C.Car) → Prop
   | _, .isX, xs => ∃ v x, xs 0 = C.occ ⟨v, C.Sm.M.incl.onVertex v x⟩
   | _, .sat, xs => xs 0 ∈ Set.range C.se
   | _, .chartLt s, xs => C.ltC s (xs 0) (xs 1)
+  | _, .vtx v, xs => ∃ y : C.V v, xs 0 = C.occ ⟨v, y⟩
 
 /-- The expanded sample. -/
 @[instance_reducible]
@@ -278,7 +285,8 @@ theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.
   have hsat := C.sat_eq (R := R) fs
   refine ⟨C.μ, hR, C.Sm, C.occ, C.occ_inj, ?_, ?_, by rw [hsat]; exact sJ, by rw [hsat]; exact sZ,
     by rw [hsat]; exact sW, ?_, ⟨C.cJ, C.cZ, C.cL, C.cJ_inj, C.cZ_inj, C.cL_inj, fun j => rfl,
-      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨C.ws, ?_, ?_⟩, C.AR, C.ix, C.ix_inj, ?_⟩
+      ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨C.ws, ?_, ?_⟩, ⟨C.AR, C.ix, C.ix_inj, ?_⟩,
+    fun j => ?_, fun v x => ?_⟩
   · intro v n fn xs
     show C.occ _ = C.funMapF fs (Fn.tau v fn) (fun i => C.occ ⟨v, xs i⟩)
     have h : C.AtV v (fun i => C.occ ⟨v, xs i⟩) := ⟨xs, rfl⟩
@@ -378,6 +386,10 @@ theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.
       simp only [Sigma.mk.injEq, heq_eq_eq, true_and] at this
       exact this.symm
     rw [e1, e2]
+  · show C.funMapF fs (Fn.markC j.1) _ = _
+    rw [funMapF, dif_pos j.2]
+  · show C.relMapF fs (Rel.vtx v) ![x] ↔ _
+    simp only [relMapF, Matrix.cons_val_zero]
 
 end Ctx
 end SampleExp83

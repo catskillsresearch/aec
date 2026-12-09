@@ -173,6 +173,14 @@ structure SampleLangData83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   satSort : L.Relations 1
   sat_def : ∀ (M : Type u) [L.Structure M],
     sat M = #{x : M // Language.Structure.RelMap satSort ![x]}
+  /-- interpretation (Dec 9) of 3346 "Expand a sample by sorts for ... the mark" and 3354
+  "Designated entries keep the necessary sorts nonempty": the finitely many mark entries (indexed
+  through `P.arity`, "adjoining a finite mark") are designated by constants `markC`, and each
+  occurrence carries its vertex sort `vtx v` ("Perform this in all the finitely many vertex
+  occurrences"). REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): without them the term
+  hulls of the evaluation need not contain the mark, nor fix its vertices. -/
+  markC : Fin P.n → L.Functions 0
+  vtx : S.Vertex → L.Relations 1
 
 /-- The slot formulas of the distinguished sequence (REPAIR OF STUB DECOMPOSITION, Dec 9; 3361
 "bundling an increasing sequence in each order sort"): a `jSlot` entry is a chart-`J` position, a
@@ -283,10 +291,14 @@ def SampleLangData83G.Expands {K : AbstractElementaryClass.{u}} {S : SystemShape
           (xs : Fin n → ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier),
           occ ⟨v, @Language.Structure.funMap _ _ (ws v) _ fn xs⟩ =
             Language.Structure.funMap ((D.witW v).onFunction fn) (fun i => occ ⟨v, xs i⟩)) ∧
-      ∃ (AR : ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) (ix : AR.index → M),
+      (∃ (AR : ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) (ix : AR.index → M),
         Function.Injective ix ∧ ∀ i v y,
           Language.Structure.funMap (D.retFn v) ![ix i, occ ⟨v, y⟩] =
-            occ ⟨v, Sm.M.incl.onVertex v ((AR.retr i).onVertex v y)⟩
+            occ ⟨v, Sm.M.incl.onVertex v ((AR.retr i).onVertex v y)⟩) ∧
+      -- REPAIR OF STUB DECOMPOSITION (Dec 9): the designated mark entries and the vertex sorts
+      (∀ j : Fin P.n, Language.Structure.funMap (D.markC j) ![] =
+        occ (Sm.M.b ((Sm.M.realEq.trans (P.arity Sm.M.hμ Sm.M.X)).symm j))) ∧
+      (∀ v x, Language.Structure.RelMap (D.vtx v) ![x] ↔ ∃ y, x = occ ⟨v, y⟩)
 
 /-- **The samples and their language** (3346-3358): the fixed language `SampleLangData83G` with
 the admissible structures `Adm` (each an expanded sample, `expands`) and arbitrarily large ones
