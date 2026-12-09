@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T12:28:31Z\
-**`sorry` tokens in `AEC/`:** 43 · 34 open · 30 blocked · 0 idk · 1639 done + 105 provisional · 1808 nodes.
+**Updated:** 2026-12-09T12:36:40Z\
+**`sorry` tokens in `AEC/`:** 43 · 34 open · 30 blocked · 0 idk · 1586 done + 105 provisional · 1755 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -533,6 +533,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -941,19 +954,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
 ### Section 8
 
 [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. The unrestricted designated-witness Prop remains unproved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
@@ -1149,7 +1149,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_remaining` | infra | infra_82_remaining: remaining hole upstream of infra_82_assemble |  |
 | done | `infra_82_saturate_inside` | infra | Saturation inside the object (realization in the small base) |  |
 | done | `infra_82_tiedFreeMixed_base_equiv` | infra | Mixed tied freeness under a reindexed change of base tuple |  |
-| done | `infra_83_FZ_piece_for_list` | infra | F(Z_u) piece for one bounded list: for Y' identified with F(Z), T with #T = nu and phi o incl' in F(T), and at most nu occurrences w, some S containing T with #S = nu, a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, and a preimage d of w |  |
 | done | `infra_83_JLW_convex` | infra | Lemma 8.3, stage 3, sub-plan 3f.6: W_H = J^L_I minus J^L_X is convex in the colimit order J^L_I (paper: insert into J a fresh convex strip) |  |
 | done | `infra_83_JLW_nonempty` | infra | Lemma 8.3, stage 3, sub-plan 3f.9c: W_H is nonempty (the W-coordinate (i,2) of a hull is not an X-chart point) |  |
 | done | `infra_83_JLX_cut` | infra | Lemma 8.3, stage 3, sub-plan 3f.8: a point of J^L_X lies below all of W_H or above all of W_H |  |
@@ -1195,13 +1194,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_Y_hull_eq_FZ` | infra | Lemma 8.3 proof: in the pair3 template, the Y-sort piece over Z_H is isomorphic to F(Z_H) (transported labels generate Y from the ι-image of the Z-skeleton) |  |
 | done | `infra_83_Y_label_clause` | infra | Lemma 8.3 proof: Y-labels act as e₀ ∘ labFun in Y-sample-like structures |  |
 | done | `infra_83_Y_samplelike` | infra | Lemma 8.3 proof: Y-side sample-like data (τ-embedding e₀ : F(Z) → L with Y closed under the Y-language incl. mark, Y chart generation, Y-chart relation, X ⊆ Y), Y-hull = e₀(F(Z_H)) through g, coherent colors over X- and Y-sample-like structures |  |
-| done | `infra_83_arrow_of_chain` | infra | Recursion-and-union skeleton of the nested-list arity removal: if M is the union of an increasing chain of strong substructures A n and every strong g : A n -> N extends to a strong g' : A (n+1) -> N, then any strong g0 : A 0 -> N extends to a strong f : M -> N |  |
-| done | `infra_83_arrow_of_chain_seq` | infra | Sequence form of arrow_of_chain: compatible strong G n : A n -> N on an exhausting chain of strong substructures glue to a strong f : M -> N extending every G n (lets the chain carry an invariant) |  |
 | done | `infra_83_arrow_of_cover` | infra | Compatible strong embeddings on a strong directed cover of M (images covering M) glue to one strong f : M -> N extending them (via Lemma 2.1 limit in K, M identified with the limit); the union step of the nested-list arity removal |  |
-| done | `infra_83_arrow_of_dominated_chain` | infra | Constructive primeness along a dominated chain (Prop 7.5(1) per step + union): Y exhausted by pieces A n with steps adding marks c n (< mu) all-dominated over A n; if V realizes each g-pushed type of c n over A n, every arrow A 0 -> V extends to Y -> V |  |
-| done | `infra_83_arrow_of_dominated_chain_inv` | infra | Dominated-chain primeness with an invariant: step realizations needed only for arrows g : A n -> V satisfying Inv n g, each Prop 7.5(1) extension re-establishing Inv; the glued F : Y -> V extends g0 and restricts to Inv-arrows on every A n (removes the too-strong all-g realization hypothesis) |  |
-| done | `infra_83_arrow_of_model_chain` | infra | Abstract-chain form of arrow_of_chain for scheme pieces given as arrows: strong pieces A n with strong steps and strong e n : A n -> M covering M; one-step extensions of strong arrows into N give a strong f : M -> N extending g0 (reduced via ranges of e n) |  |
-| done | `infra_83_arrow_of_model_chain_seq` | infra | Sequence form of arrow_of_model_chain: compatible strong G n : A n -> N (G(n+1) o s n = G n) on an exhausting chain of strong pieces glue to a strong f : M -> N with f o e n = G n for all n |  |
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
 | provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_remaining` |
 | open | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) |  |
@@ -1237,7 +1230,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_chart_order_colors` | infra | Lemma 8.3 proof: chart-order clauses in the X/Y sample-like classes (chartLt_X, chartLt_Y name the chart orders through g) and coherent colors recording two-variable formulas on increasing coordinate pairs; the pairMS2 colors record that increasing J- (Z-) coordinates are in chart order |  |
 | done | `infra_83_chart_order_general` | infra | Lemma 8.3 (scheme): chart orders are linear orders on the chart sorts |  |
 | done | `infra_83_chart_relations` | infra | Lemma 8.3 proof: chart relations (X-/Y-chart predicates, chart orders) in the full language pairLangR4; template with chart relations (colors record the charts and their orders) |  |
-| done | `infra_83_chart_sub_of_points` | infra | X-chart of a matched piece lies in the image of X' from its points: if gY o inclu = F(emb) o F(e0) o psi with psi onto and every X-chart point of T lies in e0[J0], then F of the chart of T lies in gY[X'] (input (iii), hsub of piece_XH_of_chart) |  |
 | done | `infra_83_charts_size_general` | infra | Lemma 8.3 (scheme): chart orders on H have size  |  |
 | done | `infra_83_clause3_single` | infra | Lemma 8.3 (P.scheme), faithful clause (3) for any family of values of the right levels |  |
 | done | `infra_83_colMap_functor` | infra | Lemma 8.3: order maps of the chart colimits are functorial |  |
@@ -1250,27 +1242,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_conclusion_of_realizing_onto_values` | infra | Lemma 8.3 proof (P.scheme): faithful Lemma83Conclusion from pair-template data on a tail inside the Lemma 8.2 tail once the values (R) realize p and (O) prime arrows into Y_I over X_I hitting mk_I are onto (any mark indexing) |  |
 | done | `infra_83_descent_of_tuple_retractions` | infra | Thm 7.9 descent step (mixed levels nu<=l, bounded mark) with the whole-object image hypothesis replaced by retraction images of each bounded tuple toU(b',c) only |  |
 | done | `infra_83_directed_cover_strong` | infra | Lemma 8.3 proof: a model covered by a strong directed system, strong in N through it, is strong in N |  |
-| done | `infra_83_dominated_iff_pieces` | infra | All-domination checked on pieces: Y is all-dominated over X + b iff for every bounded c and every piece X <= Y_u <= Y holding a preimage d of (b, c), tp(d/X) in Y_u is isolated relative to its b-part (pieces exist by piece_with_tuple) |  |
-| done | `infra_83_dominated_iff_primeness` | infra | All-domination iff constructive primeness on the Theorem 7.9 tail: for finite b, Y is all-dominated over X+b iff Y maps over X (b to b') into every all-dominated V over X+b' with the same type; so full_single_of_primeness loses nothing |  |
-| done | `infra_83_dominated_iff_primeness_at` | infra | Pointwise at every closed level: all-domination of a finite mark iff constructive primeness (forward by infra_79_primeness_same_level, backward by dominated_of_primeness_at) |  |
-| done | `infra_83_dominated_iff_small_pieces_at` | infra | At a closed level, all-domination of a finite mark iff isolation (relative to the mark, over X) of (b, M) for every small strong submodel M of Y containing b; the small-pieces reduction loses nothing |  |
 | done | `infra_83_dominated_of_bounded_lists_at` | infra | At a closed level, with strong monotone finite-support pieces Piece J (size <= lam < mu) covering Y and an exhaustion D n of the indices, the mark is all-dominated once each nested bounded-width list (elements over <= n indices of D n) is isolated with the mark relative to it over X (nested_lists + dominated_of_lists_at) |  |
 | done | `infra_83_dominated_of_lists_at` | infra | At a closed level a finite mark is all-dominated once Y is covered by a directed family of strong witness substructures, each inside one of nested small lists s n with (b, s n) isolated relative to b over X (embed_of_lists + dominated_of_primeness_at) |  |
-| done | `infra_83_dominated_of_local_arrows` | infra | All-domination from per-list arrows into isolating pairs: if for every bounded c an arrow h_c : Y -> Y'_c makes tp(h_c(b), h_c(c)/X) isolated relative to h_c(b) over the pushed inclusion, then Y is all-dominated over X + b (local form of dominated_pull for arity removal) |  |
 | done | `infra_83_dominated_of_marked_matches` | infra | All-domination of Y' over X'+b from per-bounded-tuple matches into marked sample pairs with Cor 6.16 families (nu indices sending u*=(N.b o tau, c*) into toA[X'], u* identified with (b,c) over X'); isolation from N.dominated |  |
 | done | `infra_83_dominated_of_matched_tuples` | infra | All-domination of Y' over X'+b from per-bounded-tuple matching data into closed-level sample pairs (identification of (b,c) with u*, retraction images of u* in toA[X'], isolation of tp(u*/A) rel b*); matching may vary with c |  |
-| done | `infra_83_dominated_of_piece_isolation` | infra | All-domination from isolation on pieces: if for every bounded c a piece X <= Y_u <= Y holds a preimage d of (b, c) with tp(d/X) in Y_u isolated relative to its b-part, then Y is all-dominated over X + b (relIso_push along j) |  |
-| done | `infra_83_dominated_of_primeness` | infra | Arity removal reduced to constructive primeness: on the Theorem 7.9 tail, Y is all-dominated over X + b (finite b) once Y maps over X onto b' into every all-dominated V over X + b' with tp(b'/X) = tp(b/X) (Theorem 7.9 existence + dominated_pull); no arity bound on c |  |
 | done | `infra_83_dominated_of_primeness_at` | infra | Arity removal via constructive primeness at a closed level: on the Lemma 8.3 tail (closedTail and 615-closed), Y is all-dominated over X + b once Y maps over X onto b' into every all-dominated realization V of tp(b/X) (Theorem 7.9 existence at the level + dominated_pull) |  |
 | done | `infra_83_dominated_of_realizes_onto` | infra | Lemma 8.3 proof (P.scheme): at a Lemma 8.2 tail level, a realizing tuple b of X <= Y gives all-domination when every arrow into Y over X hitting b from a pair mark is onto (primeness + domination push) |  |
 | done | `infra_83_dominated_of_retraction_pair` | infra | Lemma 8.3 proof (P.scheme): (7) by Lemma 6.17 retractions + Lemma 7.6: a pair with a same-level pair arrow into an all-dominated pair carrying a retraction family (almost fixing X', images of Y inside X) is all-dominated |  |
 | done | `infra_83_dominated_of_retraction_pair_mixed` | infra | Lemma 8.3 proof (P.scheme): cross-level — a pair at a closed level nu with a pair arrow into an all-dominated pair at a closed level l >= nu carrying nu retractions (almost fixing X', images of Y inside X) is all-dominated (Thm 7.9 descent step) |  |
-| done | `infra_83_dominated_of_small_pieces_at` | infra | At a closed level a finite mark b is all-dominated if every small strong submodel M of Y containing b has (b, M) isolated relative to b over X (tower from exists_strong_tower, countable cofinality; then dominated_of_tower_at) |  |
-| done | `infra_83_dominated_of_tower_at` | infra | At a closed level a finite mark b of X <= Y is all-dominated once Y has one exhausting countable tower of small strong submodels M n (b in M 0) with each (b, M n) isolated relative to b over X (embed_of_tower + dominated_of_primeness_at) |  |
-| done | `infra_83_dominated_of_tower_matches_at` | infra | At a closed level a finite mark is all-dominated once Y has an exhausting countable tower of small strong submodels containing it whose stage lists (b, M n) each have a sample match (toA into a sample base at a closed level >= mu, mu retractions almost fixing A, retraction images of the matched list in toA[X], type over X = restricted sample type, sample type isolated relative to the mark): isolation_of_matched_tuple per stage + dominated_of_tower_at |  |
 | done | `infra_83_dominated_of_tuple_retractions` | infra | All-domination along an arrow of pairs into an all-dominated pair from retraction images of each bounded tuple (b,c) only (tuple (7) + host transfer + Lemma 7.6); no whole-object image hypothesis |  |
-| done | `infra_83_dominated_reindex` | infra | All-domination of a mark is invariant under relabelling its index type by a bijection (via infra_82_isolated_reindex_mark); bridge from Pr.assign indices to the template ULift (Fin n) |  |
-| done | `infra_83_eX_bijective` | infra | In ret-sample data the X-identification eX : F(J) -> X is bijective (surjective + F o incl o eX = F(emb) injective) |  |
 | done | `infra_83_eligible_list_data` | infra | At an eligible #I, a model N ≃ F.limit I with finite pieces of size <= ls K carries an exhaustion D n of I (|D n| < #I) and monotone strong covering finite-support pieces of size <= ls K < #I: every input of dominated_of_bounded_lists_at except list isolation |  |
 | done | `infra_83_em_extension_generic` | infra | Lemma 8.3 proof: generic EM order presentation from FinPieces with enumeration data (PieceEnum: small labels enumerating pieces, distinguished singleton element with distinct copies) |  |
 | done | `infra_83_em_functor_generic` | infra | Lemma 8.3 proof: generic EM values are functorial (E(f) strong, E(id) = id, E(g∘f) = E(g)∘E(f)) for any FinPieces |  |
@@ -1278,7 +1258,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_em_pieces_system` | infra | Lemma 8.3 proof: generic EM directed system and direct limit in K for any functor of finite pieces (FinPieces); Section 2 pieces as instance |  |
 | done | `infra_83_em_presentation_section2` | infra | Lemma 8.3 reuse check: Section 2 pieces carry PieceEnum data (generic presentation instance) |  |
 | done | `infra_83_embed_of_lists` | infra | List-based tower (Prop 7.5(1) without strong-submodel stages): if Y is covered by a directed family of strong witness substructures each inside one of nested small lists s n, and every (b, s n) is isolated relative to b over X, then Y maps over X into every N realizing tp(b/X), b to b' (element-wise map from consistent realizations; strong on each witness via the Galois amalgam; glued by arrow_of_substructure_cover) |  |
-| done | `infra_83_embed_of_tower` | infra | Prop 7.5(1) along one chosen tower: if Y is exhausted by a countable tower of small strong submodels M n (b in M 0) and each (b, M n) is isolated relative to b over X, Y maps over X into every N realizing tp(b/X) sending b to b'; infra_75_embed with AllDominated replaced by isolation on the given stages (the paper's arity removal with bounded-width stages) |  |
 | done | `infra_83_eval_chartlink_general` | infra | Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports |  |
 | done | `infra_83_eval_colours_general` | infra | 8.3 colours evaluated on H (general) |  |
 | done | `infra_83_eval_dd_general` | infra | Lemma 8.3 (scheme): distinguished data carried by the evaluated maps |  |
@@ -1294,26 +1273,15 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_eval_wit_general` | infra | Lemma 8.3 (scheme): vertex LS witness covers of the evaluated maps |  |
 | done | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) |  |
 | done | `infra_83_exists_gap` | infra | A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip |  |
-| done | `infra_83_expansion_transport` | infra | Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values) |  |
 | done | `infra_83_finPieces_pieces` | infra | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) |  |
-| done | `infra_83_finite_support` | infra | Finite supports in F(Z): every element of an order presentation value F(Z) has a finite support s, lying in F(S) for every nonempty S containing s (realize_surjective, realize_map); supplies the support sets of piece_of_support |  |
 | done | `infra_83_from_values` | infra | Lem 8.3 presentation of the values |  |
-| done | `infra_83_full_single_of_bounded_lists` | infra | Lemma 8.3 (full_single) reduces to, at each closed well-ordered level: realization of the prescription by the template mark, plus strong monotone covering finite-support pieces of Y_I of size <= lam < #I over an index type with exhaustion D n (|D n| < #I) such that each nested bounded-width list is isolated with the mark relative to it over X_I |  |
-| done | `infra_83_full_single_of_dominated` | infra | Lemma 8.3 from the pair-language templates once, at each closed well-ordered level, the template mark realizes the prescription and is all-dominated over X_I (equivalent to the primeness form) |  |
-| done | `infra_83_full_single_of_dominated_target` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and Y_I maps over X_I into some V where the image of the mark is all-dominated (pulled back by dominated_pull) |  |
-| done | `infra_83_full_single_of_pieces` | infra | Lemma 8.3 (P.scheme) reduced to realization plus isolation on pieces: Lemma83Conclusion holds once, at every closed-tail well-order I, the template mark realizes the prescribed type and every bounded (mk_I, c) type is isolated on some piece X_I <= Y_u <= Y_I holding a preimage |  |
-| done | `infra_83_full_single_of_primeness` | infra | Lemma 8.3 (P.scheme) reduced to realization plus constructive primeness: Lemma83Conclusion holds once at every closed-tail well-order I the template mark realizes the prescribed type and Y_I maps over X_I (carrying the mark) into every all-dominated realization of the mark's type at level #I; no width bound on dominated tuples |  |
-| done | `infra_83_full_single_of_realization_target` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, Y_I maps over X_I into some V where the image of the template mark realizes the prescription and is all-dominated (both pulled back: realizes_pull, dominated_pull); Theorem 7.9 existence supplies V, the template arrow h remains |  |
 | done | `infra_83_full_single_of_ret_evals` | infra | Lemma 8.3 (P.scheme) reduced to arrows into retraction-expanded samples with >= #I evaluation indices mapping Y_I into X_I |  |
 | done | `infra_83_full_single_of_sample_arrows` | infra | Lemma 8.3 (P.scheme) reduced to retraction-carrying arrows from the template values into marked sample pairs |  |
 | done | `infra_83_full_single_of_sample_families` | infra | Lemma 8.3 (P.scheme) reduced to arrows into marked samples whose Cor 6.16 family has >= #I members sending Y_I into X_I |  |
-| done | `infra_83_full_single_of_small_pieces` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and every small strong submodel of Y_I holding the mark is isolated relative to it over X_I (exact form of the remaining all-domination input) |  |
-| done | `infra_83_full_single_of_template_arrows` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, Y_I maps over X_I into every all-dominated realization (V,b') of the prescribed type carrying the mark to b' up to a relabelling ULift(Fin n) = idx; Theorem 7.9 existence at closed levels supplies (V,b'), realization and all-domination pulled back. Remaining: the template arrow (constructive primeness of Y_I) |  |
 | done | `infra_83_full_single_of_template_list_matches` | infra | Lemma 8.3 (full_single) reduces to realization of the template mark plus, for every template piece system and n, a sample match of (mark, nestedList n) into an actual sample pair A <= U at a closed level >= #I (toA : X_I -> A, #I almost-fixing retractions, retraction images in toA[X_I], same Galois type along toA, tp(dU/A) isolated rel. mark); isolation discharged via isolation_of_matched_tuple |  |
 | done | `infra_83_full_single_of_template_list_piece_arrows` | infra | Lemma 8.3 (full_single) from realization of the template mark + for every template piece system and n, piece-arrow data for (mark, nestedList n) into a marked sample pair (piece Y_u over X_I with preimage d, h over toA, marks to N.b∘tau, >= #I good Cor 6.16 indices); this is the planned tip infra_83_dominated_of_list_piece_arrows |  |
 | done | `infra_83_full_single_of_template_list_piece_data` | infra | Lemma 8.3 (full_single) from realization + per (D, Piece, n) template-side piece data for (mark, nestedList n) (strong psi : X_I -> F(J0), e0, gY : Y_u -> F(Jp) in F[N.Y], L0-reading with ret = G, sort meet, marks) into a ret-sample marked pair; via infra_83_one_match_of_piece |  |
 | done | `infra_83_full_single_of_template_lists` | infra | Lemma 8.3 (full_single) reduces to: at each closed well-ordered level, realization of the prescription by the template mark, and isolation (relative to the mark over X_I) of the mark with each nested bounded-width list for any exhaustion D of I and monotone strong covering finite-support pieces of Y_I of size <= ls K; the piece data itself is now supplied by the template |  |
-| done | `infra_83_full_single_of_towers` | infra | Lemma 8.3 from the templates once, at each closed well-ordered level, the template mark realizes the prescription and Y_I has one exhausting countable tower of small strong submodels containing the mark whose stages are isolated relative to the mark over X_I |  |
 | done | `infra_83_full_single_of_value_matches` | infra | Lemma83Conclusion for the constructed pair template from bounded-list matches of each value (per bounded c: marked sample N, toA : X_I -> N.X, >= #I Cor 6.16 indices sending u* into toA[X_I], tp(mk_I,c/X_I) = tp(u*/N.X)|toA); no whole-value arrow |  |
 | done | `infra_83_full_single_reduction` | infra | Lemma 8.3 (P.scheme) reduced, for the constructed pair template (infra_83_pair_template_clauses), to (R) values realize p and (O) onto prime arrows on the Lemma 8.2 tail |  |
 | done | `infra_83_gY_strong_of_FZ` | infra | Strongness of gY from a Y_H = F(Z_H) identification: if the piece is identified with F(Z0) by a strong psiY and gY = F(eZ) o psiY for an order embedding eZ, then gY is strong |  |
@@ -1330,7 +1298,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_hull_eq_card` | infra | Chart colimit orders have #I ≤ #J_I ≤ #(Finset I)·LS(K) (so #J_I = #I on levels ≥ LS(K)) |  |
 | done | `infra_83_hull_eq_coord_embedding` | infra | F_X(I) ≅ F(J_I) / F_Y(I) ≅ F(Z_I) now also give I ↪o J_I (coordinates of the chart colimit) |  |
 | done | `infra_83_hull_finpieces` | infra | Lemma 8.3 proof: hull pieces of an expansion with vertex LS witnesses form FinPieces K |  |
-| done | `infra_83_hull_image_closed` | infra | Image of a hull piece stays in a closed set: if every element of the piece is a term in generators v, mN is an L-embedding, and T is closed under L-functions and contains mN(v i), then mN[A] is inside T (the range clause gY x in F[M.Y] from the Y-copy closure) |  |
 | done | `infra_83_hull_in_sort` | infra | Lemma 8.3 proof: in LS-closed samples, hulls of tuples from a function-closed strong sort (X or Y) are strong submodels of that sort |  |
 | done | `infra_83_hull_match_compat` | infra | Partial matches of hull pieces into one sample are compatible along position maps |  |
 | done | `infra_83_hull_mk_realize` | infra | Term-hull elements are terms evaluated at the generators |  |
@@ -1370,10 +1337,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_mark_language` | infra | Lemma 8.3 proof: the mark as designated terms: n mark constants (n = Pr.n fixed by the prescription), interpretation, closure, countable |  |
 | done | `infra_83_mark_positions` | infra | Mark positions of a piece tuple: every tuple d of a one-vertex piece indexed by Fin n + cIdx has d (inl a) = <*, m a> with m k := (d (inl k)).2 (hdm of the piece data) |  |
 | done | `infra_83_mark_values` | infra | Lemma 8.3 proof: the mark of a sample indexed by Fin Pr.n (markY) and Y closed under the mark constants |  |
-| done | `infra_83_marked_iff_pieces` | infra | Marked pairs checked on one piece holding the mark: (X <= Y, b) is marked iff b0 realizes the prescribed type in a piece Y0 holding it and every bounded (b, c) type is isolated on every piece holding a preimage |  |
 | done | `infra_83_marked_of_marked_matches` | infra | Template-side pair X'<=Y' with finite b is marked (b realizes p_X' and Y' all-dominated over X'+b) from per-bounded-tuple matches into marked sample pairs with Cor 6.16 families; no arrow of the whole Y' |  |
 | done | `infra_83_marked_of_marked_matches_card` | infra | Marked from bounded matches where each match only needs at least nu Cor 6.16 indices whose images of u* lie in toA[X'] (retain exactly nu: infra_83_pick_retained) |  |
-| done | `infra_83_marked_of_pieces` | infra | Marked from pieces: X <= Y with mark b is marked once a piece X <= Y0 <= Y holding a preimage of b realizes the prescribed type there (realizes_push) and every bounded c has a piece holding a preimage of (b, c) with relatively isolated type |  |
 | done | `infra_83_marked_of_sample_arrow` | infra | Lemma 8.3 proof (P.scheme): a pair with a mark-preserving pair arrow into a marked sample pair at a closed level >= its own, carrying a retraction family into the image of X, is marked (realizes + all-dominated) |  |
 | done | `infra_83_marked_of_sample_tuples` | infra | A pair with an arrow of pairs into a marked sample pair is marked (realizes p_X, all-dominated over X+b) given only that the nu retractions send each bounded tuple (b,c) into the image of X |  |
 | done | `infra_83_marked_pair_transport` | infra | Lemma 8.3 proof (P.scheme): marked pairs are invariant under an onto arrow of the upper object (realizes with the same realEq, all-domination), MarkedPair.pushY |  |
@@ -1441,18 +1406,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_pair_template_clauses_small` | infra | pair_template_clauses plus finite pieces FY of size <= ls K with Y_I ≅ FY.limit I at every eligible #I (feeds eligible_list_data for the template Y_I) |  |
 | done | `infra_83_pair_term_template` | infra | Lemma 8.3 proof: the pair template F^b as a TermTemplate on the doubled shape (values F_X(I) → F_Y(I), maps F_X(f), F_Y(f)) |  |
 | done | `infra_83_pair_values` | infra | Lemma 8.3 clauses (1)-(2) without the mark: values X_I ⊆ Y_I are scheme objects at level |I| (iso to F_X(I) → F_Y(I)), and order embeddings give strong commuting arrows equal to F_X(f), F_Y(f) |  |
-| done | `infra_83_pair_values_small` | infra | infra_83_pair_values plus the uniform piece bound #(FY.obj k) <= ls K for the template's finite pieces (subLangPieces_card + pairLangM2_functions_le); with ls K < mu this is the lam < mu of template_list_data for Y_I ≅ FY.limit I |  |
-| done | `infra_83_piece_XH_of_chart` | infra | X-sort reading of a piece from its chart: if gY[Y_u] meets the X-copy W exactly in the chart copy C and C lies in gY[X'], then every point of gY[Y_u] in W comes from X' (hXH of piece_meet) |  |
 | done | `infra_83_piece_for_list` | infra | Piece, preimage and mark positions for one bounded list: for incl' : X' -> Y', a mark b indexed by Fin n and a bounded c, a piece X' <= Y_u <= Y', a preimage d of (b, c) and mark positions m with d (inl a) = <*, m a> (hj, hjd, hdm of the piece data) |  |
 | done | `infra_83_piece_into_sample` | infra | Lemma 8.3 proof: template pieces embed in every homogeneous bundled sample at the enumerated bundles (representation equalities hold in actual samples) |  |
-| done | `infra_83_piece_mark_reading` | infra | Mark reading of a piece from mark constants: if template marks are constants of the piece, mN embeds the piece into the sample, the sample reads the constants through g as F(markY M k), and gY = g o mN, then gY (m k) = F(markY M k) |  |
 | done | `infra_83_piece_matches` | infra | Compatible partial matches of the template pieces into a homogeneous bundled sample |  |
 | done | `infra_83_piece_matches_bounded` | infra | bounded-arity compatible matches of template pieces into a sample homogeneous through n |  |
 | done | `infra_83_piece_matches_bounded_along` | infra | Bounded-width pieces along an arbitrary order map e : D -> S.alpha into a sample homogeneous only through arity n: pieces on supports of size <= n embed compatibly, generators to moved bundles (with infra_83_sample_tp_orderMap_bounded) |  |
 | done | `infra_83_piece_matches_tp` | infra | Compatible matches of template pieces from bundle families with the template colors, indexed by supports of I |  |
 | done | `infra_83_piece_object` | infra | Template piece between X' and Y' holding a small set: for incl' : X' -> Y' at level nu and at most nu points s of Y', a scheme object Y_u at level nu with inclu : X' -> Y_u, j : Y_u -> Y', inclu ; j = incl', j[Y_u] containing every s i (LS at exact cardinality, coherence) |  |
-| done | `infra_83_piece_of_suborder` | infra | A piece Y_u = F(Z_u) from a sub-order: if Y' is identified with F(Z) by a tau-iso phi, sZ : Z0 <-o Z with |F(Z0)| = nu, and phi o incl' lands in F(sZ)[F(Z0)], then there is a piece X' <= Y_u <= Y' with a strong psiY : Y_u -> F(Z0) and phi o j = F(sZ) o psiY |  |
-| done | `infra_83_piece_of_support` | infra | A piece Y_u = F(S) on a support set holding given points: for Y' identified with F(Z), S in Z with #S = nu, phi o incl' landing in F(S), and points w with phi-images in F(S), a piece X' <= Y_u <= Y' with strong psiY : Y_u -> F(S), phi o j = F(S -> Z) o psiY, holding every w i (piece_of_suborder now also gives psiY onto) |  |
 | done | `infra_83_piece_with_tuple` | infra | Template piece holding a preimage of a small tuple: for incl' : X' -> Y' and at most nu occurrences w of Y' (e.g. seqJoint b c), a piece X' <= Y_u <= Y' and a tuple d of Y_u with j(d) = w |  |
 | done | `infra_83_pieces_coord_natural` | infra | Lemma 8.3 proof: template piece maps send the hull element of coordinate (a, σ i) to that of (e a, σ i) |  |
 | done | `infra_83_pieces_hom_comp` | infra | Lemma 8.3 proof: composition of piece transformations and of the induced template maps (sort chain X -> Y -> L) |  |
@@ -1471,15 +1431,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_realization_of_tail` | infra | Lemma 8.3: the mark in Y_H realizes p_{X_H}, from the piece data of one nested list (match into the marked sample pair, Pr.along) |  |
 | done | `infra_83_realizes_descend` | infra | Lemma 8.3 proof (P.scheme): the prescribed-type clause descends along arrows of pairs carrying the mark, also across eligible levels (restriction + stationarity Pr.along) |  |
 | done | `infra_83_realizes_of_match` | infra | The mark realizes p_X from a match over the base only: b has the Galois type over X of the restriction along onX of a tuple b' realizing p_X' (Pr.along); no arrow of the upper objects |  |
-| done | `infra_83_realizes_piece_iff` | infra | Prescribed-type clause is local to pieces: for a piece X <= Y0 <= Y holding a preimage b0 of the mark b, b realizes the prescribed type over X in Y iff b0 does in Y0 (realizes_push / realizes_pull) |  |
-| done | `infra_83_realizes_reindex` | infra | If b' realizes p with identity index maps, b' o e realizes p through the bijection e (companion of dominated_reindex for feeding Theorem 7.9 existence into full_single_of_realization_target) |  |
 | done | `infra_83_reindex` | infra | Lemma 8.3, 3g.13c.4: reindexing E(C) into E(A) along an order embedding whose range contains C |  |
-| done | `infra_83_relIso_piece_iff` | infra | Relative isolation is local to pieces: for a piece X <= Y_u <= Y holding a preimage d of (b, c), tp(b, c/X) in Y is isolated relative to b iff tp(d/X) in Y_u is (relIso_push / relIso_pull) |  |
 | provisional | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `infra_83_values_general` |
 | done | `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) |  |
 | done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
 | done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
-| done | `infra_83_retSample_Y_link` | infra | Sample F linked to its Y-copy: RetSampleLike strengthened (verified on the real samples, where the Y-copy F o iota has the range of F) so that F[M.Y], read through g, is closed under the Y-language (hT of piece_clauses_of_match) |  |
 | done | `infra_83_ret_Xsort` | infra | Lemma 8.3, 3g.13c: a Y-piece element matched into the X-copy is matched like an X-piece element |  |
 | done | `infra_83_ret_admission` | infra | Lemma 8.3 (P.scheme): admission records that ret evaluates the Cor 6.16 retractions of the sample's marked pair (the Y∩X-sort half is tracked as infra_83_YX_meet) |  |
 | done | `infra_83_ret_avoid` | infra | Lemma 8.3, 3g.14: fewer than #I finite supports leave #I free indices |  |
@@ -1490,7 +1446,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_ret_hull_eq` | infra | Lemma 8.3, 3g.13b: ret(base(e a) 0, m_sigma(yHull x')) = m_tau(yHull w) for a Y-piece element w of tau = sigma + a |  |
 | done | `infra_83_ret_image_into_X` | infra | Set form: ret(c_i, ·) '' F(Y) ⊆ F(J) for every code under the Cor 6.16 eval law. |  |
 | done | `infra_83_ret_interpretation` | infra | Lemma 8.3 proof: interpret ret in the LS-expanded samples by the approximate retraction family r_i : Y → X (indices coded by elements of X; ret(x, y) = r_x(y) on Y, x otherwise), X and Y closed |  |
-| done | `infra_83_ret_sample_tau` | infra | RetSampleLike strengthened: eX a strong (bijective) tau-embedding F(J) -> X and F a strong tau-embedding Y -> F(Jp); re-verified on the real samples (infra_83_pairMS3_coherent_colors); exposed by infra_83_ret_sample_tau |  |
 | done | `infra_83_ret_symbol` | infra | Lemma 8.3 proof: retraction-evaluation symbol ret added to the LS language (hulls stay strong, closed sorts stay closed if ret preserves them, ≤ LS(K) symbols) |  |
 | done | `infra_83_ret_template` | infra | Lemma 8.3 proof: X → Y → L template of the retraction-expanded samples (pair language τ + LS witnesses + ret; sorts J, Z, W), strong natural induced maps, presentation with values F_L(I) |  |
 | done | `infra_83_ret_term_fix_card` | infra | With #index infinite, the codes c_i fixing F(x) for all x in a finite A ⊆ J have full cardinality #index (toward #I ≤ #{good i}). |  |
@@ -1500,10 +1455,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_retr_fix_small` | infra | For Z ⊆ X, all but at most |Z| + ℵ₀ Cor 6.16 retractions fix Z pointwise (paper's (7) majority setup) |  |
 | done | `infra_83_retr_majority` | infra | Of κ retained retractions, exactly κ fix a set Z with |Z| + ℵ₀ < κ pointwise (majority setup of (7) with Lemma 6.11) |  |
 | done | `infra_83_retraction_subfamily` | infra | Sub-families of exactly nu members of a Corollary 6.16 approximate retraction family, chosen from a set of >= nu indices, still almost fix the base |  |
-| done | `infra_83_sample_X_embedding` | infra | In a sample-like structure (g : N = F(Jp), X = g^-1 F(emb)[F(J)]), every order embedding e : J0 -> J gives a tau-embedding F(J0) -> N with image in X (g o phi = F(emb) o F(e)); g is a tau-isomorphism (infra_83_sample_tauEquiv) |  |
 | done | `infra_83_sample_expansion_general` | infra | 8.3 sample expansion (general) |  |
 | done | `infra_83_sample_mark_clause` | infra | Lemma 8.3, 3g.1: the sample is expanded by the mark (RetSampleLike/RetSampleLikeQ/SampleData83 carry g(mark constant i) = F(markY M i)) |  |
-| done | `infra_83_sample_pair_square` | infra | Pair square into a sample-like structure along order maps: e0 : J0 -> J, e : Z0 -> Jp, i0 : J0 -> Z0 with e0;emb = i0;e give tau-embeddings phiX : F(J0) -> N (into X), phiY : F(Z0) -> N with phiY o F(i0) = phiX |  |
 | done | `infra_83_sample_toA` | infra | Carrier map of toA: for e0 : J0 -> J, eX o F(e0) : F(J0) -> X of a ret-sample is a strong tau-embedding with F(incl(phi x)) = F(emb)(F(e0) x) |  |
 | done | `infra_83_sample_tp_orderMap` | infra | Homogeneous samples restricted along I ↪o S.α have the template bundle colors |  |
 | done | `infra_83_sample_transfer_general` | infra | 8.3 transfer of finitely many positions of H to a sample (general) |  |
@@ -1521,7 +1474,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_single_parts` | infra | Lemma 8.3 for P.scheme: template, values, same-size arrows, pairs are values |  |
 | done | `infra_83_small_saturated_order` | infra | Lemma 8.3 proof: for every κ, some κ-order-saturated linear order J0 : Type u exists (lex power, size 2^κ⁺) |  |
 | done | `infra_83_sort_pieces_hom` | infra | Lemma 8.3 proof: sublanguage pieces as FinPieces K with a strong natural PiecesHom into the full pieces (sort maps of the template) |  |
-| done | `infra_83_square_extension` | infra | Order maps for the pair square by saturation: a strictly increasing partial map on matched positions D (containing i0[J0], agreeing with emb o e0) extends to e : Z0 -> Jp with e0;emb = i0;e when Jp is kappa-order-saturated and #Z0 < kappa |  |
 | done | `infra_83_stage0_sample` | infra | Lemma 8.3, stage 0 of bounded_list_match: for every arity q and lam, a homogeneous sample of size above lam with its ret-sample-like data (SampleData83) exposed, J and the strip W lam-order-saturated, level closed |  |
 | done | `infra_83_stage1_piece` | infra | Lemma 8.3, stage 1 of bounded_list_match: the template piece X_I <= Y_u <= Y_I holding the mark and the n-th nested list, mark part at positions m (Stage1Data83) |  |
 | done | `infra_83_stage2_hull_match` | infra | Lemma 8.3, stage 2 of bounded_list_match: an order copy e : I -> S.alpha in the sample and compatible embeddings of the template hull pieces of all supports of <= q indices into the sample, generators to the moved bundles (Stage2Data83) |  |
@@ -1550,11 +1502,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_sublang_bundle_chain` | infra | Lemma 8.3 proof: bundled hull pieces in a sublanguage L₀ ⊆ L; nested σ∘τ ⊆ σ maps in L₀ (X_H → Y_H) and L₀-to-L inclusion composed with subBundleHom (Y_H → L_H), all strong and natural |  |
 | done | `infra_83_sublang_mix_hom` | infra | Lemma 8.3 proof: sort map between hulls in two nested sublanguages L₁ ⊆ L₂ ⊆ L (X_H in the X-language into Y_H in the Y-language), bundled: strong natural PiecesHom |  |
 | done | `infra_83_sublanguage_hulls` | infra | Lemma 8.3 proof: sort hulls in nested sublanguages and their strong inclusions |  |
-| done | `infra_83_support_set` | infra | Support set of size nu for a base set and at most nu points: for T in Z with #T = nu >= aleph0 and at most nu elements x i of F(Z), some S containing T has #S = nu and every x i in F(S) |  |
-| done | `infra_83_tau_embedding_of_reading` | infra | tau-embedding gY of a piece from its pair-language match: if the piece's L-structure reducts along phi to its L'-structure and g carries the phi-reduct of the sample to B, then g o mN is an L'-embedding |  |
-| done | `infra_83_template_arrow_of_chain` | infra | Template arrow (hypothesis of full_single_of_template_arrows) from nested-list chain data: first piece A0 over X holding the mark (all-dominated, < mu), chain exhausting Y with steps all-dominated and realized in V; then for every (V,f,b') with tp(b'/X)=tp(m/X), Y maps over X into V sending mk to b' (Prop 7.5(1) first step + dominated chain) |  |
-| done | `infra_83_template_arrow_of_chain_inv` | infra | Template arrow (full_single_of_template_arrows hypothesis) from nested-list chain data where step realizations are needed only along an invariant Inv that holds for every first-step arrow over X carrying m to b' and is re-established by each Prop 7.5(1) step |  |
-| done | `infra_83_template_arrow_of_dominated` | infra | Converse for full_single_of_template_arrows: an all-dominated mark realizing p gives arrows over X carrying it into every realization (V,b') of p (Theorem 7.9 same-level primeness); so the template-arrow hypothesis is exactly all-domination of the template mark |  |
 | done | `infra_83_template_list_data` | infra | If N ≃ F.limit I for finite pieces of size <= lam, #I = mu >= aleph0, cf mu = aleph0, then N carries an exhaustion D n of I (|D n| < mu) and monotone strong covering finite-support pieces of size <= lam: all data of dominated_of_bounded_lists_at except list isolation |  |
 | done | `infra_83_template_mark_hmk` | infra | Lemma 8.3, 3g.2: the template mark mk is the eY-value of the mark-constant class at every support (Template83Data.hmk) |  |
 | done | `infra_83_template_presents_pair` | infra | Lemma 8.3 audit: F^b(I) must present the marked pair val I itself |  |
