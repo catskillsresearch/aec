@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T23:50:48Z\
-**`sorry` tokens in `AEC/`:** 48 · 32 open · 33 blocked · 0 idk · 1650 done + 103 provisional · 1818 nodes.
+**Updated:** 2026-12-09T23:59:06Z\
+**`sorry` tokens in `AEC/`:** 47 · 32 open · 32 blocked · 0 idk · 1651 done + 103 provisional · 1818 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_84_iso_isolated` | open | done |
+| `infra_84_joint_Cprime` | blocked | open |
 
 ## Open now
 
@@ -46,7 +49,7 @@ _None._
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
-| `infra_84_iso_isolated` | infra | 8.4 image isolation | `AEC/Section8/infra_84_iso_isolated.lean` |  |
+| `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' | `AEC/Section8/infra_84_joint_C.lean` |  |
 | `infra_84_joint_U` | infra | 8.4 free lift in the layout | `AEC/Section8/infra_84_joint_U.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1573,11 +1576,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
-| open | `infra_84_iso_isolated` | infra | 8.4 image isolation |  |
+| done | `infra_84_iso_isolated` | infra | 8.4 image isolation |  |
 | done | `infra_84_iso_over_A` | infra | 8.4 isolation over A |  |
 | done | `infra_84_joint_C` | infra | 8.4 mixed free lift in T |  |
 | done | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C |  |
-| blocked | `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' | `infra_84_iso_isolated` |
+| open | `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' |  |
 | blocked | `infra_84_joint_T` | infra | 8.4 joint type in T | `infra_84_joint_params` |
 | blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
 | open | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
