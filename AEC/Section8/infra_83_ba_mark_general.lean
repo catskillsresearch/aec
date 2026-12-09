@@ -23,7 +23,10 @@ open FirstOrder Cardinal
 /-- **The mark realizes `p_{X_H}`** (proof of Lemma 8.3, aec.tex 3379): "The host-order embedding
 identifies u with u_* and embeds X_H into X. The mixed stationary prescription first shows that the
 mark in Y_H realizes p_{X_H}." REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): first
-piece of `infra_83_bounded_arity_isolation_general`. -/
+piece of `infra_83_bounded_arity_isolation_general`.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the identification `realEq` is produced
+here (3372 "The mixed stationary prescription first shows that the mark in Y_H realizes
+p_{X_H}"), no longer a field of the evaluated template. -/
 theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
@@ -35,8 +38,9 @@ theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
     (hLS : D.VertexLS)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T) :
-    SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
-      (P.assign (D.hT.1 hI) (D.X I hI)) (D.realEq I hI) (Equiv.refl _) := by
+    ∃ realEq : D.bIdx I hI ≃ (P.assign (D.hT.1 hI) (D.X I hI)).idx,
+      SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
+        (P.assign (D.hT.1 hI) (D.X I hI)) realEq (Equiv.refl _) := by
   sorry
 
 end

@@ -403,8 +403,6 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   bIdx : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), Type u
   b : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
     bIdx I hI → Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))
-  realEq : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
-    bIdx I hI ≃ (P.assign (hT.1 hI) (X I hI)).idx
   eX : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
     ((F.present I).obj (Sum.inl v)).carrier ≃[K.τ] ((W.asSystem (hT.1 hI) (X I hI)).obj v).carrier
   eY : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
@@ -609,11 +607,16 @@ def HorizSupport (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [
 /-- **Bounded horizontal arity** (3372-3385): the mark realizes the prescribed type ("The mixed
 stationary prescription first shows that the mark in Y_H realizes p_{X_H}"), and every bounded
 list `(b, c)` whose entries have a common finite horizontal arity bound has a type over `X_H`
-isolated relative to `b` (3385 "It follows that tp(b, c/X_H) is isolated relative to b"). -/
+isolated relative to `b` (3385 "It follows that tp(b, c/X_H) is isolated relative to b").
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the realizing identification `realEq` of
+the mark's positions with the prescribed type's variables is produced here, not by the evaluation
+(it was a field of `Template83G`): 3372 "The mixed stationary prescription first shows that the mark
+in Y_H realizes p_{X_H}" is the first place the paper relates the mark of `Y_H` to `p_{X_H}`. -/
 def BoundedArity (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) : Prop :=
   ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T),
-    SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
-      (P.assign (D.hT.1 hI) (D.X I hI)) (D.realEq I hI) (Equiv.refl _) ∧
+    (∃ realEq : D.bIdx I hI ≃ (P.assign (D.hT.1 hI) (D.X I hI)).idx,
+      SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
+        (P.assign (D.hT.1 hI) (D.X I hI)) realEq (Equiv.refl _)) ∧
     ∀ (q : ℕ) (cIdx : Type u) (c : cIdx → Occurrence K S (W.asSystem (D.hT.1 hI) (D.Y I hI))),
       #cIdx < #I → (∀ k, D.HorizSupport I hI q (c k)) →
       IsRelativelyIsolated (uIdx := D.bIdx I hI) (cIdx := cIdx)
@@ -625,11 +628,11 @@ def AllDom (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) : Prop :=
     AllDominated (D.incl I hI) (hLS.1 I hI).1 (D.bIdx I hI) (D.b I hI)
 
 /-- The values of the general template: marked pairs once the stages hold. -/
-def val (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) (hBA : D.BoundedArity hLS)
+noncomputable def val (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) (hBA : D.BoundedArity hLS)
     (hAD : D.AllDom hLS) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (hI : #I ∈ D.T) : MarkedPair K S W P :=
   ⟨#I, D.hT.1 hI, D.X I hI, D.Y I hI, D.incl I hI, (hLS.1 I hI).1, D.bIdx I hI, D.b I hI,
-    D.realEq I hI, (hBA I hI).1, hAD I hI⟩
+    (hBA I hI).1.choose, (hBA I hI).1.choose_spec, hAD I hI⟩
 
 /-- **Assembly** (first sentence of Lemma 8.3 from the stages): the values are marked pairs,
 presented by `F^b`, with the order arrows and the mark carried (`Lemma83Values`). -/

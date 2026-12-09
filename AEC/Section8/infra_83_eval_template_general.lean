@@ -61,7 +61,7 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
   open Charts83G in
   obtain ⟨hinj, hrF, hrR⟩ := infra_83_eval_occ_general Hc A TT.N
   open Charts83G in
-  obtain ⟨bIdx, b, realEq, hmk, hmR, hmS⟩ := infra_83_eval_mark_general (DD := DD) Hc A TT.N
+  obtain ⟨bIdx, b, hmk, hmR, hmS⟩ := infra_83_eval_mark_general (DD := DD) Hc A TT.N
   open Charts83G in
   obtain ⟨ret, hrE, hrS⟩ := infra_83_eval_ret_general (DD := DD) Hc A TT.N
   open Charts83G in
@@ -78,7 +78,7 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       X := Charts83G.Xo Hc A TT.N
       Y := Charts83G.Yo Hc A TT.N
       incl := Charts83G.inclo Hc A TT.N
-      bIdx := bIdx, b := b, realEq := realEq
+      bIdx := bIdx, b := b
       eX := Charts83G.eXo Hc A TT.N
       eY := Charts83G.eYo Hc A TT.N
       hpres := fun I _ _ _ hI => ⟨fun v x => by
