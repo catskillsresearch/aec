@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T12:08:28Z\
-**`sorry` tokens in `AEC/`:** 45 · 36 open · 30 blocked · 0 idk · 1641 done + 105 provisional · 1812 nodes.
+**Updated:** 2026-12-09T12:10:43Z\
+**`sorry` tokens in `AEC/`:** 44 · 35 open · 30 blocked · 0 idk · 1642 done + 105 provisional · 1812 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_bm_tr_arrow_general` | open | done |
+| `infra_83_bm_tr_strong_general` | open | done |
 
 ## Open now
 
@@ -52,7 +52,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `AEC/Section8/infra_83_bm_img_general.lean` |  |
 | `infra_83_bm_tr_comm_general` | infra | Lemma 8.3 (scheme): the host-order arrows commute with the inclusions | `AEC/Section8/infra_83_bm_tr_comm_general.lean` |  |
 | `infra_83_bm_tr_dd_general` | infra | Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data | `AEC/Section8/infra_83_bm_tr_dd_general.lean` |  |
-| `infra_83_bm_tr_strong_general` | infra | Lemma 8.3 (scheme): the host-order arrow is componentwise strong | `AEC/Section8/infra_83_bm_tr_strong_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1218,11 +1217,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_bm_mark_general` | infra | Lemma 8.3 (scheme): the matched mark is the sample mark |  |
 | done | `infra_83_bm_ret_general` | infra | Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample |  |
 | done | `infra_83_bm_sample_general` | infra | Lemma 8.3 (scheme): an actual sample homogeneous through arity N with an order copy of H and saturation ≥ κ |  |
-| blocked | `infra_83_bm_toA_general` | infra | Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L | `infra_83_bm_tr_comm_general`, `infra_83_bm_tr_dd_general`, `infra_83_bm_tr_strong_general` |
+| blocked | `infra_83_bm_toA_general` | infra | Lemma 8.3 (scheme): the host-order arrows toA : X_H → X and G : L_H → L | `infra_83_bm_tr_comm_general`, `infra_83_bm_tr_dd_general` |
 | done | `infra_83_bm_tr_arrow_general` | infra | Lemma 8.3 (scheme): the host-order arrow induced by a chart embedding |  |
 | open | `infra_83_bm_tr_comm_general` | infra | Lemma 8.3 (scheme): the host-order arrows commute with the inclusions |  |
 | open | `infra_83_bm_tr_dd_general` | infra | Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data |  |
-| open | `infra_83_bm_tr_strong_general` | infra | Lemma 8.3 (scheme): the host-order arrow is componentwise strong |  |
+| done | `infra_83_bm_tr_strong_general` | infra | Lemma 8.3 (scheme): the host-order arrow is componentwise strong |  |
 | provisional | `infra_83_bounded_arity_isolation_general` | infra | 8.3 bounded-arity isolation (general) | `infra_83_ba_mark_general`, `infra_83_ba_match_general` |
 | done | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* |  |
 | done | `infra_83_bundleOf_orderMap` | infra | Bundles along an order embedding are the bundles of the image support |  |

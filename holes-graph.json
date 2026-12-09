@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T12:08:28Z",
+ "updated": "2026-12-09T12:10:43Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 45,
- "doneCount": 1641,
+ "sorryCount": 44,
+ "doneCount": 1642,
  "counts": {
-  "open": 36,
+  "open": 35,
   "blocked": 30,
   "provisional": 105,
-  "done": 1641,
+  "done": 1642,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 36,
+  "open": 35,
   "blocked": 30,
   "provisional": 73,
-  "done": 1474,
+  "done": 1475,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_tr_arrow_general",
+   "id": "infra_83_bm_tr_strong_general",
    "from": "open",
    "to": "done"
   }
@@ -38171,8 +38171,7 @@
    ],
    "blockers": [
     "infra_83_bm_tr_comm_general",
-    "infra_83_bm_tr_dd_general",
-    "infra_83_bm_tr_strong_general"
+    "infra_83_bm_tr_dd_general"
    ],
    "axioms": [
     "propext",
@@ -38268,7 +38267,7 @@
    "label": "Lemma 8.3 (scheme): the host-order arrow is componentwise strong",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_tr_strong_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3368-3370 'Since arrows of C are componentwise, these are underlying arrows'",
    "path": "main",
@@ -38283,7 +38282,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -69564,7 +69562,6 @@
   "infra_12_6_above",
   "infra_83_bm_tr_comm_general",
   "infra_83_bm_tr_dd_general",
-  "infra_83_bm_tr_strong_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
