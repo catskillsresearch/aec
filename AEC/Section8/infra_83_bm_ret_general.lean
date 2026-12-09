@@ -32,7 +32,33 @@ theorem infra_83_bm_ret_general {K : AbstractElementaryClass.{u}} {S : SystemSha
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) (N : ℕ) (κ : Cardinal.{u}) (B : BMSample83 A I hI N κ)
     (E : ExpWit83 SL.toSampleLangData83G B.M) (hN : 1 ≤ N) :
     ∃ jdx : I → E.AR.index, Function.Injective jdx ∧ ∀ i, E.ix (jdx i) = B.base (B.φ i) SL.retSlot := by
-  sorry
+  classical
+  have hret : ∀ i, Language.Structure.RelMap SL.isRet ![B.base (B.φ i) SL.retSlot] := by
+    intro i
+    have h1 : ({i} : Finset I).card = 1 := Finset.card_singleton i
+    have hev := A.evaluates I hI 1 one_pos {i} h1
+    have hθ := Hc.hθ 1 one_pos 0 SL.retSlot
+    rw [← hev] at hθ
+    have hE : @Language.Formula.Realize SL.L _ (A.lstr I hI) _ (SL.slotθ SL.retSlot)
+        (fun _ => A.seq I hI i SL.retSlot) := by
+      have := (@Language.Formula.realize_relabel SL.L _ (A.lstr I hI) _ _ _ _ _).1 hθ
+      convert this using 2
+      simp [Hull83.bundleOf, Finset.orderEmbOfFin_singleton]
+    let ψ : SL.L.Formula ({a // a ∈ ({i} : Finset I)} × Fin SL.r) :=
+      (SL.slotθ SL.retSlot).relabel (fun _ => (⟨i, Finset.mem_singleton_self i⟩, SL.retSlot))
+    have hψ := (B.transfer {i} (Finset.singleton_nonempty i) (by rw [h1]; exact hN) ψ).1 (by
+      show @Language.Formula.Realize SL.L _ (A.lstr I hI) _ ((SL.slotθ SL.retSlot).relabel _) _
+      rw [@Language.Formula.realize_relabel SL.L _ (A.lstr I hI)]
+      exact hE)
+    have hM : (SL.slotθ SL.retSlot).Realize (fun _ => B.base (B.φ i) SL.retSlot) := by
+      have := Language.Formula.realize_relabel.1 hψ
+      exact this
+    exact ((SL.toSampleLangData83G.realize_slotθ SL.retSlot _).1 hM).2.2.2 rfl
+  choose jdx hjdx using fun i => (E.isRet _).1 (hret i)
+  refine ⟨jdx, fun i j h => ?_, hjdx⟩
+  have : B.base (B.φ i) SL.retSlot = B.base (B.φ j) SL.retSlot := by
+    rw [← hjdx i, ← hjdx j, h]
+  exact B.φ.injective (B.hinj SL.retSlot this)
 
 end
 end AEC

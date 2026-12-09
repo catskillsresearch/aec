@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T09:23:44Z",
+ "updated": "2026-12-09T09:26:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 1631,
+ "sorryCount": 47,
+ "doneCount": 1632,
  "counts": {
-  "open": 39,
+  "open": 38,
   "blocked": 30,
   "provisional": 106,
-  "done": 1631,
+  "done": 1632,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 39,
+  "open": 38,
   "blocked": 30,
   "provisional": 74,
-  "done": 1464,
+  "done": 1465,
   "idk": 0
  },
  "legend": {
@@ -44,19 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ba_match_general",
+   "id": "infra_83_bm_ret_general",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_eval_template_general",
-   "from": "done",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_83_evaluate_on_H_general",
-   "from": "done",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -37912,7 +37902,7 @@
    "file": "AEC/Section8/infra_83_ba_match_general.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_83_bm_charts_general, infra_83_bm_elem_general, infra_83_bm_img_general, infra_83_bm_mark_general, infra_83_bm_ret_general, infra_83_bm_sample_general, infra_83_bm_toA_general. aec.tex 3372-3383: homogeneous sample, order-saturated extension of the partial matches, toA : X_H -> X, u ~ u_*, retraction images in X_H, sample isolation.",
+   "detail": "aec.tex 3372-3383: homogeneous sample, order-saturated extension of the partial matches, toA : X_H -> X, u ~ u_*, retraction images in X_H, sample isolation.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -37935,7 +37925,6 @@
     "infra_83_bm_elem_general",
     "infra_83_bm_img_general",
     "infra_83_bm_mark_general",
-    "infra_83_bm_ret_general",
     "infra_83_bm_sample_general",
     "infra_83_bm_toA_general"
    ],
@@ -38061,7 +38050,7 @@
    "label": "Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_ret_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3376-3378 'The positions representing r_i(u) in J_H, for the λ distinguished retraction indices'",
    "path": "main",
@@ -38076,7 +38065,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -69391,7 +69379,6 @@
   "infra_83_bm_elem_general",
   "infra_83_bm_img_general",
   "infra_83_bm_mark_general",
-  "infra_83_bm_ret_general",
   "infra_83_bm_sample_general",
   "infra_83_bm_toA_general",
   "infra_83_eval_rep_general",
