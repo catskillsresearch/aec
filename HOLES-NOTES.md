@@ -5287,3 +5287,6 @@ None of the four is a `Tail` that cannot be an eligible subclass. `infra_84_read
 
 ### infra_72s_ret_subclass proved (Dec 9)
 The class is `eligibleTail` of `infra_general_tail_closed_under_subclass` at `succ (labelSup fs)`. At each such level the amalgam and the approximate retraction are the argument of `retAmalgamationTail`, with the strip arrow from `general_615_tower_exhaust`. `retAmalgamationTail` is unchanged. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+### infra_84_ready_subclass proved (Dec 9)
+The class is the retraction subclass of the mixed tail of Corollary 6.7's subclass of the strip testing tail, cut by `eligibleTail` at `succ (succ ℵ₀)`. Same-level Lemma 7.2 is `isolation_free` at `ℵ₀` and `isolation_restrict`. The mixed clause is `infra_72s_tied_of_isolated_mixed`. Readiness is the whole class. Axioms `propext`, `Classical.choice`, `Quot.sound`.

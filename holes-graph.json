@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T21:51:45Z",
+ "updated": "2026-12-09T21:52:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 55,
- "doneCount": 1642,
+ "sorryCount": 54,
+ "doneCount": 1643,
  "counts": {
   "open": 34,
-  "blocked": 36,
+  "blocked": 35,
   "provisional": 104,
-  "done": 1642,
+  "done": 1643,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 34,
-  "blocked": 36,
+  "blocked": 35,
   "provisional": 73,
-  "done": 1473,
+  "done": 1474,
   "idk": 0
  },
  "legend": {
@@ -44,12 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_72s_ret_subclass",
+   "id": "infra_84_ready_subclass",
    "from": "open",
    "to": "done"
   },
   {
-   "id": "infra_84_ready_subclass",
+   "id": "infra_84_tail",
    "from": "blocked",
    "to": "open"
   }
@@ -49065,7 +49065,7 @@
    "label": "Lemma 8.4 ready on an eligible subclass",
    "section": 8,
    "file": "AEC/Section8/infra_84_ready_subclass.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "REPAIR OF STUB DECOMPOSITION: aec.tex 3399 and 3417. Infra84Ready at every level of one EligibleSubclass.",
    "path": "main",
@@ -49074,7 +49074,7 @@
    "paper": "Lemma 8.4 ready on an eligible subclass",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -49087,7 +49087,6 @@
    ],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -49577,7 +49576,7 @@
    "label": "8.4 chained tail",
    "section": 8,
    "file": "AEC/Section8/infra_84_tail.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "interpretation of aec.tex 3401 and 3420: cut D.T by the Lemma 7.2 diagonal, the strip testing tail, and Corollary 6.7",
    "path": "main",
@@ -49588,9 +49587,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_84_ready_subclass"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_83_from_values",
@@ -70158,7 +70155,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_ready_subclass",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above",
