@@ -5360,3 +5360,9 @@ The Galois conjunct is `SameGaloisType p (qPush.restrict f) e (Equiv.refl _)`. A
 - `439e9bd3`: `infra_freeLift_congr_src` proved. Axioms the standard three.
 - Sorry count 50. Done 1646.
 - Next leaf: `infra_84_joint_C` (column 1, Section 8). aec.tex 3405 and 3412: inside `T`, the joint with the mark is the mixed free lift over `C`. `infra_84_joint_U_marg` stays blocked on `infra_freeLift_push_tgt`. `infra_85_core` was not started.
+
+### Push uses same-level amalgamation (stub, Dec 9)
+
+REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2643: "At sufficiently closed levels, C has amalgamation."
+
+Read-only check of `layU`. `Infra84Built.UH` is a `W.Object F.M.μ F.M.hμ`, and `layU` is a `SystemArrow` from `W.asSystem F.M.hμ F.M.Y` to `W.asSystem F.M.hμ UH`. Both ends are at level `F.M.μ`. `Infra84Frame.hM` says `M.μ = ν`. The arrow is same-level, so `General.AmalgamationAt` at `q.hν` is the right hypothesis, not a mixed amalgamation. `infra_84_joint_U_marg` already takes that hypothesis at `F.M.hμ` and passes it to the push. The push also records `ρ = q.ν` and `p.ν ≤ q.ν`, which `infra_79s_trans_at` uses at that level.

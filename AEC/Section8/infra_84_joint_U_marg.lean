@@ -25,7 +25,9 @@ prescribed free extension"). `MarkedPair.realizes` identifies `b/A` with `P.assi
 `StationaryPrescription.along` is the free lift of that assignment along `B.aAH`, and
 `Infra84Built.hfree` identifies the marginal in `U_{H'}` with `P.assign` of `A_{H'}`.
 `infra_freeLift_congr_src` replaces the source by the mark, and `infra_freeLift_push_tgt`
-pushes the target along `layU`. `hpack`, `hready`, amalgamation, and the bounds
+pushes the target along `layU`. `layU` is a same-level arrow `Y → U_{H'}` at `M.μ`
+(`UH` and `M.Y` are both `W.Object F.M.μ F.M.hμ`, and `hM` gives `M.μ = ν`), so the
+push receives this `hap`. `hpack`, `hready`, amalgamation, and the bounds
 `#b < μ` and `ℵ₀ < μ` are the standing data of `lemma_8_4` at a ready level, not new
 paper hypotheses. Lemma 6.9 is called only if the sequence half is not already in `along`. -/
 theorem infra_84_joint_U_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

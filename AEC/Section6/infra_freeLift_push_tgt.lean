@@ -2,6 +2,7 @@ module
 
 public import AEC.Section6.FreeExtension
 public import AEC.Section5.NamedWorkingScheme
+public import AEC.Section7.GeneralIsolation
 
 /-!
 - result: Theorem 6.10, internal lemma
@@ -26,9 +27,13 @@ unrelated host. The step that Lemma 8.4 uses is a permitted arrow of the host.
 aec.tex 2105: an arrow "sends every list to a D-equal list". `diagram_preserved` needs the
 joint list shorter than both levels of that arrow, so the index and the sequence's `τ`
 are bounded at `q.ν` and at the level of `H'`. The sequence is named because
-`IsFreeLift` hides it. No Lemma 6.9. -/
+`IsFreeLift` hides it. No Lemma 6.9. The host arrow is same-level (`ρ = q.ν`):
+`General.AmalgamationAt` is same-level amalgamation (aec.tex 2643), and
+`infra_79s_trans_at` composes the Galois witnesses there. `layU` in Lemma 8.4 is
+such an arrow, both ends at `M.μ`. -/
 theorem infra_freeLift_push_tgt {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ ν ρ : Cardinal.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackage W)
+    {μ ν ρ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible} {hρ : ρ ∈ W.eligible}
     {A : W.Object μ hμ} {B : W.Object ν hν}
     {p : TupleOver K S W hμ A} {q : TupleOver K S W hν B}
@@ -45,6 +50,8 @@ theorem infra_freeLift_push_tgt {K : AbstractElementaryClass.{u}} {S : SystemSha
     {H' : W.Object ρ hρ}
     (g : SystemArrow K S (W.asSystem q.hν q.host) (W.asSystem hρ H'))
     (hg : W.permitted (X := q.host) (Y := H') g)
+    (hap : General.AmalgamationAt W q.hν)
+    (hlevel : ρ = q.ν) (hpq : p.ν ≤ q.ν)
     (hidxν : #p.idx < q.ν) (hidxρ : #p.idx < ρ)
     (hτν : I.τ < q.ν) (hτρ : I.τ < ρ) :
     IsFreeLift p
