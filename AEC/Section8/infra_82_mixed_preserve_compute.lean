@@ -7,7 +7,8 @@ public import AEC.Section8.infra_82_mixed_preserve_compute_type
 
 English (Lemma 8.2 proof): "Those lists compute the transported types."
 
-The Galois identification is a separate tip. A point of the image list that already
+The Galois identification is a separate tip. REPAIR OF STUB DECOMPOSITION (not of the paper):
+returns an eligible subclass of `R` instead of a threshold, as `infra_82_mixed_preserve_compute_type`. A point of the image list that already
 lies on the base inclusion is matched by that identification, because the two amalgam
 maps commute with the inclusions and are injective.
 -/
@@ -34,13 +35,15 @@ theorem mapOcc_injective {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   exact congrArg (Sigma.mk v) ((g.onVertex v).injective hxy)
 
 theorem infra_82_mixed_preserve_compute {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
+    (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
+    ∃ T, ∃ _hT : EligibleSubclass R T,
       ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
           (f₂ : MarkedArrow K S W P M₂ N₂),
-        M₁.μ ∈ R → θ ≤ M₁.μ → M₁.μ = M₂.μ → N₁.μ ∈ R → θ ≤ N₁.μ → N₁.μ = N₂.μ →
+        M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ →
         M₁.μ < N₁.μ →
         ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M₁.hμ M₁.Y))
           (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
@@ -76,17 +79,17 @@ theorem infra_82_mixed_preserve_compute {K : AbstractElementaryClass.{u}}
                 ∀ i (x : Occurrence K S (W.asSystem N₁.hμ N₁.X)),
                   f₁.onY.mapOcc (t₁ i) = N₁.incl.mapOcc x →
                     f₂.onY.mapOcc (t₂ i) = N₂.incl.mapOcc (e.mapOcc x) := by
-  obtain ⟨θ, htype⟩ :=
-    infra_82_mixed_preserve_compute_type W P hpack harr hiso R hR
-  refine ⟨θ, ?_⟩
-  intro M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt ι t₁ t₂ hι σ α hασ hαt
+  obtain ⟨T, hT, htype⟩ :=
+    infra_82_mixed_preserve_compute_type W P hpack harr hiso hTA R hR
+  refine ⟨T, hT, ?_⟩
+  intro M₁ M₂ N₁ N₂ f₁ f₂ hMR hMeq hNR hNeq hlt ι t₁ t₂ hι σ α hασ hαt
     hFree1 hFree2 γ Z hZ e he hbij hmatch
   let τ : N₁.bIdx ≃ N₂.bIdx := f₁.markMap.symm.trans (σ.trans f₂.markMap)
   let left := asTuple N₁.incl N₁.incl_arrow
     (Sum.elim (fun i => f₁.onY.mapOcc (t₁ i)) N₁.b)
   let right := markedJointOver N₁ N₂ e he τ (fun i => f₂.onY.mapOcc (t₂ i))
   have hsgt : SameGaloisType left right (Equiv.refl (ι ⊕ N₁.bIdx)) (Equiv.refl _) :=
-    htype M₁ M₂ N₁ N₂ f₁ f₂ hMR hθ hMeq hNR hθN hNeq hlt t₁ t₂ hι σ α hασ hαt
+    htype M₁ M₂ N₁ N₂ f₁ f₂ hMR hMeq hNR hNeq hlt t₁ t₂ hι σ α hασ hαt
       hFree1 hFree2 Z hZ e he hbij hmatch
   refine ⟨hsgt, ?_⟩
   intro i x hx

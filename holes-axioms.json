@@ -3001,6 +3001,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_72s_mixed_isolated": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_72s_mixed_marg": [
    "propext",
    "Classical.choice",
@@ -4329,6 +4335,18 @@
   ],
   "infra_82_marked_pair_exists": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_compute_diag": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_82_mixed_compute_marg": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7056,7 +7074,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T02:26:08Z",
+ "generated": "2026-12-09T02:37:16Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7639,6 +7657,7 @@
   "infra_72_tied_of_isolated_scheme_pos": "theorem",
   "infra_72s_mixed_answer": "theorem",
   "infra_72s_mixed_ext": "theorem",
+  "infra_72s_mixed_isolated": "theorem",
   "infra_72s_mixed_marg": "theorem",
   "infra_72s_mixed_move": "theorem",
   "infra_72s_tied_of_isolated_mixed": "theorem",
@@ -7905,6 +7924,8 @@
   "infra_82_mark_type_iso_single": "theorem",
   "infra_82_marked_arrow_ext_single": "theorem",
   "infra_82_marked_pair_exists": "theorem",
+  "infra_82_mixed_compute_diag": "theorem",
+  "infra_82_mixed_compute_marg": "theorem",
   "infra_82_mixed_mark": "theorem",
   "infra_82_mixed_mark_pos": "theorem",
   "infra_82_mixed_preserve_above": "theorem",

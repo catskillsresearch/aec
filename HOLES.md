@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T02:26:08Z\
-**`sorry` tokens in `AEC/`:** 44 · 35 open · 27 blocked · 0 idk · 1575 done + 119 provisional · 1756 nodes.
+**Updated:** 2026-12-09T02:37:16Z\
+**`sorry` tokens in `AEC/`:** 46 · 37 open · 28 blocked · 0 idk · 1575 done + 119 provisional · 1759 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_82_mixed_preserve_compute_type` | open | blocked |
 
 ## Open now
 
@@ -45,7 +47,9 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
+| `infra_72s_mixed_isolated` | infra | Lem 7.2(2) Moreover clause, mixed-level form, any scheme | `AEC/Section7/infra_72s_mixed_isolated.lean` |  |
+| `infra_82_mixed_compute_diag` | infra | Lem 8.2 mixed preservation: joint diagram transport | `AEC/Section8/infra_82_mixed_compute_diag.lean` |  |
+| `infra_82_mixed_compute_marg` | infra | Lem 8.2 mixed preservation: mark marginal transport | `AEC/Section8/infra_82_mixed_compute_marg.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
@@ -532,19 +536,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -672,6 +663,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_tied_of_isolated_scheme_pos` | infra | Lem 7.2 tied extension with extra points |  |
 | done | `infra_72s_mixed_answer` | infra | Lem 7.2 mixed (scheme): answer in the sections carried back to the host of qB |  |
 | done | `infra_72s_mixed_ext` | infra | Lem 7.2 mixed (scheme): extension hypothesis read in the level-ν sections |  |
+| open | `infra_72s_mixed_isolated` | infra | Lem 7.2(2) Moreover clause, mixed-level form, any scheme |  |
 | done | `infra_72s_mixed_marg` | infra | Lem 7.2 mixed (scheme): marginal tp(u/B) = tp(u/A)_{B^fr} read in the level-ν sections |  |
 | done | `infra_72s_mixed_move` | infra | Lem 7.2 mixed (scheme): a query from B read in a level-ν section B₀ |  |
 | done | `infra_72s_tied_of_isolated_mixed` | infra | Lem 7.2(2) mixed-level form, any scheme |  |
@@ -951,6 +943,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
 
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
 ### Section 8
 
 [Lemma 8.4 witness scope](HOLES-NOTES.md#lemma-84-witness-scope): `infra_84_thin_witness` is proved on tails with uniformly small lists determining the queried entries over the base. This covers relative generators, base-realized marks and all empty prescriptions. The unrestricted designated-witness Prop remains unproved: the whole-host tester need not return parameters in U and C. The scoped theorem does not discharge Lemma 8.4 or its use in Lemma 8.5.
@@ -1084,11 +1089,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_82_mark_type_iso_single` | infra | Lemma 8.2(5) for P.scheme: base isomorphisms carry the mark type |  |
 | done | `infra_82_marked_arrow_ext_single` | infra | Lemma 8.2(4) for P.scheme: marked arrows extend tp(b,t/X) |  |
 | done | `infra_82_marked_pair_exists` | infra | Lemma 8.2 (1) for the Prop 5.6 scheme: every object sits in a marked pair |  |
+| open | `infra_82_mixed_compute_diag` | infra | Lem 8.2 mixed preservation: joint diagram transport |  |
+| open | `infra_82_mixed_compute_marg` | infra | Lem 8.2 mixed preservation: mark marginal transport |  |
 | done | `infra_82_mixed_mark` | infra | Lem 8.2 mixed-level mark |  |
 | done | `infra_82_mixed_mark_pos` | infra | Lem 8.2 nonempty mixed mark |  |
 | provisional | `infra_82_mixed_preserve_above` | infra | Lem 8.2 mixed preservation above a threshold | `infra_82_mixed_preserve_compute` |
 | provisional | `infra_82_mixed_preserve_compute` | infra | Lem 8.2 lists compute transported types | `infra_82_mixed_preserve_compute_type` |
-| open | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type |  |
+| blocked | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `infra_72s_mixed_isolated`, `infra_82_mixed_compute_diag`, `infra_82_mixed_compute_marg` |
 | provisional | `infra_82_mixed_preserve_general` | infra | 8.2 mixed-level preservation (general W) | `infra_82_mixed_preserve_above` |
 | done | `infra_82_mixed_preserve_lift` | infra | Lem 8.2 joint types lift freely |  |
 | done | `infra_82_mixed_preserve_lift_empty` | infra | Lem 8.2 empty mixed lift |  |

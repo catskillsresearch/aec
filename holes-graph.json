@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T02:26:08Z",
+ "updated": "2026-12-09T02:37:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
+ "sorryCount": 46,
  "doneCount": 1575,
  "counts": {
-  "open": 35,
-  "blocked": 27,
+  "open": 37,
+  "blocked": 28,
   "provisional": 119,
   "done": 1575,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 35,
-  "blocked": 27,
+  "open": 37,
+  "blocked": 28,
   "provisional": 86,
   "done": 1410,
   "idk": 0
@@ -42,20 +42,26 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_82_mixed_preserve_compute_type",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 1,
-   "T4": 17,
+   "T4": 16,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 8,
+   "T4": 9,
    "T5": 2
   },
   "idk": {
@@ -25143,6 +25149,36 @@
    "column": 6
   },
   {
+   "id": "infra_72s_mixed_isolated",
+   "label": "Lem 7.2(2) Moreover clause, mixed-level form, any scheme",
+   "section": 7,
+   "file": "AEC/Section7/infra_72s_mixed_isolated.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 2827-2830 'Moreover this type is isolated relative to u, using the same isolating fragment as q. The second assertion also holds when A is at a smaller eligible level than B, provided (u, c) and the required uniform bounds are below the level of A.'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 7.2(2) Moreover clause, mixed-level form, any scheme",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_72s_tied_of_isolated_mixed"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1
+  },
+  {
    "id": "infra_72s_mixed_marg",
    "label": "Lem 7.2 mixed (scheme): marginal tp(u/B) = tp(u/A)_{B^fr} read in the level-ν sections",
    "section": 7,
@@ -33841,6 +33877,66 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_82_mixed_compute_diag",
+   "label": "Lem 8.2 mixed preservation: joint diagram transport",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_compute_diag.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3329 'Matched small approximation lists can be matched in the two large bases ... Those lists compute the transported types'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 mixed preservation: joint diagram transport",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1
+  },
+  {
+   "id": "infra_82_mixed_compute_marg",
+   "label": "Lem 8.2 mixed preservation: mark marginal transport",
+   "section": 8,
+   "file": "AEC/Section8/infra_82_mixed_compute_marg.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3327 'The prescribed type of the mark in the second base is the free extension of its type in the first base' (Definition 8.1, 3303)",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lem 8.2 mixed preservation: mark marginal transport",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_79s_galois_trans",
+    "infra_82_mark_positional_general",
+    "infra_82_mark_type_iso_general"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1
+  },
+  {
    "id": "infra_82_mixed_mark",
    "label": "Lem 8.2 mixed-level mark",
    "section": 8,
@@ -34019,9 +34115,9 @@
    "label": "Lem 8.2 transported lists share a Galois type",
    "section": 8,
    "file": "AEC/Section8/infra_82_mixed_preserve_compute_type.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "The two image lists, with their marks, have one Galois type over the large bases.",
+   "detail": "TRANSITIVE-BLOCKED on infra_72s_mixed_isolated, infra_82_mixed_compute_diag, infra_82_mixed_compute_marg. The two image lists, with their marks, have one Galois type over the large bases.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -34030,9 +34126,18 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_72s_mixed_isolated",
+    "infra_82_mixed_compute_diag",
+    "infra_82_mixed_compute_marg"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_72s_mixed_isolated",
+    "infra_82_mark_tied_general",
+    "infra_82_mixed_compute_diag",
+    "infra_82_mixed_compute_marg"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -34040,7 +34145,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 2,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -34637,7 +34742,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_82_mixed_reflection",
@@ -35078,7 +35183,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 1,
+   "column": 2,
    "difficulty": {
     "score": 64,
     "tier": "T4",
@@ -39070,7 +39175,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_full_single_of_bounded_lists",
@@ -45909,7 +46014,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_values_realize_down",
@@ -46418,7 +46523,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48189,7 +48294,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49043,7 +49148,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_above",
@@ -49083,7 +49188,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_assemble",
@@ -49393,7 +49498,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -49959,7 +50064,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -67308,6 +67413,46 @@
    "kind": "hard"
   },
   {
+   "from": "infra_72s_tied_of_isolated_mixed",
+   "to": "infra_72s_mixed_isolated",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_72s_mixed_isolated",
+   "to": "infra_82_mixed_preserve_compute_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_compute_marg",
+   "to": "infra_82_mixed_preserve_compute_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mixed_compute_diag",
+   "to": "infra_82_mixed_preserve_compute_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_tied_general",
+   "to": "infra_82_mixed_preserve_compute_type",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_positional_general",
+   "to": "infra_82_mixed_compute_marg",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_82_mark_type_iso_general",
+   "to": "infra_82_mixed_compute_marg",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_79s_galois_trans",
+   "to": "infra_82_mixed_compute_marg",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -67450,15 +67595,9 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_82_mixed_preserve_compute_type",
-  "infra_82_mixed_reflect_types",
-  "infra_82_orbit_same_level_image_test",
-  "infra_83_from_values",
-  "infra_83_values_general",
-  "infra_84_core",
-  "infra_85_core",
-  "infra_86_scheme",
-  "infra_9_1_above",
+  "infra_72s_mixed_isolated",
+  "infra_82_mixed_compute_diag",
+  "infra_82_mixed_compute_marg",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

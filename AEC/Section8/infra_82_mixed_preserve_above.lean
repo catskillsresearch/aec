@@ -46,21 +46,23 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i))) := by
   obtain ⟨TL, hEL, hL⟩ := infra_82_mixed_preserve_lift W P hpack harr hiso hTA R hR
   have hRL : EligibleSubclass W.eligible TL := EligibleSubclass.trans hEL hR
+  obtain ⟨TC, hEC, hC⟩ := infra_82_mixed_preserve_compute W P hpack harr hiso hTA TL hRL
+  have hRC : EligibleSubclass W.eligible TC := EligibleSubclass.trans hEC hRL
   obtain ⟨θM, hM⟩ := infra_82_mixed_preserve_match W P hpack harr hiso TL hRL
-  obtain ⟨θC, hC⟩ := infra_82_mixed_preserve_compute W P hpack harr hiso TL hRL
   obtain ⟨T, hE, hTest⟩ :=
-    infra_82_mixed_preserve_test W P hpack harr hiso hord hElig TL hRL
-  let θ : Cardinal.{u} := max θM θC
+    infra_82_mixed_preserve_test W P hpack harr hiso hord hElig TC hRC
+  let θ : Cardinal.{u} := θM
   have hTail : EligibleSubclass R (eligibleTail T θ) :=
-    EligibleSubclass.tail (EligibleSubclass.trans hE hEL) θ
+    EligibleSubclass.tail (EligibleSubclass.trans hE (EligibleSubclass.trans hEC hEL)) θ
   refine ⟨eligibleTail T θ, hTail, ?_⟩
   intro M₁ M₂ N₁ N₂ f₁ f₂ hMμ hMeq hNμ hNeq hlt ι t₁ t₂ hι σ horb
-  have hMR : M₁.μ ∈ TL := hE.1 hMμ.1
-  have hNR : N₁.μ ∈ TL := hE.1 hNμ.1
+  have hMC : M₁.μ ∈ TC := hE.1 hMμ.1
+  have hNC : N₁.μ ∈ TC := hE.1 hNμ.1
+  have hMR : M₁.μ ∈ TL := hEC.1 hMC
+  have hNR : N₁.μ ∈ TL := hEC.1 hNC
   have hθM : θ ≤ M₁.μ := hMμ.2
   have hθN : θ ≤ N₁.μ := hNμ.2
-  have hθMm : θM ≤ M₁.μ := (le_max_left _ _).trans hθM
-  have hθC : θC ≤ M₁.μ := (le_max_right _ _).trans hθM
+  have hθMm : θM ≤ M₁.μ := hθM
   obtain ⟨α, hασ, -, -, hαt⟩ := horb
   obtain ⟨γ, Z, hZ⟩ :=
     IsIsolatingFragment.of_relativelyIsolated (M₁.dominated ι t₁ hι)
@@ -70,7 +72,7 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
     hM M₁ M₂ N₁ N₂ f₁ f₂ hMR hθMm hMeq hNR (hθMm.trans (le_of_lt hlt)) hNeq hlt
       t₁ t₂ hι σ α hασ hαt Z hZ
   obtain ⟨hType, hbase⟩ :=
-    hC M₁ M₂ N₁ N₂ f₁ f₂ hMR hθC hMeq hNR (hθC.trans (le_of_lt hlt)) hNeq hlt
+    hC M₁ M₂ N₁ N₂ f₁ f₂ hMC hMeq hNC hNeq hlt
       t₁ t₂ hι σ α hασ hαt hFree1 hFree2 Z hZ e he hbij hmatch
   have hιN : #ι < N₁.μ := hι.trans hlt
   have hNT : N₁.μ ∈ T := hNμ.1

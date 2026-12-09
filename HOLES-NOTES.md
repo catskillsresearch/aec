@@ -4332,3 +4332,18 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
 - **infra_713s_wf_sc_pair (Dec 8, proved).** Verbatim port of `infra_711_succ_pair`. Freeness of `b_{i₀}` is the pre-chain hypothesis `C.FreeAt i0` (Definition 7.10, as in `wf_succ`); `infra_711_tiedFree_base_equiv` is `infra_79s_tiedFreeMixed_left_congr`; level-joint 6.12 via `infra_612s_symm` / `infra_612s_assoc` (joints taken as their own copies); `infra_711_product_exists_level` ported as `infra_713s_product_exists_level` (Theorem 6.10 `infra_610s_exist`); cross-level transitivity and `infra_711_product_joint_transfer` replaced by same-level `infra_79s_galois_trans` (`infra_713s_trans_base`) and `infra_713s_wp_transfer` (all joints at the level of `A`); size bounds `≤ ℵ₀` replaced by finiteness `< μ`. Model-independent equivalences `infra_711_consEquiv`, `infra_711_equiv_aux(2)` reused unchanged (import of `Lemma711Successor`). Not a repair.
 
 - **infra_713s_wf_sc_bc (Dec 8, proved).** Verbatim port of `infra_711_succ_base_change`: freeness of `b_{i₀}` is the pre-chain hypothesis `C.FreeAt i0`; the tied free lift is Theorem 6.10 `infra_610s_exist`; Proposition 6.12 "(p ⊗ q)^B = p_B ⊗ q^B" (aec.tex 2733) is `infra_612s_base_change` with the joints as their own copies; `infra_711_tiedFree_base_equiv` is `infra_79s_tiedFreeMixed_left_congr`; `infra_711_isProductTied_incl_congr` ported as `infra_713s_isProductTied_incl_congr`. Not a repair.
+
+- **`infra_82_mixed_preserve_compute_type` pre-decomposed and assembled (Dec 8 night). REPAIR OF STUB DECOMPOSITION, not of the
+  English proof.** English (3329): "Matched small approximation lists can be matched in the two large bases by underlying
+  homogeneity. Those lists compute the transported types". Route = the single-model `infra_82_comparison_preservation_single`:
+  the image joint `tp(f₁ t₁, b₁/N₁.X)` is isolated relative to the mark by the pushed fragment `f₁ Z` (Lemma 7.2, 2827-2830
+  "Moreover this type is isolated relative to u, using the same isolating fragment as q. The second assertion also holds when A
+  is at a smaller eligible level than B"); the competitor `(f₂ t₂, b₂)` read over `N₁.X` along `e` has the same mark marginal
+  and the same diagram over `f₁ Z`, so it has the same type. New stubs: Section 7 `infra_72s_mixed_isolated` (any-scheme
+  mixed "Moreover" clause; single-model form is the second conjunct of `infra_72_mixed_level`), Section 8
+  `infra_82_mixed_compute_marg` (port of `infra_82_mark_transport_cross_single`, Definition 8.1 at 3303) and
+  `infra_82_mixed_compute_diag` (port of `infra_82_orbit_diagram_cross_single`). Stub repairs: `compute_type` and
+  `infra_82_mixed_preserve_compute` return an eligible subclass of `R` instead of a threshold `θ` (Lemma 7.2's closure
+  refinement, 2816 "at sufficiently closed eligible levels"), and take `[CategoricalUnbounded K]` and
+  `hTA : P.TiedAlongGeneral` (Definition 8.1, as `lemma_8_2` already does); `infra_82_mixed_preserve_above` now refines
+  `R` by `lift` then `compute` before `test`.
