@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T05:17:13Z",
+ "updated": "2026-12-09T05:24:48Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 43,
- "doneCount": 1605,
+ "doneCount": 1606,
  "counts": {
   "open": 33,
   "blocked": 28,
   "provisional": 107,
-  "done": 1605,
+  "done": 1606,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 33,
   "blocked": 28,
   "provisional": 75,
-  "done": 1439,
+  "done": 1440,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_eval_colours_general",
+   "id": "infra_615s_level_iso",
    "from": "open",
    "to": "done"
   }
@@ -20447,6 +20447,31 @@
    "holes": [],
    "deps": [],
    "blockers": []
+  },
+  {
+   "id": "infra_615s_level_iso",
+   "label": "Prop 6.15 (scheme, presentation-invariant form): F(J) ≅ any object at its level",
+   "status": "done",
+   "file": "AEC/Section6/infra_615s_level_iso.lean",
+   "section": 6,
+   "path": "off",
+   "detail": "aec.tex 3345 'Proposition 6.15, in its presentation-invariant form'; Def 5.2(2) every object at a level is isomorphic to a presentation (diagram_iso on the empty list).",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Prop 6.15 (scheme, presentation-invariant form): F(J) ≅ any object at its level",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
   },
   {
    "id": "infra_61s_profile_card",
@@ -44617,6 +44642,7 @@
    "sorryCount": 1,
    "holes": [],
    "deps": [
+    "infra_615s_level_iso",
     "infra_67s_strip_embed",
     "infra_82_exists_general"
    ],
@@ -67962,6 +67988,11 @@
   {
    "from": "infra_83_eval_template_general",
    "to": "infra_83_evaluate_on_H_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_615s_level_iso",
+   "to": "infra_83_samples_high_general",
    "kind": "hard"
   },
   {

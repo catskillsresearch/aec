@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T05:17:13Z\
-**`sorry` tokens in `AEC/`:** 43 · 33 open · 28 blocked · 0 idk · 1605 done + 107 provisional · 1773 nodes.
+**Updated:** 2026-12-09T05:24:48Z\
+**`sorry` tokens in `AEC/`:** 43 · 33 open · 28 blocked · 0 idk · 1606 done + 107 provisional · 1774 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_eval_colours_general` | open | done |
+| `infra_615s_level_iso` | open | done |
 
 ## Open now
 
@@ -468,6 +468,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_613s_trap` | infra | Prop 6.13 (scheme): long sequence trapped in one stage |  |
 | done | `infra_613s_upto` | infra | Prop 6.13 (scheme): testing reduction for tied freeness |  |
 | done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
+| done | `infra_615s_level_iso` | infra | Prop 6.15 (scheme, presentation-invariant form): F(J) ≅ any object at its level |  |
 | done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |
 | done | `infra_61s_profile_embed` | infra | Lemma 6.1 (scheme): one profile = order embedding fixing P |  |
 | done | `infra_61s_same_profile_diag` | infra | Lemma 6.1 (scheme): one profile = one diagram |  |

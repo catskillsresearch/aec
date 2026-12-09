@@ -114,6 +114,7 @@ public import AEC.Section5.SystemShape
 public import AEC.Section5.TermTemplate
 public import AEC.Section5.WorkingScheme
 public import AEC.Section6.ApproximateRetraction
+public import AEC.Section6.infra_615s_level_iso
 public import AEC.Section6.ApproximationSequence
 public import AEC.Section6.FreeExtension
 public import AEC.Section6.LargerLevelRealization

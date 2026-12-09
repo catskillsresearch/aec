@@ -5,6 +5,7 @@ public import AEC.Section8.TiedAlongGeneral
 public import AEC.Section8.infra_82_exists_general
 public import AEC.Section8.MarkedPairScheme
 public import AEC.Section6.infra_67s_strip_embed
+public import AEC.Section6.infra_615s_level_iso
 public import AEC.Section7.ClosureLevelT
 
 /-!
@@ -168,9 +169,8 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
   -- "choose a pair X = F(J) ≤ Y ... with Y all-dominated over X + b" (Theorem 7.9 / Lemma 8.2)
   obtain ⟨M, hMμ, e, he, hebij⟩ := hex μ hμT' (TT.N.pres hel J hJc)
   subst hMμ
-  -- "Y ≃ F(Z)": all objects at a level are isomorphic (`diagram_iso` on the empty list)
-  have h0 : #PEmpty.{u + 1} < M.μ := by rw [mk_eq_zero]; exact aleph0_pos.trans_le hμ0
-  obtain ⟨φ, hφ, -⟩ := (W.diagram_iso (TT.N.pres M.hμ Z hZc) M.Y _ _ h0).1 (W.diagram_empty _ _)
+  -- "Y ≃ F(Z)": all objects at a level are isomorphic (shared `infra_615s_level_iso`)
+  obtain ⟨-, -, eZ, -⟩ := infra_615s_level_iso TT.N M.hμ Z hZc M.Y
   -- "Proposition 6.15, in its presentation-invariant form, puts Y over X into L = F(J + W)"
   have hinf : Infinite (lvlOrder M.μ) := Cardinal.infinite_iff.mpr (by rw [mk_lvlOrder hμ0]; exact hμ0)
   let ψ := Infinite.natEmbedding (lvlOrder M.μ)
@@ -190,8 +190,7 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
       strip_disj := fun w w' hne => hfibd (χ.injective.ne hne),
       eJ := fun v => (MarkedPairScheme.equivOfBijective (e.onVertex v) (hebij v)).comp
         (TT.N.e M.hμ J hJc v),
-      eZ := fun v => (MarkedPairScheme.equivOfBijective (φ.onVertex v)
-        (W.isStructIso_bijective _ _ φ hφ v)).comp (TT.N.e M.hμ Z hZc v),
+      eZ := eZ,
       L := TT.N.pres M.hμ (stripAppend J Wo) hJWc, toL := g, toL_arrow := hg,
       eL := fun v => TT.N.e M.hμ (stripAppend J Wo) hJWc v,
       overX := fun v x => hgc v x }, hJs, hZs, hWs, ⟨AR⟩⟩

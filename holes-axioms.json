@@ -2231,6 +2231,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_615s_level_iso": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_61s_profile_card": [
    "propext",
    "Classical.choice",
@@ -7149,7 +7154,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T05:17:13Z",
+ "generated": "2026-12-09T05:24:48Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7577,6 +7582,7 @@
   "infra_615_scheme_vertex_tower": "theorem",
   "infra_615_stripTower_of_strip": "theorem",
   "infra_615_strip_enlargement": "theorem",
+  "infra_615s_level_iso": "theorem",
   "infra_61s_profile_card": "theorem",
   "infra_61s_profile_embed": "theorem",
   "infra_61s_same_profile_diag": "theorem",
