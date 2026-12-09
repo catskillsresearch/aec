@@ -4925,10 +4925,13 @@ aec.tex 3379: "The host-order embedding identifies u with u_* and embeds X_H int
 - `infra_82_mixed_preserve_lift_mark` is tied freeness of a mark along a `MarkedArrow` between two `MarkedPair`s. `(X_H, Y_H, b)` becomes a `MarkedPair` only in `Template83G.val`, which chooses `realEq` from `BoundedArity`, whose first conjunct is this theorem.
 - Grep of `SameGaloisType` with `mark` or `asTuple` in `AEC/Section8` finds no lemma identifying `asTuple D.incl D.b` with a sample tuple. The homogeneous data kept on `Hull83.ColorSample` are colors of finite tuples, not `MarkedPair.realizes`.
 
-### POSSIBLE GAP IN ENGLISH PROOF (3379)
-The sentence says the prescription shows that the mark in `Y_H` realizes `p_{X_H}`. The prescription gives that fact for a marked pair, and free extension of `p` along an arrow (3303). The construction does not provide an arrow, or a strong submodel containing the mark and all of `X_H`, into a sample `Y` sending `b` to `u_*`. The finite witness copies and the closed-term mark do not state that identification. No hypothesis was added and no stub was cut around it. `infra_83_ba_mark_general` stays `sorry`.
-
-### Handoff (Dec 9, after 52252c1b)
-- STEP 0 decision: POSSIBLE GAP IN ENGLISH PROOF (3379). Notes only. No statement change, no stubs.
-- Sorry count unchanged (40 at `52252c1b`). Done 1604. `infra_83_ba_mark_general` remains the column-1 leaf.
-- The missing statement: an identification of `tp(b / X_H)` in `Y_H` with `tp(u_* / toA(X_H))` in a sample `Y` whose mark realizes `p`, through a permitted arrow of a strong submodel containing `b` and `X_H` that sends `b` to `u_*` and extends `toA`.
+### ba_mark route, retracted gap (Dec 9) — INTERPRETATION
+The gap note above is retracted. 3379 "The host-order embedding identifies u with u_*" is read as the permitted arrow `G : L_H → Sm.L` from `infra_83_bm_toA_general` (3378 "Extend the partial matches to embeddings of the entire orders J_H, W_H into the respective sample orders"). Not a repair of the English proof.
+- `infra_galois_transport_permitted` (sorry, Section 7): a permitted arrow of the host preserves the Galois type over the base. No such lemma existed (`infra_82_mark_ext_general` is only for a `MarkedArrow`).
+- `infra_83_ba_mark_locate_general` (sorry): `G` sends each `markC` entry of `Y_H` to `toL` of the sample mark.
+- `infra_83_ba_mark_transport_general` (sorry): along `toLH`, `G`, and `toL`, with `hcomm` and the location, `tp(b / X_H) = tp(u_* / toA(X_H))`.
+- `infra_83_ba_mark_sample_general` (sorry): `MarkedPair.realizes` of the sample, reindexed by `σ` and restricted along `toA`.
+- `infra_83_ba_mark_join_general` (sorry): the composite. `SameGaloisType.trans_via` is one-vertex; `infra_79s_trans_at` needs amalgamation at the sample level, which the hypotheses do not give.
+- `realEq` is the one-liner `hmarkC.e.trans (P.arity X_H).symm`, passed into the join.
+- REPAIR OF STUB DECOMPOSITION: `hSL : DDFixedAt` is added to `infra_83_ba_mark_general`, the hypothesis `infra_83_bm_toA_general` already takes (aec.tex 2103 "Fixed distinguished data are included in this request"). The caller `infra_83_bounded_arity_isolation_general` already has it.
+- Edges: the four Section 8 stubs → `infra_83_ba_mark_general`; `infra_galois_transport_permitted` → `infra_83_ba_mark_transport_general`.

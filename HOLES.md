@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T15:05:58Z\
-**`sorry` tokens in `AEC/`:** 40 · 31 open · 28 blocked · 0 idk · 1604 done + 105 provisional · 1768 nodes.
+**Updated:** 2026-12-09T15:35:25Z\
+**`sorry` tokens in `AEC/`:** 44 · 34 open · 29 blocked · 0 idk · 1604 done + 106 provisional · 1773 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_83_ba_mark_general` | open | provisional |
+| `infra_83_ba_mark_transport_general` | open | blocked |
 
 ## Open now
 
@@ -45,7 +48,9 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
+| `infra_83_ba_mark_join_general` | infra | Lemma 8.3 (scheme): the mark identifications compose | `AEC/Section8/infra_83_ba_mark_join_general.lean` |  |
+| `infra_83_ba_mark_locate_general` | infra | Lemma 8.3 (scheme): G sends the mark of Y_H to the sample mark | `AEC/Section8/infra_83_ba_mark_locate_general.lean` |  |
+| `infra_83_ba_mark_sample_general` | infra | Lemma 8.3 (scheme): the sample mark realizes p_X over toA | `AEC/Section8/infra_83_ba_mark_sample_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -53,6 +58,7 @@ _None._
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
 | `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
 | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
+| `infra_galois_transport_permitted` | infra | Galois type is unchanged along a permitted arrow of the host | `AEC/Section7/infra_galois_transport_permitted.lean` |  |
 
 ## Blocked (IDK)
 
@@ -530,19 +536,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -936,6 +929,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_79s_tied_type` | infra | Tied freeness depends only on the type over B |  |
 | done | `infra_79s_transport` | infra | Thm 7.9 (scheme) transport to 7.8's realization |  |
 | done | `infra_7_10_list_chain` | infra | Def 7.10 list-linked witnessing chain |  |
+| open | `infra_galois_transport_permitted` | infra | Galois type is unchanged along a permitted arrow of the host |  |
 | done | `lemma_7_11` | goal | Lem 7.11 |  |
 | done | `lemma_7_12` | goal | Lem 7.12 |  |
 | done | `lemma_7_12_bounded` | goal | Lemma 7.12(2) for bounded individual tuples |  |
@@ -950,6 +944,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1194,7 +1201,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_arrow_of_cover` | infra | Compatible strong embeddings on a strong directed cover of M (images covering M) glue to one strong f : M -> N extending them (via Lemma 2.1 limit in K, M identified with the limit); the union step of the nested-list arity removal |  |
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
 | provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_remaining` |
-| open | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) |  |
+| provisional | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `infra_83_ba_mark_join_general`, `infra_83_ba_mark_locate_general`, `infra_83_ba_mark_sample_general`, `infra_83_ba_mark_transport_general` |
+| open | `infra_83_ba_mark_join_general` | infra | Lemma 8.3 (scheme): the mark identifications compose |  |
+| open | `infra_83_ba_mark_locate_general` | infra | Lemma 8.3 (scheme): G sends the mark of Y_H to the sample mark |  |
+| open | `infra_83_ba_mark_sample_general` | infra | Lemma 8.3 (scheme): the sample mark realizes p_X over toA |  |
+| blocked | `infra_83_ba_mark_transport_general` | infra | Lemma 8.3 (scheme): the mark type is unchanged along L_H | `infra_galois_transport_permitted` |
 | done | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) |  |
 | done | `infra_83_bm_chart_dom_general` | infra | Lemma 8.3 (scheme): the partial chart match is a function on term-named positions |  |
 | done | `infra_83_bm_chart_mono_general` | infra | Lemma 8.3 (scheme): the partial chart match is an order embedding |  |

@@ -43,7 +43,7 @@ theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u
     (hLS : D.VertexLS) (hSL : DDFixedAt DD SL.pres SL.ft)
     (hmatch : MatchedIsolation83 W R) : D.BoundedArity hLS := by
   intro I _ _ _ hI
-  refine ⟨infra_83_ba_mark_general W P hpack harr hiso hTA hord hElig R hR D hLS I hI,
+  refine ⟨infra_83_ba_mark_general W P hpack harr hiso hTA hord hElig R hR D hLS hSL I hI,
     fun q cIdx c hc hq => ?_⟩
   obtain ⟨l, hl, hlR, hIl, A, U, toA, htoA, incl, hincl, ι, r, hr, hι, halm, dU, hd, himg, hExt,
     hIso⟩ := infra_83_ba_match_general W P hpack harr hiso hTA hord hElig R hR D hLS hSL I hI q cIdx c

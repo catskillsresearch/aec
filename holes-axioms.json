@@ -4803,6 +4803,30 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_ba_mark_join_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ba_mark_locate_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ba_mark_sample_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_ba_mark_transport_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_ba_match_general": [
    "propext",
    "Classical.choice",
@@ -6593,6 +6617,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_galois_transport_permitted": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_pm_augment": [
    "propext",
    "Classical.choice",
@@ -7149,7 +7179,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T15:05:57Z",
+ "generated": "2026-12-09T15:35:25Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8092,6 +8122,10 @@
   "infra_83_arrow_of_substructure_cover": "theorem",
   "infra_83_assemble": "theorem",
   "infra_83_ba_mark_general": "theorem",
+  "infra_83_ba_mark_join_general": "theorem",
+  "infra_83_ba_mark_locate_general": "theorem",
+  "infra_83_ba_mark_sample_general": "theorem",
+  "infra_83_ba_mark_transport_general": "theorem",
   "infra_83_ba_match_general": "theorem",
   "infra_83_bm_chart_dom_general": "theorem",
   "infra_83_bm_chart_mono_general": "theorem",
@@ -8446,6 +8480,7 @@
   "infra_9_8_above": "theorem",
   "infra_9_8_assemble": "theorem",
   "infra_9_8_remaining": "theorem",
+  "infra_galois_transport_permitted": "theorem",
   "infra_pm_augment": "theorem",
   "infra_pm_closure": "theorem",
   "infra_pm_closure_map": "theorem",

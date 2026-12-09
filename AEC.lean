@@ -141,6 +141,7 @@ public import AEC.Section6.FreshStripGeneral
 public import AEC.Section6.ApproxRetractionProof
 public import AEC.Section6.DescentRetraction
 public import AEC.Section7.AllDominated
+public import AEC.Section7.infra_galois_transport_permitted
 public import AEC.Section7.PrescribedMatch
 public import AEC.Section7.ContinuityCondition
 public import AEC.Section7.ProductIndependent
@@ -523,6 +524,10 @@ public import AEC.Section8.infra_83_ra_union_general
 public import AEC.Section8.infra_83_ra_pullback_general
 public import AEC.Section8.infra_83_bounded_arity_isolation_general
 public import AEC.Section8.infra_83_isolation_matched_general
+public import AEC.Section8.infra_83_ba_mark_locate_general
+public import AEC.Section8.infra_83_ba_mark_transport_general
+public import AEC.Section8.infra_83_ba_mark_sample_general
+public import AEC.Section8.infra_83_ba_mark_join_general
 public import AEC.Section8.infra_83_ba_mark_general
 public import AEC.Section8.infra_83_ba_match_general
 public import AEC.Section8.infra_83_sample_dd_host_general

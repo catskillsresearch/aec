@@ -2,6 +2,13 @@ module
 
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.TiedAlongGeneral
+public import AEC.Section8.infra_83_bm_sample_general
+public import AEC.Section8.infra_83_bm_charts_general
+public import AEC.Section8.infra_83_bm_toA_general
+public import AEC.Section8.infra_83_ba_mark_locate_general
+public import AEC.Section8.infra_83_ba_mark_transport_general
+public import AEC.Section8.infra_83_ba_mark_sample_general
+public import AEC.Section8.infra_83_ba_mark_join_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -26,7 +33,12 @@ mark in Y_H realizes p_{X_H}." REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of
 piece of `infra_83_bounded_arity_isolation_general`.
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the identification `realEq` is produced
 here (3372 "The mixed stationary prescription first shows that the mark in Y_H realizes
-p_{X_H}"), no longer a field of the evaluated template. -/
+p_{X_H}"), no longer a field of the evaluated template.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hSL` is the fixed-data hypothesis of
+`infra_83_bm_toA_general` (aec.tex 2103 "Fixed distinguished data are included in this request").
+interpretation (not a repair of the English proof): 3379 "The host-order embedding identifies u
+with u_*" is `G : L_H → L` from `infra_83_bm_toA_general` (3378 "Extend the partial matches to
+embeddings of the entire orders J_H, W_H"). -/
 theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
@@ -36,12 +48,32 @@ theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
-    (hLS : D.VertexLS)
+    (hLS : D.VertexLS) (hSL : DDFixedAt DD SL.pres SL.ft)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ D.T) :
     ∃ realEq : D.bIdx I hI ≃ (P.assign (D.hT.1 hI) (D.X I hI)).idx,
       SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
         (P.assign (D.hT.1 hI) (D.X I hI)) realEq (Equiv.refl _) := by
-  sorry
+  classical
+  let N : ℕ := 2
+  let m := max (max #(D.JH I hI).α #(D.WH I hI).α) #I
+  have hJ : #(D.JH I hI).α < Order.succ m :=
+    ((le_max_left _ _).trans (le_max_left _ _)).trans_lt (Order.lt_succ m)
+  have hW : #(D.WH I hI).α < Order.succ m :=
+    ((le_max_right _ _).trans (le_max_left _ _)).trans_lt (Order.lt_succ m)
+  obtain ⟨B⟩ := infra_83_bm_sample_general D.toEvalCol83G I hI N (Order.succ m)
+  obtain ⟨E, hElab⟩ := ExpWit83.ofExpands hSL harr B.adm
+  obtain ⟨φJ, φW, hm⟩ := infra_83_bm_charts_general D I hI N (by omega) _ B E hJ hW
+  obtain ⟨toA, htoA, G, hG, -, hGdef, hcomm⟩ :=
+    infra_83_bm_toA_general W hpack harr hord D hLS hSL I hI E hElab φJ φW
+  obtain ⟨σ, hloc⟩ :=
+    infra_83_ba_mark_locate_general D hLS I hI N (by omega) _ B E φJ φW hm G hGdef
+  have htr :=
+    infra_83_ba_mark_transport_general D hLS I hI E toA htoA G hG hcomm σ hloc
+  have hsam := infra_83_ba_mark_sample_general D I hI E toA htoA σ
+  obtain ⟨eMk, -⟩ := D.hmarkC I hI
+  exact ⟨eMk.trans (P.arity (D.hT.1 hI) (D.X I hI)).symm,
+    infra_83_ba_mark_join_general D hLS I hI E toA htoA σ htr hsam
+      ((hTA (D.X I hI) E.Sm.M.X toA htoA).1) eMk⟩
 
 end
 end AEC
