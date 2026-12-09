@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T16:43:47Z",
+ "updated": "2026-12-09T16:45:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 1620,
+ "sorryCount": 41,
+ "doneCount": 1621,
  "counts": {
-  "open": 33,
+  "open": 32,
   "blocked": 28,
   "provisional": 99,
-  "done": 1620,
+  "done": 1621,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 32,
   "blocked": 28,
   "provisional": 68,
-  "done": 1452,
+  "done": 1453,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_strip_general",
+   "id": "infra_84_embed_general",
    "from": "open",
    "to": "done"
   }
@@ -47059,7 +47059,6 @@
    "blockers": [
     "infra_84_bound_general",
     "infra_84_determine_general",
-    "infra_84_embed_general",
     "infra_84_subobject_general"
    ],
    "declKind": "theorem",
@@ -47151,7 +47150,7 @@
    "label": "8.4 embed into the strip",
    "section": 8,
    "file": "AEC/Section8/infra_84_embed_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Embed V over A into A_H'.",
    "path": "main",
@@ -47160,7 +47159,7 @@
    "paper": "8.4 embed into the strip",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47168,7 +47167,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -68735,7 +68733,6 @@
   "infra_12_6_above",
   "infra_84_bound_general",
   "infra_84_determine_general",
-  "infra_84_embed_general",
   "infra_84_subobject_general",
   "infra_9_6_above",
   "infra_9_7_above",
