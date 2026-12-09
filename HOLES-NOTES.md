@@ -5339,3 +5339,12 @@ The planned assembly is `MarkedPair.realizes`, `StationaryPrescription.along`, `
 REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2710 is Theorem 6.10. aec.tex 2105: an arrow "sends every list to a D-equal list under every arrow".
 
 `infra_freeLift_congr_src` and `infra_freeLift_congr_tgt` left `FreeExtension.lean`. The target step is now `infra_freeLift_push_tgt`: a permitted arrow of the host pushes the tuple (`incl ≫ h`, entries `h.mapOcc`), and `diagram_preserved` needs `#idx` and the named sequence's `τ` below both levels of that arrow. The source step keeps the Galois move and adds `IsWorkingPackage`, `General.AmalgamationAt` at the host level, `#p.idx < μ`, and `I.τ < μ`, with both hosts at level `μ`. `infra_84_joint_U_marg` takes `hpack`, the ready predicate, amalgamation at `M.μ`, `#b < μ`, and `ℵ₀ < μ`. Those are the ready-level data of `lemma_8_4`.
+
+### infra_freeLift_push_tgt left sorry (Dec 9)
+The statement is unchanged and still `sorry`:
+
+`infra_freeLift_push_tgt` takes the Galois conjunct and a named approximation sequence of `IsFreeLift p q f hf e`, a permitted arrow `g : q.host → H'`, and `#p.idx < q.ν`, `#p.idx < ρ`, `I.τ < q.ν`, `I.τ < ρ`. It concludes `IsFreeLift p qPush f hf e`, where `qPush` has host `H'`, inclusion `q.incl ≫ g`, and entries `g.mapOcc`.
+
+The majority list pushes along `g`: `diagram_preserved` sends `xs` to a D-equal list in `H'`, and `diagram_trans` keeps the comparison with the rows in the base. That half is not the obstruction.
+
+The Galois conjunct is `SameGaloisType p (qPush.restrict f) e (Equiv.refl _)`. A witness is a pair of arrows from the two hosts into a common object. The given witness has an arrow `f2 : q.host → top`. Post-composing `f2` with `g` still starts at `q.host`, so it is not an arrow out of `H'`. `infra_galois_transport_permitted` identifies `q` with `qPush` by the witness `(g, refl)` and top `H'`. Chaining that identification with `p ~ q` is transitivity (`infra_79s_trans_at`), which needs `General.AmalgamationAt`. The stub does not assume amalgamation. Sorry left in place.
