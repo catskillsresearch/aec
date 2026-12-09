@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.BAMatch83
+public import AEC.Section8.infra_83_bm_elem_term_exists_general
+public import AEC.Section8.infra_83_bm_elem_term_transfer_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -23,7 +25,9 @@ open FirstOrder Cardinal
 actual tuple u_* ∈ Y." An entry of `Y_H` supported in `s` with `2|s| ≤ N` is a term over the
 bundle of `s` (`occTerm`, read by `tH`), of vertex sort `vtxH`. The same term, read in the sample
 (`B.tv`), is an occurrence of `Y` (`ExpWit83.vtx`).
-Piece of `infra_83_bm_elem_general`. -/
+Piece of `infra_83_bm_elem_general`. Proved from `infra_83_bm_elem_term_exists_general` and
+`infra_83_bm_elem_term_transfer_general`: the vertex sort and equality of terms are the one
+transfer of formulas over the bundle of `s`. -/
 theorem infra_83_bm_elem_term_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
@@ -36,7 +40,17 @@ theorem infra_83_bm_elem_term_general {K : AbstractElementaryClass.{u}} {S : Sys
       (∃ t : SL.L.Term ({a // a ∈ s} × Fin SL.r), D.occH I hI y = D.tH I hI s t) ∧
         ∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
           D.occH I hI y = D.tH I hI s t → E.occ ⟨y.1, ys⟩ = B.tv s t := by
-  sorry
+  obtain ⟨t, ht⟩ := infra_83_bm_elem_term_exists_general D I hI N y s hs hy
+  have htr := infra_83_bm_elem_term_transfer_general D I hI N κ B s hs0 hs
+  have hvtx : Language.Structure.RelMap (SL.vtx y.1) ![B.tv s t] := by
+    have hψ := htr ((SL.vtx y.1).formula₁ t)
+    simp only [Language.Formula.realize_rel₁, EvalCol83G.tH, BMSample83.tv] at hψ
+    exact hψ.mp (by simpa [EvalCol83G.tH, ht] using D.vtxH I hI y.1 y.2)
+  obtain ⟨ys, hys⟩ := (E.vtx y.1 (B.tv s t)).mp hvtx
+  refine ⟨ys, ⟨t, ht⟩, fun t' ht' => ?_⟩
+  have hEq := htr (t.equal t')
+  simp only [Language.Formula.realize_equal, EvalCol83G.tH, BMSample83.tv] at hEq
+  exact hys.symm.trans (hEq.mp (by simpa [EvalCol83G.tH] using ht.symm.trans ht'))
 
 end
 end AEC

@@ -4841,7 +4841,19 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_bm_elem_term_exists_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_bm_elem_term_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_bm_elem_term_transfer_general": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -7114,7 +7126,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T14:18:03Z",
+ "generated": "2026-12-09T14:26:01Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8064,7 +8076,9 @@
   "infra_83_bm_elem_arrow_general": "theorem",
   "infra_83_bm_elem_general": "theorem",
   "infra_83_bm_elem_rep_general": "theorem",
+  "infra_83_bm_elem_term_exists_general": "theorem",
   "infra_83_bm_elem_term_general": "theorem",
+  "infra_83_bm_elem_term_transfer_general": "theorem",
   "infra_83_bm_img_general": "theorem",
   "infra_83_bm_mark_general": "theorem",
   "infra_83_bm_ret_general": "theorem",
