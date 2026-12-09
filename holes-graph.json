@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-09T05:01:34Z",
+ "updated": "2026-12-09T05:10:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
+ "sorryCount": 45,
  "doneCount": 1603,
  "counts": {
-  "open": 32,
+  "open": 35,
   "blocked": 28,
   "provisional": 107,
   "done": 1603,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 35,
   "blocked": 28,
   "provisional": 75,
   "done": 1437,
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_83_isolation_matched_general",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -39092,6 +39086,62 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_83_eval_colours_general",
+   "label": "8.3 colours evaluated on H (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_colours_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3360-3363: the coherent colours realized along every well-order H at a tail of levels of R (EvalCol83G).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 colours evaluated on H (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
+   "id": "infra_83_eval_template_general",
+   "label": "8.3 template read off the evaluation on H (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_eval_template_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3362-3370: J_H, Z_H, W_H, X_H = F(J_H), Y_H = F(Z_H), L_H = F(J_H+W_H), presentation by F^b, reducts, witness covers, distinguished data, retractions, supports.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 template read off the evaluation on H (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "idk": false
+  },
+  {
    "id": "infra_83_evaluate_on_H_general",
    "label": "8.3 evaluate template on H (general)",
    "section": 8,
@@ -39108,11 +39158,16 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
+    "infra_83_eval_colours_general",
+    "infra_83_eval_template_general",
     "infra_83_lemma_8_3_full_single",
     "infra_83_template_presents_pair",
     "infra_83_value_pair"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_eval_colours_general",
+    "infra_83_eval_template_general"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -44461,6 +44516,33 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_sample_transfer_general",
+   "label": "8.3 transfer of finitely many positions of H to a sample (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_sample_transfer_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3366, 3374-3377: a homogeneous admissible sample of any size/saturation with the hull of the bundle of s embedded, from evaluates + Hc.hc.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 transfer of finitely many positions of H to a sample (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
   },
   {
    "id": "infra_83_samples",
@@ -67870,6 +67952,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_eval_colours_general",
+   "to": "infra_83_evaluate_on_H_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_eval_template_general",
+   "to": "infra_83_evaluate_on_H_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68014,6 +68106,9 @@
   "infra_12_6_above",
   "infra_83_ba_mark_general",
   "infra_83_ba_match_general",
+  "infra_83_eval_colours_general",
+  "infra_83_eval_template_general",
+  "infra_83_sample_transfer_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

@@ -2,6 +2,8 @@ module
 
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.TiedAlongGeneral
+public import AEC.Section8.infra_83_eval_colours_general
+public import AEC.Section8.infra_83_eval_template_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -24,7 +26,10 @@ open FirstOrder Cardinal
 size λ, and evaluate the extracted term data on H. ... X_H = F(J_H), Y_H ≃ F(Z_H),
 L_H = F(J_H + W_H). Representation equalities concern fixed finite tuples of terms and therefore
 hold in actual homogeneous samples." REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): restated from a trivially true support stub to a stage of the general `Template83G` (`Lemma83GeneralStages`). (Previously a wrapper of
-`infra_83_values_general`.) -/
+`infra_83_values_general`.)
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): proved from two pieces, the colours
+evaluated on `H` (`infra_83_eval_colours_general`) and the template read off that evaluation
+(`infra_83_eval_template_general`). -/
 theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
@@ -34,7 +39,10 @@ theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Nonempty (Template83G W P R DD SL Hc) := by
-  sorry
+  obtain ⟨A⟩ := infra_83_eval_colours_general W P hpack harr hiso hTA hord hElig R hR SL Hc
+  obtain ⟨-, -, -, D, -⟩ :=
+    infra_83_eval_template_general W P hpack (DD := DD) harr hiso hTA hord hElig R hR SL Hc A
+  exact ⟨D⟩
 
 end
 end AEC

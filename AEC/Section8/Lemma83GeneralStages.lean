@@ -253,13 +253,55 @@ structure Hulls83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
     c m' hm' = Hull83.tpResB SL.r f (c m hm)
 
+/-- **The homogeneous colours evaluated on `H`** (stage 3, first piece; aec.tex 3362-3364): "Let H
+be a well-order of a sufficiently closed input size λ, and evaluate the extracted term data on H."
+For each well-order `I` at a level of `T` an `SL.L`-structure `EH I` (the expanded structure of the
+evaluation) with an `I`-indexed distinguished sequence (`seq`, injective in every slot) all of whose
+increasing finite bundles have the homogeneous colour `Hc.c` (`evaluates`).
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): split out of `Template83G` (which now
+`extends` it), and the expanded structure lives on its own carrier `EH` instead of on the occurrences
+of `Y_H`: the expansion has further sorts (3346 "Expand a sample by sorts for the orders and charts,
+chart evaluation maps, the inclusions, and the mark"; 3348 "a sort of retraction indices"), exactly as
+an expanded sample is a structure `M` with an injective `occ` from the occurrences of `Y`
+(`SampleLangData83G.Expands`). `Template83G.occH` now plays the role of `occ`.
+interpretation: "a sufficiently closed input size λ" (3363) includes `ℵ₀ ≤ λ` and `|L| ≤ λ` (`hTL`),
+so that the evaluation on `H` can sit at the level `#H`. -/
+structure EvalCol83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Type (u + 1) where
+  T : Set Cardinal.{u}
+  hT : Tail W.eligible T
+  hTR : T ⊆ R
+  hTL : ∀ μ ∈ T, ℵ₀ ≤ μ ∧ SL.L.card ≤ μ
+  EH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), Type u
+  lstr : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), SL.L.Structure (EH I hI)
+  seq : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), I → Fin SL.r → EH I hI
+  seq_inj : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) i, Function.Injective fun a => seq I hI a i
+  evaluates : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) (m : ℕ) (hm : 0 < m) (s : Finset I) (h : s.card = m),
+    @Hull83.tpCode SL.L _ (lstr I hI) _ (Hull83.bundleOf (seq I hI) s h) = Hc.c m hm
+
+/-- Restricting the evaluation to a smaller tail of levels. -/
+def EvalCol83G.restrict {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (A : EvalCol83G SL Hc) (T' : Set Cardinal.{u})
+    (hT' : Tail W.eligible T') (h : T' ⊆ A.T) : EvalCol83G SL Hc where
+  T := T'
+  hT := hT'
+  hTR := fun _ hμ => A.hTR (h hμ)
+  hTL := fun μ hμ => A.hTL μ (h hμ)
+  EH I _ _ _ hI := A.EH I (h hI)
+  lstr I _ _ _ hI := A.lstr I (h hI)
+  seq I _ _ _ hI := A.seq I (h hI)
+  seq_inj I _ _ _ hI := A.seq_inj I (h hI)
+  evaluates I _ _ _ hI := A.evaluates I (h hI)
+
 /-- **The general template bundle** (any-scheme `Template83Data`): the extracted term data
 evaluated on well-orders `H` (3362-3366): "Let H be a well-order of a sufficiently closed input
 size λ, and evaluate the extracted term data on H. Write the resulting chart orders as J_H, W_H,
 Z_H, and the underlying objects as X_H, Y_H, L_H. The evaluation and representation functions give
 both directions of generation: X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)."
-`lstr`/`seq`/`evaluates`: `Y_H` carries the expanded structure in which the distinguished
-`H`-sequence has the homogeneous colours. `eX`, `eY` present the values by the new template
+`lstr`/`seq`/`evaluates` (from `EvalCol83G`): the expanded structure `EH` in which the
+distinguished `H`-sequence has the homogeneous colours, with the occurrences of `Y_H` in it (`occH`). `eX`, `eY` present the values by the new template
 `F^b`; `hpres`, `hmark` are clauses (1)-(2) of `Lemma83Values`.
 REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): added the per-vertex reduct
 (`hredF`, `hredR`), the vertex LS witness covers (`witIncl`, `witL`, `witOrd`; 3352-3354, 3368
@@ -270,11 +312,9 @@ preserving its specified maps and distinguished data", Definition 5.2(2)), so th
 from the bundle as `Template83Data.hY`/`hL` do for one vertex. -/
 structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) (R : Set Cardinal.{u})
-    (DD : DistinguishedData W) (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Type (u + 1) where
+    (DD : DistinguishedData W) (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Type (u + 1)
+    extends EvalCol83G SL Hc where
   F : TermTemplate K S.doubled
-  T : Set Cardinal.{u}
-  hT : Tail W.eligible T
-  hTR : T ⊆ R
   X : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
     W.Object #I (hT.1 hI)
   Y : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
@@ -308,15 +348,6 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     ∃ σ : bIdx I hI ≃ bIdx J hJ, ∀ k,
       b J hJ (σ k) = ⟨(b I hI k).1, eY J hJ _
         ((F.onOrder f).onVertex (Sum.inr _) ((eY I hI _).symm (b I hI k).2))⟩
-  lstr : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
-    SL.L.Structure (Occurrence K S (W.asSystem (hT.1 hI) (Y I hI)))
-  seq : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
-    I → Fin SL.r → Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))
-  seq_inj : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) i,
-    Function.Injective fun a => seq I hI a i
-  evaluates : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T)
-    (m : ℕ) (hm : 0 < m) (s : Finset I) (h : s.card = m),
-    @Hull83.tpCode SL.L _ (lstr I hI) _ (Hull83.bundleOf (seq I hI) s h) = Hc.c m hm
   JH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), NOrd83.{u}
   ZH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), NOrd83.{u}
   WH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), NOrd83.{u}
@@ -336,17 +367,24 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   genXL : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v x,
     (toLH I hI).onVertex v ((incl I hI).onVertex v (genX I hI v x)) =
       genL I hI v ((W.template.onOrder (sumLexEmbedLeftIncl (JH I hI).α (WH I hI).α)).onVertex v x)
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the occurrences of `Y_H` sit
+  injectively in the expanded structure `EH` (the `occ` of an expanded sample, 3346 "Expand a sample
+  by sorts ...") -/
+  occH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    Occurrence K S (W.asSystem (hT.1 hI) (Y I hI)) → EH I hI
+  occH_inj : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    Function.Injective (occH I hI)
   /-- the vertex `K`-structures of `Y_H` are the reducts of the expansion along `SL.red v` -/
   hredF : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v {n}
       (fn : K.τ.Functions n) (xs : Fin n → ((W.asSystem (hT.1 hI) (Y I hI)).obj v).carrier),
-    (⟨v, Language.Structure.funMap fn xs⟩ : Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))) =
+    occH I hI ⟨v, Language.Structure.funMap fn xs⟩ =
       @Language.Structure.funMap SL.L _ (lstr I hI) _ ((SL.red v).onFunction fn)
-        (fun i => ⟨v, xs i⟩)
+        (fun i => occH I hI ⟨v, xs i⟩)
   hredR : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v {n}
       (rl : K.τ.Relations n) (xs : Fin n → ((W.asSystem (hT.1 hI) (Y I hI)).obj v).carrier),
     Language.Structure.RelMap rl xs ↔
       @Language.Structure.RelMap SL.L _ (lstr I hI) _ ((SL.red v).onRelation rl)
-        (fun i => ⟨v, xs i⟩)
+        (fun i => occH I hI ⟨v, xs i⟩)
   /-- vertex LS witnesses: `X_H → Y_H → L_H` and the maps induced by order embeddings of `H` are
   directed unions of strong witness maps -/
   witIncl : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
@@ -383,11 +421,12 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   ret : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), I → ∀ v,
     ((W.asSystem (hT.1 hI) (Y I hI)).obj v).carrier → ((W.asSystem (hT.1 hI) (X I hI)).obj v).carrier
   hretEval : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) i v y,
-    (⟨v, (incl I hI).onVertex v (ret I hI i v y)⟩ : Occurrence K S (W.asSystem (hT.1 hI) (Y I hI))) =
-      @Language.Structure.funMap SL.L _ (lstr I hI) 2 (SL.retFn v) ![seq I hI i SL.retSlot, ⟨v, y⟩]
+    occH I hI ⟨v, (incl I hI).onVertex v (ret I hI i v y)⟩ =
+      @Language.Structure.funMap SL.L _ (lstr I hI) 2 (SL.retFn v)
+        ![seq I hI i SL.retSlot, occH I hI ⟨v, y⟩]
   /-- the mark as expansion data (3346 "... the inclusions, and the mark") -/
-  hmarkRel : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) y,
-    @Language.Structure.RelMap SL.L _ (lstr I hI) 1 SL.markRel ![y] ↔ y ∈ Set.range (b I hI)
+  hmarkRel : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) x,
+    @Language.Structure.RelMap SL.L _ (lstr I hI) 1 SL.markRel ![x] ↔ ∃ k, x = occH I hI (b I hI k)
   /-- the mark is named by closed terms: it lies in the value on every nonempty finite suborder -/
   markSupp : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) k
       (s : Finset I), s.Nonempty →

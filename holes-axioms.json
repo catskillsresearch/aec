@@ -5000,6 +5000,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_eval_colours_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_eval_template_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_evaluate_on_H_general": [
    "propext",
    "sorryAx",
@@ -5737,6 +5749,12 @@
   ],
   "infra_83_sample_tp_orderMap": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_sample_transfer_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7133,7 +7151,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T05:01:34Z",
+ "generated": "2026-12-09T05:10:50Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8115,6 +8133,8 @@
   "infra_83_eligible_list_data": "theorem",
   "infra_83_embed_of_lists": "theorem",
   "infra_83_embed_of_tower": "theorem",
+  "infra_83_eval_colours_general": "theorem",
+  "infra_83_eval_template_general": "theorem",
   "infra_83_evaluate_on_H_general": "theorem",
   "infra_83_exists_gap": "theorem",
   "infra_83_expansion_transport": "theorem",
@@ -8266,6 +8286,7 @@
   "infra_83_sample_pair_square": "theorem",
   "infra_83_sample_toA": "theorem",
   "infra_83_sample_tp_orderMap": "theorem",
+  "infra_83_sample_transfer_general": "theorem",
   "infra_83_samples_core": "theorem",
   "infra_83_samples_high_general": "theorem",
   "infra_83_samples_language_general": "theorem",
