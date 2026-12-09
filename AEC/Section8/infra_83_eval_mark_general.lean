@@ -83,12 +83,13 @@ theorem Es_kap (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI :
 
 variable {fs : W.template.FiniteSupport} (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))
 
-/-- The order maps of the charts on supports (`OCol83.colMap_iota`), read on `F`. -/
-theorem chMap_chι {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
+/-- The order maps of the charts on supports (`OCol83.colMap_iota`), read on `F` (any chart kind
+`t`). -/
+theorem chMap_chι {t : Fin 3} {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (f : I ↪o J) (u : OCol83.Idx I) (v : S.Vertex) ρ :
-    (W.template.onOrder (chMap Hc 1 f)).onVertex v ((W.template.onOrder (chι Hc 1 I u)).onVertex v ρ) =
-      (W.template.onOrder (chι Hc 1 J (imageIndex f u))).onVertex v
-        ((W.template.onOrder (hG Hc 1 (indexCast f u))).onVertex v ρ) := by
+    (W.template.onOrder (chMap Hc t f)).onVertex v ((W.template.onOrder (chι Hc t I u)).onVertex v ρ) =
+      (W.template.onOrder (chι Hc t J (imageIndex f u))).onVertex v
+        ((W.template.onOrder (hG Hc t (indexCast f u))).onVertex v ρ) := by
   rw [← W.template.onOrder_comp, ← W.template.onOrder_comp]
   rfl
 
