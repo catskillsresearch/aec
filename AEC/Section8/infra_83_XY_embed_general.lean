@@ -62,21 +62,23 @@ def RZLk (k : ℕ) (v : S.Vertex) (ρ' : ((W.template.present (G Hc 1 k)).obj v)
 finite tuples of terms and therefore hold in actual homogeneous samples"): in the expanded witness
 sample of level `k`, `ι_k` and `λ_k` are the factorizations of `X → Y` and `Y → L` through the
 charts. -/
-theorem level_emb (k : ℕ) :
-    (∃ θ : ∀ v, ((W.template.present (G Hc 0 k)).obj v).carrier ↪[K.τ]
-        ((W.template.present (G Hc 1 k)).obj v).carrier,
-      (∀ v, K.Strong (θ v)) ∧ (∀ v ρ, RJZk Hc k v ρ (θ v ρ)) ∧
-      (∀ v ρ ρ', RJZk Hc k v ρ ρ' → θ v ρ = ρ') ∧
-      ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
-        θ j ((W.template.present (G Hc 0 k)).edge h ρ) =
-          (W.template.present (G Hc 1 k)).edge h (θ i ρ)) ∧
-    (∃ θ : ∀ v, ((W.template.present (G Hc 1 k)).obj v).carrier ↪[K.τ]
-        ((W.template.present (GLk Hc k)).obj v).carrier,
-      (∀ v, K.Strong (θ v)) ∧ (∀ v ρ, RZLk Hc k v ρ (θ v ρ)) ∧
-      (∀ v ρ σ, RZLk Hc k v ρ σ → θ v ρ = σ) ∧
-      ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
-        θ j ((W.template.present (G Hc 1 k)).edge h ρ) =
-          (W.template.present (GLk Hc k)).edge h (θ i ρ)) := by
+theorem level_emb2 (k : ℕ) :
+    ∃ (θ0 : ∀ v, ((W.template.present (G Hc 0 k)).obj v).carrier ↪[K.τ]
+        ((W.template.present (G Hc 1 k)).obj v).carrier)
+      (θ1 : ∀ v, ((W.template.present (G Hc 1 k)).obj v).carrier ↪[K.τ]
+        ((W.template.present (GLk Hc k)).obj v).carrier),
+      ((∀ v, K.Strong (θ0 v)) ∧ (∀ v ρ, RJZk Hc k v ρ (θ0 v ρ)) ∧
+        (∀ v ρ ρ', RJZk Hc k v ρ ρ' → θ0 v ρ = ρ') ∧
+        ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+          θ0 j ((W.template.present (G Hc 0 k)).edge h ρ) =
+            (W.template.present (G Hc 1 k)).edge h (θ0 i ρ)) ∧
+      ((∀ v, K.Strong (θ1 v)) ∧ (∀ v ρ, RZLk Hc k v ρ (θ1 v ρ)) ∧
+        (∀ v ρ σ, RZLk Hc k v ρ σ → θ1 v ρ = σ) ∧
+        ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+          θ1 j ((W.template.present (G Hc 1 k)).edge h ρ) =
+            (W.template.present (GLk Hc k)).edge h (θ1 i ρ)) ∧
+      ∀ v ρ, θ1 v (θ0 v ρ) =
+        (W.template.onOrder (sumLexEmbedLeftIncl (G Hc 0 k) (G Hc 2 k))).onVertex v ρ := by
   classical
   obtain ⟨μ, -, Sm, occ, hocc, -, -, -, -, -, -, ⟨cJ, cZ, cL, iJ, iZ, iL, hLJ, c0, c1, c2, l0, l1, l2,
     ev0, ev1, -, -, rZ, rL⟩, -⟩ := SL.expands _ (wit Hc k).mem
@@ -288,14 +290,42 @@ theorem level_emb (k : ℕ) :
      rwa [show θ ρ = σ from ψL.injective ((hθ ρ).trans (hchar ρ σ h).symm)]
   choose θ0 hθ0 using fun v => (perv v).1
   choose θ1 hθ1 using fun v => (perv v).2
-  refine ⟨⟨θ0, fun v => (hθ0 v).1, fun v => (hθ0 v).2.1, fun v => (hθ0 v).2.2.1, ?_⟩,
-    ⟨θ1, fun v => (hθ1 v).1, fun v => (hθ1 v).2.1, fun v => (hθ1 v).2.2.1, ?_⟩⟩
+  refine ⟨θ0, θ1, ⟨fun v => (hθ0 v).1, fun v => (hθ0 v).2.1, fun v => (hθ0 v).2.2.1, ?_⟩,
+    ⟨fun v => (hθ1 v).1, fun v => (hθ1 v).2.1, fun v => (hθ1 v).2.2.1, ?_⟩, ?_⟩
+  rotate_left 2
+  · intro v ρ
+    apply (ψLv v).injective
+    rw [(hθ1 v).2.2.2]
+    show Sm.toL.onVertex v (ψv v (θ0 v ρ)) = _
+    rw [(hθ0 v).2.2.2]
+    show Sm.toL.onVertex v (Sm.M.incl.onVertex v (Sm.eJ v ((F.onOrder e0).onVertex v ρ))) =
+      Sm.eL v ((F.onOrder e02).onVertex v _)
+    rw [Sm.overX, ← F.onOrder_comp, ← F.onOrder_comp]
+    rfl
   · intro i j h ρ
     apply (ψv j).injective
     rw [(hθ0 j).2.2.2, eφ, eψ, (hθ0 i).2.2.2]
   · intro i j h ρ
     apply (ψLv j).injective
     rw [(hθ1 j).2.2.2, eφL, eψL, (hθ1 i).2.2.2]
+
+theorem level_emb (k : ℕ) :
+    (∃ θ : ∀ v, ((W.template.present (G Hc 0 k)).obj v).carrier ↪[K.τ]
+        ((W.template.present (G Hc 1 k)).obj v).carrier,
+      (∀ v, K.Strong (θ v)) ∧ (∀ v ρ, RJZk Hc k v ρ (θ v ρ)) ∧
+      (∀ v ρ ρ', RJZk Hc k v ρ ρ' → θ v ρ = ρ') ∧
+      ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+        θ j ((W.template.present (G Hc 0 k)).edge h ρ) =
+          (W.template.present (G Hc 1 k)).edge h (θ i ρ)) ∧
+    (∃ θ : ∀ v, ((W.template.present (G Hc 1 k)).obj v).carrier ↪[K.τ]
+        ((W.template.present (GLk Hc k)).obj v).carrier,
+      (∀ v, K.Strong (θ v)) ∧ (∀ v ρ, RZLk Hc k v ρ (θ v ρ)) ∧
+      (∀ v ρ σ, RZLk Hc k v ρ σ → θ v ρ = σ) ∧
+      ∀ {i j : S.Vertex} (h : S.specified i j) ρ,
+        θ j ((W.template.present (G Hc 1 k)).edge h ρ) =
+          (W.template.present (GLk Hc k)).edge h (θ i ρ)) := by
+  obtain ⟨θ0, θ1, h0, h1, -⟩ := level_emb2 Hc k
+  exact ⟨⟨θ0, h0⟩, ⟨θ1, h1⟩⟩
 
 theorem hv_hG {t : Fin 3} {k l : ℕ} (e : Fin (k + 1) ↪o Fin (l + 1)) (x : G Hc t k) :
     hv Hc (hG Hc t e x) = hm Hc e x.1 := rfl

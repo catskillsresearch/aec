@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T06:34:01Z",
+ "updated": "2026-12-09T06:37:08Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 50,
- "doneCount": 1612,
+ "sorryCount": 49,
+ "doneCount": 1614,
  "counts": {
-  "open": 40,
-  "blocked": 30,
+  "open": 39,
+  "blocked": 29,
   "provisional": 107,
-  "done": 1612,
+  "done": 1614,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 40,
-  "blocked": 30,
+  "open": 39,
+  "blocked": 29,
   "provisional": 75,
-  "done": 1446,
+  "done": 1448,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_XY_natural_general",
+   "id": "infra_83_XY_lam_general",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_XY_transport_general",
+   "from": "blocked",
    "to": "done"
   }
  ],
@@ -37115,7 +37120,7 @@
    "label": "Lemma 8.3 (scheme): X_H → Y_H → L_H is F(inl)",
    "section": 8,
    "file": "AEC/Section8/infra_83_XY_lam_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3364-3368 'componentwise strong over X_H → L_H'",
    "path": "main",
@@ -37126,11 +37131,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_83_XY_embed_general",
+    "infra_83_XY_natural_general"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -37201,7 +37208,7 @@
    "label": "Lemma 8.3 (scheme): inclusions F(J_I) → F(Z_I) → F(J_I + W_I)",
    "section": 8,
    "file": "AEC/Section8/infra_83_XY_transport_general.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3364-3368 'X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H)'",
    "path": "main",
@@ -37218,12 +37225,9 @@
     "infra_83_XY_natural_general",
     "infra_83_XY_strong_general"
    ],
-   "blockers": [
-    "infra_83_XY_lam_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -37865,7 +37869,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_ba_match_general",
@@ -37892,7 +37896,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_bounded_arity_isolation_general",
@@ -39370,7 +39374,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 1,
    "idk": false
   },
   {
@@ -39425,7 +39429,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 1,
    "idk": false
   },
   {
@@ -39453,7 +39457,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 1,
    "idk": false
   },
   {
@@ -39481,7 +39485,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 1,
    "idk": false
   },
   {
@@ -39509,7 +39513,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 1,
    "idk": false
   },
   {
@@ -39537,7 +39541,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 1,
    "idk": false
   },
   {
@@ -39570,7 +39574,6 @@
     "infra_83_eval_wit_general"
    ],
    "blockers": [
-    "infra_83_XY_transport_general",
     "infra_83_eval_chartlink_general",
     "infra_83_eval_dd_general",
     "infra_83_eval_mark_general",
@@ -39586,7 +39589,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 3,
+   "column": 2,
    "idk": false
   },
   {
@@ -39614,7 +39617,7 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2,
+   "column": 1,
    "idk": false
   },
   {
@@ -46827,7 +46830,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_83_values_realize_down",
@@ -47363,7 +47366,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -49134,7 +49137,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49985,7 +49988,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -50025,7 +50028,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -50335,7 +50338,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -50901,7 +50904,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -68527,6 +68530,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_XY_embed_general",
+   "to": "infra_83_XY_lam_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_XY_natural_general",
+   "to": "infra_83_XY_lam_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68669,7 +68682,13 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_XY_lam_general",
+  "infra_83_eval_chartlink_general",
+  "infra_83_eval_dd_general",
+  "infra_83_eval_mark_general",
+  "infra_83_eval_occ_general",
+  "infra_83_eval_ret_general",
+  "infra_83_eval_supp_general",
+  "infra_83_eval_wit_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

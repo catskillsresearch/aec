@@ -4542,3 +4542,6 @@ English 3368-3369: "They also prove this for maps induced by order embeddings of
 - Edges: the finite-level factorizations commute with the specified maps (`level_emb` now returns them for all vertices at once, with edge compatibility from the system arrows `incl`, `toL`, `F(e_t)` and the identifications); hence `RJZk_edge`/`RZLk_edge`, and the glued maps commute with edges.
 - Order maps: `F(chMap f) ∘ F(ι_u) = F(ι_{f(u)}) ∘ F(hG (indexCast f u))` (`colMap_iota`), with `RJZk_map`.
 - REPAIR OF STUB DECOMPOSITION in `Sample83G`: new fields `eJ_edge`, `eZ_edge`, `eL_edge`: the identifications X ≃ F(J), Y ≃ F(Z), L ≃ F(J + W) are isomorphisms of systems (3341 "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)"; 3343 "L = F(J + W)"). `infra_83_samples_high_general` proves them from `NaturalPresentation.e_edge` and the system arrows of Lemma 8.2 / `infra_615s_level_iso`.
+
+### infra_83_XY_lam_general proved (Dec 9); infra_83_XY_transport_general now sorry-free
+English 3364-3368: "L_H = F(J_H + W_H) ... X_H → Y_H → L_H componentwise strong over X_H → L_H." At each finite level `λ_k ∘ ι_k = F(inl)` (`level_emb2`): in the witness sample `toL ∘ incl ∘ eJ = eL ∘ F(inl)` (`Sample83G.overX`) and `e02 ∘ inl = inl ∘ e0`; the glued maps follow from `relJZ_to`/`relZL_of`. No new decisions.
