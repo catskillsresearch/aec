@@ -94,36 +94,38 @@ theorem infra_75s_sat_pull {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   exact ⟨w, W.diagram_trans _ _ _ _ _ _ hPush hzsEq⟩
 
 
-/-- **Recursion step (Prop 7.5 proof, aec.tex 2900).** At closed levels, if `Y` is
-all-dominated over `X + b` and the image `d` of a bounded list `c` in a level-`μ` extension `N`
-has the correct full type over `X` jointly with `b ↦ b'`, then `d` extends to an image `d'` of
-any larger bounded list `c'`, again with the correct full type. -/
-theorem infra_75s_es_step {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+/-- **Recursion step, isolation form (Prop 7.5 proof, aec.tex 2900; reused by Lemma 8.3,
+aec.tex 3391 "At each step the whole new list, the preceding list, and b satisfy the isolation
+conclusion already proved. The constructive primeness argument of Proposition 7.5 realizes the new
+list over the previous assignment and X_H").** Only the relative isolation of `tp(b, c'/X)` for the
+new list is used: if the image `d` of a bounded list `c` in a level-`μ` extension `N` has the
+correct full type over `X` jointly with `b ↦ b'`, then `d` extends to an image `d'` of `c'` with
+the correct full type.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the body of `infra_75s_es_step` with its
+all-domination hypothesis weakened to isolation of the new list, so that Lemma 8.3 shares it. -/
+theorem infra_75s_es_step_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ T, EligibleSubclass T5 T ∧
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
-        (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-        (hf : W.permitted (X := X) (Y := Y) f) {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem hμ Y)), #bIdx < μ →
-        AllDominated f hf bIdx b →
-        ∀ (N : W.Object μ hμ)
-          (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N))
-          (hg : W.permitted (X := X) (Y := N) g)
-          (b' : bIdx → Occurrence K S (W.asSystem hμ N)) {α β : Type u}
-          (c : α → Occurrence K S (W.asSystem hμ Y)) (c' : β → Occurrence K S (W.asSystem hμ Y))
-          (e : α → β), (∀ i, c' (e i) = c i) → #β < μ →
-          ∀ d : α → Occurrence K S (W.asSystem hμ N),
-          SameGaloisType (asTuple f hf (seqJoint b c))
-            (⟨μ, hμ, N, g, hg, bIdx ⊕ α, seqJoint b' d⟩ : TupleOver K S W hμ X)
-            (Equiv.refl _) (Equiv.refl _) →
-          ∃ d' : β → Occurrence K S (W.asSystem hμ N), (∀ i, d' (e i) = d i) ∧
-            SameGaloisType (asTuple f hf (seqJoint b c'))
-              (⟨μ, hμ, N, g, hg, bIdx ⊕ β, seqJoint b' d'⟩ : TupleOver K S W hμ X)
-              (Equiv.refl _) (Equiv.refl _) := by
+    {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+    (hf : W.permitted (X := X) (Y := Y) f) {bIdx : Type u}
+    (b : bIdx → Occurrence K S (W.asSystem hμ Y)) (hb : #bIdx < μ)
+    (N : W.Object μ hμ)
+    (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N))
+    (hg : W.permitted (X := X) (Y := N) g)
+    (b' : bIdx → Occurrence K S (W.asSystem hμ N)) {α β : Type u}
+    (c : α → Occurrence K S (W.asSystem hμ Y)) (c' : β → Occurrence K S (W.asSystem hμ Y))
+    (e : α → β) (hce : ∀ i, c' (e i) = c i) (hβ : #β < μ)
+    (hIsoNew : IsRelativelyIsolated (uIdx := bIdx) (cIdx := β)
+      (asTuple f hf (seqJoint b c')) (Equiv.refl _))
+    (d : α → Occurrence K S (W.asSystem hμ N))
+    (hGal : SameGaloisType (asTuple f hf (seqJoint b c))
+      (⟨μ, hμ, N, g, hg, bIdx ⊕ α, seqJoint b' d⟩ : TupleOver K S W hμ X)
+      (Equiv.refl _) (Equiv.refl _)) :
+    ∃ d' : β → Occurrence K S (W.asSystem hμ N), (∀ i, d' (e i) = d i) ∧
+      SameGaloisType (asTuple f hf (seqJoint b c'))
+        (⟨μ, hμ, N, g, hg, bIdx ⊕ β, seqJoint b' d'⟩ : TupleOver K S W hμ X)
+        (Equiv.refl _) (Equiv.refl _) := by
   classical
-  refine ⟨T5, ⟨subset_rfl, hT5.2.1, hT5.2.2⟩, ?_⟩
-  intro μ _ hμ X Y f hf bIdx b hb hAll N g hg b' α β c c' e hce hβ d hGal
   have hinf : ℵ₀ ≤ μ := W.eligible_infinite μ hμ
   -- the bounded part of the old list: the entries of `c'` already matched (`e` need not be
   -- injective, and its domain need not be bounded)
@@ -142,7 +144,7 @@ theorem infra_75s_es_step {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     rw [hii] at h1
     exact infra_75s_occ_inj f2 (h1.symm.trans h2)
   -- Relative isolation of `tp(b, c'/X)` (Definition 7.4): an isolating fragment `Z ⊆ X`
-  obtain ⟨ι, Z, hι, hiso⟩ := hAll β c' hβ
+  obtain ⟨ι, Z, hι, hiso⟩ := hIsoNew
   -- the old image and the source list have the same diagram over `Z`
   let t1 : TupleOver K S W hμ X := asTuple f hf (seqJoint b (fun j : α0 => c' j.1))
   let t2 : TupleOver K S W hμ X := ⟨μ, hμ, N, g, hg, bIdx ⊕ α0, seqJoint b' (fun j => d (sec j))⟩
@@ -194,5 +196,90 @@ theorem infra_75s_es_step {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     exact infra_75s_dEq_sub hwY π hπ (by rintro ((i | j) | z) <;> rfl)
       (by rintro ((i | j) | z) <;> rfl)
 
+
+/-- **Recursion step (Prop 7.5 proof, aec.tex 2900).** At closed levels, if `Y` is
+all-dominated over `X + b` and the image `d` of a bounded list `c` in a level-`μ` extension `N`
+has the correct full type over `X` jointly with `b ↦ b'`, then `d` extends to an image `d'` of
+any larger bounded list `c'`, again with the correct full type. -/
+theorem infra_75s_es_step {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
+        (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+        (hf : W.permitted (X := X) (Y := Y) f) {bIdx : Type u}
+        (b : bIdx → Occurrence K S (W.asSystem hμ Y)), #bIdx < μ →
+        AllDominated f hf bIdx b →
+        ∀ (N : W.Object μ hμ)
+          (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N))
+          (hg : W.permitted (X := X) (Y := N) g)
+          (b' : bIdx → Occurrence K S (W.asSystem hμ N)) {α β : Type u}
+          (c : α → Occurrence K S (W.asSystem hμ Y)) (c' : β → Occurrence K S (W.asSystem hμ Y))
+          (e : α → β), (∀ i, c' (e i) = c i) → #β < μ →
+          ∀ d : α → Occurrence K S (W.asSystem hμ N),
+          SameGaloisType (asTuple f hf (seqJoint b c))
+            (⟨μ, hμ, N, g, hg, bIdx ⊕ α, seqJoint b' d⟩ : TupleOver K S W hμ X)
+            (Equiv.refl _) (Equiv.refl _) →
+          ∃ d' : β → Occurrence K S (W.asSystem hμ N), (∀ i, d' (e i) = d i) ∧
+            SameGaloisType (asTuple f hf (seqJoint b c'))
+              (⟨μ, hμ, N, g, hg, bIdx ⊕ β, seqJoint b' d'⟩ : TupleOver K S W hμ X)
+              (Equiv.refl _) (Equiv.refl _) := by
+  refine ⟨T5, ⟨subset_rfl, hT5.2.1, hT5.2.2⟩, ?_⟩
+  intro μ _ hμ X Y f hf bIdx b hb hAll N g hg b' α β c c' e hce hβ d hGal
+  exact infra_75s_es_step_iso W hW hμ X Y f hf b hb N g hg b' c c' e hce hβ (hAll β c' hβ) d hGal
+
+
+/-- **The recursion along nested lists (Prop 7.5 proof, aec.tex 2900: "Suppose the image of c_n
+has already been chosen with the correct full type over X. ... Saturation in N extends this bounded
+match ... Relative isolation makes its full type over X correct"; reused by Lemma 8.3, aec.tex
+3391).** Along nested bounded lists `c n`, each with `tp(b, c n/X)` isolated relative to `b`, a
+realization `b'` of `tp(b/X)` in `N` extends to nested images `d n` with the correct full types.
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the recursion of `infra_75s_embed_same`,
+stated once for both Proposition 7.5 and Lemma 8.3. -/
+theorem infra_75s_es_recursion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X Y N : W.Object μ hμ)
+    (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)) (hf : W.permitted (X := X) (Y := Y) f)
+    (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N)) (hg : W.permitted (X := X) (Y := N) g)
+    {bIdx : Type u} (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+    (b' : bIdx → Occurrence K S (W.asSystem hμ N)) (hb : #bIdx < μ)
+    {α : ℕ → Type u} (c : ∀ n, α n → Occurrence K S (W.asSystem hμ Y)) (e : ∀ n, α n → α (n + 1))
+    (hcard : ∀ n, #(α n) < μ) (hce : ∀ n i, c (n + 1) (e n i) = c n i)
+    (hisoN : ∀ n, IsRelativelyIsolated (uIdx := bIdx) (cIdx := α n)
+      (asTuple f hf (seqJoint b (c n))) (Equiv.refl _))
+    (hGal : SameGaloisType (asTuple f hf b)
+      (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : TupleOver K S W hμ X) (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+    ∃ d : ∀ n, α n → Occurrence K S (W.asSystem hμ N), (∀ n i, d (n + 1) (e n i) = d n i) ∧
+      ∀ n, SameGaloisType (asTuple f hf (seqJoint b (c n)))
+        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : TupleOver K S W hμ X)
+        (Equiv.refl _) (Equiv.refl _) := by
+  classical
+  let Stage : ℕ → Type u := fun n => {d : α n → Occurrence K S (W.asSystem hμ N) //
+      SameGaloisType (asTuple f hf (seqJoint b (c n)))
+        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' d⟩ : TupleOver K S W hμ X)
+        (Equiv.refl _) (Equiv.refl _)}
+  -- Stage 0: "the correct full type over X" of the empty list is tp(b/X) = tp(b'/X).
+  have h0 : SameGaloisType
+      (asTuple f hf (seqJoint b (PEmpty.elim : PEmpty.{u+1} → Occurrence K S (W.asSystem hμ Y))))
+      (⟨μ, hμ, N, g, hg, bIdx ⊕ PEmpty.{u+1},
+        seqJoint b' (PEmpty.elim : PEmpty.{u+1} → Occurrence K S (W.asSystem hμ N))⟩ :
+          TupleOver K S W hμ X) (Equiv.refl _) (Equiv.refl _) := by
+    rcases hGal with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, ?_⟩
+    rintro (i | i)
+    · exact hv i
+    · exact i.elim
+  have d0ex := infra_75s_es_step_iso W hW hμ X Y f hf b hb N g hg b'
+    (PEmpty.elim : PEmpty.{u+1} → Occurrence K S (W.asSystem hμ Y)) (c 0)
+    (PEmpty.elim : PEmpty.{u+1} → α 0) (fun i => i.elim) (hcard 0) (hisoN 0) PEmpty.elim h0
+  let D0 : Stage 0 := ⟨Classical.choose d0ex, (Classical.choose_spec d0ex).2⟩
+  have stepEx := fun n (s : Stage n) =>
+    infra_75s_es_step_iso W hW hμ X Y f hf b hb N g hg b' (c n) (c (n + 1)) (e n) (hce n)
+      (hcard (n + 1)) (hisoN (n + 1)) s.1 s.2
+  let step : ∀ n, Stage n → Stage (n + 1) := fun n s =>
+    ⟨Classical.choose (stepEx n s), (Classical.choose_spec (stepEx n s)).2⟩
+  let D : ∀ n, Stage n := fun n => Nat.rec (motive := Stage) D0 step n
+  exact ⟨fun n => (D n).1, fun n i => (Classical.choose_spec (stepEx n (D n))).1 i,
+    fun n => (D n).2⟩
 end
 end AEC

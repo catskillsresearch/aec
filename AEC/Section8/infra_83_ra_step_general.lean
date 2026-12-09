@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.RemoveArity83
+public import AEC.Section7.infra_75s_es_step
 
 
 /-!
@@ -46,8 +47,8 @@ theorem infra_83_ra_step_general {K : AbstractElementaryClass.{u}} {S : SystemSh
     ∃ d : ∀ n, α n → Occurrence K S (W.asSystem hμ N), (∀ n i, d (n + 1) (e n i) = d n i) ∧
       ∀ n, SameGaloisType (asTuple f hf (seqJoint b (c n)))
         (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : TupleOver K S W hμ X)
-        (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+        (Equiv.refl _) (Equiv.refl _) :=
+  infra_75s_es_recursion W hW hμ X Y N f hf g hg b b' hb c e hcard hce hisoN hGal
 
 end
 end AEC
