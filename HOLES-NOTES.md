@@ -5369,3 +5369,11 @@ Read-only check of `layU`. `Infra84Built.UH` is a `W.Object F.M.μ F.M.hμ`, and
 
 ### infra_freeLift_push_tgt proved (Dec 9)
 The witness `(g, refl)` shows `q.restrict f` and the pushed tuple, read back over `A`, have the same Galois type. The inclusion is `f ≫ q.incl ≫ g` by `Language.Embedding.comp_assoc`. `infra_79s_trans_at` at `q.ν`, using `hap`, attaches the free lift's witness `p ~ q.restrict f`. Each majority list is pushed by `diagram_preserved`; the joint `p.idx ⊕ ι` is shorter than both levels because `#p.idx` and `I.τ` are. Axioms `propext`, `Classical.choice`, `Quot.sound`.
+
+### Handoff (Dec 9, after 99141678)
+- `ac0ce559`: `infra_freeLift_push_tgt` takes `General.AmalgamationAt` at `q.ν`. `layU` is same-level at `M.μ = ν`. `infra_84_joint_U_marg` already has that hypothesis.
+- `99141678`: `infra_freeLift_push_tgt` proved. Axioms the standard three.
+- `infra_84_joint_U_marg` is open. The push keeps the base, and the marginal's target is over `A_{H'}` while the mark is over `A`; `hglue` identifies the two inclusions.
+- `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`. The strip steps (s1)–(s4) were not started.
+- Sorry count 49. Done 1647.
+- Next leaf: `infra_84_joint_U_marg` (column 1, Section 8). aec.tex 3412: "the marginal of b over A_{H'} is the prescribed free extension." `infra_85_core` was not started.
