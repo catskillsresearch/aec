@@ -1,12 +1,13 @@
 module
 
 public import AEC.Section8.Lemma83StepsSupport
+public import AEC.Section8.Lemma83GeneralBundle
+public import AEC.Section8.TiedAlongGeneral
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
 - source: AEC/Section8/text.md:42
 - step: There is a fixed set-sized finitary term template $ F^{b} $ such that, on a further class of sufficiently closed eligible levels, its values on well-orders are objects of $ C^{b}. $
-- excerpt: There is a fixed set-sized finitary term template $ F^{b} $ such that, on a further class of sufficiently closed eligible levels, its values on well-orders are objects of $ C^{b}. $ Order embeddings give the componentwise arrows of Definition 8.1, also between such levels. Every marked pair at a level is isomorphic to a value of this template of that size.
 -/
 
 @[expose] public section
@@ -20,15 +21,42 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- Lemma 8.3, first sentence (aec.tex 3339): "There is a fixed set-sized finitary term template F^b
+such that, on a further class of sufficiently closed eligible levels, its values on well-orders are
+objects of C^b."
+REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): the stub took an arbitrary template
+`F` and only asked for some marked pair of size `#I` at each level, which says nothing about `F`
+(it follows from Lemma 8.2's existence clause), while `infra_83_from_values` received an arbitrary
+`val` and so had to prove all of Lemma 8.3. The template is now constructed here, and the
+conclusion is `Lemma83Values`: the values are marked pairs presented by `F^b`, with the order arrows
+carrying the mark. The class lies inside a given eligible subclass `R` ("on a further class of
+sufficiently closed eligible levels"), so that `infra_83_from_values` can intersect with Lemma 8.2's
+class. Lemma 8.2 is used through the proof ("Proposition 6.15 ... puts Y over X into", 3351ff), so
+`[CategoricalUnbounded K]`, `hTA` (Definition 8.1, 3303) and `hord`, `hElig` (aec.tex 3301
+"Throughout this Section, C is a working scheme whose arrows are precisely the componentwise strong
+embeddings preserving its specified maps and distinguished data"; "An unbounded output class is
+asserted under the eligible-subclass hypothesis of Convention 5.3") are taken, as in `lemma_8_2`.
+Port plan: the single-model proof `infra_83_lemma_8_3_full_single_closed` (`Lemma83ListStages`:
+`infra_83_pair_template_clauses_small`, `infra_83_bounded_list_match`; Stage 1-3 data in
+`Lemma83Stages12`, `Lemma83Stage3F/L/X`; isolation in `Lemma83Isolation`). -/
 theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
-    (F : TermTemplate K S.doubled) :
-    ∃ T, ∃ hT : Tail W.eligible T,
+    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hiso : P.CommutesWithIso)
+    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible)
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    ∃ F : TermTemplate K S.doubled, ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ R ∧
       ∃ val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
           #I ∈ T → MarkedPair K S W P,
-        ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
-          (val I hI).μ = #I := by
+      ∃ eX : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+          (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inl v)).carrier ≃[K.τ]
+            ((W.asSystem (val I hI).hμ (val I hI).X).obj v).carrier,
+      ∃ eY : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+          (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inr v)).carrier ≃[K.τ]
+            ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier,
+        Lemma83Values W P F T val eX eY := by
   sorry
 
 end

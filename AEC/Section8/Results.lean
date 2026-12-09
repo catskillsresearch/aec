@@ -95,27 +95,32 @@ theorem lemma_8_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 English proof-step tips. Calls each leaf; remaining hole is packaging into
 `Lemma83Conclusion`. Path A `infra_83_lemma_8_3_full_single` is a board predecessor. -/
 theorem infra_83_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma83Conclusion W P := by
   have := infra_83_samples_language_general W P hpack harr hiso
   have := infra_83_homogeneous_hulls_general W P hpack harr hiso
-  have := infra_83_evaluate_on_H_general W P hpack harr hiso
+  have := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig W.eligible hElig
   have := infra_83_bounded_arity_isolation_general W P hpack harr hiso
   have := infra_83_remove_arity_general W P hpack harr hiso
   have := infra_83_preclosure_general W P hpack harr hiso
-  exact infra_83_remaining W P hpack harr hiso
+  exact infra_83_remaining W P hpack harr hiso hTA hord hElig
 /-- **Lemma 8.3** (The marked-pair template; restated cycle 101 to the English, see
 `Lemma83Conclusion`). English: "There is a fixed set-sized finitary term template F^b such that,
 on a further class of sufficiently closed eligible levels, its values on well-orders are objects of
 C^b. Order embeddings give the componentwise arrows of Definition 8.1, also between such levels.
 Every marked pair at a level is isomorphic to a value of this template of that size."
-Hypotheses: the Section 8 conventions. Glue over `infra_83_assemble` (no sorry on the paper goal). -/
+Hypotheses: the Section 8 conventions, with Lemma 8.2's standing hypotheses (`[CategoricalUnbounded K]`, `hTA`, `hord`, `hElig`; REPAIR OF STUB DECOMPOSITION Dec 8 night, as for `lemma_8_2`: aec.tex 3301, 3303). Glue over `infra_83_assemble` (no sorry on the paper goal). -/
 theorem lemma_8_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
-    (_hiso : P.CommutesWithIso) : Lemma83Conclusion W P :=
-  infra_83_assemble W P _hpack _harr _hiso
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible) :
+    Lemma83Conclusion W P :=
+  infra_83_assemble W P hpack harr hiso hTA hord hElig
+
 /-- English (Lemma 8.4): assemble testing-beside-isolated-pair from English-step tips. -/
 theorem infra_84_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)

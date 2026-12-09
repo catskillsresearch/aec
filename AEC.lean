@@ -483,3 +483,6 @@ public import AEC.Section7.infra_73s_br_place
 public import AEC.Section7.infra_73s_br_moved
 public import AEC.Section8.infra_82_reflect_large_swap
 public import AEC.Section8.infra_82_reflect_small_type
+public import AEC.Section8.Lemma83GeneralBundle
+public import AEC.Section8.infra_83_order_arrows
+public import AEC.Section8.infra_83_value_iso

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T03:28:00Z\
-**`sorry` tokens in `AEC/`:** 41 · 32 open · 27 blocked · 0 idk · 1598 done + 105 provisional · 1762 nodes.
+**Updated:** 2026-12-09T03:37:40Z\
+**`sorry` tokens in `AEC/`:** 42 · 32 open · 27 blocked · 0 idk · 1598 done + 105 provisional · 1762 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,18 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_82_assemble` | provisional | done |
-| `infra_82_orbit_same_level_above` | provisional | done |
-| `infra_82_orbit_same_level_general` | provisional | done |
-| `infra_82_orbit_same_level_image` | provisional | done |
-| `infra_82_orbit_same_level_image_pos` | provisional | done |
-| `infra_82_orbit_same_level_image_test` | open | done |
-| `infra_82_orbit_same_level_image_vertex` | provisional | done |
-| `infra_82_remaining` | provisional | done |
-| `infra_86_from_lemma_8_2` | provisional | done |
-| `lemma_8_2` | provisional | done |
+_None._
 
 ## Open now
 
