@@ -4974,3 +4974,12 @@ The index is a second gap. `infra_82_sgt_uncommon_general` would send a composit
 - `infra_83_ba_mark_join_general` stopped as above. Sorry left in place.
 - Sorry count 40. Done 1608.
 - Next leaf: `infra_83_ba_mark_join_general` (column 1). aec.tex 3379: "The host-order embedding identifies u with u_* and embeds X_H into X. The mixed stationary prescription first shows that the mark in Y_H realizes p_{X_H}." The missing step is Galois transitivity at the sample level (`General.AmalgamationAt W E.Sm.M.hμ`) together with exporting `σ = e.trans (M.realEq.trans (P.arity M)).symm` from `infra_83_bm_mark_general`.
+
+### infra_83_ba_mark_join_general proved (Dec 9)
+REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2643: "At sufficiently closed levels, C has amalgamation." aec.tex 3339: "on a further class of sufficiently closed eligible levels." `infra_83_values_general` replaces its input class by the subclass from `infra_79s_amalgam_subclass` and passes `hamR` through `infra_83_bounded_arity_isolation_general` and `infra_83_ba_mark_general`. Lemma 8.3's statement does not take `R`, and nothing in Section 9+ calls these theorems. The join's conclusion is `∃ realEq`, built as `σ.trans ((M.realEq.trans (P.arity M)).trans (P.arity X_H).symm)`. `infra_79s_trans_at` composes the three identifications at `E.Sm.M.μ`, using `#I ≤ E.Sm.M.μ` from `vertex_card` and injectivity of `toA`. The index equality is `Equiv.symm_trans`, `Equiv.symm_symm`, and `Equiv.trans_assoc`. With no vertices the value clause is vacuous and the witness is the empty-diagram isomorphism of Definition 5.2. Axioms `propext`, `Classical.choice`, `Quot.sound`. The same three axioms for `infra_83_ba_mark_general`, `infra_83_bounded_arity_isolation_general`, and `lemma_8_3`.
+
+### Handoff (Dec 9, after 2a617b7d)
+- `abb8d74b`: amalgamation at sample levels; the join index is `∃ realEq` from the located `σ`. Callers updated. Sorry left in the join.
+- `2a617b7d`: `infra_83_ba_mark_join_general` proved. Axioms the standard three. `lemma_8_3` and the bounded-arity chain are done.
+- Sorry count 39. Done 1617.
+- Next leaf: `infra_10_7_st_chain` (column 1). aec.tex 4082: "Take a strong section N ≤_K B of size λ₀ containing M₀, Z, and all the copies. Their finite sublists have product type over M₀. The independent-list and finite-domination conclusions of Theorem 7.13 give a continuous witness chain (A_i: i ≤ θ) inside N, starting at M₀, in which x_i is free over A_i from M₀ and is included in A_{i+1}."
