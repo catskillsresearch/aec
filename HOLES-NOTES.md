@@ -5083,6 +5083,24 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 2643: "At sufficiently 
 ### infra_84_built_strip proved (Dec 9)
 Lemma 8.3 presents `(A, U, b)` as the value on a well-order `I` of size `ν`. `stripAppend_card` keeps `I` followed by the universal strip at size `ν`, and that order is well-founded, so the order-embedding clause of Lemma 8.3 supplies the marked arrow `F^b(H) → F^b(H')`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
+### infra_84_built_embed left sorry (Dec 9)
+The statement is: there is a tail `T` such that for every frame with both levels in `T`, every hull `V` and every object `AH` with a permitted arrow `aAH : A → AH`, there exist `emb : V → AH` and `jAH : AH → C` with `A → V → AH = aAH` and `V → AH → C = V → C`. `Infra84Embed` embeds an extension of a presentation `G(J)` into `G(J)` with a strip, and `Infra84Cor67` embeds a level-`ν` extension into a larger object over its base. Neither supplies `V → AH` for an arbitrary `AH`. The case `AH = A` and `aAH` the identity would require `A → V` to split, which a proper hull does not. Sorry restored; the statement was already sorry.
+
+### infra_84_joint_T and infra_84_joint_Tprime left sorry (Dec 9)
+Each concludes `SameGaloisType` of `B.jointT u z` (hosted in `T` at level `μ`) with `B.jointUH u z` (hosted in `U_{H'}` at level `ν`), and the same for `T'`. `general_lemma_7_2` identifies tuples whose hosts are at one common level (`q.ν = μ` and `qB.ν = μ`). These two hosts are not at one level, and `Infra84Built` has no arrow `U_{H'} → T` along which to move the layout tuple up to `μ`. Sorry left in place.
+
+### infra_84_joint_diag left sorry (Dec 9)
+`infra_79s_diagramEq_of_sameGalois` with an empty parameter list, then `WorkingScheme.diagram_reindex` along `Equiv.sumEmpty`, produces `DiagramEq` of the reindexed concatenated lists. Identifying those lists with `.val` sticks: the sum-empty equivalence is taken at one tuple's index while `alignJoint` on the other tuple is built at the other index, and `rw` will not rewrite `(Equiv.refl).symm` across that mismatch. Sorry restored to the committed statement, which does not yet include the bounds `#ι < ν` and `#β < ν`.
+
+`infra_84_built` still calls the embedding stub, so it stays sorry. `infra_84_layout_type_general` therefore still depends on sorry lemmas. `infra_84_determine_general` and `lemma_8_4` are not sorry-free.
+
+### Handoff (Dec 9, after 83978b7e)
+- `b9237a9e`: the layout tail is an amalgamation subclass (aec.tex 2643, 3399). `infra_84_built_marg` takes `General.AmalgamationAt` at `μ`.
+- `4fda5af0`: `infra_84_built_marg` proved. Axioms the standard three.
+- `83978b7e`: `infra_84_built_strip` proved. Axioms the standard three.
+- Sorry count 44. Done 1633.
+- Next leaf: `infra_84_built_embed` (column 1, Section 8). aec.tex 3407: "The presentation-invariant universal-strip result embeds V over A into A_{H'}. Corollary 6.7 then embeds A_{H'} into C over this copy of V." The present statement quantifies over an arbitrary `A_{H'}`; the lemmas apply to the strip presentation produced with `H'`.
+
 ### Handoff (Dec 9, after e60924ef)
 - `a614f526`: split of `infra_84_layout_type_general`. The comparisons are stated on a tail where Lemma 8.3 holds (aec.tex 3399, 3407). Only the assembly states all four conjuncts.
 - `4917f87b`: `infra_84_iso_over_A` proved from `MarkedPair.dominated`. Axioms the standard three.
