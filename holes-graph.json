@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T21:25:47Z",
+ "updated": "2026-12-09T21:27:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 53,
- "doneCount": 1640,
+ "sorryCount": 52,
+ "doneCount": 1641,
  "counts": {
   "open": 33,
-  "blocked": 35,
+  "blocked": 34,
   "provisional": 104,
-  "done": 1640,
+  "done": 1641,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 33,
-  "blocked": 35,
+  "blocked": 34,
   "provisional": 73,
-  "done": 1471,
+  "done": 1472,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,12 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_72s_diagonal",
+   "id": "infra_84_tail",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_general_tail_closed_under_subclass",
    "from": "open",
    "to": "done"
   }
@@ -47160,7 +47165,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_84_built_V",
@@ -47217,7 +47222,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_built_marg",
@@ -47554,7 +47559,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_C_marg",
@@ -47582,7 +47587,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_joint_T",
@@ -47617,7 +47622,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_84_joint_Tprime",
@@ -47652,7 +47657,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_84_joint_U",
@@ -47688,7 +47693,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_U_ext",
@@ -47743,7 +47748,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_joint_diag",
@@ -47811,7 +47816,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_joint_restrict",
@@ -49230,7 +49235,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_84_strip_extension",
@@ -49503,7 +49508,7 @@
    "label": "8.4 chained tail",
    "section": 8,
    "file": "AEC/Section8/infra_84_tail.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "interpretation of aec.tex 3401 and 3420: cut D.T by the Lemma 7.2 diagonal, the strip testing tail, and Corollary 6.7",
    "path": "main",
@@ -49514,9 +49519,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_general_tail_closed_under_subclass"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_72s_diagonal",
@@ -49531,7 +49534,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_term_generation_single",
@@ -49947,7 +49950,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50795,7 +50798,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_1_above",
@@ -50835,7 +50838,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_9_1_assemble",
@@ -51145,7 +51148,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_9_2_assemble",
@@ -51711,7 +51714,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52787,7 +52790,7 @@
    "label": "general_tail_closed_under strengthened to EligibleSubclass",
    "section": 6,
    "file": "AEC/Section6/infra_general_tail_closed_under_subclass.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "REPAIR OF STUB DECOMPOSITION: aec.tex 2132 countable-sup closure of general_tail_closed_under, the closure points inside retAmalgamationTail. D.T is not that construction.",
    "path": "main",
@@ -52796,14 +52799,13 @@
    "paper": "general_tail_closed_under strengthened to EligibleSubclass",
    "sectionTitle": "Section 6",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -69995,10 +69997,12 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
+  "infra_84_joint_C_marg",
+  "infra_84_joint_U_marg",
+  "infra_84_tail",
   "infra_9_6_above",
   "infra_9_7_above",
-  "infra_9_8_above",
-  "infra_general_tail_closed_under_subclass"
+  "infra_9_8_above"
  ],
  "columnCount": 12
 }

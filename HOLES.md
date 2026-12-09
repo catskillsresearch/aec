@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T21:25:47Z\
-**`sorry` tokens in `AEC/`:** 53 · 33 open · 35 blocked · 0 idk · 1640 done + 104 provisional · 1812 nodes.
+**Updated:** 2026-12-09T21:27:17Z\
+**`sorry` tokens in `AEC/`:** 52 · 33 open · 34 blocked · 0 idk · 1641 done + 104 provisional · 1812 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_72s_diagonal` | open | done |
+| `infra_84_tail` | blocked | open |
+| `infra_general_tail_closed_under_subclass` | open | done |
 
 ## Open now
 
@@ -50,13 +51,13 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
 | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C | `AEC/Section8/infra_84_joint_C_marg.lean` |  |
 | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' | `AEC/Section8/infra_84_joint_U_marg.lean` |  |
+| `infra_84_tail` | infra | 8.4 chained tail | `AEC/Section8/infra_84_tail.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
 | `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
 | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
-| `infra_general_tail_closed_under_subclass` | infra | general_tail_closed_under strengthened to EligibleSubclass | `AEC/Section6/infra_general_tail_closed_under_subclass.lean` |  |
 
 ## Blocked (IDK)
 
@@ -516,7 +517,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_69s_exists_seq` | infra | Lemma 6.9 (scheme): long approximation sequences |  |
 | done | `infra_78_copies_persist_at_limits` | infra | Prop 7.8: copies persist over X_i at cf > lambda limits |  |
 | done | `infra_78_tied_local_character` | infra | Tied local character + base monotonicity (Prop 6.13 tied form) |  |
-| open | `infra_general_tail_closed_under_subclass` | infra | general_tail_closed_under strengthened to EligibleSubclass |  |
+| done | `infra_general_tail_closed_under_subclass` | infra | general_tail_closed_under strengthened to EligibleSubclass |  |
 | done | `lemma_6_1` | goal | Lem 6.1 |  |
 | done | `lemma_6_11` | goal | Lem 6.11 |  |
 | done | `lemma_6_14` | goal | Thm 6.14 |  |
@@ -1636,7 +1637,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_strip_iso` | infra | 8.4 strip presentation iso |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_subobject_general` | infra | 8.4 level-ν subobject |  |
-| blocked | `infra_84_tail` | infra | 8.4 chained tail | `infra_general_tail_closed_under_subclass` |
+| open | `infra_84_tail` | infra | 8.4 chained tail |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
 | done | `infra_84_thin_scheme_general` | infra | 8.4 thin witness |  |
