@@ -3,7 +3,6 @@ module
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.Lemma83GeneralXY
 public import AEC.Section8.Lemma82PointedGeneralSupport
-public import AEC.Section8.infra_83_bm_sample_dd_general
 
 /-!
 # Lemma 8.3, any scheme: matching a bounded list with an actual sample tuple (shared data)
@@ -85,21 +84,22 @@ structure ExpWit83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   `X = F(J)` and `L = F(J + W)`, read through `eJ` and `eL` and the one field `lab` (aec.tex 2103;
   aec.tex 3341 "choose a pair X = F(J)"; aec.tex 3343 "L = F(J + W)"). Not a `DD` parameter of
   `Sample83G`. For `X` the clause is the fixed terms transported along the permitted isomorphism
-  whose composite is `eJ` (see `infra_83_bm_sample_dd_general`). -/
+  whose composite is `eJ` (see `infra_83_sample_dd_host_general`). -/
   ddX : DDHostClause DD SL.ft lab Sm.M.X Sm.eJ
   ddL : DDHostClause DD SL.ft lab Sm.L Sm.eL
 
-/-- An expanded sample has unpacked witnesses (destructuring `SampleLangData83G.Expands`). -/
+/-- An expanded sample has unpacked witnesses. The fixed-data clauses come from
+`SampleLang83G.expandsDD` (the construction), with `lab = hSL.choose`. -/
 theorem ExpWit83.ofExpands {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {SL : SampleLang83G W P R} {DD : DistinguishedData W}
     (hSL : DDFixedAt DD SL.pres SL.ft)
-    {M : Type u} [SL.L.Structure M] (h : SL.toSampleLangData83G.Expands M) :
+    {M : Type u} [SL.L.Structure M] (hadm : SL.Adm M) :
     ∃ E : ExpWit83 SL.toSampleLangData83G DD M, E.lab = hSL.choose := by
-  obtain ⟨μ, hμ, Sm, occ, hocc, -, -, hJ, -, hW, -,
+  obtain ⟨μ, hμ, Sm, hBy, ddX, ddL⟩ := SL.expandsDD DD hSL M hadm
+  obtain ⟨occ, hocc, -, -, hJ, -, hW, -,
     ⟨cJ, cZ, cL, iJ, -, iL, hinl, c0, -, c2, l0, -, l2, -, -, -, -, -, r2⟩, -,
-    ⟨AR, ix, hix, hret, hisR⟩, hmC, hvtx⟩ := h
-  obtain ⟨ddX, ddL⟩ := infra_83_bm_sample_dd_general hSL Sm
+    ⟨AR, ix, hix, hret, hisR⟩, hmC, hvtx⟩ := hBy
   exact ⟨⟨μ, hμ, Sm, occ, hocc, hJ, hW, cJ, cL, iJ, iL, hinl, c0, c2, l0, l2,
     fun v y => by
       obtain ⟨t, h1, h2, h3, -, h5⟩ := r2 v y

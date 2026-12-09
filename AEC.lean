@@ -525,7 +525,7 @@ public import AEC.Section8.infra_83_bounded_arity_isolation_general
 public import AEC.Section8.infra_83_isolation_matched_general
 public import AEC.Section8.infra_83_ba_mark_general
 public import AEC.Section8.infra_83_ba_match_general
-public import AEC.Section8.infra_83_bm_sample_dd_general
+public import AEC.Section8.infra_83_sample_dd_host_general
 public import AEC.Section8.BAMatch83
 public import AEC.Section8.infra_83_eval_rep_general
 public import AEC.Section8.infra_83_bm_sample_general

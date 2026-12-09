@@ -242,10 +242,10 @@ theorem SampleLangData83G.realize_slotρ {K : AbstractElementaryClass.{u}} {S : 
 level of `R` by the symbols of `D` (the body of `SampleLang83G.expands`).
 REPAIR OF STUB DECOMPOSITION (Dec 8 night, step 1c; not of the paper): split out of
 `SampleLang83G` so that the admissible structures can be taken to be exactly the expanded samples. -/
-def SampleLangData83G.Expands {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+def SampleLangData83G.ExpandsBy {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
-    (D : SampleLangData83G W P R) (M : Type u) [D.L.Structure M] : Prop :=
-    ∃ μ ∈ R, ∃ Sm : Sample83G W P μ,
+    (D : SampleLangData83G W P R) (M : Type u) [D.L.Structure M]
+    (μ : Cardinal.{u}) (Sm : Sample83G W P μ) : Prop :=
       ∃ occ : Occurrence K S (W.asSystem Sm.M.hμ Sm.M.Y) → M, Function.Injective occ ∧
       (∀ v {n} (fn : K.τ.Functions n) (xs : Fin n → ((W.asSystem Sm.M.hμ Sm.M.Y).obj v).carrier),
         occ ⟨v, Language.Structure.funMap fn xs⟩ =
@@ -315,6 +315,13 @@ def SampleLangData83G.Expands {K : AbstractElementaryClass.{u}} {S : SystemShape
         occ (Sm.M.b ((Sm.M.realEq.trans (P.arity Sm.M.hμ Sm.M.X)).symm j))) ∧
       (∀ v x, Language.Structure.RelMap (D.vtx v) ![x] ↔ ∃ y, x = occ ⟨v, y⟩)
 
+/-- **An expanded sample** (3346-3358), packaged as some sample at a level of `R`.
+Definitionally the old `Expands`: `∃ μ ∈ R, ∃ Sm, ExpandsBy`. -/
+def SampleLangData83G.Expands {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    (D : SampleLangData83G W P R) (M : Type u) [D.L.Structure M] : Prop :=
+  ∃ μ ∈ R, ∃ Sm : Sample83G W P μ, D.ExpandsBy M μ Sm
+
 /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the fixed data of `X` and of `Y` agree
 (Definition 5.2(2), aec.tex 2103 "Fixed distinguished data are included in this request"; aec.tex
 4072 "adding them as constants"): the inclusion `X → Y` is an arrow of `C`, so it carries the data of
@@ -348,6 +355,16 @@ structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   5.2(2), aec.tex 2103; aec.tex 4072) -/
   pres : General.NaturalPresentation W fs (fun J _ => IsPadded J)
   dd_eval : ∀ (M : Type u) [L.Structure M], Adm M → toSampleLangData83G.DDEval M
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the samples are the constructed ones,
+  so `X` and `L` carry the fixed terms (aec.tex 3341 "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)";
+  aec.tex 3343 "L = F(J + W)"; aec.tex 2103 "Fixed distinguished data are included in this request").
+  The clause is for every `DD` whose data are fixed on `pres`. Filled by
+  `infra_83_sample_dd_host_general`. -/
+  expandsDD : ∀ (DD : DistinguishedData W) (hSL : DDFixedAt DD pres ft)
+    (M : Type u) [L.Structure M], Adm M →
+      ∃ μ ∈ R, ∃ Sm : Sample83G W P μ, toSampleLangData83G.ExpandsBy M μ Sm ∧
+        DDHostClause DD ft hSL.choose Sm.M.X Sm.eJ ∧
+        DDHostClause DD ft hSL.choose Sm.L Sm.eL
 
 /-- **Homogeneous finite hulls** (3360): "The finite-arity extraction used in Theorem 2.6 chooses
 compatible colors at all finite arities while retaining arbitrarily large homogeneous samples."

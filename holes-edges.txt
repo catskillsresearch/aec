@@ -1832,7 +1832,6 @@ infra_83_bm_elem_general --> infra_83_ba_match_general
 infra_83_bm_img_general --> infra_83_ba_match_general
 infra_83_bm_mark_general --> infra_83_ba_match_general
 infra_83_bm_ret_general --> infra_83_ba_match_general
-infra_83_bm_sample_dd_general --> infra_83_ba_match_general
 infra_83_bm_sample_general --> infra_83_ba_match_general
 infra_83_bm_toA_general --> infra_83_ba_match_general
 infra_83_bm_tr_arrow_general --> infra_83_bm_toA_general
@@ -2077,6 +2076,7 @@ infra_83_ret_term_fix_card_mu --> infra_83_ret_admission
 infra_83_ret_term_fix_finite --> infra_83_ret_admission
 infra_83_ret_term_into_X --> infra_83_ret_admission
 infra_83_retraction_subfamily --> infra_83_lemma_8_3_full_single
+infra_83_sample_dd_host_general --> infra_83_sample_expansion_general
 infra_83_sample_expansion_general --> infra_83_samples_language_general
 infra_83_sample_mark_clause --> infra_83_mark_hull_val
 infra_83_sample_mark_clause --> infra_83_stage3_U

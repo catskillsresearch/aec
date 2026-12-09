@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma83GeneralStages
+public import AEC.Section8.infra_83_sample_dd_host_general
 public import AEC.Section8.TiedAlongGeneral
 public import AEC.Section8.LSNested83
 public import AEC.Section2.FiniteHull
@@ -456,7 +457,9 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
   classical
   refine ⟨SampleLang83G.mk (SampleExp83.data P R fs ft)
     (fun M _ => (SampleExp83.data P R fs ft).Expands M ∧ (SampleExp83.data P R fs ft).DDEval M)
-    (fun κ => ?_) (fun _ _ h => h.1) N (fun _ _ h => h.2), hN⟩
+    (fun κ => ?_) (fun _ _ h => h.1) N (fun _ _ h => h.2)
+    (fun DD' hSL M _ hAdm =>
+      infra_83_sample_dd_host_general (SampleExp83.data P R fs ft) N hSL (M := M) hAdm), hN⟩
   obtain ⟨μ, hμR, -, hκμ, Sm, sJ, sZ, sW, ⟨AR⟩, hdd⟩ := hS (max κ ℵ₀) 0 (le_max_right _ _)
   let C : SampleExp83.Ctx W P := ⟨μ, Sm, AR, max κ ℵ₀⟩
   -- REPAIR OF STUB DECOMPOSITION (Dec 9): the distinguished sequence is indexed by the initial
