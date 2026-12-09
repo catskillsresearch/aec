@@ -4753,6 +4753,12 @@ aec.tex 2103: "Fixed distinguished data are included in this request." aec.tex 3
 
 ### infra_83_bm_tr_dd_general proved (Dec 9)
 English (Definition 5.2(2), aec.tex 2103): "Fixed distinguished data are included in this request." A fixed datum is a 0-ary label, so substitution along an order embedding fixes it (`FiniteSupport.realize_map` on the empty position list; `FixedTerms.eq_term`). The index bijection is `σY.symm ∘ σX`. Both clauses read labels through `hSL.choose`, so `lab Y (σ i) = lab X i`. The data equation is `hf` together with that substitution. Axioms `propext`, `Classical.choice`, `Quot.sound`. `infra_83_bm_toA_general` is sorry-free: its four pieces are proved.
+
+### infra_83_eval_ddgen_general proved (Dec 9)
+English (aec.tex 3364): "X_H = F(J_H), ... L_H = F(J_H + W_H)." In the canonical template `Xo` is `SL.pres` at the chart order `Ch 0` and `eXo` is `N.e` (and `Lo`, `eLo` at `Ch 0 ⊕ₗ Ch 2`). `DDHostClause` is then `hSL.choose_spec` at that order. Axioms the standard three.
+
+### infra_83_bm_sample_dd_general still sorry (Dec 9)
+The statement quantifies over an arbitrary `Sample83G`. `hSL` names the data of `SL.pres` only. A bare sample does not record `L = SL.pres (J ⊕ₗ W)` with `eL = N.e`, nor a permitted isomorphism `e : SL.pres J → M.X` with `eJ = e ∘ N.e` (`Section8Arrows`). Those identifications are present in `infra_83_samples_high_general`, not on `Sample83G`. The clause cannot be filled until the statement asks for them. Sorry restored; no statement change in this fill.
 - `infra_83_bm_tr_dd_general` takes `hfixX` and `hfixY` of that form (body still `sorry`).
 - `Template83G.ddGenX` / `ddGenL` hold the template clauses. `infra_83_eval_ddgen_general` (sorry) supplies them in `infra_83_eval_template_general`. In the canonical template `X = Xo = N.pres` and `genX = eXo = N.e` (and the same for `L`).
 - `ExpWit83` gains `ddX` and `ddL` (not a `DD` parameter of `Sample83G`). `SampleLang83G.dd_eval` only equates the two chart evaluations of a fixed term, so it does not fill the clauses. `infra_83_bm_sample_dd_general` (sorry) supplies them; `ExpWit83.ofExpands` now takes `hSL` and calls that stub. For `L`, the clause is `hSL` with `eL = N.e`. For `X`, transport along the permitted iso with `eJ = e ∘ N.e` (`Section8Arrows`).

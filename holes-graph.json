@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T13:05:49Z",
+ "updated": "2026-12-09T13:08:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1586,
+ "sorryCount": 43,
+ "doneCount": 1589,
  "counts": {
-  "open": 35,
-  "blocked": 30,
-  "provisional": 106,
-  "done": 1586,
+  "open": 34,
+  "blocked": 29,
+  "provisional": 105,
+  "done": 1589,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 35,
-  "blocked": 30,
-  "provisional": 74,
-  "done": 1419,
+  "open": 34,
+  "blocked": 29,
+  "provisional": 73,
+  "done": 1422,
   "idk": 0
  },
  "legend": {
@@ -44,13 +44,18 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_toA_general",
+   "id": "infra_83_eval_ddgen_general",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_eval_template_general",
    "from": "blocked",
    "to": "done"
   },
   {
-   "id": "infra_83_bm_tr_dd_general",
-   "from": "open",
+   "id": "infra_83_evaluate_on_H_general",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -39357,7 +39362,7 @@
    "label": "Lemma 8.3 (scheme): template charts carry the fixed distinguished data",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_ddgen_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "REPAIR OF STUB DECOMPOSITION (Dec 9): Lemma 8.3 (scheme): template charts carry the fixed distinguished data",
    "path": "main",
@@ -39372,7 +39377,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39562,7 +39566,7 @@
    "label": "8.3 template read off the evaluation on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_template_general.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3362-3370: J_H, Z_H, W_H, X_H = F(J_H), Y_H = F(Z_H), L_H = F(J_H+W_H), presentation by F^b, reducts, witness covers, distinguished data, retractions, supports.",
    "path": "main",
@@ -39589,12 +39593,9 @@
     "infra_83_eval_supp_general",
     "infra_83_eval_wit_general"
    ],
-   "blockers": [
-    "infra_83_eval_ddgen_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39634,9 +39635,9 @@
    "label": "8.3 evaluate template on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_evaluate_on_H_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging.",
+   "detail": "needs infra_82_exists_general (IDK) and general-W template-presents-pair packaging.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -39652,12 +39653,9 @@
     "infra_83_template_presents_pair",
     "infra_83_value_pair"
    ],
-   "blockers": [
-    "infra_83_eval_template_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -46077,8 +46075,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_83_bounded_arity_isolation_general",
-    "infra_83_evaluate_on_H_general"
+    "infra_83_bounded_arity_isolation_general"
    ],
    "declKind": "theorem",
    "deps": [
@@ -68020,7 +68017,6 @@
   "infra_83_bm_elem_general",
   "infra_83_bm_img_general",
   "infra_83_bm_sample_dd_general",
-  "infra_83_eval_ddgen_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

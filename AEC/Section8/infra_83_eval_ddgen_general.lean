@@ -35,7 +35,13 @@ theorem infra_83_eval_ddgen_general {DD : DistinguishedData W}
       DDHostClause DD SL.ft hSL.choose (Xo Hc A SL.pres I hI) (eXo Hc A SL.pres I hI)) ∧
     (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T),
       DDHostClause DD SL.ft hSL.choose (Lo Hc A SL.pres I hI) (eLo Hc A SL.pres I hI)) := by
-  sorry
+  refine ⟨fun I _ _ _ hI => ?_, fun I _ _ _ hI => ?_⟩
+  · have : Fact (IsPadded (Ch Hc 0 I)) := ⟨((size Hc A I hI).1 0).2⟩
+    obtain ⟨σ, hσ⟩ := hSL.choose_spec.2 (A.hT.1 hI) (Ch Hc 0 I) ((size Hc A I hI).1 0).1
+    exact ⟨σ, hσ⟩
+  · have : Fact (IsPadded (Ch Hc 0 I ⊕ₗ Ch Hc 2 I)) := ⟨(size Hc A I hI).2.2⟩
+    obtain ⟨σ, hσ⟩ := hSL.choose_spec.2 (A.hT.1 hI) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) (size Hc A I hI).2.1
+    exact ⟨σ, hσ⟩
 
 end Charts83G
 end AEC
