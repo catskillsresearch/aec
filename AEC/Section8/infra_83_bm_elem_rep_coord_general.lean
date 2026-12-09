@@ -52,7 +52,60 @@ theorem infra_83_bm_elem_rep_coord_general {K : AbstractElementaryClass.{u}} {S 
     ∀ k : Fin (SL.fs.arity y.1 t'.label),
       t'.pos k = (Charts83G.lexSumEmb83 φJ φW)
         (u.pos (Fin.cast (congrArg (SL.fs.arity y.1) hlab.symm) k)) := by
-  sorry
+  intro k
+  -- `Fin.cast` along `hlab.symm : t'.label = u.label`.
+  let k0 : Fin (SL.fs.arity y.1 u.label) := Fin.cast (congrArg (SL.fs.arity y.1) hlab.symm) k
+  let tk : SL.L.Term ({a // a ∈ s} × Fin SL.r) :=
+    Language.Term.func (SL.coord 2 (k0 : ℕ)) ![t]
+  have hrealize : D.tH I hI s tk =
+      Sum.elim (D.cJH I hI) (D.cWH I hI) (ofLex (u.pos k0)) := by
+    have hfun : D.tH I hI s tk =
+        @Language.Structure.funMap SL.L _ (D.lstr I hI) 1 (SL.coord 2 (k0 : ℕ)) ![D.tH I hI s t] := by
+      simp only [EvalCol83G.tH, tk, Language.Term.realize_func]
+      congr 1
+      funext i
+      fin_cases i
+      simp [Matrix.cons_val_fin_one]
+    rw [hfun, ← ht]
+    simpa [show D.occH I hI y = D.occH I hI ⟨y.1, y.2⟩ from rfl] using hco k0
+  have hchart : E.cL ((Charts83G.lexSumEmb83 φJ φW) (u.pos k0)) = B.tv s tk := by
+    cases hx : ofLex (u.pos k0) with
+    | inl z =>
+      have hpos : u.pos k0 = toLex (Sum.inl z) := by rw [← toLex_ofLex (u.pos k0), hx]
+      have hce : D.cJH I hI z = D.tH I hI s tk := by
+        rw [hrealize, hpos, ofLex_toLex]
+        rfl
+      have hj := hm.1 s hs tk z hce
+      have hem : (Charts83G.lexSumEmb83 φJ φW) (toLex (Sum.inl z)) =
+          toLex (Sum.inl (φJ z)) := by
+        simp [Charts83G.lexSumEmb83, OrderEmbedding.coe_ofStrictMono]
+      rw [hpos, hem, E.cL_inl]
+      exact hj
+    | inr w =>
+      have hpos : u.pos k0 = toLex (Sum.inr w) := by rw [← toLex_ofLex (u.pos k0), hx]
+      have hce : D.cWH I hI w = D.tH I hI s tk := by
+        rw [hrealize, hpos, ofLex_toLex]
+        rfl
+      have hw := hm.2 s hs tk w hce
+      have hem : (Charts83G.lexSumEmb83 φJ φW) (toLex (Sum.inr w)) =
+          toLex (Sum.inr (φW w)) := by
+        simp [Charts83G.lexSumEmb83, OrderEmbedding.coe_ofStrictMono]
+      rw [hpos, hem]
+      exact hw
+  have htv : B.tv s tk =
+      Language.Structure.funMap (SL.coord 2 (k0 : ℕ)) ![E.occ ⟨y.1, ys⟩] := by
+    have hmap : B.tv s tk =
+        Language.Structure.funMap (SL.coord 2 (k0 : ℕ)) ![B.tv s t] := by
+      simp only [BMSample83.tv, tk, Language.Term.realize_func]
+      congr 1
+      funext i
+      fin_cases i
+      simp [Matrix.cons_val_fin_one]
+    rw [hmap, hys t ht]
+  have hk : (k0 : ℕ) = k := by simp [k0, Fin.val_cast]
+  rw [hk] at htv
+  have hsample : B.tv s tk = E.cL (t'.pos k) := htv.trans (hco' k)
+  exact (E.cL_inj (hchart.trans hsample)).symm
 
 end
 end AEC

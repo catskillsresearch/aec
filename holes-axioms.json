@@ -4831,19 +4831,16 @@
   ],
   "infra_83_bm_elem_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_bm_elem_rep_coord_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_bm_elem_rep_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -4854,7 +4851,6 @@
   ],
   "infra_83_bm_elem_rep_image_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7145,7 +7141,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T14:45:04Z",
+ "generated": "2026-12-09T14:48:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

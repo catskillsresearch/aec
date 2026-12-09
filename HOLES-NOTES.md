@@ -4858,6 +4858,9 @@ aec.tex 3374: "the positions representing u in J_H + W_H." aec.tex 3378: "The sp
 ### infra_83_bm_elem_rep_label_general proved (Dec 9)
 English (aec.tex 3374, 3378): the representation tag of `occH y` is `u.label`. `ht` reads that as the term `t`, `infra_83_bm_elem_term_transfer_general` carries the tag formula to `B.tv s t`, and `hys` turns that into `E.occ ⟨y.1, ys⟩`. Uniqueness in `ExpWit83.repL` gives `u.label = t'.label`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
+### infra_83_bm_elem_rep_coord_general proved (Dec 9)
+English (aec.tex 3374, 3378, 3382): each coordinate is `coord 2 k` applied to `t`. In the evaluation that is the chart position `u.pos k` (`hco`). `BMChartMatch83` sends an `inl` position through `cJ` and `cL_inl`, and an `inr` position directly, to `B.tv` of that coordinate term. Realization of `coord` and `hys` turn `B.tv` into `E.cL (t'.pos k)`, and `E.cL_inj` gives the position. Stated with `Fin.cast` along `hlab.symm`. Axioms `propext`, `Classical.choice`, `Quot.sound`. With the label lemma, `infra_83_bm_elem_rep_image_general`, `infra_83_bm_elem_rep_general`, and `infra_83_bm_elem_general` are sorry-free.
+
 ### Handoff (Dec 9, after a1abdb6a)
 - `bcbdfd4c`: pre-split `infra_83_bm_elem_term_general` into `infra_83_bm_elem_term_exists_general` and one transfer lemma `infra_83_bm_elem_term_transfer_general` (the vertex sort and equality of terms are the same fact: any formula over the bundle of `s` transfers). Statement unchanged. Edges into `infra_83_bm_elem_term_general`.
 - `bc70eb64`: transfer proved from `BMSample83.transfer` (`2|s| ≤ N` gives `|s| ≤ N`). Axioms the standard three.
