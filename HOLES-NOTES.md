@@ -4175,3 +4175,9 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   non-dependent step data, so steps are packed as `General.Mor78` (formal identity / step with endpoints / junk
   for mismatched composites) and read back by `General.Mor78.eval`; `General.StageArr78.refl/comp` added. No
   statement changed.
+- `infra_78s_eb_limit` pre-decomposed and assembled (Dec 8), sorry-free: `infra_78s_el_cocone` (the union
+  pair, aec.tex 2973-2975 "At limits use the working scheme's unions ... All these unions have size κ, since
+  ρ^+ < κ"), `infra_78s_el_galois` (the mark keeps the type of p, 2948 "a single fixed b in all the upper
+  objects") and `infra_78s_el_inv5` (2973 "Definition 7.7 preserves the marginal invariant"). The union stage
+  takes R_∞ = ⋃_a R_a, S_∞ = ⋃_a S_a (size ≤ |k|·ρ = ρ), the arrow X → X_∞ and the mark b through one fixed
+  earlier stage (independent of the stage by compatibility). Interpretation, not a repair.
