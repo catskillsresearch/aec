@@ -32,20 +32,19 @@ Proved from `infra_83_eval_dd_incl_general` and `infra_83_eval_dd_maps_general`.
 theorem infra_83_eval_dd_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} (Hc : Hulls83G SL) (A : EvalCol83G SL Hc)
-    {fs : W.template.FiniteSupport} (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))
-    (harr : Section8Arrows W DD) :
-    (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T), DD.Preserves (inclo Hc A N I hI)) ∧
-      (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T), DD.Preserves (toLo Hc A N I hI)) ∧
+    (harr : Section8Arrows W DD) (hSL : DDFixedAt DD SL.pres SL.ft) :
+    (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T), DD.Preserves (inclo Hc A SL.pres I hI)) ∧
+      (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T), DD.Preserves (toLo Hc A SL.pres I hI)) ∧
       (∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J) (hI : #I ∈ A.T) (hJ : #J ∈ A.T),
-        ∃ σ : DD.idx (Xo Hc A N I hI) ≃ DD.idx (Xo Hc A N J hJ), ∀ i, DD.lab _ (σ i) = DD.lab _ i ∧
-          (⟨(DD.dat _ i).1, eXo Hc A N J hJ _ (((FbT Hc).onOrder f).onVertex (Sum.inl _)
-            ((eXo Hc A N I hI _).symm (DD.dat _ i).2))⟩ : Occurrence K S _) = DD.dat _ (σ i)) ∧
+        ∃ σ : DD.idx (Xo Hc A SL.pres I hI) ≃ DD.idx (Xo Hc A SL.pres J hJ), ∀ i, DD.lab _ (σ i) = DD.lab _ i ∧
+          (⟨(DD.dat _ i).1, eXo Hc A SL.pres J hJ _ (((FbT Hc).onOrder f).onVertex (Sum.inl _)
+            ((eXo Hc A SL.pres I hI _).symm (DD.dat _ i).2))⟩ : Occurrence K S _) = DD.dat _ (σ i)) ∧
       (∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J) (hI : #I ∈ A.T) (hJ : #J ∈ A.T),
-        ∃ σ : DD.idx (Yo Hc A N I hI) ≃ DD.idx (Yo Hc A N J hJ), ∀ i, DD.lab _ (σ i) = DD.lab _ i ∧
-          (⟨(DD.dat _ i).1, eYo Hc A N J hJ _ (((FbT Hc).onOrder f).onVertex (Sum.inr _)
-            ((eYo Hc A N I hI _).symm (DD.dat _ i).2))⟩ : Occurrence K S _) = DD.dat _ (σ i)) := by
-  obtain ⟨h1, h2⟩ := infra_83_eval_dd_incl_general (DD := DD) Hc A N harr
-  obtain ⟨h3, h4⟩ := infra_83_eval_dd_maps_general (DD := DD) Hc A N harr
+        ∃ σ : DD.idx (Yo Hc A SL.pres I hI) ≃ DD.idx (Yo Hc A SL.pres J hJ), ∀ i, DD.lab _ (σ i) = DD.lab _ i ∧
+          (⟨(DD.dat _ i).1, eYo Hc A SL.pres J hJ _ (((FbT Hc).onOrder f).onVertex (Sum.inr _)
+            ((eYo Hc A SL.pres I hI _).symm (DD.dat _ i).2))⟩ : Occurrence K S _) = DD.dat _ (σ i)) := by
+  obtain ⟨h1, h2⟩ := infra_83_eval_dd_incl_general Hc A harr hSL
+  obtain ⟨h3, h4⟩ := infra_83_eval_dd_maps_general (DD := DD) Hc A SL.pres harr
   exact ⟨h1, h2, h3, h4⟩
 
 end Charts83G

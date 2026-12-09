@@ -5057,13 +5057,11 @@
   ],
   "infra_83_eval_dd_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_eval_dd_incl_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5094,7 +5092,6 @@
   ],
   "infra_83_eval_template_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -5105,7 +5102,6 @@
   ],
   "infra_83_evaluate_on_H_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7241,7 +7237,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T08:07:51Z",
+ "generated": "2026-12-09T08:11:16Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
