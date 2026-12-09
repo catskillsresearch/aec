@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T08:32:50Z",
+ "updated": "2026-12-09T08:36:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1627,
+ "sorryCount": 43,
+ "doneCount": 1628,
  "counts": {
-  "open": 35,
+  "open": 34,
   "blocked": 28,
   "provisional": 106,
-  "done": 1627,
+  "done": 1628,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 35,
+  "open": 34,
   "blocked": 28,
   "provisional": 74,
-  "done": 1461,
+  "done": 1462,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ra_pullback_general",
+   "id": "infra_83_ra_union_general",
    "from": "open",
    "to": "done"
   }
@@ -44014,7 +44014,7 @@
    "label": "Lemma 8.3 (scheme): the union map Y_H → V is an arrow over X_H taking b to b'",
    "section": 8,
    "file": "AEC/Section8/infra_83_ra_union_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3387, 3392 'The included vertex witness models give strongness of the union map'",
    "path": "main",
@@ -44025,11 +44025,12 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_75s_es_lists"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -44361,8 +44362,7 @@
    ],
    "blockers": [
     "infra_83_ra_exhaust_general",
-    "infra_83_ra_target_general",
-    "infra_83_ra_union_general"
+    "infra_83_ra_target_general"
    ],
    "axioms": [
     "propext",
@@ -68859,6 +68859,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_75s_es_lists",
+   "to": "infra_83_ra_union_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69005,7 +69010,6 @@
   "infra_83_ba_match_general",
   "infra_83_ra_exhaust_general",
   "infra_83_ra_target_general",
-  "infra_83_ra_union_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"
