@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.BAMatch83
+public import AEC.Section8.infra_83_bm_elem_term_exists_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -44,7 +45,48 @@ theorem infra_83_bm_img_sample_general {K : AbstractElementaryClass.{u}} {S : Sy
         B.tv (insert i s) tr =
           E.occ ⟨y.1, E.Sm.M.incl.onVertex y.1
             ((E.AR.retr (jdx i)).onVertex y.1 ys)⟩ := by
-  sorry
+  letI : SL.L.Structure (D.EH I hI) := D.lstr I hI
+  have hs1 : 2 * s.card ≤ N := by omega
+  obtain ⟨t, ht⟩ := infra_83_bm_elem_term_exists_general D I hI N y s hs1 hy
+  let g : ({a // a ∈ s} × Fin SL.r) → ({a // a ∈ insert i s} × Fin SL.r) :=
+    fun p => (⟨p.1.1, Finset.mem_insert_of_mem p.1.2⟩, p.2)
+  let ivar : {a // a ∈ insert i s} × Fin SL.r :=
+    (⟨i, Finset.mem_insert_self i s⟩, SL.retSlot)
+  let tr : SL.L.Term ({a // a ∈ insert i s} × Fin SL.r) :=
+    Language.Term.func (SL.retFn y.1) ![Language.Term.var ivar, t.relabel g]
+  refine ⟨tr, ?_, ?_⟩
+  · have hargs : (fun j => Language.Term.realize (fun p => D.seq I hI p.1.1 p.2)
+          (![Language.Term.var ivar, t.relabel g] j)) =
+        ![D.seq I hI i SL.retSlot,
+          Language.Term.realize (fun p => D.seq I hI p.1.1 p.2) t] := by
+      funext j
+      fin_cases j
+      · simp [Language.Term.realize_var, ivar]
+      · dsimp
+        simp only [Language.Term.realize_relabel]
+        apply congrArg (fun v => Language.Term.realize v t)
+        funext p
+        rfl
+    have hret := D.hretEval I hI i y.1 y.2
+    rw [show D.occH I hI ⟨y.1, y.2⟩ = D.occH I hI y from rfl, ht, EvalCol83G.tH] at hret
+    simp only [EvalCol83G.tH, tr, Language.Term.realize_func, hargs, hret]
+  · have hargs : (fun j => Language.Term.realize (fun p => B.base (B.φ p.1.1) p.2)
+          (![Language.Term.var ivar, t.relabel g] j)) =
+        ![E.ix (jdx i), E.occ ⟨y.1, ys⟩] := by
+      funext j
+      fin_cases j
+      · simp [Language.Term.realize_var, ivar, hjdx]
+      · dsimp
+        simp only [Language.Term.realize_relabel]
+        have : Language.Term.realize ((fun p => B.base (B.φ p.1.1) p.2) ∘ g) t = B.tv s t := by
+          simp only [BMSample83.tv]
+          apply congrArg (fun v => Language.Term.realize v t)
+          funext p
+          rfl
+        rw [this]
+        exact (hys t ht).symm
+    simp only [BMSample83.tv, tr, Language.Term.realize_func, hargs]
+    exact E.retEval (jdx i) y.1 ys
 
 end
 end AEC

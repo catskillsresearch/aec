@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T14:59:41Z",
+ "updated": "2026-12-09T15:05:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 41,
- "doneCount": 1601,
+ "sorryCount": 40,
+ "doneCount": 1604,
  "counts": {
-  "open": 32,
-  "blocked": 29,
-  "provisional": 106,
-  "done": 1601,
+  "open": 31,
+  "blocked": 28,
+  "provisional": 105,
+  "done": 1604,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
-  "blocked": 29,
-  "provisional": 74,
-  "done": 1434,
+  "open": 31,
+  "blocked": 28,
+  "provisional": 73,
+  "done": 1437,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,17 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_insupp_incl_general",
+   "id": "infra_83_ba_match_general",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_bm_img_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_bm_img_sample_general",
    "from": "open",
    "to": "done"
   }
@@ -37703,14 +37713,14 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_83_ba_match_general",
    "label": "8.3 matching a bounded list with a sample tuple (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_ba_match_general.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3372-3383: homogeneous sample, order-saturated extension of the partial matches, toA : X_H -> X, u ~ u_*, retraction images in X_H, sample isolation.",
    "path": "main",
@@ -37730,12 +37740,9 @@
     "infra_83_bm_sample_general",
     "infra_83_bm_toA_general"
    ],
-   "blockers": [
-    "infra_83_bm_img_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -38101,9 +38108,9 @@
    "label": "Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_img_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3383 'The images of u_* under the λ selected actual retractions belong to the embedded X_H'",
+   "detail": "aec.tex 3383 'The images of u_* under the λ selected actual retractions belong to the embedded X_H'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -38116,12 +38123,9 @@
     "infra_83_bm_img_sample_general",
     "infra_83_insupp_incl_general"
    ],
-   "blockers": [
-    "infra_83_bm_img_sample_general"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -38133,7 +38137,7 @@
    "label": "Lemma 8.3 (scheme): the sample retraction is the retFn term",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_img_sample_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3376, 3383",
    "path": "main",
@@ -38142,13 +38146,12 @@
    "paper": "Lemma 8.3 (scheme): the sample retraction is the retFn term",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -38389,8 +38392,7 @@
     "infra_83_ba_match_general"
    ],
    "blockers": [
-    "infra_83_ba_mark_general",
-    "infra_83_ba_match_general"
+    "infra_83_ba_mark_general"
    ],
    "axioms": [
     "propext",
@@ -46399,7 +46401,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_83_values_realize_down",
@@ -46935,7 +46937,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48706,7 +48708,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49557,7 +49559,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_1_above",
@@ -49597,7 +49599,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_1_assemble",
@@ -49907,7 +49909,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -50473,7 +50475,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -68361,7 +68363,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_img_sample_general",
+  "infra_83_ba_mark_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

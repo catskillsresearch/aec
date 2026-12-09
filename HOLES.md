@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T14:59:41Z\
-**`sorry` tokens in `AEC/`:** 41 · 32 open · 29 blocked · 0 idk · 1601 done + 106 provisional · 1768 nodes.
+**Updated:** 2026-12-09T15:05:31Z\
+**`sorry` tokens in `AEC/`:** 40 · 31 open · 28 blocked · 0 idk · 1604 done + 105 provisional · 1768 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_insupp_incl_general` | open | done |
+| `infra_83_ba_match_general` | blocked | done |
+| `infra_83_bm_img_general` | provisional | done |
+| `infra_83_bm_img_sample_general` | open | done |
 
 ## Open now
 
@@ -48,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
-| `infra_83_bm_img_sample_general` | infra | Lemma 8.3 (scheme): the sample retraction is the retFn term | `AEC/Section8/infra_83_bm_img_sample_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1198,7 +1199,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_arrow_of_substructure_cover` | infra | Substructure form of arrow_of_cover: a directed family of strong substructures covering M with compatible strong arrows g_A : A -> N glues to a strong f : M -> N extending each g_A (directed system subSystem83 by inclusion) |  |
 | provisional | `infra_83_assemble` | infra | lemma_8_3 assemble English steps | `infra_83_remaining` |
 | open | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) |  |
-| blocked | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `infra_83_bm_img_general` |
+| done | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) |  |
 | done | `infra_83_bm_chart_dom_general` | infra | Lemma 8.3 (scheme): the partial chart match is a function on term-named positions |  |
 | done | `infra_83_bm_chart_mono_general` | infra | Lemma 8.3 (scheme): the partial chart match is an order embedding |  |
 | done | `infra_83_bm_charts_general` | infra | Lemma 8.3 (scheme): the partial chart matches extended to J_H → J and W_H → W |  |
@@ -1212,8 +1213,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_bm_elem_term_exists_general` | infra | Lemma 8.3 (scheme): a supported entry is a term over the bundle of s |  |
 | done | `infra_83_bm_elem_term_general` | infra | Lemma 8.3 (scheme): a supported entry is a term and an occurrence of Y |  |
 | done | `infra_83_bm_elem_term_transfer_general` | infra | Lemma 8.3 (scheme): formulas over the bundle of s transfer to the sample |  |
-| provisional | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `infra_83_bm_img_sample_general` |
-| open | `infra_83_bm_img_sample_general` | infra | Lemma 8.3 (scheme): the sample retraction is the retFn term |  |
+| done | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H |  |
+| done | `infra_83_bm_img_sample_general` | infra | Lemma 8.3 (scheme): the sample retraction is the retFn term |  |
 | done | `infra_83_bm_mark_general` | infra | Lemma 8.3 (scheme): the matched mark is the sample mark |  |
 | done | `infra_83_bm_ret_general` | infra | Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample |  |
 | done | `infra_83_bm_sample_general` | infra | Lemma 8.3 (scheme): an actual sample homogeneous through arity N with an order copy of H and saturation ≥ κ |  |
@@ -1222,7 +1223,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_bm_tr_comm_general` | infra | Lemma 8.3 (scheme): the host-order arrows commute with the inclusions |  |
 | done | `infra_83_bm_tr_dd_general` | infra | Lemma 8.3 (scheme): the host-order arrow preserves the distinguished data |  |
 | done | `infra_83_bm_tr_strong_general` | infra | Lemma 8.3 (scheme): the host-order arrow is componentwise strong |  |
-| provisional | `infra_83_bounded_arity_isolation_general` | infra | 8.3 bounded-arity isolation (general) | `infra_83_ba_mark_general`, `infra_83_ba_match_general` |
+| provisional | `infra_83_bounded_arity_isolation_general` | infra | 8.3 bounded-arity isolation (general) | `infra_83_ba_mark_general` |
 | done | `infra_83_bounded_list_match` | infra | Lemma 8.3 (P.scheme): positions of a bounded list u (<= q horizontal indices per entry) and of r_i(u) match an actual sample homogeneous at bounded arity with an order copy of H; the partial order maps extend (order saturation > lambda) to J_H -> J, W_H -> W, and F of them embeds X_H into X identifying u with u* |  |
 | done | `infra_83_bundleOf_orderMap` | infra | Bundles along an order embedding are the bundles of the image support |  |
 | done | `infra_83_bundleOf_placeSucc` | infra | Sample bundles enumerated by s ⊆ t agree along the position map |  |
