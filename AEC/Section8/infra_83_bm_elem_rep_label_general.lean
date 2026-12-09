@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.BAMatch83
+public import AEC.Section8.infra_83_bm_elem_term_transfer_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -42,7 +43,13 @@ theorem infra_83_bm_elem_rep_label_general {K : AbstractElementaryClass.{u}} {S 
     (t' : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) (E.Sm.J.α ⊕ₗ E.Sm.Wo.α))
     (huniq : ∀ l, Language.Structure.RelMap (SL.repTag 2 y.1 l) ![E.occ ⟨y.1, ys⟩] → l = t'.label) :
     u.label = t'.label := by
-  sorry
+  have htr := infra_83_bm_elem_term_transfer_general D I hI N κ B s hs0 hs
+    ((SL.repTag 2 y.1 u.label).formula₁ t)
+  simp only [Language.Formula.realize_rel₁, EvalCol83G.tH] at htr
+  have hSamp := htr.mp (by simpa [EvalCol83G.tH, ht] using htag)
+  have htv : B.tv s t = Language.Term.realize (fun p => B.base (B.φ p.1.1) p.2) t := rfl
+  rw [← htv, ← hys t ht] at hSamp
+  exact huniq u.label hSamp
 
 end
 end AEC
