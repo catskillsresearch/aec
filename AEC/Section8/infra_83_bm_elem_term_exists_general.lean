@@ -31,7 +31,8 @@ theorem infra_83_bm_elem_term_exists_general {K : AbstractElementaryClass.{u}} {
     (y : Occurrence K S (W.asSystem (D.hT.1 hI) (D.Y I hI))) (s : Finset I)
     (hs : 2 * s.card ≤ N) (hy : InSupp83 D.F I s (Sum.inr y.1) ((D.eY I hI y.1).symm y.2)) :
     ∃ t : SL.L.Term ({a // a ∈ s} × Fin SL.r), D.occH I hI y = D.tH I hI s t := by
-  sorry
+  obtain ⟨t, ht⟩ := D.occTerm I hI y s hy
+  exact ⟨t, by simpa [EvalCol83G.tH] using ht⟩
 
 end
 end AEC

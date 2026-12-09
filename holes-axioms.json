@@ -4843,13 +4843,11 @@
   ],
   "infra_83_bm_elem_term_exists_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_83_bm_elem_term_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7125,7 +7123,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T14:28:07Z",
+ "generated": "2026-12-09T14:30:07Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T14:28:07Z",
+ "updated": "2026-12-09T14:30:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 1592,
+ "sorryCount": 42,
+ "doneCount": 1594,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 29,
-  "provisional": 107,
-  "done": 1592,
+  "provisional": 106,
+  "done": 1594,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 29,
-  "provisional": 75,
-  "done": 1425,
+  "provisional": 74,
+  "done": 1427,
   "idk": 0
  },
  "legend": {
@@ -44,8 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_bm_elem_term_transfer_general",
+   "id": "infra_83_bm_elem_term_exists_general",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_83_bm_elem_term_general",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -37872,8 +37877,7 @@
     "infra_83_bm_elem_term_general"
    ],
    "blockers": [
-    "infra_83_bm_elem_rep_general",
-    "infra_83_bm_elem_term_general"
+    "infra_83_bm_elem_rep_general"
    ],
    "axioms": [
     "propext",
@@ -37916,7 +37920,7 @@
    "label": "Lemma 8.3 (scheme): a supported entry is a term over the bundle of s",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_elem_term_exists_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3378 'The specified positions match those representing an actual tuple u_* ∈ Y'",
    "path": "main",
@@ -37925,7 +37929,7 @@
    "paper": "Lemma 8.3 (scheme): a supported entry is a term over the bundle of s",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
@@ -37933,7 +37937,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ]
@@ -37943,9 +37946,9 @@
    "label": "Lemma 8.3 (scheme): a supported entry is a term and an occurrence of Y",
    "section": 8,
    "file": "AEC/Section8/infra_83_bm_elem_term_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3378 'The specified positions match those representing an actual tuple u_* ∈ Y'",
+   "detail": "aec.tex 3378 'The specified positions match those representing an actual tuple u_* ∈ Y'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -37958,14 +37961,11 @@
     "infra_83_bm_elem_term_exists_general",
     "infra_83_bm_elem_term_transfer_general"
    ],
-   "blockers": [
-    "infra_83_bm_elem_term_exists_general"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ]
@@ -68174,7 +68174,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_83_bm_elem_rep_general",
-  "infra_83_bm_elem_term_exists_general",
   "infra_83_bm_img_general",
   "infra_9_6_above",
   "infra_9_7_above",

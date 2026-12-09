@@ -4840,6 +4840,9 @@ aec.tex 3378: "The specified positions match those representing an actual tuple 
 ### infra_83_bm_elem_term_transfer_general proved (Dec 9)
 English (aec.tex 3377-3378): "Take an actual sample homogeneous at these arities... The specified positions match those representing an actual tuple u_* ∈ Y." `2|s| ≤ N` gives `|s| ≤ N`, and `BMSample83.transfer` is the equivalence for every formula over the bundle. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
+### infra_83_bm_elem_term_exists_general proved (Dec 9)
+English (aec.tex 3378): "The specified positions match those representing an actual tuple u_* ∈ Y." `Template83G.occTerm` supplies the term over the bundle of `s`, and `EvalCol83G.tH` is that term read in the evaluation. Axioms `propext`, `Classical.choice`, `Quot.sound`. `infra_83_bm_elem_term_general` is then sorry-free.
+
 ### Handoff (Dec 9, after 9656484a)
 - `1e38f95a`: `infra_83_sample_dd_host_general` proved. The index step is `Equiv.apply_symm_apply` (with `Equiv.symm_apply_apply` on the transported index), closed by `simp only [Equiv.trans_apply, Equiv.apply_symm_apply, Equiv.symm_apply_apply]`. Axioms `propext`, `Classical.choice`, `Quot.sound`. `infra_83_sample_expansion_general` is sorry-free, same three axioms. `infra_83_samples_language_general`, `infra_83_eval_template_general`, `infra_83_evaluate_on_H_general`, `infra_83_eval_dd_general`, and `infra_83_eval_dd_incl_general` are done.
 - `a1964b1d`: pre-split of `infra_83_bm_elem_general`. The statement is unchanged. Three sorry stubs, edges into `infra_83_bm_elem_general`: `infra_83_bm_elem_term_general` (aec.tex 3378 "The specified positions match those representing an actual tuple u_* ∈ Y"), `infra_83_bm_elem_rep_general` (aec.tex 3374 "the positions representing u in J_H + W_H"), `infra_83_bm_elem_arrow_general` (aec.tex 3382 "The host-order embedding identifies u with u_*"). No REPAIR OF STUB DECOMPOSITION: the parent statement did not change.
