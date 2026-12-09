@@ -5267,3 +5267,20 @@ No strip steps labelled (s1)–(s4) are in `HOLES-NOTES.md` or `scratch/NEXT-PRO
 - `infra_84_tail` stays sorry. The statement asks for a subtail of an arbitrary `Lemma83Data.T`.
 - Sorry count 52. Done 1641.
 - Next leaf: `infra_84_joint_U_marg` (column 1, Section 8, no hard predecessor). aec.tex 3412: "the marginal of b over A_{H'} is the prescribed free extension." `MarkedPair.realizes` identifies `b/A` with `P.assign` of `A`, `StationaryPrescription.along` is the free lift of that assignment along `B.aAH`, and `Infra84Built.hfree` identifies the marginal in `U_{H'}` with `P.assign` of `A_{H'}`. The missing step is transport of `IsFreeLift` along those two `SameGaloisType`s, including the approximation sequence. `infra_85_core` was not started. aec.tex 3423: "At further sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level."
+
+### Ready subclass before Lemma 8.3 (stubs, Dec 9)
+
+REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 3399: "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds." aec.tex 3417: "Close ν under the testing and placement costs for this fixed layout." (The prompt's lines 3401 and 3420 are these two sentences.)
+
+Read-only check of the pieces:
+
+| Piece | Output now | Eligible subclass? |
+|---|---|---|
+| `retAmalgamationTail` | `Tail` | The set is not `testingClosed` cut by `T5`. `general_proposition_6_15` returns exactly the set of `general_tail_closed_under`, which is `testingClosed C g` for the testing function of its presentation, and that set is already contained in `T5`. `retAmalgamationTail` then cuts by `labelSup fs < μ` (`GeneralPackage.lean` 227). That cut is `eligibleTail` at `succ (labelSup)`. `infra_general_tail_closed_under_subclass` plus `EligibleSubclass.tail` make the set an `EligibleSubclass`. The amalgam and retraction clauses are the existing proof. `retAmalgamationTail`'s statement stays a `Tail`. |
+| `infra_72s_tied_of_isolated_mixed` | `EligibleSubclass` | Already. It is the testing tail of `infra_72_testing_tail`, not a call of `general_tail_closed_under`. |
+| Strip `TT.subclass` | `EligibleSubclass` | Already (`infra_72_testing_tail`). |
+| Corollary 6.7 | `EligibleSubclass` | Already (`infra_67s_realize_larger`, from `infra_67s_amalgam_at_mu`). |
+
+None of the four is a `Tail` that cannot be an eligible subclass. `infra_84_ready_subclass` asks for `Infra84Ready` on the whole eligible subclass. `infra_84_tail` builds `D` by `infra_83_values_general` on that class, so `D.T ⊆ E`, and readiness is on `D.T`. `infra_84_determine_general` uses that `D` instead of `Lemma83Data.of hpres`.
+
+`infra_freeLift_congr_src` and `infra_freeLift_congr_tgt` live next to `IsFreeLift` (`AEC/Section6/FreeExtension.lean`). Each concludes one free lift, not the marginal of Lemma 8.4. `joint_U_marg` is `MarkedPair.realizes`, `StationaryPrescription.along`, `Infra84Built.hfree`, and these two. `IsTiedFreeMixed` is a different predicate. No mixed transport is added in this stub; `joint_C_marg` adds one only if the fill cannot read the marginal off `IsFreeLift`.

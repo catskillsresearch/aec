@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.Lemma84Layout
+public import AEC.Section8.DDFixed
+public import AEC.Section8.TiedAlongGeneral
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -19,25 +21,19 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- REPAIR OF STUB DECOMPOSITION (not of the paper). interpretation of aec.tex 3401
-"Let ν < µ be sufficiently closed levels where Lemma 8.3 holds" and aec.tex 3417
-"Close ν under the testing and placement costs for this fixed layout".
-The cuts run in type order. EligibleSubclass to EligibleSubclass first, from `hElig`
-(`W.eligible`): the strip testing tail `TT.subclass` (`infra_84_embed_general`) and
-Corollary 6.7 (`infra_84_cor67_general`). Lemma 8.3 accepts an `EligibleSubclass`
-(`infra_83_values_general`) but returns a `Tail`, so it is not in this prefix.
-Then `eligibleTail _ (Order.succ (Order.succ ℵ₀))`. Then the Tail-valued steps:
-`retAmalgamationTail` of that eligible tail, and `D.T`. Two `Tail`s do not intersect.
-`retAmalgamationTail` is `general_proposition_6_15`, which is the closure points of
-`general_tail_closed_under`. That closure is strengthened to an `EligibleSubclass` by
-`infra_general_tail_closed_under_subclass` (aec.tex 2132, countable suprema). `D.T` is the
-size filter in `infra_83_eval_colours_general`, not closure points of a bound. The result
-still lies in `D.T`. -/
+/-- REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 3399: "Let ν < µ be sufficiently
+closed levels where Lemma 8.3 holds." aec.tex 3417: "Close ν under the testing and placement
+costs for this fixed layout." `infra_84_ready_subclass` supplies an eligible subclass `E`
+on which `Infra84Ready` holds at every level. `D` is the Lemma 8.3 data of
+`infra_83_values_general` with that class as `R`, so `D.T ⊆ E`, and readiness restricts
+to `D.T`. Frame-level statements still take whatever `D` they are given. -/
 theorem infra_84_tail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (hElig : EligibleSubclass W.eligible W.eligible)
-    {P : StationaryPrescription K S W} (D : Lemma83Data W P) :
-    ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ D.T ∧ Infra84Ready W W.eligible T := by
+    {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
+    {P : StationaryPrescription K S W} (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    ∃ E, ∃ _hE : EligibleSubclass W.eligible E, ∃ D : Lemma83Data W P,
+      D.T ⊆ E ∧ Infra84Ready W W.eligible D.T := by
   sorry
 
 end

@@ -40,11 +40,11 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     (hpres : Lemma83Conclusion W P) (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) (hbound : Infra84Bound W) :
     Lemma84Conclusion W P := by
-  obtain ⟨D⟩ := Lemma83Data.of hpres
-  obtain ⟨T, hT, -, hready⟩ := infra_84_tail W _hpack _hElig D
+  obtain ⟨_E, _hE, D, _hDE, hready⟩ :=
+    infra_84_tail W _hpack _harr _hfix _hiso _hTA _hord _hElig
   obtain ⟨TT, hsubTT⟩ := hready.hembed
   let k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} := fun _ σ => TT.g (max σ ℵ₀)
-  refine ⟨T, hT, k, ?_⟩
+  refine ⟨D.T, D.hT, k, ?_⟩
   intro ν hν σ hσ
   have hlt : TT.g (max σ ℵ₀) < ν := by
     have hνTT : ν ∈ TT.T := hsubTT hν
@@ -56,7 +56,7 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     ιU ιC ZU ZC hbig
   by_contra hdis
   let F : Infra84Frame W P := {
-    ν := ν, μ := μ, hν := Tail.mem hT hν, hμ := Tail.mem hT hμ, hνμ := hνμ
+    ν := ν, μ := μ, hν := Tail.mem D.hT hν, hμ := Tail.mem D.hT hμ, hνμ := hνμ
     M := M, M' := M', hM := hM, hM' := hM'
     iso := iso, isoX := isoX, isoY := isoY
     C := C, Tt := Tt, Tt' := Tt'
@@ -65,7 +65,7 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     hfix := hfix, hsq := hsq, hsq' := hsq'
     hb := hb, hb' := hb', htypes := htypes
     questU := ιU, questC := ιC, ZU := ZU, ZC := ZC, hquest := hbig
-    T := T, hνT := hν, hμT := hμ, ready := hready
+    T := D.T, hνT := hν, hμT := hμ, ready := hready
   }
   obtain ⟨ιU', ιC', ZU', ZC', _AH, _jAH, -, hle, -, hdis'⟩ :=
     infra_84_small_witness_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig

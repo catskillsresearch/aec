@@ -63,5 +63,35 @@ def IsFreeFrom {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.
     (q : TupleOver K S W hν B) : Prop :=
   ∃ p : TupleOver K S W hμ A, ∃ e : p.idx ≃ q.idx, IsFreeLift p q f hf e
 
+/-- Internal transport of a free lift along a Galois identification of the source tuple.
+Not a paper statement. The approximation sequence moves with the type equality. The
+conclusion is one `IsFreeLift`, not the marginal instance of Lemma 8.4. -/
+theorem infra_freeLift_congr_src
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    {p p' : TupleOver K S W hμ A} {q : TupleOver K S W hν B}
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (e : p.idx ≃ q.idx) (e' : p.idx ≃ p'.idx)
+    (h : IsFreeLift p q f hf e)
+    (hs : SameGaloisType p p' e' (Equiv.refl p'.idx)) :
+    IsFreeLift p' q f hf (e'.symm.trans e) := by
+  sorry
+
+/-- Internal transport of a free lift along a Galois identification of the target tuple,
+over the same arrow `A → B`. Not a paper statement. The conclusion is one `IsFreeLift`,
+not the marginal instance of Lemma 8.4. -/
+theorem infra_freeLift_congr_tgt
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    {p : TupleOver K S W hμ A} {q q' : TupleOver K S W hν B}
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f)
+    (e : p.idx ≃ q.idx) (e' : q.idx ≃ q'.idx)
+    (h : IsFreeLift p q f hf e)
+    (hs : SameGaloisType q q' e' (Equiv.refl q'.idx)) :
+    IsFreeLift p q' f hf (e.trans e') := by
+  sorry
+
 end
 end AEC

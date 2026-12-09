@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T21:27:17Z\
-**`sorry` tokens in `AEC/`:** 52 · 33 open · 34 blocked · 0 idk · 1641 done + 104 provisional · 1812 nodes.
+**Updated:** 2026-12-09T21:49:03Z\
+**`sorry` tokens in `AEC/`:** 56 · 34 open · 37 blocked · 0 idk · 1641 done + 104 provisional · 1816 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_tail` | blocked | open |
-| `infra_general_tail_closed_under_subclass` | open | done |
+| `infra_84_joint_U_marg` | open | blocked |
+| `infra_84_tail` | open | blocked |
+| `infra_84_ready_subclass` | open | blocked |
 
 ## Open now
 
@@ -48,16 +49,17 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
+| `infra_72s_ret_subclass` | infra | retraction tail as an eligible subclass | `AEC/Section7/infra_72s_ret_subclass.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
 | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C | `AEC/Section8/infra_84_joint_C_marg.lean` |  |
-| `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' | `AEC/Section8/infra_84_joint_U_marg.lean` |  |
-| `infra_84_tail` | infra | 8.4 chained tail | `AEC/Section8/infra_84_tail.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
 | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
 | `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
 | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
+| `infra_freeLift_congr_src` | infra | free lift transported along the source type | `AEC/Section6/FreeExtension.lean` |  |
+| `infra_freeLift_congr_tgt` | infra | free lift transported along the target type | `AEC/Section6/FreeExtension.lean` |  |
 
 ## Blocked (IDK)
 
@@ -517,6 +519,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_69s_exists_seq` | infra | Lemma 6.9 (scheme): long approximation sequences |  |
 | done | `infra_78_copies_persist_at_limits` | infra | Prop 7.8: copies persist over X_i at cf > lambda limits |  |
 | done | `infra_78_tied_local_character` | infra | Tied local character + base monotonicity (Prop 6.13 tied form) |  |
+| open | `infra_freeLift_congr_src` | infra | free lift transported along the source type |  |
+| open | `infra_freeLift_congr_tgt` | infra | free lift transported along the target type |  |
 | done | `infra_general_tail_closed_under_subclass` | infra | general_tail_closed_under strengthened to EligibleSubclass |  |
 | done | `lemma_6_1` | goal | Lem 6.1 |  |
 | done | `lemma_6_11` | goal | Lem 6.11 |  |
@@ -670,6 +674,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72s_mixed_isolated` | infra | Lem 7.2(2) Moreover clause, mixed-level form, any scheme |  |
 | done | `infra_72s_mixed_marg` | infra | Lem 7.2 mixed (scheme): marginal tp(u/B) = tp(u/A)_{B^fr} read in the level-ν sections |  |
 | done | `infra_72s_mixed_move` | infra | Lem 7.2 mixed (scheme): a query from B read in a level-ν section B₀ |  |
+| open | `infra_72s_ret_subclass` | infra | retraction tail as an eligible subclass |  |
 | done | `infra_72s_tiedFree_restrict_factor` | infra | 7.2 restrict mixed lift |  |
 | done | `infra_72s_tied_of_isolated_mixed` | infra | Lem 7.2(2) mixed-level form, any scheme |  |
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |
@@ -1581,7 +1586,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
 | blocked | `infra_84_joint_U` | infra | 8.4 free lift in the layout | `infra_84_joint_U_marg`, `infra_84_tail` |
 | done | `infra_84_joint_U_ext` | infra | 8.4 layout extends the joint |  |
-| open | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' |  |
+| blocked | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' | `infra_freeLift_congr_src`, `infra_freeLift_congr_tgt` |
 | provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
 | blocked | `infra_84_joint_params` | infra | 8.4 joint with parameters | `infra_84_joint_U`, `infra_84_joint_restrict` |
 | provisional | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift | `infra_84_joint_C` |
@@ -1622,6 +1627,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_present_Fb_general` | infra | 8.4 present as F^b(H) (general) |  |
 | done | `infra_84_present_general` | infra | 8.4 present the pair |  |
 | done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
+| blocked | `infra_84_ready_subclass` | infra | Lemma 8.4 ready on an eligible subclass | `infra_72s_ret_subclass` |
 | provisional | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble | `infra_84_core` |
 | done | `infra_84_sameD_of_eq` | infra | Pointwise rewriting in D-diagram equality |  |
 | done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |
@@ -1637,7 +1643,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_strip_iso` | infra | 8.4 strip presentation iso |  |
 | done | `infra_84_strip_realize_single` | infra | Cor 6.7 strip step for Lemma 8.4 (P.scheme), diagram level: lists of a level-nu object over A (A_{H'}, all of it) realized inside C over A |  |
 | done | `infra_84_subobject_general` | infra | 8.4 level-ν subobject |  |
-| open | `infra_84_tail` | infra | 8.4 chained tail |  |
+| blocked | `infra_84_tail` | infra | 8.4 chained tail | `infra_84_ready_subclass` |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
 | done | `infra_84_thin_scheme_general` | infra | 8.4 thin witness |  |

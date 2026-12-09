@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T21:27:17Z",
+ "updated": "2026-12-09T21:49:03Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 52,
+ "sorryCount": 56,
  "doneCount": 1641,
  "counts": {
-  "open": 33,
-  "blocked": 34,
+  "open": 34,
+  "blocked": 37,
   "provisional": 104,
   "done": 1641,
   "idk": 0
@@ -18,8 +18,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
-  "blocked": 34,
+  "open": 34,
+  "blocked": 37,
   "provisional": 73,
   "done": 1472,
   "idk": 0
@@ -44,14 +44,19 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_tail",
-   "from": "blocked",
-   "to": "open"
+   "id": "infra_84_joint_U_marg",
+   "from": "open",
+   "to": "blocked"
   },
   {
-   "id": "infra_general_tail_closed_under_subclass",
+   "id": "infra_84_tail",
    "from": "open",
-   "to": "done"
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_ready_subclass",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -25385,6 +25390,36 @@
    "column": 6
   },
   {
+   "id": "infra_72s_ret_subclass",
+   "label": "retraction tail as an eligible subclass",
+   "section": 7,
+   "file": "AEC/Section7/infra_72s_ret_subclass.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "REPAIR OF STUB DECOMPOSITION: retAmalgamationTail levelwise amalgam and retractions on an EligibleSubclass. The set is testingClosed cut by labelSup, via infra_general_tail_closed_under_subclass.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "retraction tail as an eligible subclass",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [
+    "infra_general_tail_closed_under_subclass"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1
+  },
+  {
    "id": "infra_72s_tiedFree_restrict_factor",
    "label": "7.2 restrict mixed lift",
    "section": 7,
@@ -47165,7 +47200,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_84_built_V",
@@ -47222,7 +47257,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_84_built_marg",
@@ -47559,7 +47594,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_84_joint_C_marg",
@@ -47587,7 +47622,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_84_joint_T",
@@ -47622,7 +47657,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_84_joint_Tprime",
@@ -47657,7 +47692,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 6
   },
   {
    "id": "infra_84_joint_U",
@@ -47693,7 +47728,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_84_joint_U_ext",
@@ -47727,9 +47762,9 @@
    "label": "8.4 free marginal over A_H'",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_U_marg.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "REPAIR OF STUB DECOMPOSITION: the b-marginal over A_H' is the free lift of b/A",
+   "detail": "TRANSITIVE-BLOCKED on infra_freeLift_congr_src, infra_freeLift_congr_tgt. REPAIR OF STUB DECOMPOSITION: the b-marginal over A_H' is the free lift of b/A",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47738,9 +47773,15 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_freeLift_congr_src",
+    "infra_freeLift_congr_tgt"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_freeLift_congr_src",
+    "infra_freeLift_congr_tgt"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -47748,7 +47789,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_84_joint_diag",
@@ -47816,7 +47857,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_84_joint_restrict",
@@ -49026,6 +49067,42 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_84_ready_subclass",
+   "label": "Lemma 8.4 ready on an eligible subclass",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_ready_subclass.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_72s_ret_subclass. REPAIR OF STUB DECOMPOSITION: aec.tex 3399 and 3417. Infra84Ready at every level of one EligibleSubclass.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.4 ready on an eligible subclass",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_72s_ret_subclass"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_72s_diagonal",
+    "infra_72s_ret_subclass",
+    "infra_72s_tied_of_isolated_mixed",
+    "infra_84_cor67_general",
+    "infra_84_embed_general"
+   ],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 2
+  },
+  {
    "id": "infra_84_remaining",
    "label": "infra_84_remaining: remaining hole upstream of infra_84_assemble",
    "section": 8,
@@ -49235,7 +49312,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_84_strip_extension",
@@ -49508,9 +49585,9 @@
    "label": "8.4 chained tail",
    "section": 8,
    "file": "AEC/Section8/infra_84_tail.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "interpretation of aec.tex 3401 and 3420: cut D.T by the Lemma 7.2 diagonal, the strip testing tail, and Corollary 6.7",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_ready_subclass. interpretation of aec.tex 3401 and 3420: cut D.T by the Lemma 7.2 diagonal, the strip testing tail, and Corollary 6.7",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49519,13 +49596,14 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_ready_subclass"
+   ],
    "declKind": "theorem",
    "deps": [
-    "infra_72s_diagonal",
-    "infra_84_cor67_general",
-    "infra_84_embed_general",
-    "infra_general_tail_closed_under_subclass"
+    "infra_83_from_values",
+    "infra_83_values_general",
+    "infra_84_ready_subclass"
    ],
    "idk": false,
    "axioms": [
@@ -49534,7 +49612,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1
+   "column": 3
   },
   {
    "id": "infra_84_term_generation_single",
@@ -49950,7 +50028,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50798,7 +50876,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_9_1_above",
@@ -50838,7 +50916,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 7
   },
   {
    "id": "infra_9_1_assemble",
@@ -51148,7 +51226,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 8
   },
   {
    "id": "infra_9_2_assemble",
@@ -51714,7 +51792,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52758,6 +52836,62 @@
    "holes": [],
    "deps": [],
    "blockers": []
+  },
+  {
+   "id": "infra_freeLift_congr_src",
+   "label": "free lift transported along the source type",
+   "section": 6,
+   "file": "AEC/Section6/FreeExtension.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Internal: IsFreeLift moves across SameGaloisType of the source tuple. Not a paper statement.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "free lift transported along the source type",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 2
+  },
+  {
+   "id": "infra_freeLift_congr_tgt",
+   "label": "free lift transported along the target type",
+   "section": 6,
+   "file": "AEC/Section6/FreeExtension.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Internal: IsFreeLift moves across SameGaloisType of the target tuple. Not a paper statement.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "free lift transported along the target type",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 2
   },
   {
    "id": "infra_galois_transport_permitted",
@@ -69800,21 +69934,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_72s_diagonal",
-   "to": "infra_84_tail",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_embed_general",
-   "to": "infra_84_tail",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_cor67_general",
-   "to": "infra_84_tail",
-   "kind": "hard"
-  },
-  {
    "from": "infra_84_tail",
    "to": "infra_84_determine_general",
    "kind": "hard"
@@ -69845,13 +69964,63 @@
    "kind": "hard"
   },
   {
+   "from": "infra_72s_tied_of_isolated_mixed",
+   "to": "infra_72s_diagonal",
+   "kind": "hard"
+  },
+  {
    "from": "infra_general_tail_closed_under_subclass",
-   "to": "infra_84_tail",
+   "to": "infra_72s_ret_subclass",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_72s_ret_subclass",
+   "to": "infra_84_ready_subclass",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_72s_diagonal",
+   "to": "infra_84_ready_subclass",
    "kind": "hard"
   },
   {
    "from": "infra_72s_tied_of_isolated_mixed",
-   "to": "infra_72s_diagonal",
+   "to": "infra_84_ready_subclass",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_embed_general",
+   "to": "infra_84_ready_subclass",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_cor67_general",
+   "to": "infra_84_ready_subclass",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_ready_subclass",
+   "to": "infra_84_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_values_general",
+   "to": "infra_84_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_from_values",
+   "to": "infra_84_tail",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_freeLift_congr_src",
+   "to": "infra_84_joint_U_marg",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_freeLift_congr_tgt",
+   "to": "infra_84_joint_U_marg",
    "kind": "hard"
   },
   {
@@ -69997,9 +70166,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_joint_C_marg",
-  "infra_84_joint_U_marg",
-  "infra_84_tail",
+  "infra_72s_ret_subclass",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

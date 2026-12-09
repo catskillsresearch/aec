@@ -3041,6 +3041,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_72s_ret_subclass": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_72s_tiedFree_restrict_factor": [
    "propext",
    "Classical.choice",
@@ -6434,6 +6440,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_ready_subclass": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_remaining": [
    "propext",
    "sorryAx",
@@ -6806,6 +6818,18 @@
    "Quot.sound"
   ],
   "infra_9_8_remaining": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_freeLift_congr_src": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_freeLift_congr_tgt": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -7376,7 +7400,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T21:27:17Z",
+ "generated": "2026-12-09T21:49:03Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7967,6 +7991,7 @@
   "infra_72s_mixed_isolated": "theorem",
   "infra_72s_mixed_marg": "theorem",
   "infra_72s_mixed_move": "theorem",
+  "infra_72s_ret_subclass": "theorem",
   "infra_72s_tiedFree_restrict_factor": "theorem",
   "infra_72s_tied_of_isolated_mixed": "theorem",
   "infra_73_block_restriction": "theorem",
@@ -8645,6 +8670,7 @@
   "infra_84_present_Fb_general": "theorem",
   "infra_84_present_general": "theorem",
   "infra_84_range_map_subset": "theorem",
+  "infra_84_ready_subclass": "theorem",
   "infra_84_remaining": "theorem",
   "infra_84_sameD_of_eq": "theorem",
   "infra_84_same_relevel_single": "theorem",
@@ -8715,6 +8741,8 @@
   "infra_9_8_above": "theorem",
   "infra_9_8_assemble": "theorem",
   "infra_9_8_remaining": "theorem",
+  "infra_freeLift_congr_src": "theorem",
+  "infra_freeLift_congr_tgt": "theorem",
   "infra_galois_transport_permitted": "theorem",
   "infra_general_tail_closed_under_subclass": "theorem",
   "infra_pm_augment": "theorem",

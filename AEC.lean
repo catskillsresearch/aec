@@ -235,6 +235,7 @@ public import AEC.Section6.infra_general_tail_closed_under_subclass
 public import AEC.Section7.GeneralPackage
 public import AEC.Section7.general_lemma_7_2_mixed
 public import AEC.Section7.infra_72s_diagonal
+public import AEC.Section7.infra_72s_ret_subclass
 public import AEC.Section7.GeneralTheorem79Scheme
 public import AEC.Section7.GeneralTheorem713Scheme
 public import AEC.Section7.GeneralPresentationF
@@ -540,6 +541,7 @@ public import AEC.Section8.infra_84_strip_general
 public import AEC.Section8.infra_84_embed_general
 public import AEC.Section8.infra_84_cor67_general
 public import AEC.Section8.infra_84_bound_general
+public import AEC.Section8.infra_84_ready_subclass
 public import AEC.Section8.infra_84_tail
 public import AEC.Section8.infra_84_determine_general
 public import AEC.Section8.infra_84_built_V

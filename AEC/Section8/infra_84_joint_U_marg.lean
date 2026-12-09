@@ -20,9 +20,11 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- REPAIR OF STUB DECOMPOSITION (aec.tex 3412 "the marginal of b over A_{H'} is the
-prescribed free extension"). `F.M.realizes` is `b/A`, and `B.hfree` is the prescribed type
-of `D.val H'` over `A_{H'}`. The free-lift packaging is what Lemma 7.2 asks of the
-marginal. -/
+prescribed free extension"). `MarkedPair.realizes` identifies `b/A` with `P.assign` of `A`,
+`StationaryPrescription.along` is the free lift of that assignment along `B.aAH`, and
+`Infra84Built.hfree` identifies the marginal in `U_{H'}` with `P.assign` of `A_{H'}`.
+`infra_freeLift_congr_src` and `infra_freeLift_congr_tgt` move the free lift across those
+two type equalities. This statement is that one marginal instance. -/
 theorem infra_84_joint_U_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {F : Infra84Frame W P} (B : Infra84Built F) :
