@@ -2,6 +2,8 @@ module
 
 public import AEC.Section8.BAMatch83
 public import AEC.Section8.infra_83_bm_elem_general
+public import AEC.Section8.infra_83_insupp_incl_general
+public import AEC.Section8.infra_83_bm_img_sample_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -27,7 +29,8 @@ distinguished retraction index `i`, `r_(jdx i)(y_*)` is the `toA`-image of `r_i(
 supported in `s ∪ {i}` (`Template83G.retSupp`), its evaluation is `retFn` at the `i`-th index
 (`hretEval`, `ExpWit83.retEval`), and `infra_83_bm_elem_general` matches it through `G` with the
 image of `toA(r_i(y))` (`hcomm`).
-REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): piece of `infra_83_ba_match_general`. -/
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): piece of `infra_83_ba_match_general`.
+Proved from `infra_83_insupp_incl_general` and `infra_83_bm_img_sample_general`. -/
 theorem infra_83_bm_img_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
@@ -49,7 +52,28 @@ theorem infra_83_bm_img_general {K : AbstractElementaryClass.{u}} {S : SystemSha
     (hys : ∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
       D.occH I hI y = D.tH I hI s t → E.occ ⟨y.1, ys⟩ = B.tv s t) :
     ∀ i, ∃ x, toA.onVertex y.1 x = (E.AR.retr (jdx i)).onVertex y.1 ys := by
-  sorry
+  intro i
+  let s' : Finset I := insert i s
+  have hs' : 2 * s'.card ≤ N := by
+    have hle : s'.card ≤ s.card + 1 := Finset.card_insert_le i s
+    omega
+  have hs0' : s'.Nonempty := ⟨i, Finset.mem_insert_self i s⟩
+  let xH := D.ret I hI i y.1 y.2
+  let yH : Occurrence K S (W.asSystem (D.hT.1 hI) (D.Y I hI)) :=
+    ⟨y.1, (D.incl I hI).onVertex y.1 xH⟩
+  have hsuppY := infra_83_insupp_incl_general D I hI y.1 s' xH (D.retSupp I hI i y.1 y.2 s hy)
+  obtain ⟨ys', hG, hmatch⟩ :=
+    infra_83_bm_elem_general D I hI N κ B E φJ φW hm G hGdef yH s' hs0' hs' hsuppY
+  obtain ⟨tr, hocc, htv⟩ :=
+    infra_83_bm_img_sample_general D I hI N κ B E jdx hjdx y s hs0 hs hy ys hys i
+  have hpair := E.occ_inj ((hmatch tr hocc).trans htv)
+  have hys' : ys' = E.Sm.M.incl.onVertex y.1 ((E.AR.retr (jdx i)).onVertex y.1 ys) :=
+    eq_of_heq (Sigma.mk.inj hpair).2
+  have htoL : E.Sm.M.incl.onVertex y.1 (toA.onVertex y.1 xH) =
+      E.Sm.M.incl.onVertex y.1 ((E.AR.retr (jdx i)).onVertex y.1 ys) :=
+    (E.Sm.toL.onVertex y.1).injective (by
+      rw [← hcomm y.1 xH, hG, hys'])
+  exact ⟨xH, (E.Sm.M.incl.onVertex y.1).injective htoL⟩
 
 end
 end AEC

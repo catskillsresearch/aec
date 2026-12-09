@@ -548,6 +548,8 @@ public import AEC.Section8.infra_83_bm_elem_rep_image_general
 public import AEC.Section8.infra_83_bm_elem_rep_general
 public import AEC.Section8.infra_83_bm_elem_arrow_general
 public import AEC.Section8.infra_83_bm_elem_general
+public import AEC.Section8.infra_83_insupp_incl_general
+public import AEC.Section8.infra_83_bm_img_sample_general
 public import AEC.Section8.infra_83_bm_img_general
 public import AEC.Section8.infra_83_bm_mark_general
 public import AEC.Section8.infra_83_vertex_ls_general

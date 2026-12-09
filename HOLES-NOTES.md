@@ -4861,6 +4861,13 @@ English (aec.tex 3374, 3378): the representation tag of `occH y` is `u.label`. `
 ### infra_83_bm_elem_rep_coord_general proved (Dec 9)
 English (aec.tex 3374, 3378, 3382): each coordinate is `coord 2 k` applied to `t`. In the evaluation that is the chart position `u.pos k` (`hco`). `BMChartMatch83` sends an `inl` position through `cJ` and `cL_inl`, and an `inr` position directly, to `B.tv` of that coordinate term. Realization of `coord` and `hys` turn `B.tv` into `E.cL (t'.pos k)`, and `E.cL_inj` gives the position. Stated with `Fin.cast` along `hlab.symm`. Axioms `propext`, `Classical.choice`, `Quot.sound`. With the label lemma, `infra_83_bm_elem_rep_image_general`, `infra_83_bm_elem_rep_general`, and `infra_83_bm_elem_general` are sorry-free (axioms `propext`, `Classical.choice`, `Quot.sound`).
 
+### infra_83_bm_img_general pre-split (Dec 9)
+aec.tex 3383: "The images of u_* under the λ selected actual retractions belong to the embedded X_H, because their representing positions were included in the partial matching." aec.tex 3376: "The positions representing r_i(u) in J_H ... require only the additional index i."
+No existing lemma turns `InSupp83` on `Sum.inl` into `InSupp83` on `Sum.inr` along `incl` (grep of `InSupp83` in `AEC/Section8`).
+- `infra_83_insupp_incl_general` (sorry): support of `x` on the `X_H` presentation gives support of `(incl).onVertex x` on the `Y_H` presentation, same finite suborder.
+- `infra_83_bm_img_sample_general` (sorry): the `Y_H` occurrence of `r_i(y)` is `retFn` at index `i` applied to a term for `y`, and in the sample that term is `r_(jdx i)(y_*)`.
+- `infra_83_bm_img_general` is proved from the two, `retSupp`, `infra_83_bm_elem_general`, `hcomm`, and injectivity of `toL.onVertex` and `M.incl.onVertex` (`Language.Embedding`). Statement unchanged. No third stub. Edges into `infra_83_bm_img_general`.
+
 ### Handoff (Dec 9, after 642ab767)
 - `c0069dba`: pre-split `infra_83_bm_elem_rep_image_general` into `infra_83_bm_elem_rep_label_general` and `infra_83_bm_elem_rep_coord_general`. The coordinate equality is stated after `u.label = t'.label`, with `Fin.cast` along `hlab.symm`, so `SupportTerm.ext_of_label_eq` applies. Statement of the image lemma unchanged. Edges into it.
 - `b0ba3679`: label proved. The tag of `occH y` transfers along `t` by `infra_83_bm_elem_term_transfer_general`; `hys` and the uniqueness clause of `ExpWit83.repL` give `u.label = t'.label`. Axioms the standard three.

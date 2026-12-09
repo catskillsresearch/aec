@@ -4880,6 +4880,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_83_bm_img_sample_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_83_bm_mark_general": [
    "propext",
    "Classical.choice",
@@ -5245,6 +5251,12 @@
   ],
   "infra_83_hull_range": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_83_insupp_incl_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7141,7 +7153,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T14:48:50Z",
+ "generated": "2026-12-09T14:57:06Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8099,6 +8111,7 @@
   "infra_83_bm_elem_term_general": "theorem",
   "infra_83_bm_elem_term_transfer_general": "theorem",
   "infra_83_bm_img_general": "theorem",
+  "infra_83_bm_img_sample_general": "theorem",
   "infra_83_bm_mark_general": "theorem",
   "infra_83_bm_ret_general": "theorem",
   "infra_83_bm_sample_general": "theorem",
@@ -8174,6 +8187,7 @@
   "infra_83_hull_match_compat": "theorem",
   "infra_83_hull_mk_realize": "theorem",
   "infra_83_hull_range": "theorem",
+  "infra_83_insupp_incl_general": "theorem",
   "infra_83_isolation_descend_pair": "theorem",
   "infra_83_isolation_matched_general": "theorem",
   "infra_83_isolation_of_matched_tuple": "theorem",

@@ -1,0 +1,40 @@
+module
+
+public import AEC.Section8.BAMatch83
+
+/-!
+- result: Lemma 8.3 (The marked-pair template)
+- source: AEC/Section8/text.md:42
+- step: support on X_H passes along the inclusion to Y_H.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- English (Lemma 8.3 proof, aec.tex 3376, 3383): "The positions representing r_i(u) in J_H ...
+require only the additional index i"; "their representing positions were included in the partial
+matching." `retSupp` places `r_i(y)` in the `X_H` presentation (`Sum.inl`). The inclusion
+`X_H → Y_H` is the presentation's specified inclusion, so the same finite suborder supports
+`(incl).onVertex` on the `Y_H` side (`Sum.inr`).
+Piece of `infra_83_bm_img_general`. -/
+theorem infra_83_insupp_incl_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
+    (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ D.T) (v : S.Vertex) (s : Finset I)
+    (x : ((W.asSystem (D.hT.1 hI) (D.X I hI)).obj v).carrier)
+    (hx : InSupp83 D.F I s (Sum.inl v) ((D.eX I hI v).symm x)) :
+    InSupp83 D.F I s (Sum.inr v)
+      ((D.eY I hI v).symm ((D.incl I hI).onVertex v x)) := by
+  sorry
+
+end
+end AEC
