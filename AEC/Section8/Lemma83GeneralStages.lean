@@ -513,9 +513,13 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     occH I hI ⟨v, (incl I hI).onVertex v (ret I hI i v y)⟩ =
       @Language.Structure.funMap SL.L _ (lstr I hI) 2 (SL.retFn v)
         ![seq I hI i SL.retSlot, occH I hI ⟨v, y⟩]
-  /-- the mark as expansion data (3346 "... the inclusions, and the mark") -/
-  hmarkRel : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) x,
-    @Language.Structure.RelMap SL.L _ (lstr I hI) 1 SL.markRel ![x] ↔ ∃ k, x = occH I hI (b I hI k)
+  /-- the mark as expansion data (3346 "... the inclusions, and the mark"; 3354 "Designated
+  entries"): the mark entries are the values of the designated constants `markC`.
+  REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): replaces "the mark relation of `EH`
+  holds exactly at the mark", which fails at elements of `EH` outside every term hull. -/
+  hmarkC : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    ∃ e : bIdx I hI ≃ Fin P.n, ∀ k, occH I hI (b I hI k) =
+      @Language.Structure.funMap SL.L _ (lstr I hI) 0 (SL.markC (e k)) (fun i : Fin 0 => i.elim0)
   /-- the mark is named by closed terms: it lies in the value on every nonempty finite suborder -/
   markSupp : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) k
       (s : Finset I), s.Nonempty →
