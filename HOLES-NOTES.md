@@ -4778,6 +4778,15 @@ aec.tex 2103: "Fixed distinguished data are included in this request." aec.tex 3
 - `SampleLangData83G.ExpandsBy` is the body of `Expands` after `∃ Sm`; `Expands` is `∃ μ ∈ R, ∃ Sm, ExpandsBy`.
 - `SampleLang83G.expandsDD` is the fixed-data clause for the sample that witnesses an admissible structure. `infra_83_sample_dd_host_general` (sorry) supplies it. Deleted `infra_83_bm_sample_dd_general`: it quantified over an arbitrary `Sample83G`, and an automorphism of `X` moving a distinguished entry is a counterexample.
 
+### infra_83_sample_dd_host_general still sorry (Dec 9)
+`expandsDD` asks the clause for every `M` with `Adm M`. For the constructed language, `Adm` is `Expands ∧ DDEval`, and `Expands` is some `Sample83G`, not necessarily the one built in `infra_83_samples_high_general`. That construction does have the shape the fill needs: `L = TT.N.pres (stripAppend J Wo)`, `eL = TT.N.e`, and `eJ v = equivOfBijective (e.onVertex v) ∘ TT.N.e` where `e : TT.N.pres J → M.X` is permitted and bijective (`infra_82_exists_eligible`), so `Section8Arrows` gives `DD.Preserves e`. `hSL.choose_spec` is then the clause for `L`, and the `X` clause is that data pushed along `e`. An arbitrary proof of `Expands` does not carry `e`. Sorry left in place.
+
+### Handoff (Dec 9, after 44b0e4f7)
+- `44b0e4f7`: `ExpandsBy` factors `Expands`; `SampleLang83G.expandsDD` holds the fixed-data clauses; `infra_83_sample_dd_host_general` is the sorry that fills the field; `infra_83_bm_sample_dd_general` is deleted. Sorry count 43. Board check 0 problems. `infra_83_sample_expansion_general` is blocked on the new stub.
+- Earlier fills still stand: `26d40e3b` proved `infra_83_bm_tr_dd_general` and closed `infra_83_bm_toA_general`; `35f978d7` proved `infra_83_eval_ddgen_general`.
+- Quotes: aec.tex 2103 "Fixed distinguished data are included in this request."; aec.tex 3341 "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)"; aec.tex 3343 "L = F(J + W)".
+- Next leaf: extend the sample construction's returned data with the permitted arrow `e` (or the two `DDHostClause`s proved there) and consume that in `infra_83_sample_dd_host_general`. Then `infra_83_bm_elem_general` (aec.tex 3378 "The specified positions match those representing an actual tuple u_* ∈ Y"), proposed three-way split already recorded above.
+
 ### Dead-code cleanup (2026-12-09)
 Baseline warm `lake build` after touching `AEC/Section8/DDFixed.lean`: **4.7 s** real (`/tmp/aec_build_before.txt`). Reachability: `scratch/reach.lean` + `scratch/reach_roots_gen.py` → `scratch/reach.out` (19 `FILE_DEAD` whole files; Section1–3 paper-definition false positives kept per CLEANUP-PROMPT).
 
