@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T02:45:27Z\
-**`sorry` tokens in `AEC/`:** 44 · 35 open · 28 blocked · 0 idk · 1577 done + 119 provisional · 1759 nodes.
+**Updated:** 2026-12-09T02:51:35Z\
+**`sorry` tokens in `AEC/`:** 44 · 35 open · 29 blocked · 0 idk · 1577 done + 119 provisional · 1760 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_82_mixed_compute_marg` | open | done |
+| `infra_72s_mixed_isolated` | open | blocked |
 
 ## Open now
 
@@ -47,7 +47,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_72s_mixed_isolated` | infra | Lem 7.2(2) Moreover clause, mixed-level form, any scheme | `AEC/Section7/infra_72s_mixed_isolated.lean` |  |
+| `infra_72s_mi_over_A` | infra | Lem 7.2(2) Moreover, mixed, any scheme: competitor read over A | `AEC/Section7/infra_72s_mi_over_A.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
 | `infra_83_from_values` | infra | Lem 8.3 presentation of the values | `AEC/Section8/infra_83_from_values.lean` |  |
@@ -534,6 +534,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -659,9 +672,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72_over_B_isolation` | infra | Infra 7.2 over-B isolation |  |
 | done | `infra_72_tied_of_isolated_scheme` | infra | Lem 7.2 tied extension on a scheme |  |
 | done | `infra_72_tied_of_isolated_scheme_pos` | infra | Lem 7.2 tied extension with extra points |  |
+| open | `infra_72s_mi_over_A` | infra | Lem 7.2(2) Moreover, mixed, any scheme: competitor read over A |  |
 | done | `infra_72s_mixed_answer` | infra | Lem 7.2 mixed (scheme): answer in the sections carried back to the host of qB |  |
 | done | `infra_72s_mixed_ext` | infra | Lem 7.2 mixed (scheme): extension hypothesis read in the level-ν sections |  |
-| open | `infra_72s_mixed_isolated` | infra | Lem 7.2(2) Moreover clause, mixed-level form, any scheme |  |
+| blocked | `infra_72s_mixed_isolated` | infra | Lem 7.2(2) Moreover clause, mixed-level form, any scheme | `infra_72s_mi_over_A` |
 | done | `infra_72s_mixed_marg` | infra | Lem 7.2 mixed (scheme): marginal tp(u/B) = tp(u/A)_{B^fr} read in the level-ν sections |  |
 | done | `infra_72s_mixed_move` | infra | Lem 7.2 mixed (scheme): a query from B read in a level-ν section B₀ |  |
 | done | `infra_72s_tied_of_isolated_mixed` | infra | Lem 7.2(2) mixed-level form, any scheme |  |
@@ -940,19 +954,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 

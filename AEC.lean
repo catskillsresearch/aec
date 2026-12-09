@@ -443,6 +443,7 @@ public import AEC.Section7.infra_72s_mixed_move
 public import AEC.Section7.infra_72s_mixed_marg
 public import AEC.Section7.infra_72s_mixed_ext
 public import AEC.Section7.infra_72s_tied_of_isolated_mixed
+public import AEC.Section7.infra_72s_mi_over_A
 public import AEC.Section7.infra_72s_mixed_isolated
 public import AEC.Section8.infra_82_mixed_compute_marg
 public import AEC.Section8.infra_82_mixed_compute_diag

@@ -4347,3 +4347,11 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   refinement, 2816 "at sufficiently closed eligible levels"), and take `[CategoricalUnbounded K]` and
   `hTA : P.TiedAlongGeneral` (Definition 8.1, as `lemma_8_2` already does); `infra_82_mixed_preserve_above` now refines
   `R` by `lift` then `compute` before `test`.
+
+- **`infra_72s_mixed_isolated` assembled (Dec 8 night), not a repair.** Lemma 7.2 "Moreover" (2827-2830) for any scheme,
+  mixed levels: (d) the competitor's marginal is tied free (`infra_79s_tiedFreeMixed_right_congr`), (e) the competitor and
+  `qB` are both tied free lifts of `q` (`infra_72s_tied_of_isolated_mixed`) and Theorem 6.10 uniqueness
+  (`infra_610s_unique`) identifies them. Steps (a)-(c) (the competitor read over `A` is `q`, 2812 "tp(u'/A) = p and
+  D(u', c', Z) = D(u, c, Z) ⇒ q' = q") are the new stub `infra_72s_mi_over_A`; plan in its docstring: cross-level
+  transitivity `infra_79s_galois_trans`, a level-ν copy `infra_713s_level_copy`, and the testing theorem across levels
+  `infra_79s_id_testing` instead of the single-model realization route.
