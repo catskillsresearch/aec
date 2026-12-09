@@ -34,7 +34,8 @@ theorem infra_83_bm_elem_term_transfer_general {K : AbstractElementaryClass.{u}}
     (ψ : SL.L.Formula ({a // a ∈ s} × Fin SL.r)) :
     @Language.Formula.Realize SL.L _ (D.lstr I hI) _ ψ (fun p => D.seq I hI p.1.1 p.2) ↔
       ψ.Realize (fun p => B.base (B.φ p.1.1) p.2) := by
-  sorry
+  have hc : s.card ≤ N := by omega
+  exact B.transfer s hs0 hc ψ
 
 end
 end AEC

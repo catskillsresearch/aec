@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T14:26:01Z\
-**`sorry` tokens in `AEC/`:** 44 · 35 open · 29 blocked · 0 idk · 1591 done + 107 provisional · 1762 nodes.
+**Updated:** 2026-12-09T14:28:07Z\
+**`sorry` tokens in `AEC/`:** 43 · 34 open · 29 blocked · 0 idk · 1592 done + 107 provisional · 1762 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_83_bm_elem_term_transfer_general` | open | done |
 
 ## Open now
 
@@ -48,7 +50,6 @@ _None._
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_bm_elem_rep_general` | infra | Lemma 8.3 (scheme): the chart embedding sends the J_H + W_H representation | `AEC/Section8/infra_83_bm_elem_rep_general.lean` |  |
 | `infra_83_bm_elem_term_exists_general` | infra | Lemma 8.3 (scheme): a supported entry is a term over the bundle of s | `AEC/Section8/infra_83_bm_elem_term_exists_general.lean` |  |
-| `infra_83_bm_elem_term_transfer_general` | infra | Lemma 8.3 (scheme): formulas over the bundle of s transfer to the sample | `AEC/Section8/infra_83_bm_elem_term_transfer_general.lean` |  |
 | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H | `AEC/Section8/infra_83_bm_img_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
@@ -1207,8 +1208,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_83_bm_elem_general` | infra | Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_* | `infra_83_bm_elem_rep_general`, `infra_83_bm_elem_term_general` |
 | open | `infra_83_bm_elem_rep_general` | infra | Lemma 8.3 (scheme): the chart embedding sends the J_H + W_H representation |  |
 | open | `infra_83_bm_elem_term_exists_general` | infra | Lemma 8.3 (scheme): a supported entry is a term over the bundle of s |  |
-| provisional | `infra_83_bm_elem_term_general` | infra | Lemma 8.3 (scheme): a supported entry is a term and an occurrence of Y | `infra_83_bm_elem_term_exists_general`, `infra_83_bm_elem_term_transfer_general` |
-| open | `infra_83_bm_elem_term_transfer_general` | infra | Lemma 8.3 (scheme): formulas over the bundle of s transfer to the sample |  |
+| provisional | `infra_83_bm_elem_term_general` | infra | Lemma 8.3 (scheme): a supported entry is a term and an occurrence of Y | `infra_83_bm_elem_term_exists_general` |
+| done | `infra_83_bm_elem_term_transfer_general` | infra | Lemma 8.3 (scheme): formulas over the bundle of s transfer to the sample |  |
 | open | `infra_83_bm_img_general` | infra | Lemma 8.3 (scheme): the retraction images of a matched entry lie in the embedded X_H |  |
 | done | `infra_83_bm_mark_general` | infra | Lemma 8.3 (scheme): the matched mark is the sample mark |  |
 | done | `infra_83_bm_ret_general` | infra | Lemma 8.3 (scheme): the distinguished retraction indices of the matched sample |  |
