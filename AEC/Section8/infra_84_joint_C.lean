@@ -3,6 +3,8 @@ module
 public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.infra_84_joint_C_marg
 public import AEC.Section7.general_lemma_7_2_mixed
+public import AEC.Section7.infra_galois_transport_permitted
+public import AEC.Section7.RelativeIsolation
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -21,9 +23,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- English (aec.tex 3405, 3412): `b/C` is the prescribed free extension, and Lemma 7.2's
-mixed-level form gives `tp(b, u/C)` as the free lift of `tp(b, u/A)`. `A` is at level `ν`
-and `C` is at level `μ`. One `IsTiedFreeMixed`, not the joint with a tuple of `A_{H'}`. -/
+/-- interpretation (aec.tex 3405 "b/C and b'/C are the prescribed free extensions", and
+3412 "each bounded tuple of U, together with b, is isolated over A"). `F.ready.mixed` is
+Lemma 7.2 at the ready levels. The extension along `uT` is the host transport, and `hsq`
+rewrites `M.incl ≫ uT` to `aC ≫ cT` by `congrArg` on the whole inclusion. The marginal
+hypothesis is the mark. -/
 theorem infra_84_joint_C {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) {F : Infra84Frame W P} (B : Infra84Built F)
@@ -42,9 +46,75 @@ theorem infra_84_joint_C {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
         TupleOver K S W F.hμ F.C)
       (Equiv.refl (F.M.bIdx ⊕ ι)) := by
-  sorry
+  classical
+  obtain ⟨wι, Ziso, hfrag⟩ := IsIsolatingFragment.of_relativelyIsolated hiso
+  let q := asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)
+  let qB : TupleOver K S W F.hμ F.C :=
+    ⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
+      Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩
+  have hExt : SameGaloisType q (qB.restrict F.aC F.haC)
+      (Equiv.refl _) (Equiv.refl _) := by
+    have htr := infra_galois_transport_permitted F.M.incl F.M.incl_arrow F.uT F.huT
+      (seqJoint F.M.b u)
+    rcases htr with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, ?_, ?_⟩
+    · intro v
+      have hc' := hc v
+      exact hc'.trans (congrArg (fun emb => (f2.onVertex v).comp emb)
+        (congrArg (fun g => g.onVertex v) F.hsq))
+    · intro i
+      have hv' := hv i
+      have hval : (⟨(seqJoint F.M.b u i).1,
+          F.uT.onVertex (seqJoint F.M.b u i).1 (seqJoint F.M.b u i).2⟩ :
+          Occurrence K S (W.asSystem F.hμ F.Tt)) = qB.val i := by
+        cases i with
+        | inl j =>
+          simp [qB, seqJoint, SystemArrow.mapOcc]
+          rfl
+        | inr k =>
+          simp [qB, seqJoint, SystemArrow.mapOcc]
+          rfl
+      let φ (x : Occurrence K S (W.asSystem F.hμ F.Tt)) :
+          Occurrence K S (W.asSystem hρ top) :=
+        ⟨x.1, f2.onVertex x.1 x.2⟩
+      exact hv'.trans (congrArg φ hval)
+  have hbFin : #F.M.bIdx < ℵ₀ := by
+    haveI : Finite F.M.bIdx :=
+      Finite.of_equiv (Fin P.n) (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
+    exact Cardinal.lt_aleph0_of_finite _
+  have hι : #ι < F.M.μ := F.hM.symm ▸ hu
+  have hlen : #q.idx < F.M.μ := by
+    change #(F.M.bIdx ⊕ ι) < F.M.μ
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt (W.eligible_infinite _ F.M.hμ)
+      (hbFin.trans_le (W.eligible_infinite _ F.M.hμ)) hι
+  have hmem : F.M.μ ∈ F.T := F.hM.symm ▸ F.hνT
+  have hle : F.M.μ ≤ F.μ := F.hM.symm ▸ F.hνμ.le
+  have h72 := F.ready.mixed F.M.μ F.μ hmem F.hμT hle
+    (max ℵ₀ #q.idx) (le_max_left _ _)
+  have hsrc : q.marginal (Equiv.refl (F.M.bIdx ⊕ ι)) =
+      asTuple F.M.incl F.M.incl_arrow F.M.b := by
+    unfold TupleOver.marginal
+    congr
+  have htgt : qB.marginal ((Equiv.refl (F.M.bIdx ⊕ ι)).symm.trans (Equiv.refl (F.M.bIdx ⊕ ι))) =
+      (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx, fun j => F.uT.mapOcc (F.M.b j)⟩ :
+        TupleOver K S W F.hμ F.C) := by
+    unfold TupleOver.marginal
+    congr
+  have hmarg' : General.IsTiedFreeMixed F.aC
+      (q.marginal (Equiv.refl (F.M.bIdx ⊕ ι)))
+      (qB.marginal ((Equiv.refl (F.M.bIdx ⊕ ι)).symm.trans (Equiv.refl (F.M.bIdx ⊕ ι))))
+      (Equiv.refl F.M.bIdx) := by
+    cases hsrc
+    cases htgt
+    exact hmarg
+  exact h72 F.M.hμ F.hμ F.M.X F.C F.aC F.haC q qB (Equiv.refl _)
+    (Equiv.refl (F.M.bIdx ⊕ ι)) Ziso hle (le_max_right _ _) hlen rfl rfl
+    hfrag hExt hmarg'
 
-/-- The same mixed free lift inside `T'`, through `U ≃ U'`. -/
+/-- The same mixed free lift inside `T'`, through `U ≃ U'`.
+The given isolation is of the joint in `U`, while Lemma 7.2 at `U'` needs a fragment of the
+image joint. That transport is not the hypothesis, so this reading stays `sorry`. -/
 theorem infra_84_joint_Cprime {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) {F : Infra84Frame W P} (B : Infra84Built F)

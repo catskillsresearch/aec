@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T23:24:09Z",
+ "updated": "2026-12-09T23:29:42Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 48,
- "doneCount": 1648,
+ "sorryCount": 47,
+ "doneCount": 1650,
  "counts": {
-  "open": 32,
+  "open": 31,
   "blocked": 32,
-  "provisional": 104,
-  "done": 1648,
+  "provisional": 103,
+  "done": 1650,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 31,
   "blocked": 32,
-  "provisional": 73,
-  "done": 1479,
+  "provisional": 72,
+  "done": 1481,
   "idk": 0
  },
  "legend": {
@@ -44,13 +44,13 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_joint_U",
-   "from": "blocked",
-   "to": "open"
+   "id": "infra_84_joint_C",
+   "from": "open",
+   "to": "done"
   },
   {
-   "id": "infra_84_joint_U_marg",
-   "from": "open",
+   "id": "infra_84_joint_restrict",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -47559,7 +47559,7 @@
    "label": "8.4 mixed free lift in T",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_C.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Inside T, tp(b, u/C) is the mixed free lift of tp(b, u/A).",
    "path": "main",
@@ -47568,7 +47568,7 @@
    "paper": "8.4 mixed free lift in T",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47580,7 +47580,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47823,8 +47822,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_84_joint_U",
-    "infra_84_joint_restrict"
+    "infra_84_joint_U"
    ],
    "declKind": "theorem",
    "deps": [
@@ -47845,9 +47843,9 @@
    "label": "8.4 restrict the free lift",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_restrict.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The mixed free lift over C restricts along A_H' to C.",
+   "detail": "The mixed free lift over C restricts along A_H' to C.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47856,9 +47854,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_84_joint_C"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_72s_tiedFree_restrict_factor",
@@ -70140,7 +70136,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_joint_C",
   "infra_84_joint_U",
   "infra_9_6_above",
   "infra_9_7_above",
