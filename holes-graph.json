@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-09T04:43:16Z",
+ "updated": "2026-12-09T04:51:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
+ "sorryCount": 44,
  "doneCount": 1602,
  "counts": {
-  "open": 30,
+  "open": 33,
   "blocked": 28,
   "provisional": 107,
   "done": 1602,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 30,
+  "open": 33,
   "blocked": 28,
   "provisional": 75,
   "done": 1436,
@@ -42,18 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_83_sample_expansion_general",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_samples_language_general",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -37673,6 +37662,60 @@
    "column": 5
   },
   {
+   "id": "infra_83_ba_mark_general",
+   "label": "8.3 mark realizes p_{X_H} (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_ba_mark_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3379: the mixed stationary prescription shows the mark in Y_H realizes p_{X_H}.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 mark realizes p_{X_H} (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_83_ba_match_general",
+   "label": "8.3 matching a bounded list with a sample tuple (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_ba_match_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3372-3383: homogeneous sample, order-saturated extension of the partial matches, toA : X_H -> X, u ~ u_*, retraction images in X_H, sample isolation.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 matching a bounded list with a sample tuple (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
+  },
+  {
    "id": "infra_83_bounded_arity_isolation_general",
    "label": "8.3 bounded-arity isolation (general)",
    "section": 8,
@@ -37689,9 +37732,13 @@
    "sorryCount": 0,
    "holes": [],
    "deps": [
-    "infra_83_isolation_of_matched_tuple"
+    "infra_83_ba_mark_general",
+    "infra_83_ba_match_general"
    ],
-   "blockers": [],
+   "blockers": [
+    "infra_83_ba_mark_general",
+    "infra_83_ba_match_general"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -40202,6 +40249,35 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_83_isolation_matched_general",
+   "label": "8.3 isolation from a matched tuple (general)",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_isolation_matched_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3381-3385: Lemma 6.11 majority gives (7); Lemma 7.6 gives isolation. Any-scheme port of infra_83_isolation_of_matched_tuple.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.3 isolation from a matched tuple (general)",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [
+    "infra_83_isolation_of_matched_tuple"
+   ],
+   "blockers": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1
   },
   {
    "id": "infra_83_isolation_of_matched_tuple",
@@ -46156,6 +46232,7 @@
    "blockers": [
     "infra_83_bounded_arity_isolation_general",
     "infra_83_evaluate_on_H_general",
+    "infra_83_isolation_matched_general",
     "infra_83_remove_arity_general"
    ],
    "declKind": "theorem",
@@ -46163,6 +46240,7 @@
     "infra_83_bounded_arity_isolation_general",
     "infra_83_evaluate_on_H_general",
     "infra_83_homogeneous_hulls_general",
+    "infra_83_isolation_matched_general",
     "infra_83_remove_arity_general",
     "infra_83_samples_language_general",
     "infra_83_vertex_ls_general"
@@ -46186,7 +46264,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_83_values_realize_down",
@@ -46722,7 +46800,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_84_diagonal_tail",
@@ -48493,7 +48571,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -49344,7 +49422,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_above",
@@ -49384,7 +49462,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1
+   "column": 2
   },
   {
    "id": "infra_9_1_assemble",
@@ -49694,7 +49772,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -50260,7 +50338,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -61992,11 +62070,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_83_isolation_of_matched_tuple",
-   "to": "infra_83_bounded_arity_isolation_general",
-   "kind": "hard"
-  },
-  {
    "from": "infra_83_dominated_of_bounded_lists_at",
    "to": "infra_83_remove_arity_general",
    "kind": "hard"
@@ -67761,6 +67834,26 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_ba_mark_general",
+   "to": "infra_83_bounded_arity_isolation_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_ba_match_general",
+   "to": "infra_83_bounded_arity_isolation_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_isolation_matched_general",
+   "to": "infra_83_values_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_isolation_of_matched_tuple",
+   "to": "infra_83_isolation_matched_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -67903,10 +67996,9 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_core",
-  "infra_85_core",
-  "infra_86_scheme",
-  "infra_9_1_above",
+  "infra_83_ba_mark_general",
+  "infra_83_ba_match_general",
+  "infra_83_isolation_matched_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

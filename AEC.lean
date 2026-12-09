@@ -490,6 +490,9 @@ public import AEC.Section8.infra_83_evaluate_on_H_general
 public import AEC.Section8.infra_83_values_general
 public import AEC.Section8.infra_83_remove_arity_general
 public import AEC.Section8.infra_83_bounded_arity_isolation_general
+public import AEC.Section8.infra_83_isolation_matched_general
+public import AEC.Section8.infra_83_ba_mark_general
+public import AEC.Section8.infra_83_ba_match_general
 public import AEC.Section8.infra_83_vertex_ls_general
 public import AEC.Section8.infra_83_homogeneous_hulls_general
 public import AEC.Section8.infra_83_samples_high_general

@@ -2,6 +2,9 @@ module
 
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.TiedAlongGeneral
+public import AEC.Section8.infra_83_isolation_matched_general
+public import AEC.Section8.infra_83_ba_mark_general
+public import AEC.Section8.infra_83_ba_match_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -22,7 +25,12 @@ open FirstOrder Cardinal
 
 /-- English (Lemma 8.3 proof, "Bounded horizontal arity", 3372-3385): "The mixed stationary
 prescription first shows that the mark in Y_H realizes p_{X_H}. ... It follows that tp(b, c/X_H) is
-isolated relative to b." REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): restated from a trivially true support stub to a stage of the general `Template83G` (`Lemma83GeneralStages`). -/
+isolated relative to b." REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): restated from a trivially true support stub to a stage of the general `Template83G` (`Lemma83GeneralStages`).
+REPAIR OF STUB DECOMPOSITION (Dec 8 night, stage-5 split; not of the paper): proved from the mark
+piece `infra_83_ba_mark_general`, the matching piece `infra_83_ba_match_general` and the isolation
+property `hmatch` of the levels of `R` (`MatchedIsolation83`, supplied in `infra_83_values_general`
+by `infra_83_isolation_matched_general`; 3363 "Let H be a well-order of a sufficiently closed input
+size λ", 3385 "its fragment bound is below λ by closure"). -/
 theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
@@ -32,8 +40,15 @@ theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (D : Template83G W P R DD SL Hc)
-    (hLS : D.VertexLS) : D.BoundedArity hLS := by
-  sorry
+    (hLS : D.VertexLS) (hmatch : MatchedIsolation83 W R) : D.BoundedArity hLS := by
+  intro I _ _ _ hI
+  refine ⟨infra_83_ba_mark_general W P hpack harr hiso hTA hord hElig R hR D hLS I hI,
+    fun q cIdx c hc hq => ?_⟩
+  obtain ⟨l, hl, hlR, hIl, A, U, toA, htoA, incl, hincl, ι, r, hr, hι, halm, dU, hd, himg, hExt,
+    hIso⟩ := infra_83_ba_match_general W P hpack harr hiso hTA hord hElig R hR D hLS I hI q cIdx c
+      hc hq
+  exact hmatch #I l (D.hT.1 hI) hl (D.hTR hI) hlR hIl A U (D.X I hI) (D.Y I hI) toA htoA incl hincl
+    (D.incl I hI) (hLS.1 I hI).1 r hr hι halm _ dU hd himg hExt hIso
 
 end
 end AEC
