@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T01:21:43Z\
-**`sorry` tokens in `AEC/`:** 48 · 37 open · 36 blocked · 0 idk · 1552 done + 120 provisional · 1745 nodes.
+**Updated:** 2026-12-09T01:23:45Z\
+**`sorry` tokens in `AEC/`:** 47 · 36 open · 36 blocked · 0 idk · 1553 done + 120 provisional · 1745 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_713s_witness` | open | provisional |
-| `infra_713s_wt_prechain` | open | blocked |
+| `infra_713s_wt_succ` | open | done |
 
 ## Open now
 
@@ -49,7 +48,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_713s_wt_free` | infra | Lemma 7.12(1) (scheme): freeness of the marks | `AEC/Section7/infra_713s_wt_free.lean` |  |
 | `infra_713s_wt_limit` | infra | Lemma 7.12(1) (scheme): limit step | `AEC/Section7/infra_713s_wt_limit.lean` |  |
-| `infra_713s_wt_succ` | infra | Lemma 7.12(1) (scheme): successor step | `AEC/Section7/infra_713s_wt_succ.lean` |  |
 | `infra_82_mixed_preserve_compute_type` | infra | Lem 8.2 transported lists share a Galois type | `AEC/Section8/infra_82_mixed_preserve_compute_type.lean` |  |
 | `infra_82_mixed_reflect_types` | infra | Lem 8.2 small pair isomorphism test | `AEC/Section8/infra_82_mixed_reflect_types.lean` |  |
 | `infra_82_orbit_same_level_image_test` | infra | Lem 8.2 image pair orbit from the type-joint diagram | `AEC/Section8/infra_82_orbit_same_level_image_test.lean` |  |
@@ -626,8 +624,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_713s_witness_unique` | infra | Lemma 7.12 (scheme): witnessed lists have one whole type |  |
 | open | `infra_713s_wt_free` | infra | Lemma 7.12(1) (scheme): freeness of the marks |  |
 | open | `infra_713s_wt_limit` | infra | Lemma 7.12(1) (scheme): limit step |  |
-| blocked | `infra_713s_wt_prechain` | infra | Lemma 7.12(1) (scheme): the pre-chain in a common ambient | `infra_713s_wt_limit`, `infra_713s_wt_succ` |
-| open | `infra_713s_wt_succ` | infra | Lemma 7.12(1) (scheme): successor step |  |
+| blocked | `infra_713s_wt_prechain` | infra | Lemma 7.12(1) (scheme): the pre-chain in a common ambient | `infra_713s_wt_limit` |
+| done | `infra_713s_wt_succ` | infra | Lemma 7.12(1) (scheme): successor step |  |
 | done | `infra_713s_wu_base_R` | infra | Lemma 7.12(2) (scheme): the base state of the common-object recursion at the least stage |  |
 | done | `infra_713s_wu_cof_R` | infra | Lemma 7.12(2) (scheme): the limit step by a coherent union over a cofinal set of at most µ stages |  |
 | done | `infra_713s_wu_common` | infra | Lemma 7.12(2) (scheme): the common objects N_i and the final common ambient identifying every mark |  |

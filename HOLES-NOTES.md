@@ -4271,3 +4271,5 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   further). New definitions `General.TiedListPreChain` (the witnessing chain without its `free` field),
   `AllDominatedIncrement`, `FreeAt`, `toChain` in `infra_713s_wt_defs`, copied from the single-model
   `TiedListPreChain`. Interpretation, not a repair.
+- `infra_713s_wt_succ` proved (Dec 8): port of `infra_712_succ`; Theorem 7.9 existence for the finite mark read in
+  the ambient, then its same-level primeness clause with the identity type (`general_theorem_7_9_scheme`). Not a repair.
