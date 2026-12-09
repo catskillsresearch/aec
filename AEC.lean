@@ -538,6 +538,9 @@ public import AEC.Section8.infra_83_bm_tr_strong_general
 public import AEC.Section8.infra_83_bm_tr_dd_general
 public import AEC.Section8.infra_83_bm_tr_comm_general
 public import AEC.Section8.infra_83_bm_toA_general
+public import AEC.Section8.infra_83_bm_elem_term_general
+public import AEC.Section8.infra_83_bm_elem_rep_general
+public import AEC.Section8.infra_83_bm_elem_arrow_general
 public import AEC.Section8.infra_83_bm_elem_general
 public import AEC.Section8.infra_83_bm_img_general
 public import AEC.Section8.infra_83_bm_mark_general

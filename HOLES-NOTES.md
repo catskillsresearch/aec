@@ -4820,3 +4820,10 @@ Baseline warm `lake build` after touching `AEC/Section8/DDFixed.lean`: **4.7 s**
 ### infra_83_sample_dd_host_general proved (Dec 9)
 English (aec.tex 3341): "choose a pair X = F(J) ≤ Y, Y ≃ F(Z)". English (aec.tex 3343): "L = F(J + W)". English (aec.tex 2103): "Fixed distinguished data are included in this request." `PresBy` gives the permitted arrows; `hSL.choose_spec` and `DD.Preserves` give the two clauses. The index step is `Equiv.apply_symm_apply` on the inner round-trip (`σY (σY.symm i) = i`), closed by `simp only [Equiv.trans_apply, Equiv.apply_symm_apply, Equiv.symm_apply_apply]`. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 `infra_83_sample_expansion_general` is sorry-free: axioms `propext`, `Classical.choice`, `Quot.sound`. With it, `infra_83_samples_language_general`, `infra_83_eval_template_general`, `infra_83_evaluate_on_H_general`, `infra_83_eval_dd_general`, and `infra_83_eval_dd_incl_general` are done. Sorry count 42.
+
+### infra_83_bm_elem_general pre-split (Dec 9)
+aec.tex 3378: "The specified positions match those representing an actual tuple u_* ∈ Y." aec.tex 3374: "the positions representing u in J_H + W_H." aec.tex 3382: "The host-order embedding identifies u with u_*."
+- `infra_83_bm_elem_term_general` (sorry): an entry supported in `s` with `2|s| ≤ N` is a term over the bundle of `s` (`occTerm`, `tH`), and the same term in the sample is an occurrence of `Y` (`ExpWit83.vtx`, `B.tv`).
+- `infra_83_bm_elem_rep_general` (sorry): the `J_H + W_H` representation of the entry (`repLH`) is sent by `lexSumEmb83 φJ φW` to the representation of that occurrence (`ExpWit83.repL`, `BMChartMatch83`).
+- `infra_83_bm_elem_arrow_general` (sorry): `G` carries `toLH y` to `toL` of that occurrence (`hGdef`, `realize_map`).
+- `infra_83_bm_elem_general` is proved from the three. Its statement is unchanged. Edges: each stub → `infra_83_bm_elem_general`.

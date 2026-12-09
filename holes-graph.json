@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-09T14:11:07Z",
+ "updated": "2026-12-09T14:14:58Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
+ "sorryCount": 44,
  "doneCount": 1590,
  "counts": {
-  "open": 33,
+  "open": 35,
   "blocked": 29,
-  "provisional": 105,
+  "provisional": 106,
   "done": 1590,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 35,
   "blocked": 29,
-  "provisional": 73,
+  "provisional": 74,
   "done": 1423,
   "idk": 0
  },
@@ -44,39 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_eval_dd_general",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_eval_dd_incl_general",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_eval_template_general",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_evaluate_on_H_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_sample_dd_host_general",
+   "id": "infra_83_bm_elem_general",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_sample_expansion_general",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_83_samples_language_general",
-   "from": "provisional",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -37855,23 +37825,58 @@
    "column": 2
   },
   {
-   "id": "infra_83_bm_elem_general",
-   "label": "Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_*",
+   "id": "infra_83_bm_elem_arrow_general",
+   "label": "Lemma 8.3 (scheme): G carries the entry of L_H to the sample occurrence",
    "section": 8,
-   "file": "AEC/Section8/infra_83_bm_elem_general.lean",
+   "file": "AEC/Section8/infra_83_bm_elem_arrow_general.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 3374, 3378 'The specified positions match those representing an actual tuple u_* ∈ Y'",
+   "detail": "aec.tex 3382 'The host-order embedding identifies u with u_*'",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_*",
+   "paper": "Lemma 8.3 (scheme): G carries the entry of L_H to the sample occurrence",
    "sectionTitle": "Section 8",
    "verified": false,
    "sorryCount": 1,
    "holes": [],
    "deps": [],
    "blockers": [],
+   "declKind": "theorem",
+   "column": 1,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_83_bm_elem_general",
+   "label": "Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_*",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_elem_general.lean",
+   "status": "provisional",
+   "blocker": null,
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). aec.tex 3374, 3378 'The specified positions match those representing an actual tuple u_* ∈ Y'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): one entry of Y_H matched with an actual sample element u_*",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "infra_83_bm_elem_arrow_general",
+    "infra_83_bm_elem_rep_general",
+    "infra_83_bm_elem_term_general"
+   ],
+   "blockers": [
+    "infra_83_bm_elem_arrow_general",
+    "infra_83_bm_elem_rep_general",
+    "infra_83_bm_elem_term_general"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -37880,6 +37885,60 @@
    ],
    "declKind": "theorem",
    "column": 1
+  },
+  {
+   "id": "infra_83_bm_elem_rep_general",
+   "label": "Lemma 8.3 (scheme): the chart embedding sends the J_H + W_H representation",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_elem_rep_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3374 'the positions representing u in J_H + W_H'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): the chart embedding sends the J_H + W_H representation",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "column": 1,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "id": "infra_83_bm_elem_term_general",
+   "label": "Lemma 8.3 (scheme): a supported entry is a term and an occurrence of Y",
+   "section": 8,
+   "file": "AEC/Section8/infra_83_bm_elem_term_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "aec.tex 3378 'The specified positions match those representing an actual tuple u_* ∈ Y'",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "Lemma 8.3 (scheme): a supported entry is a term and an occurrence of Y",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "column": 1,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ]
   },
   {
    "id": "infra_83_bm_img_general",
@@ -67831,6 +67890,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_83_bm_elem_term_general",
+   "to": "infra_83_bm_elem_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_elem_rep_general",
+   "to": "infra_83_bm_elem_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_83_bm_elem_arrow_general",
+   "to": "infra_83_bm_elem_general",
+   "kind": "hard"
+  },
+  {
    "from": "infra_83_bm_elem_general",
    "to": "infra_83_ba_match_general",
    "kind": "hard"
@@ -68033,7 +68107,9 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_83_bm_elem_general",
+  "infra_83_bm_elem_arrow_general",
+  "infra_83_bm_elem_rep_general",
+  "infra_83_bm_elem_term_general",
   "infra_83_bm_img_general",
   "infra_9_6_above",
   "infra_9_7_above",

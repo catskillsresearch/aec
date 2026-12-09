@@ -1,6 +1,9 @@
 module
 
 public import AEC.Section8.BAMatch83
+public import AEC.Section8.infra_83_bm_elem_term_general
+public import AEC.Section8.infra_83_bm_elem_rep_general
+public import AEC.Section8.infra_83_bm_elem_arrow_general
 
 /-!
 - result: Lemma 8.3 (The marked-pair template)
@@ -27,7 +30,9 @@ u_* ∈ Y ... The host-order embedding identifies u with u_*." An entry `y` of `
 an occurrence `y_*` of the sample's `Y` (`vtxH`, `ExpWit83.vtx`), whose `J + W` representation is the
 `φ`-image of that of `y` (`repLH`, `ExpWit83.repL`, `BMChartMatch83`), so `G` carries the image of
 `y` in `L_H` to the image of `y_*` in `L`.
-REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): piece of `infra_83_ba_match_general`. -/
+REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): piece of `infra_83_ba_match_general`.
+Proved from `infra_83_bm_elem_term_general`, `infra_83_bm_elem_rep_general`, and
+`infra_83_bm_elem_arrow_general`. -/
 theorem infra_83_bm_elem_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
@@ -45,7 +50,11 @@ theorem infra_83_bm_elem_general {K : AbstractElementaryClass.{u}} {S : SystemSh
       G.onVertex y.1 ((D.toLH I hI).onVertex y.1 y.2) = E.Sm.toL.onVertex y.1 ys ∧
       ∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
         D.occH I hI y = D.tH I hI s t → E.occ ⟨y.1, ys⟩ = B.tv s t := by
-  sorry
+  obtain ⟨ys, ⟨t, ht⟩, htv⟩ :=
+    infra_83_bm_elem_term_general D I hI N κ B E y s hs0 hs hy
+  obtain ⟨u, hH, hS⟩ :=
+    infra_83_bm_elem_rep_general D I hI N κ B E φJ φW hm y s hs0 hs hy ys t ht htv
+  exact ⟨ys, infra_83_bm_elem_arrow_general D I hI E φJ φW G hGdef y ys u hH hS, htv⟩
 
 end
 end AEC
