@@ -5115,6 +5115,27 @@ One equivalence `e`, built as `Equiv.sumEmpty` at the index `(ι ⊕ bIdx) ⊕ �
 ### infra_84_lift_mu and infra_84_align_common (stubs, Dec 9)
 REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a well-order `H'` of size `ν` to `H' ⊕ₗ lvlOrder μ` and takes the Lemma 8.3 marked arrow (aec.tex 3369, mixed sizes). `infra_84_align_common` is one equivalence `e : (ι ⊕ bIdx) ⊕ β ≃ ((ι ⊕ bIdx) ⊕ β) ⊕ PEmpty`, shared by the `T`, `T'`, and layout lists.
 
+### infra_84_joint_U and infra_84_joint_C left sorry (Dec 9)
+`infra_84_joint_U` states, for every frame, `IsFreeLift` of `tp(b, u/A)` in `U` along `B.aAH` to the tuple in `U_{H'}`. `general_lemma_7_2` returns a tail of sufficiently closed levels and applies only there. Nothing puts `F.ν` on that tail. It also requires `SameGaloisType` of the tuple with its restriction along `B.aAH`, and `IsFreeLift` of the `b`-marginal. The stub assumes only isolation of `(b, u)`. `B.aAH` is not definitionally the template arrow: `hAH` is an `HEq` with `(D.val H').X`. Sorry left in place.
+
+`infra_84_joint_C` states `IsTiedFreeMixed` along `A → C` for every frame. `general_lemma_7_2_mixed` likewise applies only on its tail, and it requires the extension and marginal hypotheses. The frame records that the mark `b/C` is the prescribed type, not that the joint `(b, u)/C` is the mixed free lift of `(b, u)/A`. Sorry left in place.
+
+### Presentation interface for the strip embedding (Dec 9)
+aec.tex 3407: "The base presentation of the pair template is a natural term presentation into the already working scheme C. The presentation-invariant universal-strip result embeds V over A into A_{H'}." aec.tex 3345: "Proposition 6.15, in its presentation-invariant form".
+
+`Infra72TestingTail.N` has type `General.NaturalPresentation W fs (fun J => IsPadded J)`, with `fs : W.template.FiniteSupport`. `infra_84_embed_general` only calls `infra_72_testing_tail` and `infra_67s_strip_embed`. The strip proof uses `N.pres`, `N.e`, `N.adm_mono`, and `general_615_tower_exhaust`, whose arrow equation is `W.template.onOrder`, not an arbitrary template's `onOrder`. `NaturalPresentation.e` identifies `(W.template.present J).obj v` with `N.pres J`. `D.eX` identifies `(D.template.present J).obj (Sum.inl v)` with `(D.val J).X`. Those sources are not the same type, and `(D.val J).X` is an object at `(D.val J).μ`, not a `pres` field of a `NaturalPresentation` of `W.template`. The missing field is a `NaturalPresentation.e` (and the matching `onOrder` equation) whose source is `W.template.present`, which the chart base copy of the doubled template does not provide. Part B stops here.
+
+`infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` each still depend on `sorryAx`.
+
+### Handoff (Dec 9, after 07962b3e)
+- `d2643a01`: stub `infra_72s_tiedFree_restrict_factor`.
+- `de28fd81`: that restriction proved. Axioms the standard three.
+- `07962b3e`: `infra_84_joint_restrict` is the instance along `A → A_{H'} → C`. Provisional on `infra_84_joint_C`. Axioms the standard three.
+- `infra_84_joint_U` and `infra_84_joint_C` stay sorry: Lemma 7.2 applies on a closure tail, and the extension and marginal side conditions are not hypotheses of those stubs.
+- Part B stopped. The strip proof is tied to `W.template`, not to `D.eX`.
+- Sorry count 48. Done 1638.
+- Next leaf: `infra_84_joint_U` (column 1, Section 8). aec.tex 3412: "each bounded tuple of U, together with b, is isolated over A, whereas the marginal of b over A_{H'} is the prescribed free extension. Lemma 7.2 determines its joint type." The level `ν` has to lie on the tail `general_lemma_7_2` returns. `infra_85_core` was not started. aec.tex 3423: "At further sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level."
+
 ### infra_84_joint_restrict proved (Dec 9)
 Instance of `infra_72s_tiedFree_restrict_factor` along `A → A_{H'} → C`, using `B.aAH ≫ B.jAH = F.aC`. The mark index is finite, so together with `#ι < ν` the joint index is below `ν`. The conclusion is `IsTiedFreeMixed`, the predicate the general lemma produces. Axioms `propext`, `Classical.choice`, `Quot.sound`.
 
