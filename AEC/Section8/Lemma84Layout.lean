@@ -19,15 +19,15 @@ universe u
 
 open FirstOrder Cardinal
 
-/-- interpretation (aec.tex 3401, 3420). A tail inside an eligible class on which Lemma 7.2
-applies at every infinite `σ` below the level, the universal-strip testing tail contains the
-class, and Corollary 6.7 applies between its levels. The strip tail's testing function
-closes `ν` under `g(max(σ, ℵ₀))`. -/
+/-- interpretation (aec.tex 3401, 3417). A tail inside an eligible class on which Lemma 7.2
+applies at every infinite `σ` below the level, for tuples of size `< ν` in the mixed clause,
+the universal-strip testing tail contains the class, and Corollary 6.7 applies between its
+levels. The strip tail's testing function closes `ν` under `g(max(σ, ℵ₀))`. -/
 structure Infra84Ready {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (T5 T : Set Cardinal.{u}) : Prop where
-  same : ∀ σ, ℵ₀ ≤ σ → ∀ μ, μ ∈ T → σ < μ → Lemma72SameLevel W σ μ
-  mixed : ∀ σ, ℵ₀ ≤ σ → ∀ ν μ, ν ∈ T → μ ∈ T → σ < ν → ν ≤ μ →
-    Lemma72Mixed W σ ν μ
+  same : ∀ μ, μ ∈ T → ∀ σ, ℵ₀ ≤ σ → σ < μ → Lemma72SameLevel W σ μ
+  mixed : ∀ ν μ, ν ∈ T → μ ∈ T → ν ≤ μ →
+    ∀ σ, ℵ₀ ≤ σ → Lemma72Mixed W σ ν μ
   hembed : ∃ TT : Infra72TestingTail W T5, T ⊆ TT.T
   h67 : ∀ {ν μ : Cardinal.{u}}, ν ∈ T → μ ∈ T →
     ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν < μ →

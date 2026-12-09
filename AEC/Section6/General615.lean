@@ -798,7 +798,11 @@ previous member, and take their countable supremum. This gives arbitrarily large
 closed under that bound. The intersection with the bound-closure class is still closed under strictly
 increasing countable suprema." The paper's "closed under the bounds below with that cardinal included in
 their fixed input data" (Prop 6.15): a sub-tail of the closure tail `C.tail` of levels above `ℵ₀` closed under
-`g` (the testing function of Proposition 6.3). -/
+`g` (the testing function of Proposition 6.3).
+REPAIR OF STUB DECOMPOSITION (not of the paper): aec.tex 2132 also says the intersection
+is closed under strictly increasing countable suprema. That clause is
+`infra_general_tail_closed_under_subclass`. This Tail statement is what remains after
+forgetting `CountablySupClosed`. The proof is not routed through that sorry. -/
 theorem general_tail_closed_under {T5 : Set Cardinal.{u}} (hT5 : EligibleSubclass W.eligible T5)
     (C : LevelClosure W T5) (g : Cardinal.{u} → Cardinal.{u}) :
     ∃ T, Tail W.eligible T ∧ T ⊆ C.tail ∧

@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-09T20:55:12Z",
+ "updated": "2026-12-09T21:22:05Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 53,
+ "sorryCount": 54,
  "doneCount": 1639,
  "counts": {
-  "open": 33,
+  "open": 34,
   "blocked": 35,
   "provisional": 104,
   "done": 1639,
@@ -18,7 +18,7 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 33,
+  "open": 34,
   "blocked": 35,
   "provisional": 73,
   "done": 1470,
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_84_joint_U_ext",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -49517,13 +49511,15 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_72s_diagonal"
+    "infra_72s_diagonal",
+    "infra_general_tail_closed_under_subclass"
    ],
    "declKind": "theorem",
    "deps": [
     "infra_72s_diagonal",
     "infra_84_cor67_general",
-    "infra_84_embed_general"
+    "infra_84_embed_general",
+    "infra_general_tail_closed_under_subclass"
    ],
    "idk": false,
    "axioms": [
@@ -52781,6 +52777,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem",
+   "column": 1
+  },
+  {
+   "id": "infra_general_tail_closed_under_subclass",
+   "label": "general_tail_closed_under strengthened to EligibleSubclass",
+   "section": 6,
+   "file": "AEC/Section6/infra_general_tail_closed_under_subclass.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "REPAIR OF STUB DECOMPOSITION: aec.tex 2132 countable-sup closure of general_tail_closed_under, the closure points inside retAmalgamationTail. D.T is not that construction.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "general_tail_closed_under strengthened to EligibleSubclass",
+   "sectionTitle": "Section 6",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
    "column": 1
   },
   {
@@ -69826,6 +69850,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_general_tail_closed_under_subclass",
+   "to": "infra_84_tail",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69971,7 +70000,8 @@
   "infra_72s_diagonal",
   "infra_9_6_above",
   "infra_9_7_above",
-  "infra_9_8_above"
+  "infra_9_8_above",
+  "infra_general_tail_closed_under_subclass"
  ],
  "columnCount": 12
 }

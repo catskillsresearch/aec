@@ -6817,6 +6817,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_general_tail_closed_under_subclass": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_pm_augment": [
    "propext",
    "Classical.choice",
@@ -7372,7 +7378,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T20:55:12Z",
+ "generated": "2026-12-09T21:22:04Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8712,6 +8718,7 @@
   "infra_9_8_assemble": "theorem",
   "infra_9_8_remaining": "theorem",
   "infra_galois_transport_permitted": "theorem",
+  "infra_general_tail_closed_under_subclass": "theorem",
   "infra_pm_augment": "theorem",
   "infra_pm_closure": "theorem",
   "infra_pm_closure_map": "theorem",

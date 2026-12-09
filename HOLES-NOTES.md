@@ -5225,3 +5225,20 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 3407: "Present (A, U, b
 - `e60924ef`: `infra_84_built_V` proved from `infra_84_subobject_general`. Axioms the standard three.
 - Sorry count 46. Done 1631.
 - Next leaf: `infra_84_built_marg` (column 1, Section 8). aec.tex 3412: "whereas the marginal of b over A_{H'} is the prescribed free extension." Inside `U_{H'}` this is `Infra84Built.hfree`; inside `T` and `T'` it is `b/C` and `b'/C` restricted along `A_{H'} → C`.
+
+### Lemma 8.4 tails (input and output)
+
+REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 3399: "Let ν < µ be sufficiently closed levels where Lemma 8.3 holds." aec.tex 3417: "Close ν under the testing and placement costs for this fixed layout." aec.tex 2132: "The intersection with the bound-closure class is still closed under strictly increasing countable suprema."
+
+| Tail | Input | Output | How it is built |
+|---|---|---|---|
+| `D.T` | `EligibleSubclass` | `Tail` | `lemma_8_4` takes `Lemma83Conclusion` from `infra_83_remaining`: `infra_83_value_iso` on `W.eligible` (`EligibleSubclass` to `EligibleSubclass`), then `infra_83_values_general` on that class. The values theorem takes `EligibleSubclass R` and returns `Tail` (`T ⊆ R`). Inside, the class is cut by amalgamation, matched isolation, and arity removal, each `EligibleSubclass` to `EligibleSubclass`, and `infra_83_eval_colours_general` sets `T = {μ ∈ R \| ℵ₀ < μ ∧ \|L\| < μ ∧ ∀ v, \|Lab v\| < μ}`. That is a size filter, not the closure points of a bound function. |
+| `retAmalgamationTail` (`GeneralPackage.lean`) | `EligibleSubclass` | `Tail` | Calls `general_proposition_6_15`, then `{μ ∈ T \| labelSup fs < μ}`. Proposition 6.15 takes `EligibleSubclass` and returns `Tail`: `general_levelClosure`, then `general_tail_closed_under` of the Lemma 6.5 testing function. |
+| `infra_72s_tied_of_isolated_mixed` | `EligibleSubclass` | `EligibleSubclass` | One tail for every tuple of size `< ν`. It calls `infra_72_tied_of_isolated_scheme`, which calls `infra_72_tied_of_isolated_scheme_pos`, which calls `infra_72_testing_tail`. That testing tail is `testingClosed C g` cut by `eligibleTail` above `succ (labelSup fs)`. It is not `retAmalgamationTail` and it does not call `general_proposition_6_15`. |
+| Strip `TT` (`infra_84_embed_general`) | `EligibleSubclass` | `EligibleSubclass` (`TT.subclass`) | `infra_72_testing_tail` on the input class. |
+| Corollary 6.7 (`infra_84_cor67_general`, `hE67`) | `EligibleSubclass` | `EligibleSubclass` | `infra_67s_realize_larger`. |
+| `general_tail_closed_under` | `EligibleSubclass`, a `LevelClosure`, a function `g` | `Tail` | The set `{μ ∈ C.tail \| ℵ₀ < μ ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ}`. The docstring quotes aec.tex 2132: closed under countable suprema. The Lean conclusion does not record `CountablySupClosed`. |
+
+Chain order for `infra_84_tail`. EligibleSubclass to EligibleSubclass first: `W.eligible`, then `TT.subclass`, then Corollary 6.7. Lemma 8.3's input accepts an `EligibleSubclass`, and its output is a `Tail`, so it is not in that prefix. Then `eligibleTail _ (succ (succ ℵ₀))`. Then the Tail-valued steps: `retAmalgamationTail` of that eligible tail, and `D.T`.
+
+Those two `Tail`s cannot be stacked. `retAmalgamationTail` is built as the closure points of a function (`general_tail_closed_under`). `D.T` is not. The stub `infra_general_tail_closed_under_subclass` strengthens that closure from `Tail` to `EligibleSubclass`. `infra_general_tail_closed_under_of_subclass` is the Tail corollary (`⟨h.1, h.2.1⟩`). The proved `general_tail_closed_under` is not routed through the sorry, so Convention 5.3's existing proof does not take on `sorryAx`. `infra_72s_diagonal` returns a `Tail`: same-level Lemma 7.2 does not need the retraction tail to be an `EligibleSubclass`.
