@@ -6443,7 +6443,6 @@
   ],
   "infra_84_strip_iso": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7311,7 +7310,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T19:29:24Z",
+ "generated": "2026-12-09T19:32:34Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

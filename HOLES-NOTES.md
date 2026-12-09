@@ -5125,6 +5125,9 @@ REPAIR OF STUB DECOMPOSITION (not of the paper). `infra_84_lift_mu` extends a we
 - Sorry count 42. Done 1636. Provisional 103.
 - Next leaf: `infra_84_joint_T` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `infra_84_built` is the other open column-1 node in Section 8. `infra_85_core` was not started.
 
+### infra_84_strip_iso proved (Dec 9)
+`D.eX` and a scheme object with the same base-copy carriers, both commuting with the specified edges, give a bijective system arrow by `conjugate83` along the identity of the base copy. After rewriting `(D.val J).μ = ν`, the arrow is same-level, so `IsOrdinaryScheme` makes it a structural isomorphism and therefore permitted. Axioms `propext`, `Classical.choice`, `Quot.sound`. The same statement applies to `J` followed by the universal strip.
+
 ### Infra84Built pinned to the Lemma 8.3 value (stubs, Dec 9)
 REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 3407: "Present (A, U, b) as F^b(H) on a well-order of size ν. ... Append a universal strip to H, retaining size ν, to obtain H'. The base presentation of the pair template is a natural term presentation into the already working scheme C." `Infra84Built` now records the presentation isomorphism `(A, U, b) ≅ D.val H`, the strip embedding `H ↪o H'`, the template arrow `D.val H → D.val H'`, and `HEq` identifications of `AH` and `UH` with `(D.val H').X` and `(D.val H').Y`. `infra_84_strip_iso` is the bijective arrow from a scheme object with the base-copy carriers to `(D.val J).X`, via `D.eX` and the `X`-edge clause of `D.values`. `infra_84_built_embed` is restated so its codomain is `(D.val (J ⊕ strip)).X`; the presentation-level proof is kept as `infra_84_built_embed_pres`. `infra_84_lift_mu` already starts at `D.val H'`, which `hUH` identifies with `B.UH`, so its statement is unchanged.
 

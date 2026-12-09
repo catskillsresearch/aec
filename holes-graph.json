@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T19:29:24Z",
+ "updated": "2026-12-09T19:32:34Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1635,
+ "sorryCount": 43,
+ "doneCount": 1636,
  "counts": {
   "open": 32,
-  "blocked": 30,
+  "blocked": 29,
   "provisional": 103,
-  "done": 1635,
+  "done": 1636,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 32,
-  "blocked": 30,
+  "blocked": 29,
   "provisional": 72,
-  "done": 1467,
+  "done": 1468,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_built",
-   "from": "open",
-   "to": "blocked"
+   "id": "infra_84_built_embed",
+   "from": "blocked",
+   "to": "open"
   },
   {
-   "id": "infra_84_built_embed",
-   "from": "done",
-   "to": "blocked"
+   "id": "infra_84_strip_iso",
+   "from": "open",
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -47053,7 +47053,7 @@
    "file": "AEC/Section8/infra_84_built.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_built_embed. Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
+   "detail": "Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47079,7 +47079,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_built_V",
@@ -47113,7 +47113,7 @@
    "label": "8.4 strip embeddings",
    "section": 8,
    "file": "AEC/Section8/infra_84_built_embed.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "G(J) extends into G(J) with the universal strip, and that extension maps into C over V.",
    "path": "main",
@@ -47124,9 +47124,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_84_strip_iso"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_strip_iso"
@@ -47138,7 +47136,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_built_marg",
@@ -47470,7 +47468,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_Tprime",
@@ -47502,7 +47500,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_diag",
@@ -48923,7 +48921,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_strip_extension",
@@ -49117,7 +49115,7 @@
    "label": "8.4 strip presentation iso",
    "section": 8,
    "file": "AEC/Section8/infra_84_strip_iso.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The base copy of the pair template is isomorphic to D.val J via D.eX.",
    "path": "main",
@@ -49126,7 +49124,7 @@
    "paper": "8.4 strip presentation iso",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -49134,7 +49132,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -49606,7 +49603,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50454,7 +50451,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -50494,7 +50491,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -50804,7 +50801,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -51370,7 +51367,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -69521,7 +69518,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_strip_iso",
+  "infra_84_built_embed",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

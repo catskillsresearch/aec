@@ -45,7 +45,40 @@ theorem infra_84_strip_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
       (∀ v, Function.Bijective (iso.onVertex v)) ∧
       (∀ v x, iso.onVertex v (eG v x) = (D.eX J hJ v) x) ∧
       W.permitted (X := G) (Y := D.val J hJ |>.X) iso := by
-  sorry
+  subst hlev
+  let M := D.val J hJ
+  let hs : ∀ {i j : S.Vertex}, S.specified i j → S.doubled.specified (Sum.inl i) (Sum.inl j) :=
+    fun h => h
+  let A := restrictSide83 Sum.inl hs (D.template.present J)
+  let g : SystemArrow K S A A := SystemArrow.refl A
+  have hB : ∀ i j (h : S.specified i j)
+      (x : ((D.template.present J).obj (Sum.inl i)).carrier),
+      (W.asSystem M.hμ M.X).edge h (D.eX J hJ i x) =
+        D.eX J hJ j ((D.template.present J).edge
+          (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x) :=
+    (D.values J hJ).2.2.1
+  let iso := conjugate83 g eG (D.eX J hJ) heG hB
+  have hpt : ∀ v x, iso.onVertex v (eG v x) = D.eX J hJ v x := by
+    intro v x
+    have h := conjugate83_apply g eG (D.eX J hJ) heG hB v x
+    rw [show g.onVertex v x = x from Language.Embedding.refl_apply x] at h
+    exact h
+  have hbij : ∀ v, Function.Bijective (iso.onVertex v) := by
+    intro v
+    refine ⟨?_, ?_⟩
+    · intro a b hab
+      obtain ⟨x, rfl⟩ := (eG v).surjective a
+      obtain ⟨y, rfl⟩ := (eG v).surjective b
+      have hx := hpt v x
+      have hy := hpt v y
+      rw [hx, hy] at hab
+      exact congrArg (eG v) ((D.eX J hJ v).injective hab)
+    · intro z
+      obtain ⟨x, hx⟩ := (D.eX J hJ v).surjective z
+      exact ⟨eG v x, (hpt v x).trans hx⟩
+  refine ⟨iso, hbij, hpt, ?_⟩
+  have hIso : W.IsStructIso (X := G) (Y := M.X) iso := (hord G M.X iso).2 hbij
+  exact W.structural_iso G M.X iso hIso
 
 end
 end AEC
