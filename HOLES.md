@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T05:51:31Z\
-**`sorry` tokens in `AEC/`:** 53 · 43 open · 29 blocked · 0 idk · 1606 done + 107 provisional · 1785 nodes.
+**Updated:** 2026-12-09T05:54:33Z\
+**`sorry` tokens in `AEC/`:** 52 · 42 open · 29 blocked · 0 idk · 1607 done + 107 provisional · 1785 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_eval_template_general` | open | blocked |
+| `infra_83_chart_order_general` | open | done |
 
 ## Open now
 
@@ -50,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_83_XY_transport_general` | infra | Lemma 8.3 (scheme): inclusions F(J_I) → F(Z_I) → F(J_I + W_I) | `AEC/Section8/infra_83_XY_transport_general.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
-| `infra_83_chart_order_general` | infra | Lemma 8.3 (scheme): chart orders are linear orders on the chart sorts | `AEC/Section8/infra_83_chart_order_general.lean` |  |
 | `infra_83_charts_size_general` | infra | Lemma 8.3 (scheme): chart orders on H have size  | `AEC/Section8/infra_83_charts_size_general.lean` |  |
 | `infra_83_colMap_functor` | infra | Lemma 8.3: order maps of the chart colimits are functorial | `AEC/Section8/infra_83_colMap_functor.lean` |  |
 | `infra_83_eval_chartlink_general` | infra | Lemma 8.3 (scheme): chart positions of J_H, W_H term-defined on their supports | `AEC/Section8/infra_83_eval_chartlink_general.lean` |  |
@@ -1227,7 +1226,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_chart_generation` | infra | Lemma 8.3 proof: both directions of generation for X: a set closed under the X-restricted labels and the chosen representation positions meets X exactly in F(J_S), J_S its chart |  |
 | done | `infra_83_chart_generation_Y` | infra | Lemma 8.3 proof: both directions of generation for Y ≅ F(Z): transported representation positions (repTFun/repTStr) and S ∩ range e = e(F(Z_S)) for sets closed under transported labels and positions |  |
 | done | `infra_83_chart_order_colors` | infra | Lemma 8.3 proof: chart-order clauses in the X/Y sample-like classes (chartLt_X, chartLt_Y name the chart orders through g) and coherent colors recording two-variable formulas on increasing coordinate pairs; the pairMS2 colors record that increasing J- (Z-) coordinates are in chart order |  |
-| open | `infra_83_chart_order_general` | infra | Lemma 8.3 (scheme): chart orders are linear orders on the chart sorts |  |
+| done | `infra_83_chart_order_general` | infra | Lemma 8.3 (scheme): chart orders are linear orders on the chart sorts |  |
 | done | `infra_83_chart_relations` | infra | Lemma 8.3 proof: chart relations (X-/Y-chart predicates, chart orders) in the full language pairLangR4; template with chart relations (colors record the charts and their orders) |  |
 | done | `infra_83_chart_sub_of_points` | infra | X-chart of a matched piece lies in the image of X' from its points: if gY o inclu = F(emb) o F(e0) o psi with psi onto and every X-chart point of T lies in e0[J0], then F of the chart of T lies in gY[X'] (input (iii), hsub of piece_XH_of_chart) |  |
 | open | `infra_83_charts_size_general` | infra | Lemma 8.3 (scheme): chart orders on H have size  |  |
@@ -1279,7 +1278,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_83_eval_occ_general` | infra | Lemma 8.3 (scheme): occurrences of Y_H in the expansion, vertex reducts |  |
 | open | `infra_83_eval_ret_general` | infra | Lemma 8.3 (scheme): retractions of the evaluation and their supports |  |
 | open | `infra_83_eval_supp_general` | infra | Lemma 8.3 (scheme): horizontal supports and representation equalities |  |
-| blocked | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) | `infra_83_XY_transport_general`, `infra_83_chart_order_general`, `infra_83_charts_size_general`, `infra_83_colMap_functor`, `infra_83_eval_chartlink_general`, `infra_83_eval_dd_general`, `infra_83_eval_mark_general`, `infra_83_eval_occ_general`, `infra_83_eval_ret_general`, `infra_83_eval_supp_general`, `infra_83_eval_wit_general` |
+| blocked | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) | `infra_83_XY_transport_general`, `infra_83_charts_size_general`, `infra_83_colMap_functor`, `infra_83_eval_chartlink_general`, `infra_83_eval_dd_general`, `infra_83_eval_mark_general`, `infra_83_eval_occ_general`, `infra_83_eval_ret_general`, `infra_83_eval_supp_general`, `infra_83_eval_wit_general` |
 | open | `infra_83_eval_wit_general` | infra | Lemma 8.3 (scheme): vertex LS witness covers of the evaluated maps |  |
 | provisional | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `infra_83_eval_template_general` |
 | done | `infra_83_exists_gap` | infra | A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip |  |
