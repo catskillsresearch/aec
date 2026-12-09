@@ -4752,3 +4752,4 @@ English 3382: "The host-order embedding identifies u with u_* and embeds X_H int
 Baseline warm `lake build` after touching `AEC/Section8/DDFixed.lean`: **4.7 s** real (`/tmp/aec_build_before.txt`). Reachability: `scratch/reach.lean` + `scratch/reach_roots_gen.py` → `scratch/reach.out` (19 `FILE_DEAD` whole files; Section1–3 paper-definition false positives kept per CLEANUP-PROMPT).
 
 - `AEC/Section8/infra_82_mark_type_auto.lean`: removed `infra_82_mark_type_auto` (general `SystemShape`; superseded by `infra_82_mark_type_auto_single` in `PairOrbitSingle.lean`). Unreachable from all board nodes and paper results (`scratch/reach.lean`).
+- `AEC/Section7/infra_72_marginal_sequence.lean`: removed short marginal approximation-sequence API (superseded by `infra_72_marginal_sequence_long` used in `infra_72_tied_step_at_level`). Unreachable from all board nodes and paper results (`scratch/reach.lean`).
