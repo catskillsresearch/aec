@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T08:28:37Z\
-**`sorry` tokens in `AEC/`:** 45 · 36 open · 28 blocked · 0 idk · 1626 done + 106 provisional · 1796 nodes.
+**Updated:** 2026-12-09T08:32:50Z\
+**`sorry` tokens in `AEC/`:** 44 · 35 open · 28 blocked · 0 idk · 1627 done + 106 provisional · 1796 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_ra_step_general` | open | done |
+| `infra_83_ra_pullback_general` | open | done |
 
 ## Open now
 
@@ -50,7 +50,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
 | `infra_83_ra_exhaust_general` | infra | Lemma 8.3 (scheme): nested bounded lists exhausting Y_H with uniform finite horizontal arity per step and the vertex witness models | `AEC/Section8/infra_83_ra_exhaust_general.lean` |  |
-| `infra_83_ra_pullback_general` | infra | Lemma 8.3 (scheme): isolation pulls back along Y_H → V, so Y_H is all-dominated | `AEC/Section8/infra_83_ra_pullback_general.lean` |  |
 | `infra_83_ra_target_general` | infra | Lemma 8.3 (scheme): the target V all-dominated over X_H + b', b' of the prescribed type | `AEC/Section8/infra_83_ra_target_general.lean` |  |
 | `infra_83_ra_union_general` | infra | Lemma 8.3 (scheme): the union map Y_H → V is an arrow over X_H taking b to b' | `AEC/Section8/infra_83_ra_union_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
@@ -536,19 +535,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -956,6 +942,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1449,7 +1448,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_pilex_params` | infra | Lemma 8.3 proof: parameters for the lex power: ι = κ⁺.ord.ToType (small sets bounded) and V = Lex(ιᵒᵈ × ι) (endpoint-free, separates small S ≤ U) |  |
 | done | `infra_83_preclosure_general` | infra | 8.3 remaining pre-closure properties (general) |  |
 | open | `infra_83_ra_exhaust_general` | infra | Lemma 8.3 (scheme): nested bounded lists exhausting Y_H with uniform finite horizontal arity per step and the vertex witness models |  |
-| open | `infra_83_ra_pullback_general` | infra | Lemma 8.3 (scheme): isolation pulls back along Y_H → V, so Y_H is all-dominated |  |
+| done | `infra_83_ra_pullback_general` | infra | Lemma 8.3 (scheme): isolation pulls back along Y_H → V, so Y_H is all-dominated |  |
 | done | `infra_83_ra_step_general` | infra | Lemma 8.3 (scheme): Prop 7.5's constructive primeness along the lists |  |
 | open | `infra_83_ra_target_general` | infra | Lemma 8.3 (scheme): the target V all-dominated over X_H + b', b' of the prescribed type |  |
 | open | `infra_83_ra_union_general` | infra | Lemma 8.3 (scheme): the union map Y_H → V is an arrow over X_H taking b to b' |  |
@@ -1464,7 +1463,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_reindex` | infra | Lemma 8.3, 3g.13c.4: reindexing E(C) into E(A) along an order embedding whose range contains C |  |
 | done | `infra_83_relIso_piece_iff` | infra | Relative isolation is local to pieces: for a piece X <= Y_u <= Y holding a preimage d of (b, c), tp(b, c/X) in Y is isolated relative to b iff tp(d/X) in Y_u is (relIso_push / relIso_pull) |  |
 | provisional | `infra_83_remaining` | infra | infra_83_remaining: remaining hole upstream of infra_83_assemble | `infra_83_values_general` |
-| provisional | `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) | `infra_83_ra_exhaust_general`, `infra_83_ra_pullback_general`, `infra_83_ra_target_general`, `infra_83_ra_union_general` |
+| provisional | `infra_83_remove_arity_general` | infra | 8.3 remove arity / all-domination (general) | `infra_83_ra_exhaust_general`, `infra_83_ra_target_general`, `infra_83_ra_union_general` |
 | done | `infra_83_rep_language` | infra | Lemma 8.3 proof: representation-position functions (repLang, repStr; X and every superset of X closed; closed sets contain the chosen positions) and the pair languages with them (pairLangR ⊆ pairLangR2 ⊆ pairLangR3: hulls strong, ≤ LS(K) symbols) |  |
 | done | `infra_83_retSampleLike_good` | infra | In a RetSampleLike structure, for every finite A ⊆ J exactly μ codes have ret(c_i,-) fixing F(A) and sending F(Y) into F(J) |  |
 | done | `infra_83_retSample_Y_link` | infra | Sample F linked to its Y-copy: RetSampleLike strengthened (verified on the real samples, where the Y-copy F o iota has the range of F) so that F[M.Y], read through g, is closed under the Y-language (hT of piece_clauses_of_match) |  |

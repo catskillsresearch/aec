@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T08:28:37Z",
+ "updated": "2026-12-09T08:32:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 45,
- "doneCount": 1626,
+ "sorryCount": 44,
+ "doneCount": 1627,
  "counts": {
-  "open": 36,
+  "open": 35,
   "blocked": 28,
   "provisional": 106,
-  "done": 1626,
+  "done": 1627,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 36,
+  "open": 35,
   "blocked": 28,
   "provisional": 74,
-  "done": 1460,
+  "done": 1461,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_ra_step_general",
+   "id": "infra_83_ra_pullback_general",
    "from": "open",
    "to": "done"
   }
@@ -43931,7 +43931,7 @@
    "label": "Lemma 8.3 (scheme): isolation pulls back along Y_H → V, so Y_H is all-dominated",
    "section": 8,
    "file": "AEC/Section8/infra_83_ra_pullback_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3392-3393 'Consequently every bounded tuple of Y_H ... has this property. Thus Y_H is all-dominated'",
    "path": "main",
@@ -43942,11 +43942,12 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "deps": [],
+   "deps": [
+    "infra_79s_galois_trans"
+   ],
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -44360,7 +44361,6 @@
    ],
    "blockers": [
     "infra_83_ra_exhaust_general",
-    "infra_83_ra_pullback_general",
     "infra_83_ra_target_general",
     "infra_83_ra_union_general"
    ],
@@ -68854,6 +68854,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_79s_galois_trans",
+   "to": "infra_83_ra_pullback_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68999,7 +69004,6 @@
   "infra_83_ba_mark_general",
   "infra_83_ba_match_general",
   "infra_83_ra_exhaust_general",
-  "infra_83_ra_pullback_general",
   "infra_83_ra_target_general",
   "infra_83_ra_union_general",
   "infra_9_6_above",

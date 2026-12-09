@@ -64,7 +64,7 @@ theorem infra_83_remove_arity_general {K : AbstractElementaryClass.{u}}
   obtain ⟨h, hh, hcomp, hbm⟩ := infra_83_ra_union_general W hpack (D.hT.1 hI) (D.X I hI)
     (D.Y I hI) V (D.incl I hI) (hLS.1 I hI).1 g hg (D.b I hI) b' c e hcard hce hcov hSC d hd hGd
   exact infra_83_ra_pullback_general W hpack (D.hT.1 hI) (hRA.2.2 _ (D.hT.1 hI) hμR) (D.X I hI)
-    (D.Y I hI) V (D.incl I hI) (hLS.1 I hI).1 g hg (D.b I hI) b' h hh hcomp hbm hAllV
+    (D.Y I hI) V (D.incl I hI) (hLS.1 I hI).1 g hg (D.b I hI) b' h hh hcomp hbm hb hAllV
 
 end
 end AEC
