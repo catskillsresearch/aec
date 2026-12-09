@@ -4273,3 +4273,5 @@ copying their structure; the order combinatorics of `BlockRestriction.lean` (`In
   `TiedListPreChain`. Interpretation, not a repair.
 - `infra_713s_wt_succ` proved (Dec 8): port of `infra_712_succ`; Theorem 7.9 existence for the finite mark read in
   the ambient, then its same-level primeness clause with the identity type (`general_theorem_7_9_scheme`). Not a repair.
+- `infra_713s_wt_limit` proved (Dec 8): port of `infra_712_limit`; `general_54_directed_union` (identity law from
+  injectivity of the idempotent self-steps; size μ·μ = μ), the arrow into the ambient by its universal property. Not a repair.

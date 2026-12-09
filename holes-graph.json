@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T01:23:45Z",
+ "updated": "2026-12-09T01:24:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1553,
+ "sorryCount": 46,
+ "doneCount": 1554,
  "counts": {
   "open": 36,
-  "blocked": 36,
+  "blocked": 35,
   "provisional": 120,
-  "done": 1553,
+  "done": 1554,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 36,
-  "blocked": 35,
+  "blocked": 34,
   "provisional": 87,
-  "done": 1389,
+  "done": 1390,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_713s_wt_succ",
+   "id": "infra_713s_wt_limit",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_713s_wt_prechain",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -4238,7 +4243,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -7725,7 +7730,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8054,7 +8059,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8517,7 +8522,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 2,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8601,7 +8606,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -8760,7 +8765,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 1,
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
@@ -9298,7 +9303,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9469,7 +9474,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10245,7 +10250,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_11_10_tb_common",
@@ -10334,7 +10339,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_10_tree",
@@ -10378,7 +10383,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10412,7 +10417,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 5
   },
   {
    "id": "infra_11_10_zero",
@@ -10460,7 +10465,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7
+   "column": 6
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10492,7 +10497,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -10534,7 +10539,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10864,7 +10869,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_11_free_lift",
@@ -10904,7 +10909,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_11_fresh_one",
@@ -11089,7 +11094,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 8,
+   "column": 7,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11522,7 +11527,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_12_chosen",
@@ -11569,7 +11574,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_12_closure",
@@ -11665,7 +11670,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_12_cu_reflect",
@@ -11693,7 +11698,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_12_cu_span",
@@ -11721,7 +11726,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_12_fb_contra",
@@ -11778,7 +11783,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_12_fb_product",
@@ -11812,7 +11817,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_12_fh_image",
@@ -11840,7 +11845,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_12_fh_scheme",
@@ -11870,7 +11875,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_12_finite",
@@ -11964,7 +11969,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12049,7 +12054,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12379,7 +12384,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 7
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -12455,7 +12460,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 8
   },
   {
    "id": "infra_11_13_embed",
@@ -12501,7 +12506,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -12997,7 +13002,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_11_5_glue_pointed",
@@ -13027,7 +13032,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_5_glue_system",
@@ -13337,7 +13342,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13420,7 +13425,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13451,7 +13456,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13483,7 +13488,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13538,7 +13543,7 @@
     "theorem_2_6"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13763,7 +13768,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 7,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14186,7 +14191,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_11_9_setup",
@@ -14546,7 +14551,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 10
   },
   {
    "id": "infra_12_3_above",
@@ -16354,7 +16359,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_14_4_assemble",
@@ -16705,7 +16710,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_14_4_zero_system",
@@ -16979,7 +16984,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_14_5_remaining",
@@ -23433,7 +23438,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_713s_continuity",
@@ -23466,7 +23471,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23599,7 +23604,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23645,7 +23650,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_713s_lift_proj",
@@ -23742,7 +23747,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -23848,14 +23853,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_713s_wt_limit",
    "label": "Lemma 7.12(1) (scheme): limit step",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wt_limit.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3062 'At limits take the coherent unions.'",
    "path": "main",
@@ -23863,16 +23868,17 @@
    "paperGoal": false,
    "paper": "Lemma 7.12(1) (scheme): limit step",
    "sectionTitle": "Section 7",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "general_54_directed_union"
+   ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -23883,7 +23889,7 @@
    "label": "Lemma 7.12(1) (scheme): the pre-chain in a common ambient",
    "section": 7,
    "file": "AEC/Section7/infra_713s_wt_prechain.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "aec.tex 3062 'maintain a common ambient containing the original list and the already constructed witnessing chain ... At limits take the coherent unions.'",
    "path": "main",
@@ -23894,9 +23900,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_713s_wt_limit"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_713s_wt_limit",
@@ -23909,7 +23913,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_713s_wt_succ",
@@ -66835,6 +66839,11 @@
    "kind": "hard"
   },
   {
+   "from": "general_54_directed_union",
+   "to": "infra_713s_wt_limit",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -66972,10 +66981,13 @@
  ],
  "frontier": [
   "infra_10_7_prime_hull",
+  "infra_10_7_st_chain",
+  "infra_10_7_st_local",
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_713s_wt_limit",
+  "infra_713s_wt_free",
+  "infra_713s_wt_prechain",
   "infra_82_mixed_preserve_compute_type",
   "infra_82_mixed_reflect_types",
   "infra_82_orbit_same_level_image_test",
@@ -66989,5 +67001,5 @@
   "infra_9_7_above",
   "infra_9_8_above"
  ],
- "columnCount": 13
+ "columnCount": 12
 }
