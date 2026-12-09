@@ -5002,7 +5002,6 @@
   ],
   "infra_83_eval_colours_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7150,7 +7149,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T05:11:35Z",
+ "generated": "2026-12-09T05:17:13Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

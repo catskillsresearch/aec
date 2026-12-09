@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T05:11:35Z\
-**`sorry` tokens in `AEC/`:** 44 · 34 open · 28 blocked · 0 idk · 1604 done + 107 provisional · 1773 nodes.
+**Updated:** 2026-12-09T05:17:13Z\
+**`sorry` tokens in `AEC/`:** 43 · 33 open · 28 blocked · 0 idk · 1605 done + 107 provisional · 1773 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_83_sample_transfer_general` | open | done |
+| `infra_83_eval_colours_general` | open | done |
 
 ## Open now
 
@@ -49,7 +49,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_83_ba_mark_general` | infra | 8.3 mark realizes p_{X_H} (general) | `AEC/Section8/infra_83_ba_mark_general.lean` |  |
 | `infra_83_ba_match_general` | infra | 8.3 matching a bounded list with a sample tuple (general) | `AEC/Section8/infra_83_ba_match_general.lean` |  |
-| `infra_83_eval_colours_general` | infra | 8.3 colours evaluated on H (general) | `AEC/Section8/infra_83_eval_colours_general.lean` |  |
 | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) | `AEC/Section8/infra_83_eval_template_general.lean` |  |
 | `infra_84_core` | infra | Lem 8.4 testing bound | `AEC/Section8/infra_84_core.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
@@ -1258,9 +1257,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_83_em_presentation_section2` | infra | Lemma 8.3 reuse check: Section 2 pieces carry PieceEnum data (generic presentation instance) |  |
 | done | `infra_83_embed_of_lists` | infra | List-based tower (Prop 7.5(1) without strong-submodel stages): if Y is covered by a directed family of strong witness substructures each inside one of nested small lists s n, and every (b, s n) is isolated relative to b over X, then Y maps over X into every N realizing tp(b/X), b to b' (element-wise map from consistent realizations; strong on each witness via the Galois amalgam; glued by arrow_of_substructure_cover) |  |
 | done | `infra_83_embed_of_tower` | infra | Prop 7.5(1) along one chosen tower: if Y is exhausted by a countable tower of small strong submodels M n (b in M 0) and each (b, M n) is isolated relative to b over X, Y maps over X into every N realizing tp(b/X) sending b to b'; infra_75_embed with AllDominated replaced by isolation on the given stages (the paper's arity removal with bounded-width stages) |  |
-| open | `infra_83_eval_colours_general` | infra | 8.3 colours evaluated on H (general) |  |
+| done | `infra_83_eval_colours_general` | infra | 8.3 colours evaluated on H (general) |  |
 | open | `infra_83_eval_template_general` | infra | 8.3 template read off the evaluation on H (general) |  |
-| provisional | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `infra_83_eval_colours_general`, `infra_83_eval_template_general` |
+| provisional | `infra_83_evaluate_on_H_general` | infra | 8.3 evaluate template on H (general) | `infra_83_eval_template_general` |
 | done | `infra_83_exists_gap` | infra | A (nu^+)-order-saturated order J, nu regular, has a nu-gap: a lower set A such that fewer than nu points of A are bounded above in A and fewer than nu points of A^c are bounded below in A^c (strictly increasing nu-sequence by extend_strictMono, its lower hull, saturation of the cut (range, S')); the cut where Lemma 8.3 inserts the fresh convex strip |  |
 | done | `infra_83_expansion_transport` | infra | Transport of a pair-language expansion along a tau-isomorphism: if A0's L-structure has phi-reduct its L'-structure and e : A0 = A as L'-structures, the induced L-structure on A has phi-reduct the L'-structure of A (hAf/hAr of piece_clauses_of_match for scheme values) |  |
 | done | `infra_83_finPieces_pieces` | infra | Generic EM value F.limit I: if every F.obj k has size <= lam, the pieces range(canon(J ∪ {i0})) for finite J ⊆ I are monotone, size <= lam, strong and covering (template piece data for Y_I ≅ FY.limit I) |  |

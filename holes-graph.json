@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T05:11:35Z",
+ "updated": "2026-12-09T05:17:13Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1604,
+ "sorryCount": 43,
+ "doneCount": 1605,
  "counts": {
-  "open": 34,
+  "open": 33,
   "blocked": 28,
   "provisional": 107,
-  "done": 1604,
+  "done": 1605,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 34,
+  "open": 33,
   "blocked": 28,
   "provisional": 75,
-  "done": 1438,
+  "done": 1439,
   "idk": 0
  },
  "legend": {
@@ -44,7 +44,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_83_sample_transfer_general",
+   "id": "infra_83_eval_colours_general",
    "from": "open",
    "to": "done"
   }
@@ -39096,7 +39096,7 @@
    "label": "8.3 colours evaluated on H (general)",
    "section": 8,
    "file": "AEC/Section8/infra_83_eval_colours_general.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 3360-3363: the coherent colours realized along every well-order H at a tail of levels of R (EvalCol83G).",
    "path": "main",
@@ -39111,7 +39111,6 @@
    "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -39171,7 +39170,6 @@
     "infra_83_value_pair"
    ],
    "blockers": [
-    "infra_83_eval_colours_general",
     "infra_83_eval_template_general"
    ],
    "axioms": [
@@ -68111,7 +68109,6 @@
   "infra_12_6_above",
   "infra_83_ba_mark_general",
   "infra_83_ba_match_general",
-  "infra_83_eval_colours_general",
   "infra_83_eval_template_general",
   "infra_9_6_above",
   "infra_9_7_above",
