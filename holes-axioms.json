@@ -6097,6 +6097,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_bound_step_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_closedLevel_single": [
    "propext",
    "Classical.choice",
@@ -6224,6 +6230,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_layout_type_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_local_realization_sameD": [
    "propext",
    "Classical.choice",
@@ -6231,6 +6243,12 @@
   ],
   "infra_84_local_realization_single": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_local_sat_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6271,6 +6289,12 @@
   ],
   "infra_84_placed_comparison_general": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_placed_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6320,6 +6344,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_small_witness_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_strip_extension": [
    "propext",
    "Classical.choice",
@@ -6362,6 +6392,12 @@
   ],
   "infra_84_tests_of_sameGaloisType": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_thin_scheme_general": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7204,7 +7240,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T17:02:40Z",
+ "generated": "2026-12-09T17:07:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8408,6 +8444,7 @@
   "infra_84_assemble": "theorem",
   "infra_84_base_testing_single": "theorem",
   "infra_84_bound_general": "theorem",
+  "infra_84_bound_step_general": "theorem",
   "infra_84_closedLevel_single": "theorem",
   "infra_84_cor67_general": "theorem",
   "infra_84_core": "theorem",
@@ -8433,8 +8470,10 @@
   "infra_84_layout_testing_single_presented": "theorem",
   "infra_84_layout_tests_determined": "theorem",
   "infra_84_layout_type_determined": "theorem",
+  "infra_84_layout_type_general": "theorem",
   "infra_84_local_realization_sameD": "theorem",
   "infra_84_local_realization_single": "theorem",
+  "infra_84_local_sat_general": "theorem",
   "infra_84_marked_tuple_isolated": "theorem",
   "infra_84_mixed_tests_of_amalgam": "theorem",
   "infra_84_object_testing_single": "theorem",
@@ -8443,6 +8482,7 @@
   "infra_84_pair_bounded_generation": "theorem",
   "infra_84_pair_generator_tests_agree": "theorem",
   "infra_84_placed_comparison_general": "theorem",
+  "infra_84_placed_general": "theorem",
   "infra_84_present_Fb_general": "theorem",
   "infra_84_present_general": "theorem",
   "infra_84_range_map_subset": "theorem",
@@ -8452,6 +8492,7 @@
   "infra_84_scheme_diagramEq_iff_sameD": "theorem",
   "infra_84_segment_chart_of_diagramEq": "theorem",
   "infra_84_single": "theorem",
+  "infra_84_small_witness_general": "theorem",
   "infra_84_strip_extension": "theorem",
   "infra_84_strip_extension_general": "theorem",
   "infra_84_strip_general": "theorem",
@@ -8461,6 +8502,7 @@
   "infra_84_subobject_general": "theorem",
   "infra_84_term_generation_single": "theorem",
   "infra_84_tests_of_sameGaloisType": "theorem",
+  "infra_84_thin_scheme_general": "theorem",
   "infra_84_thin_witness": "theorem",
   "infra_84_thin_witness_general": "theorem",
   "infra_84_transfer_of_agreeOn": "theorem",

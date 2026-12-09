@@ -536,6 +536,12 @@ public import AEC.Section8.infra_84_embed_general
 public import AEC.Section8.infra_84_cor67_general
 public import AEC.Section8.infra_84_bound_general
 public import AEC.Section8.infra_84_determine_general
+public import AEC.Section8.infra_84_layout_type_general
+public import AEC.Section8.infra_84_local_sat_general
+public import AEC.Section8.infra_84_placed_general
+public import AEC.Section8.infra_84_bound_step_general
+public import AEC.Section8.infra_84_small_witness_general
+public import AEC.Section8.infra_84_thin_scheme_general
 public import AEC.Section8.infra_83_ba_mark_general
 public import AEC.Section8.infra_83_ba_match_general
 public import AEC.Section8.infra_83_sample_dd_host_general

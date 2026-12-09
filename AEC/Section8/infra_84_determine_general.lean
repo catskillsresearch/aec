@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.Lemma84Route
+public import AEC.Section8.infra_84_thin_scheme_general
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -28,10 +29,16 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (_hTA : P.TiedAlongGeneral)
     (_hord : IsOrdinaryScheme W) (_hElig : EligibleSubclass W.eligible W.eligible)
-    (_hpres : Lemma83Conclusion W P) (_hsub : Infra84Subobject W) (_hstrip : Infra84Strip)
-    (_hembed : Infra84Embed W) (_h67 : Infra84Cor67 W) (_hbound : Infra84Bound W) :
-    Lemma84Conclusion W P := by
-  sorry
+    (hpres : Lemma83Conclusion W P) (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
+    (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) (hbound : Infra84Bound W) :
+    Lemma84Conclusion W P :=
+  infra_84_thin_scheme_general
+    (infra_84_small_witness_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
+      hpres hsub hstrip hembed h67
+      (infra_84_layout_type_general K S)
+      (infra_84_local_sat_general W _hpack)
+      infra_84_placed_general.{u, u}
+      (infra_84_bound_step_general W _hpack))
 
 end
 end AEC

@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-09T17:02:40Z",
+ "updated": "2026-12-09T17:07:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 39,
+ "sorryCount": 44,
  "doneCount": 1623,
  "counts": {
-  "open": 30,
+  "open": 35,
   "blocked": 28,
-  "provisional": 99,
+  "provisional": 100,
   "done": 1623,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 30,
+  "open": 35,
   "blocked": 28,
-  "provisional": 68,
+  "provisional": 69,
   "done": 1455,
   "idk": 0
  },
@@ -44,9 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_subobject_general",
+   "id": "infra_84_determine_general",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
   }
  ],
  "difficultyCounts": {
@@ -46988,6 +46988,34 @@
    "column": 1
   },
   {
+   "id": "infra_84_bound_step_general",
+   "label": "8.4 two-segment bound",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_bound_step_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Proposition 6.3 bound for the layout.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 two-segment bound",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_closedLevel_single",
    "label": "Eligible levels of P are ClosedLevel K P.E P.D P.g",
    "section": 8,
@@ -47094,20 +47122,34 @@
    "label": "8.4 determination",
    "section": 8,
    "file": "AEC/Section8/infra_84_determine_general.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "A small witness determines the comparisons of v and v'.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). A small witness determines the comparisons of v and v'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 determination",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_bound_step_general",
+    "infra_84_layout_type_general",
+    "infra_84_local_sat_general",
+    "infra_84_placed_general",
+    "infra_84_small_witness_general",
+    "infra_84_thin_scheme_general"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_84_bound_step_general",
+    "infra_84_layout_type_general",
+    "infra_84_local_sat_general",
+    "infra_84_placed_general",
+    "infra_84_small_witness_general",
+    "infra_84_thin_scheme_general"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -47828,6 +47870,34 @@
    "declKind": "theorem"
   },
   {
+   "id": "infra_84_layout_type_general",
+   "label": "8.4 layout joint type",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_layout_type_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Lemma 7.2 for layout (8).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layout joint type",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
    "id": "infra_84_local_realization_sameD",
    "label": "Layout (8): a bounded test in T as a D-diagram in a level-nu model over A",
    "section": 8,
@@ -47876,6 +47946,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_local_sat_general",
+   "label": "8.4 local realization",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_local_sat_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Mixed diagram saturation in C.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 local realization",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_84_marked_tuple_isolated",
@@ -48096,6 +48194,34 @@
     "tierName": "medium"
    },
    "column": 7
+  },
+  {
+   "id": "infra_84_placed_general",
+   "label": "8.4 placed comparison",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_placed_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Lemma 6.4 lifts the comparisons.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 placed comparison",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_84_present_Fb_general",
@@ -48365,6 +48491,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_small_witness_general",
+   "label": "8.4 small witness",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_small_witness_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Disagreement yields a witness within the bound.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 small witness",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_84_strip_extension",
@@ -48654,6 +48808,34 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_thin_scheme_general",
+   "label": "8.4 thin witness",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_thin_scheme_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Assemble the any-scheme thin witness.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 thin witness",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
   },
   {
    "id": "infra_84_thin_witness",
@@ -68585,6 +68767,36 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_layout_type_general",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_local_sat_general",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_placed_general",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_bound_step_general",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_small_witness_general",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_thin_scheme_general",
+   "to": "infra_84_determine_general",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -68727,7 +68939,12 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_determine_general",
+  "infra_84_bound_step_general",
+  "infra_84_layout_type_general",
+  "infra_84_local_sat_general",
+  "infra_84_placed_general",
+  "infra_84_small_witness_general",
+  "infra_84_thin_scheme_general",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

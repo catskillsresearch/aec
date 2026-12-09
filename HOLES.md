@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T17:02:40Z\
-**`sorry` tokens in `AEC/`:** 39 · 30 open · 28 blocked · 0 idk · 1623 done + 99 provisional · 1780 nodes.
+**Updated:** 2026-12-09T17:07:38Z\
+**`sorry` tokens in `AEC/`:** 44 · 35 open · 28 blocked · 0 idk · 1623 done + 100 provisional · 1786 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_subobject_general` | open | done |
+| `infra_84_determine_general` | open | provisional |
 
 ## Open now
 
@@ -47,7 +47,12 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_84_determine_general` | infra | 8.4 determination | `AEC/Section8/infra_84_determine_general.lean` |  |
+| `infra_84_bound_step_general` | infra | 8.4 two-segment bound | `AEC/Section8/infra_84_bound_step_general.lean` |  |
+| `infra_84_layout_type_general` | infra | 8.4 layout joint type | `AEC/Section8/infra_84_layout_type_general.lean` |  |
+| `infra_84_local_sat_general` | infra | 8.4 local realization | `AEC/Section8/infra_84_local_sat_general.lean` |  |
+| `infra_84_placed_general` | infra | 8.4 placed comparison | `AEC/Section8/infra_84_placed_general.lean` |  |
+| `infra_84_small_witness_general` | infra | 8.4 small witness | `AEC/Section8/infra_84_small_witness_general.lean` |  |
+| `infra_84_thin_scheme_general` | infra | 8.4 thin witness | `AEC/Section8/infra_84_thin_scheme_general.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -1551,10 +1556,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_84_assemble` | infra | lemma_8_4 assemble English steps | `infra_84_remaining` |
 | done | `infra_84_base_testing_single` | infra | Lemma 8.4 for P.scheme: one-base testing bound (tests from C) |  |
 | done | `infra_84_bound_general` | infra | 8.4 testing bound |  |
+| open | `infra_84_bound_step_general` | infra | 8.4 two-segment bound |  |
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
 | blocked | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_determine_general` |
-| open | `infra_84_determine_general` | infra | 8.4 determination |  |
+| provisional | `infra_84_determine_general` | infra | 8.4 determination | `infra_84_bound_step_general`, `infra_84_layout_type_general`, `infra_84_local_sat_general`, `infra_84_placed_general`, `infra_84_small_witness_general`, `infra_84_thin_scheme_general` |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
@@ -1576,8 +1582,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_layout_testing_single_presented` | infra | Layout (8) testing for P over the presented two-segment layout (SameD form): agreement at g(sigma)+LS gives agreement for all params < nu |  |
 | done | `infra_84_layout_tests_determined` | infra | Lemma 8.4 (P.scheme): Lemma 7.2 determines the layout tests (equal diagrams with every bounded parameter list of B, incl. mixed terms) |  |
 | done | `infra_84_layout_type_determined` | infra | Layout (8): Lemma 7.2 determines the joint type of (U-tuple, b) over A_{H'} or C (mixed level) |  |
+| open | `infra_84_layout_type_general` | infra | 8.4 layout joint type |  |
 | done | `infra_84_local_realization_sameD` | infra | Layout (8): a bounded test in T as a D-diagram in a level-nu model over A |  |
 | done | `infra_84_local_realization_single` | infra | Layout (8): bounded tests realized locally in a level-nu object over A inside T (same diagram) |  |
+| open | `infra_84_local_sat_general` | infra | 8.4 local realization |  |
 | done | `infra_84_marked_tuple_isolated` | infra | 8.4 isolation of bounded U-tuples with the mark |  |
 | done | `infra_84_mixed_tests_of_amalgam` | infra | Lemma 8.4 (P.scheme): a common amalgam over E(I) identifying the candidates gives all bounded tests, incl. mixed-term parameters |  |
 | done | `infra_84_object_testing_single` | infra | Layout (8) testing over a level-nu base object via a two-segment chart: agreement at g(sigma)+LS gives agreement for all base parameters < nu (P.scheme) |  |
@@ -1586,6 +1594,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_pair_bounded_generation` | infra | Lemma 8.4 (P.scheme): bounded lists of E(I1 +lex I2) lie in the sub-presentation generated by <= theta positions in each segment |  |
 | done | `infra_84_pair_generator_tests_agree` | infra | Lemma 8.4 (P.scheme): generator tests on bounded segment parts (X1,X2 <= g sigma) give full placed agreement over the pair |  |
 | done | `infra_84_placed_comparison_general` | infra | 8.4 placed comparison / Prop 6.3 (general) |  |
+| open | `infra_84_placed_general` | infra | 8.4 placed comparison |  |
 | done | `infra_84_present_Fb_general` | infra | 8.4 present as F^b(H) (general) |  |
 | done | `infra_84_present_general` | infra | 8.4 present the pair |  |
 | done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
@@ -1595,6 +1604,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
 | done | `infra_84_single` | infra | 8.4 for P.scheme: host witnesses and designated tests with one bounded leg |  |
+| open | `infra_84_small_witness_general` | infra | 8.4 small witness |  |
 | done | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
 | done | `infra_84_strip_extension_general` | infra | 8.4 universal strip (general) |  |
 | done | `infra_84_strip_general` | infra | 8.4 strip extension |  |
@@ -1604,6 +1614,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_subobject_general` | infra | 8.4 level-ν subobject |  |
 | done | `infra_84_term_generation_single` | infra | Lemma 8.4 (P.scheme): bounded lists of a level-nu object are term values over <= theta generator positions of its chart E(J) |  |
 | done | `infra_84_tests_of_sameGaloisType` | infra | Lemma 8.4: equal Galois types over a base give equal diagrams with every bounded base parameter list (any working scheme, at a vertex) |  |
+| open | `infra_84_thin_scheme_general` | infra | 8.4 thin witness |  |
 | done | `infra_84_thin_witness` | infra | 8.4 for P.scheme: designated witnesses under uniformly bounded relative rigidity |  |
 | done | `infra_84_thin_witness_general` | infra | 8.4 thin witness + close ν (general) |  |
 | done | `infra_84_transfer_of_agreeOn` | infra | Lemma 8.4 (P.scheme): placed agreement on generator positions X transfers to all bounded term parameters supported in X |  |
