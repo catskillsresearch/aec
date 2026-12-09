@@ -558,6 +558,7 @@ public import AEC.Section8.infra_84_joint_U_ext
 public import AEC.Section8.infra_84_joint_U_marg
 public import AEC.Section8.infra_84_joint_U
 public import AEC.Section8.infra_84_joint_C_marg
+public import AEC.Section8.infra_84_iso_isolated
 public import AEC.Section8.infra_84_joint_C
 public import AEC.Section8.infra_84_joint_restrict
 public import AEC.Section8.infra_84_joint_params

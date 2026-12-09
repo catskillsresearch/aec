@@ -5396,3 +5396,11 @@ interpretation (aec.tex 3405 "b/C and b'/C are the prescribed free extensions", 
 - `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`. The strip steps (s1)–(s4) were not started.
 - Sorry count 47. Done 1650.
 - Next leaf: `infra_84_joint_U` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `F.ready.same` asks for a `σ` with `ℵ₀ ≤ σ < M.μ` and `# (b ⊕ u) ≤ σ`. The statement does not give `ℵ₀ < M.μ`, so there is no such `σ` when the level is `ℵ₀`. `A_{H'}` is an object at `B.base.hμ`, and `hlev'` only equates the cardinal with `M.μ`. `infra_85_core` was not started.
+
+### Joint bound and image isolation (stub, Dec 9)
+
+REPAIR OF STUB DECOMPOSITION (not of the paper).
+
+(a) aec.tex 2088, Convention 5.1: "An eligible level is an infinite cardinal belonging to the class of cardinals on which the particular construction under consideration has been established." That is `WorkingScheme.eligible_infinite`: `ℵ₀ ≤ μ`, not `ℵ₀ < μ`. The strict bound is already on the frame. `testingClosed` is "Levels of a closure tail strictly above `ℵ₀`", and `Infra84Ready.hembed` supplies a testing tail containing `F.T`. Since `F.ν ∈ F.T`, `(TT.mem).2.1` is `ℵ₀ < F.ν`, and `hM` rewrites it to `ℵ₀ < M.μ`. `infra_84_joint_U` keeps its statement.
+
+(b) aec.tex 3412: "each bounded tuple of U, together with b, is isolated over A." aec.tex 3413: "The argument applies both to (8) and to the specified image inside T'." `infra_84_iso_isolated` sends that isolation along `F.iso : U ≃ U'` over `A`. `infra_84_joint_Cprime` will apply `F.ready.mixed` to the image fragment, with parameters carried by `iso.onX` and entries by `iso.onY`. The stub does not conclude the mixed free lift.

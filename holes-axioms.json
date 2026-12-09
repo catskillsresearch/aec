@@ -6191,6 +6191,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_iso_isolated": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_iso_over_A": [
    "propext",
    "Classical.choice",
@@ -6203,6 +6209,12 @@
   ],
   "infra_84_joint_C_marg": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_joint_Cprime": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7392,7 +7404,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T23:30:49Z",
+ "generated": "2026-12-09T23:38:46Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8614,9 +8626,11 @@
   "infra_84_diagonal_tail": "theorem",
   "infra_84_embed_general": "theorem",
   "infra_84_generator_transfer_iff": "theorem",
+  "infra_84_iso_isolated": "theorem",
   "infra_84_iso_over_A": "theorem",
   "infra_84_joint_C": "theorem",
   "infra_84_joint_C_marg": "theorem",
+  "infra_84_joint_Cprime": "theorem",
   "infra_84_joint_T": "theorem",
   "infra_84_joint_Tprime": "theorem",
   "infra_84_joint_U": "theorem",

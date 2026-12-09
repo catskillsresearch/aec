@@ -2,6 +2,7 @@ module
 
 public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.infra_84_joint_C_marg
+public import AEC.Section8.infra_84_iso_isolated
 public import AEC.Section7.general_lemma_7_2_mixed
 public import AEC.Section7.infra_galois_transport_permitted
 public import AEC.Section7.RelativeIsolation
@@ -112,9 +113,11 @@ theorem infra_84_joint_C {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (Equiv.refl (F.M.bIdx ⊕ ι)) Ziso hle (le_max_right _ _) hlen rfl rfl
     hfrag hExt hmarg'
 
-/-- The same mixed free lift inside `T'`, through `U ≃ U'`.
-The given isolation is of the joint in `U`, while Lemma 7.2 at `U'` needs a fragment of the
-image joint. That transport is not the hypothesis, so this reading stays `sorry`. -/
+/-- REPAIR OF STUB DECOMPOSITION (aec.tex 3413 "The argument applies both to (8) and to the
+specified image inside T'"). `infra_84_iso_isolated` carries the given isolation of `(b, u)`
+in `U` to the image lists `iso.onY.mapOcc` in `U'`. The isolating parameters are the images
+of the original parameters under `iso.onX`. `F.ready.mixed` is then Lemma 7.2 for that image
+fragment, with marginal `hmarg`. -/
 theorem infra_84_joint_Cprime {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) {F : Infra84Frame W P} (B : Infra84Built F)
