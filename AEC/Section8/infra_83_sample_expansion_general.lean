@@ -62,7 +62,7 @@ def lang (fs : W.template.FiniteSupport) : FirstOrder.Language.{u, u} := ⟨Fn f
 variable (P : StationaryPrescription K S W) (R : Set Cardinal.{u})
 
 /-- The fixed language data. -/
-abbrev data (fs : W.template.FiniteSupport) : SampleLangData83G W P R where
+abbrev data (fs : W.template.FiniteSupport) (ft : FixedTerms fs) : SampleLangData83G W P R where
   L := lang fs
   r := 4
   sat := fun M _ => #{x : M // Language.Structure.RelMap (L := lang fs) (Rel.sat : Rel fs 1) ![x]}
@@ -74,6 +74,7 @@ abbrev data (fs : W.template.FiniteSupport) : SampleLangData83G W P R where
   wSlot := 3
   markRel := Rel.mark
   fs := fs
+  ft := ft
   isChart s := Rel.isChart s
   chartLt s := Rel.chartLt s
   evalFn s v l := Fn.eval s v l
@@ -149,7 +150,7 @@ theorem occ_v_inj {v : S.Vertex} {n : ℕ} {ys zs : Fin n → C.V v}
 def AtV (v : S.Vertex) {n : ℕ} (xs : Fin n → C.Car) : Prop :=
   ∃ ys : Fin n → C.V v, xs = fun i => C.occ ⟨v, ys i⟩
 
-variable (fs : W.template.FiniteSupport)
+variable (fs : W.template.FiniteSupport) {ft : FixedTerms fs}
 
 /-- The vertex LS witness structures (3352). -/
 @[instance_reducible]
@@ -275,7 +276,7 @@ theorem coordO_some {s : Fin 3} {o : C.Occ} {l : fs.Lab o.1} {c : Fin (fs.arity 
     C.coordO fs s k o = if hk : k < fs.arity o.1 l then c ⟨k, hk⟩ else C.occ o := by
   rw [coordO, h]
 
-theorem sat_eq : @SampleLangData83G.sat _ _ W P R (data P R fs) C.Car (C.str fs) = C.κ := by
+theorem sat_eq : @SampleLangData83G.sat _ _ W P R (data P R fs ft) C.Car (C.str fs) = C.κ := by
   change #{x : C.Car // C.relMapF fs Rel.sat ![x]} = C.κ
   simp only [relMapF, Matrix.cons_val_zero]
   exact (Cardinal.mk_range_eq C.se C.se_inj).trans (Cardinal.mk_out C.κ)
@@ -283,9 +284,9 @@ theorem sat_eq : @SampleLangData83G.sat _ _ W P R (data P R fs) C.Car (C.str fs)
 /-- **The expanded sample satisfies the clauses of `Expands`** (3346-3358). -/
 theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
     (sZ : OrderSat83.OrderSaturated C.κ C.Sm.Z.α) (sW : OrderSat83.OrderSaturated C.κ C.Sm.Wo.α) :
-    @SampleLangData83G.Expands _ _ W P R (data P R fs) C.Car (C.str fs) := by
+    @SampleLangData83G.Expands _ _ W P R (data P R fs ft) C.Car (C.str fs) := by
   let _ := C.str fs
-  have hsat := C.sat_eq (R := R) fs
+  have hsat := C.sat_eq (R := R) (ft := ft) fs
   refine ⟨C.μ, hR, C.Sm, C.occ, C.occ_inj, ?_, ?_, by rw [hsat]; exact sJ, by rw [hsat]; exact sZ,
     by rw [hsat]; exact sW, ?_, ⟨C.cJ, C.cZ, C.cL, C.cJ_inj, C.cZ_inj, C.cL_inj, fun j => rfl,
       ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨C.ws, ?_, ?_⟩, ⟨C.AR, C.ix, C.ix_inj, ?_, fun x => ?_⟩,
@@ -396,6 +397,28 @@ theorem expands_str (hR : C.μ ∈ R) (sJ : OrderSat83.OrderSaturated C.κ C.Sm.
   · show C.relMapF fs (Rel.vtx v) ![x] ↔ _
     simp only [relMapF, Matrix.cons_val_zero]
 
+/-- REPAIR OF STUB DECOMPOSITION (Dec 9): the fixed data of `X` and `Y` agree in the expanded sample
+(`DDEval`; Definition 5.2(2), aec.tex 2103; aec.tex 4072), from the agreement in the sample. -/
+theorem ddEval_str (hdd : ∀ j : ft.ι, C.Sm.M.incl.onVertex (ft.vtx j)
+      (C.Sm.eJ (ft.vtx j) (fs.realize _ (ft.term j))) = C.Sm.eZ (ft.vtx j) (fs.realize _ (ft.term j))) :
+    @SampleLangData83G.DDEval _ _ W P R (data P R fs ft) C.Car (C.str fs) := by
+  intro j
+  show C.evalF fs 0 _ _ _ = C.evalF fs 1 _ _ _
+  have h0 : ∃ p : {pos : Fin (fs.arity (ft.vtx j) (ft.lab0 j)) → C.Sm.J.α // StrictMono pos},
+      (fun a => (Fin.cast (ft.arity0 j) a).elim0 : _ → C.Car) = C.cJ ∘ p.1 :=
+    ⟨⟨fun a => (Fin.cast (ft.arity0 j) a).elim0, fun a => (Fin.cast (ft.arity0 j) a).elim0⟩,
+      funext fun a => (Fin.cast (ft.arity0 j) a).elim0⟩
+  have h1 : ∃ p : {pos : Fin (fs.arity (ft.vtx j) (ft.lab0 j)) → C.Sm.Z.α // StrictMono pos},
+      (fun a => (Fin.cast (ft.arity0 j) a).elim0 : _ → C.Car) = C.cZ ∘ p.1 :=
+    ⟨⟨fun a => (Fin.cast (ft.arity0 j) a).elim0, fun a => (Fin.cast (ft.arity0 j) a).elim0⟩,
+      funext fun a => (Fin.cast (ft.arity0 j) a).elim0⟩
+  unfold evalF
+  rw [if_pos rfl, dif_pos h0, if_neg (by decide), dif_pos h1]
+  show C.occ ⟨_, C.Sm.M.incl.onVertex _ (C.Sm.eJ _ (fs.realize _ ⟨_, h0.choose.1, h0.choose.2⟩))⟩ =
+    C.occ ⟨_, C.Sm.eZ _ (fs.realize _ ⟨_, h1.choose.1, h1.choose.2⟩)⟩
+  rw [ft.eq_term j ⟨_, h0.choose.1, h0.choose.2⟩ rfl, ft.eq_term j ⟨_, h1.choose.1, h1.choose.2⟩ rfl,
+    hdd j]
+
 end Ctx
 end SampleExp83
 
@@ -421,16 +444,20 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
+    (fs : W.template.FiniteSupport) (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))
+    (ft : FixedTerms fs) (hN : DDFixedAt DD N ft)
     (hS : ∀ κ θ : Cardinal.{u}, ℵ₀ ≤ κ → ∃ μ ∈ R, θ ≤ μ ∧ κ < μ ∧ ∃ Sm : Sample83G W P μ,
       OrderSat83.OrderSaturated κ Sm.J.α ∧ OrderSat83.OrderSaturated κ Sm.Z.α ∧
       OrderSat83.OrderSaturated κ Sm.Wo.α ∧
-      Nonempty (ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl)) :
-    Nonempty (SampleLang83G W P R) := by
+      Nonempty (ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) ∧
+      ∀ j : ft.ι, Sm.M.incl.onVertex (ft.vtx j) (Sm.eJ (ft.vtx j) (fs.realize _ (ft.term j))) =
+        Sm.eZ (ft.vtx j) (fs.realize _ (ft.term j))) :
+    ∃ SL : SampleLang83G W P R, DDFixedAt DD SL.pres SL.ft := by
   classical
-  let fs := Classical.choice hpack.presentations.finiteSupport
-  refine ⟨SampleLang83G.mk (SampleExp83.data P R fs)
-    (fun M _ => (SampleExp83.data P R fs).Expands M) (fun κ => ?_) (fun _ _ h => h)⟩
-  obtain ⟨μ, hμR, -, hκμ, Sm, sJ, sZ, sW, ⟨AR⟩⟩ := hS (max κ ℵ₀) 0 (le_max_right _ _)
+  refine ⟨SampleLang83G.mk (SampleExp83.data P R fs ft)
+    (fun M _ => (SampleExp83.data P R fs ft).Expands M ∧ (SampleExp83.data P R fs ft).DDEval M)
+    (fun κ => ?_) (fun _ _ h => h.1) N (fun _ _ h => h.2), hN⟩
+  obtain ⟨μ, hμR, -, hκμ, Sm, sJ, sZ, sW, ⟨AR⟩, hdd⟩ := hS (max κ ℵ₀) 0 (le_max_right _ _)
   let C : SampleExp83.Ctx W P := ⟨μ, Sm, AR, max κ ℵ₀⟩
   -- REPAIR OF STUB DECOMPOSITION (Dec 9): the distinguished sequence is indexed by the initial
   -- ordinal of `μ`, increasing in each chart (slots `zSlot = 0`, `jSlot = 2`, `wSlot = 3`) through
@@ -443,11 +470,11 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
   obtain ⟨e⟩ := Cardinal.eq.1 (hα.trans (Sm.level.symm.trans AR.index_card.symm))
   let _ := C.str fs
   refine ⟨μ.ord.ToType, inferInstance, inferInstance, C.Car, C.str fs,
-    C.expands_str R fs hμR sJ sZ sW, ?_, ?_,
+    ⟨C.expands_str R fs hμR sJ sZ sW, C.ddEval_str R fs hdd⟩, ?_, ?_,
     fun a => ![C.cZ (fz a), C.ix (e a), C.cJ (fj a), C.cL (toLex (Sum.inr (fw a)))],
     fun i => ?_, fun a i => ?_, fun a b hab i => ?_⟩
   · rw [hα]; exact (le_max_left _ _).trans hκμ.le
-  · rw [C.sat_eq R fs]; exact le_max_left _ _
+  · rw [C.sat_eq (ft := ft) R fs]; exact le_max_left _ _
   · fin_cases i
     · exact C.cZ_inj.comp fz.injective
     · exact C.ix_inj.comp e.injective
@@ -455,7 +482,7 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
     · exact (C.cL_inj.comp (toLex.injective.comp Sum.inr_injective)).comp fw.injective
   · have hJW : ∀ w j, C.cL (toLex (Sum.inr w)) ≠ C.cJ j := fun w j h =>
       Sum.inr_ne_inl (toLex.injective (C.cL_inj h))
-    refine ((SampleExp83.data P R fs).realize_slotθ (M := C.Car) i _).2 ?_
+    refine ((SampleExp83.data P R fs ft).realize_slotθ (M := C.Car) i _).2 ?_
     fin_cases i
     · exact ⟨by simp, fun _ => show C.inChart 1 _ from by simp [SampleExp83.Ctx.inChart], by simp,
         by simp⟩
@@ -466,7 +493,7 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
         show ¬ C.inChart 0 _ from by
           simp only [SampleExp83.Ctx.inChart, if_true]; exact fun ⟨j, hj⟩ => hJW _ j hj.symm⟩,
         by simp⟩
-  · refine ((SampleExp83.data P R fs).realize_slotρ (M := C.Car) i _ _).2 ?_
+  · refine ((SampleExp83.data P R fs ft).realize_slotρ (M := C.Car) i _ _).2 ?_
     fin_cases i
     · exact ⟨by simp, fun _ => show C.ltC 1 _ _ from by
         simp only [SampleExp83.Ctx.ltC]; exact ⟨_, _, rfl, rfl, fz.strictMono hab⟩, by simp⟩

@@ -33,15 +33,16 @@ evaluated on `H` (`infra_83_eval_colours_general`) and the template read off tha
 theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
-    (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Nonempty (Template83G W P R DD SL Hc) := by
+    (SL : SampleLang83G W P R) (Hc : Hulls83G SL) (hSL : DDFixedAt DD SL.pres SL.ft) :
+    Nonempty (Template83G W P R DD SL Hc) := by
   obtain ⟨A⟩ := infra_83_eval_colours_general W P hpack harr hiso hTA hord hElig R hR SL Hc
   obtain ⟨-, -, -, D, -⟩ :=
-    infra_83_eval_template_general W P hpack (DD := DD) harr hfix hiso hTA hord hElig R hR SL Hc A
+    infra_83_eval_template_general W P hpack (DD := DD) harr hiso hTA hord hElig R hR SL Hc A hSL
   exact ⟨D⟩
 
 end

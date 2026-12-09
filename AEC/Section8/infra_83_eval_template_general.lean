@@ -49,65 +49,63 @@ chartlink}_general`. -/
 theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
-    (SL : SampleLang83G W P R) (Hc : Hulls83G SL) (A : EvalCol83G SL Hc) :
+    (SL : SampleLang83G W P R) (Hc : Hulls83G SL) (A : EvalCol83G SL Hc)
+    (hSL : DDFixedAt DD SL.pres SL.ft) :
     ∃ (T' : Set Cardinal.{u}) (hT' : Tail W.eligible T') (h : T' ⊆ A.T)
       (D : Template83G W P R DD SL Hc), D.toEvalCol83G = A.restrict T' hT' h := by
   classical
-  obtain ⟨fsF, NF, hNF⟩ := hfix
-  obtain ⟨TT, hTT⟩ := infra_72_testing_tail_of W hpack R hR fsF NF
-    (fun _ N' => Nonempty (DDFixed DD N')) hNF
   open Charts83G in
-  obtain ⟨hinj, hrF, hrR⟩ := infra_83_eval_occ_general Hc A TT.N
+  obtain ⟨hinj, hrF, hrR⟩ := infra_83_eval_occ_general Hc A SL.pres
   open Charts83G in
-  obtain ⟨bIdx, b, hmk, hmR, hmS⟩ := infra_83_eval_mark_general Hc A TT.N
+  obtain ⟨bIdx, b, hmk, hmR, hmS⟩ := infra_83_eval_mark_general Hc A SL.pres
   open Charts83G in
-  obtain ⟨ret, hrE, hrS⟩ := infra_83_eval_ret_general (DD := DD) Hc A TT.N
+  obtain ⟨ret, hrE, hrS⟩ := infra_83_eval_ret_general (DD := DD) Hc A SL.pres
   open Charts83G in
-  obtain ⟨w1, w2, w3⟩ := infra_83_eval_wit_general (DD := DD) Hc A TT.N
+  obtain ⟨w1, w2, w3⟩ := infra_83_eval_wit_general (DD := DD) Hc A SL.pres
   open Charts83G in
-  obtain ⟨d1, d2, d3, d4⟩ := infra_83_eval_dd_general (DD := DD) Hc A TT.N harr
+  obtain ⟨d1, d2, d3, d4⟩ := infra_83_eval_dd_general (DD := DD) Hc A SL.pres harr
   open Charts83G in
-  obtain ⟨hfin, rX, rL⟩ := infra_83_eval_supp_general (DD := DD) Hc A TT.N
+  obtain ⟨hfin, rX, rL⟩ := infra_83_eval_supp_general (DD := DD) Hc A SL.pres
   open Charts83G in
   have hlink := infra_83_eval_chartlink_general (DD := DD) Hc A
   refine ⟨A.T, A.hT, subset_rfl,
     { toEvalCol83G := A.restrict A.T A.hT subset_rfl
       F := Charts83G.FbT Hc
-      X := Charts83G.Xo Hc A TT.N
-      Y := Charts83G.Yo Hc A TT.N
-      incl := Charts83G.inclo Hc A TT.N
+      X := Charts83G.Xo Hc A SL.pres
+      Y := Charts83G.Yo Hc A SL.pres
+      incl := Charts83G.inclo Hc A SL.pres
       bIdx := bIdx, b := b
-      eX := Charts83G.eXo Hc A TT.N
-      eY := Charts83G.eYo Hc A TT.N
+      eX := Charts83G.eXo Hc A SL.pres
+      eY := Charts83G.eYo Hc A SL.pres
       hpres := fun I _ _ _ hI => ⟨fun v x => by
-          show Charts83G.eYo Hc A TT.N I hI v ((Charts83G.XY Hc).ι I v
-            ((Charts83G.eXo Hc A TT.N I hI v).symm (Charts83G.eXo Hc A TT.N I hI v x))) = _
-          exact congrArg (fun z => Charts83G.eYo Hc A TT.N I hI v ((Charts83G.XY Hc).ι I v z))
-            ((Charts83G.eXo Hc A TT.N I hI v).symm_apply_apply x),
-        fun i j h x => Charts83G.eXo_edge Hc A TT.N I hI h x,
-        fun i j h x => Charts83G.eYo_edge Hc A TT.N I hI h x⟩
+          show Charts83G.eYo Hc A SL.pres I hI v ((Charts83G.XY Hc).ι I v
+            ((Charts83G.eXo Hc A SL.pres I hI v).symm (Charts83G.eXo Hc A SL.pres I hI v x))) = _
+          exact congrArg (fun z => Charts83G.eYo Hc A SL.pres I hI v ((Charts83G.XY Hc).ι I v z))
+            ((Charts83G.eXo Hc A SL.pres I hI v).symm_apply_apply x),
+        fun i j h x => Charts83G.eXo_edge Hc A SL.pres I hI h x,
+        fun i j h x => Charts83G.eYo_edge Hc A SL.pres I hI h x⟩
       hmark := hmk
       JH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 0 I⟩
       ZH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 1 I⟩
       WH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 2 I⟩
-      genX := Charts83G.eXo Hc A TT.N
-      genY := Charts83G.eYo Hc A TT.N
-      LH := Charts83G.Lo Hc A TT.N
-      toLH := Charts83G.toLo Hc A TT.N
-      genL := Charts83G.eLo Hc A TT.N
+      genX := Charts83G.eXo Hc A SL.pres
+      genY := Charts83G.eYo Hc A SL.pres
+      LH := Charts83G.Lo Hc A SL.pres
+      toLH := Charts83G.toLo Hc A SL.pres
+      genL := Charts83G.eLo Hc A SL.pres
       genXL := fun I _ _ _ hI v x => by
-        show Charts83G.eLo Hc A TT.N I hI v ((Charts83G.XY Hc).lam I v
-          ((Charts83G.eYo Hc A TT.N I hI v).symm (Charts83G.eYo Hc A TT.N I hI v
-            ((Charts83G.XY Hc).ι I v ((Charts83G.eXo Hc A TT.N I hI v).symm
-              (Charts83G.eXo Hc A TT.N I hI v x)))))) = _
+        show Charts83G.eLo Hc A SL.pres I hI v ((Charts83G.XY Hc).lam I v
+          ((Charts83G.eYo Hc A SL.pres I hI v).symm (Charts83G.eYo Hc A SL.pres I hI v
+            ((Charts83G.XY Hc).ι I v ((Charts83G.eXo Hc A SL.pres I hI v).symm
+              (Charts83G.eXo Hc A SL.pres I hI v x)))))) = _
         rw [Language.Equiv.symm_apply_apply, Language.Equiv.symm_apply_apply,
           (Charts83G.XY Hc).lam_ι]
-      occH := Charts83G.occo Hc A TT.N, occH_inj := hinj, hredF := hrF, hredR := hrR
+      occH := Charts83G.occo Hc A SL.pres, occH_inj := hinj, hredF := hrF, hredR := hrR
       witIncl := w1, witL := w2, witOrd := w3
       ddIncl := d1, ddL := d2, ddOrdX := d3, ddOrdY := d4
       ret := ret, hretEval := hrE, hmarkC := hmR, markSupp := hmS

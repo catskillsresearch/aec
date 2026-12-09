@@ -131,14 +131,22 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
     (hiso : P.CommutesWithIso)
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) (hfix : DDFixedPres W DD) :
+    ∃ (fs : W.template.FiniteSupport) (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))
+      (ft : FixedTerms fs), DDFixedAt DD N ft ∧
     ∀ κ θ : Cardinal.{u}, ℵ₀ ≤ κ → ∃ μ ∈ R, θ ≤ μ ∧ κ < μ ∧ ∃ Sm : Sample83G W P μ,
       OrderSat83.OrderSaturated κ Sm.J.α ∧ OrderSat83.OrderSaturated κ Sm.Z.α ∧
       OrderSat83.OrderSaturated κ Sm.Wo.α ∧
-      Nonempty (ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) := by
+      Nonempty (ApproximateRetraction K S W Sm.M.hμ Sm.M.X Sm.M.Y Sm.M.incl) ∧
+      ∀ j : ft.ι, Sm.M.incl.onVertex (ft.vtx j) (Sm.eJ (ft.vtx j) (fs.realize _ (ft.term j))) =
+        Sm.eZ (ft.vtx j) (fs.realize _ (ft.term j)) := by
   classical
-  intro κ θ hκ
-  obtain ⟨TT⟩ := infra_72_testing_tail W hpack R hR
+  -- REPAIR OF STUB DECOMPOSITION (Dec 9): the samples are presented by a presentation with fixed
+  -- distinguished data (Definition 5.2(2), aec.tex 2103; aec.tex 4072; `DDFixedPres`)
+  obtain ⟨fs0, N0, ft0, h0⟩ := hfix
+  obtain ⟨TT, ft, hft⟩ := infra_72_testing_tail_of W hpack R hR fs0 N0
+    (fun _ N' => ∃ ft', DDFixedAt DD N' ft') ⟨ft0, h0⟩
+  refine ⟨TT.fs, TT.N, ft, hft, fun κ θ hκ => ?_⟩
   have hTT : EligibleSubclass W.eligible TT.T := EligibleSubclass.trans TT.subclass hR
   obtain ⟨T', hE, hex⟩ := infra_82_exists_eligible W P hpack harr hiso TT.T hTT
   obtain ⟨μ, hθμ, hμT'⟩ := hE.2.1 (max θ (Order.succ κ))
@@ -170,7 +178,7 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
   obtain ⟨M, hMμ, e, he, hebij⟩ := hex μ hμT' (TT.N.pres hel J hJc)
   subst hMμ
   -- "Y ≃ F(Z)": all objects at a level are isomorphic (shared `infra_615s_level_iso`)
-  obtain ⟨φZ, -, eZ, heZ⟩ := infra_615s_level_iso TT.N M.hμ Z hZc M.Y
+  obtain ⟨φZ, hφZ, eZ, heZ⟩ := infra_615s_level_iso TT.N M.hμ Z hZc M.Y
   -- "Proposition 6.15, in its presentation-invariant form, puts Y over X into L = F(J + W)"
   have hinf : Infinite (lvlOrder M.μ) := Cardinal.infinite_iff.mpr (by rw [mk_lvlOrder hμ0]; exact hμ0)
   let ψ := Infinite.natEmbedding (lvlOrder M.μ)
@@ -202,7 +210,14 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
       eZ_edge := fun {i j} h x => by
         rw [heZ, heZ, ← TT.N.e_edge]
         exact (congrFun (congrArg DFunLike.coe (φZ.comm h)) _).symm
-      eL_edge := fun {i j} h x => TT.N.e_edge M.hμ (stripAppend J Wo) hJWc h x }, hJs, hZs, hWs, ⟨AR⟩⟩
+      eL_edge := fun {i j} h x => TT.N.e_edge M.hμ (stripAppend J Wo) hJWc h x }, hJs, hZs, hWs, ⟨AR⟩,
+    fun j => ?_⟩
+  -- the fixed data of `X = F(J)` and `Y ≃ F(Z)` agree (`Section8Arrows`: `incl ∘ e` and `φZ` are
+  -- arrows of `C`)
+  show M.incl.onVertex _ (e.onVertex _ (TT.N.e M.hμ J hJc _ _)) = _
+  rw [heZ]
+  exact ddfix_agree harr hft hJc hZc (e.comp M.incl) (W.comp e M.incl he M.incl_arrow) φZ
+    (W.structural_iso _ _ φZ hφZ) j
 
 end
 end AEC

@@ -9,6 +9,7 @@ public import AEC.Section8.OrderSat83
 public import AEC.Section8.LSSystem83
 public import AEC.Section6.ApproximateRetraction
 public import AEC.Section8.LSExpansion83
+public import AEC.Section8.DDFixed
 
 /-!
 # Lemma 8.3, any scheme: the stage data (general `Template83Data`)
@@ -122,7 +123,7 @@ saturation as one cardinal demand"). -/
 structure SampleLangData83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) (R : Set Cardinal.{u}) :
     Type (u + 1) where
-  L : Language.{u, u}
+  L : FirstOrder.Language.{u, u}
   r : ℕ
   /-- the order saturation of the ambient chart orders of an expanded sample -/
   sat : ∀ (M : Type u) [L.Structure M], Cardinal.{u}
@@ -163,6 +164,10 @@ structure SampleLangData83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   order-saturation bound", 3360 "Treat the requested homogeneous size and the requested order
   saturation as one cardinal demand". -/
   fs : W.template.FiniteSupport
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the fixed `0`-ary labels naming the
+  distinguished data (Definition 5.2(2), aec.tex 2103 "Fixed distinguished data are included in this
+  request"; aec.tex 4072 "adding them as constants"; `DDFixedAt`) -/
+  ft : FixedTerms fs
   isChart : Fin 3 → L.Relations 1
   chartLt : Fin 3 → L.Relations 2
   evalFn : Fin 2 → ∀ v (l : fs.Lab v), L.Functions (fs.arity v l)
@@ -310,6 +315,18 @@ def SampleLangData83G.Expands {K : AbstractElementaryClass.{u}} {S : SystemShape
         occ (Sm.M.b ((Sm.M.realEq.trans (P.arity Sm.M.hμ Sm.M.X)).symm j))) ∧
       (∀ v x, Language.Structure.RelMap (D.vtx v) ![x] ↔ ∃ y, x = occ ⟨v, y⟩)
 
+/-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the fixed data of `X` and of `Y` agree
+(Definition 5.2(2), aec.tex 2103 "Fixed distinguished data are included in this request"; aec.tex
+4072 "adding them as constants"): the inclusion `X → Y` is an arrow of `C`, so it carries the data of
+`X = F(J)` to the data of `Y ≃ F(Z)`, both the fixed terms `ft.term j`. -/
+def SampleLangData83G.DDEval {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    (D : SampleLangData83G W P R) (M : Type u) [D.L.Structure M] : Prop :=
+  ∀ j, Language.Structure.funMap (D.evalFn 0 (D.ft.vtx j) (D.ft.lab0 j))
+      (fun a => (Fin.cast (D.ft.arity0 j) a).elim0 : _ → M) =
+    Language.Structure.funMap (D.evalFn 1 (D.ft.vtx j) (D.ft.lab0 j))
+      (fun a => (Fin.cast (D.ft.arity0 j) a).elim0 : _ → M)
+
 /-- **The samples and their language** (3346-3358): the fixed language `SampleLangData83G` with
 the admissible structures `Adm` (each an expanded sample, `expands`) and arbitrarily large ones
 (`large`). -/
@@ -326,6 +343,11 @@ structure SampleLang83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (∀ a i, (toSampleLangData83G.slotθ i).Realize fun _ => base a i) ∧
       ∀ a b, a < b → ∀ i, (toSampleLangData83G.slotρ i).Realize ![base a i, base b i]
   expands : ∀ (M : Type u) [L.Structure M], Adm M → toSampleLangData83G.Expands M
+  /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the padded presentation of the samples
+  (`X = F(J)`, `L = F(J + W)`, 3341-3343) and the agreement of the fixed data (`DDEval`; Definition
+  5.2(2), aec.tex 2103; aec.tex 4072) -/
+  pres : General.NaturalPresentation W fs (fun J _ => IsPadded J)
+  dd_eval : ∀ (M : Type u) [L.Structure M], Adm M → toSampleLangData83G.DDEval M
 
 /-- **Homogeneous finite hulls** (3360): "The finite-arity extraction used in Theorem 2.6 chooses
 compatible colors at all finite arities while retaining arbitrarily large homogeneous samples."

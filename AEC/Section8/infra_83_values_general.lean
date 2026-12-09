@@ -66,9 +66,9 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
   obtain ⟨T5, hT5, H5⟩ := infra_83_isolation_matched_general W hpack R hR
   have hR5 : EligibleSubclass W.eligible (R ∩ T5) :=
     EligibleSubclass.inter hR ⟨fun _ h => hR.1 (hT5.1 h), hT5.2⟩
-  obtain ⟨SL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR5
+  obtain ⟨SL, hSL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR5 hfix
   obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig _ hR5 SL
-  obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hfix hiso hTA hord hElig _ hR5 SL Hc
+  obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR5 SL Hc hSL
   have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig _ hR5 D
   have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR5 D
     hLS (H5.mono Set.inter_subset_right)
