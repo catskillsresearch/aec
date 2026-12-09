@@ -6102,6 +6102,36 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_built": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_built_V": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_built_embed": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_built_marg": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_built_strip": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_closedLevel_single": [
    "propext",
    "Classical.choice",
@@ -6136,6 +6166,30 @@
   ],
   "infra_84_generator_transfer_iff": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_iso_over_A": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_joint_T": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_joint_Tprime": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_joint_diag": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7246,7 +7300,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T18:21:09Z",
+ "generated": "2026-12-09T18:31:59Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8451,6 +8505,11 @@
   "infra_84_base_testing_single": "theorem",
   "infra_84_bound_general": "theorem",
   "infra_84_bound_step_general": "theorem",
+  "infra_84_built": "theorem",
+  "infra_84_built_V": "theorem",
+  "infra_84_built_embed": "theorem",
+  "infra_84_built_marg": "theorem",
+  "infra_84_built_strip": "theorem",
   "infra_84_closedLevel_single": "theorem",
   "infra_84_cor67_general": "theorem",
   "infra_84_core": "theorem",
@@ -8458,6 +8517,10 @@
   "infra_84_diagonal_tail": "theorem",
   "infra_84_embed_general": "theorem",
   "infra_84_generator_transfer_iff": "theorem",
+  "infra_84_iso_over_A": "theorem",
+  "infra_84_joint_T": "theorem",
+  "infra_84_joint_Tprime": "theorem",
+  "infra_84_joint_diag": "theorem",
   "infra_84_joint_tests_single": "theorem",
   "infra_84_layout_agree_presented": "theorem",
   "infra_84_layout_agree_single": "theorem",

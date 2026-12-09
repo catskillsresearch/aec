@@ -1,0 +1,36 @@
+module
+
+public import AEC.Section8.Lemma84Layout
+public import AEC.Section7.AllDominated
+public import AEC.Section6.ApproximationSequence
+
+/-!
+- result: Lemma 8.4 (Testing beside an isolated small upper object)
+- source: aec.tex:3412
+- step: A bounded tuple of U, together with b, is isolated over A.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- English (aec.tex 3412): "each bounded tuple of U, together with b, is isolated over A".
+The marked pair's `dominated` field is Definition 7.4: `tp(b, u / A)` is isolated relative to
+`b`. The index order is `(b, u)`, the mark first. This is one isolated type, not the joint
+type with a tuple of `A_{H'}`. -/
+theorem infra_84_iso_over_A {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} (F : Infra84Frame W P)
+    {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)) (hu : #ι < F.ν) :
+    IsRelativelyIsolated (uIdx := F.M.bIdx) (cIdx := ι)
+      (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)) (Equiv.refl (F.M.bIdx ⊕ ι)) := by
+  sorry
+
+end
+end AEC

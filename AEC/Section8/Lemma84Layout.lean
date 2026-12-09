@@ -160,6 +160,97 @@ def Infra84Built.jointT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         (fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j))))
       (fun k => F.cT'.mapOcc (B.jAH.mapOcc (z k)))⟩
 
+/-- The mark `b` read in `T` over `A_{H'}`. -/
+def Infra84Built.markT {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W F.M.hμ B.AH :=
+  ⟨F.μ, F.hμ, F.Tt, SystemArrow.comp B.jAH F.cT, W.comp B.jAH F.cT B.hjAH F.hcT,
+    F.M.bIdx, fun j => F.uT.mapOcc (F.M.b j)⟩
+
+/-- The mark `b'` read in `T'` over `A_{H'}`, through `U ≃ U'`. -/
+def Infra84Built.markT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W F.M.hμ B.AH :=
+  ⟨F.μ, F.hμ, F.Tt', SystemArrow.comp B.jAH F.cT', W.comp B.jAH F.cT' B.hjAH F.hcT',
+    F.M.bIdx, fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j))⟩
+
+/-- The mark read in layout (8), over `A_{H'}`. This is the tuple in `hfree`. -/
+def Infra84Built.markUH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W F.M.hμ B.AH :=
+  ⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx, fun j => B.layU.mapOcc (F.M.b j)⟩
+
+/-- The `T` and `T'` readings of "the marginal of `b` over `A_{H'}` is the prescribed type."
+The layout reading is `Infra84Built.hfree`. -/
+def Infra84Marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) : Prop :=
+  (∃ e1 : F.M.bIdx ≃ (P.assign F.M.hμ B.AH).idx,
+      SameGaloisType B.markT (P.assign F.M.hμ B.AH) e1 (Equiv.refl _)) ∧
+    ∃ e1 : F.M.bIdx ≃ (P.assign F.M.hμ B.AH).idx,
+      SameGaloisType B.markT' (P.assign F.M.hμ B.AH) e1 (Equiv.refl _)
+
+/-- `V ≤ C` at the level of `A`, containing `A` and the questioned tuple from `C`
+(aec.tex 3407). -/
+structure Infra84Hull {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} (F : Infra84Frame W P) where
+  V : W.Object F.M.μ F.M.hμ
+  iAV : SystemArrow K S (W.asSystem F.M.hμ F.M.X) (W.asSystem F.M.hμ V)
+  hiAV : W.permitted (X := F.M.X) (Y := V) iAV
+  jVC : SystemArrow K S (W.asSystem F.M.hμ V) (W.asSystem F.hμ F.C)
+  hjVC : W.permitted (X := V) (Y := F.C) jVC
+  hcomp : SystemArrow.comp iAV jVC = F.aC
+  hcover : ∀ a, ∃ y : Occurrence K S (W.asSystem F.M.hμ V), F.ZC a = jVC.mapOcc y
+
+/-- Lemma 8.3's data, unpacked so a later step can name the template values `val I`
+(aec.tex 3407 "Present (A, U, b) as F^b(H)"). -/
+structure Lemma83Data {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W) where
+  template : TermTemplate K S.doubled
+  T : Set Cardinal.{u}
+  hT : Tail W.eligible T
+  val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+    #I ∈ T → MarkedPair K S W P
+  eX : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+    (hI : #I ∈ T) → ∀ v, ((template.present I).obj (Sum.inl v)).carrier ≃[K.τ]
+      ((W.asSystem (val I hI).hμ (val I hI).X).obj v).carrier
+  eY : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+    (hI : #I ∈ T) → ∀ v, ((template.present I).obj (Sum.inr v)).carrier ≃[K.τ]
+      ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier
+  values : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T),
+    (val I hI).μ = #I ∧
+    (∀ v x, (val I hI).incl.onVertex v (eX I hI v x) =
+      eY I hI v ((template.present I).edge
+        (show S.doubled.specified (Sum.inl v) (Sum.inr v) from rfl) x)) ∧
+    (∀ i j (h : S.specified i j) x,
+      (W.asSystem (val I hI).hμ (val I hI).X).edge h (eX I hI i x) =
+        eX I hI j ((template.present I).edge
+          (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x)) ∧
+    (∀ i j (h : S.specified i j) x,
+      (W.asSystem (val I hI).hμ (val I hI).Y).edge h (eY I hI i x) =
+        eY I hI j ((template.present I).edge
+          (show S.doubled.specified (Sum.inr i) (Sum.inr j) from h) x))
+  arrows : ∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+      [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+      (hI : #I ∈ T) (hJ : #J ∈ T),
+    ∃ arr : MarkedArrow K S W P (val I hI) (val J hJ),
+      (∀ v x, arr.onX.onVertex v (eX I hI v x) =
+        eX J hJ v ((template.onOrder f).onVertex (Sum.inl v) x)) ∧
+      (∀ v x, arr.onY.onVertex v (eY I hI v x) =
+        eY J hJ v ((template.onOrder f).onVertex (Sum.inr v) x))
+  present : ∀ M : MarkedPair K S W P, M.μ ∈ T →
+    ∃ (I : Type u) (_ : LinearOrder I) (_ : WellFoundedLT I) (_ : Nonempty I)
+      (hI : #I ∈ T), #I = M.μ ∧
+      ∃ arr : MarkedArrow K S W P M (val I hI),
+        (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
+        ∀ v, Function.Bijective (arr.onY.onVertex v)
+
+theorem Lemma83Data.of {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    (h : Lemma83Conclusion W P) : Nonempty (Lemma83Data W P) := by
+  obtain ⟨template, T, hT, val, eX, eY, hvalues, harrows, hpresent⟩ := h
+  exact ⟨⟨template, T, hT, val, eX, eY, hvalues, harrows, hpresent⟩⟩
+
 /-- The same joint, read in layout (8) inside `U_{H'}`. The list is one concatenation, so
 an overlap of the `U`-part with the `A_{H'}`-part is part of the type. -/
 def Infra84Built.jointUH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

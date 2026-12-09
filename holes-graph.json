@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-09T18:21:09Z",
+ "updated": "2026-12-09T18:31:59Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
+ "sorryCount": 48,
  "doneCount": 1629,
  "counts": {
-  "open": 30,
-  "blocked": 28,
-  "provisional": 101,
+  "open": 34,
+  "blocked": 32,
+  "provisional": 102,
   "done": 1629,
   "idk": 0
  },
@@ -18,9 +18,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 30,
-  "blocked": 28,
-  "provisional": 70,
+  "open": 34,
+  "blocked": 32,
+  "provisional": 71,
   "done": 1461,
   "idk": 0
  },
@@ -44,9 +44,29 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_local_real_general",
+   "id": "infra_84_layout_type_general",
    "from": "open",
-   "to": "done"
+   "to": "provisional"
+  },
+  {
+   "id": "infra_84_built",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_joint_T",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_joint_Tprime",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_84_joint_diag",
+   "from": "open",
+   "to": "blocked"
   }
  ],
  "difficultyCounts": {
@@ -47015,6 +47035,156 @@
    "column": 1
   },
   {
+   "id": "infra_84_built",
+   "label": "8.4 layout objects",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_built.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_84_built_V, infra_84_built_embed, infra_84_built_marg, infra_84_built_strip. Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 layout objects",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_84_built_V",
+    "infra_84_built_embed",
+    "infra_84_built_marg",
+    "infra_84_built_strip"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_built_V",
+    "infra_84_built_embed",
+    "infra_84_built_marg",
+    "infra_84_built_strip"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
+  },
+  {
+   "id": "infra_84_built_V",
+   "label": "8.4 subobject V",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_built_V.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "V ≤ C at level ν contains A and the questioned tuple from C.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 subobject V",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_84_built_embed",
+   "label": "8.4 strip embeddings",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_built_embed.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "V embeds into A_H' over A, and A_H' embeds into C over V.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 strip embeddings",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_84_built_marg",
+   "label": "8.4 marginal of b",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_built_marg.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The marginal of b over A_H' is the prescribed type in T and in T'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 marginal of b",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_84_built_strip",
+   "label": "8.4 strip value",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_built_strip.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "The pair template at H' and the arrow induced by H ↪o H'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 strip value",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
    "id": "infra_84_closedLevel_single",
    "label": "Eligible levels of P are ClosedLevel K P.E P.D P.g",
    "section": 8,
@@ -47232,6 +47402,136 @@
     "Quot.sound"
    ],
    "declKind": "theorem"
+  },
+  {
+   "id": "infra_84_iso_over_A",
+   "label": "8.4 isolation over A",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_iso_over_A.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "(b, u) is isolated over A relative to b.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 isolation over A",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 1
+  },
+  {
+   "id": "infra_84_joint_T",
+   "label": "8.4 joint type in T",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_T.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_84_built_marg, infra_84_iso_over_A. Lemma 7.2: the joint type in T equals the type in layout (8).",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 joint type in T",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_84_built_marg",
+    "infra_84_iso_over_A"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_built_marg",
+    "infra_84_iso_over_A"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_84_joint_Tprime",
+   "label": "8.4 joint type in T'",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_Tprime.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_84_built_marg, infra_84_iso_over_A. The same joint type in T' through U ≃ U'.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 joint type in T'",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_84_built_marg",
+    "infra_84_iso_over_A"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_built_marg",
+    "infra_84_iso_over_A"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 2
+  },
+  {
+   "id": "infra_84_joint_diag",
+   "label": "8.4 joint diagrams",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_joint_diag.lean",
+   "status": "blocked",
+   "blocker": null,
+   "detail": "TRANSITIVE-BLOCKED on infra_84_joint_T, infra_84_joint_Tprime. Equal joint types give equal diagrams of the concatenated lists.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 joint diagrams",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [],
+   "blockers": [
+    "infra_84_joint_T",
+    "infra_84_joint_Tprime"
+   ],
+   "declKind": "theorem",
+   "deps": [
+    "infra_84_joint_T",
+    "infra_84_joint_Tprime"
+   ],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "column": 3
   },
   {
    "id": "infra_84_joint_tests_single",
@@ -47898,20 +48198,40 @@
    "label": "8.4 layout joint type",
    "section": 8,
    "file": "AEC/Section8/infra_84_layout_type_general.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Joint type of (u, b) with a tuple of A_H' inside T equals its type in layout (8), and the same in T' through U ≃ U'.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). On a tail where Lemma 8.3 holds, the joint type in T and in T' equals the type in layout (8), and the diagrams agree.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 layout joint type",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_built",
+    "infra_84_built_V",
+    "infra_84_built_embed",
+    "infra_84_built_marg",
+    "infra_84_built_strip",
+    "infra_84_iso_over_A",
+    "infra_84_joint_T",
+    "infra_84_joint_Tprime",
+    "infra_84_joint_diag"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_84_built",
+    "infra_84_built_V",
+    "infra_84_built_embed",
+    "infra_84_built_marg",
+    "infra_84_built_strip",
+    "infra_84_iso_over_A",
+    "infra_84_joint_T",
+    "infra_84_joint_Tprime",
+    "infra_84_joint_diag"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -48575,7 +48895,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_84_strip_extension",
@@ -49230,7 +49550,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50078,7 +50398,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_9_1_above",
@@ -50118,7 +50438,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 4
   },
   {
    "id": "infra_9_1_assemble",
@@ -50428,7 +50748,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 5
   },
   {
    "id": "infra_9_2_assemble",
@@ -50994,7 +51314,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -68888,6 +69208,101 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_built_V",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_strip",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_embed",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_marg",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_iso_over_A",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_T",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_Tprime",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_diag",
+   "to": "infra_84_layout_type_general",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_V",
+   "to": "infra_84_built",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_strip",
+   "to": "infra_84_built",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_embed",
+   "to": "infra_84_built",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_marg",
+   "to": "infra_84_built",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_iso_over_A",
+   "to": "infra_84_joint_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_iso_over_A",
+   "to": "infra_84_joint_Tprime",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_marg",
+   "to": "infra_84_joint_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_built_marg",
+   "to": "infra_84_joint_Tprime",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_T",
+   "to": "infra_84_joint_diag",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_Tprime",
+   "to": "infra_84_joint_diag",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -69030,7 +69445,8 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_layout_type_general",
+  "infra_84_built_marg",
+  "infra_84_iso_over_A",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

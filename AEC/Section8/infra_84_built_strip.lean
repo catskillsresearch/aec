@@ -1,0 +1,51 @@
+module
+
+public import AEC.Section8.Lemma84Layout
+public import AEC.Section6.infra_67s_strip_embed
+
+/-!
+- result: Lemma 8.4 (Testing beside an isolated small upper object)
+- source: aec.tex:3407
+- step: Append a strip to H and take the pair-template value at H'.
+-/
+
+@[expose] public section
+
+namespace AEC
+section
+
+universe u
+
+set_option linter.unusedVariables false
+
+open FirstOrder Cardinal
+
+/-- English (aec.tex 3407): "Present (A, U, b) as F^b(H) on a well-order of size ν. ... Append a
+universal strip to H, retaining size ν, to obtain H'." The value `(A_{H'}, U_{H'}, b_{H'})` is a
+marked pair. The template arrow induced by `H ↪o H'` (`Lemma83Conclusion`, order-embedding
+clause) puts `U_H` inside `U_{H'}` over `A_H → A_{H'}` and carries `b` to `b_{H'}`.
+`H'` is `H` followed by the universal strip. This is not the joint-type comparison. -/
+theorem infra_84_built_strip {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    (D : Lemma83Data W P) (_hstrip : Infra84Strip) (F : Infra84Frame W P)
+    (hν : F.ν ∈ D.T) (hM : F.M.μ ∈ D.T) :
+    ∃ (I : Type u) (_ : LinearOrder I) (_ : WellFoundedLT I) (_ : Nonempty I)
+      (hI : #I ∈ D.T), #I = F.ν ∧
+      ∃ (pres : MarkedArrow K S W P F.M (D.val I hI)),
+        (∀ v, Function.Bijective (pres.onX.onVertex v)) ∧
+        (∀ v, Function.Bijective (pres.onY.onVertex v)) ∧
+        ∃ (_ : WellFoundedLT (stripAppend I (RetFiber F.ν))),
+          ∃ (hI' : #(stripAppend I (RetFiber F.ν)) ∈ D.T),
+            #(stripAppend I (RetFiber F.ν)) = F.ν ∧
+            ∃ (step : MarkedArrow K S W P (D.val I hI)
+                (D.val (stripAppend I (RetFiber F.ν)) hI')),
+              (∀ v x, step.onX.onVertex v (D.eX I hI v x) =
+                D.eX (stripAppend I (RetFiber F.ν)) hI' v
+                  ((D.template.onOrder (stripInl I (RetFiber F.ν))).onVertex (Sum.inl v) x)) ∧
+              ∀ v x, step.onY.onVertex v (D.eY I hI v x) =
+                D.eY (stripAppend I (RetFiber F.ν)) hI' v
+                  ((D.template.onOrder (stripInl I (RetFiber F.ν))).onVertex (Sum.inr v) x) := by
+  sorry
+
+end
+end AEC

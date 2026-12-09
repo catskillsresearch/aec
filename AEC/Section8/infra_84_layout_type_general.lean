@@ -1,11 +1,15 @@
 module
 
-public import AEC.Section8.Lemma84Layout
+public import AEC.Section8.infra_84_built
+public import AEC.Section8.infra_84_iso_over_A
+public import AEC.Section8.infra_84_joint_T
+public import AEC.Section8.infra_84_joint_Tprime
+public import AEC.Section8.infra_84_joint_diag
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
 - source: aec.tex:3411
-- step: Lemma 7.2 determines the joint type of layout (8).
+- step: Assemble the layout and the joint-type comparisons.
 -/
 
 @[expose] public section
@@ -19,30 +23,40 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- English (Lemma 8.4 proof, aec.tex 3411–3413): "The joint bounded diagrams of U and
-A_{H'} inside T are the diagrams of the natural layout U_H ∪ A_{H'} inside U_{H'}. (8)
-Indeed, each bounded tuple of U, together with b, is isolated over A, whereas the
-marginal of b over A_{H'} is the prescribed free extension. Lemma 7.2 determines its
-joint type. The argument applies both to (8) and to the specified image inside T'. It
-includes equalities between the two parts of the layout; an additional actual overlap
-is not ignored."
-
-The layout is the one built for this frame (`V`, `A_{H'}`, `V → A_{H'}` over `A`,
-`A_{H'} → C` over `V`, and (8)). For each bounded `u` from `U` and each bounded `z`
-from `A_{H'}`, the joint type of `(u, b, z)` over `A_{H'}` inside `T` equals its type
-in (8), and the same holds in `T'` through `U ≃ U'`. The type is the type of one
-concatenated list, so an overlap of the two parts is part of the comparison.
-`general_lemma_7_2` is the tool; this is not that lemma's full statement. -/
+/-- English (aec.tex 3411–3413): the joint bounded diagrams of `U` and `A_{H'}` inside `T` are
+the diagrams of layout (8) inside `U_{H'}`, and the same holds in `T'` through `U ≃ U'`. The
+joint is one concatenated list, so an overlap of the two parts is part of the comparison.
+REPAIR OF STUB DECOMPOSITION (not of the paper): the previous statement quantified over every
+frame. The paper claims this at sufficiently closed levels where Lemma 8.3 holds (aec.tex
+3399, 3407), so the comparisons are stated on a tail. The assembly is the layout from
+`infra_84_built` and the three comparison steps; it is the only stub that states all four
+conjuncts together. -/
 theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {P : StationaryPrescription K S W} (F : Infra84Frame W P) :
-    ∃ B : Infra84Built F,
-      ∀ {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)), #ι < F.ν →
-      ∀ {β : Type u} (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH)), #β < F.ν →
-        SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
-        SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
-        W.DiagramEq (X := F.Tt) (Y := B.UH) (B.jointT u z).val (B.jointUH u z).val ∧
-        W.DiagramEq (X := F.Tt') (Y := B.UH) (B.jointT' u z).val (B.jointUH u z).val := by
-  sorry
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) (hpres : Lemma83Conclusion W P) (hsub : Infra84Subobject W)
+    (hstrip : Infra84Strip) (hembed : Infra84Embed W) (h67 : Infra84Cor67 W)
+    (hTA : P.TiedAlongGeneral) :
+    ∃ T, ∃ _hT : Tail W.eligible T,
+      ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
+        ∃ B : Infra84Built F,
+          ∀ {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)), #ι < F.ν →
+          ∀ {β : Type u} (z : β → Occurrence K S (W.asSystem F.M.hμ B.AH)), #β < F.ν →
+            SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
+            SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
+            W.DiagramEq (X := F.Tt) (Y := B.UH) (B.jointT u z).val (B.jointUH u z).val ∧
+            W.DiagramEq (X := F.Tt') (Y := B.UH) (B.jointT' u z).val (B.jointUH u z).val := by
+  obtain ⟨_D, T, hT, -, hF⟩ :=
+    infra_84_built W P hpack hpres hsub hstrip hembed h67 hTA
+  refine ⟨T, hT, ?_⟩
+  intro F hν hμ
+  obtain ⟨B, hmarg⟩ := hF F hν hμ
+  refine ⟨B, ?_⟩
+  intro ι u hu β z hz
+  have hiso := infra_84_iso_over_A F u hu
+  have hTjoint := infra_84_joint_T hpack B hmarg u hu hiso z hz
+  have hT'joint := infra_84_joint_Tprime hpack B hmarg u hu hiso z hz
+  have hdiag := infra_84_joint_diag B u z hTjoint hT'joint
+  exact ⟨hTjoint, hT'joint, hdiag.1, hdiag.2⟩
 
 end
 end AEC

@@ -537,6 +537,15 @@ public import AEC.Section8.infra_84_embed_general
 public import AEC.Section8.infra_84_cor67_general
 public import AEC.Section8.infra_84_bound_general
 public import AEC.Section8.infra_84_determine_general
+public import AEC.Section8.infra_84_built_V
+public import AEC.Section8.infra_84_built_strip
+public import AEC.Section8.infra_84_built_embed
+public import AEC.Section8.infra_84_built_marg
+public import AEC.Section8.infra_84_built
+public import AEC.Section8.infra_84_iso_over_A
+public import AEC.Section8.infra_84_joint_T
+public import AEC.Section8.infra_84_joint_Tprime
+public import AEC.Section8.infra_84_joint_diag
 public import AEC.Section8.infra_84_layout_type_general
 public import AEC.Section8.infra_84_local_sat_general
 public import AEC.Section8.infra_84_local_real_general
