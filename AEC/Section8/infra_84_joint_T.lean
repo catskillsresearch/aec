@@ -23,10 +23,11 @@ open FirstOrder Cardinal
 
 /-- English (aec.tex 3412): "Lemma 7.2 determines its joint type." For a bounded tuple `u` of
 `U` and a bounded tuple `z` of `A_{H'}`, the joint type of `(u, b, z)` inside `T` equals its
-type in layout (8). Assembly of the level-`ν` free lift in `U_{H'}` (`infra_84_joint_U`), the
-mixed free lift over `C` (`infra_84_joint_C`), its restriction along `A_{H'} → C`
-(`infra_84_joint_restrict`), and the parameter step (`infra_84_joint_params`). One
-`SameGaloisType`, not the `T'` reading and not the diagram equality. -/
+type in layout (8). REPAIR OF STUB DECOMPOSITION (aec.tex 2710 "There is a specified actual
+type p_B over B, called its free lift"). `infra_84_joint_restrict` is the `T` reading as
+`IsTiedFreeMixed` along `aAH`. `infra_84_layout_tiedFree` is the layout tuple along that
+same arrow. `F.ready.unique` identifies those two lifts, and `infra_84_joint_params` adjoins
+`z`. One `SameGaloisType`, not the `T'` reading and not the diagram equality. -/
 theorem infra_84_joint_T {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (_hpack : IsWorkingPackage W) {F : Infra84Frame W P} (B : Infra84Built F)

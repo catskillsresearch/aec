@@ -563,6 +563,7 @@ public import AEC.Section8.infra_84_iso_isolated
 public import AEC.Section8.infra_84_joint_C
 public import AEC.Section8.infra_84_joint_restrict
 public import AEC.Section8.infra_84_joint_params
+public import AEC.Section8.infra_84_layout_tiedFree
 public import AEC.Section8.infra_84_joint_T
 public import AEC.Section8.infra_84_joint_Tprime
 public import AEC.Section8.infra_84_align_common

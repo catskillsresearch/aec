@@ -22,7 +22,10 @@ open FirstOrder Cardinal
 /-- interpretation (aec.tex 3401, 3417). A tail inside an eligible class on which Lemma 7.2
 applies at every infinite `σ` below the level, for tuples of size `< ν` in the mixed clause,
 the universal-strip testing tail contains the class, and Corollary 6.7 applies between its
-levels. The strip tail's testing function closes `ν` under `g(max(σ, ℵ₀))`. -/
+levels. The strip tail's testing function closes `ν` under `g(max(σ, ℵ₀))`.
+REPAIR OF STUB DECOMPOSITION (aec.tex 3412 "Lemma 7.2 determines its joint type";
+aec.tex 2710 "There is a specified actual type p_B over B, called its free lift").
+`unique` is that specification: two tied-free lifts along one arrow are one Galois type. -/
 structure Infra84Ready {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (T5 T : Set Cardinal.{u}) : Prop where
   same : ∀ μ, μ ∈ T → ∀ σ, ℵ₀ ≤ σ → σ < μ → Lemma72SameLevel W σ μ
@@ -37,6 +40,15 @@ structure Infra84Ready {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       W.permitted (X := A) (Y := B) f → W.permitted (X := A) (Y := N) i →
       ∃ gArrow : SystemArrow K S (W.asSystem hν B) (W.asSystem hμ N),
         W.permitted (X := B) (Y := N) gArrow ∧ SystemArrow.comp f gArrow = i
+  /-- Theorem 6.10, the uniqueness half, on this class (aec.tex 2710). -/
+  unique : ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
+    ∀ {A : W.Object ν hν} {B : W.Object μ hμ}
+      (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+      (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hν A)
+      (qB qB' : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx) (eB' : p.idx ≃ qB'.idx),
+      p.ν = ν → #p.idx < ν → qB.ν = μ → qB'.ν = μ →
+      General.IsTiedFreeMixed f p qB eB → General.IsTiedFreeMixed f p qB' eB' →
+      SameGaloisType qB qB' eB.symm eB'.symm
 
 /-- The data of one Lemma 8.4 comparison, before the layout is built.
 

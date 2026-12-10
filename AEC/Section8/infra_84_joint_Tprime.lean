@@ -22,7 +22,10 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- English (aec.tex 3413): "The argument applies both to (8) and to the specified image inside
-T'." The specified map `U ≃ U'` fixes `A`, and `b'/C` is the prescribed free extension. One
+T'." REPAIR OF STUB DECOMPOSITION (aec.tex 2710 "There is a specified actual type p_B over B,
+called its free lift"). The image joint is the same assembly as `infra_84_joint_T`, through
+`F.iso` and `infra_84_iso_isolated`: `F.ready.unique` identifies the `T'` reading with the
+layout tuple, both `IsTiedFreeMixed` along `aAH`, and the parameter step adjoins `z`. One
 `SameGaloisType` for `T'`, not the diagram equality. -/
 theorem infra_84_joint_Tprime {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}

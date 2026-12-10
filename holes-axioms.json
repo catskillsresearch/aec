@@ -6353,6 +6353,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_layout_tiedFree": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_layout_type_determined": [
    "propext",
    "Classical.choice",
@@ -7405,7 +7411,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-10T00:17:12Z",
+ "generated": "2026-12-10T00:24:38Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8659,6 +8665,7 @@
   "infra_84_layout_testing_presented": "theorem",
   "infra_84_layout_testing_single_presented": "theorem",
   "infra_84_layout_tests_determined": "theorem",
+  "infra_84_layout_tiedFree": "theorem",
   "infra_84_layout_type_determined": "theorem",
   "infra_84_layout_type_general": "theorem",
   "infra_84_lift_mu": "theorem",

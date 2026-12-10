@@ -5433,3 +5433,7 @@ The strip steps (s1)–(s4) were not started.
 - `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`.
 - Sorry count 43. Done 1655.
 - Next leaf: `infra_84_joint_T` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `infra_85_core` was not started.
+
+### Ready uniqueness (stub, Dec 9)
+
+REPAIR OF STUB DECOMPOSITION. aec.tex 3412: "Lemma 7.2 determines its joint type." aec.tex 3413: "The argument applies both to (8) and to the specified image inside T'." aec.tex 2710: "There is a specified actual type p_B over B, called its free lift, extending p." `Infra84Ready.unique` is the uniqueness half of `infra_610s_unique` on the ready class: two `IsTiedFreeMixed` lifts along one permitted arrow, at levels `ν ≤ μ` in `T`, are one `SameGaloisType`. `infra_84_ready_subclass` stays proved. Its class is cut by that theorem's tail with `EligibleSubclass.inter`, and the older clauses restrict along the inclusion. `infra_84_tail` restricts `unique` the same way. `infra_84_layout_tiedFree` is the layout tuple as `IsTiedFreeMixed` along `aAH`, the arrow of the `T` reading from `infra_84_joint_restrict` (which uses `B.aAH ≫ B.jAH = F.aC`). It does not conclude the joint with `z`. `infra_84_joint_T` and `infra_84_joint_Tprime` will apply `F.ready.unique` to that pair and then adjoin `z`.

@@ -75,6 +75,9 @@ theorem infra_84_tail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       exact ⟨TT, fun μ hμ => hsub (hTE hμ)⟩
     h67 := fun hνT hμT hν hμ hνμ A B N f i hf hi =>
       hreadyE.h67 (hTE hνT) (hTE hμT) hν hμ hνμ A B N f i hf hi
+    unique := fun ν μ hνT hμT hν hμ hle A B f hf p qB qB' eB eB' hp hidx hq hq' hTF hTF' =>
+      hreadyE.unique ν μ (hTE hνT) (hTE hμT) hν hμ hle f hf p qB qB' eB eB' hp hidx hq hq'
+        hTF hTF'
   }
   exact ⟨E, hE, D, hTE, hready⟩
 
