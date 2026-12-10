@@ -6361,7 +6361,6 @@
   ],
   "infra_84_layout_tiedFree": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7417,7 +7416,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-10T00:50:45Z",
+ "generated": "2026-12-10T00:53:28Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
