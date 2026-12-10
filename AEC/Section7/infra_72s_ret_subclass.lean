@@ -87,7 +87,7 @@ theorem infra_72s_ret_subclass {K : AbstractElementaryClass.{u}} {S : SystemShap
       · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.1, by simpa using x.2⟩)
           (fun _ _ h => h)
       · simp
-    obtain ⟨g0, hg0, hcomm⟩ := General.general_615_tower_exhaust hW C (hT0C hμT0)
+    obtain ⟨g0, hg0, hcomm⟩ := General.general_615_tower_exhaust hW.core C (hT0C hμT0)
       (hTg μ hμT0).1 hlab G (hg hel) (hTg μ hμT0).2 Tw hfresh hR f hf
     refine ⟨g0, hg0, ?_⟩
     intro v x

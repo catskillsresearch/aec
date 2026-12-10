@@ -145,7 +145,7 @@ theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
   -- REPAIR OF STUB DECOMPOSITION (Dec 9): the samples are presented by a presentation with fixed
   -- distinguished data (Definition 5.2(2), aec.tex 2103; aec.tex 4072; `DDFixedPres`)
   obtain ⟨fs0, N0, ft0, h0⟩ := hfix
-  obtain ⟨TT, ft, hft⟩ := infra_72_testing_tail_of W hpack R hR fs0 N0
+  obtain ⟨TT, ft, hft⟩ := infra_72_testing_tail_of W hpack.core R hR fs0 N0
     (fun _ N' => ∃ ft', DDFixedAt DD N' ft') ⟨ft0, h0⟩
   refine ⟨TT.fs, TT.N, ft, hft, fun κ θ hκ => ?_⟩
   have hTT : EligibleSubclass W.eligible TT.T := EligibleSubclass.trans TT.subclass hR

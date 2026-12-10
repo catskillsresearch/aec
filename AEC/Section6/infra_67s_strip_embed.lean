@@ -53,8 +53,8 @@ orders used are padded (aec.tex 3345 "We may take J, Z, and a further order W, t
 orders"). The well-ordered case `infra_67s_strip_embed` is the instance `F = ℕ ×ₗ ν`.
 REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): generalised from
 `infra_67s_strip_embed` (shared code) for the samples of Lemma 8.3. -/
-theorem infra_67s_strip_embed_padded {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem infra_67s_strip_embed_padded_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (tail : Infra72TestingTail W T5) {ν : Cardinal.{u}} (hνT : ν ∈ tail.T)
     (hν : ν ∈ W.eligible) (J F : Type u) [LinearOrder J] [Nonempty J] [Fact (IsPadded J)]
     [LinearOrder F] [Fact (IsPadded (stripAppend J F))]
@@ -132,12 +132,30 @@ theorem infra_67s_strip_embed_padded {K : AbstractElementaryClass.{u}} {S : Syst
   have hcomm' := hcomm v x
   rwa [hTw] at hcomm'
 
+theorem infra_67s_strip_embed_padded {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (tail : Infra72TestingTail W T5) {ν : Cardinal.{u}} (hνT : ν ∈ tail.T)
+    (hν : ν ∈ W.eligible) (J F : Type u) [LinearOrder J] [Nonempty J] [Fact (IsPadded J)]
+    [LinearOrder F] [Fact (IsPadded (stripAppend J F))]
+    (hJ : #J = ν) (hF : #F = ν) (hJp : #(stripAppend J F) = ν) (V : ℕ → Set F)
+    (hV : ∀ n, IsConvexRegion (V n) ∧ #(V n) = ν) (hVd : Pairwise (Function.onFun Disjoint V))
+    (hVp : ∀ n, IsPadded ↥(V n)) (B : W.Object ν hν)
+    (f : SystemArrow K S (W.asSystem hν (tail.N.pres hν J hJ)) (W.asSystem hν B))
+    (hf : W.permitted (X := tail.N.pres hν J hJ) (Y := B) f) :
+    ∃ g : SystemArrow K S (W.asSystem hν B)
+        (W.asSystem hν (tail.N.pres hν (stripAppend J F) hJp)),
+      W.permitted (X := B) (Y := tail.N.pres hν (stripAppend J F) hJp) g ∧
+      ∀ v x, g.onVertex v (f.onVertex v (tail.N.e hν J hJ v x)) =
+        tail.N.e hν (stripAppend J F) hJp v
+          ((W.template.onOrder (stripInl J F)).onVertex v x) :=
+  infra_67s_strip_embed_padded_core hW.core tail hνT hν J F hJ hF hJp V hV hVd hVp B f hf
+
 /-- **Fresh strip at the source level (`infra_67s_strip_embed`).** Proposition 6.15 at a level
 `ν` of the testing tail, for the strip `ℕ ×ₗ ν` appended after a well-ordered `J` of size `ν`:
 every permitted extension `f : G(J) → B` at level `ν` has a permitted `g : B → G(J ⊕ₗ F)` with
 `f ≫ g` the presentation arrow of `J ↪o J ⊕ₗ F`. -/
-theorem infra_67s_strip_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem infra_67s_strip_embed_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (tail : Infra72TestingTail W T5) {ν : Cardinal.{u}} (hνT : ν ∈ tail.T)
     (hν : ν ∈ W.eligible) (J : Type u) [LinearOrder J] [Nonempty J] [WellFoundedLT J]
     (hJ : #J = ν) (hJp : #(stripAppend J (RetFiber ν)) = ν) (B : W.Object ν hν)
@@ -151,7 +169,7 @@ theorem infra_67s_strip_embed {K : AbstractElementaryClass.{u}} {S : SystemShape
           ((W.template.onOrder (stripInl J (RetFiber ν))).onVertex v x) := by
   classical
   have hνinf := W.eligible_infinite ν hν
-  refine infra_67s_strip_embed_padded hW tail hνT hν J (RetFiber ν) hJ (freshOrder_card hνinf) hJp
+  refine infra_67s_strip_embed_padded_core hW tail hνT hν J (RetFiber ν) hJ (freshOrder_card hνinf) hJp
     (fun n => retFiberIn n '' Set.univ) (fun n => ⟨retFiberIn_convex n (by simp [IsConvexRegion]),
       by rw [mk_image_eq (retFiberIn n).injective, mk_univ, mk_lvlOrder hνinf]⟩) ?_
     (fun n => ret_padded _) B f hf
@@ -159,6 +177,21 @@ theorem infra_67s_strip_embed {K : AbstractElementaryClass.{u}} {S : SystemShape
   apply Set.disjoint_left.mpr
   rintro _ ⟨a, _, rfl⟩ ⟨b, _, hab⟩
   exact hmn (congrArg (fun x : RetFiber ν => (ofLex x).1) hab).symm
+
+theorem infra_67s_strip_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+    (tail : Infra72TestingTail W T5) {ν : Cardinal.{u}} (hνT : ν ∈ tail.T)
+    (hν : ν ∈ W.eligible) (J : Type u) [LinearOrder J] [Nonempty J] [WellFoundedLT J]
+    (hJ : #J = ν) (hJp : #(stripAppend J (RetFiber ν)) = ν) (B : W.Object ν hν)
+    (f : SystemArrow K S (W.asSystem hν (tail.N.pres hν J hJ)) (W.asSystem hν B))
+    (hf : W.permitted (X := tail.N.pres hν J hJ) (Y := B) f) :
+    ∃ g : SystemArrow K S (W.asSystem hν B)
+        (W.asSystem hν (tail.N.pres hν (stripAppend J (RetFiber ν)) hJp)),
+      W.permitted (X := B) (Y := tail.N.pres hν (stripAppend J (RetFiber ν)) hJp) g ∧
+      ∀ v x, g.onVertex v (f.onVertex v (tail.N.e hν J hJ v x)) =
+        tail.N.e hν (stripAppend J (RetFiber ν)) hJp v
+          ((W.template.onOrder (stripInl J (RetFiber ν))).onVertex v x) :=
+  infra_67s_strip_embed_core hW.core tail hνT hν J hJ hJp B f hf
 
 end
 end AEC

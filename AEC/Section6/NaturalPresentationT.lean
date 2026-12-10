@@ -183,7 +183,7 @@ theorem infra_615T_pushOcc_comp (G : PresentationDataT W Tm fs μ hμ Adm) {I J 
 
 /-- The strip arrow into `Tm(Γ)`. Copy of `infra_615_scheme_arrow_glue` (`General615.lean:2846`).
 The two rewrites `W.template.onOrder_comp` at `:2886` and `:3036` become `Tm.onOrder_comp`. -/
-theorem infra_615T_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem infra_615T_scheme_arrow_glue (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentationT W Tm fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAtT C g (N.atLevel hμ))
@@ -207,7 +207,7 @@ theorem infra_615T_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardina
   let C' : LevelClosure W' T5 := ⟨C.P, C.tail_unbounded⟩
   have hμC' : μ ∈ C'.tail := hμC
   have hcore : IsWorkingPackageCore W' :=
-    WorkingScheme.isWorkingPackageCore_withTemplate W Tm hW.core
+    WorkingScheme.isWorkingPackageCore_withTemplate W Tm hW
   have hg' : TestingBoundAt W' fs C' g (N'.atLevel hμ) := by
     refine ⟨hg.1, hg.2.1, ?_⟩
     intro hμC' hμ0' hlab' I _ _ _ hI

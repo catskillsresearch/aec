@@ -31,6 +31,35 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+structure Template83ChartBaseTerms {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
+    (D : Template83G W P R DD SL Hc) where
+  chartBaseTerm : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ D.T) (v : S.Vertex),
+    ((D.F.present I).obj (Sum.inl v)).carrier ≃[K.τ]
+      ((W.template.present (Charts83G.Ch Hc 0 I)).obj v).carrier
+  chartBaseTerm_edge : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ D.T) {i j : S.Vertex} (h : S.specified i j)
+    (x : ((D.F.present I).obj (Sum.inl i)).carrier),
+    (W.template.present (Charts83G.Ch Hc 0 I)).edge h (chartBaseTerm I hI i x) =
+      chartBaseTerm I hI j
+        ((D.F.present I).edge
+          (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x)
+  chartBaseTerm_natural : ∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+    (hI : #I ∈ D.T) (hJ : #J ∈ D.T) (v : S.Vertex)
+    (x : ((D.F.present I).obj (Sum.inl v)).carrier),
+    chartBaseTerm J hJ v ((D.F.onOrder f).onVertex (Sum.inl v) x) =
+      (W.template.onOrder (Charts83G.chMap Hc 0 f)).onVertex v
+        (chartBaseTerm I hI v x)
+
+structure Template83ChartProvenance {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
+    (D : Template83G W P R DD SL Hc) : Prop where
+  baseTerms : Nonempty (Template83ChartBaseTerms D)
+
 /-- English (Lemma 8.3 proof, aec.tex 3362-3370): "Write the resulting chart orders as J_H, W_H,
 Z_H, and the underlying objects as X_H, Y_H, L_H. The evaluation and representation functions give
 both directions of generation: X_H = F(J_H), Y_H ≃ F(Z_H), L_H = F(J_H + W_H). Representation
@@ -60,8 +89,9 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) (A : EvalCol83G SL Hc)
     (hSL : DDFixedAt DD SL.pres SL.ft) :
-    ∃ (T' : Set Cardinal.{u}) (hT' : Tail W.eligible T') (h : T' ⊆ A.T)
-      (D : Template83G W P R DD SL Hc), D.toEvalCol83G = A.restrict T' hT' h := by
+    ∃ (T' : Set Cardinal.{u}) (hT' : EligibleSubclass W.eligible T') (h : T' ⊆ A.T)
+      (D : Template83G W P R DD SL Hc),
+      D.toEvalCol83G = A.restrict T' hT' h ∧ Template83ChartProvenance D := by
   classical
   open Charts83G in
   obtain ⟨hinj, hrF, hrR⟩ := infra_83_eval_occ_general Hc A SL.pres
@@ -79,8 +109,8 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
   have hlink := infra_83_eval_chartlink_general (DD := DD) Hc A
   open Charts83G in
   obtain ⟨hoT, hvH, hrL⟩ := infra_83_eval_rep_general Hc A
-  refine ⟨A.T, A.hT, subset_rfl,
-    { toEvalCol83G := A.restrict A.T A.hT subset_rfl
+  refine ⟨A.T, A.hTEligible, subset_rfl,
+    { toEvalCol83G := A.restrict A.T A.hTEligible subset_rfl
       F := Charts83G.FbT Hc
       X := Charts83G.Xo Hc A SL.pres
       Y := Charts83G.Yo Hc A SL.pres
@@ -101,6 +131,15 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       WH := fun I _ _ _ _ => ⟨Charts83G.Ch Hc 2 I⟩
       genX := Charts83G.eXo Hc A SL.pres
       genX_edge := fun I _ _ _ hI i j h x => Charts83G.eXo_edge Hc A SL.pres I hI h x
+      JHcard := fun I _ _ _ hI => (Charts83G.size Hc A I hI).1 0 |>.1
+      JHpadded := fun I _ _ _ hI => (Charts83G.size Hc A I hI).1 0 |>.2
+      JHmap := fun I J _ _ _ _ _ _ f _ _ => Charts83G.chMap Hc 0 f
+      baseTerm := fun I _ _ _ _ v =>
+        Language.Equiv.refl K.τ ((W.template.present (Charts83G.Ch Hc 0 I)).obj v).carrier
+      baseTerm_edge := fun I _ _ _ hI i j h x => by
+        rfl
+      baseTerm_natural := fun I J _ _ _ _ _ _ f hI hJ v x => by
+        rfl
       genY := Charts83G.eYo Hc A SL.pres
       LH := Charts83G.Lo Hc A SL.pres
       toLH := Charts83G.toLo Hc A SL.pres
@@ -121,7 +160,19 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       ret := ret, hretEval := hrE, hmarkC := hmR, markSupp := hmS
       finitary := hfin, smallF := Charts83G.infra_83_eval_small_general Hc A, retSupp := hrS
       cJH := Charts83G.cH Hc A 0, cWH := Charts83G.cH Hc A 2, chartLink := hlink
-      repX := rX, repL := rL, occTerm := hoT, vtxH := hvH, repLH := hrL }, rfl⟩
+      repX := rX, repL := rL, occTerm := hoT, vtxH := hvH, repLH := hrL }, rfl, ?_⟩
+  refine ⟨?_⟩
+  refine ⟨{
+    chartBaseTerm := ?_
+    chartBaseTerm_edge := ?_
+    chartBaseTerm_natural := ?_ }⟩
+  · intro I _ _ _ hI v
+    exact Language.Equiv.refl K.τ
+      ((W.template.present (Charts83G.Ch Hc 0 I)).obj v).carrier
+  · intro I _ _ _ hI i j h x
+    rfl
+  · intro I J _ _ _ _ _ _ f hI hJ v x
+    rfl
 
 end
 end AEC

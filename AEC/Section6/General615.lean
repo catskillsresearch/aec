@@ -3048,7 +3048,7 @@ theorem infra_615_scheme_arrow_glue (hW : IsWorkingPackageCore W) {T5 : Set Card
 omit [Nonempty Γ] [Fact (Adm Γ)] in
 /-- Realize a bounded tuple in the first fresh substrip, leaving the rest of the
 tower available for a prescribed-image exhaustion. -/
-theorem general_615_first_lift (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_first_lift (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
@@ -3063,12 +3063,12 @@ theorem general_615_first_lift (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     let e : ↥(T.X 1 \ T.X 0) ↪o ↥(T.fresh 0) :=
       OrderEmbedding.ofStrictMono (fun a => ⟨⟨a.1, a.2.1⟩, a.2.2⟩) (fun _ _ h => h)
     exact (N.atLevel hμ).adm_mono _ _ (hfresh 0) e ((T.fresh_card 0).trans (T.fresh_cardX 0).symm)
-  exact general_615_realize_in_substrip hW.core C hμC hμ0 hlab N hg hclosed
+  exact general_615_realize_in_substrip hW C hμC hμ0 hlab N hg hclosed
     T.card_base (T.card 1) (T.bse 1) (T.fresh 0) (T.fresh_card 0) hV
     (fun j => by simpa [← T.bse_inc 0] using T.fresh_side 0 (T.bse 0 j)) f hf d hδ
 
 /-- Exhaust the extension while retaining an already chosen lift in the first substrip. -/
-theorem general_615_tower_exhaust_prescribed (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_tower_exhaust_prescribed (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
@@ -3090,11 +3090,11 @@ theorem general_615_tower_exhaust_prescribed (hW : IsWorkingPackage W) {T5 : Set
       base := T.baseMem 1, card_base := T.card_base, card := fun n => T.card (n + 1),
       fresh_cardX := fun n => T.fresh_cardX (n + 1), side := fun n => T.side (n + 1) }
   let _ : ∀ n, Fact (Adm ↥(U.X n)) := fun n => (inferInstance : Fact (Adm ↥(T.X (n + 1))))
-  exact infra_615_scheme_arrow_glue hW.core C hμC hμ0 hlab N hg hclosed U
+  exact infra_615_scheme_arrow_glue hW C hμC hμ0 hlab N hg hclosed U
     (fun n => hfresh (n + 1)) hΓ f hf d hδ z hz
 
 /-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** -/
-theorem general_615_tower_exhaust (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_tower_exhaust (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ)) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
@@ -3203,9 +3203,9 @@ theorem general_66_amalgamation (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}
   obtain ⟨Jplus, _, _, _, Tw, hJplus, _, hfresh⟩ :=
     exists_admissible_strip_tower N hμ0.le hI hμ
   obtain ⟨g₀, hg₀, hcomm₀⟩ :=
-    general_615_tower_exhaust hW C hμC hμ0 hlab N hg hclosed Tw hfresh hJplus f₀ hf₀
+    general_615_tower_exhaust hW.core C hμC hμ0 hlab N hg hclosed Tw hfresh hJplus f₀ hf₀
   obtain ⟨g₁, hg₁, hcomm₁⟩ :=
-    general_615_tower_exhaust hW C hμC hμ0 hlab N hg hclosed Tw hfresh hJplus f₁ hf₁
+    general_615_tower_exhaust hW.core C hμC hμ0 hlab N hg hclosed Tw hfresh hJplus f₁ hf₁
   refine ⟨G.pres Jplus hJplus, g₀, g₁, hg₀, hg₁, fun v x => ?_⟩
   -- Both embeddings fix G(I) by the tower base map `G(Tw.emb)`.
   have hx₀ := hcomm₀ v ((G.e I Tw.card_base v).symm x)
@@ -3240,16 +3240,16 @@ theorem general_66_sufficiency (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
   let G := N.atLevel hμ
   obtain ⟨Γ, _, _, _, T, hΓ, _, hfresh⟩ := exists_admissible_strip_tower N hμ0.le hI hμ
   have hδ := hα.trans_lt hσμ
-  obtain ⟨z, hz₀⟩ := general_615_first_lift hW C hμC hμ0 hlab N hg hclosed T hfresh f₀ hf₀ d₀ hδ
+  obtain ⟨z, hz₀⟩ := general_615_first_lift hW.core C hμC hμ0 hlab N hg hclosed T hfresh f₀ hf₀ d₀ hδ
   -- The testing bound makes this *same* z a lift of the second tuple.
   have hz₁ : G.Lifts (T.bse 1) hI (T.card 1) f₁ d₁ z := by
     intro β c hc
     have hfull := (hg.2.2 hμC hμ0 hlab hI f₀ f₁ hf₀ hf₁ hσ (hclosed σ hσ hσμ) hα d₀ d₁).2 htest c hc
     exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hfull) (hz₀ c hc)
   obtain ⟨a₀, ha₀, hbase₀, hmark₀⟩ := general_615_tower_exhaust_prescribed
-    hW C hμC hμ0 hlab N hg hclosed T hfresh hΓ f₀ hf₀ d₀ hδ z hz₀
+    hW.core C hμC hμ0 hlab N hg hclosed T hfresh hΓ f₀ hf₀ d₀ hδ z hz₀
   obtain ⟨a₁, ha₁, hbase₁, hmark₁⟩ := general_615_tower_exhaust_prescribed
-    hW C hμC hμ0 hlab N hg hclosed T hfresh hΓ f₁ hf₁ d₁ hδ z hz₁
+    hW.core C hμC hμ0 hlab N hg hclosed T hfresh hΓ f₁ hf₁ d₁ hδ z hz₁
   refine ⟨G.pres Γ hΓ, a₀, a₁, ha₀, ha₁, fun v x => ?_, fun i => (hmark₀ i).trans (hmark₁ i).symm⟩
   obtain ⟨y, rfl⟩ := (G.e I hI v).surjective x
   exact (hbase₀ v y).trans (hbase₁ v y).symm

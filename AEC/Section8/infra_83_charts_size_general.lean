@@ -108,5 +108,26 @@ theorem infra_83_charts_size_general {K : AbstractElementaryClass.{u}} {S : Syst
   exact General.isPadded_of_embedding hpI ((charts83_coord_emb Hc 0 I).some.trans
     (OrderEmbedding.ofStrictMono (fun x => toLex (Sum.inl x)) (fun a b h => Sum.Lex.inl_lt_inl_iff.2 h))) hs
 
+/-- Chart orders retain the input cardinal and padding for any padded input order; well-foundedness
+is needed only when padding must be obtained from the input itself. -/
+theorem infra_83_charts_size_padded {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    {SL : SampleLang83G W P R} (Hc : Hulls83G SL) (I : Type u) [LinearOrder I]
+    [Nonempty I] (hI : IsPadded I) (h0 : ℵ₀ ≤ #I) (hL : SL.L.card ≤ #I) :
+    ∀ t, #(Charts83G.Ch Hc t I) = #I ∧ IsPadded (Charts83G.Ch Hc t I) := by
+  classical
+  have hinf : Infinite I := Cardinal.infinite_iff.mpr h0
+  have hc : ∀ t, #(Charts83G.Ch Hc t I) = #I := by
+    intro t
+    refine le_antisymm ?_ (Cardinal.mk_le_of_injective (charts83_coord_emb Hc t I).some.injective)
+    refine (OCol83.card_col_le (OCol83.phiH (Charts83G.hG Hc t) I)
+      (OCol83.phiH_comp (Charts83G.hG Hc t) (Charts83G.hG_comp Hc t) I)
+      #I (fun s => charts83_G_card_le Hc t _ _ h0 hL)).trans ?_
+    refine (mul_le_mul_left (Cardinal.mk_subtype_le _) _).trans ?_
+    rw [Cardinal.mk_finset_of_infinite]
+    exact (Cardinal.mul_eq_self h0).le
+  intro t
+  exact ⟨hc t, General.isPadded_of_embedding hI (charts83_coord_emb Hc t I).some (hc t)⟩
+
 end
 end AEC

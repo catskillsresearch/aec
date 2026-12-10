@@ -35,6 +35,7 @@ structure Infra84TailData {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   R : Set Cardinal.{u}
   hRE : R ⊆ E
   source : Template83Construction W P R DD
+  chart : Template83ChartProvenance source.data
   presentIso : ∀ M N : MarkedPair K S W P, M.μ ∈ source.data.T → M.μ = N.μ →
     ∃ arr : MarkedArrow K S W P M N,
       (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
@@ -94,7 +95,7 @@ theorem infra_84_tail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨Tiso, hTiso, hIso⟩ :=
     infra_83_value_iso W P hW harr hiso hord hElig E hE
   have hTisoW : EligibleSubclass W.eligible Tiso := EligibleSubclass.trans hTiso hE
-  obtain ⟨R, hRTiso, ⟨source⟩⟩ :=
+  obtain ⟨R, hRTiso, source, hchart⟩ :=
     infra_83_construction_general W P hW harr hfix hiso hTA hord hElig Tiso hTisoW
   have hsourceE : R ⊆ E := fun μ hμ => hTiso.1 (hRTiso hμ)
   have hready : Infra84Ready W W.eligible source.data.T := {
@@ -119,6 +120,7 @@ theorem infra_84_tail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     R := R
     hRE := hsourceE
     source := source
+    chart := hchart.chart
     presentIso := fun M N hM hMN => hIso M N (hRTiso (source.data.hTR hM)) hMN
     ready := hready
   }⟩

@@ -39,11 +39,11 @@ theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) (hSL : DDFixedAt DD SL.pres SL.ft) :
-    Nonempty (Template83G W P R DD SL Hc) := by
+    ∃ D : Template83G W P R DD SL Hc, Template83ChartProvenance D := by
   obtain ⟨A⟩ := infra_83_eval_colours_general W P hpack harr hiso hTA hord hElig R hR SL Hc
-  obtain ⟨-, -, -, D, -⟩ :=
+  obtain ⟨-, -, -, D, ⟨-, hchart⟩⟩ :=
     infra_83_eval_template_general W P hpack (DD := DD) harr hiso hTA hord hElig R hR SL Hc A hSL
-  exact ⟨D⟩
+  exact ⟨D, hchart⟩
 
 end
 end AEC

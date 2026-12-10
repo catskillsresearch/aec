@@ -37,7 +37,7 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (_hTA : P.TiedAlongGeneral)
     (_hord : IsOrdinaryScheme W) (_hElig : EligibleSubclass W.eligible W.eligible)
-    (hpres : Lemma83Conclusion W P) (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
+    (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) (hbound : Infra84Bound W) :
     Lemma84Conclusion W P := by
   obtain ⟨tail⟩ :=
@@ -71,7 +71,7 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
   }
   obtain ⟨ιU', ιC', ZU', ZC', _AH, _jAH, -, hle, -, hdis'⟩ :=
     infra_84_small_witness_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
-      hpres hsub hstrip hembed h67 hbound TT F (hsubTT hν) σ hσ v v' hα hdis
+      hsub hstrip hembed h67 hbound tail TT F (hsubTT hν) σ hσ v v' hα hdis
   have hclose : #ιU' + #ιC' ≤ k ν σ ∧ #ιU' + #ιC' < ν :=
     ⟨hle, infra_84_thin_scheme_general hle hlt⟩
   exact hdis' (hAgree ZU' ZC' hclose.1)

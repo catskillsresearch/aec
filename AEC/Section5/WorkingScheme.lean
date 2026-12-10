@@ -141,6 +141,45 @@ structure WorkingScheme (K : AbstractElementaryClass.{u}) (S : SystemShape.{u}) 
       (∀ i, #α < μ i) →
       (∀ i j, i ≠ j → ¬ DiagramEq (X := X i) (Y := X j) (xs i) (xs j)) → #ι ≤ B
 
+/-- Restrict the eligible levels while retaining the same objects and arrows. -/
+def WorkingScheme.restrictEligible (W : WorkingScheme K S) (T : Set Cardinal.{u})
+    (hT : T ⊆ W.eligible) (hunbounded : ∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) :
+    WorkingScheme K S where
+  eligible := T
+  eligible_unbounded := hunbounded
+  eligible_infinite := fun μ hμ => W.eligible_infinite μ (hT hμ)
+  Object := fun μ hμ => W.Object μ (hT hμ)
+  asSystem := fun {μ} hμ X => W.asSystem (hT hμ) X
+  vertex_card := fun {μ} hμ X v => W.vertex_card (hT hμ) X v
+  template := W.template
+  permitted := fun {μ ν} {hμ} {hν} X Y f => W.permitted (X := X) (Y := Y) f
+  IsStructIso := fun {μ} {hμ} X Y f => W.IsStructIso X Y f
+  isStructIso_bijective := fun {μ} {hμ} X Y f h => W.isStructIso_bijective X Y f h
+  isStructIso_refl := fun {μ} {hμ} X => W.isStructIso_refl X
+  structural_iso := fun {μ} {hμ} X Y f h => W.structural_iso X Y f h
+  comp := fun {μ ν ρ} {hμ} {hν} {hρ} {X} {Y} {Z} f g hf hg => W.comp f g hf hg
+  coherent := fun {μ ν ρ} {hμ} {hν} {hρ} {X} {Y} {Z} xy xz yz hxz hyz h =>
+    W.coherent xy xz yz hxz hyz h
+  DiagramEq := fun {α μ ν} {hμ} {hν} X Y xs ys => W.DiagramEq X Y xs ys
+  diagram_refl := fun {α μ} {hμ} X xs => W.diagram_refl X xs
+  diagram_symm := fun {α μ ν} {hμ} {hν} X Y xs ys h => W.diagram_symm X Y xs ys h
+  diagram_trans := fun {α μ ν ρ} {hμ} {hν} {hρ} X Y Z xs ys zs hxy hyz =>
+    W.diagram_trans X Y Z xs ys zs hxy hyz
+  diagram_empty := fun {μ ν} {hμ} {hν} X Y => W.diagram_empty X Y
+  diagram_preserved := fun {α μ ν} {hμ} {hν} X Y f hf xs hαμ hαν =>
+    W.diagram_preserved X Y f hf xs hαμ hαν
+  diagram_reindex := fun {α β μ ν} {hμ} {hν} X Y e xs ys =>
+    W.diagram_reindex X Y e xs ys
+  diagram_restrict := fun {α β μ ν} {hμ} {hν} X Y xs ys xs' ys' h =>
+    W.diagram_restrict X Y xs ys xs' ys' h
+  diagram_iso := fun {α μ} {hμ} X Y xs ys hα =>
+    W.diagram_iso X Y xs ys hα
+  diagram_count_bound := fun α => by
+    obtain ⟨B, hB⟩ := W.diagram_count_bound α
+    refine ⟨B, ?_⟩
+    intro ι μ hμ X xs hα hdistinct
+    exact hB μ (fun i => hT (hμ i)) X xs hα hdistinct
+
 /-- Ordinary schemes: structural isomorphism is vertexwise bijectivity. -/
 abbrev bijectiveStructIso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {eligible : Set Cardinal.{u}}

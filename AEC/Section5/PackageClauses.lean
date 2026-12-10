@@ -154,6 +154,27 @@ theorem IsWorkingPackage.core {K : AbstractElementaryClass.{u}} {S : SystemShape
     {W : WorkingScheme K S} (h : IsWorkingPackage W) : IsWorkingPackageCore W :=
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 
+theorem IsWorkingPackageCore.restrictEligible {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} (hW : IsWorkingPackageCore W)
+    (T : Set Cardinal.{u}) (hT : T ⊆ W.eligible)
+    (hunbounded : ∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) :
+    IsWorkingPackageCore (W.restrictEligible T hT hunbounded) := by
+  let W' := W.restrictEligible T hT hunbounded
+  refine ⟨{ union := ?_ }, { downward := ?_ }, { saturated := ?_ }, { exhaustion := ?_ }⟩
+  · intro μ hμ index _ _ obj le hle hid hcomp hA
+    obtain ⟨U, incl, hincl, hcompat, hcov, hfac⟩ :=
+      hW.1.union (hT hμ) index obj le hle hid hcomp hA
+    refine ⟨U, incl, hincl, hcompat, hcov, ?_⟩
+    intro ν hν Z toZ htoZ htoZcomp hμν
+    exact hfac (hT hν) Z toZ htoZ htoZcomp hμν
+  · intro μ ν hμ hν X ι occ hνμ hι
+    exact hW.2.1.downward (hT hμ) (hT hν) X ι occ hνμ hι
+  · intro μ ν hμ hν α β X Y xs base ext hα hβ hext hdiag
+    exact hW.2.2.1.saturated (hμ := hT hμ) (hν := hT hν)
+      X Y xs base ext hα hβ hext hdiag
+  · intro μ hμ X Y f α xs hα hmono hcov hdiag
+    exact hW.2.2.2.exhaustion (hμ := hT hμ) X Y f xs hα hmono hcov hdiag
+
 theorem IsWorkingPackage.presentations {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (h : IsWorkingPackage W) : HasTermPresentations W :=
   h.2.2.2.2

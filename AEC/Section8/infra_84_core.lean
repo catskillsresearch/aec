@@ -1,6 +1,5 @@
 module
 
-public import AEC.Section8.infra_84_present_general
 public import AEC.Section8.infra_84_subobject_general
 public import AEC.Section8.infra_84_strip_general
 public import AEC.Section8.infra_84_embed_general
@@ -36,7 +35,6 @@ theorem infra_84_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma84Conclusion W P := by
   exact infra_84_determine_general W P hpack harr hfix hiso hTA hord hElig
-    (infra_84_present_general W P hpack harr hfix hiso hTA hord hElig)
     (infra_84_subobject_general W hpack)
     (infra_84_strip_general : Infra84Strip.{u})
     (infra_84_embed_general W hpack)

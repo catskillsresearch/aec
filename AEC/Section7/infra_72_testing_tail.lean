@@ -38,15 +38,18 @@ structure Infra72TestingTail {K : AbstractElementaryClass.{u}} {S : SystemShape.
     Nonempty (ApproximateRetraction K S W hμ A B incl)
 
 theorem infra_72_testing_tail_of {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackageCore W) [CategoricalUnbounded K]
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (fs : W.template.FiniteSupport) (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))
     (Q : ∀ fs' : W.template.FiniteSupport, General.NaturalPresentation W fs' (fun J _ => IsPadded J) → Prop)
     (hQ : Q fs N) :
     ∃ TT : Infra72TestingTail W R, Q TT.fs TT.N := by
   classical
-  obtain ⟨C⟩ := general_levelClosure W hW R hR
-  obtain ⟨g, hg⟩ := General.general_lemma_6_5_testing hW.core C fs N
+  let P := singleModelData_of_categorical K
+  let C : General.LevelClosure W R := ⟨P, fun κ =>
+    ⟨_, (infra_78_closedTowerT_sup_mem P R hR.2.1 hR.2.2 κ).1,
+      (infra_78_closedTowerT_sup_mem P R hR.2.1 hR.2.2 κ).2⟩⟩
+  obtain ⟨g, hg⟩ := General.general_lemma_6_5_testing hW C fs N
   let Sclosed := testingClosed C g
   have hS : EligibleSubclass R Sclosed := by
     refine ⟨fun μ hμ => hμ.1.1, fun κ => ?_, testingClosed_countablySupClosed C hR.2.2 g⟩
@@ -172,7 +175,7 @@ theorem infra_72_testing_tail {K : AbstractElementaryClass.{u}} {S : SystemShape
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     Nonempty (Infra72TestingTail W R) := by
   obtain ⟨fs, ⟨N⟩⟩ := General.general_presentationData_F W hW
-  obtain ⟨TT, -⟩ := infra_72_testing_tail_of W hW R hR fs N (fun _ _ => True) trivial
+  obtain ⟨TT, -⟩ := infra_72_testing_tail_of W hW.core R hR fs N (fun _ _ => True) trivial
   exact ⟨TT⟩
 
 end

@@ -135,5 +135,55 @@ theorem infra_83_eval_supp_general {K : AbstractElementaryClass.{u}} {S : System
     · exact cH_term Hc A 0 I hI s U hUs p
     · exact cH_term Hc A 2 I hI s U hUs p
 
+/-- Every finite list of base-chart coordinates of `F(J_I)` has representatives over one finite
+suborder of `I`. This is the support-flattening step needed when composing the original
+finite-support presentation with the chart colimit. -/
+theorem infra_83_eval_X_term_positions_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {R : Set Cardinal.{u}} {SL : SampleLang83G W P R} (Hc : Hulls83G SL)
+    (A : EvalCol83G SL Hc)
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
+    (v : S.Vertex) {n : ℕ}
+    (x : Fin n → Ch Hc 0 I) :
+    ∃ (U : OCol83.Idx I)
+      (y : Fin n → G Hc 0 U.1.card.pred),
+      (∀ i, chι Hc 0 I U (y i) = x i) ∧
+      ∀ i, ∃ t : SL.L.Term ({a // a ∈ U.1} × Fin SL.r),
+        cH Hc A 0 I hI (chι Hc 0 I U (y i)) =
+          @Language.Term.realize SL.L _ (A.lstr I hI) _
+            (fun p => A.seq I hI p.1.1 p.2) t := by
+  obtain ⟨U, y, hy⟩ := OCol83.exists_common
+    (OCol83.phiH (hG Hc 0) I)
+    (OCol83.phiH_comp (hG Hc 0) (hG_comp Hc 0) I)
+    (OCol83.phiH_id (hG Hc 0) (hG_id Hc 0) I)
+    (fun i => x i)
+  refine ⟨U, y, ?_, ?_⟩
+  · intro i
+    exact hy i
+  · intro i
+    exact cH_term Hc A 0 I hI U.1 U Finset.Subset.rfl (y i)
+
+/-- Flatten the finite-support representation of an element of `F(J_I)` through the chart
+colimit: all positions of its representing `W.template` term are terms over one finite suborder
+of `I`. -/
+theorem infra_83_eval_X_flatten_term_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {R : Set Cardinal.{u}} {SL : SampleLang83G W P R} (Hc : Hulls83G SL)
+    (A : EvalCol83G SL Hc) {fs : W.template.FiniteSupport}
+    (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
+    (v : S.Vertex) (x : ((W.template.present (Ch Hc 0 I)).obj v).carrier) :
+    ∃ (U : OCol83.Idx I) (t : SupportTerm (fs.Lab v) (fs.arity v) (Ch Hc 0 I))
+      (y : Fin (fs.arity v t.label) → G Hc 0 U.1.card.pred),
+      fs.realize v t = x ∧
+      (∀ a, chι Hc 0 I U (y a) = t.pos a) ∧
+      ∀ a, ∃ q : SL.L.Term ({a // a ∈ U.1} × Fin SL.r),
+        cH Hc A 0 I hI (chι Hc 0 I U (y a)) =
+          @Language.Term.realize SL.L _ (A.lstr I hI) _
+            (fun p => A.seq I hI p.1.1 p.2) q := by
+  obtain ⟨t, ht⟩ := fs.realize_surjective v x
+  obtain ⟨U, y, hy, hterm⟩ :=
+    infra_83_eval_X_term_positions_general Hc A I hI v t.pos
+  exact ⟨U, t, y, ht, hy, hterm⟩
+
 end Charts83G
 end AEC

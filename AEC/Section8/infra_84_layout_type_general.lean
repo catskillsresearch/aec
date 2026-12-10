@@ -33,9 +33,13 @@ frame. The paper claims this at sufficiently closed levels where Lemma 8.3 holds
 conjuncts together. -/
 theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) (hpres : Lemma83Conclusion W P) (hsub : Infra84Subobject W)
-    (hstrip : Infra84Strip) (hembed : Infra84Embed W) (h67 : Infra84Cor67 W)
-    (hTA : P.TiedAlongGeneral) :
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W}
+    (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
+    (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
+    (source : Infra84TailData W P DD)
+    (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
+    (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) :
     ∃ T, ∃ _hT : Tail W.eligible T,
       ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
         ∃ B : Infra84Built F,
@@ -46,7 +50,7 @@ theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : Syst
             W.DiagramEq (X := F.Tt) (Y := B.UH) (B.jointT u z).val (B.jointUH u z).val ∧
             W.DiagramEq (X := F.Tt') (Y := B.UH) (B.jointT' u z).val (B.jointUH u z).val := by
   obtain ⟨_D, T, hT, -, -, hF⟩ :=
-    infra_84_built W P hpack hpres hsub hstrip hembed h67 hTA
+    infra_84_built W P hpack harr hfix hiso hTA hord hElig source hsub hstrip hembed h67
   refine ⟨T, hT, ?_⟩
   intro F hν hμ
   obtain ⟨B, hmarg⟩ := hF F hν hμ

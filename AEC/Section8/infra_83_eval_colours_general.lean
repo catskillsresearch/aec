@@ -176,9 +176,29 @@ theorem infra_83_eval_colours_general {K : AbstractElementaryClass.{u}}
       fun v => lt_of_le_of_lt (((hκL v).trans (le_max_right _ _)).trans (le_max_right _ _)) h3⟩
   let e : ∀ (I : Type u) [LinearOrder I], EvalOn83G SL Hc I := fun I _ =>
     Classical.choice (evalOn83G_nonempty SL Hc I)
-  exact ⟨⟨T, hT, fun μ hμ => hμ.1, fun μ hμ => hμ.2, fun I _ _ _ _ => (e I).E,
-    fun I _ _ _ _ => (e I).str, fun I _ _ _ _ => (e I).sq, fun I _ _ _ _ => (e I).inj,
-    fun I _ _ _ _ => (e I).ev⟩⟩
+  exact ⟨{
+    T := T
+    hT := hT
+    hTEligible := by
+      refine ⟨fun μ hμ => hR.1 hμ.1, hT.2, ⟨?_⟩⟩
+      intro f hf hstrict
+      have hsupR : sSup (Set.range f) ∈ R :=
+        hR.2.2.sup f (fun n => (hf n).1) hstrict
+      have h0le : f 0 ≤ sSup (Set.range f) :=
+        le_csSup bddAbove_of_small (Set.mem_range_self 0)
+      refine ⟨hsupR, ?_, ?_, ?_⟩
+      · exact lt_of_lt_of_le (hf 0).2.1 h0le
+      · exact lt_of_lt_of_le (hf 0).2.2.1 h0le
+      · intro v
+        exact lt_of_lt_of_le ((hf 0).2.2.2 v) h0le
+    hTR := fun μ hμ => hμ.1
+    hTL := fun μ hμ => hμ.2
+    EH := fun I _ _ _ _ => (e I).E
+    lstr := fun I _ _ _ _ => (e I).str
+    seq := fun I _ _ _ _ => (e I).sq
+    seq_inj := fun I _ _ _ _ => (e I).inj
+    evaluates := fun I _ _ _ _ => (e I).ev
+  }⟩
 
 end
 end AEC

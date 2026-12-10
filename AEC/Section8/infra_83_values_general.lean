@@ -25,6 +25,12 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+structure Template83ConstructionWithChart {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {R : Set Cardinal.{u}} {DD : DistinguishedData W}
+    (C : Template83Construction W P R DD) : Prop where
+  chart : Template83ChartProvenance C.data
+
 /-- Lemma 8.3, first sentence (aec.tex 3339): "There is a fixed set-sized finitary term template F^b
 such that, on a further class of sufficiently closed eligible levels, its values on well-orders are
 objects of C^b."
@@ -55,7 +61,7 @@ theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ R' : Set Cardinal.{u}, R' ⊆ R ∧
-      Nonempty (Template83Construction W P R' DD) := by
+      ∃ C : Template83Construction W P R' DD, Template83ConstructionWithChart C := by
   -- the stages of the English proof, in order; the levels are cut down to those closed enough
   -- for the isolation step (REPAIR OF STUB DECOMPOSITION, Dec 8 night: 3363 "Let H be a
   -- well-order of a sufficiently closed input size λ") and to an amalgamation subclass
@@ -72,7 +78,8 @@ theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
     fun μ hμT hμ => hamal μ (hT5.1 (hE6.1 hμT)) hμ
   obtain ⟨SL, hSL⟩ := infra_83_samples_language_general W P hpack harr hiso hTA hord hElig _ hR6 hfix
   obtain ⟨Hc⟩ := infra_83_homogeneous_hulls_general W P hpack harr hiso hTA hord hElig _ hR6 SL
-  obtain ⟨D⟩ := infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR6 SL Hc hSL
+  obtain ⟨D, hchart⟩ :=
+    infra_83_evaluate_on_H_general W P hpack harr hiso hTA hord hElig _ hR6 SL Hc hSL
   have hLS := infra_83_vertex_ls_general W P hpack harr hiso hTA hord hElig _ hR6 D
   have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR6
     ham6 D hLS hSL (H5.mono hE6.1)
@@ -80,7 +87,7 @@ theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
   refine ⟨T6, ?_, ?_⟩
   · intro μ hμ
     exact hTam.1 (hT5.1 (hE6.1 hμ))
-  · exact ⟨{
+  · refine ⟨{
     samples := SL
     fixed := hSL
     hulls := Hc
@@ -88,7 +95,8 @@ theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
     vertexLS := hLS
     boundedArity := hBA
     allDominated := hAD
-  }⟩
+    amalgamation := fun μ hμ hμW => ham6 μ hμ hμW
+  }, ⟨hchart⟩⟩
 
 /-- The values of the concrete Lemma 8.3 construction, with its presentation provenance erased.
 Use `infra_83_construction_general` when a later argument needs the chart orders or the original
@@ -111,7 +119,7 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
           (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inr v)).carrier ≃[K.τ]
             ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier,
         Lemma83Values W P F T val eX eY := by
-  obtain ⟨R', hR'R, ⟨C⟩⟩ :=
+  obtain ⟨R', hR'R, C, _hchart⟩ :=
     infra_83_construction_general W P hpack harr hfix hiso hTA hord hElig R hR
   let D := C.data
   exact ⟨D.F, D.T, D.hT, fun μ hμ => hR'R (D.hTR hμ),

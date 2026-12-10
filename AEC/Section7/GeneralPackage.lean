@@ -156,7 +156,7 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     · exact OrderEmbedding.ofStrictMono (fun x => ⟨x.1, by simpa using x.2⟩) (fun _ _ h => h)
     · simp
   haveI : Fact (Adm Jplus) := ⟨G.adm_mono J Jplus Fact.out Tw.emb (hJplus.trans hJ.symm)⟩
-  exact General.general_615_tower_exhaust hW C (hTC hμ) (hTg μ hμ).1 hlab
+  exact General.general_615_tower_exhaust hW.core C (hTC hμ) (hTg μ hμ).1 hlab
     G (hg (Tail.mem hT hμ)) (hTg μ hμ).2 Tw hfresh hJplus f hf
 
 def retFiberIn {ι β : Type*} [LinearOrder ι] [LinearOrder β] (i : ι) :

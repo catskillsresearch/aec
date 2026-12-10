@@ -34,33 +34,36 @@ theorem infra_84_built_strip {K : AbstractElementaryClass.{u}} {S : SystemShape.
       ∃ (pres : MarkedArrow K S W P F.M (D.val I hI)),
         (∀ v, Function.Bijective (pres.onX.onVertex v)) ∧
         (∀ v, Function.Bijective (pres.onY.onVertex v)) ∧
-        ∃ (_ : WellFoundedLT (stripAppend I (RetFiber F.ν))),
-          ∃ (hI' : #(stripAppend I (RetFiber F.ν)) ∈ D.T),
-            #(stripAppend I (RetFiber F.ν)) = F.ν ∧
+        ∃ (_ : WellFoundedLT (stripAppend I (RetFiber F.M.μ))),
+          ∃ (hI' : #(stripAppend I (RetFiber F.M.μ)) ∈ D.T),
+            #(stripAppend I (RetFiber F.M.μ)) = F.ν ∧
             ∃ (step : MarkedArrow K S W P (D.val I hI)
-                (D.val (stripAppend I (RetFiber F.ν)) hI')),
+                (D.val (stripAppend I (RetFiber F.M.μ)) hI')),
               (∀ v x, step.onX.onVertex v (D.eX I hI v x) =
-                D.eX (stripAppend I (RetFiber F.ν)) hI' v
-                  ((D.template.onOrder (stripInl I (RetFiber F.ν))).onVertex (Sum.inl v) x)) ∧
+                D.eX (stripAppend I (RetFiber F.M.μ)) hI' v
+                  ((D.template.onOrder (stripInl I (RetFiber F.M.μ))).onVertex (Sum.inl v) x)) ∧
               ∀ v x, step.onY.onVertex v (D.eY I hI v x) =
-                D.eY (stripAppend I (RetFiber F.ν)) hI' v
-                  ((D.template.onOrder (stripInl I (RetFiber F.ν))).onVertex (Sum.inr v) x) := by
+                D.eY (stripAppend I (RetFiber F.M.μ)) hI' v
+                  ((D.template.onOrder (stripInl I (RetFiber F.M.μ))).onVertex (Sum.inr v) x) := by
   obtain ⟨I, linI, wfI, neI, hI, hcard, pres, hbx, hby⟩ := D.present F.M hM
   letI := linI
   letI := wfI
   letI := neI
   have hcardν : #I = F.ν := hcard.trans F.hM
-  have hinf : ℵ₀ ≤ F.ν := W.eligible_infinite _ F.hν
-  haveI : WellFoundedLT (RetFiber F.ν) := inferInstance
-  haveI : WellFoundedLT (stripAppend I (RetFiber F.ν)) := inferInstance
-  haveI : Nonempty (stripAppend I (RetFiber F.ν)) := stripAppend_nonempty I (RetFiber F.ν)
-  have hcard' : #(stripAppend I (RetFiber F.ν)) = F.ν := stripAppend_card hinf hcardν
-  have hI' : #(stripAppend I (RetFiber F.ν)) ∈ D.T := hcard'.symm ▸ hν
+  have hinf : ℵ₀ ≤ F.M.μ := W.eligible_infinite _ F.M.hμ
+  have hcardM : #I = F.M.μ := hcard
+  haveI : WellFoundedLT (RetFiber F.M.μ) := inferInstance
+  haveI : WellFoundedLT (stripAppend I (RetFiber F.M.μ)) := inferInstance
+  haveI : Nonempty (stripAppend I (RetFiber F.M.μ)) :=
+    stripAppend_nonempty I (RetFiber F.M.μ)
+  have hcard' : #(stripAppend I (RetFiber F.M.μ)) = F.ν :=
+    (stripAppend_card hinf hcardM).trans F.hM
+  have hI' : #(stripAppend I (RetFiber F.M.μ)) ∈ D.T := hcard'.symm ▸ hν
   refine ⟨I, linI, wfI, neI, hI, hcardν, pres, hbx, hby, ?_, hI', hcard', ?_⟩
   · exact inferInstance
-  · exact @Lemma83Data.arrows K S W P D I (stripAppend I (RetFiber F.ν))
+  · exact @Lemma83Data.arrows K S W P D I (stripAppend I (RetFiber F.M.μ))
       linI wfI neI inferInstance inferInstance inferInstance
-      (stripInl I (RetFiber F.ν)) hI hI'
+      (stripInl I (RetFiber F.M.μ)) hI hI'
 
 end
 end AEC

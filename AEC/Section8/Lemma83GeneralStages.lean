@@ -5,6 +5,7 @@ public import AEC.Section8.HullTypes83
 public import AEC.Section5.PaddedOrder
 public import AEC.Section7.AllDominated
 public import AEC.Section7.RelativeIsolation
+public import AEC.Section7.GeneralIsolation
 public import AEC.Section8.OrderSat83
 public import AEC.Section8.LSSystem83
 public import AEC.Section6.ApproximateRetraction
@@ -442,6 +443,7 @@ structure EvalCol83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (SL : SampleLang83G W P R) (Hc : Hulls83G SL) : Type (u + 1) where
   T : Set Cardinal.{u}
   hT : Tail W.eligible T
+  hTEligible : EligibleSubclass W.eligible T
   hTR : T ⊆ R
   hTL : ∀ μ ∈ T, ℵ₀ < μ ∧ SL.L.card < μ ∧ ∀ v, #(SL.fs.Lab v) < μ
   EH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T), Type u
@@ -455,9 +457,10 @@ structure EvalCol83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 def EvalCol83G.restrict {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {SL : SampleLang83G W P R} {Hc : Hulls83G SL} (A : EvalCol83G SL Hc) (T' : Set Cardinal.{u})
-    (hT' : Tail W.eligible T') (h : T' ⊆ A.T) : EvalCol83G SL Hc where
+    (hT' : EligibleSubclass W.eligible T') (h : T' ⊆ A.T) : EvalCol83G SL Hc where
   T := T'
-  hT := hT'
+  hT := ⟨hT'.1, hT'.2.1⟩
+  hTEligible := hT'
   hTR := fun _ hμ => A.hTR (h hμ)
   hTL := fun μ hμ => A.hTL μ (h hμ)
   EH I _ _ _ hI := A.EH I (h hI)
@@ -531,6 +534,32 @@ structure Template83G {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (x : ((W.template.present (JH I hI).α).obj i).carrier),
     (W.asSystem (hT.1 hI) (X I hI)).edge h (genX I hI i x) =
       genX I hI j ((W.template.present (JH I hI).α).edge h x)
+  /-- The chart order `J_H` has the input level's size and is padded. -/
+  JHcard : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ T), #(JH I hI).α = #I
+  JHpadded : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ T), IsPadded (JH I hI).α
+  /-- The order map on the chart base induced by an input-order embedding. -/
+  JHmap : ∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+    (hI : #I ∈ T) (hJ : #J ∈ T), (JH I hI).α ↪o (JH J hJ).α
+  /-- The base side of the pair template is the original template presentation on `J_H`. -/
+  baseTerm : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ T) (v : S.Vertex),
+    ((F.present I).obj (Sum.inl v)).carrier ≃[K.τ]
+      ((W.template.present (JH I hI).α).obj v).carrier
+  baseTerm_edge : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ T) {i j : S.Vertex} (h : S.specified i j)
+    (x : ((F.present I).obj (Sum.inl i)).carrier),
+    (W.template.present (JH I hI).α).edge h (baseTerm I hI i x) =
+      baseTerm I hI j ((F.present I).edge
+        (show S.doubled.specified (Sum.inl i) (Sum.inl j) from h) x)
+  baseTerm_natural : ∀ (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J)
+    (hI : #I ∈ T) (hJ : #J ∈ T) (v : S.Vertex)
+    (x : ((F.present I).obj (Sum.inl v)).carrier),
+    baseTerm J hJ v ((F.onOrder f).onVertex (Sum.inl v) x) =
+      (W.template.onOrder (JHmap I J f hI hJ)).onVertex v (baseTerm I hI v x)
   genY : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v,
     ((W.template.present (ZH I hI).α).obj v).carrier ≃[K.τ]
       ((W.asSystem (hT.1 hI) (Y I hI)).obj v).carrier
@@ -805,6 +834,7 @@ structure Template83Construction {K : AbstractElementaryClass.{u}} {S : SystemSh
   vertexLS : data.VertexLS
   boundedArity : data.BoundedArity vertexLS
   allDominated : data.AllDom vertexLS
+  amalgamation : ∀ μ, μ ∈ R → ∀ hμ : μ ∈ W.eligible, General.AmalgamationAt W hμ
 
 end
 end AEC
