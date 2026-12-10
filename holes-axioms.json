@@ -6236,7 +6236,6 @@
   ],
   "infra_84_joint_U": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7408,7 +7407,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-10T00:01:50Z",
+ "generated": "2026-12-10T00:14:09Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

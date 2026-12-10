@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10T00:01:50Z",
+ "updated": "2026-12-10T00:14:09Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 47,
- "doneCount": 1652,
+ "sorryCount": 46,
+ "doneCount": 1653,
  "counts": {
   "open": 32,
-  "blocked": 32,
+  "blocked": 31,
   "provisional": 103,
-  "done": 1652,
+  "done": 1653,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 32,
-  "blocked": 32,
+  "blocked": 31,
   "provisional": 72,
-  "done": 1483,
+  "done": 1484,
   "idk": 0
  },
  "legend": {
@@ -44,9 +44,14 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_72s_same_level_congr",
+   "id": "infra_84_joint_U",
    "from": "open",
    "to": "done"
+  },
+  {
+   "id": "infra_84_joint_params",
+   "from": "blocked",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -47216,7 +47221,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_built_V",
@@ -47273,7 +47278,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_built_marg",
@@ -47724,7 +47729,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_Tprime",
@@ -47759,14 +47764,14 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_joint_U",
    "label": "8.4 free lift in the layout",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_U.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Inside U_H', tp(b, u/A_H') is the free lift of tp(b, u/A).",
    "path": "main",
@@ -47775,12 +47780,13 @@
    "paper": "8.4 free lift in the layout",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [
     "general_lemma_7_2",
+    "infra_72s_same_level_congr",
     "infra_84_joint_U_ext",
     "infra_84_joint_U_marg",
     "infra_84_tail"
@@ -47788,7 +47794,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47889,7 +47894,7 @@
    "label": "8.4 joint with parameters",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_params.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Equal types over A_H' give equal joints with a tuple of A_H'.",
    "path": "main",
@@ -47900,9 +47905,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_84_joint_U"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_joint_U",
@@ -47915,7 +47918,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_joint_restrict",
@@ -49365,7 +49368,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_84_strip_extension",
@@ -50079,7 +50082,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50927,7 +50930,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_above",
@@ -50967,7 +50970,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_1_assemble",
@@ -51277,7 +51280,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -51843,7 +51846,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -70078,6 +70081,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_72s_same_level_congr",
+   "to": "infra_84_joint_U",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -70220,8 +70228,9 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
+  "infra_84_built_embed",
   "infra_84_joint_Cprime",
-  "infra_84_joint_U",
+  "infra_84_joint_params",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

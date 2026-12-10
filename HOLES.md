@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-10T00:01:50Z\
-**`sorry` tokens in `AEC/`:** 47 · 32 open · 32 blocked · 0 idk · 1652 done + 103 provisional · 1819 nodes.
+**Updated:** 2026-12-10T00:14:09Z\
+**`sorry` tokens in `AEC/`:** 46 · 32 open · 31 blocked · 0 idk · 1653 done + 103 provisional · 1819 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_72s_same_level_congr` | open | done |
+| `infra_84_joint_U` | open | done |
+| `infra_84_joint_params` | blocked | open |
 
 ## Open now
 
@@ -49,7 +50,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
 | `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' | `AEC/Section8/infra_84_joint_C.lean` |  |
-| `infra_84_joint_U` | infra | 8.4 free lift in the layout | `AEC/Section8/infra_84_joint_U.lean` |  |
+| `infra_84_joint_params` | infra | 8.4 joint with parameters | `AEC/Section8/infra_84_joint_params.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -1583,11 +1584,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' |  |
 | blocked | `infra_84_joint_T` | infra | 8.4 joint type in T | `infra_84_joint_params` |
 | blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
-| open | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
+| done | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
 | done | `infra_84_joint_U_ext` | infra | 8.4 layout extends the joint |  |
 | done | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' |  |
 | provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
-| blocked | `infra_84_joint_params` | infra | 8.4 joint with parameters | `infra_84_joint_U` |
+| open | `infra_84_joint_params` | infra | 8.4 joint with parameters |  |
 | done | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift |  |
 | done | `infra_84_joint_tests_single` | infra | 8.4 candidate placements and small host witnesses for a bounded layout reading |  |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
