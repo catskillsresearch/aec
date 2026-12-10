@@ -156,7 +156,14 @@ theorem infra_615T_pushOcc_comp (G : PresentationDataT W Tm fs μ hμ Adm) {I J 
     (s : I ↪o J) (t : J ↪o P) (hI : #I = μ) (hJ : #J = μ) (hP : #P = μ)
     (c : Occurrence K S (W.asSystem hμ (G.pres I hI))) :
     G.pushOcc t hJ hP (G.pushOcc s hI hJ c) = G.pushOcc (s.trans t) hI hP c := by
-  sorry
+  obtain ⟨v, y⟩ := c
+  have h1 := Language.Equiv.symm_apply_apply (G.e J hJ v)
+    (((Tm.onOrder s).onVertex v) ((G.e I hI v).symm y))
+  have h2 := Tm.onOrder_comp s t v ((G.e I hI v).symm y)
+  simp only [PresentationDataT.pushOcc]
+  refine congrArg (Sigma.mk v) ?_
+  erw [h1, h2]
+  rfl
 
 /-- The strip arrow into `Tm(Γ)`. Copy of `infra_615_scheme_arrow_glue` (`General615.lean:2846`).
 The two rewrites `W.template.onOrder_comp` at `:2886` and `:3036` become `Tm.onOrder_comp`. -/

@@ -2193,7 +2193,6 @@
   ],
   "infra_615T_pushOcc_comp": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7425,7 +7424,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-10T01:32:54Z",
+ "generated": "2026-12-10T01:33:29Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
