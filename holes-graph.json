@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10T20:51:15Z",
+ "updated": "2026-12-10T23:26:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 40,
- "doneCount": 1663,
+ "sorryCount": 39,
+ "doneCount": 1665,
  "counts": {
   "open": 30,
-  "blocked": 28,
-  "provisional": 102,
-  "done": 1663,
+  "blocked": 27,
+  "provisional": 101,
+  "done": 1665,
   "idk": 0
  },
  "goalCounts": {
@@ -19,9 +19,9 @@
  },
  "subgoalCounts": {
   "open": 30,
-  "blocked": 28,
-  "provisional": 71,
-  "done": 1494,
+  "blocked": 27,
+  "provisional": 70,
+  "done": 1496,
   "idk": 0
  },
  "legend": {
@@ -42,7 +42,23 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_84_built",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_layout_type_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_small_witness_general",
+   "from": "blocked",
+   "to": "open"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -47263,7 +47279,7 @@
    "label": "8.4 layout objects",
    "section": 8,
    "file": "AEC/Section8/infra_84_built.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
    "path": "main",
@@ -47285,7 +47301,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47520,7 +47535,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_84_layout_type_general",
     "infra_84_small_witness_general"
    ],
    "declKind": "theorem",
@@ -48713,9 +48727,9 @@
    "label": "8.4 layout joint type",
    "section": 8,
    "file": "AEC/Section8/infra_84_layout_type_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). On a tail where Lemma 8.3 holds, the joint type in T and in T' equals the type in layout (8), and the diagrams agree.",
+   "detail": "On a tail where Lemma 8.3 holds, the joint type in T and in T' equals the type in layout (8), and the diagrams agree.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -48724,9 +48738,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_84_built"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_built",
@@ -48742,7 +48754,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -49433,7 +49444,7 @@
    "label": "8.4 small witness",
    "section": 8,
    "file": "AEC/Section8/infra_84_small_witness_general.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Disagreement on the questioned test yields a joint test of size at most g(max(σ, ℵ₀)) from U and from A_H' inside C.",
    "path": "main",
@@ -49444,9 +49455,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_84_layout_type_general"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_layout_bound_general",
@@ -49462,7 +49471,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_strip_extension",
@@ -50176,7 +50185,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -51024,7 +51033,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_9_1_above",
@@ -51064,7 +51073,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_9_1_assemble",
@@ -51374,7 +51383,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_2_assemble",
@@ -51940,7 +51949,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -70392,7 +70401,10 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_built",
+  "infra_84_small_witness_general",
+  "infra_85_core",
+  "infra_86_scheme",
+  "infra_9_1_above",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

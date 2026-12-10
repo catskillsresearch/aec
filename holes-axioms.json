@@ -6149,7 +6149,6 @@
   ],
   "infra_84_built": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6377,7 +6376,6 @@
   ],
   "infra_84_layout_type_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7422,7 +7420,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-10T13:49:10Z",
+ "generated": "2026-12-10T23:26:32Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
