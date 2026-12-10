@@ -5437,3 +5437,22 @@ The strip steps (s1)–(s4) were not started.
 ### Ready uniqueness (stub, Dec 9)
 
 REPAIR OF STUB DECOMPOSITION. aec.tex 3412: "Lemma 7.2 determines its joint type." aec.tex 3413: "The argument applies both to (8) and to the specified image inside T'." aec.tex 2710: "There is a specified actual type p_B over B, called its free lift, extending p." `Infra84Ready.unique` is the uniqueness half of `infra_610s_unique` on the ready class: two `IsTiedFreeMixed` lifts along one permitted arrow, at levels `ν ≤ μ` in `T`, are one `SameGaloisType`. `infra_84_ready_subclass` stays proved. Its class is cut by that theorem's tail with `EligibleSubclass.inter`, and the older clauses restrict along the inclusion. `infra_84_tail` restricts `unique` the same way. `infra_84_layout_tiedFree` is the layout tuple as `IsTiedFreeMixed` along `aAH`, the arrow of the `T` reading from `infra_84_joint_restrict` (which uses `B.aAH ≫ B.jAH = F.aC`). It does not conclude the joint with `z`. `infra_84_joint_T` and `infra_84_joint_Tprime` will apply `F.ready.unique` to that pair and then adjoin `z`.
+
+### infra_84_layout_tiedFree stays sorry
+
+The stated conclusion is `General.IsTiedFreeMixed B.aAH` of `(b, u)` in `U_{H'}`. `infra_84_joint_U` concludes `IsFreeLift` along `aAH`. That clause does not yield tied freeness: `AEC/Audit/FreeFromVacuous.lean` records that the majority witness need not read the query, and `infra_84_joint_C_marg` (aec.tex 3405 "b/C and b'/C are the prescribed free extensions") already says the untied `IsFreeLift` of an assignment does not give `General.IsTiedFreeMixed`. The tied marginal uses `P.TiedAlongGeneral`, which this statement does not assume. `infra_84_joint_restrict` is tied freeness of the `T` reading, not of the layout tuple. Sorry kept; the statement was not changed.
+
+### infra_84_joint_T and infra_84_joint_Tprime stay sorry
+
+aec.tex 3412: "Lemma 7.2 determines its joint type." `F.ready.unique` asks `qB.ν = μ` and `qB'.ν = μ` for the common base level `μ`. The layout tuple is hosted at `F.M.μ`, and `B.hlev'` makes that the level of `A_{H'}`. The `T` reading from `infra_84_joint_restrict` is `(⟨F.μ, …, F.Tt, …⟩).restrict B.jAH`, so its host level stays `F.μ`. The frame has `ν < μ` (`F.hνμ`) and `M.μ = ν`, so `F.μ` is not the level of `A_{H'}`. The two lifts are not a pair `unique` can be applied to. The image in `T'` has the same host. Sorry kept.
+
+### Strip (s1) stops on template composition
+
+`PresentationData.pushOcc_comp` (`AEC/Section6/General615.lean:1546`) rewrites the strip by `W.template.onOrder_comp`. That is `TermTemplate.onOrder_comp` (`AEC/Section5/TermTemplate.lean:81-85`): `(onOrder (f.trans g)).onVertex v x = (onOrder g).onVertex v ((onOrder f).onVertex v x)`. The same call is at `General615.lean:2886` and `:3036`. It is a field of every term template, not a fact that exists only for `W.template`, but the proved strip is written against `W.template`, and retyping `NaturalPresentation` would turn that proof into a sorry. (s1) is not committed. (s2)–(s4) wait on it.
+
+### Handoff (Dec 9, after dbc02241)
+- `dbc02241`: `Infra84Ready.unique` is Theorem 6.10's uniqueness half on the ready class. `infra_84_ready_subclass` stays proved; the class is `E0 ∩ Tu` by `EligibleSubclass.inter`. `infra_84_layout_tiedFree` is the new open stub. `infra_84_joint_T` and `infra_84_joint_Tprime` are blocked on it.
+- `infra_84_layout_tiedFree`, `infra_84_joint_T`, and `infra_84_joint_Tprime` stay sorry (see above).
+- `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`.
+- Sorry count 44. Done 1655.
+- Next leaf: `infra_84_layout_tiedFree` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `infra_85_core` was not started.
