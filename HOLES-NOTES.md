@@ -5415,4 +5415,21 @@ REPAIR OF STUB DECOMPOSITION (not of the paper).
 
 ### Same-level 7.2 along an equal cardinal (INTERPRETATION)
 
-INTERPRETATION of Lean bookkeeping only. aec.tex:3118: "Moreover this type is isolated relative to u, using the same isolating fragment as q." The level in that sentence is the cardinal. `Lemma72SameLevel` is the proposition `F.ready.same` returns, and the membership proof is bound inside it. `infra_72s_same_level_congr` is that proposition at `μ` implies the same proposition at `ν`, given `ν = μ`, by `subst h; exact id`. It does not retarget a `W.Object`. `infra_84_joint_U` will apply it to `B.hlev' : B.base.μ = F.M.μ` and call the result on `A_{H'} : W.Object B.base.μ B.base.hμ`.
+INTERPRETATION of Lean bookkeeping only. aec.tex:3118: "Moreover this type is isolated relative to u, using the same isolating fragment as q." The level in that sentence is the cardinal. `Lemma72SameLevel` is the proposition `F.ready.same` returns, and the membership proof is bound inside it. `infra_72s_same_level_congr` is that proposition at `μ` implies the same proposition at `ν`, given `ν = μ`, by `subst h; exact id`. It does not retarget a `W.Object`. `infra_84_joint_U` applies it to `B.hlev' : B.base.μ = F.M.μ` and calls the result on `A_{H'} : W.Object B.base.μ B.base.hμ`. The source tuple is carried by quantifying the level as a free cardinal and substituting `B.hlev'.symm`, then `proof_irrel` on the two membership proofs. No cast of `A_{H'}` to `W.Object F.M.μ`.
+
+### infra_84_joint_T and infra_84_joint_Tprime stay sorry
+
+aec.tex 3412: "Lemma 7.2 determines its joint type." aec.tex 3413: "The argument applies both to (8) and to the specified image inside T'." The stated conclusion is `SameGaloisType` of `jointT` (resp. `jointT'`) with `jointUH`. `infra_84_joint_params` turns that into an equality of the `(b, u)` readings over `A_{H'}`. Those readings are not the same proposition: `infra_84_joint_U` concludes `IsFreeLift` along `aAH` (Galois type of the source with the layout tuple read back over `A`, plus a majority sequence), and `infra_84_joint_restrict` concludes `IsTiedFreeMixed` along `aAH` only after `aAH ≫ jAH = aC`, which is not a field of `Infra84Built`. `infra_610s_unique` identifies two `IsTiedFreeMixed` lifts, on a tail it constructs, and the layout side is not an `IsTiedFreeMixed`. The frame does not place `ν` on that uniqueness tail. The image in `T'` has the same gap. Sorry restored; nothing in the statements was changed.
+
+The strip steps (s1)–(s4) were not started.
+
+### Handoff (Dec 9, after 1e0d2b79)
+- `885bd282`: `infra_84_iso_isolated` proved. Isolation of `(b, u)` passes along `U ≃ U'` by `diagram_preserved`, with parameters under `iso.onX` and entries under `iso.onY`. Axioms the standard three.
+- `fdc966ec`: `infra_72s_same_level_congr`. INTERPRETATION, aec.tex 3118. `subst` on the cardinal; membership proofs agree by proof irrelevance.
+- `f0801632`: `infra_84_joint_U` proved at `B.base.μ` with `σ = #(b ⊕ u) + ℵ₀`. `8e1d26a1` records the edge.
+- `f50ac08c`: `infra_84_joint_Cprime` proved. The image fragment is `infra_84_iso_isolated`; `F.ready.mixed` is Lemma 7.2 for it.
+- `1e0d2b79`: `infra_84_joint_params` and the `T'` twin. The amalgam of the `(b, u)` equality identifies the coordinates of `z` by the commuting square.
+- `infra_84_joint_T` and `infra_84_joint_Tprime` stay sorry (see above).
+- `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`.
+- Sorry count 43. Done 1655.
+- Next leaf: `infra_84_joint_T` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `infra_85_core` was not started.
