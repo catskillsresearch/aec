@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10T00:14:09Z",
+ "updated": "2026-12-10T00:15:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 46,
- "doneCount": 1653,
+ "sorryCount": 45,
+ "doneCount": 1654,
  "counts": {
-  "open": 32,
+  "open": 31,
   "blocked": 31,
   "provisional": 103,
-  "done": 1653,
+  "done": 1654,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 31,
   "blocked": 31,
   "provisional": 72,
-  "done": 1484,
+  "done": 1485,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_joint_U",
+   "id": "infra_84_joint_Cprime",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_84_joint_params",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -47671,7 +47666,7 @@
    "label": "8.4 mixed free lift in T'",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_C.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The image joint in T' is the mixed free lift of the image of (b, u).",
    "path": "main",
@@ -47680,7 +47675,7 @@
    "paper": "8.4 mixed free lift in T'",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47690,7 +47685,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -70229,7 +70223,6 @@
   "infra_12_5_raw",
   "infra_12_6_above",
   "infra_84_built_embed",
-  "infra_84_joint_Cprime",
   "infra_84_joint_params",
   "infra_9_6_above",
   "infra_9_7_above",

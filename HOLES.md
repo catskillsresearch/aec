@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-10T00:14:09Z\
-**`sorry` tokens in `AEC/`:** 46 · 32 open · 31 blocked · 0 idk · 1653 done + 103 provisional · 1819 nodes.
+**Updated:** 2026-12-10T00:15:35Z\
+**`sorry` tokens in `AEC/`:** 45 · 31 open · 31 blocked · 0 idk · 1654 done + 103 provisional · 1819 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_joint_U` | open | done |
-| `infra_84_joint_params` | blocked | open |
+| `infra_84_joint_Cprime` | open | done |
 
 ## Open now
 
@@ -49,7 +48,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
-| `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' | `AEC/Section8/infra_84_joint_C.lean` |  |
 | `infra_84_joint_params` | infra | 8.4 joint with parameters | `AEC/Section8/infra_84_joint_params.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1581,7 +1579,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_iso_over_A` | infra | 8.4 isolation over A |  |
 | done | `infra_84_joint_C` | infra | 8.4 mixed free lift in T |  |
 | done | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C |  |
-| open | `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' |  |
+| done | `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' |  |
 | blocked | `infra_84_joint_T` | infra | 8.4 joint type in T | `infra_84_joint_params` |
 | blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
 | done | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
