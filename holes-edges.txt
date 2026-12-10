@@ -2221,7 +2221,6 @@ infra_84_built_V --> infra_84_layout_type_general
 infra_84_built_embed --> infra_84_built
 infra_84_built_embed --> infra_84_layout_type_general
 infra_84_built_marg --> infra_84_built
-infra_84_built_marg --> infra_84_joint_T
 infra_84_built_marg --> infra_84_joint_Tprime
 infra_84_built_marg --> infra_84_layout_type_general
 infra_84_built_strip --> infra_84_built
@@ -2235,12 +2234,13 @@ infra_84_embed_general --> infra_84_core
 infra_84_embed_general --> infra_84_ready_subclass
 infra_84_generator_transfer_iff --> infra_84_layout_amalgam
 infra_84_iso_isolated --> infra_84_joint_Cprime
-infra_84_iso_over_A --> infra_84_joint_T
 infra_84_iso_over_A --> infra_84_joint_Tprime
 infra_84_iso_over_A --> infra_84_layout_type_general
+infra_84_joint_C --> infra_84_joint_T
 infra_84_joint_C --> infra_84_joint_restrict
 infra_84_joint_C --> infra_84_layout_tiedFree
 infra_84_joint_C_marg --> infra_84_joint_C
+infra_84_joint_C_marg --> infra_84_joint_T
 infra_84_joint_T --> infra_84_joint_diag
 infra_84_joint_T --> infra_84_layout_type_general
 infra_84_joint_Tprime --> infra_84_joint_diag
@@ -2253,6 +2253,7 @@ infra_84_joint_U_marg --> infra_84_joint_U
 infra_84_joint_diag --> infra_84_layout_type_general
 infra_84_joint_params --> infra_84_joint_T
 infra_84_joint_params --> infra_84_joint_Tprime
+infra_84_joint_restrict --> infra_84_joint_T
 infra_84_joint_restrict --> infra_84_joint_params
 infra_84_joint_restrict --> infra_84_layout_tiedFree
 infra_84_joint_tests_single --> infra_84_single
@@ -2284,7 +2285,6 @@ infra_84_layout_tiedFree --> infra_84_joint_Tprime
 infra_84_layout_type_determined --> infra_84_layout_amalgam
 infra_84_layout_type_general --> infra_84_determine_general
 infra_84_layout_type_general --> infra_84_small_witness_general
-infra_84_lift_mu --> infra_84_joint_T
 infra_84_lift_mu --> infra_84_joint_Tprime
 infra_84_local_real_general --> infra_84_determine_general
 infra_84_local_real_general --> infra_84_small_witness_general

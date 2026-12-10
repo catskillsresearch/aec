@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10T00:59:30Z",
+ "updated": "2026-12-10T01:24:01Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 43,
- "doneCount": 1657,
+ "sorryCount": 42,
+ "doneCount": 1658,
  "counts": {
-  "open": 32,
+  "open": 31,
   "blocked": 29,
   "provisional": 103,
-  "done": 1657,
+  "done": 1658,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 32,
+  "open": 31,
   "blocked": 29,
   "provisional": 72,
-  "done": 1488,
+  "done": 1489,
   "idk": 0
  },
  "legend": {
@@ -47716,7 +47716,7 @@
    "label": "8.4 joint type in T",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_T.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "Lemma 7.2: the joint type in T equals the type in layout (8).",
    "path": "main",
@@ -47725,22 +47725,21 @@
    "paper": "8.4 joint type in T",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_T_section",
-    "infra_84_built_marg",
-    "infra_84_iso_over_A",
+    "infra_84_joint_C",
+    "infra_84_joint_C_marg",
     "infra_84_joint_params",
-    "infra_84_layout_tiedFree",
-    "infra_84_lift_mu"
+    "infra_84_joint_restrict",
+    "infra_84_layout_tiedFree"
    ],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47887,7 +47886,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_84_joint_T",
     "infra_84_joint_Tprime"
    ],
    "declKind": "theorem",
@@ -48676,7 +48674,6 @@
    "blockers": [
     "infra_84_built",
     "infra_84_built_embed",
-    "infra_84_joint_T",
     "infra_84_joint_Tprime",
     "infra_84_joint_diag"
    ],
@@ -69934,17 +69931,7 @@
   },
   {
    "from": "infra_84_iso_over_A",
-   "to": "infra_84_joint_T",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_iso_over_A",
    "to": "infra_84_joint_Tprime",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_built_marg",
-   "to": "infra_84_joint_T",
    "kind": "hard"
   },
   {
@@ -69960,11 +69947,6 @@
   {
    "from": "infra_84_joint_Tprime",
    "to": "infra_84_joint_diag",
-   "kind": "hard"
-  },
-  {
-   "from": "infra_84_lift_mu",
-   "to": "infra_84_joint_T",
    "kind": "hard"
   },
   {
@@ -70175,6 +70157,21 @@
   {
    "from": "infra_84_joint_U_ext",
    "to": "infra_84_layout_tiedFree",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_C_marg",
+   "to": "infra_84_joint_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_C",
+   "to": "infra_84_joint_T",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_joint_restrict",
+   "to": "infra_84_joint_T",
    "kind": "hard"
   },
   {

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-10T00:59:30Z\
-**`sorry` tokens in `AEC/`:** 43 · 32 open · 29 blocked · 0 idk · 1657 done + 103 provisional · 1821 nodes.
+**Updated:** 2026-12-10T01:24:01Z\
+**`sorry` tokens in `AEC/`:** 42 · 31 open · 29 blocked · 0 idk · 1658 done + 103 provisional · 1821 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -46,7 +46,6 @@ _None._
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
-| `infra_84_joint_T` | infra | 8.4 joint type in T | `AEC/Section8/infra_84_joint_T.lean` |  |
 | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `AEC/Section8/infra_84_joint_Tprime.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -1580,12 +1579,12 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_joint_C` | infra | 8.4 mixed free lift in T |  |
 | done | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C |  |
 | done | `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' |  |
-| open | `infra_84_joint_T` | infra | 8.4 joint type in T |  |
+| done | `infra_84_joint_T` | infra | 8.4 joint type in T |  |
 | open | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' |  |
 | done | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
 | done | `infra_84_joint_U_ext` | infra | 8.4 layout extends the joint |  |
 | done | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' |  |
-| provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
+| provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_Tprime` |
 | done | `infra_84_joint_params` | infra | 8.4 joint with parameters |  |
 | done | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift |  |
 | done | `infra_84_joint_tests_single` | infra | 8.4 candidate placements and small host witnesses for a bounded layout reading |  |
@@ -1608,7 +1607,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_layout_tests_determined` | infra | Lemma 8.4 (P.scheme): Lemma 7.2 determines the layout tests (equal diagrams with every bounded parameter list of B, incl. mixed terms) |  |
 | done | `infra_84_layout_tiedFree` | infra | 8.4 layout tied-free |  |
 | done | `infra_84_layout_type_determined` | infra | Layout (8): Lemma 7.2 determines the joint type of (U-tuple, b) over A_{H'} or C (mixed level) |  |
-| provisional | `infra_84_layout_type_general` | infra | 8.4 layout joint type | `infra_84_built`, `infra_84_built_embed`, `infra_84_joint_T`, `infra_84_joint_Tprime`, `infra_84_joint_diag` |
+| provisional | `infra_84_layout_type_general` | infra | 8.4 layout joint type | `infra_84_built`, `infra_84_built_embed`, `infra_84_joint_Tprime`, `infra_84_joint_diag` |
 | done | `infra_84_lift_mu` | infra | 8.4 lift to μ |  |
 | done | `infra_84_local_real_general` | infra | 8.4 local realization |  |
 | done | `infra_84_local_realization_sameD` | infra | Layout (8): a bounded test in T as a D-diagram in a level-nu model over A |  |
