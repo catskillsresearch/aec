@@ -5464,3 +5464,17 @@ REPAIR OF STUB DECOMPOSITION. aec.tex 2802: "A type over an object at a smaller 
 ### Generic strip (stub, Dec 9)
 
 REPAIR OF STUB DECOMPOSITION. aec.tex 2761: "In addition to its fixed template F, one may use a presentation G". `NaturalPresentation` in `General615.lean` stays the proved presentation of `W.template`. `NaturalPresentationT` is the same data for an arbitrary `Tm : TermTemplate K S`. `infra_615T_pushOcc_comp` is the copy of `General615.lean:1538`, and the rewrite at `:1546` will be `Tm.onOrder_comp` (`TermTemplate.lean:81-85`). `infra_615T_scheme_arrow_glue` is the copy of `General615.lean:2846`; the rewrites at `:2886` and `:3036` will be the same law. Both theorems are sorry.
+
+### The strip glue stays sorry
+
+`infra_615_scheme_arrow_glue` (`AEC/Section6/General615.lean:2863`) begins by calling `infra_615_scheme_stage_strong` (`:2762`), and that lemma takes `N : NaturalPresentation W fs Adm`. The presentation there is `W.template`. The rewrites at `:2886` and `:3036` are `W.template.onOrder_comp`, the field `TermTemplate.onOrder_comp` (`TermTemplate.lean:81-85`), which `infra_615T_pushOcc_comp` already proves for an arbitrary template. The copy of the glue stops at `stage_strong`, because that lemma is stated only for `NaturalPresentation`. `General615.lean` is unchanged. `infra_615T_scheme_arrow_glue` stays sorry.
+
+### Handoff (Dec 9, after 6c0521b8)
+
+- `e3479b21`: the joint in `T` is the layout type. The section and the layout are the one free lift, and Corollary 6.7 pushes the witness back into `Tt`.
+- `7fdc5a32`: the image joint in `T'` is the same free lift. `F.htypes` carries the reading in `T` to the image in `T'`. `infra_84_joint_diag` becomes done.
+- `d7b51a20`: `NaturalPresentationT` is a presentation of an arbitrary term template. `infra_615T_pushOcc_comp` and `infra_615T_scheme_arrow_glue` are the strip stubs. `General615.lean` is unchanged.
+- `6c0521b8`: `infra_615T_pushOcc_comp` is the composition law, by `Tm.onOrder_comp`.
+- `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`.
+- Sorry count 42. Done 1661.
+- Next leaf: `infra_615T_scheme_arrow_glue` (the strip glue; see above). The open Section 8 embedding is `infra_84_built_embed`. aec.tex 3407: "The presentation-invariant universal-strip result embeds V over A into A_{H'}." `infra_85_core` was not started.
