@@ -46,7 +46,7 @@ asserted under the eligible-subclass hypothesis of Convention 5.3") are taken, a
 Port plan: the single-model proof `infra_83_lemma_8_3_full_single_closed` (`Lemma83ListStages`:
 `infra_83_pair_template_clauses_small`, `infra_83_bounded_list_match`; Stage 1-3 data in
 `Lemma83Stages12`, `Lemma83Stage3F/L/X`; isolation in `Lemma83Isolation`). -/
-theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
+theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
@@ -54,16 +54,8 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
     (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ F : TermTemplate K S.doubled, ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ R ∧
-      ∃ val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
-          #I ∈ T → MarkedPair K S W P,
-      ∃ eX : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
-          (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inl v)).carrier ≃[K.τ]
-            ((W.asSystem (val I hI).hμ (val I hI).X).obj v).carrier,
-      ∃ eY : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
-          (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inr v)).carrier ≃[K.τ]
-            ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier,
-        Lemma83Values W P F T val eX eY := by
+    ∃ R' : Set Cardinal.{u}, R' ⊆ R ∧
+      Nonempty (Template83Construction W P R' DD) := by
   -- the stages of the English proof, in order; the levels are cut down to those closed enough
   -- for the isolation step (REPAIR OF STUB DECOMPOSITION, Dec 8 night: 3363 "Let H be a
   -- well-order of a sufficiently closed input size λ") and to an amalgamation subclass
@@ -85,8 +77,48 @@ theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
   have hBA := infra_83_bounded_arity_isolation_general W P hpack harr hiso hTA hord hElig _ hR6
     ham6 D hLS hSL (H5.mono hE6.1)
   have hAD := infra_83_remove_arity_general W P hpack harr hiso hTA hord hElig _ hR6 D hLS hBA hRA
-  exact ⟨D.F, D.T, D.hT, fun _ h => hTam.1 (hT5.1 (hE6.1 (D.hTR h))), _, _, _,
-    D.values hLS hBA hAD⟩
+  refine ⟨T6, ?_, ?_⟩
+  · intro μ hμ
+    exact hTam.1 (hT5.1 (hE6.1 hμ))
+  · exact ⟨{
+    samples := SL
+    fixed := hSL
+    hulls := Hc
+    data := D
+    vertexLS := hLS
+    boundedArity := hBA
+    allDominated := hAD
+  }⟩
+
+/-- The values of the concrete Lemma 8.3 construction, with its presentation provenance erased.
+Use `infra_83_construction_general` when a later argument needs the chart orders or the original
+natural presentation. -/
+theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    (P : StationaryPrescription K S W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
+    (hiso : P.CommutesWithIso)
+    (hTA : P.TiedAlongGeneral) (hord : IsOrdinaryScheme W)
+    (hElig : EligibleSubclass W.eligible W.eligible)
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    ∃ F : TermTemplate K S.doubled, ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ R ∧
+      ∃ val : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+          #I ∈ T → MarkedPair K S W P,
+      ∃ eX : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+          (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inl v)).carrier ≃[K.τ]
+            ((W.asSystem (val I hI).hμ (val I hI).X).obj v).carrier,
+      ∃ eY : (I : Type u) → [LinearOrder I] → [WellFoundedLT I] → [Nonempty I] →
+          (hI : #I ∈ T) → ∀ v, ((F.present I).obj (Sum.inr v)).carrier ≃[K.τ]
+            ((W.asSystem (val I hI).hμ (val I hI).Y).obj v).carrier,
+        Lemma83Values W P F T val eX eY := by
+  obtain ⟨R', hR'R, ⟨C⟩⟩ :=
+    infra_83_construction_general W P hpack harr hfix hiso hTA hord hElig R hR
+  let D := C.data
+  exact ⟨D.F, D.T, D.hT, fun μ hμ => hR'R (D.hTR hμ),
+    fun I _ _ _ hI => D.val C.vertexLS C.boundedArity C.allDominated I hI,
+    fun I _ _ _ hI => D.eX I hI,
+    fun I _ _ _ hI => D.eY I hI,
+    D.values C.vertexLS C.boundedArity C.allDominated⟩
 
 end
 end AEC

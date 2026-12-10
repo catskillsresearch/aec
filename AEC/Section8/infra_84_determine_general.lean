@@ -40,8 +40,10 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     (hpres : Lemma83Conclusion W P) (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) (hbound : Infra84Bound W) :
     Lemma84Conclusion W P := by
-  obtain ⟨_E, _hE, D, _hDE, hready⟩ :=
+  obtain ⟨tail⟩ :=
     infra_84_tail W _hpack _harr _hfix _hiso _hTA _hord _hElig
+  let D := tail.toLemma83Data _hpack _harr _hiso
+  have hready := tail.ready
   obtain ⟨TT, hsubTT⟩ := hready.hembed
   let k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} := fun _ σ => TT.g (max σ ℵ₀)
   refine ⟨D.T, D.hT, k, ?_⟩

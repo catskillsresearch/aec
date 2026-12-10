@@ -792,5 +792,19 @@ theorem values (D : Template83G W P R DD SL Hc) (hLS : D.VertexLS) (hBA : D.Boun
 
 end Template83G
 
+/-- The concrete Lemma 8.3 construction before its natural-presentation data is erased by
+projecting to `Lemma83Values`. Section 8.4 uses `data.JH` and `data.genX` to keep the base copy of
+the pair template aligned with the working scheme's natural presentation. -/
+structure Template83Construction {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W) (R : Set Cardinal.{u})
+    (DD : DistinguishedData W) : Type (u + 1) where
+  samples : SampleLang83G W P R
+  fixed : DDFixedAt DD samples.pres samples.ft
+  hulls : Hulls83G samples
+  data : Template83G W P R DD samples hulls
+  vertexLS : data.VertexLS
+  boundedArity : data.BoundedArity vertexLS
+  allDominated : data.AllDom vertexLS
+
 end
 end AEC

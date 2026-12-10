@@ -25,6 +25,58 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- The 8.3 data together with the concrete evaluation that generated it. Keeping this source
+construction preserves the base chart `JH` and its natural presentation for the 8.4 strip step. -/
+structure Infra84TailData {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (DD : DistinguishedData W) where
+  E : Set Cardinal.{u}
+  hE : EligibleSubclass W.eligible E
+  R : Set Cardinal.{u}
+  hRE : R ⊆ E
+  source : Template83Construction W P R DD
+  presentIso : ∀ M N : MarkedPair K S W P, M.μ ∈ source.data.T → M.μ = N.μ →
+    ∃ arr : MarkedArrow K S W P M N,
+      (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
+      ∀ v, Function.Bijective (arr.onY.onVertex v)
+  ready : Infra84Ready W W.eligible source.data.T
+
+/-- Forget the construction details only after the presentation source is retained separately. -/
+noncomputable def Infra84TailData.toLemma83Data {K : AbstractElementaryClass.{u}}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {DD : DistinguishedData W} (B : Infra84TailData W P DD) (hpack : IsWorkingPackage W)
+    (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) : Lemma83Data W P := by
+  let C := B.source
+  let val := fun (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] hI =>
+    C.data.val C.vertexLS C.boundedArity C.allDominated I hI
+  let eX := fun (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] hI =>
+    C.data.eX I hI
+  let eY := fun (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] hI =>
+    C.data.eY I hI
+  let hV := C.data.values C.vertexLS C.boundedArity C.allDominated
+  refine {
+    template := C.data.F
+    T := C.data.T
+    hT := C.data.hT
+    val := val
+    eX := eX
+    eY := eY
+    values := hV.1
+    arrows := infra_83_order_arrows W P hpack harr hiso C.data.F C.data.T val eX eY hV
+    present := fun M hM => ?_
+  }
+  have hinf : ℵ₀ ≤ M.μ := W.eligible_infinite M.μ M.hμ
+  have hcard : #(M.μ.ord.ToType) = M.μ := Cardinal.mk_ord_toType M.μ
+  haveI : Nonempty (M.μ.ord.ToType) := by
+    rw [← Cardinal.mk_ne_zero_iff, hcard]
+    exact (Cardinal.aleph0_pos.trans_le hinf).ne'
+  have hI : #(M.μ.ord.ToType) ∈ C.data.T := by
+    rw [hcard]
+    exact hM
+  refine ⟨M.μ.ord.ToType, inferInstance, inferInstance, inferInstance, hI, hcard, ?_⟩
+  have hlev : M.μ = (val _ hI).μ := ((hV.1 _ hI).1.trans hcard).symm
+  exact B.presentIso M (val _ hI) hM hlev
+
 /-- REPAIR OF STUB DECOMPOSITION (not of the paper). aec.tex 3399: "Let ν < µ be sufficiently
 closed levels where Lemma 8.3 holds." aec.tex 3417: "Close ν under the testing and placement
 costs for this fixed layout." `infra_84_ready_subclass` supplies an eligible subclass `E`
@@ -36,50 +88,40 @@ theorem infra_84_tail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     {P : StationaryPrescription K S W} (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
-    ∃ E, ∃ _hE : EligibleSubclass W.eligible E, ∃ D : Lemma83Data W P,
-      D.T ⊆ E ∧ Infra84Ready W W.eligible D.T := by
+    Nonempty (Infra84TailData W P DD) := by
   classical
   obtain ⟨E, hE, hreadyE⟩ := infra_84_ready_subclass W hW hElig
   obtain ⟨Tiso, hTiso, hIso⟩ :=
     infra_83_value_iso W P hW harr hiso hord hElig E hE
   have hTisoW : EligibleSubclass W.eligible Tiso := EligibleSubclass.trans hTiso hE
-  obtain ⟨template, T, hTail, hTisoT, val, eX, eY, hV⟩ :=
-    infra_83_values_general W P hW harr hfix hiso hTA hord hElig Tiso hTisoW
-  let D : Lemma83Data W P := {
-    template := template
-    T := T
-    hT := hTail
-    val := val
-    eX := eX
-    eY := eY
-    values := hV.1
-    arrows := infra_83_order_arrows W P hW harr hiso template T val eX eY hV
-    present := fun M hM => by
-      have hinf : ℵ₀ ≤ M.μ := W.eligible_infinite M.μ M.hμ
-      have hcard : #(M.μ.ord.ToType) = M.μ := Cardinal.mk_ord_toType M.μ
-      haveI : Nonempty (M.μ.ord.ToType) := by
-        rw [← Cardinal.mk_ne_zero_iff, hcard]
-        exact (Cardinal.aleph0_pos.trans_le hinf).ne'
-      have hI : #(M.μ.ord.ToType) ∈ T := by rw [hcard]; exact hM
-      refine ⟨M.μ.ord.ToType, inferInstance, inferInstance, inferInstance, hI, hcard, ?_⟩
-      have hlev : M.μ = (val _ hI).μ := ((hV.1 _ hI).1.trans hcard).symm
-      exact hIso M (val _ hI) (hTisoT hM) hlev
-  }
-  have hTE : D.T ⊆ E := fun μ hμ => hTiso.1 (hTisoT hμ)
-  have hready : Infra84Ready W W.eligible D.T := {
-    same := fun μ hμ σ hσ hσμ => hreadyE.same μ (hTE hμ) σ hσ hσμ
+  obtain ⟨R, hRTiso, ⟨source⟩⟩ :=
+    infra_83_construction_general W P hW harr hfix hiso hTA hord hElig Tiso hTisoW
+  have hsourceE : R ⊆ E := fun μ hμ => hTiso.1 (hRTiso hμ)
+  have hready : Infra84Ready W W.eligible source.data.T := {
+    same := fun μ hμ σ hσ hσμ =>
+      hreadyE.same μ (hsourceE (source.data.hTR hμ)) σ hσ hσμ
     mixed := fun ν μ hν hμ hνμ σ hσ =>
-      hreadyE.mixed ν μ (hTE hν) (hTE hμ) hνμ σ hσ
+      hreadyE.mixed ν μ (hsourceE (source.data.hTR hν))
+        (hsourceE (source.data.hTR hμ)) hνμ σ hσ
     hembed := by
       obtain ⟨TT, hsub⟩ := hreadyE.hembed
-      exact ⟨TT, fun μ hμ => hsub (hTE hμ)⟩
+      exact ⟨TT, fun μ hμ => hsub (hsourceE (source.data.hTR hμ))⟩
     h67 := fun hνT hμT hν hμ hνμ A B N f i hf hi =>
-      hreadyE.h67 (hTE hνT) (hTE hμT) hν hμ hνμ A B N f i hf hi
+      hreadyE.h67 (hsourceE (source.data.hTR hνT))
+        (hsourceE (source.data.hTR hμT)) hν hμ hνμ A B N f i hf hi
     unique := fun ν μ hνT hμT hν hμ hle A B f hf p qB qB' eB eB' hp hidx hq hq' hTF hTF' =>
-      hreadyE.unique ν μ (hTE hνT) (hTE hμT) hν hμ hle f hf p qB qB' eB eB' hp hidx hq hq'
-        hTF hTF'
+      hreadyE.unique ν μ (hsourceE (source.data.hTR hνT))
+        (hsourceE (source.data.hTR hμT)) hν hμ hle f hf p qB qB' eB eB' hp hidx hq hq' hTF hTF'
   }
-  exact ⟨E, hE, D, hTE, hready⟩
+  exact ⟨{
+    E := E
+    hE := hE
+    R := R
+    hRE := hsourceE
+    source := source
+    presentIso := fun M N hM hMN => hIso M N (hRTiso (source.data.hTR hM)) hMN
+    ready := hready
+  }⟩
 
 end
 end AEC
