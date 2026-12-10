@@ -2191,6 +2191,18 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_615T_pushOcc_comp": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_615T_scheme_arrow_glue": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_615_gap_transfer_arbitrary": [
    "propext",
    "Classical.choice",
@@ -7413,7 +7425,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-10T01:28:30Z",
+ "generated": "2026-12-10T01:32:54Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7833,6 +7845,8 @@
   "infra_613s_trans": "theorem",
   "infra_613s_trap": "theorem",
   "infra_613s_upto": "theorem",
+  "infra_615T_pushOcc_comp": "theorem",
+  "infra_615T_scheme_arrow_glue": "theorem",
   "infra_615_gap_transfer_arbitrary": "theorem",
   "infra_615_order_amalgam": "theorem",
   "infra_615_realize_in_substrip": "theorem",

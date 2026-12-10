@@ -233,6 +233,7 @@ public import AEC.Section7.ClosureLevelT
 public import AEC.Section7.GeneralPlacedTesting
 public import AEC.Section7.GeneralCompactPlacement
 public import AEC.Section6.General615
+public import AEC.Section6.NaturalPresentationT
 public import AEC.Section6.infra_general_tail_closed_under_subclass
 public import AEC.Section7.GeneralPackage
 public import AEC.Section7.general_lemma_7_2_mixed

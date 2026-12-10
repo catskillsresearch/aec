@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-10T01:28:30Z\
-**`sorry` tokens in `AEC/`:** 41 · 30 open · 29 blocked · 0 idk · 1660 done + 102 provisional · 1821 nodes.
+**Updated:** 2026-12-10T01:32:54Z\
+**`sorry` tokens in `AEC/`:** 43 · 32 open · 29 blocked · 0 idk · 1660 done + 102 provisional · 1823 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,10 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_84_joint_Tprime` | open | done |
-| `infra_84_joint_diag` | provisional | done |
+_None._
 
 ## Open now
 
@@ -48,6 +45,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
+| `infra_615T_pushOcc_comp` | infra | strip composition for an arbitrary template | `AEC/Section6/NaturalPresentationT.lean` |  |
+| `infra_615T_scheme_arrow_glue` | infra | strip arrow for an arbitrary template | `AEC/Section6/NaturalPresentationT.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
@@ -467,6 +466,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_613s_trans` | infra | Prop 6.13 (scheme): transitivity of tied freeness |  |
 | done | `infra_613s_trap` | infra | Prop 6.13 (scheme): long sequence trapped in one stage |  |
 | done | `infra_613s_upto` | infra | Prop 6.13 (scheme): testing reduction for tied freeness |  |
+| open | `infra_615T_pushOcc_comp` | infra | strip composition for an arbitrary template |  |
+| open | `infra_615T_scheme_arrow_glue` | infra | strip arrow for an arbitrary template |  |
 | done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
 | done | `infra_615s_level_iso` | infra | Prop 6.15 (scheme, presentation-invariant form): F(J) ≅ any object at its level |  |
 | done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |
