@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10T00:53:28Z",
+ "updated": "2026-12-10T00:59:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 44,
- "doneCount": 1656,
+ "sorryCount": 43,
+ "doneCount": 1657,
  "counts": {
-  "open": 31,
-  "blocked": 31,
+  "open": 32,
+  "blocked": 29,
   "provisional": 103,
-  "done": 1656,
+  "done": 1657,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 31,
-  "blocked": 31,
+  "open": 32,
+  "blocked": 29,
   "provisional": 72,
-  "done": 1487,
+  "done": 1488,
   "idk": 0
  },
  "legend": {
@@ -42,13 +42,7 @@
   "lemma_6_14 is independent of Prop 6.13 (that paper-number edge stays removed). Widened to χ-indexed queries plus a fixed T★, it is a hard dependency of proposition_6_15 and still feeds lemma_12_6.",
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed."
  ],
- "statusChanges": [
-  {
-   "id": "infra_84_layout_tiedFree",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -46931,7 +46925,7 @@
    "label": "8.4 section of the T reading",
    "section": 8,
    "file": "AEC/Section8/infra_84_T_section.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "REPAIR OF STUB DECOMPOSITION: the T and T' readings, hosted at the larger level, have sections at the level of A_H'.",
    "path": "main",
@@ -46940,17 +46934,14 @@
    "paper": "8.4 section of the T reading",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
-   "deps": [
-    "infra_84_cor67_general"
-   ],
+   "deps": [],
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47725,7 +47716,7 @@
    "label": "8.4 joint type in T",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_T.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Lemma 7.2: the joint type in T equals the type in layout (8).",
    "path": "main",
@@ -47736,9 +47727,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_84_T_section"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_T_section",
@@ -47762,7 +47751,7 @@
    "label": "8.4 joint type in T'",
    "section": 8,
    "file": "AEC/Section8/infra_84_joint_Tprime.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "The same joint type in T' through U ≃ U'.",
    "path": "main",
@@ -47773,9 +47762,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_84_T_section"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_T_section",
@@ -70171,11 +70158,6 @@
    "kind": "hard"
   },
   {
-   "from": "infra_84_cor67_general",
-   "to": "infra_84_T_section",
-   "kind": "hard"
-  },
-  {
    "from": "infra_84_T_section",
    "to": "infra_84_joint_T",
    "kind": "hard"
@@ -70338,7 +70320,6 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_84_T_section",
   "infra_84_built_embed",
   "infra_9_6_above",
   "infra_9_7_above",
