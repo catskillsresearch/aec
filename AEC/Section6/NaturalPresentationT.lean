@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section6.General615
+public import AEC.Section5.NamedPresentation
 
 /-!
 - result: Lemma 8.4, internal lemma
@@ -100,6 +101,21 @@ def NaturalPresentationT.atLevel {W : WorkingScheme K S} {Tm : TermTemplate K S}
   arrow I J _ _ _ _ _ _ f hI hJ := N.arrow hμ hμ I J f hI hJ
   natural J J' _ _ _ _ _ _ hJ hJ' _ hα v t U hU ρ := N.natural hμ hμ J J' hJ hJ' hα hα v t U hU ρ
 
+/-- View an arbitrary-template presentation as a scheme whose fixed template is `Tm`.
+The package core is unchanged by `WorkingScheme.withTemplate`; the presentation clause itself is
+provided separately by `N`. -/
+def NaturalPresentationT.toNaturalPresentation {W : WorkingScheme K S} {Tm : TermTemplate K S}
+    {fs : Tm.FiniteSupport} {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
+    (N : NaturalPresentationT W Tm fs Adm) :
+    NaturalPresentation (W.withTemplate Tm) fs Adm where
+  adm_mono := N.adm_mono
+  adm_padded := N.adm_padded
+  pres := N.pres
+  e := N.e
+  e_edge := N.e_edge
+  arrow := N.arrow
+  natural := N.natural
+
 variable {W : WorkingScheme K S} {Tm : TermTemplate K S} {fs : Tm.FiniteSupport}
   {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
 
@@ -186,7 +202,25 @@ theorem infra_615T_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardina
       (∀ v x, gArrow.onVertex v (f.onVertex v ((N.atLevel hμ).e J T.card_base v x)) =
         (N.atLevel hμ).e Γ hΓ v ((Tm.onOrder T.emb).onVertex v x)) ∧
       ∀ i, occMap gArrow (d i) = (N.atLevel hμ).pushOcc (T.ycl 0) (T.card 0) hΓ (z i) := by
-  sorry
+  let W' := W.withTemplate Tm
+  let N' := N.toNaturalPresentation
+  let C' : LevelClosure W' T5 := ⟨C.P, C.tail_unbounded⟩
+  have hμC' : μ ∈ C'.tail := hμC
+  have hcore : IsWorkingPackageCore W' :=
+    WorkingScheme.isWorkingPackageCore_withTemplate W Tm hW.core
+  have hg' : TestingBoundAt W' fs C' g (N'.atLevel hμ) := by
+    refine ⟨hg.1, hg.2.1, ?_⟩
+    intro hμC' hμ0' hlab' I _ _ _ hI
+    have hμC0 : μ ∈ C.tail := by
+      change μ ∈ C'.tail
+      exact hμC'
+    intro B₀ B₁ f₀ f₁ hf₀ hf₁ σ hσ hσμ α hα d₀ d₁
+    have htest := hg.2.2 hμC0 hμ0' hlab' hI f₀ f₁ hf₀ hf₁ hσ hσμ hα d₀ d₁
+    simpa [TestingClause, TestingClauseT, N', NaturalPresentationT.atLevel,
+      NaturalPresentation.atLevel, NaturalPresentationT.toNaturalPresentation,
+      W', WorkingScheme.withTemplate] using htest
+  exact infra_615_scheme_arrow_glue hcore C' hμC' hμ0 hlab N' hg' hclosed
+    T hfresh hΓ f hf d hδ z hz
 
 end
 end AEC.General

@@ -7,13 +7,24 @@ from dataclasses import dataclass
 
 DEFAULT_REPO_URL = "https://github.com/catskillsresearch/aec"
 
-from ai_model_cards import (  # DomainTheory/scripts on sys.path
-    REFERENCES_BEGIN,
-    REFERENCES_END,
-    TOOL_BULLETS_BEGIN,
-    TOOL_BULLETS_END,
-    _replace_between,
-)
+TOOL_BULLETS_BEGIN = "<!-- AI_MODEL_TOOL_BULLETS -->"
+TOOL_BULLETS_END = "<!-- /AI_MODEL_TOOL_BULLETS -->"
+REFERENCES_BEGIN = "<!-- AI_MODEL_REFERENCES -->"
+REFERENCES_END = "<!-- /AI_MODEL_REFERENCES -->"
+
+
+def _replace_between(text: str, begin: str, end: str, body: str) -> str:
+    start = text.index(begin)
+    stop = text.index(end, start)
+    stop_end = stop + len(end)
+    inner_start = start + len(begin)
+    if inner_start < stop and text[inner_start : inner_start + 1] == "\n":
+        inner_start += 1
+    if inner_start < stop and text[stop - 1 : stop] == "\n":
+        stop -= 1
+    if body:
+        return text[:start] + begin + "\n" + body + "\n" + end + text[stop_end:]
+    return text[:start] + begin + "\n" + end + text[stop_end:]
 
 
 @dataclass(frozen=True)
@@ -145,6 +156,46 @@ MODEL_CARDS: tuple[ModelCard, ...] = (
                 "Used November 2026 for the Lean 4 formalization at "
                 "\\url{https://github.com/catskillsresearch/aec}"
             ),
+        },
+    ),
+    ModelCard(
+        label="GitHub Copilot Fusion",
+        cite_key="CopilotFusion26",
+        tool_note=(
+            "AI coding assistance through GitHub Copilot Fusion in VS Code for Lean 4 proof "
+            "development and repository maintenance. Fusion is a model-selection workflow, "
+            "not a standalone model; available underlying models depend on Copilot policies."
+        ),
+        bib_entry_type="misc",
+        bib_fields={
+            "author": "{GitHub}",
+            "title": "Supported AI models in GitHub Copilot",
+            "howpublished": (
+                "GitHub Docs, "
+                "\\url{https://docs.github.com/en/copilot/reference/ai-models/supported-models}"
+            ),
+            "year": "2026",
+            "note": "Documentation on Copilot Fusion model selection, accessed 2026",
+        },
+    ),
+    ModelCard(
+        label="OpenAI GPT-6 Luna",
+        cite_key="GPT6Luna26",
+        tool_note=(
+            "underlying model used through GitHub Copilot Fusion in VS Code for Lean 4 "
+            "proof development and repository maintenance. Model availability depends "
+            "on Copilot policies."
+        ),
+        bib_entry_type="misc",
+        bib_fields={
+            "author": "{OpenAI}",
+            "title": "GPT-6 Luna",
+            "howpublished": (
+                "Supported AI models in GitHub Copilot, "
+                "\\url{https://docs.github.com/en/copilot/reference/ai-models/supported-models}"
+            ),
+            "year": "2026",
+            "note": "Listed as an OpenAI model available in GitHub Copilot; accessed 2026",
         },
     ),
 )

@@ -182,7 +182,7 @@ theorem repData_zero (v : S.Vertex) (x : ((W.asSystem C.Sm.M.hμ C.Sm.M.X).obj v
     C.repData fs 0 ⟨v, C.Sm.M.incl.onVertex v x⟩ =
       some ⟨(C.repJ fs v x).label, C.cJ ∘ (C.repJ fs v x).pos⟩ := by
   have h : ∃ x', C.Sm.M.incl.onVertex v x = C.Sm.M.incl.onVertex v x' := ⟨x, rfl⟩
-  rw [repData, if_pos rfl, dif_pos h]
+  rw [repData, ite_eq_left rfl, dite_eq_left h]
   rw [show h.choose = x from ((C.Sm.M.incl.onVertex v).injective h.choose_spec).symm]
 
 /-- Coordinate functions (3347 "coordinate functions have default values outside their arity"). -/
@@ -197,7 +197,7 @@ noncomputable def coordF (s : Fin 3) (k : ℕ) (m : C.Car) : C.Car :=
 theorem coordF_occ (s : Fin 3) (k : ℕ) (o : C.Occ) :
     C.coordF fs s k (C.occ o) = C.coordO fs s k o := by
   have h : ∃ o', C.occ o = C.occ o' := ⟨o, rfl⟩
-  rw [coordF, dif_pos h]
+  rw [coordF, dite_eq_left h]
   rw [show h.choose = o from (C.occ_inj h.choose_spec).symm]
 
 /-- The chart evaluation maps (3346). -/
@@ -266,11 +266,11 @@ noncomputable def str : (lang (W := W) fs).Structure C.Car where
 
 theorem repData_one (o : C.Occ) :
     C.repData fs 1 o = some ⟨(C.repZ fs o.1 o.2).label, C.cZ ∘ (C.repZ fs o.1 o.2).pos⟩ := by
-  rw [repData, if_neg (by decide), if_pos rfl]
+  rw [repData, ite_eq_right (by decide), ite_eq_left rfl]
 
 theorem repData_two (o : C.Occ) :
     C.repData fs 2 o = some ⟨(C.repL fs o.1 o.2).label, C.cL ∘ (C.repL fs o.1 o.2).pos⟩ := by
-  rw [repData, if_neg (by decide), if_neg (by decide)]
+  rw [repData, ite_eq_right (by decide), ite_eq_right (by decide)]
 
 theorem coordO_some {s : Fin 3} {o : C.Occ} {l : fs.Lab o.1} {c : Fin (fs.arity o.1 l) → C.Car}
     (h : C.repData fs s o = some ⟨l, c⟩) (k : ℕ) :
@@ -295,7 +295,7 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
   · intro v n fn xs
     show C.occ _ = C.funMapF fs (Fn.tau v fn) (fun i => C.occ ⟨v, xs i⟩)
     have h : C.AtV v (fun i => C.occ ⟨v, xs i⟩) := ⟨xs, rfl⟩
-    rw [funMapF, dif_pos h, ← C.occ_v_inj h.choose_spec]
+    rw [funMapF, dite_eq_left h, ← C.occ_v_inj h.choose_spec]
   · intro v n rl xs
     show _ ↔ C.relMapF fs (Rel.tau v rl) (fun i => C.occ ⟨v, xs i⟩)
     rw [relMapF]
@@ -326,7 +326,7 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
     have hh : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.J.α // StrictMono pos},
         C.cJ ∘ pos = C.cJ ∘ p.1 := ⟨⟨pos, h⟩, rfl⟩
     unfold evalF
-    rw [if_pos rfl, dif_pos hh]
+    rw [ite_eq_left rfl, dite_eq_left hh]
     rw [show hh.choose = ⟨pos, h⟩ from
       Subtype.ext (funext fun i => C.cJ_inj (congrFun hh.choose_spec i)).symm]
     rfl
@@ -335,7 +335,7 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
     have hh : ∃ p : {pos : Fin (fs.arity v l) → C.Sm.Z.α // StrictMono pos},
         C.cZ ∘ pos = C.cZ ∘ p.1 := ⟨⟨pos, h⟩, rfl⟩
     unfold evalF
-    rw [if_neg (by decide), dif_pos hh]
+    rw [ite_eq_right (by decide), dite_eq_left hh]
     rw [show hh.choose = ⟨pos, h⟩ from
       Subtype.ext (funext fun i => C.cZ_inj (congrFun hh.choose_spec i)).symm]
     rfl
@@ -347,17 +347,17 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
     refine ⟨C.repJ fs v x, ⟨_, by simp, _, hd⟩, fun k => ?_, fun k hk => ?_,
       (fs.realize_surjective v _).choose_spec⟩
     · change C.coordF fs 0 k (C.occ _) = _
-      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_pos k.isLt
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dite_eq_left k.isLt
     · change C.coordF fs 0 k (C.occ _) = _
-      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_neg (not_lt.2 hk)
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dite_eq_right (not_lt.2 hk)
   · intro v y
     have hd := C.repData_one fs ⟨v, y⟩
     refine ⟨C.repZ fs v y, ⟨_, by simp, _, hd⟩, fun k => ?_, fun k hk => ?_,
       (fs.realize_surjective v _).choose_spec⟩
     · change C.coordF fs 1 k (C.occ _) = _
-      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_pos k.isLt
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dite_eq_left k.isLt
     · change C.coordF fs 1 k (C.occ _) = _
-      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_neg (not_lt.2 hk)
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dite_eq_right (not_lt.2 hk)
   · intro v y
     have hd := C.repData_two fs ⟨v, y⟩
     refine ⟨C.repL fs v y, ⟨_, by simp, _, hd⟩, fun l hl => ?_, fun k => ?_, fun k hk => ?_,
@@ -370,20 +370,20 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
       rw [hd] at hc
       exact (congrArg Sigma.fst (Option.some.inj hc)).symm
     · change C.coordF fs 2 k (C.occ _) = _
-      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_pos k.isLt
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dite_eq_left k.isLt
     · change C.coordF fs 2 k (C.occ _) = _
-      rw [C.coordF_occ, C.coordO_some fs hd]; exact dif_neg (not_lt.2 hk)
+      rw [C.coordF_occ, C.coordO_some fs hd]; exact dite_eq_right (not_lt.2 hk)
   · intro v
     exact LS83.lsClosed_lsStrCh _
   · intro v n fn xs
     show C.occ _ = C.funMapF fs (Fn.wit v fn) (fun i => C.occ ⟨v, xs i⟩)
     have h : C.AtV v (fun i => C.occ ⟨v, xs i⟩) := ⟨xs, rfl⟩
-    rw [funMapF, dif_pos h, ← C.occ_v_inj h.choose_spec]
+    rw [funMapF, dite_eq_left h, ← C.occ_v_inj h.choose_spec]
   · intro i v y
     show C.retF v ![C.ix i, C.occ ⟨v, y⟩] = _
     have hh : ∃ p : C.AR.index × C.V v, ![C.ix i, C.occ ⟨v, y⟩] = ![C.ix p.1, C.occ ⟨v, p.2⟩] :=
       ⟨(i, y), rfl⟩
-    rw [retF, dif_pos hh]
+    rw [retF, dite_eq_left hh]
     have e1 : hh.choose.1 = i := (C.ix_inj (by simpa using congrFun hh.choose_spec 0)).symm
     have e2 : hh.choose.2 = y := by
       have := C.occ_inj (show C.occ ⟨v, y⟩ = C.occ ⟨v, hh.choose.2⟩ by
@@ -394,7 +394,7 @@ theorem expands_str (sJ : OrderSat83.OrderSaturated C.κ C.Sm.J.α)
   · show C.relMapF fs Rel.isRet ![x] ↔ _
     simp only [relMapF, Matrix.cons_val_zero]
   · show C.funMapF fs (Fn.markC j.1) _ = _
-    rw [funMapF, dif_pos j.2]
+    rw [funMapF, dite_eq_left j.2]
   · show C.relMapF fs (Rel.vtx v) ![x] ↔ _
     simp only [relMapF, Matrix.cons_val_zero]
 
@@ -414,7 +414,7 @@ theorem ddEval_str (hdd : ∀ j : ft.ι, C.Sm.M.incl.onVertex (ft.vtx j)
     ⟨⟨fun a => (Fin.cast (ft.arity0 j) a).elim0, fun a => (Fin.cast (ft.arity0 j) a).elim0⟩,
       funext fun a => (Fin.cast (ft.arity0 j) a).elim0⟩
   unfold evalF
-  rw [if_pos rfl, dif_pos h0, if_neg (by decide), dif_pos h1]
+  rw [ite_eq_left rfl, dite_eq_left h0, ite_eq_right (by decide), dite_eq_left h1]
   show C.occ ⟨_, C.Sm.M.incl.onVertex _ (C.Sm.eJ _ (fs.realize _ ⟨_, h0.choose.1, h0.choose.2⟩))⟩ =
     C.occ ⟨_, C.Sm.eZ _ (fs.realize _ ⟨_, h1.choose.1, h1.choose.2⟩)⟩
   rw [ft.eq_term j ⟨_, h0.choose.1, h0.choose.2⟩ rfl, ft.eq_term j ⟨_, h1.choose.1, h1.choose.2⟩ rfl,
@@ -503,7 +503,7 @@ theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
         by simp⟩
     · refine ⟨by simp, by simp, fun _ => ⟨show C.inChart 2 _ from by simp [SampleExp83.Ctx.inChart],
         show ¬ C.inChart 0 _ from by
-          simp only [SampleExp83.Ctx.inChart, if_true]; exact fun ⟨j, hj⟩ => hJW _ j hj.symm⟩,
+          simp only [SampleExp83.Ctx.inChart, ite_true]; exact fun ⟨j, hj⟩ => hJW _ j hj.symm⟩,
         by simp⟩
   · refine ((SampleExp83.data P R fs ft).realize_slotρ (M := C.Car) i _ _).2 ?_
     fin_cases i

@@ -5478,3 +5478,17 @@ REPAIR OF STUB DECOMPOSITION. aec.tex 2761: "In addition to its fixed template F
 - `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`.
 - Sorry count 42. Done 1661.
 - Next leaf: `infra_615T_scheme_arrow_glue` (the strip glue; see above). The open Section 8 embedding is `infra_84_built_embed`. aec.tex 3407: "The presentation-invariant universal-strip result embeds V over A into A_{H'}." `infra_85_core` was not started.
+
+### infra_84_built_embed proved (Dec 10)
+
+The proof now composes the universal-strip embedding with Corollary 6.7 and targets
+`(D.val (stripAppend J (RetFiber ν)) hJs).X`. The level equality is eliminated inside a local
+helper polymorphic in an independent strip index `I`; this avoids dependent elimination over an
+index expression that itself contains `ν`. At the common level, `diagram_empty` and `diagram_iso`
+give a structural isomorphism from the testing-tail presentation to the Lemma 8.3 value. The
+composed arrow is permitted, and Corollary 6.7 gives its extension into `C`.
+
+Verified with `lake build AEC.Section8.infra_84_built_embed`; `#print axioms` reports only
+`propext`, `Classical.choice`, and `Quot.sound`. The separate `infra_84_built` theorem still has
+its own `sorry`. The board now marks this node done, marks `infra_615T_scheme_arrow_glue` done,
+and reopens `infra_84_built` now that its dependency is complete.

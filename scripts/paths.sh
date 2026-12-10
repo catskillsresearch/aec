@@ -1,6 +1,5 @@
-# Shared paths for aec.md → aec.tex → aec.pdf (DomainTheory pipeline).
+# Shared paths for the AEC document build.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DOMAIN_THEORY="$(cd "${ROOT}/../DomainTheory" && pwd)"
 BUILD="${ROOT}/.build/aec"
 
 export ARXIV_ROOT_MD="${ROOT}/aec.md"

@@ -137,7 +137,7 @@ theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
               ∀ v x, g.onVertex v (f.onVertex v (G.e (Tail.mem hT hμ) J hJ v x)) =
                 G.e (Tail.mem hT hμ) Jplus hJplus v ((W.template.onOrder emb).onVertex v x) := by
   obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
-  obtain ⟨g, hg⟩ := General.general_lemma_6_5_testing hW C fs G
+  obtain ⟨g, hg⟩ := General.general_lemma_6_5_testing hW.core C fs G
   obtain ⟨T, hT, hTC, hTg⟩ := General.general_tail_closed_under hT5 C g
   refine ⟨T, hT, fun μ hμ => (hTC hμ).1, ?_⟩
   intro μ hμ hlab J _ _ _ hJ Jplus _ _ hJplus emb strip V hstrip hscard hV hVd hcover hdisj
@@ -345,7 +345,7 @@ theorem retMoveRows {S : SystemShape.{u}} {W : WorkingScheme K S}
       W.DiagramEq (X := A') (Y := A) (seqJoint (fun j => xs (row j)) Z1)
         (seqJoint (fun j => f.mapOcc (xs (row j))) Z) := by
   let base := fun a => f.mapOcc (xs a)
-  obtain ⟨zs, hleft, hdiag⟩ := General.general_615_saturated_in_object hW C hνC hν0 A' A
+  obtain ⟨zs, hleft, hdiag⟩ := General.general_615_saturated_in_object hW.core C hνC hν0 A' A
     xs base (seqJoint base Z) hx hZ (fun _ => rfl)
     (W.diagram_preserved A' A f hf xs hx (hx.trans_le hνμ))
   refine ⟨fun b => zs (.inr b), fun row => ?_⟩

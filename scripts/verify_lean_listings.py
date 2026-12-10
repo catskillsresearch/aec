@@ -12,7 +12,7 @@ LISTINGS = AEC_ROOT / "lean-listings"
 SCRIPTS = Path(__file__).resolve().parent
 PREAMBLE = SCRIPTS / "tex_preamble.tex"
 
-sys.path.insert(0, str(SCRIPTS.parent.parent / "DomainTheory" / "scripts"))
+sys.path.insert(0, str(SCRIPTS))
 from lean_listing_sanitize import leanbox_literate_chars, sanitize_lean_for_arxiv  # noqa: E402
 
 # Lean goal holes / metavariables (keep ``?`` in PDF when present in source).
@@ -46,7 +46,11 @@ def main() -> int:
     allowed = leanbox_literate_chars(preamble_path=PREAMBLE)
     missing: dict[str, int] = {}
     for path in (AEC_ROOT / "AEC").rglob("*.lean"):
-        for ch in path.read_text(encoding="utf-8"):
+        sanitized = sanitize_lean_for_arxiv(
+            path.read_text(encoding="utf-8"),
+            preamble_path=PREAMBLE,
+        )
+        for ch in sanitized:
             if ord(ch) >= 128 and ch not in allowed:
                 missing[ch] = missing.get(ch, 0) + 1
     if missing:

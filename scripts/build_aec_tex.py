@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build aec.tex from flattened markdown using the DomainTheory TeX pipeline."""
+"""Build aec.tex from flattened markdown using the repository-local TeX pipeline."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import textwrap
 from pathlib import Path
 
 AEC_ROOT = Path(__file__).resolve().parent.parent
-DT_SCRIPTS = AEC_ROOT.parent / "DomainTheory" / "scripts"
+BUILD_SCRIPTS = AEC_ROOT / "scripts"
 ABSTRACT_MD = AEC_ROOT / "Abstract.md"
 
 TITLE = "Lean formalization of OpenAI English proof of AEC eventual categoricity"
@@ -28,11 +28,11 @@ ABSTRACT_OUTRO = (
 ABSTRACT_WIP = r"\textbf{Work in Progress: currently 56 holes.}"
 
 
-def load_domain_theory_builder():
-    path = DT_SCRIPTS / "build_arxiv_tex.py"
+def load_tex_builder():
+    path = BUILD_SCRIPTS / "build_arxiv_tex.py"
     spec = importlib.util.spec_from_file_location("build_arxiv_tex", path)
     if spec is None or spec.loader is None:
-        raise RuntimeError(f"cannot load {path}")
+        raise RuntimeError(f"cannot load local TeX builder at {path}")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -110,8 +110,8 @@ def build_title_page(barx, _abstract_latex: str, *, repo_url: str) -> str:
 
 
 def main() -> int:
-    if not DT_SCRIPTS.is_dir():
-        print(f"error: missing DomainTheory scripts at {DT_SCRIPTS}", flush=True)
+    if not BUILD_SCRIPTS.is_dir():
+        print(f"error: missing local build scripts at {BUILD_SCRIPTS}", flush=True)
         return 1
 
     os.environ.setdefault("ARXIV_TEX", str(AEC_ROOT / "aec.tex"))
@@ -125,25 +125,22 @@ def main() -> int:
 
     import sys
 
-    sys.path.insert(0, str(DT_SCRIPTS))
-    import ai_model_cards as dt_model_cards  # noqa: E402
-
+    sys.path.insert(0, str(BUILD_SCRIPTS))
     import aec_model_cards  # noqa: E402
 
     aec_github = os.environ.get("AEC_GITHUB_URL", DEFAULT_REPO_URL)
 
-    dt_model_cards.MODEL_CARDS = aec_model_cards.MODEL_CARDS
-    dt_model_cards.ACKNOWLEDGMENTS_MARKDOWN = (
+    aec_model_cards.ACKNOWLEDGMENTS_MARKDOWN = (
         aec_model_cards.ACKNOWLEDGMENTS_MARKDOWN.replace(
-            aec_model_cards.DEFAULT_REPO_URL,
-            aec_github,
+            aec_model_cards.DEFAULT_REPO_URL, aec_github
         )
     )
 
     from lean_listing_sanitize import sanitize_lean_for_arxiv  # noqa: E402
     from strip_lean_comments import strip_lean_comments  # noqa: E402
 
-    barx = load_domain_theory_builder()
+    barx = load_tex_builder()
+    barx.inject_model_cards = aec_model_cards.inject_model_cards
     barx.extract_abstract = extract_abstract_for_aec
 
     aec_preamble = AEC_ROOT / "scripts" / "tex_preamble.tex"
@@ -187,8 +184,8 @@ def main() -> int:
 
     def lean_file_href_aec(repo_rel: str) -> str:
         rel = repo_rel.lstrip("./")
-        if rel.startswith("DomainTheory/"):
-            rel = rel.removeprefix("DomainTheory/")
+        if rel.startswith("AEC/"):
+            rel = rel.removeprefix("AEC/")
         if not rel.startswith("AEC/") and rel.endswith(".lean"):
             rel = f"AEC/{rel}"
         return f"{aec_github}/blob/main/{rel}"
@@ -205,12 +202,11 @@ def main() -> int:
         link_label: str | None = None,
         link_href: str | None = None,
     ) -> str:
-        if link_href and link_href.startswith("DomainTheory/"):
-            link_href = link_href.removeprefix("DomainTheory/")
+        if link_href and link_href.startswith("AEC/"):
+            link_href = link_href.removeprefix("AEC/")
         if (
             link_href is None
             and not listing_name.startswith("AEC/")
-            and not listing_name.startswith("DomainTheory/")
         ):
             listing_name = f"AEC/{listing_name}"
         return _lean_block_latex(
@@ -223,7 +219,7 @@ def main() -> int:
     barx.lean_block_latex = lean_block_latex_aec
 
     barx.ROOT = AEC_ROOT
-    barx.SCRIPTS = DT_SCRIPTS
+    barx.SCRIPTS = BUILD_SCRIPTS
     barx.LISTINGS_DIR = AEC_ROOT / "lean-listings"
     barx.FIGURES_DIR = AEC_ROOT / "figures"
     barx.PREAMBLE = AEC_ROOT / "scripts" / "tex_preamble.tex"

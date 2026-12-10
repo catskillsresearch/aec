@@ -784,7 +784,7 @@ well-ordered segments" (Definition 6.2, aec.tex 2592), so the base is a well-ord
 quantifies over `WellFoundedLT` bases); the placed tuples are terms over an arbitrary extension; the
 comparison is the natural diagram of `N` (`natRel`), which does not mention a level. Proof: the Proposition
 4.8 argument for `N.natRel` (`NatRel.exists_placedTester`), increased to `σ ≤ g σ`. -/
-theorem general_proposition_6_3 (hW : IsWorkingPackage W) (fs : W.template.FiniteSupport)
+theorem general_proposition_6_3 (hW : IsWorkingPackageCore W) (fs : W.template.FiniteSupport)
     {Adm : ∀ (J : Type u) [LinearOrder J], Prop} (N : NaturalPresentation W fs Adm) :
     ∃ g : Cardinal.{u} → Cardinal.{u}, Monotone g ∧ (∀ σ, σ ≤ g σ) ∧ (∀ σ, ℵ₀ ≤ g σ) ∧
       N.natRel.PlacedTester g := by
@@ -836,7 +836,7 @@ in the third condition, and has one diagram. Consequently all objects at any one
 isomorphic." Here `xs` and its image `f xs` have the same diagram (`diagram_preserved`), so by homogeneity
 (`diagram_iso`) a structural isomorphism `θ : X → Z` carries `xs` to `f xs`; pull the realization in `Z` back
 along the bijection `θ`. No strengthening of `IsSaturated` is needed. -/
-theorem general_615_saturated_in_object (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_saturated_in_object (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) {ν : Cardinal.{u}} {hν : ν ∈ W.eligible}
     (X : W.Object μ hμ) (Y : W.Object ν hν) {α β : Type u}
     (xs : α → Occurrence K S (W.asSystem hμ X)) (base : α → Occurrence K S (W.asSystem hν Y))
@@ -962,7 +962,7 @@ theorem NaturalPresentation.exists_adm_hull (N : NaturalPresentation W fs Adm) {
 /-- **Local placements by saturation (`general_64_local`)**: a bounded prescription `d` over `f p`, witnessed
 in an object `B` reached by an arrow from `X`, is realized over `p` in `X` itself (Definition 5.2(3)
 saturation, `general_615_saturated_in_object`; aec.tex 3640). -/
-theorem general_64_local (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_64_local (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (X B : W.Object μ hμ)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ B)) (hf : W.permitted (X := X) (Y := B) f)
     {α β : Type u} (hα : #α < μ) (hβ : #β < μ) (d : α → Occurrence K S (W.asSystem hμ B))
@@ -986,7 +986,7 @@ any chosen parameter set in a well-ordered presentation ... one order enlargemen
 prescriptions simultaneously." Proof: local placements by saturation in `G(I)` (aec.tex 3640) and
 `PlacementRel.compact_placement` for `N.placementRel` (profiles, inert continuations, the `σ⁺`-stage
 obstruction of Proposition 4.9). -/
-theorem general_64_wellOrdered (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_64_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (N : NaturalPresentation W fs Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] [WellFoundedLT I] (hI : #I = μ)
     (σ χ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hσχ : σ < χ) (hχμ : χ < μ)
@@ -1140,7 +1140,7 @@ enlargement of this E-order realizing all prescriptions through that size." Lean
 tuples over `G(I)`, the "locally possible" diagrams) on every bounded list (`#β < µ`), coherent; the closure
 hypothesis `hclosed` is the `σ⁺` profile recursion from the test size `κ` staying below `µ`
 (`infra_69_pad_recursion_closed`); the conclusion holds for all lists of size at most `κ`. -/
-theorem general_64_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_64_padded (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (N : NaturalPresentation W fs Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
     (σ b κ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) (hb : ℵ₀ ≤ b) (hσκ : σ ≤ κ) (hbκ : b ≤ κ)
@@ -1296,7 +1296,7 @@ Lemma 6.4 lifts `d₀`, `d₁` to term tuples `z₀`, `z₁` of enlargements ove
 the agreement of `d₀`, `d₁` on queries of size at most `g σ` (the terms over at most `g₀ σ` positions)
 passes to `z₀`, `z₁`; Proposition 6.3 (`N.natRel.PlacedTester`) gives agreement of the placed comparisons
 on all queries, in particular on `c`, and this passes back to `d₀`, `d₁`. -/
-theorem general_65_testing_wellOrdered (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_65_testing_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (N : NaturalPresentation W fs Adm) {g : Cardinal.{u} → Cardinal.{u}}
     (hg : N.natRel.PlacedTester g) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)]
@@ -1456,7 +1456,7 @@ objects at any one eligible level are isomorphic." A structural isomorphism `θ 
 well-ordered admissible `W₀` of size `μ` is permitted, so `f ∘ θ` are arrows (Definition 5.2(1): "Arrows
 include all structural isomorphisms, compose"); the clause over `W₀` for `f₀ ∘ θ`, `f₁ ∘ θ` gives the clause
 over `I`, queries being moved along the bijection `θ`. -/
-theorem general_65_testing_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_65_testing_padded (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (N : NaturalPresentation W fs Adm) {g : Cardinal.{u} → Cardinal.{u}}
     (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (hWO : ∀ {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] [WellFoundedLT I] (hI : #I = μ),
@@ -1508,7 +1508,7 @@ theorem general_65_testing_padded (hW : IsWorkingPackage W) {T5 : Set Cardinal.{
 
 /-- **Lemma 6.5, testing sentence (`general_lemma_6_5_testing`)** (aec.tex 2634), for a natural
 presentation `N`, with one bound `g` for every level: from Proposition 6.3 and Lemma 6.4. -/
-theorem general_lemma_6_5_testing (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_lemma_6_5_testing (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (fs : W.template.FiniteSupport)
     {Adm : ∀ (J : Type u) [LinearOrder J], Prop} (N : NaturalPresentation W fs Adm) :
     ∃ g : Cardinal.{u} → Cardinal.{u}, ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible),
@@ -1611,7 +1611,7 @@ specified bounded old entries of z* are retained as actual entries of z"). Here 
 Proof: local placements by saturation in `G(K)` over the frozen data (`general_64_frozen_local`), the padded
 compact placement (`PlacementRel.padded_compact_placement`, no well-order on `K`) at a test size `κ ≥ g σ`
 with the closure of `C.tail` (`general_tail_pad_closed`), then the testing bound for all bounded lists. -/
-theorem general_64_frozen (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_64_frozen (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
@@ -1801,7 +1801,7 @@ tuple `d` of a same-level extension `f : G(I) → B` is realized, with the same 
 list of `G(I)`, by a tuple `z*` of `G(J*)` for an order enlargement `J*` of `I` (`G.Lifts`). Uniqueness
 and the testing clause are `TestingBound`. Proof: Lemma 6.4 with the host `B` for every parameter list
 (coherence is trivial), at `χ` above `g σ`, then Proposition 6.3 for all bounded lists. -/
-theorem general_lemma_6_5 (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_lemma_6_5 (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
@@ -2043,7 +2043,7 @@ parameter list is the same in both presentations by naturalness." For `SU = S �
 tuple `z*` of `G(Js)` is realized by `z` of `G(Jt)` (through `G(SU)`) with the same joint diagram over every
 bounded family of terms with positions in `S`; moreover `z` is represented by terms with at most
 `max(#α, ℵ₀)` supporting positions inside `S ∪ V` ("Choose representations of z using positions T ⊆ S ∪ V"). -/
-theorem general_615_realize_over_S (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_realize_over_S (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (G : PresentationData W fs μ hμ Adm) {Jt Js : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)]
     [LinearOrder Js] [Nonempty Js] [Fact (Adm Js)] (hJt : #Jt = μ) (hJs : #Js = μ) (ι : Jt ↪o Js)
@@ -2201,7 +2201,7 @@ comparisons with T* were retained. Naturality and the diagram chosen in E(S ∪ 
 D(z*, q') = D(z*, q). This proves equality on tests of size at most χ." Here `Js ⊇ Jt` is the amalgam of the
 enlargement `J*` and the target `Jt`, and the conclusion compares `z ∈ G(Jt)` with `z* ∈ G(Js)` over every
 list `c` of at most `χ` entries of `G(I)`. -/
-theorem general_615_shift_to_star (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (G : PresentationData W fs μ hμ Adm) {I : Type u} [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ)
     {Jt : Type u} [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (hJt : #Jt = μ) (slot : I ↪o Jt)
@@ -2429,7 +2429,7 @@ diagram on that parameter list is the same in both presentations by naturalness"
 E(S ∪ V) give D(z, q) = D(z, q') = D(z*, q') = D(z*, q)"; "Both tuples have placed comparisons over the
 original permitted layout, so its testing bound gives equality on every bounded test" (`TestingBound`).
 Here `Jt ⊇ slot(I)` carries the substrip `Vs` of size `µ` and `J*` is any enlargement of `I`. -/
-theorem general_615_shift_to_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_shift_to_substrip (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ) (hlab : ∀ v, #(fs.Lab v) < μ)
     (G : PresentationData W fs μ hμ Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g G) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
@@ -2501,7 +2501,7 @@ theorem general_615_shift_to_substrip (hW : IsWorkingPackage W) {T5 : Set Cardin
 /-- **Step 1 of Proposition 6.15 for `G` (`general_615_realize_in_substrip`).** Assembly: the placed
 comparison `z*` of `d` in an enlargement `J*` (`general_lemma_6_5`) is moved into `G(Jt)`
 (`general_615_shift_to_substrip`), and the diagrams compose (`diagram_trans`). -/
-theorem general_615_realize_in_substrip (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_realize_in_substrip (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ)) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
@@ -2527,7 +2527,7 @@ variable {Γ : Type u} [LinearOrder Γ] [Nonempty Γ] [Fact (Adm Γ)] {J : Type 
 /-- **Step 2 (`general_615_tower_step`).** One stage of the `ω`-tower: a lift `prev` of the bounded list
 `jl` into `G(X n)` extends, along a bounded enlargement `jl' ∘ ι = jl`, to a lift into
 `G(X (n+1))` compatible with the stage inclusion (analog of `infra_615_tower_step`). -/
-theorem general_615_tower_step (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem general_615_tower_step (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ)) (hclosed : ∀ σ, ℵ₀ ≤ σ → σ < μ → g σ < μ)
@@ -2638,7 +2638,7 @@ theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
 stagewise into `G(T.X (n+1))` by `general_615_tower_step`, starting with a prescribed lift
 in `G(T.X 0)` and retaining it along stage inclusions. Supplies the `Lifts` /
 DiagramEq matches for the ℕ-chain exhaustion criterion, and exposes `(M, j)` for gluing. -/
-theorem infra_615_scheme_stage_lifts (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem infra_615_scheme_stage_lifts (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
@@ -2737,7 +2737,7 @@ theorem lifts_diagramEq (G : PresentationData W fs μ hμ Adm) {I Jt : Type u}
 strong submodel under a diagram match enumerates a strong submodel of the target. At one level
 the match is an isomorphism of the containing objects; restrict to the strong submodel
 (scheme form of `exists_strong_of_liftsTuple`). -/
-theorem infra_615_scheme_strong_of_lifts (_hW : IsWorkingPackage W)
+theorem infra_615_scheme_strong_of_lifts (_hW : IsWorkingPackageCore W)
     {B Y : W.Object μ hμ} {M : S.Vertex → Model K.τ}
     (j : ∀ v, Language.Embedding K.τ (M v).carrier ((W.asSystem hμ B).obj v).carrier)
     (hj : ∀ v, K.Strong (j v))
@@ -2759,7 +2759,7 @@ theorem infra_615_scheme_strong_of_lifts (_hW : IsWorkingPackage W)
 /-- **`infra_615_scheme_stage_strong`.** Def 5.2(4) compatible increasing strong images: from
 `infra_615_scheme_stage_lifts` and `infra_615_scheme_strong_of_lifts`, build retained stage maps
 `Sₙ : Mₙ → G(X(n+1))` with `Sₙ₊₁(ι x) = arrIncₙ(Sₙ x)` (FreshStripAbstract `S` / `hS`). -/
-theorem infra_615_scheme_stage_strong (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem infra_615_scheme_stage_strong (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
@@ -2843,7 +2843,7 @@ theorem infra_615_scheme_stage_strong (hW : IsWorkingPackage W) {T5 : Set Cardin
 `G(Γ)` (`ycl` / `push_step`), glue by `exists_strong_of_nat_exhaustion`, assemble `SystemArrow`
 (edge naturality), discharge `permitted` by `SatisfiesExhaustion`, and prove base commutation
 (`push_base`). -/
-theorem infra_615_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
+theorem infra_615_scheme_arrow_glue (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     (C : LevelClosure W T5) (hμC : μ ∈ C.tail) (hμ0 : ℵ₀ < μ)
     (hlab : ∀ v, #(fs.Lab v) < μ) (N : NaturalPresentation W fs Adm)
     {g : Cardinal.{u} → Cardinal.{u}} (hg : TestingBoundAt W fs C g (N.atLevel hμ))
@@ -2964,7 +2964,7 @@ theorem infra_615_scheme_arrow_glue (hW : IsWorkingPackage W) {T5 : Set Cardinal
   · let α : ℕ → Type u := fun n => Σ v : S.Vertex, (M v n).carrier
     let xs : ∀ n, α n → Occurrence K S (W.asSystem hμ B) :=
       fun n p => ⟨p.1, j p.1 n p.2⟩
-    refine hW.2.2.2.1.exhaustion (X := B) (Y := G.pres Γ hΓ) gArr (α := α) xs hα
+    refine hW.2.2.2.exhaustion (X := B) (Y := G.pres Γ hΓ) gArr (α := α) xs hα
       (fun n => ⟨fun p => ⟨p.1, ι p.1 n p.2⟩, fun p =>
         congrArg (fun x => (⟨p.1, x⟩ : Occurrence _ _ _)) (hι p.1 n p.2)⟩)
       (fun o => by
@@ -3063,7 +3063,7 @@ theorem general_615_first_lift (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}}
     let e : ↥(T.X 1 \ T.X 0) ↪o ↥(T.fresh 0) :=
       OrderEmbedding.ofStrictMono (fun a => ⟨⟨a.1, a.2.1⟩, a.2.2⟩) (fun _ _ h => h)
     exact (N.atLevel hμ).adm_mono _ _ (hfresh 0) e ((T.fresh_card 0).trans (T.fresh_cardX 0).symm)
-  exact general_615_realize_in_substrip hW C hμC hμ0 hlab N hg hclosed
+  exact general_615_realize_in_substrip hW.core C hμC hμ0 hlab N hg hclosed
     T.card_base (T.card 1) (T.bse 1) (T.fresh 0) (T.fresh_card 0) hV
     (fun j => by simpa [← T.bse_inc 0] using T.fresh_side 0 (T.bse 0 j)) f hf d hδ
 
@@ -3090,7 +3090,7 @@ theorem general_615_tower_exhaust_prescribed (hW : IsWorkingPackage W) {T5 : Set
       base := T.baseMem 1, card_base := T.card_base, card := fun n => T.card (n + 1),
       fresh_cardX := fun n => T.fresh_cardX (n + 1), side := fun n => T.side (n + 1) }
   let _ : ∀ n, Fact (Adm ↥(U.X n)) := fun n => (inferInstance : Fact (Adm ↥(T.X (n + 1))))
-  exact infra_615_scheme_arrow_glue hW C hμC hμ0 hlab N hg hclosed U
+  exact infra_615_scheme_arrow_glue hW.core C hμC hμ0 hlab N hg hclosed U
     (fun n => hfresh (n + 1)) hΓ f hf d hδ z hz
 
 /-- **Step 3 (`general_615_tower_exhaust`), with edge naturality.** -/

@@ -39,7 +39,7 @@ theorem infra_72s_ret_subclass {K : AbstractElementaryClass.{u}} {S : SystemShap
   classical
   obtain ⟨fs, ⟨G⟩⟩ := General.general_presentationData_F W hW
   obtain ⟨C⟩ := general_levelClosure W hW T5 hT5
-  obtain ⟨g, hg⟩ := General.general_lemma_6_5_testing hW C fs G
+  obtain ⟨g, hg⟩ := General.general_lemma_6_5_testing hW.core C fs G
   obtain ⟨T0, hE0, hT0C, hTg⟩ :=
     General.infra_general_tail_closed_under_subclass hT5 C g
   let α := Order.succ (General.labelSup fs)

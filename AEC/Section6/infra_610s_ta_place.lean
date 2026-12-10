@@ -125,7 +125,7 @@ theorem infra_610s_ta_place {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     · rfl
     · exact (hback _).symm
   -- Lemma 6.4: one order enlargement realizes all the prescriptions
-  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := General.general_64_wellOrdered hW tail.C hμC hμ0
+  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := General.general_64_wellOrdered hW.core tail.C hμC hμ0
     hlabμ tail.N hI σ seq.τ (le_max_right _ _) hστ hτμ hpow hlab (α := p.idx) (le_max_left _ _)
     (fun {β} _ _ => P) (fun {β} _ _ => SystemArrow.refl _)
     (fun {β} _ _ => W.structural_iso _ _ _ (W.isStructIso_refl _))

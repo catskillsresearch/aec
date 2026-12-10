@@ -2198,7 +2198,6 @@
   ],
   "infra_615T_scheme_arrow_glue": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6161,7 +6160,6 @@
   ],
   "infra_84_built_embed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7424,7 +7422,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-10T01:34:06Z",
+ "generated": "2026-12-10T13:49:10Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

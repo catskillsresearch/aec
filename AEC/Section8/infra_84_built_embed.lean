@@ -113,7 +113,58 @@ theorem infra_84_built_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.
             W.permitted (X := AH) (Y := C) jAH ∧
             SystemArrow.comp f emb = aAH ∧
             SystemArrow.comp emb jAH = jVC := by
-  sorry
+  obtain ⟨TT, hem⟩ := infra_84_embed_general W hW W.eligible hElig
+  obtain ⟨T67, hE67, h67⟩ := infra_84_cor67_general W hW TT.T TT.subclass
+  refine ⟨TT, T67, ⟨fun μ hμ => TT.subclass.1 (hE67.1 hμ), hE67.2.1⟩,
+    hE67.1, ?_⟩
+  intro ν μ hνT hμT hνμ hν hμ J _ _ _ hJ hJp hJs hlev V f hf C jVC hjVC
+  have finish {ν μ : Cardinal.{u}} (hνT : ν ∈ T67) (hμT : μ ∈ T67)
+      (hνμ : ν < μ) (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible)
+      (J : Type u) [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hJ : #J = ν)
+      (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+      (hI : #I ∈ D.T) (hIν : #I = ν) (hlevI : (D.val I hI).μ = ν)
+      (V : W.Object ν hν)
+      (f : SystemArrow K S (W.asSystem hν (TT.N.pres hν J hJ)) (W.asSystem hν V))
+      (hf : W.permitted (X := TT.N.pres hν J hJ) (Y := V) f)
+      (C : W.Object μ hμ)
+      (jVC : SystemArrow K S (W.asSystem hν V) (W.asSystem hμ C))
+      (hjVC : W.permitted (X := V) (Y := C) jVC)
+      (emb0 : SystemArrow K S (W.asSystem hν V)
+        (W.asSystem hν (TT.N.pres hν I hIν)))
+      (hemb0 : W.permitted (X := V) (Y := TT.N.pres hν I hIν) emb0) :
+      ∃ (emb : SystemArrow K S (W.asSystem hν V)
+            (W.asSystem (D.val I hI).hμ (D.val I hI).X))
+        (aAH : SystemArrow K S (W.asSystem hν (TT.N.pres hν J hJ))
+            (W.asSystem (D.val I hI).hμ (D.val I hI).X))
+        (jAH : SystemArrow K S (W.asSystem (D.val I hI).hμ (D.val I hI).X)
+            (W.asSystem hμ C)),
+        W.permitted (X := V) (Y := D.val I hI |>.X) emb ∧
+        W.permitted (X := TT.N.pres hν J hJ) (Y := D.val I hI |>.X) aAH ∧
+        W.permitted (X := D.val I hI |>.X) (Y := C) jAH ∧
+        SystemArrow.comp f emb = aAH ∧ SystemArrow.comp emb jAH = jVC := by
+    cases hlevI
+    let AH := (D.val I hI).X
+    let AHpres := TT.N.pres hν I hIν
+    have h0 : #PEmpty.{u + 1} < (D.val I hI).μ := by
+      rw [Cardinal.mk_eq_zero]
+      exact Cardinal.aleph0_pos.trans_le (W.eligible_infinite _ hν)
+    obtain ⟨k, hkstruct, -⟩ :=
+      (W.diagram_iso AHpres AH (fun i : PEmpty.{u + 1} => i.elim)
+        (fun i => i.elim) h0).1 (W.diagram_empty AHpres AH)
+    have hk : W.permitted (X := AHpres) (Y := AH) k :=
+      W.structural_iso AHpres AH k hkstruct
+    let emb := SystemArrow.comp emb0 k
+    have hemb : W.permitted (X := V) (Y := AH) emb := W.comp emb0 k hemb0 hk
+    let aAH := SystemArrow.comp f emb
+    have haAH : W.permitted (X := TT.N.pres hν J hJ) (Y := AH) aAH :=
+      W.comp f emb hf hemb
+    obtain ⟨jAH, hjAH, htri⟩ :=
+      h67 (D.val I hI).μ μ hνT hμT hν hμ hνμ V AH C emb jVC hemb hjVC
+    exact ⟨emb, aAH, jAH, hemb, haAH, hjAH, rfl, htri⟩
+  haveI : Fact (IsPadded J) := infra_67s_padded_of_wf J
+  obtain ⟨emb0, hemb0, _⟩ := hem (hE67.1 hνT) hν J hJ hJp V f hf
+  exact finish hνT hμT hνμ hν hμ J hJ (stripAppend J (RetFiber ν)) hJs hJp hlev
+    V f hf C jVC hjVC emb0 hemb0
 
 end
 end AEC

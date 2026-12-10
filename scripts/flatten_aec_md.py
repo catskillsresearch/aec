@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flatten aec.md using DomainTheory's compile_md_tree with AEC as ROOT."""
+"""Flatten aec.md using the repository-local Markdown tree compiler."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 AEC_ROOT = Path(__file__).resolve().parent.parent
-DT_SCRIPTS = AEC_ROOT.parent / "DomainTheory" / "scripts"
-sys.path.insert(0, str(DT_SCRIPTS))
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
 
 import compile_md_tree as cmt  # noqa: E402
 
@@ -29,6 +29,7 @@ def expand_import_aec(
     *,
     lean_mode: str,
     include_ai_prose: bool,
+    included_lean: set[Path],
     cited_above: bool = False,
 ) -> str:
     suffix = Path(rel).suffix.lower()
@@ -41,6 +42,7 @@ def expand_import_aec(
         opts,
         lean_mode=lean_mode,
         include_ai_prose=include_ai_prose,
+        included_lean=included_lean,
         cited_above=cited_above,
     )
     if suffix == ".md" and "code_block=false" in (opts or "").replace(" ", ""):
@@ -99,7 +101,7 @@ def repair_aec_dollar_math(text: str) -> str:
 
 
 def refresh_note_lean_imports() -> None:
-    print("==> Skipping DomainTheory-only Lean @import refresh")
+    pass
 
 
 def install_aec_import_hooks() -> None:

@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10T01:34:06Z",
+ "updated": "2026-12-10T13:50:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 42,
- "doneCount": 1661,
+ "sorryCount": 40,
+ "doneCount": 1663,
  "counts": {
-  "open": 31,
-  "blocked": 29,
+  "open": 30,
+  "blocked": 28,
   "provisional": 102,
-  "done": 1661,
+  "done": 1663,
   "idk": 0
  },
  "goalCounts": {
@@ -18,10 +18,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 31,
-  "blocked": 29,
+  "open": 30,
+  "blocked": 28,
   "provisional": 71,
-  "done": 1492,
+  "done": 1494,
   "idk": 0
  },
  "legend": {
@@ -964,7 +964,7 @@
    "paper": "Lemma 8.3 (scheme): the arity-removal levels exist inside any eligible subclass",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_79s_galois_trans",
@@ -20156,7 +20156,7 @@
    "label": "strip arrow for an arbitrary template",
    "section": 6,
    "file": "AEC/Section6/NaturalPresentationT.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The strip arrow into the presentation of an arbitrary term template.",
    "path": "main",
@@ -20165,7 +20165,7 @@
    "paper": "strip arrow for an arbitrary template",
    "sectionTitle": "Section 6",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -20173,7 +20173,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47264,7 +47263,7 @@
    "label": "8.4 layout objects",
    "section": 8,
    "file": "AEC/Section8/infra_84_built.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "Assemble V, the strip, the embeddings, and the marginal into Infra84Built.",
    "path": "main",
@@ -47275,9 +47274,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_84_built_embed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_built_V",
@@ -47292,7 +47289,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1
   },
   {
    "id": "infra_84_built_V",
@@ -47326,7 +47323,7 @@
    "label": "8.4 strip embeddings",
    "section": 8,
    "file": "AEC/Section8/infra_84_built_embed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "G(J) extends into G(J) with the universal strip, and that extension maps into C over V.",
    "path": "main",
@@ -47335,7 +47332,7 @@
    "paper": "8.4 strip embeddings",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -47345,7 +47342,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -48729,8 +48725,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_84_built",
-    "infra_84_built_embed"
+    "infra_84_built"
    ],
    "declKind": "theorem",
    "deps": [
@@ -49467,7 +49462,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_84_strip_extension",
@@ -50181,7 +50176,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -51029,7 +51024,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_1_above",
@@ -51069,7 +51064,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_1_assemble",
@@ -51379,7 +51374,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -51945,7 +51940,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 4,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -70397,8 +70392,7 @@
   "infra_12_3_above",
   "infra_12_5_raw",
   "infra_12_6_above",
-  "infra_615T_scheme_arrow_glue",
-  "infra_84_built_embed",
+  "infra_84_built",
   "infra_9_6_above",
   "infra_9_7_above",
   "infra_9_8_above"

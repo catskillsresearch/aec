@@ -67,7 +67,7 @@ theorem infra_73s_br_place {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
       funext i; cases i <;> rfl
     rw [he]
     exact W.diagram_refl _ _
-  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := General.general_64_wellOrdered hW tail.C hμC hμ0
+  obtain ⟨J', _, _, _, hJ', slot, z, hz⟩ := General.general_64_wellOrdered hW.core tail.C hμC hμ0
     hlabμ tail.N hI σ χ hσ hσχ hχμ hpow hb (α := idx) hα
     (fun {β} _ _ => host) (fun {β} _ _ => SystemArrow.comp ψ incl)
     (fun {β} _ _ => W.comp ψ incl hψ hincl) (fun {β} _ _ => val) hcoh

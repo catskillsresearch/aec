@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-10T01:34:06Z\
-**`sorry` tokens in `AEC/`:** 42 · 31 open · 29 blocked · 0 idk · 1661 done + 102 provisional · 1823 nodes.
+**Updated:** 2026-12-10T13:50:25Z\
+**`sorry` tokens in `AEC/`:** 40 · 30 open · 28 blocked · 0 idk · 1663 done + 102 provisional · 1823 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -45,8 +45,7 @@ _None._
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_615T_scheme_arrow_glue` | infra | strip arrow for an arbitrary template | `AEC/Section6/NaturalPresentationT.lean` |  |
-| `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
+| `infra_84_built` | infra | 8.4 layout objects | `AEC/Section8/infra_84_built.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -466,7 +465,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_613s_trap` | infra | Prop 6.13 (scheme): long sequence trapped in one stage |  |
 | done | `infra_613s_upto` | infra | Prop 6.13 (scheme): testing reduction for tied freeness |  |
 | done | `infra_615T_pushOcc_comp` | infra | strip composition for an arbitrary template |  |
-| open | `infra_615T_scheme_arrow_glue` | infra | strip arrow for an arbitrary template |  |
+| done | `infra_615T_scheme_arrow_glue` | infra | strip arrow for an arbitrary template |  |
 | done | `infra_615_terminal` | infra | Infra: terminal fresh strip |  |
 | done | `infra_615s_level_iso` | infra | Prop 6.15 (scheme, presentation-invariant form): F(J) ≅ any object at its level |  |
 | done | `infra_61s_profile_card` | infra | Lemma 6.1 (scheme): at most χ profiles |  |
@@ -1564,9 +1563,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_base_testing_single` | infra | Lemma 8.4 for P.scheme: one-base testing bound (tests from C) |  |
 | done | `infra_84_bound_general` | infra | 8.4 testing bound |  |
 | done | `infra_84_bound_step_general` | infra | 8.4 two-segment bound |  |
-| blocked | `infra_84_built` | infra | 8.4 layout objects | `infra_84_built_embed` |
+| open | `infra_84_built` | infra | 8.4 layout objects |  |
 | done | `infra_84_built_V` | infra | 8.4 subobject V |  |
-| open | `infra_84_built_embed` | infra | 8.4 strip embeddings |  |
+| done | `infra_84_built_embed` | infra | 8.4 strip embeddings |  |
 | done | `infra_84_built_marg` | infra | 8.4 marginal of b |  |
 | done | `infra_84_built_strip` | infra | 8.4 strip value |  |
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
@@ -1609,7 +1608,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_layout_tests_determined` | infra | Lemma 8.4 (P.scheme): Lemma 7.2 determines the layout tests (equal diagrams with every bounded parameter list of B, incl. mixed terms) |  |
 | done | `infra_84_layout_tiedFree` | infra | 8.4 layout tied-free |  |
 | done | `infra_84_layout_type_determined` | infra | Layout (8): Lemma 7.2 determines the joint type of (U-tuple, b) over A_{H'} or C (mixed level) |  |
-| provisional | `infra_84_layout_type_general` | infra | 8.4 layout joint type | `infra_84_built`, `infra_84_built_embed` |
+| provisional | `infra_84_layout_type_general` | infra | 8.4 layout joint type | `infra_84_built` |
 | done | `infra_84_lift_mu` | infra | 8.4 lift to μ |  |
 | done | `infra_84_local_real_general` | infra | 8.4 local realization |  |
 | done | `infra_84_local_realization_sameD` | infra | Layout (8): a bounded test in T as a D-diagram in a level-nu model over A |  |

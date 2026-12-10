@@ -46,7 +46,7 @@ theorem infra_72_testing_tail_of {K : AbstractElementaryClass.{u}} {S : SystemSh
     ∃ TT : Infra72TestingTail W R, Q TT.fs TT.N := by
   classical
   obtain ⟨C⟩ := general_levelClosure W hW R hR
-  obtain ⟨g, hg⟩ := General.general_lemma_6_5_testing hW C fs N
+  obtain ⟨g, hg⟩ := General.general_lemma_6_5_testing hW.core C fs N
   let Sclosed := testingClosed C g
   have hS : EligibleSubclass R Sclosed := by
     refine ⟨fun μ hμ => hμ.1.1, fun κ => ?_, testingClosed_countablySupClosed C hR.2.2 g⟩
