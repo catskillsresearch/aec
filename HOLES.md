@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-09T23:59:06Z\
-**`sorry` tokens in `AEC/`:** 47 · 32 open · 32 blocked · 0 idk · 1651 done + 103 provisional · 1818 nodes.
+**Updated:** 2026-12-10T00:01:50Z\
+**`sorry` tokens in `AEC/`:** 47 · 32 open · 32 blocked · 0 idk · 1652 done + 103 provisional · 1819 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_iso_isolated` | open | done |
-| `infra_84_joint_Cprime` | blocked | open |
+| `infra_72s_same_level_congr` | open | done |
 
 ## Open now
 
@@ -672,6 +671,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_72s_mixed_marg` | infra | Lem 7.2 mixed (scheme): marginal tp(u/B) = tp(u/A)_{B^fr} read in the level-ν sections |  |
 | done | `infra_72s_mixed_move` | infra | Lem 7.2 mixed (scheme): a query from B read in a level-ν section B₀ |  |
 | done | `infra_72s_ret_subclass` | infra | retraction tail as an eligible subclass |  |
+| done | `infra_72s_same_level_congr` | infra | 7.2 same level along an equal cardinal |  |
 | done | `infra_72s_tiedFree_restrict_factor` | infra | 7.2 restrict mixed lift |  |
 | done | `infra_72s_tied_of_isolated_mixed` | infra | Lem 7.2(2) mixed-level form, any scheme |  |
 | done | `infra_73_alt2_tied_marginal` | infra | Infra 7.3 alt2 tied marginal |  |

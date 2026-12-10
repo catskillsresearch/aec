@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-09T23:59:06Z",
+ "updated": "2026-12-10T00:01:50Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 47,
- "doneCount": 1651,
+ "doneCount": 1652,
  "counts": {
   "open": 32,
   "blocked": 32,
   "provisional": 103,
-  "done": 1651,
+  "done": 1652,
   "idk": 0
  },
  "goalCounts": {
@@ -21,7 +21,7 @@
   "open": 32,
   "blocked": 32,
   "provisional": 72,
-  "done": 1482,
+  "done": 1483,
   "idk": 0
  },
  "legend": {
@@ -44,14 +44,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_iso_isolated",
+   "id": "infra_72s_same_level_congr",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_84_joint_Cprime",
-   "from": "blocked",
-   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -25405,6 +25400,33 @@
    "deps": [
     "infra_general_tail_closed_under_subclass"
    ],
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "idk": false,
+   "column": 1
+  },
+  {
+   "id": "infra_72s_same_level_congr",
+   "label": "7.2 same level along an equal cardinal",
+   "section": 7,
+   "file": "AEC/Section7/infra_72s_same_level_congr.lean",
+   "status": "done",
+   "blocker": null,
+   "detail": "INTERPRETATION: Lemma72SameLevel transports along an equality of cardinals by subst; membership proofs agree by proof irrelevance.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "7.2 same level along an equal cardinal",
+   "sectionTitle": "Section 7",
+   "verified": false,
+   "sorryCount": 0,
+   "holes": [],
+   "blockers": [],
+   "declKind": "theorem",
+   "deps": [],
    "axioms": [
     "propext",
     "Classical.choice",

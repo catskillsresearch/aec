@@ -3046,6 +3046,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_72s_same_level_congr": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_72s_tiedFree_restrict_factor": [
    "propext",
    "Classical.choice",
@@ -7403,7 +7408,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-09T23:59:06Z",
+ "generated": "2026-12-10T00:01:50Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -7995,6 +8000,7 @@
   "infra_72s_mixed_marg": "theorem",
   "infra_72s_mixed_move": "theorem",
   "infra_72s_ret_subclass": "theorem",
+  "infra_72s_same_level_congr": "theorem",
   "infra_72s_tiedFree_restrict_factor": "theorem",
   "infra_72s_tied_of_isolated_mixed": "theorem",
   "infra_73_block_restriction": "theorem",

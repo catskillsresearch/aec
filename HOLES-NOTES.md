@@ -5412,3 +5412,7 @@ REPAIR OF STUB DECOMPOSITION (not of the paper).
 - `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`. The strip steps (s1)–(s4) were not started.
 - Sorry count 48. Done 1650.
 - Next leaf: `infra_84_iso_isolated` (column 1, Section 8). aec.tex 3412: "each bounded tuple of U, together with b, is isolated over A." `infra_85_core` was not started.
+
+### Same-level 7.2 along an equal cardinal (INTERPRETATION)
+
+INTERPRETATION of Lean bookkeeping only. aec.tex:3118: "Moreover this type is isolated relative to u, using the same isolating fragment as q." The level in that sentence is the cardinal. `Lemma72SameLevel` is the proposition `F.ready.same` returns, and the membership proof is bound inside it. `infra_72s_same_level_congr` is that proposition at `μ` implies the same proposition at `ν`, given `ν = μ`, by `subst h; exact id`. It does not retarget a `W.Object`. `infra_84_joint_U` will apply it to `B.hlev' : B.base.μ = F.M.μ` and call the result on `A_{H'} : W.Object B.base.μ B.base.hμ`.

@@ -237,6 +237,7 @@ public import AEC.Section6.infra_general_tail_closed_under_subclass
 public import AEC.Section7.GeneralPackage
 public import AEC.Section7.general_lemma_7_2_mixed
 public import AEC.Section7.infra_72s_diagonal
+public import AEC.Section7.infra_72s_same_level_congr
 public import AEC.Section7.infra_72s_ret_subclass
 public import AEC.Section7.GeneralTheorem79Scheme
 public import AEC.Section7.GeneralTheorem713Scheme
