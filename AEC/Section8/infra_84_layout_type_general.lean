@@ -53,8 +53,8 @@ theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : Syst
   refine ⟨B, ?_⟩
   intro ι u hu β z hz
   have hiso := infra_84_iso_over_A F u hu
-  have hTjoint := infra_84_joint_T hpack B hmarg u hu hiso z hz
-  have hT'joint := infra_84_joint_Tprime hpack B hmarg u hu hiso z hz
+  have hTjoint := infra_84_joint_T hpack hTA B hmarg u hu hiso z hz
+  have hT'joint := infra_84_joint_Tprime hpack hTA B hmarg u hu hiso z hz
   have hdiag := infra_84_joint_diag B u hu z hz hTjoint hT'joint
   exact ⟨hTjoint, hT'joint, hdiag.1, hdiag.2⟩
 

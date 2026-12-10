@@ -5456,3 +5456,7 @@ aec.tex 3412: "Lemma 7.2 determines its joint type." `F.ready.unique` asks `qB.�
 - `infra_84_layout_type_general`, `infra_84_determine_general`, and `lemma_8_4` are still provisional, each with `sorryAx`, `propext`, `Classical.choice`, and `Quot.sound`.
 - Sorry count 44. Done 1655.
 - Next leaf: `infra_84_layout_tiedFree` (column 1, Section 8). aec.tex 3412: "Lemma 7.2 determines its joint type." `infra_85_core` was not started.
+
+### Section of the T reading (stub, Dec 9)
+
+REPAIR OF STUB DECOMPOSITION. aec.tex 2802: "A type over an object at a smaller eligible level is computed in a section of that level; Corollary 6.7 makes this independent of the section." aec.tex 3412: "Lemma 7.2 determines its joint type." `infra_84_layout_tiedFree` now takes `hTA : P.TiedAlongGeneral`, the hypothesis already on `infra_84_built` (line 39), passed through `infra_84_layout_type_general` into `infra_84_joint_T` and `infra_84_joint_Tprime`. `infra_84_T_section` says the reading of `(b, u)` in `Tt` over `A_{H'}`, hosted at `F.μ`, has the same Galois type as a tuple over `A_{H'}` hosted at level `B.base.μ`, and the same for `Tt'` through `iso`. The index equiv is `Equiv.refl`. `F.ready.unique` will be applied to that section and the layout tuple, both hosted at the base level, and `infra_79s_trans_at` carries the equality back to the reading in `Tt`.

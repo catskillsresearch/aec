@@ -6086,6 +6086,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_T_section": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_U_tests_single": [
    "propext",
    "Classical.choice",
@@ -7411,7 +7417,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-10T00:24:38Z",
+ "generated": "2026-12-10T00:50:45Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8613,6 +8619,7 @@
   "infra_83_yHullSet_chart_ne": "theorem",
   "infra_83_yHullSet_closed": "theorem",
   "infra_84_C_tests_single": "theorem",
+  "infra_84_T_section": "theorem",
   "infra_84_U_tests_single": "theorem",
   "infra_84_U_tests_single'": "theorem",
   "infra_84_agreeOn_of_generator_tests": "theorem",

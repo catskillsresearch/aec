@@ -25,12 +25,15 @@ open FirstOrder Cardinal
 `U` and a bounded tuple `z` of `A_{H'}`, the joint type of `(u, b, z)` inside `T` equals its
 type in layout (8). REPAIR OF STUB DECOMPOSITION (aec.tex 2710 "There is a specified actual
 type p_B over B, called its free lift"). `infra_84_joint_restrict` is the `T` reading as
-`IsTiedFreeMixed` along `aAH`. `infra_84_layout_tiedFree` is the layout tuple along that
-same arrow. `F.ready.unique` identifies those two lifts, and `infra_84_joint_params` adjoins
-`z`. One `SameGaloisType`, not the `T'` reading and not the diagram equality. -/
+`IsTiedFreeMixed` along `aAH`. `infra_84_T_section` replaces that reading by one hosted at
+`B.base.μ` (aec.tex 2802). `infra_84_layout_tiedFree` is the layout tuple at that same level.
+`F.ready.unique` identifies those two lifts. `infra_79s_trans_at` carries the equality back
+to the reading hosted in `Tt`, and `infra_84_joint_params` adjoins `z`. `hTA` is the
+hypothesis already on `infra_84_built`. One `SameGaloisType`, not the `T'` reading. -/
 theorem infra_84_joint_T {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    (_hpack : IsWorkingPackage W) {F : Infra84Frame W P} (B : Infra84Built F)
+    (_hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
+    {F : Infra84Frame W P} (B : Infra84Built F)
     (_hmarg : Infra84Marg B) {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (hu : #ι < F.ν)
     (_hiso : IsRelativelyIsolated (uIdx := F.M.bIdx) (cIdx := ι)
