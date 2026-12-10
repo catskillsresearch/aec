@@ -40,7 +40,21 @@ theorem infra_84_joint_params {K : AbstractElementaryClass.{u}} {S : SystemShape
         TupleOver K S W B.base.hμ B.AH)
       (Equiv.refl _) (Equiv.refl _)) :
     SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  classical
+  rcases hTU with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
+  intro i
+  cases i with
+  | inl s =>
+      cases s with
+      | inl a => exact hval (Sum.inr a)
+      | inr j => exact hval (Sum.inl j)
+  | inr k =>
+      have hpush := DFunLike.congr_fun (hcomm (z k).1) (z k).2
+      simp only [Infra84Built.jointT, Infra84Built.jointUH, SystemArrow.comp,
+        SystemArrow.mapOcc, Language.Embedding.comp_apply, Equiv.refl_symm, Equiv.refl_apply]
+        at hpush ⊢
+      exact Sigma.ext rfl (heq_of_eq hpush)
 
 /-- The same joint, read in `T'` through `U ≃ U'`. -/
 theorem infra_84_joint_params_prime {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -60,7 +74,21 @@ theorem infra_84_joint_params_prime {K : AbstractElementaryClass.{u}} {S : Syste
         TupleOver K S W B.base.hμ B.AH)
       (Equiv.refl _) (Equiv.refl _)) :
     SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) := by
-  sorry
+  classical
+  rcases hTU with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
+  intro i
+  cases i with
+  | inl s =>
+      cases s with
+      | inl a => exact hval (Sum.inr a)
+      | inr j => exact hval (Sum.inl j)
+  | inr k =>
+      have hpush := DFunLike.congr_fun (hcomm (z k).1) (z k).2
+      simp only [Infra84Built.jointT', Infra84Built.jointUH, SystemArrow.comp,
+        SystemArrow.mapOcc, Language.Embedding.comp_apply, Equiv.refl_symm, Equiv.refl_apply]
+        at hpush ⊢
+      exact Sigma.ext rfl (heq_of_eq hpush)
 
 end
 end AEC

@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-10T00:15:35Z\
-**`sorry` tokens in `AEC/`:** 45 · 31 open · 31 blocked · 0 idk · 1654 done + 103 provisional · 1819 nodes.
+**Updated:** 2026-12-10T00:17:12Z\
+**`sorry` tokens in `AEC/`:** 43 · 32 open · 29 blocked · 0 idk · 1655 done + 103 provisional · 1819 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_joint_Cprime` | open | done |
+| `infra_84_joint_T` | blocked | open |
+| `infra_84_joint_Tprime` | blocked | open |
+| `infra_84_joint_params` | open | done |
 
 ## Open now
 
@@ -48,7 +50,8 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
 | `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
 | `infra_84_built_embed` | infra | 8.4 strip embeddings | `AEC/Section8/infra_84_built_embed.lean` |  |
-| `infra_84_joint_params` | infra | 8.4 joint with parameters | `AEC/Section8/infra_84_joint_params.lean` |  |
+| `infra_84_joint_T` | infra | 8.4 joint type in T | `AEC/Section8/infra_84_joint_T.lean` |  |
+| `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `AEC/Section8/infra_84_joint_Tprime.lean` |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
 | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
@@ -536,6 +539,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -949,19 +965,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1580,13 +1583,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_joint_C` | infra | 8.4 mixed free lift in T |  |
 | done | `infra_84_joint_C_marg` | infra | 8.4 mixed marginal over C |  |
 | done | `infra_84_joint_Cprime` | infra | 8.4 mixed free lift in T' |  |
-| blocked | `infra_84_joint_T` | infra | 8.4 joint type in T | `infra_84_joint_params` |
-| blocked | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' | `infra_84_joint_params` |
+| open | `infra_84_joint_T` | infra | 8.4 joint type in T |  |
+| open | `infra_84_joint_Tprime` | infra | 8.4 joint type in T' |  |
 | done | `infra_84_joint_U` | infra | 8.4 free lift in the layout |  |
 | done | `infra_84_joint_U_ext` | infra | 8.4 layout extends the joint |  |
 | done | `infra_84_joint_U_marg` | infra | 8.4 free marginal over A_H' |  |
 | provisional | `infra_84_joint_diag` | infra | 8.4 joint diagrams | `infra_84_joint_T`, `infra_84_joint_Tprime` |
-| open | `infra_84_joint_params` | infra | 8.4 joint with parameters |  |
+| done | `infra_84_joint_params` | infra | 8.4 joint with parameters |  |
 | done | `infra_84_joint_restrict` | infra | 8.4 restrict the free lift |  |
 | done | `infra_84_joint_tests_single` | infra | 8.4 candidate placements and small host witnesses for a bounded layout reading |  |
 | done | `infra_84_layout_agree_presented` | infra | Lemma 8.4 (P.scheme): the layout object is charted onto E(I1 +lex I2) and through the chart the Lemma 7.2 extensions have the same placed comparison |  |
