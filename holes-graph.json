@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T21:20:41Z",
+ "updated": "2026-12-11T21:46:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 29,
  "doneCount": 1680,
@@ -49456,7 +49456,7 @@
    "file": "AEC/Section8/infra_84_questioned_small_test_general.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Transfer the bounded separating query into U and A_H' while preserving disagreement. A general one-leg shrinking reduction and a bound uniform in the objects and tuples are proved; neither supplies a uniformly small leg nor establishes arbitrary-B chart coverage.",
+   "detail": "The constructor now fixes the template across frames and certifies the strip action. Both legs have template-term readings, but the uniform separating test still needs one tester chart covering both legs.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49478,7 +49478,7 @@
    ],
    "declKind": "theorem",
    "column": 1,
-   "startStep": "Start from Infra84Built.supported_joint_chart. Choose second-leg representatives in its U-anchored chart so that every term admitted by the fixed designation on the support has a reading in U or this B.AH, retaining the question.",
+   "startStep": "Use the constructor's two layout maps to prove a single chart covers the questioned entries and gives every designated term on their support a reading in U or this B.AH, preserving both ambient diagrams.",
    "difficulty": {
     "score": 124,
     "tier": "T4",
