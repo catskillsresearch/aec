@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-11T12:19:01Z\
-**`sorry` tokens in `AEC/`:** 34 · 20 open · 31 blocked · 0 deferred · 0 idk · 1673 done + 101 provisional · 1825 nodes.
+**Updated:** 2026-12-11T12:34:44Z\
+**`sorry` tokens in `AEC/`:** 33 · 19 open · 30 blocked · 1 deferred · 0 idk · 1674 done + 101 provisional · 1825 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,10 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_11_6_arrows` | open | done |
+| `infra_11_6_rich` | blocked | deferred |
 
 ## Open now
 
@@ -33,7 +36,6 @@ _None._
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y. |  |
 | `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) | `AEC/Section11/infra_11_12_fh_scheme.lean` | Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data. |  |
 | `infra_11_5_glue_pointed` | infra | Lemma 11.5: last axis, glued system pointed | `AEC/Section11/infra_11_5_glue_pointed.lean` | Compare the copies of M₀ from the two layers through the glued maps and prove pointwise agreement. |  |
-| `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` | The induced system embedding and the reduction to Lemma 11.4 are done; prove `tiledEmb_preservesRelIndep` (move the finite dependence witness into the old tiles by a block-wise finite order embedding, using the point matroids). |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` | Build the tiled presentation at level μ and verify its point-set and relative-basis clauses. |  |
 | `infra_11_6_template` | infra | infra_11_6_template | `AEC/Section11/infra_11_6_template.lean` | Define the fixed initial order carrying M₀ and prove its literal embedding into each tiled presentation. |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
@@ -45,7 +47,9 @@ _None._
 
 ## Deferred (needs a reviewed first step)
 
-_None._
+| Node | Label | File | Why it is deferred |
+|---|---|---|---|
+| `infra_11_6_rich` | infra_11_6_rich | `AEC/Section11/infra_11_6_rich.lean` | No concrete start step has been reviewed yet. |
 
 ## Blocked (IDK)
 
@@ -2027,11 +2031,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_11_5_union_pieces` | infra | Lemma 11.5: compatible witnessing partitions along a chain |  |
 | done | `infra_11_5_union_system` | infra | Lemma 11.5: the componentwise union with union pieces |  |
 | done | `infra_11_5_union_upper` | infra | Lemma 11.5: the union maps by an arrow into a common upper bound |  |
-| open | `infra_11_6_arrows` | infra | infra_11_6_arrows |  |
-| provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_arrows`, `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich`, `infra_11_6_template` |
+| done | `infra_11_6_arrows` | infra | infra_11_6_arrows |  |
+| provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich`, `infra_11_6_template` |
 | open | `infra_11_6_presents` | infra | infra_11_6_presents |  |
 | blocked | `infra_11_6_rank` | infra | infra_11_6_rank | `corollary_10_10` |
-| blocked | `infra_11_6_rich` | infra | infra_11_6_rich | `infra_11_6_arrows` |
+| deferred | `infra_11_6_rich` | infra | infra_11_6_rich |  |
 | done | `infra_11_6_strips` | infra | infra_11_6_strips |  |
 | open | `infra_11_6_template` | infra | infra_11_6_template |  |
 | provisional | `infra_11_7_assemble` | infra | proposition_11_7 assemble | `infra_11_7_remaining`, `proposition_11_6` |
