@@ -6648,10 +6648,10 @@
   }
  },
  "infra_12_2_step": {
-  "score": 98,
+  "score": 108,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The supporting setup/construction/estimate/coherence/closure lemmas are only True placeholders. The induction needs a tagged boundary-comparison proof and in-target realization specialized to ih, without circular global dependencies.",
+  "reason": "The induction must turn unbounded proper-shape lifting levels into one uniform threshold, preserve occurrence-tagged boundary diagrams, and extend partial matches inside the target while commuting every face inclusion. The global 12.3/12.5/12.6 routes are circular.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

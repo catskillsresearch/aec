@@ -30,6 +30,15 @@ theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   /- Proof notes for a later attempt:
      * The boundary-diagram and inside-target extension arguments are separate
        substeps; the former needs occurrence-tagged lists from multiple faces.
+     * The induction hypothesis gives unbounded good levels for each proper
+       shape, while the conclusion requires one threshold above which the
+       entire lifting property holds. The proof must also refine to levels
+       uniform for the one-dimensional scheme and tiling bounds.
+     * `ExactBoundaryLiftingAt` requires more than a top equivalence: it must
+       preserve the pointed copies, the prescribed boundary maps, and every
+       inclusion square. Compatibility of repeated boundary occurrences is
+       part of the diagram argument, not an automatic consequence of facewise
+       extensions.
      * Do not use the global Lemmas 12.3, 12.5, and 12.6 as hard prerequisites
        here. Their assembly depends transitively on Theorem 12.2, so those
        edges make a cycle. The induction step needs versions specialized to

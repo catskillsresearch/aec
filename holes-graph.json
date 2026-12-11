@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:37:57Z",
+ "updated": "2026-12-11T11:38:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -14641,10 +14641,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 98,
+    "score": 108,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "The supporting setup/construction/estimate/coherence/closure lemmas are only True placeholders. The induction needs a tagged boundary-comparison proof and in-target realization specialized to ih, without circular global dependencies.",
+    "reason": "The induction must turn unbounded proper-shape lifting levels into one uniform threshold, preserve occurrence-tagged boundary diagrams, and extend partial matches inside the target while commuting every face inclusion. The global 12.3/12.5/12.6 routes are circular.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
