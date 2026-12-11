@@ -42,6 +42,10 @@ theorem infra_11_11_free_lift (K : AbstractElementaryClass.{u}) (S : SystemShape
        construction is the Claim 6.9 support-copy/majority argument for this
        arbitrary tied free lift, with its diagram and freshness transport made
        explicit.
+     * The generalized 6.9/6.10 helpers provide approximation sequences and
+       majority answers for a fixed tuple, but there is no packaged step that
+       turns the coordinatewise answers with `c` into a pointed geometric
+       comparison fixing `c` while preserving `JointlyFreshIndexed`.
   -/
   sorry
 

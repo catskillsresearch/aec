@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:38:47Z",
+ "updated": "2026-12-11T11:41:12Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -10997,10 +10997,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 102,
+    "score": 112,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "The available FreshUniqueness/type-bridge lemmas apply only after joint freshness is known. The rank contradiction still needs Claim 6.9's support-copy/majority construction to produce a common diagram match and transport each finite dependence witness.",
+    "reason": "The generalized 6.9/6.10 helpers give tuple approximations and coordinatewise majority answers, but the proof still needs one pointed geometric comparison fixing each dependence witness c while preserving joint freshness, then the rank contradiction.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
