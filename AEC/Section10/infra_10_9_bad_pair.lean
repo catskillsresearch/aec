@@ -32,6 +32,24 @@ theorem infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp N.copy = M.copy ∧
           #{x | InPointSet D N.M N.copy x} ≤ lam ∧
           lam < #{x | InPointSet D M.M M.copy x} := by
+  /- Proof notes for a later attempt:
+     * The paper first anchors tp(a/A) by a bounded named descriptor (Lemma 10.8);
+       the current proof has no such descriptor available until
+       `infra_10_8_prescription` is completed.
+     * The finite marked iterations require Theorem 9.3, and the coherent
+       identifications of their faces require Theorem 9.8. The formal
+       constructions are still blocked at `infra_9_3_succ` and
+       `infra_9_8_above`.
+     * The main construction must build a compatible system indexed by finite
+       subsets, show each vertex has only the root's P-points, and take its
+       directed colimit. Distinct axis marks force size μ while preservation
+       and reflection of P keep the point set bounded by λ.
+     * The comparison model of size μ with more than λ points comes from
+       iterating free realizations; pointed categoricity over the named M₀
+       diagram then contradicts the colimit's small point set.
+     * These are missing construction/coherence steps, not a counterexample
+       to Theorem 10.9 under its paper hypotheses.
+  -/
   sorry
 
 end

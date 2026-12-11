@@ -6037,13 +6037,13 @@
  },
  "infra_10_9_bad_pair": {
   "features": {
-   "hardDeclaredDeps": 0,
+   "hardDeclaredDeps": 3,
    "sorryAxInAxioms": true,
    "statementTokens": null,
-   "unfinishedBlockers": 0
+   "unfinishedBlockers": 3
   },
-  "reason": "Marked iterations, the directed colimit with few points, a model with more than \u03bb points, and the isomorphism over M\u2080.",
-  "score": 94,
+  "reason": "Requires the anchored descriptor from 10.8, marked finite iterations from 9.3, and coherent face extensions from 9.8; then build the finite-subset colimit with few P-points and compare it to a same-size model with more than λ points.",
+  "score": 104,
   "tier": "T5",
   "tierName": "major"
  },

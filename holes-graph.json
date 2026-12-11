@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-11T11:35:30Z",
+ "updated": "2026-12-11T11:37:16Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
  "counts": {
-  "open": 22,
-  "blocked": 32,
+  "open": 21,
+  "blocked": 33,
   "deferred": 1,
   "provisional": 101,
   "done": 1669,
@@ -20,8 +20,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 22,
-  "blocked": 32,
+  "open": 21,
+  "blocked": 33,
   "deferred": 1,
   "provisional": 70,
   "done": 1500,
@@ -49,12 +49,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_questioned_small_test_general",
-   "from": "done",
-   "to": "open"
-  },
-  {
-   "id": "infra_84_small_witness_general",
+   "id": "infra_10_9_bad_pair",
    "from": "open",
    "to": "blocked"
   }
@@ -65,14 +60,14 @@
    "T2": 0,
    "T3": 0,
    "T4": 10,
-   "T5": 2
+   "T5": 1
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
    "T4": 12,
-   "T5": 3
+   "T5": 4
   },
   "deferred": {
    "T1": 0,
@@ -7830,7 +7825,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8160,7 +8155,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 3,
+   "column": 7,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8624,7 +8619,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 2,
+   "column": 6,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8707,7 +8702,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 1,
+   "column": 5,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -9405,7 +9400,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 6,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9556,9 +9551,9 @@
    "label": "10.9 colimit versus many points",
    "section": 10,
    "file": "AEC/Section10/infra_10_9_bad_pair.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "A proper pair of size λ yields two pointed models of equal larger size with different point-set cardinals.",
+   "detail": "TRANSITIVE-BLOCKED on infra_10_8_prescription, infra_9_3_remaining, infra_9_8_remaining. A proper pair of size λ yields two pointed models of equal larger size with different point-set cardinals.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -9567,9 +9562,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_10_8_prescription",
+    "infra_9_3_remaining",
+    "infra_9_8_remaining"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_10_8_prescription",
+    "infra_9_3_remaining",
+    "infra_9_8_remaining"
+   ],
    "axioms": [
     "propext",
     "sorryAx",
@@ -9577,16 +9580,16 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 7,
    "difficulty": {
     "features": {
-     "hardDeclaredDeps": 0,
+     "hardDeclaredDeps": 3,
      "sorryAxInAxioms": true,
      "statementTokens": null,
-     "unfinishedBlockers": 0
+     "unfinishedBlockers": 3
     },
-    "reason": "Marked iterations, the directed colimit with few points, a model with more than λ points, and the isomorphism over M₀.",
-    "score": 94,
+    "reason": "Requires the anchored descriptor from 10.8, marked finite iterations from 9.3, and coherent face extensions from 9.8; then build the finite-subset colimit with few P-points and compare it to a same-size model with more than λ points.",
+    "score": 104,
     "tier": "T5",
     "tierName": "major"
    },
@@ -10354,7 +10357,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4,
+   "column": 8,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves."
   },
   {
@@ -10444,7 +10447,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 6
+   "column": 10
   },
   {
    "id": "infra_11_10_tree",
@@ -10488,7 +10491,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 10
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10522,7 +10525,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5
+   "column": 9
   },
   {
    "id": "infra_11_10_zero",
@@ -10570,7 +10573,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 6
+   "column": 10
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10602,7 +10605,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 4
+   "column": 8
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -10644,7 +10647,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 5,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11011,7 +11014,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 7,
+   "column": 11,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11197,7 +11200,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 7,
+   "column": 11,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11625,7 +11628,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 12
   },
   {
    "id": "infra_11_12_chosen",
@@ -11672,7 +11675,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 13
   },
   {
    "id": "infra_11_12_closure",
@@ -11881,7 +11884,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 12,
    "startStep": "Rewrite the goal as G_L-freeness of tp(a_n/U) and list the exact product and domination hypotheses needed."
   },
   {
@@ -11914,7 +11917,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 12,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X."
   },
   {
@@ -11943,7 +11946,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 12,
    "startStep": "Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y."
   },
   {
@@ -11974,7 +11977,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 12,
    "startStep": "Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data."
   },
   {
@@ -12069,7 +12072,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 13
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12154,7 +12157,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 13
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12484,7 +12487,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 7
+   "column": 11
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -12560,7 +12563,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 8
+   "column": 12
   },
   {
    "id": "infra_11_13_embed",
@@ -12606,7 +12609,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 9
+   "column": 13
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13102,7 +13105,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 14
   },
   {
    "id": "infra_11_5_glue_pointed",
@@ -13132,7 +13135,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 13,
    "startStep": "Compare the copies of M₀ from the two layers through the glued maps and prove pointwise agreement."
   },
   {
@@ -13443,7 +13446,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 4,
+   "column": 8,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13527,7 +13530,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 5,
+   "column": 9,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13559,7 +13562,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 5,
+   "column": 9,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13591,7 +13594,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 5,
+   "column": 9,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13646,7 +13649,7 @@
     "theorem_2_6"
    ],
    "idk": false,
-   "column": 5,
+   "column": 9,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13872,7 +13875,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14295,7 +14298,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 14
   },
   {
    "id": "infra_11_9_setup",
@@ -14655,7 +14658,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10,
+   "column": 14,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14696,7 +14699,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10,
+   "column": 14,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15189,7 +15192,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10,
+   "column": 14,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15312,7 +15315,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 15,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16471,7 +16474,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 15
   },
   {
    "id": "infra_14_4_assemble",
@@ -16822,7 +16825,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11
+   "column": 15
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17096,7 +17099,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 16
   },
   {
    "id": "infra_14_5_remaining",
@@ -49548,7 +49551,7 @@
    "file": "AEC/Section8/infra_84_small_witness_general.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_84_questioned_small_test_general. Disagreement on the questioned test yields a joint test of size at most g(max(σ, ℵ₀)) from U and from A_H' inside C.",
+   "detail": "Disagreement on the questioned test yields a joint test of size at most g(max(σ, ℵ₀)) from U and from A_H' inside C.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -65591,6 +65594,21 @@
    "kind": "hard"
   },
   {
+   "from": "infra_10_8_prescription",
+   "to": "infra_10_9_bad_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_3_remaining",
+   "to": "infra_10_9_bad_pair",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_9_8_remaining",
+   "to": "infra_10_9_bad_pair",
+   "kind": "hard"
+  },
+  {
    "from": "infra_10_9_iso_preserves_points",
    "to": "infra_10_9_remaining",
    "kind": "hard"
@@ -70566,8 +70584,7 @@
  ],
  "frontier": [
   "infra_10_7_prime_hull",
-  "infra_10_7_st_chain",
   "infra_84_questioned_small_test_general"
  ],
- "columnCount": 12
+ "columnCount": 16
 }
