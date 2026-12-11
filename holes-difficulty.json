@@ -7846,5 +7846,17 @@
   "score": 25,
   "tier": "T2",
   "tierName": "medium"
+ },
+ "infra_11_6_arrows": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Induced embedding and Lemma 11.4 reduction are done; the remaining tip is relative-independence preservation: a finite-support argument over the order presentation with block-wise finite order embeddings and two matroid comaps. Initial score 80.",
+  "score": 80,
+  "tier": "T4",
+  "tierName": "hard"
  }
 }

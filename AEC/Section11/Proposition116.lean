@@ -27,7 +27,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u},
       (∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →
@@ -37,7 +37,7 @@ theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   obtain ⟨T⟩ := infra_11_6_template K D hD
   obtain ⟨a, ha⟩ := infra_11_6_presents K D hD hL T
   obtain ⟨b, hb⟩ := infra_11_6_rank K D hD hL T
-  obtain ⟨c, hc⟩ := infra_11_6_arrows K D hD hL T
+  obtain ⟨c, hc⟩ := infra_11_6_arrows K D hD hls0 hL T
   obtain ⟨e, he⟩ := infra_11_6_rich K D hD hL T
   refine ⟨T, a ⊔ b ⊔ c ⊔ e, fun μ hμ h0 => ?_, fun μ ν hμ h0 hν h1 => ?_⟩
   · simp only [sup_le_iff] at hμ
@@ -67,14 +67,14 @@ for a fixed pointed template `T` (Theorem 2.6 with `M₀` in the initial order) 
 `Prop116Strips` (4). No categoricity of `G_L` is assumed. The former statement (a pointed uniform
 system exists) is the first clause applied to any tiled datum. -/
 theorem proposition_11_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u},
       (∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →
         Prop116Presents T n L μ ∧ Prop116Rank T n L μ ∧ Prop116Rich T n L μ ∧
           Prop116Strips μ) ∧
       ∀ μ ν, μ0 ≤ μ → ℵ₀ ≤ μ → μ0 ≤ ν → ℵ₀ ≤ ν → Prop116Arrows T n L μ ν :=
-  infra_11_6_assemble K D hD hL
+  infra_11_6_assemble K D hD hls0 hL
 
 end
 end AEC

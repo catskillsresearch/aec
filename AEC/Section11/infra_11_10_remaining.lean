@@ -55,7 +55,7 @@ theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   classical
   obtain ⟨Pd⟩ := hpack.presentations.exists_data
   obtain ⟨T1, hT1, hsep⟩ := infra_11_10_separating K W hpack D hD hL hT5 Gb
-  obtain ⟨μ0, hμ0⟩ := infra_11_10_tbc_rich K D hD hL
+  obtain ⟨μ0, hμ0⟩ := infra_11_10_tbc_rich K D hD hls0 hL
   have hT2 := hT1.tail (max (max (Order.succ ℵ₀) (Order.succ #(Σ v, Pd.fs.Lab v))) μ0)
   refine ⟨_, (infra_11_10_strong_part hT2).trans hT2, ?_⟩
   rintro μ ⟨⟨hμT1, hμlo'⟩, hSL⟩ hcat hext hamal0
