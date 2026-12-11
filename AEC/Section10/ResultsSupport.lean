@@ -196,21 +196,24 @@ theorem infra_10_10_closure : True := trivial
 a sufficiently closed single-model level λ₀"; aec.tex 3992: "We may require at the outset strict
 closure under all the fixed bounds used below for finite tuples and their bounded tests"; aec.tex
 4078: "We may and do choose λ₀ closed enough that the comparisons and local-character bounds used
-here fit below it"). `λ₀ > ℵ₀` lies in the closure tail of the fixed single-model data
-(`singleModelData_of_categorical K`: stable diagram, order presentation, placed testing bound):
-it is a closure point of those bounds, closed under the profile recursion at every smaller test
-size (`infra_73_tailSet`), and a limit of levels. -/
+here fit below it"). `λ₀ > ℵ₀` lies in the closure tail of the fixed single-model data inside its
+eligible levels, so it is eligible, closed under the profile recursion at every smaller test size
+(`infra_73_tailSet`), and a limit of eligible levels. -/
 def LamClosedLevel (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (lam0 : Cardinal.{u}) : Prop :=
-  ℵ₀ < lam0 ∧ lam0 ∈ General.closureTail (singleModelData_of_categorical K) Set.univ
+  ℵ₀ < lam0 ∧
+    lam0 ∈ General.closureTail (singleModelData_of_categorical K)
+      (singleModelData_of_categorical K).eligible
 
 /-- Sufficiently closed single-model levels are unbounded (`general_closedTail_under`). -/
 theorem exists_lamClosedLevel (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (κ : Cardinal.{u}) : ∃ lam0, κ ≤ lam0 ∧ LamClosedLevel K lam0 := by
-  have hsup : CountablySupClosed (Set.univ : Set Cardinal.{u}) := ⟨fun _ _ _ => trivial⟩
-  obtain ⟨μ, hκ, hcl, h0, -⟩ := general_closedTail_under (singleModelData_of_categorical K)
-    Set.univ (fun κ => ⟨κ, le_rfl, trivial⟩) hsup id κ
-  exact ⟨μ, hκ, h0, hcl⟩
+  let P := singleModelData_of_categorical K
+  obtain ⟨hκ, hclosed, -⟩ := infra_78_closedTower_sup_mem P κ
+  change ∃ lam0, κ ≤ lam0 ∧ ℵ₀ < lam0 ∧
+    lam0 ∈ General.closureTail P P.eligible
+  refine ⟨_, hκ, P.aleph0_lt hclosed.1, ?_⟩
+  exact ⟨hclosed.1, hclosed.2.1, hclosed.2.2⟩
 
 /-- A sufficiently closed single-model level is a closed level of the single-model data. -/
 theorem LamClosedLevel.closedLevel {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
@@ -224,7 +227,7 @@ theorem LamClosedLevel.closedLevel {K : AbstractElementaryClass.{u}} [Categorica
 theorem LamClosedLevel.mem_eligible {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     {lam0 : Cardinal.{u}} (h : LamClosedLevel K lam0) :
     lam0 ∈ (singleModelData_of_categorical K).eligible :=
-  Tail.mem (infra_73_tail (singleModelData_of_categorical K) ℵ₀ le_rfl) (h.2.2.1 ℵ₀ le_rfl h.1)
+  h.2.1
 
 /-- `K` is categorical at a sufficiently closed single-model level. -/
 theorem LamClosedLevel.categorical {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:42:53Z",
+ "updated": "2026-12-11T11:57:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -53,7 +53,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 10,
+   "T4": 11,
    "T5": 1
   },
   "blocked": {
@@ -8532,7 +8532,7 @@
    "file": "AEC/Section10/infra_10_7_prime_hull.lean",
    "status": "open",
    "blocker": null,
-   "detail": "aec.tex 4082 (Proposition 10.7) \"One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N...\"; uses Theorem 7.13(3) primeness, aec.tex 3071: the all-dominated object over A + ys embeds into N over these data; its points lie in cl(P(A) ∪ ys).",
+   "detail": "The Theorem 7.9 all-dominated witness and same-level primeness embedding are constructed. The remaining claim that every point of the embedded witness lies in cl(P(A) ∪ ys) is not in the cited Proposition 10.7 proof, and no bridge from relative isolation to point closure has been found. The Lean proof notes record the likely product-type restatement and required bridge to the single-model Galois-type API.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -8552,7 +8552,19 @@
     "Quot.sound"
    ],
    "column": 1,
-   "startStep": "Locate the all-dominated hull constructor and derive the requested embedding over A plus ys from Theorem 7.13(3)."
+   "startStep": "Resolve the unsupported closure clause: prove relative isolation implies the required finite point-closure, or restate the helper with a product-type exclusion and bridge MinimalData realizations to single-model Galois types.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "The witness and primeness embedding compile; the remaining closure clause is not in the cited paper proof and needs a bridge from relative isolation to point closure (or the documented product-type restatement). No previous score entry existed, so 60 is the initial rating, ten above the neighboring 50-point Section 10.7 helper tips.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_10_7_remaining",

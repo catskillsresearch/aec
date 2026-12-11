@@ -1571,6 +1571,18 @@
   "tier": "T3",
   "tierName": "medium"
  },
+ "infra_10_7_prime_hull": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "The witness and primeness embedding compile; the remaining closure clause is not in the cited paper proof and needs a bridge from relative isolation to point closure (or the documented product-type restatement). No previous score entry existed, so 60 is the initial rating, ten above the neighboring 50-point Section 10.7 helper tips.",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
  "infra_10_8_assemble": {
   "features": {
    "hardDeclaredDeps": 0,
