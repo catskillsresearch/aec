@@ -85,6 +85,7 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (source : Infra84TailData W P DD) (hsub : Infra84Subobject W)
     (hstrip : Infra84Strip) (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) :
     ∃ D : Lemma83Data W P, ∃ T, ∃ _hT : Tail W.eligible T, T ⊆ D.T ∧
+      EligibleSubclass W.eligible T ∧ T ⊆ source.source.data.T ∧
       (∀ μ, μ ∈ T → ∀ hμ : μ ∈ W.eligible, General.AmalgamationAt W hμ) ∧
       ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
         ∃ B : Infra84Built F, Infra84Marg B := by
@@ -120,7 +121,9 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   have hTeligible : EligibleSubclass W.eligible TT.T :=
     EligibleSubclass.trans TT.subclass hTpullW
   have hTail : Tail W.eligible TT.T := ⟨hTeligible.1, hTeligible.2.1⟩
-  refine ⟨D, TT.T, hTail, ?_, ?_, ?_⟩
+  refine ⟨D, TT.T, hTail, ?_, hTeligible, ?_, ?_, ?_⟩
+  · intro μ hμ
+    exact hR67.1 (TT.subclass.1 hμ).1
   · intro μ hμ
     exact hR67.1 (TT.subclass.1 hμ).1
   · intro μ hμ hμW

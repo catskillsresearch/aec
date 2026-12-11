@@ -42,14 +42,24 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     Lemma84Conclusion W P := by
   obtain ⟨tail⟩ :=
     infra_84_tail W _hpack _harr _hfix _hiso _hTA _hord _hElig
-  let D := tail.toLemma83Data _hpack _harr _hiso
+  obtain ⟨layout⟩ :=
+    infra_84_layout_type_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
+      tail hsub hstrip hembed h67
   have hready := tail.ready
-  obtain ⟨TT, hsubTT⟩ := hready.hembed
+  obtain ⟨TT, _⟩ := hready.hembed
+  let common := layout.T ∩ TT.T
+  have hcommonEligible : EligibleSubclass W.eligible common :=
+    EligibleSubclass.inter layout.eligible TT.subclass
+  have hcommonTail : Tail W.eligible common :=
+    ⟨hcommonEligible.1, hcommonEligible.2.1⟩
+  have hcommonSource : common ⊆ tail.source.data.T := fun _ hμ =>
+    layout.source_subset hμ.1
+  have hreadyCommon := hready.restrict hcommonSource
   let k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} := fun _ σ => TT.g (max σ ℵ₀)
-  refine ⟨D.T, D.hT, k, ?_⟩
+  refine ⟨common, hcommonTail, k, ?_⟩
   intro ν hν σ hσ
   have hlt : TT.g (max σ ℵ₀) < ν := by
-    have hνTT : ν ∈ TT.T := hsubTT hν
+    have hνTT : ν ∈ TT.T := hν.2
     have hν0 : ℵ₀ < ν := (TT.mem hνTT).2.1
     exact (TT.mem hνTT).2.2 (max σ ℵ₀) (le_max_right _ _) (max_lt hσ hν0)
   refine ⟨hlt, ?_⟩
@@ -58,7 +68,7 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     ιU ιC ZU ZC hbig
   by_contra hdis
   let F : Infra84Frame W P := {
-    ν := ν, μ := μ, hν := Tail.mem D.hT hν, hμ := Tail.mem D.hT hμ, hνμ := hνμ
+    ν := ν, μ := μ, hν := Tail.mem hcommonTail hν, hμ := Tail.mem hcommonTail hμ, hνμ := hνμ
     M := M, M' := M', hM := hM, hM' := hM'
     iso := iso, isoX := isoX, isoY := isoY
     C := C, Tt := Tt, Tt' := Tt'
@@ -67,11 +77,12 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     hfix := hfix, hsq := hsq, hsq' := hsq'
     hb := hb, hb' := hb', htypes := htypes
     questU := ιU, questC := ιC, ZU := ZU, ZC := ZC, hquest := hbig
-    T := D.T, hνT := hν, hμT := hμ, ready := hready
+    T := common, hνT := hν, hμT := hμ, ready := hreadyCommon
   }
   obtain ⟨ιU', ιC', ZU', ZC', _AH, _jAH, -, hle, -, hdis'⟩ :=
     infra_84_small_witness_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
-      hsub hstrip hembed h67 hbound tail TT F (hsubTT hν) σ hσ v v' hα hdis
+      hsub hstrip hembed h67 hbound tail layout TT F hν.1 hμ.1
+      (layout.source_subset hν.1) (layout.source_subset hμ.1) hν.2 σ hσ v v' hα hdis
   have hclose : #ιU' + #ιC' ≤ k ν σ ∧ #ιU' + #ιC' < ν :=
     ⟨hle, infra_84_thin_scheme_general hle hlt⟩
   exact hdis' (hAgree ZU' ZC' hclose.1)

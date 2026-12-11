@@ -23,6 +23,23 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
+/-- A layout tail together with the built-layout comparison available at every frame on it. -/
+structure Infra84LayoutTail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {DD : DistinguishedData W} (source : Infra84TailData W P DD) where
+  T : Set Cardinal.{u}
+  hT : Tail W.eligible T
+  eligible : EligibleSubclass W.eligible T
+  source_subset : T ⊆ source.source.data.T
+  built : ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
+    ∃ B : Infra84Built F,
+      ∀ {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)), #ι < F.ν →
+      ∀ {β : Type u} (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)), #β < F.ν →
+        SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
+        SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
+        W.DiagramEq (X := F.Tt) (Y := B.UH) (B.jointT u z).val (B.jointUH u z).val ∧
+        W.DiagramEq (X := F.Tt') (Y := B.UH) (B.jointT' u z).val (B.jointUH u z).val
+
 /-- English (aec.tex 3411–3413): the joint bounded diagrams of `U` and `A_{H'}` inside `T` are
 the diagrams of layout (8) inside `U_{H'}`, and the same holds in `T'` through `U ≃ U'`. The
 joint is one concatenated list, so an overlap of the two parts is part of the comparison.
@@ -40,18 +57,10 @@ theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : Syst
     (source : Infra84TailData W P DD)
     (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) :
-    ∃ T, ∃ _hT : Tail W.eligible T,
-      ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
-        ∃ B : Infra84Built F,
-          ∀ {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)), #ι < F.ν →
-          ∀ {β : Type u} (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)), #β < F.ν →
-            SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
-            SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
-            W.DiagramEq (X := F.Tt) (Y := B.UH) (B.jointT u z).val (B.jointUH u z).val ∧
-            W.DiagramEq (X := F.Tt') (Y := B.UH) (B.jointT' u z).val (B.jointUH u z).val := by
-  obtain ⟨_D, T, hT, -, -, hF⟩ :=
+    Nonempty (Infra84LayoutTail W P source) := by
+  obtain ⟨D, T, hT, hTD, hEligible, hSourceSubset, -, hF⟩ :=
     infra_84_built W P hpack harr hfix hiso hTA hord hElig source hsub hstrip hembed h67
-  refine ⟨T, hT, ?_⟩
+  refine ⟨⟨T, hT, hEligible, hSourceSubset, ?_⟩⟩
   intro F hν hμ
   obtain ⟨B, hmarg⟩ := hF F hν hμ
   refine ⟨B, ?_⟩

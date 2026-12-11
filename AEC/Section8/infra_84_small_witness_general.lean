@@ -32,7 +32,8 @@ first-part parameters lie in the original U. This is the required small witness.
 The witness is one joint test from `U` and `C` of size at most `g(max(σ, ℵ₀))`, the
 Proposition 6.3 bound of `TT`, on which `v` and `v'` disagree. The `C`-part factors
 through `A_{H'} → C`. Tests in `U'` are read by the specified map. This is not
-`Lemma84Conclusion`. -/
+`Lemma84Conclusion`. The frame's levels are also required to lie in the retained
+Lemma 8.3 source tail, so its presentations are available at these exact levels. -/
 theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
@@ -40,8 +41,12 @@ theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : Sy
     (_hord : IsOrdinaryScheme W) (_hElig : EligibleSubclass W.eligible W.eligible)
     (_hsub : Infra84Subobject W) (_hstrip : Infra84Strip)
     (_hembed : Infra84Embed W) (_h67 : Infra84Cor67 W) (_hbound : Infra84Bound W)
-    (_source : Infra84TailData W P DD)
+    (source : Infra84TailData W P DD)
+    (layout : Infra84LayoutTail W P source)
     (TT : Infra72TestingTail W W.eligible) (F : Infra84Frame W P)
+    (hνlayout : F.ν ∈ layout.T) (hμlayout : F.μ ∈ layout.T)
+    (hνsource : F.ν ∈ source.source.data.T)
+    (hμsource : F.μ ∈ source.source.data.T)
     (hνT : F.ν ∈ TT.T) (σ : Cardinal.{u}) (hσ : σ < F.ν)
     {α : Type u} (v : α → Occurrence K S (W.asSystem F.hμ F.Tt))
     (v' : α → Occurrence K S (W.asSystem F.hμ F.Tt')) (hα : #α ≤ σ)
@@ -57,6 +62,7 @@ theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : Sy
       (∃ z : ιC' → Occurrence K S (W.asSystem F.M.hμ AH), ∀ i, ZC' i = jAH.mapOcc (z i)) ∧
       ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
         (F.candT v ZU' ZC') (F.candT' v' ZU' ZC') := by
+  obtain ⟨B, hcomparison⟩ := layout.built F hνlayout hμlayout
   sorry
 
 end

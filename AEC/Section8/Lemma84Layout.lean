@@ -50,6 +50,26 @@ structure Infra84Ready {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       General.IsTiedFreeMixed f p qB eB → General.IsTiedFreeMixed f p qB' eB' →
       SameGaloisType qB qB' eB.symm eB'.symm
 
+/-- Restrict the readiness clauses to a smaller eligible class. This lets a caller combine
+the layout-construction tail with an independently chosen testing tail without losing the
+frame-specific uniqueness and embedding hypotheses. -/
+theorem Infra84Ready.restrict {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {T5 T T' : Set Cardinal.{u}}
+    (ready : Infra84Ready W T5 T) (hT' : T' ⊆ T) :
+    Infra84Ready W T5 T' where
+  same := fun μ hμ σ hσ hσμ => ready.same μ (hT' hμ) σ hσ hσμ
+  mixed := fun ν μ hν hμ hνμ σ hσ =>
+    ready.mixed ν μ (hT' hν) (hT' hμ) hνμ σ hσ
+  hembed := by
+    obtain ⟨TT, hTT⟩ := ready.hembed
+    exact ⟨TT, fun μ hμ => hTT (hT' hμ)⟩
+  h67 := fun hνT hμT hν hμ hνμ A B N f i hf hi =>
+    ready.h67 (hT' hνT) (hT' hμT) hν hμ hνμ A B N f i hf hi
+  unique := fun ν μ hνT hμT hν hμ hνμ A B f hf p qB qB' eB eB' hp hidx
+    hq hq' hTF hTF' =>
+    ready.unique ν μ (hT' hνT) (hT' hμT) hν hμ hνμ f hf p qB qB' eB eB'
+      hp hidx hq hq' hTF hTF'
+
 /-- The data of one Lemma 8.4 comparison, before the layout is built.
 
 Levels `ν < μ`. `M.X` and `M.Y` are `A` and `U` at level `ν`; `C`, `Tt`, `Tt'` are at
