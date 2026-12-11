@@ -61,10 +61,9 @@ theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : Sy
   obtain ⟨T, hT, hTsub, k, hk⟩ := infra_84_questioned_small_test_general W layout
   refine ⟨T, hT, hTsub, k, fun ν hν σ hσ => ⟨(hk ν hν σ hσ).1, ?_⟩⟩
   intro F hFν hFμ α v v' hα hdis
-  obtain ⟨B, zC, hzC, ⟨loc⟩⟩ :=
-    infra_84_questioned_local_realizations_general W hpack layout F
-      (hFν ▸ hTsub hν) (hTsub hFμ) (σ := σ) (hFν ▸ hσ) v v' hα
-  obtain ⟨test⟩ := (hk ν hν σ hσ).2 F hFν hFμ v v' hα B zC hzC loc hdis
+  obtain ⟨B, hB⟩ := layout.built F (hFν ▸ hTsub hν) (hTsub hFμ)
+  obtain ⟨test⟩ := (hk ν hν σ hσ).2 F hFν hFμ v v' hα B
+    (fun u hu _ z hz => hB u hu z hz) hdis
   obtain ⟨ιU', ιC', ZU', ZC', hle, hfac, hdis'⟩ :=
     infra_84_questioned_bounded_separation_general test
   exact ⟨B, ιU', ιC', ZU', ZC', hle, hfac, hdis'⟩

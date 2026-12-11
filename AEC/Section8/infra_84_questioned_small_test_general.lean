@@ -22,9 +22,12 @@ open FirstOrder Cardinal
 /-- First extract one bounded test in the two layout segments (aec.tex 3414–3416). The bound is
 the paper's `k(σ)`: it is chosen on a tail before the frame, the built layout `B`, and the
 candidates, so it does not depend on `H`, `H'`, `V` or the objects, and `ν` is closed under it
-("Close ν under the testing and placement costs for this fixed layout"). If the candidates
-disagree on the questioned test, they disagree on a test with first part in `U` and second part
-in the built `A_{H'}` (read in `C` through `B.jAH`), of size at most `k ν σ`. -/
+("Close ν under the testing and placement costs for this fixed layout"). The layout `B` is the one
+of the paper's proof: it satisfies the comparison clauses `Infra84Built.Compares` (aec.tex
+3411–3413, "Lemma 7.2 determines its joint type"), which is what relates the diagrams in `T`, `T'`
+to the layout. If the candidates disagree on the questioned test, whose `C`-part is covered by the
+layout (`B.hcover`), they disagree on a test with first part in `U` and second part in the built
+`A_{H'}` (read in `C` through `B.jAH`), of size at most `k ν σ`. -/
 theorem infra_84_questioned_small_test_general
     {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S)
@@ -36,14 +39,20 @@ theorem infra_84_questioned_small_test_general
           ∀ (F : Infra84Frame W P), F.ν = ν → F.μ ∈ T →
             ∀ {α : Type u} (v : α → Occurrence K S (W.asSystem F.hμ F.Tt))
               (v' : α → Occurrence K S (W.asSystem F.hμ F.Tt')), #α ≤ σ →
-              ∀ (B : Infra84Built F)
-                (zC : F.questC → Occurrence K S (W.asSystem B.base.hμ B.AH)),
-                (∀ i, F.ZC i = B.jAH.mapOcc (zC i)) →
-                Infra84QuestionedLocalRealizations F B zC v v' →
+              ∀ (B : Infra84Built F), B.Compares →
                 ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
                   (F.candT v F.ZU F.ZC) (F.candT' v' F.ZU F.ZC) →
                 Nonempty (Infra84QuestionedSmallTest (k ν σ) F B v v') := by
   /- Proof notes for a later attempt:
+     * FULL PLAN: see `PLAN-infra_84_questioned_small_test.md` in the repository root (architecture,
+       exact missing pieces G1-G6, files to generalize, order of work).
+     * Statement correction (Dec 11, late): the theorem now takes the comparison clauses
+       `B.Compares` (what `Infra84LayoutTail.built` gives for the layout `B`); for an arbitrary built
+       `B` the claim cannot hold, since nothing else relates `B` to `Tt`, `Tt'`. The local
+       realizations are no longer hypotheses: they are constructed in the proof, for the test list
+       actually used (Lemma 6.4 / saturation), and the questioned `C`-part is covered by `B.hcover`
+       (`infra_84_questioned_C_factor_general`). `infra_84_small_witness_general` supplies `B` and
+       `B.Compares` from `layout.built`.
      * PROGRESS (Dec 11): the designated-part tester of step (2) below is now proved.
        - `exists_designatedTester` (`AEC/Section4/DesignatedTesting.lean`, order presentations),
          `NatRel.exists_designatedTester` (`AEC/Section7/GeneralDesignatedTesting.lean`, any natural
