@@ -46,6 +46,21 @@ theorem infra_10_7_prime_hull (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       (∀ x, k (b x) = a x) ∧ (∀ z ∈ ys, ∃ w, k w = z) ∧
       ∀ w, InPointSet D N (a.comp fa) (k w) → InClosure (pointIndep D N (a.comp fa))
         ({z | z ∈ Set.range a ∧ InPointSet D N (a.comp fa) z} ∪ {z | z ∈ ys}) (k w) := by
+  /- Proof notes for a later attempt:
+     * The same-level primeness clause in Theorem 7.9 embeds an already
+       constructed all-dominated witness into `N`; it does not construct that
+       witness.
+     * The existing all-dominated existence theorem supplies witnesses on a
+       sufficiently closed tail `T`. The current API has no lemma showing that
+       the distinguished level `D.lam0`, from `D.LamClosed`, belongs to this
+       particular `T`.
+     * Applying the tail theorem at a larger level gives the wrong cardinal for
+       `M'`; shrinking the resulting model has not been shown to preserve the
+       required prime embedding into this same-level ambient.
+     * A viable route needs either an all-dominated existence result directly
+       at `lam0` from `ProductAxioms`, or a verified implication
+       `D.LamClosed → D.lam0 ∈ T` for the Theorem 7.9 tail.
+  -/
   sorry
 
 end
