@@ -6,6 +6,7 @@ public import AEC.Section8.infra_84_local_real_general
 public import AEC.Section8.infra_84_placed_general
 public import AEC.Section8.infra_84_layout_bound_general
 public import AEC.Section7.infra_72_testing_tail
+public import AEC.Section8.infra_84_questioned_C_factor_general
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -36,7 +37,7 @@ through `A_{H'} → C`. Tests in `U'` are read by the specified map. This is not
 Lemma 8.3 source tail, so its presentations are available at these exact levels. -/
 theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (_hTA : P.TiedAlongGeneral)
     (_hord : IsOrdinaryScheme W) (_hElig : EligibleSubclass W.eligible W.eligible)
     (_hsub : Infra84Subobject W) (_hstrip : Infra84Strip)
@@ -62,7 +63,9 @@ theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : Sy
       (∃ z : ιC' → Occurrence K S (W.asSystem F.M.hμ AH), ∀ i, ZC' i = jAH.mapOcc (z i)) ∧
       ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
         (F.candT v ZU' ZC') (F.candT' v' ZU' ZC') := by
-  obtain ⟨B, hcomparison⟩ := layout.built F hνlayout hμlayout
+  obtain ⟨B, zC, hzC, ⟨localRealizations⟩⟩ :=
+    infra_84_questioned_local_realizations_general W hpack layout F hνlayout hμlayout
+      hσ v v' hα
   sorry
 
 end
