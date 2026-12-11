@@ -7950,8 +7950,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Extract the witnessing chain and a stage where a_n and d have the product over X.",
-  "score": 100,
+  "reason": "Extract the witnessing chain and a stage where a_n and d have the product over X. Attempted: all ingredients exist separately (7.13 scheme, 6.13 local character, 6.12 base change, witnessing chains) but they are not assembled for a given object U with the FreshSequenceSetting; no single step found. Hardness incremented by 10.",
+  "score": 110,
   "tier": "T5",
   "tierName": "major theorem"
  },
