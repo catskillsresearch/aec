@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-11T11:34:04Z",
+ "updated": "2026-12-11T11:35:30Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
  "counts": {
   "open": 22,
-  "blocked": 31,
+  "blocked": 32,
   "deferred": 1,
   "provisional": 101,
   "done": 1669,
@@ -21,7 +21,7 @@
  },
  "subgoalCounts": {
   "open": 22,
-  "blocked": 31,
+  "blocked": 32,
   "deferred": 1,
   "provisional": 70,
   "done": 1500,
@@ -47,13 +47,24 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_84_questioned_small_test_general",
+   "from": "done",
+   "to": "open"
+  },
+  {
+   "id": "infra_84_small_witness_general",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 9,
+   "T4": 10,
    "T5": 2
   },
   "blocked": {
@@ -2025,7 +2036,7 @@
    "idk": false,
    "startStep": "Recast the claim for marked CubeScheme faces (or add a precise joint-coherence hypothesis), rule out the nonformal-overlap counterexample, then prove preservation for BoundaryElt-indexed tuples.",
    "kind": "fid",
-   "column": 2,
+   "column": 3,
    "difficulty": {
     "score": 92,
     "tier": "T4",
@@ -49254,6 +49265,49 @@
    "column": 1
   },
   {
+   "id": "infra_84_questioned_small_test_general",
+   "label": "8.4 questioned small-test transfer",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_questioned_small_test_general.lean",
+   "status": "open",
+   "blocker": null,
+   "detail": "Transfer the bounded separating query from the layout host into U and A_H' while preserving its disagreement; the current assumptions do not establish the needed generator or retraction provenance.",
+   "path": "main",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 questioned small-test transfer",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "sorryCount": 1,
+   "holes": [
+    "sorry"
+   ],
+   "deps": [],
+   "blockers": [],
+   "idk": false,
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "declKind": "theorem",
+   "column": 1,
+   "startStep": "Find a representation or retraction that carries the bounded separating query into the two designated components.",
+   "difficulty": {
+    "score": 104,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   }
+  },
+  {
    "id": "infra_84_range_map_subset",
    "label": "Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X",
    "section": 8,
@@ -49492,9 +49546,9 @@
    "label": "8.4 small witness",
    "section": 8,
    "file": "AEC/Section8/infra_84_small_witness_general.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
-   "detail": "Disagreement on the questioned test yields a joint test of size at most g(max(σ, ℵ₀)) from U and from A_H' inside C.",
+   "detail": "TRANSITIVE-BLOCKED on infra_84_questioned_small_test_general. Disagreement on the questioned test yields a joint test of size at most g(max(σ, ℵ₀)) from U and from A_H' inside C.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49503,13 +49557,16 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_questioned_small_test_general"
+   ],
    "declKind": "theorem",
    "deps": [
     "infra_84_layout_bound_general",
     "infra_84_layout_type_general",
     "infra_84_local_real_general",
     "infra_84_placed_general",
+    "infra_84_questioned_small_test_general",
     "infra_84_thin_scheme_general"
    ],
    "idk": false,
@@ -49519,7 +49576,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 1,
+   "column": 2,
    "startStep": "Choose a questioned occurrence and formalize the bounded joint test that detects its disagreement."
   },
   {
@@ -50234,7 +50291,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "Construct the chain-limit marked pair and verify the induced maps and marked data clause by clause."
   },
   {
@@ -51087,7 +51144,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 3,
    "startStep": "Define the doubled system shape and prove its object and arrow clauses independently."
   },
   {
@@ -51128,7 +51185,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 3,
    "startStep": "Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts."
   },
   {
@@ -51439,7 +51496,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 4
   },
   {
    "id": "infra_9_2_assemble",
@@ -52005,7 +52062,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52100,7 +52157,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 4,
    "startStep": "After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant."
   },
   {
@@ -52411,7 +52468,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 5,
    "startStep": "After Theorem 9.6 is available, set up the boundary-automorphism orbit contradiction with a bounded fixing tuple."
   },
   {
@@ -52723,7 +52780,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5,
+   "column": 6,
    "startStep": "After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests."
   },
   {
@@ -69963,6 +70020,11 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_questioned_small_test_general",
+   "to": "infra_84_small_witness_general",
+   "kind": "hard"
+  },
+  {
    "from": "infra_84_small_witness_general",
    "to": "infra_84_determine_general",
    "kind": "hard"
@@ -70505,8 +70567,7 @@
  "frontier": [
   "infra_10_7_prime_hull",
   "infra_10_7_st_chain",
-  "infra_84_small_witness_general",
-  "infra_85_core"
+  "infra_84_questioned_small_test_general"
  ],
  "columnCount": 12
 }

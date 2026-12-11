@@ -6671,6 +6671,18 @@
    "unfinishedBlockers": 0
   }
  },
+ "infra_84_questioned_small_test_general": {
+  "score": 104,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
  "infra_12_5_raw": {
   "score": 96,
   "tier": "T4",
