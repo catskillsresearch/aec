@@ -774,7 +774,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "\u03c9-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
+  "reason": "ω-exhaustion assembling clause 1 (+ rider) from place steps and Def 5.2(4).",
   "score": 72,
   "tier": "T4",
   "tierName": "hard"
@@ -1570,18 +1570,6 @@
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
- },
- "infra_10_7_prime_hull": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "The witness and primeness embedding compile; the remaining closure clause is not in the cited paper proof and needs a bridge from relative isolation to point closure (or the documented product-type restatement). No previous score entry existed, so 60 is the initial rating, ten above the neighboring 50-point Section 10.7 helper tips.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
  },
  "infra_10_8_assemble": {
   "features": {
@@ -2982,7 +2970,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < \u03bc.",
+  "reason": "Finite product of exists_strong_tower; bookkeeping of joint stage cardinalities < μ.",
   "score": 55,
   "tier": "T3",
   "tierName": "medium"
@@ -3330,7 +3318,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "OCol83.lift of the natural embeddings (h\u03b9h), strictly monotone by leS_iff/le of lift; XL (\u03b9 p) from h\u03b9 (lPt (\u03b9 p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
+  "reason": "OCol83.lift of the natural embeddings (hιh), strictly monotone by leS_iff/le of lift; XL (ι p) from hι (lPt (ι p) is the yHull of the X-point so chartX holds by chartX_xPt). About 50 lines.",
   "score": 18,
   "tier": "T3",
   "tierName": "medium"
@@ -3762,7 +3750,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "(3a)-(3e) are done (language, samples, S2/S3 classes, L-colimit data, Y-chart link). Remaining: (3f) and (3g), which need two further data refactors before any honest stub can be written. (i) The X, Y and L sides of an S2 witness carry independent identifications g (XSampleLike, YSampleLike, LSampleLike), so the template has no natural order embeddings H^X_k -> H^Y_k -> H^L_k (the chart-X points of a witness are not known to be chart-L points, nor g_X-coherent with g_L); X <= Y <= L at the level of the witnesses (paper: X_H = F(J_H), Y_H in L_H = F(J_H + W_H)) must become part of the S2 class, as (3e) did for S3. (ii) e0 of (3b) was extended by J-saturation alone; the paper extends J_H and W_H together, and since the sample strip W is convex inside Jp (stripMid, J on both sides of W) e0 has to respect the cut of W_H in J_H, so e0 is to be derived from the joint e_L : Col^L_I -> Jp and 3b is superseded. Then: \u03b9_X : J_H -> Col^L_I, the sort-2 kap analogue (kapL, strict mono, compat, leS glue), joint saturation extension with the cut, gY = F(e_L) o eta_YL, square, gY_range (stage3e + infra_83_hull_image_closed), ustar, read, mark_u, ret_X (positions of r_i(u*) have support <= n+2). Estimated 1500-2500 lines.",
+  "reason": "(3a)-(3e) are done (language, samples, S2/S3 classes, L-colimit data, Y-chart link). Remaining: (3f) and (3g), which need two further data refactors before any honest stub can be written. (i) The X, Y and L sides of an S2 witness carry independent identifications g (XSampleLike, YSampleLike, LSampleLike), so the template has no natural order embeddings H^X_k -> H^Y_k -> H^L_k (the chart-X points of a witness are not known to be chart-L points, nor g_X-coherent with g_L); X <= Y <= L at the level of the witnesses (paper: X_H = F(J_H), Y_H in L_H = F(J_H + W_H)) must become part of the S2 class, as (3e) did for S3. (ii) e0 of (3b) was extended by J-saturation alone; the paper extends J_H and W_H together, and since the sample strip W is convex inside Jp (stripMid, J on both sides of W) e0 has to respect the cut of W_H in J_H, so e0 is to be derived from the joint e_L : Col^L_I -> Jp and 3b is superseded. Then: ι_X : J_H -> Col^L_I, the sort-2 kap analogue (kapL, strict mono, compat, leS glue), joint saturation extension with the cut, gY = F(e_L) o eta_YL, square, gY_range (stage3e + infra_83_hull_image_closed), ustar, read, mark_u, ret_X (positions of r_i(u*) have support <= n+2). Estimated 1500-2500 lines.",
   "score": 92,
   "tier": "T5",
   "tierName": "very hard"
@@ -4026,7 +4014,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "English: Present (A,U,b) as F^b(H); include questioned tuple in V \u2264 C.",
+  "reason": "English: Present (A,U,b) as F^b(H); include questioned tuple in V ≤ C.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -4086,7 +4074,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "English: disagreeing candidates yield small witness; close \u03bd under costs.",
+  "reason": "English: disagreeing candidates yield small witness; close ν under costs.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -4122,7 +4110,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "English: Fix \u00b5 closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
+  "reason": "English: Fix µ closed under Lem 8.4 bounds with cofinal smaller 8.3 levels.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -4170,7 +4158,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "English: continuous systems of level-\u03bd marked pairs with maps into B.",
+  "reason": "English: continuous systems of level-ν marked pairs with maps into B.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -5586,7 +5574,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Rebuild a \u03bb\u2080-witness inside the domain when a point of the codomain lies in the image.",
+  "reason": "Rebuild a λ₀-witness inside the domain when a point of the codomain lies in the image.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -5598,7 +5586,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Continuous L\u00f6wenheim\u2013Skolem chain of cofinality > \u03bb\u2080 cutting a bad pointed pair down to size \u03bb.",
+  "reason": "Continuous Löwenheim–Skolem chain of cofinality > λ₀ cutting a bad pointed pair down to size λ.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -5634,7 +5622,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "One closed infinite level and a model of that size. Categoricity supplies large models; the exact cardinality is L\u00f6wenheim\u2013Skolem.",
+  "reason": "One closed infinite level and a model of that size. Categoricity supplies large models; the exact cardinality is Löwenheim–Skolem.",
   "score": 48,
   "tier": "T3",
   "tierName": "medium"
@@ -5646,7 +5634,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Record the stabilized diagram of one fixed enumeration of M\u2080. The order presentation exists; this tip only freezes \u0394.",
+  "reason": "Record the stabilized diagram of one fixed enumeration of M₀. The order presentation exists; this tip only freezes Δ.",
   "score": 52,
   "tier": "T3",
   "tierName": "medium"
@@ -5658,7 +5646,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A product predicate whose singletons are realizations of p\u2080 and whose empty list is a product. No geometry yet.",
+  "reason": "A product predicate whose singletons are realizations of p₀ and whose empty list is a product. No geometry yet.",
   "score": 24,
   "tier": "T2",
   "tierName": "easy"
@@ -5670,7 +5658,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "The splitting tree of Proposition 10.2: a minimal nonalgebraic type, with existence and uniqueness of extensions at size \u03bb\u2080.",
+  "reason": "The splitting tree of Proposition 10.2: a minimal nonalgebraic type, with existence and uniqueness of extensions at size λ₀.",
   "score": 72,
   "tier": "T4",
   "tierName": "hard"
@@ -5682,7 +5670,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "An omitting coupling makes tp(x/D) the free lift of p\u2080, then Proposition 6.12 gives the product with S.",
+  "reason": "An omitting coupling makes tp(x/D) the free lift of p₀, then Proposition 6.12 gives the product with S.",
   "score": 64,
   "tier": "T4",
   "tierName": "hard"
@@ -5763,7 +5751,7 @@
   "score": 58,
   "tier": "T3",
   "tierName": "medium",
-  "reason": "A subset of an independent set of points is independent: pull the list back along a \u03bb\u2080-hull and restrict the product.",
+  "reason": "A subset of an independent set of points is independent: pull the list back along a λ₀-hull and restrict the product.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -5799,7 +5787,7 @@
   "score": 60,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "G does not force x once an avoiding model of xs \u222a G omits x, by monotonicity of forcing.",
+  "reason": "G does not force x once an avoiding model of xs ∪ G omits x, by monotonicity of forcing.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -5826,7 +5814,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 1
   },
-  "reason": "Preservation of finite closure is a separate tip. Relative closedness follows from forcing and two \u03bb\u2080-hulls.",
+  "reason": "Preservation of finite closure is a separate tip. Relative closedness follows from forcing and two λ₀-hulls.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -5838,7 +5826,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A strong embedding over M\u2080 preserves and reflects finite closure because it preserves and reflects finite independence.",
+  "reason": "A strong embedding over M₀ preserves and reflects finite closure because it preserves and reflects finite independence.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -5850,7 +5838,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 1
   },
-  "reason": "A point in the closure of the image of P(A) already lies in that image, by forcing inside a \u03bb\u2080-hull.",
+  "reason": "A point in the closure of the image of P(A) already lies in that image, by forcing inside a λ₀-hull.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -5862,7 +5850,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A finite closure sits in one section of size \u03bb\u2080; the infinite bound counts the finite subsets.",
+  "reason": "A finite closure sits in one section of size λ₀; the infinite bound counts the finite subsets.",
   "score": 50,
   "tier": "T3",
   "tierName": "medium"
@@ -5970,7 +5958,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 1
   },
-  "reason": "The empty list is the image of an independent list. A nonempty product is independent by adjoining each outside point to a \u03bb\u2080-hull.",
+  "reason": "The empty list is the image of an independent list. A nonempty product is independent by adjoining each outside point to a λ₀-hull.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
@@ -5994,7 +5982,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A singleton product over a pointed base is independent over P(B): the point lies outside the base, so the product step adjoins it to a \u03bb\u2080-hull.",
+  "reason": "A singleton product over a pointed base is independent over P(B): the point lies outside the base, so the product step adjoins it to a λ₀-hull.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -6006,7 +5994,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Each successive entry of a product is omitted by a model containing the base and the earlier entries, so the product step adjoins it to a \u03bb\u2080-hull of that prefix.",
+  "reason": "Each successive entry of a product is omitted by a model containing the base and the earlier entries, so the product step adjoins it to a λ₀-hull of that prefix.",
   "score": 68,
   "tier": "T4",
   "tierName": "hard"
@@ -6018,7 +6006,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "A strong embedding over M\u2080 carries a finite independent list to a finite independent list, by restricting the product to a \u03bb\u2080-hull.",
+  "reason": "A strong embedding over M₀ carries a finite independent list to a finite independent list, by restricting the product to a λ₀-hull.",
   "score": 58,
   "tier": "T3",
   "tierName": "medium"
@@ -6030,7 +6018,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "One cardinal \u03b2 bounds the approximation list and the fixed point, independently of \u2016A\u2016.",
+  "reason": "One cardinal β bounds the approximation list and the fixed point, independently of ‖A‖.",
   "score": 55,
   "tier": "T3",
   "tierName": "medium"
@@ -6159,7 +6147,7 @@
   "score": 78,
   "tier": "T5",
   "tierName": "major",
-  "reason": "Binary tree of fresh extensions of height \u03b5, rich leaves, and 2^\u03b5 orbits of the separating tuple.",
+  "reason": "Binary tree of fresh extensions of height ε, rich leaves, and 2^ε orbits of the separating tuple.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6171,7 +6159,7 @@
   "score": 64,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Lemma 6.1 inside G_L: at most \u03c7 orbits of a finite tuple over a parameter set of size at most \u03c7.",
+  "reason": "Lemma 6.1 inside G_L: at most χ orbits of a finite tuple over a parameter set of size at most χ.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6603,7 +6591,7 @@
   "score": 64,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "A countable L\u00f6wenheim\u2013Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
+  "reason": "A countable Löwenheim–Skolem closure of the requests produces the subcubes inside the fixed basis partitions.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -7470,7 +7458,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "\u03b8 copies of x in B by saturation with the joint diagram of x and Z, jointly independent over M\u2080.",
+  "reason": "θ copies of x in B by saturation with the joint diagram of x and Z, jointly independent over M₀.",
   "score": 75,
   "tier": "T4",
   "tierName": "hard theorem"
@@ -7506,7 +7494,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Restrict a known product of p^B to a \u03bb\u2080-section containing M\u2080 and Z (LS + coherence).",
+  "reason": "Restrict a known product of p^B to a λ₀-section containing M₀ and Z (LS + coherence).",
   "score": 45,
   "tier": "T3",
   "tierName": "moderate"
@@ -7518,7 +7506,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Uniqueness of products over M\u2080 (Prop 6.12): joint diagram with Z determined by p\u2080 and tp(Z/M\u2080).",
+  "reason": "Uniqueness of products over M₀ (Prop 6.12): joint diagram with Z determined by p₀ and tp(Z/M₀).",
   "score": 70,
   "tier": "T4",
   "tierName": "hard theorem"
@@ -7554,7 +7542,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Induction on the list: fresh realization over the merged \u03bb\u2080-section, two applications of Prop 10.2 uniqueness, amalgamation at \u03bb\u2080.",
+  "reason": "Induction on the list: fresh realization over the merged λ₀-section, two applications of Prop 10.2 uniqueness, amalgamation at λ₀.",
   "score": 60,
   "tier": "T4",
   "tierName": "hard theorem"
@@ -7566,7 +7554,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "L\u00f6wenheim\u2013Skolem hull of base, list, witnesses and Ext; coherence; realizes reflected by strong maps.",
+  "reason": "Löwenheim–Skolem hull of base, list, witnesses and Ext; coherence; realizes reflected by strong maps.",
   "score": 40,
   "tier": "T3",
   "tierName": "routine construction"
@@ -7626,7 +7614,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Proposition 7.8 (matrix argument) for an arbitrary working scheme at level \u03bb, plus the presentation lift.",
+  "reason": "Proposition 7.8 (matrix argument) for an arbitrary working scheme at level λ, plus the presentation lift.",
   "score": 85,
   "tier": "T5",
   "tierName": "very hard"
@@ -7638,7 +7626,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Corollary 6.16 retractions (Infra72TestingTail) and the countable mixed L\u00f6wenheim\u2013Skolem closure (6).",
+  "reason": "Corollary 6.16 retractions (Infra72TestingTail) and the countable mixed Löwenheim–Skolem closure (6).",
   "score": 60,
   "tier": "T4",
   "tierName": "hard"
@@ -7782,7 +7770,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "L\u00f6wenheim\u2013Skolem hull of M\u2080 \u222a F \u222a {x} plus coherence.",
+  "reason": "Löwenheim–Skolem hull of M₀ ∪ F ∪ {x} plus coherence.",
   "score": 15,
   "tier": "T2",
   "tierName": "easy"
@@ -7806,7 +7794,7 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "\u03bb\u2080-section, Prop 10.2 existence, testing at \u03bb\u2080 (st_testing_level), realizes_strong.",
+  "reason": "λ₀-section, Prop 10.2 existence, testing at λ₀ (st_testing_level), realizes_strong.",
   "score": 30,
   "tier": "T3",
   "tierName": "medium"
@@ -7854,9 +7842,21 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "strong hull of size \u00b5, sameD_of_strong, sameD_equiv (Prop 4.3), pull back the list.",
+  "reason": "strong hull of size µ, sameD_of_strong, sameD_equiv (Prop 4.3), pull back the list.",
   "score": 25,
   "tier": "T2",
   "tierName": "medium"
+ },
+ "infra_10_7_prime_avoid": {
+  "features": {
+   "hardDeclaredDeps": 1,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Hull placement is proved; omitting y needs a bridge from IsProductOverBase to single-model Galois types (Prop 7.5(3), Lemma 10.1). Initial score 60.",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
  }
 }

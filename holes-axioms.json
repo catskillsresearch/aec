@@ -874,7 +874,6 @@
   ],
   "infra_10_7_prime_hull": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1210,13 +1209,11 @@
   ],
   "infra_11_12_ch_union": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_12_chosen": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6455,6 +6452,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_questioned_small_test_general": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_range_map_subset": [
    "propext",
    "Classical.choice",
@@ -7416,7 +7419,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-11T11:22:16Z",
+ "generated": "2026-12-11T12:03:34Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8692,6 +8695,7 @@
   "infra_84_placed_general": "theorem",
   "infra_84_present_Fb_general": "theorem",
   "infra_84_present_general": "theorem",
+  "infra_84_questioned_small_test_general": "theorem",
   "infra_84_range_map_subset": "theorem",
   "infra_84_ready_subclass": "theorem",
   "infra_84_remaining": "theorem",

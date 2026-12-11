@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-11T11:57:38Z",
+ "updated": "2026-12-11T12:03:41Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
- "doneCount": 1669,
+ "doneCount": 1672,
  "counts": {
   "open": 21,
-  "blocked": 33,
-  "deferred": 1,
+  "blocked": 31,
+  "deferred": 0,
   "provisional": 101,
-  "done": 1669,
+  "done": 1672,
   "idk": 0
  },
  "goalCounts": {
@@ -21,10 +21,10 @@
  },
  "subgoalCounts": {
   "open": 21,
-  "blocked": 33,
-  "deferred": 1,
+  "blocked": 31,
+  "deferred": 0,
   "provisional": 70,
-  "done": 1500,
+  "done": 1503,
   "idk": 0
  },
  "legend": {
@@ -47,7 +47,28 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_10_7_prime_avoid",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "infra_10_7_prime_hull",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_ch_union",
+   "from": "deferred",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_12_chosen",
+   "from": "blocked",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -60,7 +81,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 12,
+   "T4": 11,
    "T5": 4
   },
   "deferred": {
@@ -8495,23 +8516,21 @@
   },
   {
    "id": "infra_10_7_prime_avoid",
-   "label": "Prop 10.7 helper: primeness, avoiding form (model level; uses Thm 7.13(3))",
+   "label": "Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form)",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_prime_avoid.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
-   "detail": "aec.tex 4082 (Proposition 10.7) \"One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N...\"; uses Theorem 7.13(3) primeness, aec.tex 3071: a λ₀-model M' ≤ N containing A and ys but not a point y independent over P(A) ∪ ys. For infra_10_7_st_chain (IsProductOverModel clause).",
+   "detail": "aec.tex 4082 (Proposition 10.7): with ys ++ [y] a product over the pointed base B, a λ₀-model M' ≤ N containing B and ys omits y (hull by primeness, freeness by Prop 7.5(3), outside by Lemma 10.1). For infra_10_7_st_chain (IsProductOverModel clause). Replaces the unsupported hypothesis 'y outside cl(P(B) ∪ ys)'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Prop 10.7 helper: primeness, avoiding form (model level; uses Thm 7.13(3))",
+   "paper": "Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form)",
    "sectionTitle": "Section 10",
    "verified": true,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_10_7_prime_hull"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_10_7_prime_hull"
@@ -8523,20 +8542,33 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 2
+   "column": 1,
+   "startStep": "Apply infra_10_7_prime_hull to the transported base and ys, then bridge IsProductOverBase (realizes / productCopies in an extension) to the Galois type of y over the hull to use Proposition 7.5(3) and Lemma 10.1.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 1,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Hull placement is proved; omitting y needs a bridge from IsProductOverBase to single-model Galois types (Prop 7.5(3), Lemma 10.1). Initial score 60.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_10_7_prime_hull",
-   "label": "Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness)",
+   "label": "Prop 10.7 helper: placed all-dominated hull (Thm 7.9 existence + same-level primeness)",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_prime_hull.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "The Theorem 7.9 all-dominated witness and same-level primeness embedding are constructed. The remaining claim that every point of the embedded witness lies in cl(P(A) ∪ ys) is not in the cited Proposition 10.7 proof, and no bridge from relative isolation to point closure has been found. The Lean proof notes record the likely product-type restatement and required bridge to the single-model Galois-type API.",
+   "detail": "aec.tex 4082 (Proposition 10.7) \"One may keep the chain inside N: at each step primeness embeds the required all-dominated increment into N...\"; uses Theorem 7.9 / 7.13(3), aec.tex 3071: the all-dominated realization over X + ys embeds into H over these data. The earlier closure clause cl(P(A) ∪ ys) was not in the paper and was removed.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness)",
+   "paper": "Prop 10.7 helper: placed all-dominated hull (Thm 7.9 existence + same-level primeness)",
    "sectionTitle": "Section 10",
    "verified": false,
    "sorryCount": 1,
@@ -8547,24 +8579,11 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "column": 1,
-   "startStep": "Resolve the unsupported closure clause: prove relative isolation implies the required finite point-closure, or restate the helper with a product-type exclusion and bridge MinimalData realizations to single-model Galois types.",
-   "difficulty": {
-    "features": {
-     "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
-     "statementTokens": null,
-     "unfinishedBlockers": 0
-    },
-    "reason": "The witness and primeness embedding compile; the remaining closure clause is not in the cited paper proof and needs a bridge from relative isolation to point closure (or the documented product-type restatement). No previous score entry existed, so 60 is the initial rating, ten above the neighboring 50-point Section 10.7 helper tips.",
-    "score": 60,
-    "tier": "T4",
-    "tierName": "hard"
-   }
+   "startStep": ""
   },
   {
    "id": "infra_10_7_remaining",
@@ -11608,7 +11627,7 @@
    "label": "Claim 11.12 chosen: the union and its pieces",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_ch_union.lean",
-   "status": "deferred",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
    "path": "main",
@@ -11630,7 +11649,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11641,7 +11659,7 @@
    "label": "Claim 11.12 chosen pieces",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_chosen.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "A bounded tuple sits in a subextension whose new pieces lie inside a chosen piece extension.",
    "path": "main",
@@ -11652,9 +11670,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_12_ch_union"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_12_bd_limit",
@@ -11665,7 +11681,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -12250,7 +12265,6 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_11_12_chosen",
     "infra_11_12_finite"
    ],
    "declKind": "theorem",
@@ -70589,7 +70603,7 @@
   }
  ],
  "frontier": [
-  "infra_10_7_prime_hull",
+  "infra_10_7_prime_avoid",
   "infra_84_questioned_small_test_general"
  ],
  "columnCount": 16
