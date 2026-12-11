@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-11T21:46:06Z\
+**Updated:** 2026-12-11T22:00:07Z\
 **`sorry` tokens in `AEC/`:** 29 · 14 open · 31 blocked · 0 deferred · 0 idk · 1680 done + 100 provisional · 1825 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -33,7 +33,7 @@ _None._
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_84_questioned_small_test_general` | infra | 8.4 questioned small-test transfer | `AEC/Section8/infra_84_questioned_small_test_general.lean` | Use the constructor's two layout maps to prove a single chart covers the questioned entries and gives every designated term on their support a reading in U or this B.AH, preserving both ambient diagrams. |  |
+| `infra_84_questioned_small_test_general` | infra | 8.4 questioned small-test transfer | `AEC/Section8/infra_84_questioned_small_test_general.lean` | Transport infra84_canonical_two_leg_ranges through layoutM and identify both transported ranges with the fixed kind-1 presentation using the same permitted isomorphism. |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` | Construct the chain-limit marked pair and verify the induced maps and marked data clause by clause. |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
 

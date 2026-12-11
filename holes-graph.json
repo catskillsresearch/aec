@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T21:46:06Z",
+ "updated": "2026-12-11T22:00:07Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 29,
  "doneCount": 1680,
@@ -49456,7 +49456,7 @@
    "file": "AEC/Section8/infra_84_questioned_small_test_general.lean",
    "status": "open",
    "blocker": null,
-   "detail": "The constructor now fixes the template across frames and certifies the strip action. Both legs have template-term readings, but the uniform separating test still needs one tester chart covering both legs.",
+   "detail": "Both raw layout maps now have two-way range descriptions in the same template Y-chart. The uniform small test still needs those ranges in a single fixed tester presentation.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49478,7 +49478,7 @@
    ],
    "declKind": "theorem",
    "column": 1,
-   "startStep": "Use the constructor's two layout maps to prove a single chart covers the questioned entries and gives every designated term on their support a reading in U or this B.AH, preserving both ambient diagrams.",
+   "startStep": "Transport infra84_canonical_two_leg_ranges through layoutM and identify both transported ranges with the fixed kind-1 presentation using the same permitted isomorphism.",
    "difficulty": {
     "score": 124,
     "tier": "T4",
