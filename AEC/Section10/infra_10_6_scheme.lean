@@ -21,7 +21,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_6_scheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ W : WorkingScheme K oneVertexShape.{u}, IsWorkingPackage W ∧
       (∀ μ ∈ W.eligible, D.lam0 < μ) ∧
       (∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ)) ∧
@@ -38,12 +38,12 @@ theorem infra_10_6_scheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
         ∃ f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y),
           W.IsStructIso (X := X) (Y := Y) f) := by
   /- Proof notes for a later attempt:
-     * Re-assessed (Dec 11): the statement lacks the standing hypothesis `D.LamClosed`; with it
+     * Re-assessed (Dec 11): the statement now carries the standing hypothesis `hD0 : D.LamClosed`
+       (restated to match `proposition_10_6`); with it
        (as for `infra_11_6_template`) `D.M0` itself has size `lam0` in the eligible levels, so
        `SMObject.ofModel D.M0` is an eligible seed object whose copy is the identity, and its
        enumeration gives the fixed named list for Proposition 5.7 (`namedWorkingScheme`). So the
-       first step of the notes below is available after adding `hD0 : D.LamClosed` (a faithful
-       standing hypothesis). The remaining work (identifying the names with `PointedModel.copy`,
+       first step of the notes below is now available. The remaining work (identifying the names with `PointedModel.copy`,
        `C.IsPointedScheme`, representability of every pointed model, structural isomorphisms
        between objects) is still a large construction.
      * Proposition 5.7 already supplies the named working scheme and its
