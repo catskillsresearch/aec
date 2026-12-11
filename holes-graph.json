@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:28:15Z",
+ "updated": "2026-12-11T11:29:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -9402,8 +9402,8 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "The uniform approximation list is not yet extracted from each singleton type; existing free-lift helpers are sequence-specific, while the named majority predicate and its uniqueness, recurrence, and arrow transport must work uniformly across eligible levels.",
-    "score": 94,
+    "reason": "The uniform approximation list is not yet extracted from each singleton type. infra_610_place_on_B requires a preselected approximation sequence on same-level scheme objects; it does not supply the bounded names and a majority predicate that recur and transport uniformly across eligible levels.",
+    "score": 104,
     "tier": "T4",
     "tierName": "hard"
    },

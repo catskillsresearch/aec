@@ -82,6 +82,11 @@ theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUn
          descriptor whose predicate `R` works uniformly for every matching
          model, nor prove that this predicate recurs and transports along all
          arrows in `T`.
+    * Directly instantiating `infra_610_place_on_B` is not enough: it takes
+        same-level objects of the single-model scheme and a preselected
+        `ApproximationSequence` as inputs, whereas this statement must first
+        extract `ι`, `c`, and `R` uniformly from the external pointed model
+        and then establish recurrence for all matching pointed models.
   -/
   sorry
 
