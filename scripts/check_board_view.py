@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check the Hide Done board view (holes.html logic): contract the full hard-edge
 dependency graph through hidden (done / provisional) nodes and verify that
-every blocked node is downstream of an open tip. Exit 1 if a blocked node has
-no such upstream.
+every blocked node is downstream of an open or deferred frontier. Exit 1 if a
+blocked node has no such upstream.
 """
 import json
 import sys
@@ -42,7 +42,7 @@ for v in sorted(shown):
         if u in seen:
             continue
         seen.add(u)
-        ok = status[u] in ("open", "idk")
+        ok = status[u] in ("open", "deferred", "idk")
         stack.extend(pred[u])
     if not ok:
         bad.append(v)

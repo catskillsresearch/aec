@@ -1,9 +1,9 @@
 # Proof holes (AEC / eventual categoricity)
 
-A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
+A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-11T02:05:02Z\
-**`sorry` tokens in `AEC/`:** 39 · 30 open · 27 blocked · 0 idk · 1665 done + 101 provisional · 1823 nodes.
+**Updated:** 2026-12-11T03:47:00Z\
+**`sorry` tokens in `AEC/`:** 39 · 28 open · 30 blocked · 0 deferred · 0 idk · 1665 done + 101 provisional · 1824 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -20,38 +20,40 @@ _None._
 
 ## Open now
 
-| Node | Kind | Label | File | Blocked by |
-|---|---|---|---|---|
-| `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` |  |
-| `infra_10_7_prime_hull` | infra | Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness) | `AEC/Section10/infra_10_7_prime_hull.lean` |  |
-| `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` |  |
-| `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` |  |
-| `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` |  |
-| `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` |  |
-| `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` |  |
-| `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` |  |
-| `infra_11_12_cu_indep` | infra | Claim 11.12 chosen: the new pieces are independent | `AEC/Section11/infra_11_12_cu_indep.lean` |  |
-| `infra_11_12_cu_reflect` | infra | Claim 11.12 chosen: spans reflect along the union map | `AEC/Section11/infra_11_12_cu_reflect.lean` |  |
-| `infra_11_12_cu_span` | infra | Claim 11.12 chosen: span identities in both directions | `AEC/Section11/infra_11_12_cu_span.lean` |  |
-| `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) | `AEC/Section11/infra_11_12_fb_dominated.lean` |  |
-| `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` |  |
-| `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` |  |
-| `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) | `AEC/Section11/infra_11_12_fh_scheme.lean` |  |
-| `infra_11_5_glue_pointed` | infra | Lemma 11.5: last axis, glued system pointed | `AEC/Section11/infra_11_5_glue_pointed.lean` |  |
-| `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` |  |
-| `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` |  |
-| `infra_11_6_template` | infra | infra_11_6_template | `AEC/Section11/infra_11_6_template.lean` |  |
-| `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` |  |
-| `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` |  |
-| `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` |  |
-| `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` |  |
-| `infra_84_small_witness_general` | infra | 8.4 small witness | `AEC/Section8/infra_84_small_witness_general.lean` |  |
-| `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` |  |
-| `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` |  |
-| `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` |  |
-| `infra_9_6_above` | infra | Thm 9.6 above a threshold | `AEC/Section9/infra_9_6_above.lean` |  |
-| `infra_9_7_above` | infra | Lem 9.7 above a threshold | `AEC/Section9/infra_9_7_above.lean` |  |
-| `infra_9_8_above` | infra | Thm 9.8 above a threshold | `AEC/Section9/infra_9_8_above.lean` |  |
+| Node | Kind | Label | File | Start here | Blocked by |
+|---|---|---|---|---|---|
+| `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces | `AEC/Section9/Results.lean` | State the comparison for a BoundaryElt-indexed tuple and map every occurrence into the top; make the claim cover entries from distinct faces so equality tests are included. |  |
+| `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` | Define the pointed-object packaging first, then prove it is preserved by the existing scheme maps. |  |
+| `infra_10_7_prime_hull` | infra | Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness) | `AEC/Section10/infra_10_7_prime_hull.lean` | Locate the all-dominated hull constructor and derive the requested embedding over A plus ys from Theorem 7.13(3). |  |
+| `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` | Formalize the witness chain inside a λ₀-section, beginning with its index type and transition-arrow invariant. |  |
+| `infra_10_7_st_local` | infra | 10.7 converse: local character + Prop 6.12 base change | `AEC/Section10/infra_10_7_st_local.lean` | State the local-character reduction for tp(Z/Aθ) and isolate the precise Proposition 6.12 base-change step. |  |
+| `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` | Separate the anchored prescription into uniqueness, free-arrow preservation, and recurrence; formalize uniqueness first. |  |
+| `infra_10_9_bad_pair` | infra | 10.9 colimit versus many points | `AEC/Section10/infra_10_9_bad_pair.lean` | Construct the marked iteration and first prove the point-cardinality bound for its directed colimit. |  |
+| `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
+| `infra_11_11_free_lift` | infra | Claim 11.11 free lift | `AEC/Section11/infra_11_11_free_lift.lean` | Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton. |  |
+| `infra_11_12_cu_indep` | infra | Claim 11.12 chosen: the new pieces are independent | `AEC/Section11/infra_11_12_cu_indep.lean` | Derive independence of the new pieces from their containment in the target witnessing partition. |  |
+| `infra_11_12_cu_reflect` | infra | Claim 11.12 chosen: spans reflect along the union map | `AEC/Section11/infra_11_12_cu_reflect.lean` | Show each union element appears at a stage and pull its finite target support back to that stage. |  |
+| `infra_11_12_cu_span` | infra | Claim 11.12 chosen: span identities in both directions | `AEC/Section11/infra_11_12_cu_span.lean` | Prove the two inclusions between each vertex point-closure and the span of the union-stage pieces. |  |
+| `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) | `AEC/Section11/infra_11_12_fb_dominated.lean` | Rewrite the goal as G_L-freeness of tp(a_n/U) and list the exact product and domination hypotheses needed. |  |
+| `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
+| `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y. |  |
+| `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) | `AEC/Section11/infra_11_12_fh_scheme.lean` | Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data. |  |
+| `infra_11_5_glue_pointed` | infra | Lemma 11.5: last axis, glued system pointed | `AEC/Section11/infra_11_5_glue_pointed.lean` | Compare the copies of M₀ from the two layers through the glued maps and prove pointwise agreement. |  |
+| `infra_11_6_arrows` | infra | infra_11_6_arrows | `AEC/Section11/infra_11_6_arrows.lean` | Prove that one tile/buffer order embedding induces a G_L arrow, checking inclusions and named pieces. |  |
+| `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` | Build the tiled presentation at level μ and verify its point-set and relative-basis clauses. |  |
+| `infra_11_6_template` | infra | infra_11_6_template | `AEC/Section11/infra_11_6_template.lean` | Define the fixed initial order carrying M₀ and prove its literal embedding into each tiled presentation. |  |
+| `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
+| `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
+| `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
+| `infra_12_6_above` | infra | Lem 12.6 above a threshold | `AEC/Section12/infra_12_6_above.lean` | First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout. |  |
+| `infra_84_small_witness_general` | infra | 8.4 small witness | `AEC/Section8/infra_84_small_witness_general.lean` | Choose a questioned occurrence and formalize the bounded joint test that detects its disagreement. |  |
+| `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` | Construct the chain-limit marked pair and verify the induced maps and marked data clause by clause. |  |
+| `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` | Define the doubled system shape and prove its object and arrow clauses independently. |  |
+| `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
+
+## Deferred (needs a reviewed first step)
+
+_None._
 
 ## Blocked (IDK)
 
@@ -212,7 +214,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` |  |
 | provisional | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `infra_84_assemble` |
 | provisional | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_85_assemble` |
-| done | `lemma_9_5` | Lem 9.5 | `AEC/Section9/Results.lean` |  |
+| done | `lemma_9_5` | Lem 9.5 facewise fragment only | `AEC/Section9/Results.lean` |  |
 | provisional | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` | `infra_9_7_assemble` |
 | done | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` |  |
 | provisional | `proposition_10_6` | Prop 10.6 | `AEC/Section10/Results.lean` | `infra_10_6_assemble` |
@@ -1692,6 +1694,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `corollary_9_2` | goal | Cor 9.2 | `infra_9_2_assemble` |
 | done | `fid_91_free_products` | fid | fid_91_free_products |  |
 | done | `fid_93_def91_iterated` | fid | fid_93_def91_iterated |  |
+| open | `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces |  |
 | open | `infra_9_1_above` | infra | Prop 9.1 above a threshold |  |
 | provisional | `infra_9_1_assemble` | infra | proposition_9_1 assemble | `infra_9_1_remaining`, `theorem_8_6` |
 | done | `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion |  |
@@ -1717,7 +1720,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_3_setup` | infra | theorem_9_3: setup / hypotheses / standing conventions |  |
 | blocked | `infra_9_3_succ` | infra | 9.3 successor marked increment | `theorem_8_6` |
 | done | `infra_9_3_zero` | infra | 9.3 zero-axis marked scheme |  |
-| open | `infra_9_6_above` | infra | Thm 9.6 above a threshold |  |
+| blocked | `infra_9_6_above` | infra | Thm 9.6 above a threshold | `fid_95_joint_boundary` |
 | provisional | `infra_9_6_assemble` | infra | theorem_9_6 assemble | `infra_9_6_remaining`, `theorem_9_3` |
 | done | `infra_9_6_closure` | infra | theorem_9_6: closure / packaging into the stated conclusion |  |
 | done | `infra_9_6_coherence` | infra | theorem_9_6: coherence / arrows / diagrams |  |
@@ -1725,7 +1728,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_6_main_construction` | infra | theorem_9_6: main construction or reduction from English |  |
 | provisional | `infra_9_6_remaining` | infra | infra_9_6_remaining: remaining hole upstream of infra_9_6_assemble | `infra_9_6_above` |
 | done | `infra_9_6_setup` | infra | theorem_9_6: setup / hypotheses / standing conventions |  |
-| open | `infra_9_7_above` | infra | Lem 9.7 above a threshold |  |
+| blocked | `infra_9_7_above` | infra | Lem 9.7 above a threshold | `theorem_9_6` |
 | provisional | `infra_9_7_assemble` | infra | lemma_9_7 assemble | `infra_9_7_remaining`, `theorem_9_6` |
 | done | `infra_9_7_closure` | infra | lemma_9_7: closure / packaging into the stated conclusion |  |
 | done | `infra_9_7_coherence` | infra | lemma_9_7: coherence / arrows / diagrams |  |
@@ -1733,7 +1736,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_7_main_construction` | infra | lemma_9_7: main construction or reduction from English |  |
 | provisional | `infra_9_7_remaining` | infra | infra_9_7_remaining: remaining hole upstream of infra_9_7_assemble | `infra_9_7_above` |
 | done | `infra_9_7_setup` | infra | lemma_9_7: setup / hypotheses / standing conventions |  |
-| open | `infra_9_8_above` | infra | Thm 9.8 above a threshold |  |
+| blocked | `infra_9_8_above` | infra | Thm 9.8 above a threshold | `lemma_9_7`, `theorem_9_6` |
 | provisional | `infra_9_8_assemble` | infra | theorem_9_8 assemble | `infra_9_8_remaining`, `lemma_9_7` |
 | done | `infra_9_8_closure` | infra | theorem_9_8: closure / packaging into the stated conclusion |  |
 | done | `infra_9_8_coherence` | infra | theorem_9_8: coherence / arrows / diagrams |  |
@@ -1743,7 +1746,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_9_8_setup` | infra | theorem_9_8: setup / hypotheses / standing conventions |  |
 | done | `infra_9_cube_scheme` | infra | CubeScheme API |  |
 | done | `infra_9_projection` | infra | Scheme projection API (Prop 9.1 hypotheses) |  |
-| done | `lemma_9_5` | goal | Lem 9.5 |  |
+| done | `lemma_9_5` | goal | Lem 9.5 facewise fragment only |  |
 | provisional | `lemma_9_7` | goal | Lem 9.7 | `infra_9_7_assemble` |
 | provisional | `proposition_9_1` | goal | Prop 9.1 | `infra_9_1_assemble` |
 | provisional | `theorem_9_3` | goal | Thm 9.3 | `infra_9_3_assemble` |

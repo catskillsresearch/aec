@@ -5,7 +5,8 @@ Prefer `python3 scripts/build_holes.py` and `python3 scripts/check_board_view.py
 as the live engine (ported from Ananova–Cont on 2026-12-02). This script still
 checks catalog consistency:
 
-  * a done or open node has an unsatisfied hard predecessor,
+  * a done, open, or deferred node has an unsatisfied hard predecessor,
+  * an open node lacks a reviewed start step, or a deferred node already has one,
   * an edge names an unknown node,
   * a hard edge of holes-graph.json is missing from holes-edges.txt,
   * a node with a HOLES.md table row disagrees with it on status.
@@ -22,8 +23,14 @@ for e in g["edges"]:
 for e in g["edges"]:
     if e.get("kind") != "soft" and e["from"] in N and e["to"] in N:
         src, dst = N[e["from"]], N[e["to"]]
-        if dst["status"] in ("done", "open") and src["status"] != "done":
+        if dst["status"] in ("done", "open", "deferred") and src["status"] != "done":
             bad.append(f"{dst['status']} node {dst['id']} has unsatisfied hard predecessor {src['id']}")
+for n in N.values():
+    has_start = bool((n.get("startStep") or "").strip())
+    if n.get("status") == "open" and not has_start:
+        bad.append(f"open node {n['id']} has no reviewed startStep")
+    if n.get("status") == "deferred" and has_start:
+        bad.append(f"deferred node {n['id']} has a startStep but is not open")
 txt = open(os.path.join(root, "holes-edges.txt")).read()
 lines = set(l.strip() for l in txt.split("\n"))
 for e in g["edges"]:
@@ -33,7 +40,7 @@ md = open(os.path.join(root, "HOLES.md")).read()
 # New format: | status | `id` |
 # Legacy format: | `id` | ... (**done**
 for l in md.split("\n"):
-    m = re.match(r"\| (open|blocked|provisional|done|idk) \| `([^`]+)` \|", l)
+    m = re.match(r"\| (open|blocked|deferred|provisional|done|idk) \| `([^`]+)` \|", l)
     if m and m.group(2) in N:
         if N[m.group(2)].get("status") != m.group(1):
             bad.append(f"HOLES.md row for {m.group(2)} disagrees with status {N[m.group(2)].get('status')}")

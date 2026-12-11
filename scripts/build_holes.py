@@ -17,8 +17,11 @@ done marks at the time of the port).
 
 Status:
   * done     = listed in holes-verified.json, and every hard predecessor is done;
-  * open     = not done, and every hard predecessor is done;
+  * open     = not done, every hard predecessor is done, and a concrete
+               start step is recorded in the catalog;
   * blocked  = some hard predecessor is not done;
+  * deferred = every hard predecessor is done, but no reviewed start step
+               is recorded yet;
   * provisional = the declaration checks and has no sorry of its own, but it
                   is not done: it is waiting on a hard predecessor, or its only
                   non-standard axiom is sorryAx from a lemma it calls.
@@ -53,7 +56,7 @@ VERIFIED_JSON = ROOT / "holes-verified.json"
 HTML_EMBED_MARKER = "/*HOLES_GRAPH_JSON*/"
 
 SORRY_RE = re.compile(r"(?<![A-Za-z0-9_])sorry(?![A-Za-z0-9_])")
-STATUSES = ("open", "blocked", "provisional", "done", "idk")
+STATUSES = ("open", "blocked", "deferred", "provisional", "done", "idk")
 PAPER = ("Eventual categoricity for abstract elementary classes "
          "(Shelah’s eventual categoricity conjecture, formalized in Lean 4)")
 TAG = "TRANSITIVE-BLOCKED"
@@ -262,6 +265,8 @@ def build():
     for i, n in nodes.items():
         if n.get("idk") and status[i] != "done":
             status[i] = "idk"
+        elif status[i] == "open" and not (n.get("startStep") or "").strip():
+            status[i] = "deferred"
 
     prev_status = {n["id"]: n.get("status") for n in raw_nodes}
     PROV_TAG = "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). "
@@ -321,9 +326,9 @@ def build():
     notes = list(prev.get("notes") or [])
     port_note = (
         "Board engine ported from Ananova–Cont / WeakPathwiseIto on 2026-12-02: "
-        "scripts/build_holes.py recomputes open/blocked/done with the transitive "
-        "hard-predecessor rule (a node is open only when every hard predecessor is "
-        "done). Labels, files, details, and hard/soft edges are the "
+        "scripts/build_holes.py recomputes status from the transitive hard-predecessor "
+        "graph and reviewed startStep annotations. Difficulty scores are a separate "
+        "selection heuristic. Labels, files, details, and hard/soft edges are the "
         "existing AEC catalog. Verification state is holes-verified.json. "
         "The previous long-form HOLES.md narrative is in HOLES-NOTES.md. "
         "Serve with scripts/serve_holes.sh (default http://127.0.0.1:8771/holes.html)."
@@ -337,7 +342,7 @@ def build():
     if DIFF_JSON.exists():
         dd = json.loads(DIFF_JSON.read_text(encoding="utf-8"))
         for i, n in nodes.items():
-            if n["status"] in ("open", "blocked", "idk"):
+            if n["status"] in ("open", "blocked", "deferred", "idk"):
                 if i in dd:
                     n["difficulty"] = dd[i]
                 else:
@@ -347,7 +352,7 @@ def build():
             s: {t: sum(1 for n in nodes.values()
                        if n["status"] == s and n.get("difficulty", {}).get("tier") == t)
                 for t in tiers}
-            for s in ("open", "blocked", "idk")}
+            for s in ("open", "blocked", "deferred", "idk")}
 
     return {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -358,8 +363,9 @@ def build():
         "goalCounts": goal_counts,
         "subgoalCounts": sub_counts,
         "legend": {
-            "open": "Every hard predecessor is done — work on it next",
+            "open": "Every hard predecessor is done and a concrete start step is recorded",
             "blocked": "Waiting on a hard predecessor that is not done (transitive)",
+            "deferred": "No unfinished hard predecessors, but a concrete start step has not been reviewed",
             "provisional": "Proof checks and has no sorry of its own; waiting on unfinished dependencies or on sorryAx from a lemma it calls. Hidden with done nodes",
             "done": "Listed in holes-verified.json and every hard predecessor is done",
             "idk": "Blocked (IDK): English audit stopped (don't-understand); pinned via catalog flag idk=true",
@@ -380,13 +386,17 @@ def write_md(data):
         "# Proof holes (AEC / eventual categoricity)",
         "",
         "A **done** node is verified or axiom-clean with its hard prerequisites satisfied. "
-        "An unfinished tip is **open** only when all its hard prerequisites are satisfied. "
+        "An unfinished tip is **open** only when all its hard prerequisites are satisfied "
+        "and the catalog records a concrete, reviewed first step. A node with satisfied "
+        "prerequisites but no reviewed first step is **deferred**, not green. Difficulty "
+        "scores are a heuristic for choosing among open tasks; they do not determine readiness. "
         "Soft edges do not affect status. The previous long-form narrative (statement audits, "
         "counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).",
         "",
         f"**Updated:** {data['updated']}\\",
         f"**`sorry` tokens in `AEC/`:** {data['sorryCount']} · "
         f"{c.get('open', 0)} open · {c.get('blocked', 0)} blocked · "
+        f"{c.get('deferred', 0)} deferred · "
         f"{c.get('idk', 0)} idk · "
         f"{c.get('done', 0)} done + {c.get('provisional', 0)} provisional · "
         f"{len(nodes)} nodes.",
@@ -414,12 +424,25 @@ def write_md(data):
     L += ["", "## Open now", ""]
     opens = [n for n in nodes if n["status"] == "open"]
     if opens:
-        L += ["| Node | Kind | Label | File | Blocked by |", "|---|---|---|---|---|"]
+        L += ["| Node | Kind | Label | File | Start here | Blocked by |",
+              "|---|---|---|---|---|---|"]
         for n in opens:
             L.append(
                 f"| `{n['id']}` | {n['kind']} | {n.get('label') or ''} | "
-                f"`{n.get('file') or '—'}` | "
+                f"`{n.get('file') or '—'}` | {n.get('startStep') or ''} | "
                 f"{', '.join('`'+b+'`' for b in n.get('blockers') or [])} |"
+            )
+    else:
+        L.append("_None._")
+    deferred = [n for n in nodes if n["status"] == "deferred"]
+    L += ["", "## Deferred (needs a reviewed first step)", ""]
+    if deferred:
+        L += ["| Node | Label | File | Why it is deferred |", "|---|---|---|---|"]
+        for n in deferred:
+            reason = n.get("deferReason") or "No concrete start step has been reviewed yet."
+            L.append(
+                f"| `{n['id']}` | {n.get('label') or ''} | "
+                f"`{n.get('file') or '—'}` | {reason} |"
             )
     else:
         L.append("_None._")
@@ -545,7 +568,8 @@ def main():
         f"{sum(1 for n in data['nodes'] if n['kind']=='goal')} paper results, "
         f"{sum(1 for n in data['nodes'] if n['kind']!='goal')} infra/fid/audit, "
         f"{data['sorryCount']} sorry; "
-        f"all {c['open']} open / {c['blocked']} blocked / {c.get('idk', 0)} idk / "
+        f"all {c['open']} open / {c['blocked']} blocked / "
+        f"{c.get('deferred', 0)} deferred / {c.get('idk', 0)} idk / "
         f"{c['done']} done + {c['provisional']} provisional; "
         f"goals {g['open']} open / {g['blocked']} blocked / {g['done']} done; "
         f"infra {sc['open']} open / {sc['blocked']} blocked / {sc['done']} done"

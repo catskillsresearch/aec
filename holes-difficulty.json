@@ -6731,6 +6731,18 @@
    "unfinishedBlockers": 0
   }
  },
+ "fid_95_joint_boundary": {
+  "score": 72,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Generalize one-face transport to joint occurrence-tagged tuples across faces while preserving equality patterns.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
  "infra_9_7_above": {
   "score": 70,
   "tier": "T4",
