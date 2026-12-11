@@ -20,7 +20,18 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- First extract one bounded test in the two layout segments. The shared record
-keeps the selected lists fixed for the subsequent transport and assembly steps. -/
+keeps the selected lists fixed for the subsequent transport and assembly steps.
+
+Fidelity note (Dec 11 audit): the paper's `k(σ)` is the Proposition 6.3 function for the fixed
+two-segment layout (8) with designated term parts ("Close ν under the testing and placement
+costs for this fixed layout"; Proposition 6.3 is stated per fixed natural layout, and designated
+parts are covered by its ordinal-vector argument). Here the bound is `TT.g (max σ ℵ₀)`, the
+whole-model testing function of `Infra72TestingTail` (`infra_84_layout_bound_general` identifies
+the two). That identification is an interpretation, not in the paper, and may be stronger than
+the paper's claim; a faithful form would carry its own layout-testing function with closure of
+`ν` under it. The `AH`, `jAH` witnesses are also existential, which is weaker than "A_{H'},
+already embedded into C".
+-/
 theorem infra_84_questioned_small_test_general
     {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S)

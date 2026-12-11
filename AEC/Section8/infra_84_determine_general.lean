@@ -31,7 +31,18 @@ Assembly of aec.tex 3415–3416. `k` is the Proposition 6.3 function of
 `infra_84_layout_bound_general`, which does not depend on `H`, `H'`, or `V`. For one
 questioned test, the contrapositive of `infra_84_small_witness_general` supplies a
 disagreeing test of size at most `k(σ)`; `infra_84_thin_scheme_general` records that this
-witness still has size `< ν`. -/
+witness still has size `< ν`.
+
+Fidelity note (Dec 11 audit): the paper's `k(σ)` is the Proposition 6.3 function for the fixed
+two-segment layout (8) with designated term parts ("Close ν under the testing and placement
+costs for this fixed layout"; Proposition 6.3 is stated per fixed natural layout, and designated
+parts are covered by its ordinal-vector argument). Here `k ν σ := TT.g (max σ ℵ₀)`, the
+whole-model testing function of `Infra72TestingTail` (`infra_84_layout_bound_general` identifies
+the two). That identification is an interpretation, not in the paper, and may be stronger than
+the paper's claim; a faithful form would carry its own layout-testing function with closure of
+`ν` under it. The `AH`, `jAH` witnesses are also existential, which is weaker than "A_{H'},
+already embedded into C".
+-/
 theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)

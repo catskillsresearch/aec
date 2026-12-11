@@ -35,7 +35,18 @@ The witness is one joint test from `U` and `C` of size at most `g(max(σ, ℵ₀
 Proposition 6.3 bound of `TT`, on which `v` and `v'` disagree. The `C`-part factors
 through `A_{H'} → C`. Tests in `U'` are read by the specified map. This is not
 `Lemma84Conclusion`. The frame's levels are also required to lie in the retained
-Lemma 8.3 source tail, so its presentations are available at these exact levels. -/
+Lemma 8.3 source tail, so its presentations are available at these exact levels.
+
+Fidelity note (Dec 11 audit): the paper's `k(σ)` is the Proposition 6.3 function for the fixed
+two-segment layout (8) with designated term parts ("Close ν under the testing and placement
+costs for this fixed layout"; Proposition 6.3 is stated per fixed natural layout, and designated
+parts are covered by its ordinal-vector argument). Here the bound is `TT.g (max σ ℵ₀)`, the
+whole-model testing function of `Infra72TestingTail` (`infra_84_layout_bound_general` identifies
+the two). That identification is an interpretation, not in the paper, and may be stronger than
+the paper's claim; a faithful form would carry its own layout-testing function with closure of
+`ν` under it. The `AH`, `jAH` witnesses are also existential, which is weaker than "A_{H'},
+already embedded into C".
+-/
 theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
