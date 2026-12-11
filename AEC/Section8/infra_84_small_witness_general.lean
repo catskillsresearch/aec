@@ -7,6 +7,7 @@ public import AEC.Section8.infra_84_placed_general
 public import AEC.Section8.infra_84_layout_bound_general
 public import AEC.Section7.infra_72_testing_tail
 public import AEC.Section8.infra_84_questioned_C_factor_general
+public import AEC.Section8.infra_84_questioned_bounded_separation_general
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -66,7 +67,8 @@ theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : Sy
   obtain ⟨B, zC, hzC, ⟨localRealizations⟩⟩ :=
     infra_84_questioned_local_realizations_general W hpack layout F hνlayout hμlayout
       hσ v v' hα
-  sorry
+  exact infra_84_questioned_bounded_separation_general W TT F hνT σ hσ v v' hα
+    B zC hzC localRealizations hdis
 
 end
 end AEC
