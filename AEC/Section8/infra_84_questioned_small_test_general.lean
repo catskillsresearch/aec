@@ -68,10 +68,14 @@ theorem infra_84_questioned_small_test_general
      infra84_canonical_two_leg_ranges: layU is the transported Y-chart from H, and
      layA is the X-to-Y template edge at H'. This uses one D.template Y-chart.
 
-     Missing: export this result through the constructor's dependent layout transport,
-     identify that chart with the fixed kind-1 natural tester, and pass the resulting
-     common-chart certificate here. Then the ambient diagrams must be transported
-     together with the readings. No uniform bound or counterexample follows.
+     The remaining implication is stronger than exporting the constructor's raw ranges:
+     for an arbitrary B satisfying only the hypotheses above, each relevant designated
+     tester term on a small support must have a reading through B.layU or B.layA, with all
+     readings jointly preserving the diagrams in both ambients. HasTemplateStep controls
+     the strip action on template terms, and Compares compares lists only after their
+     U/AH parameters are supplied; neither currently gives this range-and-joint-reading
+     property. The raw constructor range lemma therefore does not apply to arbitrary B.
+     No counterexample has been established.
   -/
   sorry
 
