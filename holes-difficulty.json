@@ -6744,10 +6744,10 @@
   }
  },
  "fid_95_joint_boundary": {
-  "score": 102,
+  "score": 112,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The current Lean lemma is only single-face transport; cross-face equality needs the actual IteratedIncrement structure or an explicit joint-coherence invariant. The generic FaceFamily counterexample exposes missing hypotheses but does not refute the paper's marked C_n theorem.",
+  "reason": "The current Lean lemma is only single-face transport; cross-face equality needs the actual IteratedIncrement structure or an explicit joint-coherence invariant. The generic FaceFamily counterexample exposes missing hypotheses but does not refute the paper's marked C_n theorem. Attempted: the paper proves Lemma 9.5 with Theorem 9.6 by induction on n using Theorem 9.3 (IteratedIncrement), which is still open (infra_9_3_succ blocked); the facewise fragment cannot be extended without it. Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": false,

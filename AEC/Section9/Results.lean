@@ -179,7 +179,21 @@ theorem theorem_9_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (
         (s t : Set (Fin n)) (h : s ⊂ t), ¬ Function.Surjective ((C.faces hμ X).incl h.subset)) :=
   infra_9_3_assemble K n B r hr
 /-- Single-face transport step toward Lemma 9.5. This proves comparisons for a list from one
-proper face; it does not establish joint-diagram preservation across different faces. -/
+proper face; it does not establish joint-diagram preservation across different faces.
+
+Proof notes for the full (joint boundary) Lemma 9.5, board node `fid_95_joint_boundary`:
+* The paper proves Lemma 9.5 and Theorem 9.6 together by induction on `n` (aec.tex, "Proof of
+  Lemma 9.5 and Theorem 9.6"): for `n = 1` it uses Theorem 9.3 to identify full-scheme diagrams
+  on the base with projected diagrams; for `n = m + 1` it writes the two objects as
+  `(X⁻ ≤ Y⁻, b⁻)`, `(X⁺ ≤ Y⁺, b⁺)` over `C_m`, derives the type equality over `X⁻` along the
+  base arrow `e`, and then uses homogeneity and the lower-dimensional completion (Theorem 9.6 at
+  `m`) in the placement argument. So the full statement needs `CubeScheme.IteratedIncrement`
+  (Theorem 9.3, still open: `infra_9_3_succ`, `infra_9_3_remaining`) and cannot be proved from the
+  facewise fragment alone.
+* The generic `FaceFamily` statement is refuted by the audit counterexample, so any restatement
+  must be over `CubeScheme.IteratedIncrement` (or an explicit joint-coherence invariant), with
+  `BoundaryElt`-indexed tuples on the boundary union and equality data on the overlaps.
+* Prerequisites to record on the board: `infra_9_3_succ` and the Theorem 9.6 step at `m`. -/
 theorem lemma_9_5 (K : AbstractElementaryClass.{u}) (n : ℕ)
     (J Kf : FaceFamily K n) (h : BoundaryMap K J Kf) (D : StableDiagram K)
     (hpres : ∀ {M N : Model K.τ} {β : Type u}
