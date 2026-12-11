@@ -37,7 +37,8 @@ theorem infra_10_7_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (fa : ∀ i, Language.Embedding K.τ D.M0.carrier (A i).carrier)
       (Aθ : Model K.τ) (aθ : Language.Embedding K.τ Aθ.carrier Ns.carrier),
       K.Mem Ns ∧ K.Strong s ∧ K.Strong fs ∧ Model.card Ns = D.lam0 ∧
-      (∀ m, s (fs m) = B.copy m) ∧ (∀ z, ∃ y, s y = Z z) ∧ (∀ i, (xN i).map s = x i) ∧
+      (∀ m, s (fs m) = B.copy m) ∧ (∀ z, ∃ y, s y = Z z) ∧
+      (∀ z, ∃ y, s (aθ y) = Z z) ∧ (∀ i, (xN i).map s = x i) ∧
       (∀ i, K.Mem (A i) ∧ K.Strong (a i) ∧ K.Strong (fa i) ∧ Model.card (A i) = D.lam0) ∧
       (∀ i m, a i (fa i m) = fs m) ∧
       (∀ i, (∀ j, i ≤ j) → Set.range (a i) = Set.range fs) ∧
@@ -47,6 +48,24 @@ theorem infra_10_7_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       K.Mem Aθ ∧ K.Strong aθ ∧ Set.range aθ = {y | ∃ i, y ∈ Set.range (a i)} ∧
       (∀ i j, i < j → ∀ y ∈ xN i, y ∈ Set.range (a j)) ∧
       (∀ i, IsProductOverModel D (fa i) (a i) (xN i)) := by
+  /- Proof notes for a later attempt:
+     * The λ₀-sized section must contain `M₀`, `Z`, and all copies `x_i`;
+       the cardinal bounds make this possible by downward Löwenheim–Skolem.
+     * The union `Aθ` must also contain the lifted `Z`-parameters. The current
+       `hsZ` only places them in `Ns`; without their membership in the chain
+       union, the local-character step for `tp(Z/Aθ)` cannot be applied.
+     * At each successor, Theorem 7.13 supplies an all-dominated increment
+       with the required product type, but the result must be embedded into
+       `Ns` over the already placed base and the specified next copy. The
+       embeddings must then be made coherent with the earlier chain maps.
+     * At limits, finite domination must preserve freeness of each later
+       finite list, and the union ranges must be a strong submodel of `Ns`.
+       The statement currently has no helper for this primeness-and-coherence
+       construction.
+     * `infra_10_7_st_copies` gives the independent copies, while
+       `infra_10_7_prime_avoid` handles one avoiding submodel. Neither assembles
+       the stage-by-stage product witnesses into this continuous chain.
+  -/
   sorry
 
 end

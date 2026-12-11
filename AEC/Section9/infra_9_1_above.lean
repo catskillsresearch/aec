@@ -50,6 +50,20 @@ theorem infra_9_1_above {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u
           (e : p.idx ⊕ q.idx ≃ joint.idx), #p.idx < μ → #q.idx < μ →
           (IsProduct p.toFull q.toFull joint.toFull e ↔
             IsProduct p.toProj q.toProj joint.toProj e) := by
+  /- Proof notes for a later attempt:
+     * `P.Comparison` compares diagrams only for tuples in the retained
+       vertices (`SchemeProjection.Retained`). The first goal compares types
+       over the entire `C`-base, including its forgotten vertices.
+     * A common amalgam witnessing equality after projection need not visibly
+       lift to a common `C`-amalgam fixing those forgotten base components.
+       `SchemeProjection` currently has no lift/fullness or generation field
+       that supplies such an extension.
+     * Before proving the equivalence, either derive this lifting property
+       from the two working packages, or identify the needed extra hypothesis
+       (for example, that the forgotten base data are determined by the
+       retained part). The free-lift and product clauses depend on this type
+       correspondence and do not bypass it.
+  -/
   sorry
 
 end

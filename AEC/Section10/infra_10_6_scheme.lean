@@ -37,6 +37,18 @@ theorem infra_10_6_scheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
       (∀ μ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ),
         ∃ f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y),
           W.IsStructIso (X := X) (Y := Y) f) := by
+  /- Proof notes for a later attempt:
+     * Categoricity can identify pointed models once the scheme exists, but
+       `IsWorkingPackage` also requires a term presentation, chain unions,
+       mixed downward closure, saturation, and exhaustion. A class of pointed
+       models with copy-preserving embeddings is not by itself a package.
+     * The presentation must encode the distinguished `M₀` copy as fixed
+       initial data and show that substitutions preserve it. This is also what
+       is needed to construct `C : PointedCopies D W` with `C.IsPointedScheme`.
+     * The later `infra_10_6_pB_*` results assume this `W` and `C`; they cannot
+       supply the missing construction. Build the pointed term template and
+       prove the package clauses before reusing those results.
+  -/
   sorry
 
 end

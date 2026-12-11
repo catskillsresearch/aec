@@ -38,6 +38,19 @@ theorem infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
+  /- Proof notes for a later attempt:
+     * The lower-dimensional `ExactBoundaryLiftingAt` hypotheses extend one
+       prescribed boundary at a time; they do not directly identify the joint
+       diagram of occurrences on incomparable faces.
+     * A differing diagram needs a bounded splitting-tree witness. At each
+       split, lift the prescribed maps on proper subfaces coherently, retain
+       the occurrence tags, and pass the distinguishing query to the top
+       models. The resulting number of distinct branches must contradict the
+       working-scheme orbit bound at a sufficiently closed level.
+     * The generic overlap counterexample does not refute this strengthened
+       statement: its hypotheses do not supply the lower-dimensional exact
+       boundary lifts.
+  -/
   sorry
 
 end

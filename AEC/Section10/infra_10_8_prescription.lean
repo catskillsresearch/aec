@@ -62,6 +62,27 @@ theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUn
           Model.card B.M ∈ T ∧ κ ≤ Model.card B.M ∧
           SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
             (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
+  /- Proof notes for a later attempt:
+     * `infra_10_8_bounds` supplies the uniform `β` and `lam`; this theorem
+         still has to extract the named approximation list from each
+         nonalgebraic singleton type and define the relation `R`.
+     * The intended descriptor is the majority prescription on joint diagrams
+         of that list with bounded queries. The list length must be bounded
+         independently of `A`, and the prescription must recover `r` at `A`.
+     * To prove uniqueness and free-arrow preservation, transport those
+         majority answers to equal named diagrams and compare them at the
+         receiving model's eligible level. A generic free extension alone does
+         not provide this uniform, name-preserving prescription.
+     * The remaining proof should reuse the single-model approximation and
+         majority construction from Theorem 6.10 and the bounded-diagram
+         homogeneity in `hpack`'s downstream working package; the main unresolved
+         work is making the descriptor and cross-level transport explicit.
+     * The existing `infra_610_place_on_B` constructs a free lift for one
+         chosen approximation sequence. It does not choose one bounded named
+         descriptor whose predicate `R` works uniformly for every matching
+         model, nor prove that this predicate recurs and transports along all
+         arrows in `T`.
+  -/
   sorry
 
 end

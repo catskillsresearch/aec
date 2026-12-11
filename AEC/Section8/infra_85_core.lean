@@ -45,6 +45,24 @@ theorem infra_85_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
               ∃ toU : MarkedArrow K S W P U Z, ∀ i,
                 SystemArrow.comp (incl i).onX toU.onX = (toZ i).onX ∧
                 SystemArrow.comp (incl i).onY toU.onY = (toZ i).onY := by
+  /- Proof notes for a later attempt:
+     * `hpack` supplies unions and cocones for the underlying X- and Y-chains,
+       but the componentwise union is not yet a `MarkedPair`: the mark's
+       coherence, its prescribed marginal over the union base, and
+       `AllDominated` for the whole union still have to be proved.
+     * `AllDominated` is not a formal consequence of stagewise domination.
+       For a tuple spanning a limit, the English proof constructs small marked
+       pairs inside the chain and maps them into an all-dominated extension,
+       preserving types over the entire union base.
+     * The key limit invariant requires scheduled approximate retractions and
+       equation (9) in `AEC/Section8/text.md`: every bounded tuple from a
+       small top has the same type over the full union base as its image.
+       Ordinary chain-union clauses do not establish this.
+     * The current `infra_85_*_general` declarations in `Lemma85Steps.lean`
+       return only `True`; they are not usable proof steps. Formalize the
+       small-pair construction and its type transport before deriving marked
+       union and common-upper-bound clauses.
+  -/
   sorry
 
 end

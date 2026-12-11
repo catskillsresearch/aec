@@ -913,7 +913,6 @@
   ],
   "infra_10_7_st_local": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -1223,19 +1222,16 @@
   ],
   "infra_11_12_cu_indep": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_12_cu_reflect": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_12_cu_span": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7420,7 +7416,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-11T01:29:13Z",
+ "generated": "2026-12-11T11:22:16Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

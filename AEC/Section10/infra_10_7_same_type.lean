@@ -95,11 +95,11 @@ theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       hβ.trans_lt (Order.lt_succ _)
     obtain ⟨x, hx, hagree, hindx⟩ := infra_10_7_st_copies K D hD hD0 hls0 W hW C T
       (Order.succ D.lam0) hTc B N g hBW hB hN hg xs hpts hindep β Z _ hθreg hβθ hθl
-    obtain ⟨Ns, s, fs, xN, A, a, fa, Aθ, aθ, hNs, hs, hfs, hNsc, hsc, hsZ, hxN, hA, hac, hbot,
+    obtain ⟨Ns, s, fs, xN, A, a, fa, Aθ, aθ, hNs, hs, hfs, hNsc, hsc, hsZ, hZin, hxN, hA, hac, hbot,
       hmono, hlim, hAθ, haθ, hAθr, hin, hfree⟩ :=
       infra_10_7_st_chain K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x hindx
     obtain ⟨j, hj⟩ := infra_10_7_st_local K D hD hD0 hls0 B hB hcardB β Z _ hθreg hβθ hθl x
-      Ns s fs xN A a fa Aθ aθ hNs hs hfs hNsc hsc hsZ hxN hA hac hbot hmono hlim hAθ haθ hAθr
+      Ns s fs xN A a fa Aθ aθ hNs hs hfs hNsc hsc hsZ hZin hxN hA hac hbot hmono hlim hAθ haθ hAθr
       hin hfree
     have hk := infra_10_7_st_known K D hD hD0 hls0 B hB N₀ g₀ ys hN₀ hg₀ hreal hwit β Z
       (hβ.trans hsz.le)

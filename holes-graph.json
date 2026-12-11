@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-11T03:47:00Z",
+ "updated": "2026-12-11T11:25:35Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 39,
- "doneCount": 1665,
+ "sorryCount": 35,
+ "doneCount": 1669,
  "counts": {
-  "open": 28,
-  "blocked": 30,
-  "deferred": 0,
+  "open": 22,
+  "blocked": 31,
+  "deferred": 1,
   "provisional": 101,
-  "done": 1665,
+  "done": 1669,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 28,
-  "blocked": 30,
-  "deferred": 0,
+  "open": 22,
+  "blocked": 31,
+  "deferred": 1,
   "provisional": 70,
-  "done": 1496,
+  "done": 1500,
   "idk": 0
  },
  "legend": {
@@ -52,15 +52,15 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
-   "T4": 10,
-   "T5": 3
+   "T3": 0,
+   "T4": 9,
+   "T5": 2
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 10,
+   "T4": 12,
    "T5": 3
   },
   "deferred": {
@@ -1790,7 +1790,7 @@
    "paper": "Proposition 6.15 at the paper's strength: an arbitrary fresh convex strip (arbitrary arrangement of countably many disjoint convex level-size substrips) inserted into J; every same-level extension of P.E(J) embeds strongly into P.E(J+) over P.E(J)",
    "sectionTitle": "Section 6",
    "verified": true,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_615_realize_in_substrip"
@@ -2012,7 +2012,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Formalize the English Lemma 9.5 conclusion for arbitrary occurrence-tagged lists from the union of proper faces, including cross-face equality information. The existing lemma_9_5 theorem only handles a list in one fixed face.",
+   "detail": "The generic FaceFamily version is false: AEC.Audit.lemma_9_7_false gives a boundary automorphism on a face family with a nonformal overlap in the top, collapsing two cross-face entries and changing their equality diagram. An honest Lemma 9.5 needs extra structure, such as a marked CubeScheme or an explicit joint-coherence premise that rules out this example; the existing one-face lemma alone is insufficient.",
    "path": "main",
    "paperGoal": false,
    "paper": "Lemma 9.5: joint boundary diagrams across faces",
@@ -2023,14 +2023,14 @@
    "deps": [],
    "blockers": [],
    "idk": false,
-   "startStep": "State the comparison for a BoundaryElt-indexed tuple and map every occurrence into the top; make the claim cover entries from distinct faces so equality tests are included.",
+   "startStep": "Recast the claim for marked CubeScheme faces (or add a precise joint-coherence hypothesis), rule out the nonformal-overlap counterexample, then prove preservation for BoundaryElt-indexed tuples.",
    "kind": "fid",
-   "column": 1,
+   "column": 2,
    "difficulty": {
-    "score": 72,
+    "score": 92,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Generalize one-face transport to joint occurrence-tagged tuples across faces while preserving equality patterns.",
+    "reason": "The generic claim is refuted by the nonformal-overlap example in AEC.Audit.lemma_9_7_false; a structural restatement for marked CubeSchemes or explicit joint coherence is needed before proving it.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": false,
@@ -7827,8 +7827,8 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "The pointed working scheme: bounded-diagram homogeneity, the pointed package, and amalgamation of realizations of p₀.",
-    "score": 66,
+    "reason": "The core missing construction is a pointed term template with fixed M₀ data, plus proofs of all working-package clauses (chain unions, mixed downward closure, saturation, exhaustion, presentation); categoricity only identifies objects after that package exists.",
+    "score": 96,
     "tier": "T4",
     "tierName": "hard"
    },
@@ -8633,8 +8633,7 @@
     "infra_10_7_st_uniq"
    ],
    "blockers": [
-    "infra_10_7_st_chain",
-    "infra_10_7_st_local"
+    "infra_10_7_st_chain"
    ],
    "difficulty": {
     "features": {
@@ -8717,8 +8716,8 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Theorem 7.13 witness chain inside a λ₀-section of B.",
-    "score": 80,
+    "reason": "Finite independence does not construct the required coherent λ₀-model chain. Each Theorem 7.13 all-dominated increment must be embedded into the fixed section over the prior stage and specified copy, with coherent maps and unions at limits.",
+    "score": 90,
     "tier": "T5",
     "tierName": "major theorem"
    },
@@ -8848,7 +8847,7 @@
    "label": "10.7 converse: local character + Prop 6.12 base change",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_st_local.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4084: 'local character applies to tp(Z/A_θ) ... The base-change identity in Proposition 6.12 therefore says that x_j has product with Z over M₀.'",
    "path": "main",
@@ -8861,10 +8860,9 @@
    "paperGoal": false,
    "paper": "10.7 converse: local character + Prop 6.12 base change",
    "sectionTitle": "Section 10",
-   "verified": false,
+   "verified": true,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -8877,8 +8875,8 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Local character for tp(Z/A_θ) plus Prop 6.12 base change.",
-    "score": 80,
+    "reason": "Requires the query to lie in the chain union (now explicit as hZin), then local character and Proposition 6.12 base change must produce a product witness over M₀ and realize it over B.",
+    "score": 90,
     "tier": "T5",
     "tierName": "major theorem"
    },
@@ -9404,8 +9402,8 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "The anchored prescription: majority on the named list, uniqueness, freeness along name-preserving arrows, and recurrence.",
-    "score": 64,
+    "reason": "The uniform approximation list is not yet extracted from each singleton type; existing free-lift helpers are sequence-specific, while the named majority predicate and its uniqueness, recurrence, and arrow transport must work uniformly across eligible levels.",
+    "score": 94,
     "tier": "T4",
     "tierName": "hard"
    },
@@ -9577,7 +9575,7 @@
      "unfinishedBlockers": 0
     },
     "reason": "Marked iterations, the directed colimit with few points, a model with more than λ points, and the isomorphism over M₀.",
-    "score": 84,
+    "score": 94,
     "tier": "T5",
     "tierName": "major"
    },
@@ -10991,10 +10989,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 62,
+    "score": 102,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Free lift of a fresh singleton stays fresh: dependence would put too many independent points in a flat of smaller relative rank.",
+    "reason": "The available FreshUniqueness/type-bridge lemmas apply only after joint freshness is known. The rank contradiction still needs Claim 6.9's support-copy/majority construction to produce a common diagram match and transport each finite dependence witness.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -11590,7 +11588,7 @@
    "label": "Claim 11.12 chosen: the union and its pieces",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_ch_union.lean",
-   "status": "blocked",
+   "status": "deferred",
    "blocker": null,
    "detail": "aec.tex 4542 'In the union let C_s consist of the requested coordinates of label s. These sets are independent, together with the pieces of X ... Thus the span identities hold in both directions. The C_s are precisely complementary pieces of the union'",
    "path": "main",
@@ -11601,11 +11599,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_12_cu_indep",
-    "infra_11_12_cu_reflect",
-    "infra_11_12_cu_span"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_12_bd_limit",
@@ -11742,7 +11736,7 @@
    "label": "Claim 11.12 chosen: the new pieces are independent",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_cu_indep.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4542 'These sets are independent, together with the pieces of X, because they are subsets of the target partition.'",
    "path": "main",
@@ -11750,8 +11744,8 @@
    "paperGoal": false,
    "paper": "Claim 11.12 chosen: the new pieces are independent",
    "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -11759,7 +11753,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11771,7 +11764,7 @@
    "label": "Claim 11.12 chosen: spans reflect along the union map",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_cu_reflect.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4542 'an element occurs at a stage, is spanned there by the gained pieces and the old pieces, and the finite target supports of those gained pieces were requested at the next stage'; 4012 'Strong embeddings over M₀ preserve and reflect both membership in P and finite independence'",
    "path": "main",
@@ -11779,8 +11772,8 @@
    "paperGoal": false,
    "paper": "Claim 11.12 chosen: spans reflect along the union map",
    "sectionTitle": "Section 11",
-   "verified": false,
-   "sorryCount": 1,
+   "verified": true,
+   "sorryCount": 0,
    "holes": [],
    "blockers": [],
    "declKind": "theorem",
@@ -11788,7 +11781,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -11800,7 +11792,7 @@
    "label": "Claim 11.12 chosen: span identities in both directions",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_cu_span.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4542 'Conversely the closed P-set of each union vertex contains all the indicated coordinates below its label. Thus the span identities hold in both directions.'",
    "path": "main",
@@ -11808,7 +11800,7 @@
    "paperGoal": false,
    "paper": "Claim 11.12 chosen: span identities in both directions",
    "sectionTitle": "Section 11",
-   "verified": false,
+   "verified": true,
    "sorryCount": 1,
    "holes": [],
    "blockers": [],
@@ -11817,7 +11809,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -14642,10 +14633,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 68,
+    "score": 98,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
+    "reason": "The supporting setup/construction/estimate/coherence/closure lemmas are only True placeholders. The induction needs a tagged boundary-comparison proof and in-target realization specialized to ih, without circular global dependencies.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -14683,10 +14674,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 74,
+    "score": 94,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
+    "reason": "Needs a bounded splitting-tree witness for differing joint diagrams on incomparable faces; individual lower-dimensional lifts must be assembled coherently while retaining occurrence tags, then contradicted by the orbit bound.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -14694,7 +14685,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 10,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15176,10 +15167,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 56,
-    "tier": "T3",
-    "tierName": "medium",
-    "reason": "A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
+    "score": 96,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "The general PlacedTester does not handle queries tagged across designated parts. A new valid-vector/frozen-data witness argument must preserve each part tag through coordinatewise embeddings and bound bad witnesses uniformly.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -15187,7 +15178,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 10,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15273,7 +15264,7 @@
    "label": "Lem 12.6 above a threshold",
    "section": 12,
    "file": "AEC/Section12/infra_12_6_above.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "An unoccupied convex strip realizes a placed comparison inside the original presentation.",
    "path": "main",
@@ -15284,9 +15275,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "lemma_12_5"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "lemma_12_5"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -15306,7 +15301,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 11,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -50228,10 +50223,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 66,
+    "score": 96,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Increasing chains of marked pairs of the right cardinality have a marked-pair union.",
+    "reason": "Underlying chain unions do not yield a marked union: AllDominated fails to pass to spanning-limit tuples without the paper's scheduled approximate retractions and type preservation over the full union base; current step declarations are only True stubs.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -51055,7 +51050,7 @@
    "label": "Thm 8.6 doubled scheme",
    "section": 8,
    "file": "AEC/Section8/infra_86_scheme.lean",
-   "status": "open",
+   "status": "blocked",
    "blocker": null,
    "detail": "The marked-pair construction is a working scheme on the doubled shape.",
    "path": "main",
@@ -51066,9 +51061,13 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "lemma_8_5"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "lemma_8_5"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -51077,7 +51076,7 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 68,
+    "score": 78,
     "tier": "T4",
     "tierName": "hard",
     "reason": "The marked-pair construction is a working scheme on the doubled shape.",
@@ -51088,7 +51087,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "Define the doubled system shape and prove its object and arrow clauses independently."
   },
   {
@@ -51118,10 +51117,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 66,
+    "score": 96,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Projection is a bijection on bounded retained types and preserves free lifts and free products.",
+    "reason": "The reverse type implication needs a C-amalgam lifting property: SchemeProjection.Comparison controls retained tuples only, while SameGaloisType over C includes forgotten base components. No fullness or generation clause currently supplies that lift.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -51129,7 +51128,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 1,
+   "column": 2,
    "startStep": "Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts."
   },
   {
@@ -51440,7 +51439,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2
+   "column": 3
   },
   {
    "id": "infra_9_2_assemble",
@@ -52006,7 +52005,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 2,
+   "column": 3,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52101,7 +52100,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 3,
    "startStep": "After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant."
   },
   {
@@ -52412,7 +52411,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 4,
    "startStep": "After Theorem 9.6 is available, set up the boundary-automorphism orbit contradiction with a bounded fixing tuple."
   },
   {
@@ -52724,7 +52723,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 5,
    "startStep": "After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests."
   },
   {
@@ -63904,6 +63903,11 @@
    "kind": "hard"
   },
   {
+   "from": "lemma_8_5",
+   "to": "infra_86_scheme",
+   "kind": "hard"
+  },
+  {
    "from": "infra_86_from_lemma_8_5",
    "to": "infra_86_assemble",
    "kind": "hard"
@@ -64857,6 +64861,12 @@
    "from": "lemma_12_5",
    "to": "infra_12_6_assemble",
    "kind": "hard"
+  },
+  {
+   "from": "lemma_12_5",
+   "to": "infra_12_6_above",
+   "kind": "hard",
+   "note": "The realization proof uses Lemma 12.5's testing bound for the permitted parameter layout."
   },
   {
    "from": "lemma_6_14",
@@ -70493,17 +70503,10 @@
   }
  ],
  "frontier": [
-  "fid_95_joint_boundary",
   "infra_10_7_prime_hull",
   "infra_10_7_st_chain",
-  "infra_10_7_st_local",
-  "infra_12_3_above",
-  "infra_12_5_raw",
-  "infra_12_6_above",
   "infra_84_small_witness_general",
-  "infra_85_core",
-  "infra_86_scheme",
-  "infra_9_1_above"
+  "infra_85_core"
  ],
  "columnCount": 12
 }

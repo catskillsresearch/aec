@@ -27,6 +27,20 @@ theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         ∀ μ ∈ T, ExactBoundaryLiftingAt D m L μ)
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → ExactBoundaryLiftingAt D n L μ := by
+  /- Proof notes for a later attempt:
+     * The boundary-diagram and inside-target extension arguments are separate
+       substeps; the former needs occurrence-tagged lists from multiple faces.
+     * Do not use the global Lemmas 12.3, 12.5, and 12.6 as hard prerequisites
+       here. Their assembly depends transitively on Theorem 12.2, so those
+       edges make a cycle. The induction step needs versions specialized to
+       this `ih` (or a mutually proved package), not the global conclusions.
+     * Any step-local testing/realization statements must expose the fewer-axis
+       lifting hypothesis explicitly so the induction closes without circular
+       reliance on the theorem being proved.
+     * The current supporting module contains only placeholder `True` lemmas
+       for the setup, construction, estimate, coherence, and closure steps;
+       none supplies the occurrence-tagged comparison or target realization.
+  -/
   sorry
 
 end

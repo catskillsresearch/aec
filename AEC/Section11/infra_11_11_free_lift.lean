@@ -24,6 +24,25 @@ theorem infra_11_11_free_lift (K : AbstractElementaryClass.{u}) (S : SystemShape
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftFresh K S W Gd T hT := by
+  /- Proof notes for a later attempt:
+     * The rank contradiction in the English proof only applies after producing,
+       for every finite dependence witness `c`, an approximation tuple in `V`
+       with the required joint diagram with `c`.
+     * That tuple must be independent over `D_s(X)` and retain its free-lift
+       marginal. The coordinatewise majority bounds need one common
+       approximation index outside the finite union of exceptional sets.
+     * The resulting diagram equality must be upgraded by `hpack` to a system
+       isomorphism fixing `c`; only then can dependence be transported into
+       `D_s(V)` and contradict the larger relative rank.
+     * `Gd.fresh μ` only gives uniqueness after both tuples are already shown
+       jointly fresh. It cannot provide the missing fresh comparison tuple or
+       transfer the assumed dependence of `q` by itself.
+     * `infra_11_11_fresh_pi` and `infra_11_11_product` consume
+       `FreeLiftFresh`; they do not supply this first clause. The missing
+       construction is the Claim 6.9 support-copy/majority argument for this
+       arbitrary tied free lift, with its diagram and freshness transport made
+       explicit.
+  -/
   sorry
 
 end

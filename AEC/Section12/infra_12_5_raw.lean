@@ -22,6 +22,29 @@ open FirstOrder Cardinal
 
 theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Lemma125Conclusion K E D := by
+  /- Proof notes for a later attempt:
+     * The existing `PlacedTester` from Proposition 4.8 bounds tests by small
+       sets of positions when agreement is known for every term supported
+       there. Here the hypothesis only tests terms that each lie in one
+       designated part `J_A`.
+     * Replacing the designated parts by their union is not justified: a term
+       supported across different parts need not be an allowed parameter, so
+       the stronger `PlacedTester` premise is unavailable.
+     * `PlacedTester` is stated for arbitrary tests supported on a small
+       position set in one well-order; `Lemma125Conclusion` instead tests a
+       tagged union of term sets, and a query may combine different part tags.
+     * The missing step is a designated-part version of the frozen-data /
+       bad-vector argument. It must preserve each query's part tag under the
+       coordinatewise embeddings and bound small witnesses uniformly over the
+       fixed descriptors and the retained tuple `c`.
+     * The paper's reduction freezes `J₀`, the candidate and `c` supports, and
+       every exceptional rational fiber; the remaining data are ordinal
+       lengths indexed by tile label and strict cuts of the frozen order.
+       Formalizing the valid-vector class and its coordinatewise embeddings is
+       the core gap before applying the existing witness-set lemma.
+     * Keep the corrected `hquery` bound, which includes `ι`; the earlier
+       statement omitting it is refuted by `AEC.Audit.lemma_12_5_original_false`.
+  -/
   sorry
 
 end

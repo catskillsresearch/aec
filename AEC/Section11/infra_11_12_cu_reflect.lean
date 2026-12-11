@@ -32,7 +32,21 @@ theorem infra_11_12_cu_reflect {K : AbstractElementaryClass.{u}} [CategoricalUnb
     (hB : B ⊆ U.inP t) {z : (U.vertex t).carrier}
     (hz : h.onVertex t z ∈ PointClosureOf (Y.indep t) (h.onVertex t '' B)) :
     z ∈ PointClosureOf (U.indep t) B := by
-  sorry
+  have hBimage : h.onVertex t '' B ⊆ Y.inP t := by
+    rintro _ ⟨x, hx, rfl⟩
+    rw [PY.inP_eq t]
+    exact point_image K D hD (U.vertex t) (Y.vertex t) (PU.copy t) (PY.copy t)
+      (h.onVertex t) (U.inK t) (Y.inK t) (PU.copy_strong t) (h.onVertex_strong t)
+      (h.pointed t) (by simpa only [PU.inP_eq t, Set.mem_ofPred_eq] using hB hx)
+  have htarget :
+      h.onVertex t z ∈ (PY.mat hD hls0 hY t).closure (h.onVertex t '' B) := by
+    rw [← PY.pcl_eq hD hls0 hY t hBimage]
+    exact hz
+  have hsource : z ∈ (PU.mat hD hls0 hU t).closure B := by
+    rw [h.toEmb.mat_comap hD hls0 hU hY t, Matroid.comap_closure_eq]
+    exact htarget
+  rw [PU.pcl_eq hD hls0 hU t hB]
+  exact hsource
 
 end
 end AEC

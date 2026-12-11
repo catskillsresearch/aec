@@ -895,7 +895,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Full port of the single-scheme proof to an arbitrary working scheme (template, general closure); the single proofs use P.D, P.g, P.tester and oneVertexShape directly.",
-  "score": 90,
+  "score": 100,
   "tier": "T5",
   "tierName": "major"
  },
@@ -5862,8 +5862,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "The pointed working scheme: bounded-diagram homogeneity, the pointed package, and amalgamation of realizations of p\u2080.",
-  "score": 66,
+  "reason": "The core missing construction is a pointed term template with fixed M₀ data, plus proofs of all working-package clauses (chain unions, mixed downward closure, saturation, exhaustion, presentation); categoricity only identifies objects after that package exists.",
+  "score": 96,
   "tier": "T4",
   "tierName": "hard"
  },
@@ -6030,8 +6030,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "The anchored prescription: majority on the named list, uniqueness, freeness along name-preserving arrows, and recurrence.",
-  "score": 64,
+  "reason": "The uniform approximation list is not yet extracted from each singleton type; existing free-lift helpers are sequence-specific, while the named majority predicate and its uniqueness, recurrence, and arrow transport must work uniformly across eligible levels.",
+  "score": 94,
   "tier": "T4",
   "tierName": "hard"
  },
@@ -6043,7 +6043,7 @@
    "unfinishedBlockers": 0
   },
   "reason": "Marked iterations, the directed colimit with few points, a model with more than \u03bb points, and the isomorphism over M\u2080.",
-  "score": 84,
+  "score": 94,
   "tier": "T5",
   "tierName": "major"
  },
@@ -6168,10 +6168,10 @@
   }
  },
  "infra_11_11_free_lift": {
-  "score": 62,
+  "score": 102,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Free lift of a fresh singleton stays fresh: dependence would put too many independent points in a flat of smaller relative rank.",
+  "reason": "The available FreshUniqueness/type-bridge lemmas apply only after joint freshness is known. The rank contradiction still needs Claim 6.9's support-copy/majority construction to produce a common diagram match and transport each finite dependence witness.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6648,10 +6648,10 @@
   }
  },
  "infra_12_2_step": {
-  "score": 68,
+  "score": 98,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Exact lifting on fewer axes gives exact lifting for one shape above a threshold.",
+  "reason": "The supporting setup/construction/estimate/coherence/closure lemmas are only True placeholders. The induction needs a tagged boundary-comparison proof and in-target realization specialized to ih, without circular global dependencies.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6660,10 +6660,10 @@
   }
  },
  "infra_12_3_above": {
-  "score": 74,
+  "score": 94,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Fewer-axis exact lifting makes a boundary isomorphism preserve bounded diagrams in the two tops.",
+  "reason": "Needs a bounded splitting-tree witness for differing joint diagrams on incomparable faces; individual lower-dimensional lifts must be assembled coherently while retaining occurrence tags, then contradicted by the orbit bound.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6672,10 +6672,10 @@
   }
  },
  "infra_12_5_raw": {
-  "score": 56,
-  "tier": "T3",
-  "tierName": "medium",
-  "reason": "A testing bound in the maximum of the two lengths makes agreement on small queries yield every bounded query.",
+  "score": 96,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "The general PlacedTester does not handle queries tagged across designated parts. A new valid-vector/frozen-data witness argument must preserve each part tag through coordinatewise embeddings and bound bad witnesses uniformly.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6696,10 +6696,10 @@
   }
  },
  "infra_9_1_above": {
-  "score": 66,
+  "score": 96,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Projection is a bijection on bounded retained types and preserves free lifts and free products.",
+  "reason": "The reverse type implication needs a C-amalgam lifting property: SchemeProjection.Comparison controls retained tuples only, while SameGaloisType over C includes forgotten base components. No fullness or generation clause currently supplies that lift.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6732,10 +6732,10 @@
   }
  },
  "fid_95_joint_boundary": {
-  "score": 72,
+  "score": 92,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Generalize one-face transport to joint occurrence-tagged tuples across faces while preserving equality patterns.",
+  "reason": "The generic claim is refuted by the nonformal-overlap example in AEC.Audit.lemma_9_7_false; a structural restatement for marked CubeSchemes or explicit joint coherence is needed before proving it.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": false,
@@ -6876,10 +6876,10 @@
   }
  },
  "infra_85_core": {
-  "score": 66,
+  "score": 96,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Increasing chains of marked pairs of the right cardinality have a marked-pair union.",
+  "reason": "Underlying chain unions do not yield a marked union: AllDominated fails to pass to spanning-limit tuples without the paper's scheduled approximate retractions and type preservation over the full union base; current step declarations are only True stubs.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6888,7 +6888,7 @@
   }
  },
  "infra_86_scheme": {
-  "score": 68,
+  "score": 78,
   "tier": "T4",
   "tierName": "hard",
   "reason": "The marked-pair construction is a working scheme on the doubled shape.",
@@ -7458,8 +7458,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Theorem 7.13 witness chain inside a \u03bb\u2080-section of B.",
-  "score": 80,
+  "reason": "Finite independence does not construct the required coherent λ₀-model chain. Each Theorem 7.13 all-dominated increment must be embedded into the fixed section over the prior stage and specified copy, with coherent maps and unions at limits.",
+  "score": 90,
   "tier": "T5",
   "tierName": "major theorem"
  },
@@ -7470,8 +7470,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Local character for tp(Z/A_\u03b8) plus Prop 6.12 base change.",
-  "score": 80,
+  "reason": "Use hZin and regularity to find one chain stage containing the whole query, then transport its product witnesses through the strong embedding into B.",
+  "score": 90,
   "tier": "T5",
   "tierName": "major theorem"
  },
