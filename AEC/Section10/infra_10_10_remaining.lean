@@ -116,7 +116,7 @@ theorem infra_10_10_point_card {K : AbstractElementaryClass.{u}} {D : MinimalDat
 
 /-- No-growth on the tail, and `|P(M)| = ‖M‖` above the threshold from Theorem 10.9. -/
 theorem infra_10_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hΔ : DiagramRestricts D) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (hΔ : DiagramRestricts D) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -124,7 +124,7 @@ theorem infra_10_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbo
         Function.Bijective f) ∧
       ∀ M : PointedModel K D, lam < Model.card M.M →
         #{x | InPointSet D M.M M.copy x} = Model.card M.M := by
-  obtain ⟨lam, hlam, hls, hlevel⟩ := infra_10_9_remaining K D hD
+  obtain ⟨lam, hlam, hls, hlevel⟩ := infra_10_9_remaining K D hD hD0
   have hNoGrowth :
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →

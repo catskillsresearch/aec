@@ -155,9 +155,12 @@ theorem lemma_8_4 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     Lemma84Conclusion W P :=
   infra_84_assemble W P hpack harr hfix hiso hTA hord hElig
 /-- English (Lemma 8.5): assemble chain closure from English-step tips. -/
-theorem infra_85_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+theorem infra_85_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma85Conclusion W P := by
   have := infra_85_fix_level_general W P hpack harr hiso
   have := infra_85_mark_continuity_general W P hpack harr hiso
@@ -165,35 +168,42 @@ theorem infra_85_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   have := infra_85_small_pair_system_general W P hpack harr hiso
   have := infra_85_extend_via_84_general W P hpack harr hiso
   have := infra_85_limit_union_general W P hpack harr hiso
-  exact infra_85_remaining W P hpack harr hiso
-theorem lemma_8_5 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+  exact infra_85_remaining W P hpack harr hfix hiso hTA hord hElig
+theorem lemma_8_5 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
-    (_hiso : P.CommutesWithIso) : Lemma85Conclusion W P :=
-  infra_85_assemble W P _hpack _harr _hiso
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
+    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    Lemma85Conclusion W P :=
+  infra_85_assemble W P hpack harr hfix hiso hTA hord hElig
 /-- English (Theorem 8.6): assemble the marked-increment working package. -/
-theorem infra_86_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+theorem infra_86_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (_hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (P : StationaryPrescription K S W)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
+    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Theorem86Conclusion W DD P R := by
   have := infra_86_from_lemma_8_2 W hW P
   have := infra_86_from_lemma_8_3 W hW P
   have := infra_86_from_lemma_8_5 W hW P
   have := infra_86_componentwise_coherence W hW P
   have := infra_86_eligible_subclass_retained W hW R hR
-  exact infra_86_remaining W hW harr _hne P R hR
+  exact infra_86_remaining W hW harr _hne P R hR hfix hiso hTA hord hElig
 /-- **Theorem 8.6** (The marked-increment working package). Glue over `infra_86_assemble`. -/
-theorem theorem_8_6 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+theorem theorem_8_6 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
     (P : StationaryPrescription K S W)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
+    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Theorem86Conclusion W DD P R :=
-  infra_86_assemble W hW harr hne P R hR
+  infra_86_assemble W hW harr hne P R hR hfix hiso hTA hord hElig
 
 end
 end AEC

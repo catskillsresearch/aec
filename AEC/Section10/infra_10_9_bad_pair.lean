@@ -21,7 +21,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →

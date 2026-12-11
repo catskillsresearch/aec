@@ -2,6 +2,7 @@ module
 
 public import AEC.Section14.ResultsSupport
 public import AEC.Section1.LoewenheimSkolem
+public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Theorem 14.5 (Categoricity on a tail)
@@ -26,7 +27,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_14_5_point (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
-    ∃ (D : MinimalData K) (hD : D.ProductAxioms) (θ : Cardinal.{u}),
+    ∃ (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (θ : Cardinal.{u}),
       ls K ≤ D.lam0 ∧ ℵ₀ ≤ θ ∧ ls K ≤ θ ∧
       ∀ κ, θ ≤ κ → ∀ M : Model K.τ, K.Mem M → Model.card M = κ →
         ∃ P : PointedModel K D, P.M = M := by

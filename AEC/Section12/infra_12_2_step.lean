@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section12.ResultsSupport
+public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Theorem 12.2 (Exact geometric boundary lifting)
@@ -21,12 +22,13 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (n : ℕ)
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (n : ℕ)
     (ih : ∀ m, m < n → ∀ {L : Set (Finset (Fin m))}, Admissible m L →
-      ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, ExactBoundaryLiftingAt D m L μ)
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → ExactBoundaryLiftingAt D n L μ := by
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+      ∀ μ ∈ T, ExactBoundaryLiftingAt D n L μ := by
   /- Proof notes for a later attempt:
      * Re-assessed (Dec 11): a massive project. It is the induction step for Theorem 12.2 and
        needs the occurrence-tagged boundary comparison (Lemma 12.3, `infra_12_3_above`) and
@@ -35,9 +37,12 @@ theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
        12.2, 12.3, 12.5, 12.6 as one development.
      * The boundary-diagram and inside-target extension arguments are separate
        substeps; the former needs occurrence-tagged lists from multiple faces.
-     * The induction hypothesis gives unbounded good levels for each proper
-       shape, while the conclusion requires one threshold above which the
-       entire lifting property holds. The proof must also refine to levels
+     * Restated (Dec 11) to the paper's form: the good levels are an unbounded
+       class closed under strictly increasing countable suprema
+       (`EligibleSubclass Set.univ T`), not a tail `∃ θ, ∀ μ ≥ θ`; the hypotheses
+       `D.LamClosed` and `ls K ≤ D.lam0` (levels above Corollary 10.10) were added.
+       `infra_14_3_base` intersects these closed classes over all shapes
+       (`exists_mem_iInter_eligible`). The proof must also refine to levels
        uniform for the one-dimensional scheme and tiling bounds.
      * `ExactBoundaryLiftingAt` requires more than a top equivalence: it must
        preserve the pointed copies, the prescribed boundary maps, and every

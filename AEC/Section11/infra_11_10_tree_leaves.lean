@@ -69,7 +69,7 @@ theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u}) [CategoricalUn
     rw [mk_sum, lift_id, lift_id]
     exact add_lt_of_lt hμinf ((hk.trans sc.chi_inf).trans_lt sc.chi_lt)
       ((hβ.trans hσχ).trans_lt sc.chi_lt)
-  obtain ⟨V, sfV, gV, mV, hV⟩ := infra_11_10_tb_build K W hpack D hD hL hn Gb hμ hSL hext hamal0
+  obtain ⟨V, sfV, gV, mV, hV⟩ := infra_11_10_tb_build K W hpack D hD hls0 hL hn Gb hμ hSL hext hamal0
     hrich
     X Y0 Y1 sf0 hf0 sf1 hf1 g0 g1 hp0 hp1 hface0 hface1 labs hlabs b0 b1 hfr0 hfr1 f sc hβ
   obtain ⟨U, gU, hpU, hrU, mU, hfU⟩ := infra_11_10_tb_common K W hpack D hD hL hn Gb hμ hSL hext

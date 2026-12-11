@@ -30,7 +30,7 @@ theorem infra_11_12_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
         ChosenRankCost K S W Gd T hT := by
-  obtain ⟨T1, hE1, hT1, hfresh, -, -⟩ := infra_11_11_remaining K S W hpack Gd
+  obtain ⟨T1, hE1, hT1, hfresh, -, -⟩ := infra_11_11_remaining K S W hpack Gd hD hls0
   obtain ⟨T2, hE2, hT2, hfin⟩ := infra_11_12_finite K S W hpack Gd hD hls0 T1 hE1 hT1 hfresh
   have hE2' : EligibleSubclass W.eligible T2 := EligibleSubclass.trans hE2 hE1
   obtain ⟨T3, hE3, hT3, hbd⟩ := infra_11_12_bounded K S W hpack Gd hD hls0 T2 hE2' hT2 hfin

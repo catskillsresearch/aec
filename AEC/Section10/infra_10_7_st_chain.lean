@@ -49,6 +49,14 @@ theorem infra_10_7_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (∀ i j, i < j → ∀ y ∈ xN i, y ∈ Set.range (a j)) ∧
       (∀ i, IsProductOverModel D (fa i) (a i) (xN i)) := by
   /- Proof notes for a later attempt:
+     * Fidelity concern (Dec 11, from a statement audit, not yet acted on): the paper
+       builds the chain `A_i ≤ N` from `M₀` with `x_i` free over `A_i` and only
+       `M₀`, `Z` and the copies lie in `N`; it does not place `Z` inside `A_θ`. The
+       conjunct `∀ z, ∃ y, s (aθ y) = Z z` therefore looks stronger than the paper
+       (with `Z ⊆ A_j`, freeness of `x_j` over `A_j` already says the conclusion
+       being proved). Dropping it means `infra_10_7_st_local` (which uses it as
+       `hZin`) must be replaced by the paper's local-character argument for
+       `tp(Z/A_θ)`, which needs a new local-character input.
      * Update (after `infra_10_7_prime_hull` / `infra_10_7_prime_avoid` were proved): both are
        now stated and proved at the level of the single-model scheme (objects `SMObject`,
        `IsProductTied` hypotheses), not for the abstract `MinimalData` predicates. This chain

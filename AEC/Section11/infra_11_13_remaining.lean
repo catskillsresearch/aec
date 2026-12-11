@@ -28,12 +28,12 @@ open FirstOrder Cardinal
 theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT := by
-  obtain ⟨T1, hE1, hT1, -, -, hhull⟩ := infra_11_11_remaining K S W hpack Gd
+  obtain ⟨T1, hE1, hT1, -, -, hhull⟩ := infra_11_11_remaining K S W hpack Gd hD hls0
   obtain ⟨T2, hE2, hT2, hdom⟩ :=
-    infra_11_13_dominated K S W hpack Gd hD hls0 T1 hE1 hT1 hhull
+    infra_11_13_dominated K S W hpack Gd hD hD0 hls0 T1 hE1 hT1 hhull
   have hE2' : EligibleSubclass W.eligible T2 := EligibleSubclass.trans hE2 hE1
   obtain ⟨T3, hE3, hT3, hemb⟩ :=
     infra_11_13_embed K S W hpack Gd T2 hE2' hT2 (hhull.mono hE2.1) hdom

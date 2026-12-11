@@ -25,16 +25,16 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_12_2_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D n L μ := by
   have := infra_12_2_setup
   have := infra_12_2_main_construction
   have := infra_12_2_key_estimate
   have := infra_12_2_coherence
   have := infra_12_2_closure
-  exact infra_12_2_remaining K D hD hL
+  exact infra_12_2_remaining K D hD hD0 hls0 hL
 /-- **Theorem 12.2** (Exact geometric boundary lifting). For every finite allowed shape, at all
 sufficiently closed uniform levels, every prescribed boundary isomorphism between two systems of
 that shape extends to a pointed isomorphism of their tops; the top isomorphism with its
@@ -46,13 +46,13 @@ over an unbounded class `T` of uniform levels, and the conclusion is `ExactBound
 (a pointed system isomorphism agreeing with `h`). The former statement for arbitrary systems was
 false (`AEC.Audit.theorem_12_2_arbitrary_false`). -/
 theorem theorem_12_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D n L μ :=
-  infra_12_2_assemble K D hD hL
+  infra_12_2_assemble K D hD hD0 hls0 hL
 theorem infra_12_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
       ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
@@ -74,7 +74,7 @@ theorem infra_12_3_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_12_3_key_estimate
   have := infra_12_3_coherence
   have := infra_12_3_closure
-  exact infra_12_3_remaining K D hD SD hL
+  exact infra_12_3_remaining K D hD hD0 hls0 SD hL
 /-- **Lemma 12.3** (Joint boundary comparisons). Assume exact geometric boundary lifting for all
 allowed shapes on fewer than `n` axes. At a sufficiently closed uniform level, a prescribed
 boundary isomorphism between two `n`-axis systems preserves the bounded `K`-diagram of every
@@ -85,7 +85,7 @@ level is in an unbounded class `T`, and the inductive hypothesis (exact lifting 
 `ExactBoundaryLiftingAt`) is explicit. The former statement about arbitrary systems was false
 (`AEC.Audit.lemma_12_3_false`: faces disjoint in one top, identified in the other). -/
 theorem lemma_12_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
       ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
@@ -102,7 +102,7 @@ theorem lemma_12_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) :=
-  infra_12_3_assemble K D hD SD hL
+  infra_12_3_assemble K D hD hD0 hls0 SD hL
 theorem infra_12_5_assemble (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Lemma125Conclusion K E D := by
   have := infra_12_5_setup

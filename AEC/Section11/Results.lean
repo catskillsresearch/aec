@@ -116,7 +116,7 @@ theorem lemma_11_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     ⟨h5 μ hμ5 Q hQ hup, h6 μ hμ6 Q hQ hup, infra_11_5_maps K hL hQ⟩⟩
 
 theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (S : SystemShape.{u}) (V : S.Vertex ≃ Finset (Fin n)) (E T : Set Cardinal.{u})
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
@@ -142,7 +142,7 @@ theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_11_7_key_estimate
   have := infra_11_7_coherence
   have := infra_11_7_closure
-  exact infra_11_7_remaining K D hD hL S V E T hT hcat
+  exact infra_11_7_remaining K D hD hD0 hls0 hL S V E T hT hcat
 /-- **Proposition 11.7** (Conditional working package). Fix an admissible shape `L`. If `G_L` is
 categorical at every level of an unbounded class of eligible levels, then on an unbounded further
 class it satisfies the full working package of Definition 5.2, with its actual system
@@ -169,7 +169,7 @@ of an object: 4332 "The resulting scheme is denoted G_L", so the objects of `G_L
 themselves ("with its actual system isomorphisms"). The former object clause gave an object with
 some unrelated carrier bijection, which does not identify the system with the scheme's own face. -/
 theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (S : SystemShape.{u}) (V : S.Vertex ≃ Finset (Fin n)) (E T : Set Cardinal.{u})
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
@@ -190,7 +190,7 @@ theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         (f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG),
         ∃ sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y),
           SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) :=
-  infra_11_7_assemble K D hD hL S V E T hT hcat
+  infra_11_7_assemble K D hD hD0 hls0 hL S V E T hT hcat
 theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
@@ -336,7 +336,7 @@ theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
   infra_11_10_assemble K D hD hD0 hls0 hL
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
@@ -346,7 +346,7 @@ theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.
   have := infra_11_11_key_estimate
   have := infra_11_11_coherence
   have := infra_11_11_closure
-  exact infra_11_11_remaining K S W hpack Gd
+  exact infra_11_11_remaining K S W hpack Gd hD hls0
 /-- **Claim 11.11** (Free lifts preserve freshness). The free lift of the fresh singleton type
 at an active label, along an arrow `X → V`, is fresh over `V`. A finite jointly fresh tuple
 has the product of those singleton types. A bounded jointly fresh list has one type, fixed by
@@ -365,12 +365,12 @@ singleton type given by the claim"). It was stated for an arbitrary working sche
 face bijections, where the uniqueness of fresh singleton types has no source. -/
 theorem claim_11_11 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
+    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT :=
-  infra_11_11_assemble K S W hpack Gd
+  infra_11_11_assemble K S W hpack Gd hD hls0
 theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
@@ -408,7 +408,7 @@ theorem claim_11_12 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
 theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT := by
   have := infra_11_13_setup
@@ -416,7 +416,7 @@ theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.
   have := infra_11_13_key_estimate
   have := infra_11_13_coherence
   have := infra_11_13_closure
-  exact infra_11_13_remaining K S W hpack Gd hD hls0
+  exact infra_11_13_remaining K S W hpack Gd hD hD0 hls0
 /-- **Claim 11.13** (Primeness over bounded complementary pieces). If `X → U` has a bounded list
 `b` enumerating all its complementary pieces, then `U` is all-dominated over `X + b`. It embeds
 over `X` into any extension realizing a prescribed matching of these coordinates.
@@ -434,10 +434,10 @@ geometric systems was false (`AEC.Audit.claim_11_13_false`). -/
 theorem claim_11_13 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT :=
-  infra_11_13_assemble K S W hpack Gd hD hls0
+  infra_11_13_assemble K S W hpack Gd hD hD0 hls0
 
 end
 end AEC

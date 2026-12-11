@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section11.ResultsSupport
+public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Proposition 11.7 (Conditional working package)
@@ -22,7 +23,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_7_objects (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (S : SystemShape.{u}) (V : S.Vertex ≃ Finset (Fin n)) (E T : Set Cardinal.{u})
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :

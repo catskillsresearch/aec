@@ -404,7 +404,7 @@ theorem proposition_10_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
             IsProductOverBase D B N g xs) :=
   infra_10_7_assemble K D hD hD0 hls0
 theorem infra_10_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (SD : StableDiagram K) :
     ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam, ∃ T : Set Cardinal.{u},
       (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧
       ∀ (A : PointedModel K D) (A' : Model K.τ)
@@ -447,7 +447,7 @@ theorem infra_10_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_8_key_estimate
   have := infra_10_8_coherence
   have := infra_10_8_closure
-  exact infra_10_8_remaining K D hD SD
+  exact infra_10_8_remaining K D hD hD0 SD
 /-- **Lemma 10.8** (Anchoring a singleton type). There is a fixed cardinal `β` such that for a
 sufficiently closed pointed model `A` and a nonalgebraic singleton type `r` over `A`, a list
 `c ⊆ A` of length at most `β` can be named so that (1) the stabilized diagram of `c, m̄₀`
@@ -474,7 +474,7 @@ level is stated"; 457 no amalgamation hypothesis above closed levels. The old un
 realizations in hosts `N1`, `N2` of any size over `B`, which the paper never proves; now
 `Model.card N1 = Model.card N2 = Model.card B.M`, and the existence witness is at that level too. -/
 theorem lemma_10_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (SD : StableDiagram K) :
     ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam, ∃ T : Set Cardinal.{u},
       (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧
       ∀ (A : PointedModel K D) (A' : Model K.τ)
@@ -512,9 +512,9 @@ theorem lemma_10_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
             Model.card B.M ∈ T ∧ κ ≤ Model.card B.M ∧
             SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
               (Sum.elim c A.copy) (Sum.elim cB B.copy) :=
-  infra_10_8_assemble K D hD SD
+  infra_10_8_assemble K D hD hD0 SD
 theorem infra_10_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
@@ -526,7 +526,7 @@ theorem infra_10_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have := infra_10_9_key_estimate
   have := infra_10_9_coherence
   have := infra_10_9_closure
-  exact infra_10_9_remaining K D hD
+  exact infra_10_9_remaining K D hD hD0
 /-- **Theorem 10.9** (No proper pair with unchanged points at one level). There is a cardinal
 `λ > λ₀` at which no proper strong inclusion of pointed models of size `λ` preserves the
 point set.
@@ -538,16 +538,16 @@ say that the points are unchanged and is refuted in the AEC of all sets
 **Standing hypotheses (grokbot_01):** `[CategoricalUnbounded K]` and the product clauses
 `D.ProductAxioms` of Definition 10.3 are now explicit, as in the paper's Section 10 setting. -/
 theorem theorem_10_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         Function.Surjective f :=
-  infra_10_9_assemble K D hD
+  infra_10_9_assemble K D hD hD0
 theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -565,7 +565,7 @@ theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have := infra_10_10_key_estimate
   have := infra_10_10_coherence
   have := infra_10_10_closure
-  obtain ⟨lam, hlam, h1, h2⟩ := infra_10_10_remaining K D hD hls0 D.diagramRestricts
+  obtain ⟨lam, hlam, h1, h2⟩ := infra_10_10_remaining K D hD hD0 hls0 D.diagramRestricts
   exact ⟨lam, hlam, h1, h2, infra_10_10_rank K D hD hls0 hlam h2⟩
 /-- **Corollary 10.10** (No-growth and rank on the entire tail). Above a threshold, a strong
 inclusion of pointed models with the same point set is an isomorphism, and a pointed model
@@ -580,7 +580,7 @@ say that the points are unchanged and is refuted in the AEC of all sets
 The level `λ₀` is at least `LS(K)`, so a point in the image of a strong map has a section of
 size `λ₀` inside the domain. -/
 theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -593,7 +593,7 @@ theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
         (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
         {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
         #Q = Model.card M.M :=
-  infra_10_10_assemble K D hD hls0
+  infra_10_10_assemble K D hD hD0 hls0
 
 end
 end AEC

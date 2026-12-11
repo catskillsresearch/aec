@@ -24,7 +24,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K)
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (SD : StableDiagram K)
     {β lam : Cardinal.{u}} (hβ : aleph0 ≤ β) (hβ0 : D.lam0 ≤ β) (hlam : SD.t β ≤ lam) :
     ∃ T : Set Cardinal.{u},
     (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧

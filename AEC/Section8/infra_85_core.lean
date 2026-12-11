@@ -20,11 +20,14 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_85_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+theorem infra_85_core {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) :
-    ∃ θ : Cardinal.{u}, ∀ μ (hμ : μ ∈ W.eligible), θ ≤ μ →
-      ∀ (index : Type u) [LinearOrder index] [Nonempty index]
+    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
+    (hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
+    ∃ T, ∃ _hT : Tail W.eligible T,
+      ∀ μ, μ ∈ T → ∀ (index : Type u) [LinearOrder index] [Nonempty index]
         (M : index → MarkedPair K S W P),
         (∀ i, (M i).μ = μ) →
         ∀ (le : ∀ i j, i ≤ j → MarkedArrow K S W P (M i) (M j)),
@@ -37,7 +40,7 @@ theorem infra_85_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
             (∀ i j (hij : i ≤ j),
               SystemArrow.comp (le i j hij).onX (incl j).onX = (incl i).onX ∧
               SystemArrow.comp (le i j hij).onY (incl j).onY = (incl i).onY) ∧
-            ∀ (Z : MarkedPair K S W P), Z.μ ∈ W.eligible → θ ≤ Z.μ → μ ≤ Z.μ →
+            ∀ (Z : MarkedPair K S W P), Z.μ ∈ W.eligible → μ ≤ Z.μ →
               ∀ (toZ : ∀ i, MarkedArrow K S W P (M i) Z),
               (∀ i j (hij : i ≤ j),
                 SystemArrow.comp (le i j hij).onX (toZ j).onX = (toZ i).onX ∧

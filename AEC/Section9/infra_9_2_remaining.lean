@@ -19,7 +19,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_2_remaining {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
+theorem infra_9_2_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison) :
@@ -34,12 +34,7 @@ theorem infra_9_2_remaining {K : AbstractElementaryClass.{u}} {S S' : SystemShap
           (h : SystemArrow K S' (D.asSystem _ Z) (D.asSystem _ (P.obj Xs))),
           D.permitted (X := Z) (Y := P.obj Xs) h ∧
           ∀ v, (h.onVertex v).comp (f.onVertex v) = (P.arr X Xs g hg).onVertex v := by
-  obtain ⟨θ, hθ⟩ := infra_9_2_above C D hC hD P hP
-  let T : Set Cardinal.{u} := {μ | μ ∈ C.eligible ∧ θ ≤ μ}
-  have hT : Tail C.eligible T := Tail.of_threshold C.eligible_unbounded θ
-  refine ⟨T, hT, ?_⟩
-  intro μ hμ X Z f hf
-  exact hθ μ hμ.1 hμ.2 X Z f hf
+  exact infra_9_2_above C D hC hD P hP
 
 end
 end AEC

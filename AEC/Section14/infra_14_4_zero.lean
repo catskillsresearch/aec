@@ -25,14 +25,14 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_14_4_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, ∀ M : PointedModel K D, lam < Model.card M.M →
     ∃ (X : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0)))) (PX : X.IsPointed D),
       X.vertex Finset.univ = M.M ∧
       HEq (PX.copy Finset.univ) M.copy ∧
       ∀ (hs : (∅ : Finset (Fin 0)) ∈ ({∅} : Set (Finset (Fin 0)))),
         X.pieceRank ∅ hs = Model.card M.M := by
-  obtain ⟨lam, hlam, -, -, hrank⟩ := corollary_10_10 K D hD hls0
+  obtain ⟨lam, hlam, -, -, hrank⟩ := corollary_10_10 K D hD hD0 hls0
   refine ⟨lam, fun M hM => ?_⟩
   obtain ⟨Q, hQ, hspan⟩ := infra_14_4_basis K D hD hls0 M (hlam.trans hM).le
   obtain ⟨X, PX, hXv, hXc, hXr⟩ := infra_14_4_zero_system K D M Q hQ hspan

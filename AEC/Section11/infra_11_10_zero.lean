@@ -34,7 +34,7 @@ theorem infra_11_10_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         n = 0 → FreshUniqueness K D (n := n) (L := L) μ := by
   obtain ⟨T, hT, hTlam, hk⟩ := infra_11_10_zero_ktype K D hD hD0 hls0 hL
   -- aec.tex 4316 "All model sizes exceed the threshold of Corollary 10.10"
-  obtain ⟨lam, hlam0, hsize⟩ := infra_11_10_zero_card K D hD hls0
+  obtain ⟨lam, hlam0, hsize⟩ := infra_11_10_zero_card K D hD hD0 hls0
   refine ⟨eligibleTail T (Order.succ lam), hT.tail _, fun μ hμ' hcat hn => ?_⟩
   obtain ⟨hμ, hlamμ'⟩ := hμ'
   have hlamμ : lam < μ := Order.succ_le_iff.mp hlamμ'

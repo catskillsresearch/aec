@@ -20,7 +20,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal Set
 
 theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
       ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
@@ -37,15 +37,7 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
-  obtain ⟨θ, hθ⟩ := infra_12_3_above K D hD SD hL
-  refine ⟨Ici θ, ?_, ?_⟩
-  · intro κ
-    refine ⟨κ ⊔ θ, ?_, ?_⟩
-    · exact le_sup_left (a := κ) (b := θ)
-    · rw [Set.mem_Ici]
-      exact le_sup_right (a := κ) (b := θ)
-  · intro μ hμ
-    exact hθ μ hμ
+  exact infra_12_3_above K D hD hD0 hls0 SD hL
 
 end
 end AEC

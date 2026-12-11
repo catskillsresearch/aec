@@ -46,7 +46,7 @@ theorem castCarrier_map_dom {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set
 theorem infra_11_13_dom_onto (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ θ : Cardinal.{u}, ∀ μ (hμ : μ ∈ W.eligible), θ ≤ μ →
       ∀ (X U Z : W.Object μ hμ)
         (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
@@ -69,7 +69,7 @@ theorem infra_11_13_dom_onto (K : AbstractElementaryClass.{u}) (S : SystemShape.
   -- vertex." Relative closedness is Theorem 10.5(2) (`infra_10_5_rel_closed`, 4031); the
   -- no-proper-pair conclusion is Corollary 10.10 (4316 "a strong inclusion of pointed models with
   -- equal P-sets is equality").
-  obtain ⟨lam, hlam0, hbij, -, -⟩ := corollary_10_10 K D hD hls0
+  obtain ⟨lam, hlam0, hbij, -, -⟩ := corollary_10_10 K D hD hD0 hls0
   refine ⟨lam, fun μ hμ hθ X U Z sf hsf f hfP hfa ι label active b hb incl c emb hemb hcomp hc =>
     ?_⟩
   classical

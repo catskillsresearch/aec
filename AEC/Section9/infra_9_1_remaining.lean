@@ -19,7 +19,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
+theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison) :
@@ -45,18 +45,7 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} {S S' : SystemShap
         (e : p.idx ⊕ q.idx ≃ joint.idx), #p.idx < μ → #q.idx < μ →
         (IsProduct p.toFull q.toFull joint.toFull e ↔
           IsProduct p.toProj q.toProj joint.toProj e)) := by
-  obtain ⟨θ, h1, h2, h3, h4⟩ := infra_9_1_above C D hC hD P hP
-  let T : Set Cardinal.{u} := {μ | μ ∈ C.eligible ∧ θ ≤ μ}
-  have hT : Tail C.eligible T := Tail.of_threshold C.eligible_unbounded θ
-  refine ⟨T, hT, ?_, ?_, ?_, ?_⟩
-  · intro μ hμ X p q e hq
-    exact h1 μ hμ.1 hμ.2 X p q e hq
-  · intro μ hμ X q hq
-    exact h2 μ hμ.1 hμ.2 X q hq
-  · intro μ hμ ν hν X Y f hf p q e hq
-    exact h3 μ hμ.1 hμ.2 ν hν.1 hν.2 X Y f hf p q e hq
-  · intro μ hμ X p q joint e hp hq
-    exact h4 μ hμ.1 hμ.2 X p q joint e hp hq
+  exact infra_9_1_above C D hC hD P hP
 
 end
 end AEC

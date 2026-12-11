@@ -82,7 +82,7 @@ theorem infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnb
   obtain ⟨W, hW, hlev, hne, hT5, -, -, -, -, C, hPS, -⟩ := proposition_10_6 K D hD hD0
   obtain ⟨lam1, -, T1, hT1, hT1s, hst⟩ := infra_10_7_same_type K D hD hD0 hls0 W hW hlev hne C hT5
   obtain ⟨lam2, -, hkp⟩ := infra_10_7_known_product K D hD hD0 hls0 W hW hlev hne C hPS
-  obtain ⟨lam3, -, hrc⟩ := infra_11_10_zero_card K D hD hls0
+  obtain ⟨lam3, -, hrc⟩ := infra_11_10_zero_card K D hD hD0 hls0
   refine ⟨{μ | μ ∈ T1 ∧ max lam1 (max lam2 lam3) < μ ∧ μ.IsStrongLimit},
     infra_11_10_level_eligible _ hT1.2 hT1s, ?_, ?_⟩
   · rintro μ ⟨hμT, -⟩

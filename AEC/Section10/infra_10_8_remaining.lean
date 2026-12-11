@@ -24,7 +24,7 @@ open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_10_8_assemble`. -/
 theorem infra_10_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (SD : StableDiagram K) :
     ∃ β : Cardinal.{u}, aleph0 ≤ β ∧ D.lam0 ≤ β ∧ ∃ lam : Cardinal.{u}, ∃ hlam : SD.t β ≤ lam, ∃ T : Set Cardinal.{u},
       (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧
       ∀ (A : PointedModel K D) (A' : Model K.τ)
@@ -62,7 +62,7 @@ theorem infra_10_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
               (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
   obtain ⟨β, hβ, hβ0, lam, hlam⟩ := infra_10_8_bounds K D hD SD
-  exact ⟨β, hβ, hβ0, lam, hlam, infra_10_8_prescription K D hD SD hβ hβ0 hlam⟩
+  exact ⟨β, hβ, hβ0, lam, hlam, infra_10_8_prescription K D hD hD0 SD hβ hβ0 hlam⟩
 
 end
 end AEC

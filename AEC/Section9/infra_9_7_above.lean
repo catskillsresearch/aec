@@ -20,10 +20,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_7_above (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) :
-    ∃ θ : Cardinal.{u}, ∀ μ (hμ : μ ∈ C.W.eligible), θ ≤ μ →
-      ∀ (J : C.W.Object μ hμ) {α : Type u}
+theorem infra_9_7_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
+    ∃ T, ∃ hT : Tail C.W.eligible T,
+      ∀ μ (hμ : μ ∈ T) (J : C.W.Object μ (Tail.mem hT hμ)) {α : Type u}
         (z : α → Occurrence K (cubeShape.{u} n) (C.W.asSystem _ J)) (σ : Cardinal.{u}),
         #α < μ → aleph0 ≤ σ → σ < μ →
         ∃ (β : Type u) (a : β → BoundaryElt (C.faces _ J)), #β < μ ∧

@@ -28,8 +28,8 @@ theorem infra_14_5_remaining (K : AbstractElementaryClass.{u}) :
     CategoricalUnbounded K → CategoricalOnTail K := by
   intro hUnb
   haveI : CategoricalUnbounded K := hUnb
-  obtain ⟨D, hD, θ0, hls0, hθ0inf, hθ0ls, hpoint⟩ := infra_14_5_point K
-  obtain ⟨γ, h14⟩ := infra_14_4_remaining K D hD hls0
+  obtain ⟨D, hD, hD0, θ0, hls0, hθ0inf, hθ0ls, hpoint⟩ := infra_14_5_point K
+  obtain ⟨γ, h14⟩ := infra_14_4_remaining K D hD hD0 hls0
   let θ := max θ0 (max γ (max (ls K) ℵ₀))
   have hθ0 : θ0 ≤ θ := le_max_left _ _
   have hγ : γ ≤ θ := (le_max_left _ _).trans (le_max_right _ _)

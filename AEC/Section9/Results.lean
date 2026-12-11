@@ -26,7 +26,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
+theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison) :
@@ -76,7 +76,7 @@ permitted arrows between levels of `T` with arities below the smaller level (inc
 isomorphisms and restriction along arrows); (4) witnessed free products (`IsProduct`)
 correspond under projection (`fid_91_free_products`). The former statement had no projection
 (it only restated `diagram_preserved`) and was degenerate. -/
-theorem proposition_9_1 {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
+theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison) :
@@ -104,7 +104,7 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u
         (IsProduct p.toFull q.toFull joint.toFull e ↔
           IsProduct p.toProj q.toProj joint.toProj e)) :=
   infra_9_1_assemble C D hC hD P hP
-theorem infra_9_2_assemble {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
+theorem infra_9_2_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison) :
@@ -134,7 +134,7 @@ Proposition 9.1, let `X` and `Z` be at the same eligible level and `PX → Z` an
 `C`-object at the same level, `g : X → X*` is `C`-permitted, `h : Z → P X*` is `D`-permitted and
 `f ≫ h = P g` vertexwise. The former statement had no projection (witness `X' := Z`) and was
 degenerate. -/
-theorem corollary_9_2 {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
+theorem corollary_9_2 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison) :
@@ -230,8 +230,9 @@ theorem lemma_9_5 (K : AbstractElementaryClass.{u}) (n : ℕ)
   exact htrans _ _ _ σ hσ _ _ _ _ _ _
     (htrans _ _ _ σ hσ _ _ _ _ _ _
       (D.symm hσ _ _ _ _ _ _ h1) h2) h3
-theorem infra_9_6_assemble (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) :
+theorem infra_9_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
@@ -246,18 +247,19 @@ theorem infra_9_6_assemble (K : AbstractElementaryClass.{u}) (n : ℕ) (C : Cube
   have := infra_9_6_key_estimate
   have := infra_9_6_coherence
   have := infra_9_6_closure
-  exact infra_9_6_remaining K n C hC
+  exact infra_9_6_remaining K n C hC hIter
 /-- **Theorem 9.6** (Amalgamated boundary completion). For each finite `n`, at sufficiently
 closed levels: if `J`, `K` are `C_n`-objects at the same level and `h : ∂J → ∂K` is a boundary
 map, there are arrows `J → K*`, `K → K*` in `C_n` (same scheme, same level) such that the
 first restricts to the composite of `h` with the second on every proper projection.
 
-**Statement (restated, honest form, open):** `C_n` is a marked cube scheme
-(`CubeScheme.IsMarked`), `J`, `Kf`, `Star` are its objects at one level, and `toJ`, `toK` are
+**Statement (restated, honest form, open):** `C_n` is the output of the iterated
+construction (`CubeScheme.IteratedIncrement`, Theorem 9.3), `J`, `Kf`, `Star` are its objects at one level, and `toJ`, `toK` are
 permitted system arrows of the whole cube, tops included. The former statement asked only for
 boundary maps into a face family (no top arrows) and was proved degenerately by `Star := Kf`. -/
-theorem theorem_9_6 (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) :
+theorem theorem_9_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
@@ -267,9 +269,10 @@ theorem theorem_9_6 (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme 
           C.W.permitted (X := J) (Y := Star) toJ ∧ C.W.permitted (X := Kf) (Y := Star) toK ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
             toJ.onVertex ⟨s⟩ x = toK.onVertex ⟨s⟩ (h.onFace hs x) :=
-  infra_9_6_assemble K n C hC
-theorem infra_9_7_assemble (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) :
+  infra_9_6_assemble K n C hC hIter
+theorem infra_9_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J : C.W.Object μ (Tail.mem hT hμ)) {α : Type u}
         (z : α → Occurrence K (cubeShape.{u} n) (C.W.asSystem _ J)) (σ : Cardinal.{u}),
@@ -286,20 +289,22 @@ theorem infra_9_7_assemble (K : AbstractElementaryClass.{u}) (n : ℕ) (C : Cube
   have := infra_9_7_key_estimate
   have := infra_9_7_coherence
   have := infra_9_7_closure
-  exact infra_9_7_remaining K n C hC
+  exact infra_9_7_remaining K n C hC hIter
 /-- **Lemma 9.7** (Fixed parameters for a boundary test function). Fix `n`. At further
 sufficiently closed levels, let `J ∈ C_n`, `z` a bounded tuple of `J`, `σ` a bounded infinite
 test arity. There is a bounded list `a` in `∂J` such that every boundary automorphism fixing
 `a` pointwise satisfies `D_J(z, u) = D_J(z, α(u))` for every boundary tuple `u` of length at
 most `σ`.
 
-**Statement (restated, honest form, open):** `J` is an object of a marked cube scheme
-(`CubeScheme.IsMarked`), boundary tuples are occurrences in proper projections, and `D_J` is the
+**Statement (restated, honest form, open):** `C` is the output of the iterated
+construction (`CubeScheme.IteratedIncrement`, Theorem 9.3; `IsMarked` alone does not pin down
+the marks), `J` is an object of it, boundary tuples are occurrences in proper projections, and `D_J` is the
 scheme's `DiagramEq` on occurrences of `J`. The former statement was about an arbitrary
 `FaceFamily` with a `StableDiagram` on its top, where faces can be glued along a non-face overlap
 (`AEC.Audit.lemma_9_7_false`). -/
-theorem lemma_9_7 (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) :
+theorem lemma_9_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J : C.W.Object μ (Tail.mem hT hμ)) {α : Type u}
         (z : α → Occurrence K (cubeShape.{u} n) (C.W.asSystem _ J)) (σ : Cardinal.{u}),
@@ -311,9 +316,10 @@ theorem lemma_9_7 (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K 
               C.W.DiagramEq (X := J) (Y := J)
                 (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (t k).2))
                 (Sum.elim z (fun k => C.boundaryOcc J (t k).1.1 (h.onFace (t k).1.2 (t k).2))) :=
-  infra_9_7_assemble K n C hC
-theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) :
+  infra_9_7_assemble K n C hC hIter
+theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), IsBoundaryIso h →
@@ -326,18 +332,20 @@ theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) (n : ℕ) (C : Cube
   have := infra_9_8_key_estimate
   have := infra_9_8_coherence
   have := infra_9_8_closure
-  exact infra_9_8_remaining K n C hC
+  exact infra_9_8_remaining K n C hC hIter
 /-- **Theorem 9.8** (Exact boundary lifting). For each finite `n`, at further sufficiently
 closed levels every boundary isomorphism `h : ∂J ≃ ∂K` between `C_n`-objects at the same level
 extends to an isomorphism `J ≃ K` onto the given target, preserving marks and named data.
 
-**Statement (restated, honest form, open):** `J`, `Kf` are objects at one level of a marked
-cube scheme (`CubeScheme.IsMarked`) and the extension is a structural isomorphism of the scheme
+**Statement (restated, honest form, open):** `C` is the output of the iterated
+construction (`CubeScheme.IteratedIncrement`, Theorem 9.3), `J`, `Kf` are objects at one level
+of it, and the extension is a structural isomorphism of the scheme
 (`IsStructIso`, which carries the marks/names) agreeing with `h` on every proper projection.
 The former statement was about arbitrary face families and failed already on `0` axes
 (`AEC.Audit.theorem_9_8_arbitrary_false`). -/
-theorem theorem_9_8 (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) :
+theorem theorem_9_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)), IsBoundaryIso h →
@@ -345,7 +353,7 @@ theorem theorem_9_8 (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme 
           C.W.IsStructIso (X := J) (Y := Kf) e ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
             e.onVertex ⟨s⟩ x = h.onFace hs x :=
-  infra_9_8_assemble K n C hC
+  infra_9_8_assemble K n C hC hIter
 
 end
 end AEC

@@ -35,10 +35,10 @@ theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           Prop116Strips μ) ∧
       ∀ μ ν, μ0 ≤ μ → ℵ₀ ≤ μ → μ0 ≤ ν → ℵ₀ ≤ ν → Prop116Arrows T n L μ ν := by
   obtain ⟨T⟩ := infra_11_6_template K D hD hD0
-  obtain ⟨a, ha⟩ := infra_11_6_presents K D hD hL T
-  obtain ⟨b, hb⟩ := infra_11_6_rank K D hD hL T
+  obtain ⟨a, ha⟩ := infra_11_6_presents K D hD hD0 hls0 hL T
+  obtain ⟨b, hb⟩ := infra_11_6_rank K D hD hD0 hls0 hL T
   obtain ⟨c, hc⟩ := infra_11_6_arrows K D hD hls0 hL T
-  obtain ⟨e, he⟩ := infra_11_6_rich K D hD hL T
+  obtain ⟨e, he⟩ := infra_11_6_rich K D hD hD0 hls0 hL T
   refine ⟨T, a ⊔ b ⊔ c ⊔ e, fun μ hμ h0 => ?_, fun μ ν hμ h0 hν h1 => ?_⟩
   · simp only [sup_le_iff] at hμ
     exact ⟨ha μ hμ.1.1.1 h0, hb μ hμ.1.1.2 h0, he μ hμ.2 h0, infra_11_6_strips μ h0⟩

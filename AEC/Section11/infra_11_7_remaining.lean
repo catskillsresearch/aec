@@ -23,7 +23,7 @@ open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_11_7_assemble`. -/
 theorem infra_11_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (S : SystemShape.{u}) (V : S.Vertex ≃ Finset (Fin n)) (E T : Set Cardinal.{u})
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
@@ -44,7 +44,7 @@ theorem infra_11_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         (f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG),
         ∃ sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y),
           SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) := by
-  exact infra_11_7_objects K D hD hL S V E T hT hcat
+  exact infra_11_7_objects K D hD hD0 hls0 hL S V E T hT hcat
 
 end
 end AEC

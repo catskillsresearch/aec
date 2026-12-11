@@ -35,15 +35,7 @@ theorem infra_12_6_remaining (K : AbstractElementaryClass.{u}) (E : OrderPresent
               ∀ (κ : Cardinal.{u}) (hq : #(α ⊕ ι) ≤ κ), κ < μ →
                 SameNaturalDiagram K E D κ hq
                   (Sum.elim z q) (Sum.elim zStar (fun k => SupportTerm.along incl (q k))) := by
-  obtain ⟨θ, hθ⟩ := infra_12_6_above K E D
-  refine ⟨Ici θ, ?_, ?_⟩
-  · intro κ
-    refine ⟨κ ⊔ θ, ?_, ?_⟩
-    · exact le_sup_left (a := κ) (b := θ)
-    · rw [Set.mem_Ici]
-      exact le_sup_right (a := κ) (b := θ)
-  · intro μ hμ
-    exact hθ μ hμ
+  exact infra_12_6_above K E D
 
 end
 end AEC

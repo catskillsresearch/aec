@@ -30,13 +30,13 @@ open FirstOrder Cardinal
 theorem infra_11_13_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
     (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
     (hhull : BoundedFreshHull K S W Gd T hT) :
     ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
       ComplementsAllDominated K S W Gd T' hT' := by
   obtain ⟨T1, hE1, hhe⟩ := infra_11_13_dom_hull_embed K S W hpack Gd T hTe hT hhull
-  obtain ⟨θ, honto⟩ := infra_11_13_dom_onto K S W Gd hD hls0
+  obtain ⟨θ, honto⟩ := infra_11_13_dom_onto K S W Gd hD hD0 hls0
   have hE : EligibleSubclass T (eligibleTail T1 θ) := hE1.tail θ
   have hE' : EligibleSubclass W.eligible (eligibleTail T1 θ) := EligibleSubclass.trans hE hTe
   refine ⟨eligibleTail T1 θ, hE, ⟨hE'.1, hE'.2.1⟩, ?_⟩

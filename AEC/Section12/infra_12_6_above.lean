@@ -22,8 +22,8 @@ open FirstOrder Cardinal
 
 theorem infra_12_6_above (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) :
-    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
-      ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
+    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+      ∀ μ ∈ T, ∀ {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
         [Nonempty J] [Nonempty Jstar] (incl : J ↪o Jstar) (V : Set J),
         #J = μ → V.OrdConnected → #V = μ →
         ∀ {α : Type u} (σ : Cardinal.{u}), #α ≤ σ → σ < μ →

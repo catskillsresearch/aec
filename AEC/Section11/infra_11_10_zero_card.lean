@@ -27,13 +27,13 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_10_zero_card (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ {n : ℕ} {L : Set (Finset (Fin n))} (μ : Cardinal.{u}), lam < μ →
         ∀ (Y : GeometricSystem K n L) (PY : Y.IsPointed D), Y.UniformAt μ → n = 0 →
           ∀ t, Model.card (Y.vertex t) = μ := by
   classical
-  obtain ⟨lam, hlam0, -, -, hrank⟩ := corollary_10_10 K D hD hls0
+  obtain ⟨lam, hlam0, -, -, hrank⟩ := corollary_10_10 K D hD hD0 hls0
   refine ⟨lam, hlam0, ?_⟩
   intro n L μ hlamμ Y PY hY hn t
   subst hn

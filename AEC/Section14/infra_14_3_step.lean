@@ -22,7 +22,13 @@ open FirstOrder Cardinal
 
 theorem infra_14_3_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) {κ : Cardinal.{u}} (hκ : γ < κ)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
+      ∀ Q : Set M.M.carrier,
+        (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
+        {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
+        #Q = Model.card M.M)
+    {κ : Cardinal.{u}} (hκ : γ < κ)
     (ih : ∀ {n : ℕ} {L : Set (Finset (Fin n))} (_hL : Admissible n L)
       (A : CardinalAssignment n L γ)
       (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)

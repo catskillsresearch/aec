@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section12.ResultsSupport
+public import AEC.Section10.ResultsSupport
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)
@@ -21,10 +22,10 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (SD : StableDiagram K) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
-      (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
+    ∃ T : Set Cardinal.{u}, (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧
+      ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
           ExactBoundaryLiftingAt D m L' μ) →
       ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
         X.UniformAt μ → Y.UniformAt μ →

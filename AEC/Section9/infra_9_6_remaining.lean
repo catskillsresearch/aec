@@ -19,8 +19,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_6_remaining (K : AbstractElementaryClass.{u}) (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) :
+theorem infra_9_6_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+    (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
+    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :
     ∃ T, ∃ hT : Tail C.W.eligible T,
       ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (Tail.mem hT hμ))
         (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
@@ -30,12 +31,7 @@ theorem infra_9_6_remaining (K : AbstractElementaryClass.{u}) (n : ℕ) (C : Cub
           C.W.permitted (X := J) (Y := Star) toJ ∧ C.W.permitted (X := Kf) (Y := Star) toK ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
             toJ.onVertex ⟨s⟩ x = toK.onVertex ⟨s⟩ (h.onFace hs x) := by
-  obtain ⟨θ, hθ⟩ := infra_9_6_above K n C hC
-  let T : Set Cardinal.{u} := {μ | μ ∈ C.W.eligible ∧ θ ≤ μ}
-  have hT : Tail C.W.eligible T := Tail.of_threshold C.W.eligible_unbounded θ
-  refine ⟨T, hT, ?_⟩
-  intro μ hμ J Kf h
-  exact hθ μ hμ.1 hμ.2 J Kf h
+  exact infra_9_6_above K n C hC hIter
 
 end
 end AEC

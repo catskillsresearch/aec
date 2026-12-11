@@ -23,7 +23,7 @@ open FirstOrder Cardinal
 
 /-- Every tiled datum at a sufficiently large `µ` presents a pointed system uniform at `µ`. -/
 theorem infra_11_6_presents (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∀ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →
       Prop116Presents T n L μ := by
   sorry
