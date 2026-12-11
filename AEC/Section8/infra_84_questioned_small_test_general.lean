@@ -44,6 +44,23 @@ theorem infra_84_questioned_small_test_general
                   (F.candT v F.ZU F.ZC) (F.candT' v' F.ZU F.ZC) →
                 Nonempty (Infra84QuestionedSmallTest (k ν σ) F B v v') := by
   /- Proof notes for a later attempt:
+     * PROGRESS (Dec 11): the designated-part tester of step (2) below is now proved.
+       - `exists_designatedTester` (`AEC/Section4/DesignatedTesting.lean`, order presentations),
+         `NatRel.exists_designatedTester` (`AEC/Section7/GeneralDesignatedTesting.lean`, any natural
+         diagram relation) and `General.general_65_testing_wellOrdered_designated`
+         (`AEC/Section6/General615Designated.lean`, Lemma 6.5's testing sentence for a natural
+         presentation over a well-ordered base): placements/tuples that agree on every set of at most
+         `g σ` designated terms agree on all designated terms. A part is a set of labels plus a set
+         of colours of a monotone colouring `κ : I → Fin m` of the base (`Designated`); the proof
+         freezes the colouring (`CFrozen`/`CLayout`, slots cut by colour) and reuses Lemma 4.7.
+       - What remains is step (1) and the transport (3): a `NaturalPresentationT W Tm fs Adm`
+         (`Section6/NaturalPresentationT.lean`) whose template `Tm` is the `Y` part of the pair
+         template `F^b`, with its `natural` clause, and whose objects are `(D.val H).Y`; then
+         `W.withTemplate Tm` is a scheme to which the designated Lemma 6.5 applies, with the
+         colouring `κ : H' → Fin 2` (`H`, then the strip `RetFiber`) and the parts "`Y`-terms over
+         `H`" (= `U_H`) and "images of `X`-terms over `H'`" (= `A_{H'}`, the labels of the edge
+         `X → Y`). `Lemma83Conclusion` carries no `natural` field for `F^b`
+         (aec.tex 5017: "Lemma 8.3 supplies the individual validity and natural interpretations").
      * Restated (Dec 11) to the paper's form: the bound `k ν σ` is existential and chosen on a
        tail before the frame, `B` and the candidates (the paper's "bound `k(σ) < ν`, uniform in
        these objects", with `ν` closed under it), instead of the whole-model testing function

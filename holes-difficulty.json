@@ -6672,10 +6672,10 @@
   }
  },
  "infra_84_questioned_small_test_general": {
-  "score": 114,
+  "score": 104,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components. Re-examined Dec 11: Lemma 8.4 is equivalent to the thin-witness statement even for a single model (proved only under rigidity hypotheses); the general case also lacks the link between the doubled template and W's natural presentation and a designated-part tester (same gap as infra_12_5_raw). Hardness incremented by 10.",
+  "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components. Re-examined Dec 11: Lemma 8.4 is equivalent to the thin-witness statement even for a single model (proved only under rigidity hypotheses); the general case also lacks the link between the doubled template and W's natural presentation and a designated-part tester (same gap as infra_12_5_raw). Hardness incremented by 10. Dec 11 progress: the designated-part tester (order presentations, abstract NatRel, and Lemma 6.5's testing sentence for a natural presentation over a well-order) is proved; what remains is the natural presentation of the pair template's Y part with its natural clause, and the transport. Hardness lowered by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6687,7 +6687,7 @@
   "score": 116,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Lemma 4.7 applies only after a tagged frozen-layout/vector class is formalized. Its embeddings must preserve designated-part tags and c, then bound bad witnesses uniformly; the current PlacedTester has no such tagged-layout API. Re-assessed Dec 11: a massive project. It needs a new tagged frozen-layout representation (rational fibers partitioned by the designated parts `J_A`) and a designated-part version of the bad-vector  Hardness incremented by 10.",
+  "reason": "Lemma 4.7 applies only after a tagged frozen-layout/vector class is formalized. Its embeddings must preserve designated-part tags and c, then bound bad witnesses uniformly; the current PlacedTester has no such tagged-layout API. Re-assessed Dec 11: a massive project. It needs a new tagged frozen-layout representation (rational fibers partitioned by the designated parts `J_A`) and a designated-part version of the bad-vector  Hardness incremented by 10. Dec 11: the untiled coloured case is proved (exists_designatedTester); the rational fibres remain.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

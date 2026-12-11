@@ -23,6 +23,15 @@ open FirstOrder Cardinal
 theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Lemma125Conclusion K E D := by
   /- Proof notes for a later attempt:
+     * Dec 11: the well-ordered (untiled) case is now proved: `exists_designatedTester`
+       (`AEC/Section4/DesignatedTesting.lean`) handles a base with a monotone colouring and parts
+       given by labels and colours, with the coloured frozen data `CFrozen`/`CLayout` and the
+       colour-preserving configuration embedding `CLayout.exists_embedding`. Lemma 12.5 needs, on
+       top of this, the rational fibres: freeze `J₀`, every exceptional fibre (one containing a
+       position of `T` or split by one) with its tile label and rational coordinates, and take the
+       lengths `α_{i,u}` of the horizontal positions of non-exceptional fibres of tile `i` in each
+       strict cut `u` of the frozen order as the ordinal vector; the embedding must be the identity
+       on every fibre. The retained tuple `c` is part of the tuples (`σ + τ`).
      * Re-assessed (Dec 11): a massive project. It needs a new tagged frozen-layout
        representation (rational fibers partitioned by the designated parts `J_A`) and a
        designated-part version of the bad-vector argument; the existing `PlacedTester`/`Layout`

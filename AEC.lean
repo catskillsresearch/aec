@@ -82,6 +82,7 @@ public import AEC.Section4.CountableClosure
 public import AEC.Section4.NaturalDiagram
 public import AEC.Section4.PairColoringGlue
 public import AEC.Section4.PlacedTesting
+public import AEC.Section4.DesignatedTesting
 public import AEC.Section4.Prop43BAF
 public import AEC.Section4.RankSlice
 public import AEC.Section4.Results
@@ -231,8 +232,10 @@ public import AEC.Section8.Layout84Assembly
 public import AEC.Section7.GeneralVocabulary
 public import AEC.Section7.ClosureLevelT
 public import AEC.Section7.GeneralPlacedTesting
+public import AEC.Section7.GeneralDesignatedTesting
 public import AEC.Section7.GeneralCompactPlacement
 public import AEC.Section6.General615
+public import AEC.Section6.General615Designated
 public import AEC.Section6.NaturalPresentationT
 public import AEC.Section6.infra_general_tail_closed_under_subclass
 public import AEC.Section7.GeneralPackage
