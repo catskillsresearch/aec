@@ -31,8 +31,9 @@ structure Infra84LayoutTail {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   hT : Tail W.eligible T
   eligible : EligibleSubclass W.eligible T
   source_subset : T ⊆ source.source.data.T
+  D : Lemma83Data W P
   built : ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
-    ∃ B : Infra84Built F,
+    ∃ B : Infra84Built F, B.D = D ∧ Infra84Built.HasTemplateStep B ∧
       ∀ {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)), #ι < F.ν →
       ∀ {β : Type u} (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)), #β < F.ν →
         SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) ∧
@@ -60,10 +61,10 @@ theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : Syst
     Nonempty (Infra84LayoutTail W P source) := by
   obtain ⟨D, T, hT, hTD, hEligible, hSourceSubset, -, hF⟩ :=
     infra_84_built W P hpack harr hfix hiso hTA hord hElig source hsub hstrip hembed h67
-  refine ⟨⟨T, hT, hEligible, hSourceSubset, ?_⟩⟩
+  refine ⟨⟨T, hT, hEligible, hSourceSubset, D, ?_⟩⟩
   intro F hν hμ
-  obtain ⟨B, hmarg⟩ := hF F hν hμ
-  refine ⟨B, ?_⟩
+  obtain ⟨B, hD, hmarg, hstep⟩ := hF F hν hμ
+  refine ⟨B, hD, hstep, ?_⟩
   intro ι u hu β z hz
   have hiso := infra_84_iso_over_A F u hu
   have hTjoint := infra_84_joint_T hpack hTA B hmarg u hu hiso z hz

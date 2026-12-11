@@ -39,25 +39,37 @@ theorem infra_84_questioned_small_test_general
           ∀ (F : Infra84Frame W P), F.ν = ν → F.μ ∈ T →
             ∀ {α : Type u} (v : α → Occurrence K S (W.asSystem F.hμ F.Tt))
               (v' : α → Occurrence K S (W.asSystem F.hμ F.Tt')), #α ≤ σ →
-              ∀ (B : Infra84Built F), B.Compares →
+              ∀ (B : Infra84Built F), B.D = layout.D →
+                Infra84Built.HasTemplateStep B → B.Compares →
                 ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
                   (F.candT v F.ZU F.ZC) (F.candT' v' F.ZU F.ZC) →
                 Nonempty (Infra84QuestionedSmallTest (k ν σ) F B v v') := by
-  /- Proof notes (milestone 1; see `PLAN-infra_84_questioned_small_test.md`).
+  /- Proof notes (constructor chart milestone; see `PLAN-infra_84_questioned_small_test.md`).
+     The helper now requires B.D = layout.D and Infra84Built.HasTemplateStep. The
+     layout fixes D across frames, while the certificate records the X/Y term equations
+     for the H ↪ H' strip arrow. The constructor supplies it from infra_84_built_strip.
+     These hypotheses still do not restrict B to the constructor's canonical layU and
+     layA, or connect either map to the natural tester's designated terms.
+
      For this very B, factor F.ZC through B.jAH, then use B.supported_joint_chart.
      Its single embedding e : B.UH → N.pres J reads both questioned legs on a small
      support I, with the two ambient diagrams. All terms from the first segment read
      in U (B.chart_over_U). Also, once U readings are chosen, B.exists_iso_over_AH
      aligns a bounded U list and all of B.AH between the ambients at level μ.
 
-     Missing: choose the representatives, I, and the chart so the fixed designated
-     parts cover the question AND every designated term on I has a legal reading
-     with the joint diagram. For the anchored route it suffices that the remaining
-     evaluations lie in e(layU[U] ∪ layA[B.AH]). Term surjectivity only names
-     each selected e(layA(z)); it gives no preimage for another substitution of
-     the same label. B.Compares starts with leg entries, not chart terms. A second
-     embedding anchored at B.AH would change e, and the constructor's preferred
-     layout is not this B. No uniform bound or counterexample follows here.
+     The terms can now be generated at the level of B.D.template:
+     exists_U_templateTerm reads U through the H chart, exists_AH_templateTerm
+     reads AH through the H' chart, incl_templateTerm identifies the inclusion with
+     the template edge, and stepY_templateTerm transports the U-side term along the
+     strip. Charts83G.chPullXY_termRep(_along) supplies a Y-term for a pulled X-term
+     over the same order.
+
+     Missing: export a full chart/range certificate from the constructor and require it
+     in this helper, then translate these model-level template terms into the fixed
+     tester's designated terms and prove one chart simultaneously reads both legs, with
+     the ambient diagrams. Term surjectivity only names each selected e(layA(z)); it
+     does not give a preimage for another substitution of the same label. B.Compares
+     starts with leg entries, not chart terms. No uniform bound or counterexample follows.
   -/
   sorry
 

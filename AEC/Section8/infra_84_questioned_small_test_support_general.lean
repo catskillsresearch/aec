@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section8.infra_84_questioned_C_factor_general
+public import AEC.Section8.infra_84_second_leg_terms_general
+public import AEC.Section8.infra_84_constructor_chart_terms_general
 public import AEC.Section7.infra_72_testing_tail
 public import AEC.Section7.infra_79s_id_testing
 

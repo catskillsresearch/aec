@@ -291,6 +291,24 @@ structure Infra84Built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   /-- `U_{H'}` is the extension of the Lemma 8.3 value at `H'`. -/
   hUH : HEq UH (D.valOf H' linH' wfH' neH' hH').Y
 
+/-- The strip arrow acts on the two template charts by the corresponding order embedding. -/
+def Infra84Built.HasTemplateStep {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    {F : Infra84Frame W P} (B : Infra84Built F) : Prop := by
+  letI : LinearOrder B.H := B.linH
+  letI : WellFoundedLT B.H := B.wfH
+  letI : Nonempty B.H := B.neH
+  letI : LinearOrder B.H' := B.linH'
+  letI : WellFoundedLT B.H' := B.wfH'
+  letI : Nonempty B.H' := B.neH'
+  exact
+    (∀ v x, B.step.onX.onVertex v (B.D.eX B.H B.hH v x) =
+      B.D.eX B.H' B.hH' v
+        ((B.D.template.onOrder B.stripEmb).onVertex (Sum.inl v) x)) ∧
+    (∀ v x, B.step.onY.onVertex v (B.D.eY B.H B.hH v x) =
+      B.D.eY B.H' B.hH' v
+        ((B.D.template.onOrder B.stripEmb).onVertex (Sum.inr v) x))
+
 /-- `A_{H'}` is the base of `D.val H'` (aec.tex 3407). REPAIR OF STUB DECOMPOSITION:
 this is the value, not a field identified with it by `HEq`. -/
 def Infra84Built.base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

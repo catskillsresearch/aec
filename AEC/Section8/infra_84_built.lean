@@ -88,7 +88,8 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       EligibleSubclass W.eligible T ∧ T ⊆ source.source.data.T ∧
       (∀ μ, μ ∈ T → ∀ hμ : μ ∈ W.eligible, General.AmalgamationAt W hμ) ∧
       ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
-        ∃ B : Infra84Built F, Infra84Marg B := by
+        ∃ B : Infra84Built F, B.D = D ∧ Infra84Marg B ∧
+          Infra84Built.HasTemplateStep B := by
   let D := source.toLemma83Data hpack harr hiso
   have hDtemplate : D.template = source.source.data.F := by rfl
   let R := source.source.data.T
@@ -539,8 +540,14 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       hglue := hglue
       hfree := hfree
       hUH := eqRec_heq (φ := fun T : Type u => T) hobjType.symm valI'.Y
-    }, ?_⟩
-    exact infra_84_built_marg hpack hTA _ hAmalgamation
+    }, ?_, ?_, ?_⟩
+    · rfl
+    · exact infra_84_built_marg hpack hTA _ hAmalgamation
+    · refine ⟨?_, ?_⟩
+      · intro v x
+        exact hstepX v x
+      · intro v x
+        exact hstepY v x
 
 end
 end AEC

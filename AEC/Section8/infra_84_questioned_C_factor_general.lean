@@ -53,7 +53,7 @@ theorem infra_84_questioned_layout_comparison_general {K : AbstractElementaryCla
           (B.jointT F.ZU z).val (B.jointUH F.ZU z).val ∧
         W.DiagramEq (X := F.Tt') (Y := B.UH)
           (B.jointT' F.ZU z).val (B.jointUH F.ZU z).val := by
-  obtain ⟨B, hcomparison⟩ := layout.built F hνlayout hμlayout
+  obtain ⟨B, _hD, _hstep, hcomparison⟩ := layout.built F hνlayout hμlayout
   obtain ⟨z, hz⟩ := infra_84_questioned_C_factor_general B
   let ιU := F.questU
   let ιC := F.questC
