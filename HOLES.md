@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-11T18:44:39Z\
+**Updated:** 2026-12-11T20:47:56Z\
 **`sorry` tokens in `AEC/`:** 29 · 14 open · 31 blocked · 0 deferred · 0 idk · 1680 done + 100 provisional · 1825 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -33,7 +33,7 @@ _None._
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_84_questioned_small_test_general` | infra | 8.4 questioned small-test transfer | `AEC/Section8/infra_84_questioned_small_test_general.lean` | Find a representation or retraction that carries the bounded separating query into the two designated components. |  |
+| `infra_84_questioned_small_test_general` | infra | 8.4 questioned small-test transfer | `AEC/Section8/infra_84_questioned_small_test_general.lean` | Start from Infra84Built.supported_joint_chart. Choose second-leg representatives in its U-anchored chart so that every term admitted by the fixed designation on the support has a reading in U or this B.AH, retaining the question. |  |
 | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` | Construct the chain-limit marked pair and verify the induced maps and marked data clause by clause. |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
 
