@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T15:09:28Z",
+ "updated": "2026-12-11T18:44:39Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 29,
  "doneCount": 1680,
@@ -49480,10 +49480,10 @@
    "column": 1,
    "startStep": "Find a representation or retraction that carries the bounded separating query into the two designated components.",
    "difficulty": {
-    "score": 104,
+    "score": 114,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components. Re-examined Dec 11: Lemma 8.4 is equivalent to the thin-witness statement even for a single model (proved only under rigidity hypotheses); the general case also lacks the link between the doubled template and W's natural presentation and a designated-part tester (same gap as infra_12_5_raw). Hardness incremented by 10. Dec 11 progress: the designated-part tester (order presentations, abstract NatRel, and Lemma 6.5's testing sentence for a natural presentation over a well-order) is proved; what remains is the natural presentation of the pair template's Y part with its natural clause, and the transport. Hardness lowered by 10.",
+    "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components. Re-examined Dec 11: Lemma 8.4 is equivalent to the thin-witness statement even for a single model (proved only under rigidity hypotheses); the general case also lacks the link between the doubled template and W's natural presentation and a designated-part tester (same gap as infra_12_5_raw). Hardness incremented by 10. Dec 11 progress: the designated-part tester (order presentations, abstract NatRel, and Lemma 6.5's testing sentence for a natural presentation over a well-order) is proved; what remains is the natural presentation of the pair template's Y part with its natural clause, and the transport. Hardness lowered by 10. G3 re-examined: DesignatedTestingClause needs one fixed arrow pair f0,f1 from the layout presentation into Tt/Tt' matching uT on all of U and cT∘jAH on A_H', but B.Compares only gives bounded-list agreement, and the single-model arrow (exists_strong_embedding_into_larger) fixes A_H' plus one bounded list only. Route: a per-list designated testing clause with hosts/arrows depending on the list and a coherence hypothesis (the shape of general_64_wellOrdered), which is not yet proved. Hardness incremented by 10.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,

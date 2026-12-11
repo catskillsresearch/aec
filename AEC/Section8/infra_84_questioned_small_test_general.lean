@@ -125,6 +125,14 @@ theorem infra_84_questioned_small_test_general
      * A successful transfer likely needs the source template's representation
        and retraction provenance, together with `B.layU`, `B.layA`, and
        `B.hglue`, to transport `hsep` and retain the cardinal bound `hc`.
+     * G3 finding: `DesignatedTestingClause` fixes ONE arrow pair `f₀ f₁` for all
+       designated lists. Such a pair would have to match `uT` on all of `U` and
+       `cT ∘ jAH` on all of `A_{H'}`, but `B.Compares` and
+       `infra_84_arrow_over_of_bounded_tests` only give arrows per bounded list.
+       Use instead a per-list designated clause shaped like `general_64_wellOrdered`
+       (host, arrow and tuple indexed by the list, plus a coherence `hcoh`, which
+       is where `B.Compares` enters). This is goal G3′ in
+       PLAN-infra_84_questioned_small_test.md.
   -/
   sorry
 

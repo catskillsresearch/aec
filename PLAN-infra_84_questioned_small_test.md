@@ -207,6 +207,36 @@ chosen after the first-leg list"; see `infra_84_T_section`, `infra_84_joint_T`, 
 list, so state the clause with the arrows chosen *after* the list (as `Layout84Reading` does) and use
 the designated clause per list.
 
+**G3 feasibility finding (claude-opus-5.5 session).** `DesignatedTestingClause` as stated in
+`General615Designated.lean` is *not* usable here directly. Its hypotheses fix ONE arrow pair
+`f₀ : N.pres I → B₀`, `f₁ : N.pres I → B₁`, valid for every designated list. Such a pair would have
+to agree with `uT` on all of `U` and with `cT ∘ jAH` on all of `A_{H'}` at once.
+- `B.Compares` provides only bounded-list `DiagramEq`/`SameGaloisType`.
+- The single-model arrow (`infra_84_arrow_over_of_bounded_tests` via
+  `exists_strong_embedding_into_larger`) fixes `A_{H'}` plus one bounded `U`-list.
+- Its doc says that exhausting `U` stage by stage does not give compatible arrows.
+
+A per-list arrow `f^L` cannot be fed to the fixed-arrow clause either. The clause's small designated
+lists also contain `U`-terms outside `L`, where `f^L` need not equal `uT`.
+
+The route that fits the existing machinery is the **per-list (host-indexed) form used by Lemma 6.4**,
+`general_64_wellOrdered` in `General615.lean` (around line 989). It takes `host hβ p`, `f hβ p` and
+`d hβ p` for each bounded list `p`, together with a coherence hypothesis `hcoh`: a `DiagramEq` between
+the data for `p` and the data for `p ∘ ι`. It then produces a single placement in an enlargement `J'`.
+
+New sub-goal **G3′**: prove a designated testing clause with per-list arrows.
+- **Inputs:** for each bounded designated list `p`, permitted arrows `f₀^p`, `f₁^p` and tuples `d₀^p`,
+  `d₁^p`, coherent under restriction (the `hcoh` of 6.4).
+- **Conclusion:** the usual "agree on designated lists `< μ` ⇔ agree on designated lists `≤ g σ`".
+- **Proof sketch:** copy `general_65_testing_wellOrdered_designated`, replacing its fixed-arrow
+  prescription with the host-indexed `Lp`/`q` of `general_64_wellOrdered`. The coherence step `hcoh'`
+  is exactly where `B.Compares` (bounded lists, restriction-stable) enters.
+
+Then G3 reduces to building, per bounded list, the single-model arrow (port of
+`infra_84_arrow_over_of_bounded_tests` to `Tt`/`Tt'`) and checking coherence from `B.Compares`.
+Estimated size: G3′ ≈ 400–700 lines (mostly a copy of the 6.5 designated proof); the G3 arrows
+≈ 300–500 lines.
+
 ### G4. Cardinal bookkeeping and the tail
 Take `g` from `NatRel.exists_designatedTester (N_Y.natRel) 𝒜` and put
 `k ν σ := g σ ⊔ σ ⊔ labelSup fs` (the bound in `general_65_testing_wellOrdered_designated`),
