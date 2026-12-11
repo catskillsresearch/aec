@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:32:06Z",
+ "updated": "2026-12-11T11:34:04Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -14674,10 +14674,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 94,
+    "score": 104,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Needs a bounded splitting-tree witness for differing joint diagrams on incomparable faces; individual lower-dimensional lifts must be assembled coherently while retaining occurrence tags, then contradicted by the orbit bound.",
+    "reason": "Needs a bounded splitting-tree witness for differing joint diagrams on incomparable faces. Independent ExactBoundaryLiftingAt extensions need not agree on overlaps; the coherent tagged construction must then contradict the orbit bound.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,

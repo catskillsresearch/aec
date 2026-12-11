@@ -47,6 +47,10 @@ theorem infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
        the occurrence tags, and pass the distinguishing query to the top
        models. The resulting number of distinct branches must contradict the
        working-scheme orbit bound at a sufficiently closed level.
+     * The direct induction on faces does not close by applying
+       `ExactBoundaryLiftingAt` independently: those extensions need not agree
+       on overlapping subfaces, so the resulting top-model comparisons need
+       not preserve the joint diagram of `occ`.
      * The generic overlap counterexample does not refute this strengthened
        statement: its hypotheses do not supply the lower-dimensional exact
        boundary lifts.

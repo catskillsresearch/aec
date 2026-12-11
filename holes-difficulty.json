@@ -6660,10 +6660,10 @@
   }
  },
  "infra_12_3_above": {
-  "score": 94,
+  "score": 104,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Needs a bounded splitting-tree witness for differing joint diagrams on incomparable faces; individual lower-dimensional lifts must be assembled coherently while retaining occurrence tags, then contradicted by the orbit bound.",
+  "reason": "Needs a bounded splitting-tree witness for differing joint diagrams on incomparable faces. Independent ExactBoundaryLiftingAt extensions need not agree on overlaps; the coherent tagged construction must then contradict the orbit bound.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
