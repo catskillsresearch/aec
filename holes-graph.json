@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-11T13:16:21Z",
+ "updated": "2026-12-11T13:25:18Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 30,
- "doneCount": 1679,
+ "sorryCount": 29,
+ "doneCount": 1680,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 31,
   "deferred": 0,
   "provisional": 100,
-  "done": 1679,
+  "done": 1680,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 15,
+  "open": 14,
   "blocked": 31,
   "deferred": 0,
   "provisional": 70,
-  "done": 1509,
+  "done": 1510,
   "idk": 0
  },
  "legend": {
@@ -47,14 +47,20 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_12_fb_dominated",
+   "from": "open",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 10,
-   "T5": 5
+   "T5": 4
   },
   "blocked": {
    "T1": 0,
@@ -11908,7 +11914,7 @@
    "label": "11.12 domination makes tp(a_n/U) free from X (G_L)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fb_dominated.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4534 'Domination of U over X + d now makes tp(a_n/U) free from X': product over X + AllDominated over X + d gives General.IsTiedFree of the realized type of a_n over U.",
    "path": "main",
@@ -11927,12 +11933,11 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "column": 13,
-   "startStep": "Rewrite the goal as G_L-freeness of tp(a_n/U) and list the exact product and domination hypotheses needed.",
+   "startStep": "",
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12137,7 +12142,6 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_12_fb_dominated",
     "infra_11_12_fb_product"
    ],
    "declKind": "theorem",

@@ -7943,18 +7943,6 @@
   "tier": "T4",
   "tierName": "hard"
  },
- "infra_11_12_fb_dominated": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Domination of U over X + d makes tp(a_n/U) free from X in G_L; needs the G_L version of Proposition 7.5(3).",
-  "score": 95,
-  "tier": "T5",
-  "tierName": "major theorem"
- },
  "infra_11_12_fb_product": {
   "features": {
    "hardDeclaredDeps": 0,
