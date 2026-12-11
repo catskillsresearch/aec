@@ -6711,7 +6711,7 @@
   "score": 116,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The reverse type implication needs a C-amalgam lifting property: RetainedOver.toFull is over the full C-base, but SchemeProjection.Comparison only controls tuples in vertices in vmap's image. No fullness or generation clause supplies an extension fixing forgotten components. Re-assessed Dec 11: the statement may be false or under-hypothesized for an arbitrary `SchemeProjection` (the reverse implication of the first clause cannot be derived from `P.Comparison` alone beca Hardness incremented by 10.",
+  "reason": "The reverse type implication needs a C-amalgam lifting property: RetainedOver.toFull is over the full C-base, but SchemeProjection.Comparison only controls tuples in vertices in vmap's image. No fullness or generation clause supplies an extension fixing forgotten components. Re-assessed Dec 11: the paper states Prop 9.1 for an arbitrary projection; the gap is the unformalized presentation/saturation and Lemma 6.4 profile argument with projected requests. Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
