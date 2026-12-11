@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:29:55Z",
+ "updated": "2026-12-11T11:31:40Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -7827,8 +7827,8 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "The core missing construction is a pointed term template with fixed M₀ data, plus proofs of all working-package clauses (chain unions, mixed downward closure, saturation, exhaustion, presentation); categoricity only identifies objects after that package exists.",
-    "score": 96,
+    "reason": "Proposition 5.7 supplies named-scheme package transfer, but the proof still needs an eligible single-model seed carrying a strong copy of M₀ with diagram Δ, then must identify named objects with PointedModel and prove representation of every pointed model.",
+    "score": 106,
     "tier": "T4",
     "tierName": "hard"
    },

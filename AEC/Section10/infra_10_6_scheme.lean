@@ -38,16 +38,19 @@ theorem infra_10_6_scheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
         ∃ f : SystemArrow K oneVertexShape (W.asSystem hμ X) (W.asSystem hμ Y),
           W.IsStructIso (X := X) (Y := Y) f) := by
   /- Proof notes for a later attempt:
-     * Categoricity can identify pointed models once the scheme exists, but
-       `IsWorkingPackage` also requires a term presentation, chain unions,
-       mixed downward closure, saturation, and exhaustion. A class of pointed
-       models with copy-preserving embeddings is not by itself a package.
-     * The presentation must encode the distinguished `M₀` copy as fixed
-       initial data and show that substitutions preserve it. This is also what
-       is needed to construct `C : PointedCopies D W` with `C.IsPointedScheme`.
-     * The later `infra_10_6_pB_*` results assume this `W` and `C`; they cannot
-       supply the missing construction. Build the pointed term template and
-       prove the package clauses before reusing those results.
+     * Proposition 5.7 already supplies the named working scheme and its
+       presentation/package transfer (`namedWorkingScheme`,
+       `isWorkingPackage_namedWorkingScheme`). A bespoke pointed term template
+       is not needed once a seed object and its names have been constructed.
+     * The unresolved first step is to find an eligible single-model scheme
+       object `X0` with a strong embedding of `D.M0` whose copy has diagram
+       `D.Delta`, then use its enumeration as the fixed named list. The target
+       does not assume `D.LamClosed`, so `D.M0` itself is not known to be an
+       eligible seed.
+     * After naming, one still has to identify the resulting names with
+       `PointedModel.copy`, prove `C.IsPointedScheme`, and show every pointed
+       model at an eligible level is represented. The later
+       `infra_10_6_pB_*` results assume these outputs and do not provide them.
   -/
   sorry
 
