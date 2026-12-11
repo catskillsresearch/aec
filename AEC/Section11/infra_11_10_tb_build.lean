@@ -67,6 +67,26 @@ theorem infra_11_10_tb_build (K : AbstractElementaryClass.{u}) [CategoricalUnbou
               (⟨labs i.down, hlabs i.down, mV b (η, i)⟩ : Coordinate (Gb.G (V b))))
               (fun j => (sfV b).mapOcc (f j)))
             (typeJoint (p := asTuple sf1 hf1 (freshOcc Gb Y1 labs hlabs b1)) f)) := by
+  /- Proof notes for a later attempt (aec.tex 4494-4496):
+     * Shape: a transfinite recursion over the levels `treeLevels sc` (height `ε`), producing for
+       every finite binary word (node) an object `V`, scheme arrow from `X`, pointed geometric
+       arrow, and marked tuple, and at limit levels the union along the branch. The statement then
+       reads the leaf `V b` of a full branch `b`.
+     * Successor step at a node `V`: (i) `V` is an extension of `X` preserving the diagram of `f`,
+       so bounded-tuple homogeneity (the diagram-homogeneity of the scheme at `μ`, not
+       categoricity alone) gives an isomorphism `X ≃ V` fixing `f`; (ii) transport the two witness
+       extensions `Y0, Y1` (with their jointly fresh marked tuples `b0, b1`) along it to the two
+       children; (iii) extend the chosen basis pieces (Lemma 11.4 / Repiece) so the marked
+       coordinates stay in complementary pieces over `X`.
+     * Limit step: unions of chains in the scheme (`W.hasChainUnions`) and of geometric systems
+       (Lemma 11.5 unions, `infra_11_5_union*`), with the common-upper-bound clause giving the
+       arrow from `X`; total size along a branch is `μ` so unions are allowed (`TreeScale.fit`).
+     * Final step: at each leaf apply `hrich` (`RichExtensionsAt`) to make the root complementary
+       rank `μ`, then restate the arrows from `X`.
+     * Missing in the repo: a recursion/tree packaging that carries (scheme arrow, geometric
+       arrow, `JointlyFreshIndexed` data, `DiagramEq` data) through successors and limits, and a
+       homogeneity lemma providing the isomorphism `X ≃ V` fixing `f` in the `G_L` scheme.
+  -/
   sorry
 
 end

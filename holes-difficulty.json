@@ -7902,8 +7902,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Tree of extensions with rich leaves: the stage invariant for branch objects, witness tuples and extension arrows is the whole Claim 11.10 construction.",
-  "score": 100,
+  "reason": "Tree of extensions with rich leaves: the stage invariant for branch objects, witness tuples and extension arrows is the whole Claim 11.10 construction. Attempted: a transfinite tree recursion carrying scheme and geometric arrows, fresh-coordinate data and diagram equalities through successors and limit unions, plus a homogeneity lemma in G_L; neither is in the repo. Hardness incremented by 10.",
+  "score": 110,
   "tier": "T5",
   "tierName": "major theorem"
  },
