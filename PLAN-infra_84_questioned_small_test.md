@@ -171,6 +171,19 @@ This is where `B.stripEmb`, `B.stripFiber`, `B.step`, `B.hglue`, `B.presIso`, `i
 Note `infra_84_built` hides this in a long proof; a lemma exposing `ψ` and (D1)–(D3) should be added
 there (the construction already defines `G := TT.N.pres hνP I`, `G'`, `eI`, `eI'`, `isoI`, `isoI'`).
 
+Findings while scoping G2 (read-only, no edits made):
+* `Template83G` (via `infra_83_eval_template_general`) sets `ZH I = Ch Hc 1 I`, `JH I = Ch Hc 0 I`,
+  `genY = eYo`, `genX = eXo`, with `chartBaseTerm` the identity; so the Y-side presentation is
+  literally `N.pres (Ch Hc 1 I)` and `Yo I = N.pres (Ch Hc 1 I)` (`Lemma83GeneralChartsObj`).
+* The X→Y transport `ι` is characterised only by `Charts83G.IsXYι` / `RelJZ`
+  (`Lemma83GeneralXY.lean`): `x ∈ F(J_I)` and `y ∈ F(Z_I)` are related when, on one finite support,
+  the X-chart evaluation of `x`'s positions and the Y-chart evaluation of `y`'s positions agree in
+  the witness structure. So (D3) is NOT a syntactic statement; define `A_{H'}` semantically
+  (terms whose `ψ`-image lies in the image of the edge `X → Y`, i.e. the `ι`-image) and prove
+  (D1)/(D2) via `RelJZ` and `infra_83_XY_natural_general`.
+* `infra_84_built.lean` ~l.453-541 builds `layU = presIso.onY ∘ step.onY`, `layA = valI'.incl`,
+  `hglue`, and `hUH : HEq UH valI'.Y`; this is where `ψ` has to be extracted.
+
 ### G3. The host realization for the *actual* test list (placed comparison)
 `Infra84QuestionedLocalRealizations` realizes only the questioned list `(ZU, b, zC) ⌢ v` in a host
 over `UH`. The proof needs the placed comparison of `v` (in `Tt`) and `v'` (in `Tt'`) over the whole
