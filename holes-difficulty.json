@@ -6672,10 +6672,10 @@
   }
  },
  "infra_84_questioned_small_test_general": {
-  "score": 104,
+  "score": 114,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components.",
+  "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components. Re-examined Dec 11: Lemma 8.4 is equivalent to the thin-witness statement even for a single model (proved only under rigidity hypotheses); the general case also lacks the link between the doubled template and W's natural presentation and a designated-part tester (same gap as infra_12_5_raw). Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

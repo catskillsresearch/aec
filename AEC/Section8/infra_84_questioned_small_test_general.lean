@@ -39,6 +39,39 @@ theorem infra_84_questioned_small_test_general
   obtain ⟨β, c, hc, hsep⟩ := infra84_questioned_small_base_query_general
     W TT F hνT σ hσ v v' hα B zC hzC localRealizations hdis
   /- Proof notes for a later attempt:
+     * Re-examined from scratch (Dec 11); conclusions, in order of usefulness:
+     * (a) `AH`/`jAH` in `Infra84QuestionedSmallTest` are existential fields, so the goal is
+       just a test `(ZU', ZC')` with `ZU'` in `U`, `ZC'` anywhere in `C`, of total size at most
+       `TT.g (max σ ℵ₀)`, that still separates `candT`/`candT'`; any small `ZC'` lies in a
+       level-`ν` hull (cf. `infra_72_level_hull` in the single-model case). The built layout `B` matters only through the
+       separating tuple `c`.
+     * (b) What `infra84_questioned_small_base_query_general` gives is a separating `c` anywhere
+       in `U_{H'}`. `leftRealizes`/`rightRealizes` match the two hosts with `Tt`/`Tt'` only on the
+       layout list and the candidate, so `c` can be pulled back to `Tt`/`Tt'` only when it lies in
+       `layU[U] ∪ layA[A_{H'}]`. A mixed term over `H ⊕ RetFiber` does not.
+     * (c) The same obstruction is open in the single-model development:
+       `lemma84Conclusion_iff_thin_witness` (Layout84Assembly.lean) shows Lemma 8.4 is *equivalent*
+       to `infra_84_thin_witness_unrestricted` (one leg of a separating test uniformly small), which
+       is proved only under rigidity or relative-generator hypotheses
+       (`infra_84_thin_witness_of_relative_generators`, `..._of_base_marks`). Those generator
+       hypotheses fail for a large `U` over `A`, so the general case cannot be easier.
+     * (d) `infra_84_one_small_leg` shows each leg bounds the other (`ZU'` in terms of `|ZC|`, and
+       `ZC'` in terms of `|ZU|`), so bounding the *joint* size needs the paper's designated-part
+       placed comparison (Proposition 6.3 for the two-segment layout (8)), not one-object testing.
+     * (e) `Lemma83Data.template` presents `U_{H'}` by the doubled template `F^b`, while `TT.N`,
+       `TestingBoundAt` and the term support machinery live on `W.template`. No field says the base
+       presentation of `F^b` is the natural presentation of `W` (Lemma 8.4 proof: "the base
+       presentation of the pair template is a natural term presentation into the already working
+       scheme C"). Without that link `U_H` and `A_{H'}` cannot be read as sets of positions in
+       `N.pres`, so the one-segment `TT.bound` cannot be restricted to designated parts.
+     * (f) The bound `TT.g (max σ ℵ₀)` is the one-segment tester bound. The paper's `k(σ)` comes from
+       the two-segment layout ("Close ν under the testing and placement costs for this fixed
+       layout"); `TT.T` is closed only under `TT.g`. If the designated-part bound is larger, the
+       conclusion should carry its own bound and `Infra72TestingTail` its closure.
+     * Plan for a real attempt: (1) add to `Lemma83Data` (or `Infra84Built`) the link of (e);
+       (2) prove a designated-part tester for `Lex (I₁ ⊕ I₂)` (the frozen-data and bad-vector
+       argument of Prop. 4.8 restricted to terms in one part; the same gap as `infra_12_5_raw`);
+       (3) transport `hsep` through the iso `θ : N.pres I ≅ UH` aligned with the two parts.
      * The bounded-query helper gives `c` in `B.UH` and `hsep`; the missing step
        is a bounded test from `F.M.Y` and `B.AH` that still separates.
      * Splitting the support of `c` between the `H` and `RetFiber` segments only

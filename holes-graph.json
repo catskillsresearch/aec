@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T14:08:56Z",
+ "updated": "2026-12-11T14:26:17Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 29,
  "doneCount": 1680,
@@ -49480,10 +49480,10 @@
    "column": 1,
    "startStep": "Find a representation or retraction that carries the bounded separating query into the two designated components.",
    "difficulty": {
-    "score": 104,
+    "score": 114,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components.",
+    "reason": "A bounded separating query exists in the layout host, but no current generator/retraction hypothesis transfers its disagreement into the designated U and A_H' components. Re-examined Dec 11: Lemma 8.4 is equivalent to the thin-witness statement even for a single model (proved only under rigidity hypotheses); the general case also lacks the link between the doubled template and W's natural presentation and a designated-part tester (same gap as infra_12_5_raw). Hardness incremented by 10.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
