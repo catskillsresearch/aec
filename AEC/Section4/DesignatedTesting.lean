@@ -11,7 +11,8 @@ H, H' or V", and Lemma 12.5 is the same statement for rationally tiled layouts. 
 proves the well-ordered version (Proposition 4.8 for designated parts) for an order `I` whose
 positions carry a monotone colour in `Fin m`, a *part* being a set of colours.
 
-* `Designated 𝒜 κ t`: the term `t` has all its positions in the colours of one part `A ∈ 𝒜`.
+* `Designated 𝒜 κ t`: the label of `t` and all its positions lie in one part `(Λ, A) ∈ 𝒜`: a set
+  of labels and a set of colours.
 * `Placement.AgreeOnTerms`: the same natural diagram with every list of terms from a set.
 * `CLayout`: Proposition 4.8's layouts with a frozen colouring of the base positions of `T`; the
   components of `I \ T` are cut by colour as well, so a configuration embedding preserves colours
@@ -36,15 +37,19 @@ section Designated
 
 variable {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I] {m : ℕ}
 
-/-- A term is *designated* when all its positions lie in the colours of one part `A ∈ 𝒜`. -/
-def Designated (𝒜 : Set (Set (Fin m))) (κ : I → Fin m) (t : SupportTerm lab arity I) : Prop :=
-  ∃ A ∈ 𝒜, ∀ k, κ (t.pos k) ∈ A
+/-- A term is *designated* when its label lies in the labels and all its positions lie in the
+colours of one part `(Λ, A) ∈ 𝒜`. (The labels carry the sort of a term, so a part may also single
+out a vertex of a system.) -/
+def Designated (𝒜 : Set (Set lab × Set (Fin m))) (κ : I → Fin m)
+    (t : SupportTerm lab arity I) : Prop :=
+  ∃ P ∈ 𝒜, t.label ∈ P.1 ∧ ∀ k, κ (t.pos k) ∈ P.2
 
-theorem Designated.along {J : Type u} [LinearOrder J] {𝒜 : Set (Set (Fin m))} {κ : I → Fin m}
-    {κ' : J → Fin m} (h : I ↪o J) (hκ : ∀ i, κ' (h i) = κ i) {t : SupportTerm lab arity I}
-    (ht : Designated 𝒜 κ t) : Designated 𝒜 κ' (SupportTerm.along h t) := by
-  obtain ⟨A, hA, hk⟩ := ht
-  exact ⟨A, hA, fun k => by simpa [SupportTerm.along, hκ] using hk k⟩
+theorem Designated.along {J : Type u} [LinearOrder J] {𝒜 : Set (Set lab × Set (Fin m))}
+    {κ : I → Fin m} {κ' : J → Fin m} (h : I ↪o J) (hκ : ∀ i, κ' (h i) = κ i)
+    {t : SupportTerm lab arity I} (ht : Designated 𝒜 κ t) :
+    Designated 𝒜 κ' (SupportTerm.along h t) := by
+  obtain ⟨P, hP, hl, hk⟩ := ht
+  exact ⟨P, hP, hl, fun k => by simpa [SupportTerm.along, hκ] using hk k⟩
 
 end Designated
 
@@ -301,7 +306,7 @@ end CLayout
 section Bound
 
 variable {K : AbstractElementaryClass.{u}} (E : OrderPresentation K) (D : StableDiagram K)
-  {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set (Fin m)))
+  {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
 
 /-- The class of ordinal vectors of the coloured configurations with frozen data `F` in which the
 two placed comparisons differ on some list of designated terms. -/
@@ -377,7 +382,7 @@ end Bound
 section Testing
 
 variable {K : AbstractElementaryClass.{u}} {E : OrderPresentation K} {D : StableDiagram K}
-  {m : ℕ} (𝒜 : Set (Set (Fin m)))
+  {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
   {I : Type u} [LinearOrder I] [Nonempty I] {L : Type u} [LinearOrder L]
   {α α' : Type u} {σ : Cardinal.{u}}
 
@@ -515,21 +520,20 @@ theorem exists_small_cdisagreement [CategoricalUnbounded K] (hσinf : aleph0 ≤
 
 /-- **The testing bound**, increased to an infinite nondecreasing function that also bounds the
 number of terms on a set of positions. -/
-noncomputable def cTestBound (E : OrderPresentation K) (D : StableDiagram K) (σ : Cardinal.{u}) :
-    Cardinal.{u} :=
+noncomputable def cTestBound (σ : Cardinal.{u}) : Cardinal.{u} :=
   max (max (sSup (cFrozenBoundAt E D 𝒜 '' Set.Iic σ)) #E.lab) aleph0
 
 theorem cTestBound_mono {σ τ : Cardinal.{u}} (h : σ ≤ τ) :
-    cTestBound 𝒜 E D σ ≤ cTestBound 𝒜 E D τ :=
+    cTestBound (D := D) 𝒜 σ ≤ cTestBound (D := D) 𝒜 τ :=
   max_le_max (max_le_max (csSup_le_csSup (Cardinal.bddAbove_image _ bddAbove_Iic)
     ⟨_, Set.mem_image_of_mem _ (Set.mem_Iic.mpr le_rfl)⟩
     (Set.image_mono (Set.Iic_subset_Iic.mpr h))) le_rfl) le_rfl
 
-theorem aleph0_le_cTestBound (σ : Cardinal.{u}) : aleph0 ≤ cTestBound 𝒜 E D σ :=
+theorem aleph0_le_cTestBound (σ : Cardinal.{u}) : aleph0 ≤ cTestBound (D := D) 𝒜 σ :=
   le_max_right _ _
 
 theorem cFrozenBoundAt_le_cTestBound (σ : Cardinal.{u}) :
-    cFrozenBoundAt E D 𝒜 σ ≤ cTestBound 𝒜 E D σ :=
+    cFrozenBoundAt E D 𝒜 σ ≤ cTestBound (D := D) 𝒜 σ :=
   ((le_csSup (Cardinal.bddAbove_image _ bddAbove_Iic)
     (Set.mem_image_of_mem _ (Set.mem_Iic.mpr le_rfl))).trans (le_max_left _ _)).trans
     (le_max_left _ _)
@@ -538,7 +542,7 @@ theorem cFrozenBoundAt_le_cTestBound (σ : Cardinal.{u}) :
 well-order, two placements of a tuple of length at most an infinite `σ` that agree on every set of
 at most `g σ` designated terms agree on all designated terms. -/
 def DesignatedTester (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) {m : ℕ} (𝒜 : Set (Set (Fin m))) (g : Cardinal.{u} → Cardinal.{u}) :
+    (D : StableDiagram K) {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m))) (g : Cardinal.{u} → Cardinal.{u}) :
     Prop :=
   ∀ ⦃I : Type u⦄ [LinearOrder I] [Nonempty I] [WellFoundedLT I] (κ : I → Fin m),
     Monotone κ → ∀ ⦃α : Type u⦄ (σ : Cardinal.{u}), aleph0 ≤ σ → #α ≤ σ →
@@ -553,10 +557,10 @@ fixed descriptor `(m, 𝒜)`, such that over every well-order `I` with a monoton
 placements of a tuple of length at most `σ` with different comparisons over the designated terms
 already differ on a set of at most `g σ` designated terms. The bound is independent of `|I|`. -/
 theorem exists_designatedTester [CategoricalUnbounded K] (E : OrderPresentation K)
-    (D : StableDiagram K) {m : ℕ} (𝒜 : Set (Set (Fin m))) :
+    (D : StableDiagram K) {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m))) :
     ∃ g : Cardinal.{u} → Cardinal.{u},
       (∀ σ τ, σ ≤ τ → g σ ≤ g τ) ∧ (∀ σ, aleph0 ≤ g σ) ∧ DesignatedTester K E D 𝒜 g := by
-  refine ⟨cTestBound 𝒜 E D, fun σ τ h => cTestBound_mono 𝒜 h, aleph0_le_cTestBound 𝒜, ?_⟩
+  refine ⟨cTestBound (D := D) 𝒜, fun σ τ h => cTestBound_mono 𝒜 h, aleph0_le_cTestBound 𝒜, ?_⟩
   intro I _ _ _ κ hκ α σ hσinf hα P P' hsmall
   by_contra hbad
   obtain ⟨L, linL, F, H, hFH⟩ := exists_linearOrder_amalgam P.f P'.f
@@ -570,7 +574,7 @@ theorem exists_designatedTester [CategoricalUnbounded K] (E : OrderPresentation 
       (Y₂ := {t | Designated 𝒜 κ t}) (fun t ht => ht) hag)
   obtain ⟨X, hXcard, hXbad⟩ := exists_small_cdisagreement 𝒜 hσinf hα κ hκ (P.f.trans F) _ _ hQbad
   have hY : #{t : SupportTerm E.lab E.arity I | Designated 𝒜 κ t ∧ termSupport t ⊆ X} ≤
-      cTestBound 𝒜 E D σ := by
+      cTestBound (D := D) 𝒜 σ := by
     let f : ↥{t : SupportTerm E.lab E.arity I | Designated 𝒜 κ t ∧ termSupport t ⊆ X} →
         {t : SupportTerm E.lab E.arity I // termSupport t ⊆ X} := fun t => ⟨t.1, t.2.2⟩
     have hf : Function.Injective f := fun a b h => by
@@ -578,8 +582,8 @@ theorem exists_designatedTester [CategoricalUnbounded K] (E : OrderPresentation 
       exact Subtype.ext h1
     refine (Cardinal.mk_le_of_injective hf).trans ?_
     refine (mk_terms_le X).trans ?_
-    refine max_le (max_le ?_ ?_) (aleph0_le_cTestBound 𝒜 σ)
-    · exact hXcard.trans (cFrozenBoundAt_le_cTestBound 𝒜 σ)
+    refine max_le (max_le ?_ ?_) (aleph0_le_cTestBound (D := D) 𝒜 σ)
+    · exact hXcard.trans (cFrozenBoundAt_le_cTestBound (D := D) 𝒜 σ)
     · exact (le_max_right _ _).trans ((le_max_left _ _).trans (le_refl _))
   exact hXbad ((hsmall {t | Designated 𝒜 κ t ∧ termSupport t ⊆ X} (fun t ht => ht.1) hY).along F H
     (fun i => rfl) (fun i => (hFH i).symm) (fun a => rfl) (fun a => rfl))
