@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-11T12:53:27Z\
-**`sorry` tokens in `AEC/`:** 31 · 17 open · 29 blocked · 1 deferred · 0 idk · 1678 done + 100 provisional · 1825 nodes.
+**Updated:** 2026-12-11T13:10:36Z\
+**`sorry` tokens in `AEC/`:** 31 · 18 open · 29 blocked · 0 deferred · 0 idk · 1678 done + 100 provisional · 1825 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,9 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_5_glue` | blocked | done |
-| `infra_11_5_glue_pointed` | open | done |
-| `lemma_11_5` | provisional | done |
+| `infra_11_6_rich` | deferred | open |
 
 ## Open now
 
@@ -37,6 +35,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y. |  |
 | `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) | `AEC/Section11/infra_11_12_fh_scheme.lean` | Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data. |  |
 | `infra_11_6_presents` | infra | infra_11_6_presents | `AEC/Section11/infra_11_6_presents.lean` | Build the tiled presentation at level μ and verify its point-set and relative-basis clauses. |  |
+| `infra_11_6_rich` | infra | infra_11_6_rich | `AEC/Section11/infra_11_6_rich.lean` | Follow aec.tex 4420: enlarge every tile by μ fresh points (an embedding d ↪ d' of tiled orders), take Y from the presentation of d' (infra_11_6_presents) and the induced arrow (infra_11_6_arrows, now proved); then for each active t show the fresh t-tile points are μ independent points over the larger base (strict growth), giving complementary rank μ, and extend the old pieces by Lemma 11.4. |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -46,9 +45,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Deferred (needs a reviewed first step)
 
-| Node | Label | File | Why it is deferred |
-|---|---|---|---|
-| `infra_11_6_rich` | infra_11_6_rich | `AEC/Section11/infra_11_6_rich.lean` | No concrete start step has been reviewed yet. |
+_None._
 
 ## Blocked (IDK)
 
@@ -2034,7 +2031,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_11_6_assemble` | infra | proposition_11_6 assemble | `infra_11_6_presents`, `infra_11_6_rank`, `infra_11_6_rich` |
 | open | `infra_11_6_presents` | infra | infra_11_6_presents |  |
 | blocked | `infra_11_6_rank` | infra | infra_11_6_rank | `corollary_10_10` |
-| deferred | `infra_11_6_rich` | infra | infra_11_6_rich |  |
+| open | `infra_11_6_rich` | infra | infra_11_6_rich |  |
 | done | `infra_11_6_strips` | infra | infra_11_6_strips |  |
 | done | `infra_11_6_template` | infra | infra_11_6_template |  |
 | provisional | `infra_11_7_assemble` | infra | proposition_11_7 assemble | `infra_11_7_remaining`, `proposition_11_6` |

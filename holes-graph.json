@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-11T12:53:27Z",
+ "updated": "2026-12-11T13:10:36Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 31,
  "doneCount": 1678,
  "counts": {
-  "open": 17,
+  "open": 18,
   "blocked": 29,
-  "deferred": 1,
+  "deferred": 0,
   "provisional": 100,
   "done": 1678,
   "idk": 0
@@ -20,9 +20,9 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 17,
+  "open": 18,
   "blocked": 29,
-  "deferred": 1,
+  "deferred": 0,
   "provisional": 70,
   "done": 1508,
   "idk": 0
@@ -49,19 +49,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_5_glue",
-   "from": "blocked",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_5_glue_pointed",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "lemma_11_5",
-   "from": "provisional",
-   "to": "done"
+   "id": "infra_11_6_rich",
+   "from": "deferred",
+   "to": "open"
   }
  ],
  "difficultyCounts": {
@@ -69,7 +59,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 10,
+   "T4": 11,
    "T5": 7
   },
   "blocked": {
@@ -83,7 +73,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 1,
+   "T4": 0,
    "T5": 0
   },
   "idk": {
@@ -13750,7 +13740,7 @@
    "label": "infra_11_6_rich",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_rich.lean",
-   "status": "deferred",
+   "status": "open",
    "detail": "Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
    "path": "main",
    "kind": "infra",
@@ -13785,7 +13775,8 @@
     "score": 80,
     "tier": "T4",
     "tierName": "hard"
-   }
+   },
+   "startStep": "Follow aec.tex 4420: enlarge every tile by μ fresh points (an embedding d ↪ d' of tiled orders), take Y from the presentation of d' (infra_11_6_presents) and the induced arrow (infra_11_6_arrows, now proved); then for each active t show the fresh t-tile points are μ independent points over the larger base (strict growth), giving complementary rank μ, and extend the old pieces by Lemma 11.4."
   },
   {
    "id": "infra_11_6_strips",
