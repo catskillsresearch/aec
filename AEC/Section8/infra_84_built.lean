@@ -519,6 +519,10 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       hH' := hI'
       hcardH' := hcardI'
       stripEmb := stripEmb
+      stripDecomp := OrderIso.refl _
+      stripEmb_decomp := fun _ => rfl
+      stripFiber := stripInr I (RetFiber F.M.μ)
+      stripFiber_decomp := fun _ => rfl
       step := step
       hlev' := hlevI'.trans F.hM.symm
       emb := embBuilt

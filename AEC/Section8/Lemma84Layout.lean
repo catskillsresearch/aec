@@ -248,6 +248,12 @@ structure Infra84Built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   hcardH' : #H' = F.ν
   /-- `H ↪o H'`, the universal strip appended to `H`. -/
   stripEmb : @OrderEmbedding H H' linH.toLE linH'.toLE
+  /-- The strip construction retains its two actual order segments. -/
+  stripDecomp : H' ≃o stripAppend H (RetFiber F.M.μ)
+  stripEmb_decomp : ∀ i, stripDecomp (stripEmb i) = stripInl H (RetFiber F.M.μ) i
+  stripFiber : @OrderEmbedding (RetFiber F.M.μ) H'
+    (inferInstance : LE (RetFiber F.M.μ)) linH'.toLE
+  stripFiber_decomp : ∀ j, stripDecomp (stripFiber j) = stripInr H (RetFiber F.M.μ) j
   /-- The template arrow `F^b(H) → F^b(H')` (aec.tex 3369, mixed sizes). `aAH` is
   `presIso.onX ≫ step.onX` (REPAIR OF STUB DECOMPOSITION, aec.tex 3407). -/
   step : MarkedArrow K S W P
