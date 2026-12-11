@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:14:51Z",
+ "updated": "2026-12-11T13:16:21Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 30,
  "doneCount": 1679,
@@ -47,13 +47,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_12_fh_scheme",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -12024,7 +12018,7 @@
     "Quot.sound"
    ],
    "column": 13,
-   "startStep": "Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y.",
+   "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12032,8 +12026,8 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Image U as a re-pieced G_L subextension with maps X -> U -> Y.",
-    "score": 90,
+    "reason": "Image U as a re-pieced G_L subextension with maps X -> U -> Y. Attempted: the object U must come from GLSchemeBase.realize, which does not preserve the face vertex bijection needed by SchemeFacesAgree; statement or scheme infrastructure needs a repair. Hardness incremented by 10.",
+    "score": 100,
     "tier": "T5",
     "tierName": "major theorem"
    }

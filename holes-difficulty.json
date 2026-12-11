@@ -7974,8 +7974,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Image U as a re-pieced G_L subextension with maps X -> U -> Y.",
-  "score": 90,
+  "reason": "Image U as a re-pieced G_L subextension with maps X -> U -> Y. Attempted: the object U must come from GLSchemeBase.realize, which does not preserve the face vertex bijection needed by SchemeFacesAgree; statement or scheme infrastructure needs a repair. Hardness incremented by 10.",
+  "score": 100,
   "tier": "T5",
   "tierName": "major theorem"
  },
