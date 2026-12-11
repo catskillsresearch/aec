@@ -70,6 +70,12 @@ theorem infra_84_questioned_small_test_general
          `H`" (= `U_H`) and "images of `X`-terms over `H'`" (= `A_{H'}`, the labels of the edge
          `X → Y`). `Lemma83Conclusion` carries no `natural` field for `F^b`
          (aec.tex 5017: "Lemma 8.3 supplies the individual validity and natural interpretations").
+     * G2 scoping update: the presentation isomorphism from the horizontal kind-1 natural
+         presentation to `B.UH` should be built from `eYo`, `D.eY`, and `B.hUH`, not from an
+         arbitrary empty-list `diagram_iso`. `eYo` is the Y-side evaluation in
+         `infra_83_eval_template_general`; the canonical map retains the term provenance needed for
+         the designated-part argument. The unresolved part of G2 is still proving the `layU`/`layA`
+         image descriptions and designated-part coverage; see the plan file.
      * Restated (Dec 11) to the paper's form: the bound `k ν σ` is existential and chosen on a
        tail before the frame, `B` and the candidates (the paper's "bound `k(σ) < ν`, uniform in
        these objects", with `ν` closed under it), instead of the whole-model testing function

@@ -154,10 +154,14 @@ template `FbT = Fb Hc (XY Hc) _` (a `TermTemplate K S.doubled`) with horizontal 
 `FiniteSupport` needs the `XY` transports (`Lemma83GeneralXY.lean`, `infra_83_XY_*`), which is harder.
 
 ### G2. Identify `U_{H'}` with `N_Y.pres ν H'` and the two designated parts
-Need: a structural isomorphism `ψ : N_Y.pres ν H' → B.UH` (use `diagram_iso` of the empty list:
-all objects at one level are isomorphic; `Infra84Built.hUH : HEq UH (D.val H').Y` and
-`D.eY H' hH' : (template.present H').obj (inr v) ≃ (val H').Y`, `Yo`/`eYo`), compatible with
-`layU`, `layA`, such that, with the colouring
+Need: a structural isomorphism `ψ : N_Y.pres ν H' → B.UH`. Do **not** use `diagram_iso` on the
+empty list: it produces an arbitrary structural isomorphism and loses the term-level provenance
+needed for the designated parts. Instead use the construction's evaluation equivalences:
+`N_Y.pres` at `H'` is `Yo H'`, and `eYo` identifies the `Ch Hc 1 H'` template presentation with
+that object. The stored `D.eY H' hH'` identifies the same template presentation with
+`(D.val H').Y`; `Infra84Built.hUH : HEq UH (D.val H').Y` then transports to `B.UH`. Thus ψ should
+be the composite of `eYo`, `(D.eY).symm`, and the `hUH` transport, rather than a fresh isomorphism.
+The map must still be shown compatible with `layU`, `layA`, such that, with the colouring
 `κ : H' → Fin 2`, `κ = 0` on `stripEmb '' H`, `κ = 1` on `stripFiber '' RetFiber` (monotone because
 `stripDecomp : H' ≃o stripAppend H (RetFiber ν)` is a lexicographic sum, H below RetFiber), and
 parts `𝒜 = {(Y-labels, {0}), (X-image-labels, {0,1})}`:
@@ -171,10 +175,16 @@ This is where `B.stripEmb`, `B.stripFiber`, `B.step`, `B.hglue`, `B.presIso`, `i
 Note `infra_84_built` hides this in a long proof; a lemma exposing `ψ` and (D1)–(D3) should be added
 there (the construction already defines `G := TT.N.pres hνP I`, `G'`, `eI`, `eI'`, `isoI`, `isoI'`).
 
-Findings while scoping G2 (read-only, no edits made):
+Findings while scoping G2:
 * `Template83G` (via `infra_83_eval_template_general`) sets `ZH I = Ch Hc 1 I`, `JH I = Ch Hc 0 I`,
   `genY = eYo`, `genX = eXo`, with `chartBaseTerm` the identity; so the Y-side presentation is
   literally `N.pres (Ch Hc 1 I)` and `Yo I = N.pres (Ch Hc 1 I)` (`Lemma83GeneralChartsObj`).
+* Stronger G2 route established from the construction: `Template83ChartBaseTerms` only stores the
+  X-side `chartBaseTerm`, but `Template83G`'s Y-side `eY` is directly `eYo`
+  (`infra_83_eval_template_general`). Therefore the desired `ψ` is available canonically from
+  `eYo`, `D.eY`, and `B.hUH`; no unrelated empty-list diagram isomorphism is needed. The remaining
+  work is to instantiate the kind-1 natural presentation at `H'`, normalize the dependent
+  transports, and prove that `layU`/`layA` have the required term-level image descriptions.
 * The X→Y transport `ι` is characterised only by `Charts83G.IsXYι` / `RelJZ`
   (`Lemma83GeneralXY.lean`): `x ∈ F(J_I)` and `y ∈ F(Z_I)` are related when, on one finite support,
   the X-chart evaluation of `x`'s positions and the Y-chart evaluation of `y`'s positions agree in
