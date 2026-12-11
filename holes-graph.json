@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T12:46:38Z",
+ "updated": "2026-12-11T12:48:22Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 32,
  "doneCount": 1675,
@@ -47,33 +47,27 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_6_template",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
+   "T3": 1,
    "T4": 10,
-   "T5": 1
+   "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 6,
-   "T4": 11,
-   "T5": 4
+   "T3": 7,
+   "T4": 15,
+   "T5": 7
   },
   "deferred": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 0,
+   "T4": 1,
    "T5": 0
   },
   "idk": {
@@ -10367,7 +10361,19 @@
     "Quot.sound"
    ],
    "column": 8,
-   "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves."
+   "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Tree of extensions with rich leaves: the stage invariant for branch objects, witness tuples and extension arrows is the whole Claim 11.10 construction.",
+    "score": 100,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_11_10_tb_common",
@@ -10456,7 +10462,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10
+   "column": 10,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Rich extensions at categorical levels, assembled from Proposition 11.6.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_11_10_tree",
@@ -10534,7 +10552,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9
+   "column": 9,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Leaves of the Claim 11.10 tree; depends on the tree construction.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_11_10_zero",
@@ -10614,7 +10644,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8
+   "column": 8,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Cardinality clause of the zero-axis case of Claim 11.10.",
+    "score": 60,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_11_10_zero_ktype",
@@ -11890,7 +11932,19 @@
     "Quot.sound"
    ],
    "column": 12,
-   "startStep": "Rewrite the goal as G_L-freeness of tp(a_n/U) and list the exact product and domination hypotheses needed."
+   "startStep": "Rewrite the goal as G_L-freeness of tp(a_n/U) and list the exact product and domination hypotheses needed.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Domination of U over X + d makes tp(a_n/U) free from X in G_L; needs the G_L version of Proposition 7.5(3).",
+    "score": 95,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_11_12_fb_product",
@@ -11923,7 +11977,19 @@
     "Quot.sound"
    ],
    "column": 12,
-   "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X."
+   "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Extract the witnessing chain and a stage where a_n and d have the product over X.",
+    "score": 100,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_11_12_fh_image",
@@ -11952,7 +12018,19 @@
     "Quot.sound"
    ],
    "column": 12,
-   "startStep": "Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y."
+   "startStep": "Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Image U as a re-pieced G_L subextension with maps X -> U -> Y.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_11_12_fh_scheme",
@@ -11983,7 +12061,19 @@
     "Quot.sound"
    ],
    "column": 12,
-   "startStep": "Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data."
+   "startStep": "Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "All-dominated hull of X + d in G_L embedded into Y; analogous to the Section 10.7 hull but in the geometric scheme.",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_11_12_finite",
@@ -12491,7 +12581,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11
+   "column": 11,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Dominated extension is onto; depends on Claim 11.12 pieces.",
+    "score": 70,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_11_13_dom_transport",
@@ -13109,7 +13211,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 14,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Assembly of the glued system from its pieces once the pointed clause is available.",
+    "score": 45,
+    "tier": "T3",
+    "tierName": "medium"
+   }
   },
   {
    "id": "infra_11_5_glue_pointed",
@@ -13140,7 +13254,19 @@
     "Quot.sound"
    ],
    "column": 13,
-   "startStep": "Compare the copies of M₀ from the two layers through the glued maps and prove pointwise agreement."
+   "startStep": "Compare the copies of M₀ from the two layers through the glued maps and prove pointwise agreement.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Comparison of the two layers' copies of M0 through the glued maps; pointwise agreement is mechanical bookkeeping.",
+    "score": 40,
+    "tier": "T3",
+    "tierName": "medium"
+   }
   },
   {
    "id": "infra_11_5_glue_system",
@@ -13550,7 +13676,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Build the tiled presentation at level μ and verify its point-set and relative-basis clauses."
+   "startStep": "Build the tiled presentation at level μ and verify its point-set and relative-basis clauses.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Build the tiled presentation at level mu as an object of G_L: point set, relative bases and uniformity all need the matroid calculus; the pointed template is now available.",
+    "score": 85,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_11_6_rank",
@@ -13581,7 +13719,19 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ]
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Rank mu of the relative pieces; follows from the presentation plus a cardinality count of a relative basis.",
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_11_6_rich",
@@ -13611,7 +13761,19 @@
     "sorryAx",
     "Classical.choice",
     "Quot.sound"
-   ]
+   ],
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Extension gaining mu independent complementary coordinates by an arrow; reuses tiled arrows (11.6(2)) and fresh coordinates.",
+    "score": 80,
+    "tier": "T4",
+    "tierName": "hard"
+   }
   },
   {
    "id": "infra_11_6_strips",
@@ -14308,7 +14470,19 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14
+   "column": 14,
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Second assertion of Theorem 11.9; depends on the Claim 11.10 tree.",
+    "score": 100,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_11_9_setup",
@@ -49590,7 +49764,19 @@
     "Quot.sound"
    ],
    "column": 2,
-   "startStep": "Choose a questioned occurrence and formalize the bounded joint test that detects its disagreement."
+   "startStep": "Choose a questioned occurrence and formalize the bounded joint test that detects its disagreement.",
+   "difficulty": {
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    },
+    "reason": "Depends on infra_84_questioned_small_test_general (score 104).",
+    "score": 104,
+    "tier": "T5",
+    "tierName": "major theorem"
+   }
   },
   {
    "id": "infra_84_strip_extension",

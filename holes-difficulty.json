@@ -7846,5 +7846,197 @@
   "score": 25,
   "tier": "T2",
   "tierName": "medium"
+ },
+ "infra_11_5_glue_pointed": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Comparison of the two layers' copies of M0 through the glued maps; pointwise agreement is mechanical bookkeeping.",
+  "score": 40,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_5_glue": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Assembly of the glued system from its pieces once the pointed clause is available.",
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium"
+ },
+ "infra_11_6_presents": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Build the tiled presentation at level mu as an object of G_L: point set, relative bases and uniformity all need the matroid calculus; the pointed template is now available.",
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_11_6_rank": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Rank mu of the relative pieces; follows from the presentation plus a cardinality count of a relative basis.",
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_6_rich": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Extension gaining mu independent complementary coordinates by an arrow; reuses tiled arrows (11.6(2)) and fresh coordinates.",
+  "score": 80,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_10_tb_build": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Tree of extensions with rich leaves: the stage invariant for branch objects, witness tuples and extension arrows is the whole Claim 11.10 construction.",
+  "score": 100,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_11_10_tree_leaves": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Leaves of the Claim 11.10 tree; depends on the tree construction.",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_11_10_tbc_rich": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Rich extensions at categorical levels, assembled from Proposition 11.6.",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_10_zero_card": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Cardinality clause of the zero-axis case of Claim 11.10.",
+  "score": 60,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_12_fb_dominated": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Domination of U over X + d makes tp(a_n/U) free from X in G_L; needs the G_L version of Proposition 7.5(3).",
+  "score": 95,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_11_12_fb_product": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Extract the witnessing chain and a stage where a_n and d have the product over X.",
+  "score": 100,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_11_12_fh_image": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Image U as a re-pieced G_L subextension with maps X -> U -> Y.",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_11_12_fh_scheme": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "All-dominated hull of X + d in G_L embedded into Y; analogous to the Section 10.7 hull but in the geometric scheme.",
+  "score": 85,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_11_13_dom_onto": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Dominated extension is onto; depends on Claim 11.12 pieces.",
+  "score": 70,
+  "tier": "T4",
+  "tierName": "hard"
+ },
+ "infra_11_9_second": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Second assertion of Theorem 11.9; depends on the Claim 11.10 tree.",
+  "score": 100,
+  "tier": "T5",
+  "tierName": "major theorem"
+ },
+ "infra_84_small_witness_general": {
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  },
+  "reason": "Depends on infra_84_questioned_small_test_general (score 104).",
+  "score": 104,
+  "tier": "T5",
+  "tierName": "major theorem"
  }
 }
