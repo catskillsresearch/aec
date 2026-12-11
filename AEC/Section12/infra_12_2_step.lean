@@ -28,6 +28,11 @@ theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → ExactBoundaryLiftingAt D n L μ := by
   /- Proof notes for a later attempt:
+     * Re-assessed (Dec 11): a massive project. It is the induction step for Theorem 12.2 and
+       needs the occurrence-tagged boundary comparison (Lemma 12.3, `infra_12_3_above`) and
+       testing on tiled orders (`infra_12_5_raw`), both open and massive, specialized to the
+       induction hypothesis `ih`. Nothing in Section 12 beyond placeholders is available; treat
+       12.2, 12.3, 12.5, 12.6 as one development.
      * The boundary-diagram and inside-target extension arguments are separate
        substeps; the former needs occurrence-tagged lists from multiple faces.
      * The induction hypothesis gives unbounded good levels for each proper

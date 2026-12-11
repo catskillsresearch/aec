@@ -23,6 +23,11 @@ open FirstOrder Cardinal
 theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Lemma125Conclusion K E D := by
   /- Proof notes for a later attempt:
+     * Re-assessed (Dec 11): a massive project. It needs a new tagged frozen-layout
+       representation (rational fibers partitioned by the designated parts `J_A`) and a
+       designated-part version of the bad-vector argument; the existing `PlacedTester`/`Layout`
+       API cannot express it, and the statement was already corrected once
+       (`AEC.Audit.lemma_12_5_original_false`).
      * The existing `PlacedTester` from Proposition 4.8 bounds tests by small
        sets of positions when agreement is known for every term supported
        there. Here the hypothesis only tests terms that each lie in one

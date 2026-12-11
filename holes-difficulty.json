@@ -5862,8 +5862,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Proposition 5.7 supplies named-scheme package transfer, but the proof still needs an eligible single-model seed carrying a strong copy of M₀ with diagram Δ, then must identify named objects with PointedModel and prove representation of every pointed model.",
-  "score": 106,
+  "reason": "Proposition 5.7 supplies named-scheme package transfer, but the proof still needs an eligible single-model seed carrying a strong copy of M₀ with diagram Δ, then must identify named objects with PointedModel and prove representation of every pointed model. Re-assessed Dec 11: the statement lacks the standing hypothesis `D.LamClosed`; with it (as for `infra_11_6_template`) `D.M0` itself has size `lam0` in the eligible levels, so `SMObject.ofModel D.M0` Hardness incremented by 10.",
+  "score": 116,
   "tier": "T4",
   "tierName": "hard"
  },
@@ -6168,10 +6168,10 @@
   }
  },
  "infra_11_11_free_lift": {
-  "score": 112,
+  "score": 122,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The generalized 6.9/6.10 helpers give tuple approximations and coordinatewise majority answers, but the proof still needs one pointed geometric comparison fixing each dependence witness c while preserving joint freshness, then the rank contradiction.",
+  "reason": "The generalized 6.9/6.10 helpers give tuple approximations and coordinatewise majority answers, but the proof still needs one pointed geometric comparison fixing each dependence witness c while preserving joint freshness, then the rank contradiction. Re-assessed Dec 11: a massive project. It needs the Claim 6.9 support-copy/majority argument for an arbitrary tied free lift in `G_L` with the diagram and freshness transport, then the rank contradi Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6648,10 +6648,10 @@
   }
  },
  "infra_12_2_step": {
-  "score": 108,
+  "score": 118,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The induction must turn unbounded proper-shape lifting levels into one uniform threshold, preserve occurrence-tagged boundary diagrams, and extend partial matches inside the target while commuting every face inclusion. The global 12.3/12.5/12.6 routes are circular.",
+  "reason": "The induction must turn unbounded proper-shape lifting levels into one uniform threshold, preserve occurrence-tagged boundary diagrams, and extend partial matches inside the target while commuting every face inclusion. The global 12.3/12.5/12.6 routes are circular. Re-assessed Dec 11: a massive project. It is the induction step for Theorem 12.2 and needs the occurrence-tagged boundary comparison (Lemma 12.3, `infra_12_3_above`) and testing on tiled orders (`in Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6660,10 +6660,10 @@
   }
  },
  "infra_12_3_above": {
-  "score": 104,
+  "score": 114,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Needs a bounded splitting-tree witness for differing joint diagrams on incomparable faces. Independent ExactBoundaryLiftingAt extensions need not agree on overlaps; the coherent tagged construction must then contradict the orbit bound.",
+  "reason": "Needs a bounded splitting-tree witness for differing joint diagrams on incomparable faces. Independent ExactBoundaryLiftingAt extensions need not agree on overlaps; the coherent tagged construction must then contradict the orbit bound. Re-assessed Dec 11: a massive project. The splitting-tree argument needs a formal notion of an occurrence-tagged splitting tree over several faces, coherent lifts of the prescribed boundary maps on  Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6684,10 +6684,10 @@
   }
  },
  "infra_12_5_raw": {
-  "score": 106,
+  "score": 116,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Lemma 4.7 applies only after a tagged frozen-layout/vector class is formalized. Its embeddings must preserve designated-part tags and c, then bound bad witnesses uniformly; the current PlacedTester has no such tagged-layout API.",
+  "reason": "Lemma 4.7 applies only after a tagged frozen-layout/vector class is formalized. Its embeddings must preserve designated-part tags and c, then bound bad witnesses uniformly; the current PlacedTester has no such tagged-layout API. Re-assessed Dec 11: a massive project. It needs a new tagged frozen-layout representation (rational fibers partitioned by the designated parts `J_A`) and a designated-part version of the bad-vector  Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6708,10 +6708,10 @@
   }
  },
  "infra_9_1_above": {
-  "score": 106,
+  "score": 116,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The reverse type implication needs a C-amalgam lifting property: RetainedOver.toFull is over the full C-base, but SchemeProjection.Comparison only controls tuples in vertices in vmap's image. No fullness or generation clause supplies an extension fixing forgotten components.",
+  "reason": "The reverse type implication needs a C-amalgam lifting property: RetainedOver.toFull is over the full C-base, but SchemeProjection.Comparison only controls tuples in vertices in vmap's image. No fullness or generation clause supplies an extension fixing forgotten components. Re-assessed Dec 11: the statement may be false or under-hypothesized for an arbitrary `SchemeProjection` (the reverse implication of the first clause cannot be derived from `P.Comparison` alone beca Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6888,10 +6888,10 @@
   }
  },
  "infra_85_core": {
-  "score": 106,
+  "score": 116,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Underlying chain unions do not yield a marked union: AllDominated fails to pass to spanning-limit tuples without the paper's scheduled approximate retractions and type preservation over the full union base; all six infra_85_*_general step declarations in Lemma85Steps.lean are only True stubs.",
+  "reason": "Underlying chain unions do not yield a marked union: AllDominated fails to pass to spanning-limit tuples without the paper's scheduled approximate retractions and type preservation over the full union base; all six infra_85_*_general step declarations in Lemma85Steps.lean are only True stubs. Re-assessed Dec 11: a massive project. The union of a marked-pair chain is a marked pair only after the small-pair construction with scheduled approximate retractions (equation (9) in `Section8/text Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

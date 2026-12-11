@@ -39,6 +39,13 @@ theorem infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
   /- Proof notes for a later attempt:
+     * Re-assessed (Dec 11): a massive project. The splitting-tree argument needs a formal notion
+       of an occurrence-tagged splitting tree over several faces, coherent lifts of the
+       prescribed boundary maps on overlapping subfaces (the hypothesis `ExactBoundaryLiftingAt`
+       only lifts one boundary at a time), and the orbit-bound contradiction at the level; none
+       of this is in the repo (Section 12 modules contain only placeholders). It is also one of
+       the three lemmas (12.3, 12.5, 12.6) whose global assembly depends on Theorem 12.2, so it
+       is best proved together with `infra_12_2_step` as a mutual induction package.
      * The lower-dimensional `ExactBoundaryLiftingAt` hypotheses extend one
        prescribed boundary at a time; they do not directly identify the joint
        diagram of occurrences on incomparable faces.

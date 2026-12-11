@@ -25,6 +25,12 @@ theorem infra_11_11_free_lift (K : AbstractElementaryClass.{u}) (S : SystemShape
     {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftFresh K S W Gd T hT := by
   /- Proof notes for a later attempt:
+     * Re-assessed (Dec 11): a massive project. It needs the Claim 6.9 support-copy/majority
+       argument for an arbitrary tied free lift in `G_L` with the diagram and freshness
+       transport, then the rank contradiction. `infra_11_12_fb_product` and
+       `infra_11_10_tb_build` face the same missing packaging of approximation sequences with
+       pointed geometric comparisons; a reusable lemma 'approximation tuple with prescribed joint
+       diagram with `c`, independent over `D_s(X)`' would serve all three.
      * The rank contradiction in the English proof only applies after producing,
        for every finite dependence witness `c`, an approximation tuple in `V`
        with the required joint diagram with `c`.

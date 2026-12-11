@@ -51,6 +51,12 @@ theorem infra_9_1_above {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u
           (IsProduct p.toFull q.toFull joint.toFull e ↔
             IsProduct p.toProj q.toProj joint.toProj e) := by
   /- Proof notes for a later attempt:
+     * Re-assessed (Dec 11): the statement may be false or under-hypothesized for an arbitrary
+       `SchemeProjection` (the reverse implication of the first clause cannot be derived from
+       `P.Comparison` alone because forgotten vertices of the base are uncontrolled). Check
+       against the paper (Proposition 9.1 is for the specific projection of the cube schemes,
+       Theorem 9.3) before attempting; a faithful restatement over `CubeScheme.IteratedIncrement`
+       is probably needed, which ties it to the open Theorem 9.3 chain (`infra_9_3_succ`).
      * `P.Comparison` compares diagrams only for tuples in the retained
        vertices (`SchemeProjection.Retained`). The first goal compares types
        over the entire `C`-base, including its forgotten vertices.

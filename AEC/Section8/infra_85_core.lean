@@ -46,6 +46,12 @@ theorem infra_85_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
                 SystemArrow.comp (incl i).onX toU.onX = (toZ i).onX ∧
                 SystemArrow.comp (incl i).onY toU.onY = (toZ i).onY := by
   /- Proof notes for a later attempt:
+     * Re-assessed (Dec 11): a massive project. The union of a marked-pair chain is a marked pair
+       only after the small-pair construction with scheduled approximate retractions (equation
+       (9) in `Section8/text.md`) shows whole-union domination; the `infra_85_*_general` steps in
+       `Lemma85Steps.lean` are `True` placeholders. Likely needs its own multi-file development
+       (small marked pairs inside the chain, type transport over the union base) before the
+       marked union and common-upper-bound clauses can be derived.
      * `hpack` supplies unions and cocones for the underlying X- and Y-chains,
        but the componentwise union is not yet a `MarkedPair`: the mark's
        coherence, its prescribed marginal over the union base, and
