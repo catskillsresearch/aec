@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-11T12:34:44Z",
+ "updated": "2026-12-11T12:46:38Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 33,
- "doneCount": 1674,
+ "sorryCount": 32,
+ "doneCount": 1675,
  "counts": {
-  "open": 19,
+  "open": 18,
   "blocked": 30,
   "deferred": 1,
   "provisional": 101,
-  "done": 1674,
+  "done": 1675,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 19,
+  "open": 18,
   "blocked": 30,
   "deferred": 1,
   "provisional": 70,
-  "done": 1505,
+  "done": 1506,
   "idk": 0
  },
  "legend": {
@@ -49,14 +49,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_6_arrows",
+   "id": "infra_11_6_template",
    "from": "open",
    "to": "done"
-  },
-  {
-   "id": "infra_11_6_rich",
-   "from": "blocked",
-   "to": "deferred"
   }
  ],
  "difficultyCounts": {
@@ -13502,8 +13497,7 @@
    "blockers": [
     "infra_11_6_presents",
     "infra_11_6_rank",
-    "infra_11_6_rich",
-    "infra_11_6_template"
+    "infra_11_6_rich"
    ],
    "axioms": [
     "propext",
@@ -13650,7 +13644,7 @@
    "label": "infra_11_6_template",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_template.lean",
-   "status": "open",
+   "status": "done",
    "detail": "Prop 11.6: the fixed pointed order template (aec.tex 4388 'Choose a fixed initial order carrying the whole enumeration of M_0'; 4406 'using the literal embeddings supplied by Theorem 2.6').",
    "path": "main",
    "kind": "infra",
@@ -13669,11 +13663,10 @@
    "column": 9,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Define the fixed initial order carrying M₀ and prove its literal embedding into each tiled presentation."
+   "startStep": ""
   },
   {
    "id": "infra_11_7_assemble",

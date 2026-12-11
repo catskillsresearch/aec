@@ -25,11 +25,11 @@ open FirstOrder Cardinal
 
 /-- At sufficiently large levels where `G_L` is categorical, every system has a rich extension. -/
 theorem infra_11_10_tbc_rich (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ → GLCategoricalAt D n L μ →
       RichExtensionsAt D n L μ := by
-  obtain ⟨T, μ0, hcl, -⟩ := proposition_11_6 K D hD hls0 hL
+  obtain ⟨T, μ0, hcl, -⟩ := proposition_11_6 K D hD hD0 hls0 hL
   refine ⟨μ0, fun μ hμ h0 hcat X PX hX => ?_⟩
   obtain ⟨hpres, -, hrich, hstrips⟩ := hcl μ hμ h0
   -- A tiled datum at `µ`: every tile and buffer a dense endpoint-free order of size `µ`.

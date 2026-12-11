@@ -21,11 +21,32 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- The order template of Theorem 2.6 with a fixed initial order carrying a pointed copy of `M₀`. -/
+/-- The order template of Theorem 2.6 with a fixed initial order carrying a pointed copy of `M₀`.
+At the sufficiently closed level `λ₀` the model `E(J₀)` of the initial order `J₀` of size `λ₀` is
+isomorphic to `M₀` (categoricity at `λ₀`), which gives the pointed copy with its diagram `Δ`. -/
 theorem infra_11_6_template (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) :
+    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     Nonempty (PointedOrderTemplate D) := by
-  sorry
+  haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
+  obtain ⟨E, hmem, -⟩ := theorem_2_6 K
+  let P := singleModelData_of_categorical K
+  have hμ : D.lam0 ∈ P.eligible := hD0.2.1
+  have hinf : ℵ₀ ≤ D.lam0 := P.aleph0_le hμ
+  have hls : ls K < D.lam0 := P.ls_lt hμ
+  let J : Type u := lvlOrder D.lam0
+  have hJ : #J = D.lam0 := mk_lvlOrder hinf
+  have hcard : Model.card (E.obj J) = D.lam0 := by
+    apply le_antisymm
+    · calc Model.card (E.obj J) ≤ #J + E.ell := E.card_upper
+        _ = D.lam0 := by rw [hJ, E.ell_eq]; exact Cardinal.add_eq_left hinf hls.le
+    · calc D.lam0 = #J := hJ.symm
+        _ ≤ Model.card (E.obj J) := E.card_lower (I := J)
+  obtain ⟨iso⟩ := hD0.categorical.unique_model D.M0 (E.obj J) D.inM0 (hmem J) D.card_eq hcard
+  have hs : K.Strong iso.toEmbedding := strong_of_equiv K iso D.inM0
+  refine ⟨⟨E, J, inferInstance, inferInstance, iso.toEmbedding, hs, ?_⟩⟩
+  have h := D.Delta_strong D.M0 (E.obj J) (Language.Embedding.refl K.τ D.M0.carrier)
+    iso.toEmbedding D.inM0 (hmem J) hs D.Delta_base
+  simpa using h
 
 end
 end AEC
