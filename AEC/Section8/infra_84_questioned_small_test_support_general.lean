@@ -32,6 +32,141 @@ def Infra84Built.Compares {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
       W.DiagramEq (X := F.Tt) (Y := B.UH) (B.jointT u z).val (B.jointUH u z).val ∧
       W.DiagramEq (X := F.Tt') (Y := B.UH) (B.jointT' u z).val (B.jointUH u z).val
 
+/-- Once a bounded list in `U` has been chosen, one ambient isomorphism matches it
+and *every* parameter in this layout's `AH`. Apply homogeneity at the larger level:
+the whole `AH` is small there, although it is not small at the layout level. -/
+theorem Infra84Built.exists_iso_over_AH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {F : Infra84Frame W P}
+    (B : Infra84Built F) {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
+    (hu : #ι < F.ν) :
+    ∃ f : SystemArrow K S (W.asSystem F.hμ F.Tt) (W.asSystem F.hμ F.Tt'),
+      W.IsStructIso (X := F.Tt) (Y := F.Tt') f ∧
+      (∀ i, f.mapOcc (F.uT.mapOcc (u i)) = F.uT'.mapOcc (F.iso.onY.mapOcc (u i))) ∧
+      ∀ a, f.mapOcc (F.cT.mapOcc (B.jAH.mapOcc a)) = F.cT'.mapOcc (B.jAH.mapOcc a) := by
+  have : Finite F.M.bIdx :=
+    Finite.of_equiv (Fin P.n) (F.M.realEq.trans (P.arity F.M.hμ F.M.X)).symm
+  have hinf := W.eligible_infinite _ F.hν
+  have hAH := (General.cardOcc B.AH).trans_eq (B.hlev'.trans F.hM)
+  have hlen : #((ι ⊕ F.M.bIdx) ⊕ Occurrence K S (W.asSystem B.base.hμ B.AH)) < F.μ := by
+    simp only [mk_sum, lift_id]
+    exact (add_le_of_le hinf
+      (add_le_of_le hinf hu.le ((lt_aleph0_of_finite F.M.bIdx).le.trans hinf)) hAH).trans_lt F.hνμ
+  have hd := infra_79s_diagramEq_of_sameGalois (F.htypes u hu) B.jAH.mapOcc hlen hlen
+  obtain ⟨f, hf, he⟩ := (W.diagram_iso F.Tt F.Tt' _ _ hlen).mp hd
+  exact ⟨f, hf, fun i => (he (.inl (.inl i))).symm, fun a => (he (.inr a)).symm⟩
+
+/-- Put the caller's layout host in a chart over a prescribed copy of `U`. With an
+initial-segment slot, *all* terms of the first segment, not just the questioned
+representatives, have legal `U` readings. The other leg uses the same host embedding. -/
+theorem Infra84Built.chart_over_U {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {F : Infra84Frame W P}
+    (B : Infra84Built F) {R : Set Cardinal.{u}} {hR : Tail W.eligible R}
+    {Tm : TermTemplate K S} {fs : Tm.FiniteSupport}
+    (N : General.NaturalPresentationT (W.restrictEligible R hR.1 hR.2) Tm fs
+      (fun I _ => IsPadded I)) (hν : F.M.μ ∈ R) (hμ : F.μ ∈ R)
+    {H J : Type u} [LinearOrder H] [LinearOrder J] [Nonempty H] [Nonempty J]
+    [Fact (IsPadded H)] [Fact (IsPadded J)] (slot : H ↪o J) (hH : #H = F.M.μ) (hJ : #J = F.μ) :
+    ∃ e : SystemArrow K S (W.asSystem F.M.hμ B.UH) (W.asSystem F.hμ (N.pres hμ J hJ)),
+      W.permitted (X := B.UH) (Y := N.pres hμ J hJ) e ∧
+      Set.range (e.mapOcc ∘ B.layU.mapOcc) =
+        Set.range (fun t => N.toNaturalPresentation.occ hμ J hJ (SupportTerm.along slot t)) := by
+  have h0 : #PEmpty.{u + 1} < F.M.μ := by
+    rw [mk_eq_zero]; exact aleph0_pos.trans_le (W.eligible_infinite _ F.M.hμ)
+  obtain ⟨p, hp, -⟩ := (W.diagram_iso (N.pres hν H hH) F.M.Y _ _ h0).1 (W.diagram_empty _ _)
+  obtain ⟨s, hs, hsv⟩ := N.arrow hν hμ H J slot hH hJ
+  obtain ⟨e, he, hcomm⟩ := F.ready.h67 (F.hM.symm ▸ F.hνT) F.hμT F.M.hμ F.hμ
+    (F.hM.symm ▸ F.hνμ) (N.pres hν H hH) B.UH (N.pres hμ J hJ) (p.comp B.layU) s
+    (W.comp _ _ (W.structural_iso _ _ p hp) B.hlayU) hs
+  have ht (t : SupportTerm (Σ v, fs.Lab v) (fun l => fs.arity l.1 l.2) H) :
+      e.mapOcc (B.layU.mapOcc (p.mapOcc (N.toNaturalPresentation.occ hν H hH t))) =
+        N.toNaturalPresentation.occ hμ J hJ (SupportTerm.along slot t) := by
+    let x := N.toNaturalPresentation.occ hν H hH t
+    refine (congrArg (fun f => SystemArrow.mapOcc f x) hcomm).trans ?_
+    let tv : SupportTerm (fs.Lab t.label.1) (fs.arity t.label.1) H := ⟨t.label.2, t.pos, t.increasing⟩
+    exact Sigma.ext rfl (heq_of_eq ((hsv t.label.1 (fs.realize _ tv)).trans
+      (congrArg (N.e hμ J hJ t.label.1) (fs.realize_map slot t.label.1 tv))))
+  refine ⟨e, he, Set.Subset.antisymm ?_ ?_⟩
+  · rintro _ ⟨⟨v, x⟩, rfl⟩
+    obtain ⟨y, rfl⟩ := (W.isStructIso_bijective _ _ _ hp v).surjective x
+    obtain ⟨t, hty⟩ := N.toNaturalPresentation.exists_termRep hν H hH ⟨v, y⟩
+    exact ⟨t, (ht t).symm.trans (congrArg (fun a => e.mapOcc (B.layU.mapOcc (p.mapOcc a))) hty)⟩
+  · rintro _ ⟨t, rfl⟩
+    exact ⟨_, ht t⟩
+
+/-- Put a mixed list on one small chart support, with both ambient diagrams and the
+original `U`-terms on the first segment. The embeddings and readings are simultaneous;
+only the selected `AH` representatives, not a designated class containing them, are certified. -/
+theorem Infra84Built.supported_joint_chart {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {F : Infra84Frame W P}
+    (B : Infra84Built F) (hcomp : B.Compares) {R : Set Cardinal.{u}} {hR : Tail W.eligible R}
+    {Tm : TermTemplate K S} {fs : Tm.FiniteSupport}
+    (N : General.NaturalPresentationT (W.restrictEligible R hR.1 hR.2) Tm fs
+      (fun I _ => IsPadded I)) (hν : F.M.μ ∈ R) (hμ : F.μ ∈ R)
+    {H J : Type u} [LinearOrder H] [LinearOrder J] [WellFoundedLT J] [Nonempty H] [Nonempty J]
+    [Fact (IsPadded H)] [Fact (IsPadded J)] (slot : H ↪o J) (hH : #H = F.M.μ) (hJ : #J = F.μ)
+    {ι β : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
+    (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) (hlen : #ι + #β < F.ν) :
+    ∃ e : SystemArrow K S (W.asSystem F.M.hμ B.UH) (W.asSystem F.hμ (N.pres hμ J hJ)),
+      W.permitted (X := B.UH) (Y := N.pres hμ J hJ) e ∧
+      Set.range (e.mapOcc ∘ B.layU.mapOcc) =
+        Set.range (fun t => N.toNaturalPresentation.occ hμ J hJ (SupportTerm.along slot t)) ∧
+      ∃ I : Set J, I.Nonempty ∧ #I < F.ν ∧
+      ∃ t : ι ⊕ β → SupportTerm (Σ v, fs.Lab v) (fun l => fs.arity l.1 l.2) I,
+        let large := fun i => SupportTerm.along (OrderEmbedding.subtype (· ∈ I)) (t i)
+        let c := fun i => N.toNaturalPresentation.occ hμ J hJ (large i)
+        (∀ i, ∃ s, large (.inl i) = SupportTerm.along slot s) ∧
+        (∀ i, c i = e.mapOcc (Sum.elim (B.layU.mapOcc ∘ u) (B.layA.mapOcc ∘ z) i)) ∧
+        W.DiagramEq (X := F.Tt) (Y := N.pres hμ J hJ)
+          (Sum.elim (F.uT.mapOcc ∘ u) (F.cT.mapOcc ∘ B.jAH.mapOcc ∘ z)) c ∧
+        W.DiagramEq (X := F.Tt') (Y := N.pres hμ J hJ)
+          (Sum.elim (F.uT'.mapOcc ∘ F.iso.onY.mapOcc ∘ u) (F.cT'.mapOcc ∘ B.jAH.mapOcc ∘ z)) c := by
+  classical
+  obtain ⟨TT, hT⟩ := F.ready.hembed
+  have hν0 : ℵ₀ < F.ν := (TT.mem (hT F.hνT)).2.1
+  have hsum : #(ι ⊕ β) < F.ν := by simpa only [mk_sum, lift_id] using hlen
+  have hμlen := hsum.trans F.hνμ
+  obtain ⟨e, he, hr⟩ := B.chart_over_U (hR := hR) N hν hμ slot hH hJ
+  have hu i : e.mapOcc (B.layU.mapOcc (u i)) ∈
+      Set.range (fun t => N.toNaturalPresentation.occ hμ J hJ (SupportTerm.along slot t)) := by
+    rw [← hr]
+    exact ⟨u i, rfl⟩
+  choose su hsu using hu
+  choose sz hsz using fun i => N.toNaturalPresentation.exists_termRep hμ J hJ (e.mapOcc (B.layA.mapOcc (z i)))
+  let s := Sum.elim (fun i => SupportTerm.along slot (su i)) sz
+  let w := Sum.elim (B.layU.mapOcc ∘ u) (B.layA.mapOcc ∘ z)
+  have hs : ∀ i, N.toNaturalPresentation.occ hμ J hJ (s i) = e.mapOcc (w i) := by
+    rintro (i | j)
+    · exact hsu i
+    · exact hsz j
+  let I := PlacementRel.paramSupport s Set.univ
+  have hI : #I ≤ max ℵ₀ #(ι ⊕ β) :=
+    PlacementRel.mk_paramSupport_le s (le_max_left _ _)
+      (by rw [Cardinal.mk_univ]; exact le_max_right _ _)
+  have hpos i : termSupport (s i) ⊆ I :=
+    PlacementRel.termSupport_subset_paramSupport s (Set.mem_univ i)
+  refine ⟨e, he, hr, I, ⟨Classical.arbitrary J, Or.inl rfl⟩, hI.trans_lt (max_lt hν0 hsum),
+    fun i => (s i).restrict I (hpos i), ?_⟩
+  dsimp only
+  simp only [SupportTerm.along_restrict]
+  refine ⟨fun i => ⟨su i, rfl⟩, hs, ?_⟩
+  simp only [hs]
+  let r : ι ⊕ β → (ι ⊕ F.M.bIdx) ⊕ β := Sum.map Sum.inl id
+  have hrinj : Function.Injective r :=
+    Sum.map_injective.mpr ⟨fun _ _ h => Sum.inl.inj h, Function.injective_id⟩
+  have hc := hcomp u ((self_le_add_right _ _).trans_lt hlen) z ((self_le_add_left _ _).trans_lt hlen)
+  have hd := W.diagram_preserved _ _ e he w (F.hM.symm ▸ hsum) hμlen
+  have hl := W.diagramEq_precomp _ _ _ _ r hrinj hc.2.2.1
+  have hright := W.diagramEq_precomp _ _ _ _ r hrinj hc.2.2.2
+  have hw : (fun i => (B.jointUH u z).val (r i)) = w := by funext i; cases i <;> rfl
+  have ht : (fun i => (B.jointT u z).val (r i)) =
+      Sum.elim (F.uT.mapOcc ∘ u) (F.cT.mapOcc ∘ B.jAH.mapOcc ∘ z) := by funext i; cases i <;> rfl
+  have ht' : (fun i => (B.jointT' u z).val (r i)) =
+      Sum.elim (F.uT'.mapOcc ∘ F.iso.onY.mapOcc ∘ u) (F.cT'.mapOcc ∘ B.jAH.mapOcc ∘ z) := by
+    funext i; cases i <;> rfl
+  rw [ht, hw] at hl
+  rw [ht', hw] at hright
+  exact ⟨W.diagram_trans _ _ _ _ _ _ hl hd, W.diagram_trans _ _ _ _ _ _ hright hd⟩
+
 /-- The paper's bounded-separation step for Lemma 8.4 (aec.tex:3414–3416): "its second-part
 parameters lie in `A_{H'}`, already embedded into `C`; its first-part parameters lie in the
 original `U`". A separating test whose first segment lies in `U` and whose second segment lies
