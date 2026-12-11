@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:10:36Z",
+ "updated": "2026-12-11T13:11:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 31,
  "doneCount": 1678,
@@ -47,20 +47,14 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_6_rich",
-   "from": "deferred",
-   "to": "open"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 11,
-   "T5": 7
+   "T4": 10,
+   "T5": 8
   },
   "blocked": {
    "T1": 0,
@@ -13771,12 +13765,12 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Extension gaining mu independent complementary coordinates by an arrow; reuses tiled arrows (11.6(2)) and fresh coordinates.",
-    "score": 80,
-    "tier": "T4",
-    "tierName": "hard"
+    "reason": "Extension gaining mu independent complementary coordinates by an arrow; reuses tiled arrows (11.6(2)) and fresh coordinates. Attempted: it needs Y uniform at mu and complementary rank mu, which rest on the rank clause and hence on corollary_10_10 (blocked chain through infra_10_9_bad_pair); hardness incremented by 10.",
+    "score": 90,
+    "tier": "T5",
+    "tierName": "major theorem"
    },
-   "startStep": "Follow aec.tex 4420: enlarge every tile by μ fresh points (an embedding d ↪ d' of tiled orders), take Y from the presentation of d' (infra_11_6_presents) and the induced arrow (infra_11_6_arrows, now proved); then for each active t show the fresh t-tile points are μ independent points over the larger base (strict growth), giving complementary rank μ, and extend the old pieces by Lemma 11.4."
+   "startStep": "Needs infra_11_6_presents (and the rank clause behind it, blocked on corollary_10_10 via infra_10_9_bad_pair). Then: enlarge the tiles (embedding d ↪ d'), take the presented system, induced arrow from infra_11_6_arrows, re-piece along the Lemma 11.4 extension, and count the fresh tile points for complementary rank μ."
   },
   {
    "id": "infra_11_6_strips",

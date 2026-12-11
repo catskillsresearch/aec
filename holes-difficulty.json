@@ -7890,10 +7890,10 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Extension gaining mu independent complementary coordinates by an arrow; reuses tiled arrows (11.6(2)) and fresh coordinates.",
-  "score": 80,
-  "tier": "T4",
-  "tierName": "hard"
+  "reason": "Extension gaining mu independent complementary coordinates by an arrow; reuses tiled arrows (11.6(2)) and fresh coordinates. Attempted: it needs Y uniform at mu and complementary rank mu, which rest on the rank clause and hence on corollary_10_10 (blocked chain through infra_10_9_bad_pair); hardness incremented by 10.",
+  "score": 90,
+  "tier": "T5",
+  "tierName": "major theorem"
  },
  "infra_11_10_tb_build": {
   "features": {
