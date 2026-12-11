@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:41:12Z",
+ "updated": "2026-12-11T11:42:53Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -2012,7 +2012,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "open",
    "blocker": null,
-   "detail": "The generic FaceFamily version is false: AEC.Audit.lemma_9_7_false gives a boundary automorphism on a face family with a nonformal overlap in the top, collapsing two cross-face entries and changing their equality diagram. An honest Lemma 9.5 needs extra structure, such as a marked CubeScheme or an explicit joint-coherence premise that rules out this example; the existing one-face lemma alone is insufficient.",
+   "detail": "The Lean lemma_9_5 currently proves only single-face transport. The audit counterexample refutes an attempted generic FaceFamily extension, not the paper's actual C_n claim. CubeScheme.IsMarked alone adds no exact-intersection data; the proof must use CubeScheme.IteratedIncrement or explicit joint coherence before preserving BoundaryElt-indexed diagrams.",
    "path": "main",
    "paperGoal": false,
    "paper": "Lemma 9.5: joint boundary diagrams across faces",
@@ -2023,14 +2023,14 @@
    "deps": [],
    "blockers": [],
    "idk": false,
-   "startStep": "Recast the claim for marked CubeScheme faces (or add a precise joint-coherence hypothesis), rule out the nonformal-overlap counterexample, then prove preservation for BoundaryElt-indexed tuples.",
+   "startStep": "Connect the claim to the actual IteratedIncrement construction (or a precise joint-coherence invariant), then prove preservation for BoundaryElt-indexed tuples; do not treat the generic FaceFamily counterexample as refuting the paper theorem.",
    "kind": "fid",
    "column": 3,
    "difficulty": {
-    "score": 92,
+    "score": 102,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "The generic claim is refuted by the nonformal-overlap example in AEC.Audit.lemma_9_7_false; a structural restatement for marked CubeSchemes or explicit joint coherence is needed before proving it.",
+    "reason": "The current Lean lemma is only single-face transport; cross-face equality needs the actual IteratedIncrement structure or an explicit joint-coherence invariant. The generic FaceFamily counterexample exposes missing hypotheses but does not refute the paper's marked C_n theorem.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": false,
@@ -3364,7 +3364,7 @@
    ],
    "blockers": [],
    "difficulty": {
-    "score": 92,
+    "score": 102,
     "tier": "T5",
     "tierName": "major",
     "reason": "Profiles, inert continuations and the sigma-plus obstruction (Prop 4.9) for an abstract scheme with natural term diagrams.",

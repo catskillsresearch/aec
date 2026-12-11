@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-11T11:41:12Z\
+**Updated:** 2026-12-11T11:42:53Z\
 **`sorry` tokens in `AEC/`:** 35 · 21 open · 33 blocked · 1 deferred · 0 idk · 1669 done + 101 provisional · 1825 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -22,7 +22,7 @@ _None._
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces | `AEC/Section9/Results.lean` | Recast the claim for marked CubeScheme faces (or add a precise joint-coherence hypothesis), rule out the nonformal-overlap counterexample, then prove preservation for BoundaryElt-indexed tuples. |  |
+| `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces | `AEC/Section9/Results.lean` | Connect the claim to the actual IteratedIncrement construction (or a precise joint-coherence invariant), then prove preservation for BoundaryElt-indexed tuples; do not treat the generic FaceFamily counterexample as refuting the paper theorem. |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` | Define the pointed-object packaging first, then prove it is preserved by the existing scheme maps. |  |
 | `infra_10_7_prime_hull` | infra | Prop 10.7 helper: placed all-dominated hull over A + ys (uses Thm 7.13(3) primeness) | `AEC/Section10/infra_10_7_prime_hull.lean` | Locate the all-dominated hull constructor and derive the requested embedding over A plus ys from Theorem 7.13(3). |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` | Formalize the witness chain inside a λ₀-section, beginning with its index type and transition-arrow invariant. |  |

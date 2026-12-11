@@ -6744,10 +6744,10 @@
   }
  },
  "fid_95_joint_boundary": {
-  "score": 92,
+  "score": 102,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The generic claim is refuted by the nonformal-overlap example in AEC.Audit.lemma_9_7_false; a structural restatement for marked CubeSchemes or explicit joint coherence is needed before proving it.",
+  "reason": "The current Lean lemma is only single-face transport; cross-face equality needs the actual IteratedIncrement structure or an explicit joint-coherence invariant. The generic FaceFamily counterexample exposes missing hypotheses but does not refute the paper's marked C_n theorem.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": false,

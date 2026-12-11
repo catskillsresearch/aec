@@ -178,8 +178,8 @@ theorem theorem_9_3 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (
       (r.AddsNewEntry → ∀ μ (hμ : μ ∈ C.W.eligible) (X : C.W.Object μ hμ)
         (s t : Set (Fin n)) (h : s ⊂ t), ¬ Function.Surjective ((C.faces hμ X).incl h.subset)) :=
   infra_9_3_assemble K n B r hr
-/-- **Lemma 9.5** (Joint diagrams on the boundary). A boundary map between same-level `n`-axis
-objects preserves bounded diagrams of their boundary unions. -/
+/-- Single-face transport step toward Lemma 9.5. This proves comparisons for a list from one
+proper face; it does not establish joint-diagram preservation across different faces. -/
 theorem lemma_9_5 (K : AbstractElementaryClass.{u}) (n : ℕ)
     (J Kf : FaceFamily K n) (h : BoundaryMap K J Kf) (D : StableDiagram K)
     (hpres : ∀ {M N : Model K.τ} {β : Type u}
