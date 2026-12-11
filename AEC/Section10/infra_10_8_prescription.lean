@@ -63,6 +63,14 @@ theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUn
           SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
             (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
   /- Proof notes for a later attempt:
+     * Re-attempted after the Section 10/11 work: the statement is four separate constructions
+       in one (existence of `R`, uniqueness over `B`, free-arrow preservation `R B' → R B`,
+       recurrence at arbitrarily large `κ`), each of which needs the explicit majority
+       prescription built from a Theorem 6.10 approximation list of `r` at `A`. Nothing proved
+       since (the scheme-level hull/avoid, tiled arrows) touches this; no sub-step was found
+       that closes without that list and the cross-level transport. Suggested order: define
+       the descriptor (list `c`, relation `R`), prove uniqueness (needs `D.unique_ext`-style
+       amalgamation at `B`'s level), then preservation, then existence and recurrence.
      * `infra_10_8_bounds` supplies the uniform `β` and `lam`; this theorem
          still has to extract the named approximation list from each
          nonalgebraic singleton type and define the relation `R`.

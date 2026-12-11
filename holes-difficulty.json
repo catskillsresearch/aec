@@ -6030,8 +6030,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "The uniform approximation list is not yet extracted from each singleton type. infra_610_place_on_B requires a preselected approximation sequence on same-level scheme objects; it does not supply the bounded names and a majority predicate that recur and transport uniformly across eligible levels.",
-  "score": 104,
+  "reason": "The uniform approximation list is not yet extracted from each singleton type. infra_610_place_on_B requires a preselected approximation sequence on same-level scheme objects; it does not supply the bounded names and a majority predicate that recur and transport uniformly across eligible levels. Re-attempted: no sub-step closes without the explicit majority descriptor and cross-level transport; hardness incremented by 10.",
+  "score": 114,
   "tier": "T4",
   "tierName": "hard"
  },
