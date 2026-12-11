@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:25:18Z",
+ "updated": "2026-12-11T13:27:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 29,
  "doneCount": 1680,
@@ -47,13 +47,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_11_12_fb_dominated",
-   "from": "open",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -8731,12 +8725,12 @@
      "statementTokens": null,
      "unfinishedBlockers": 0
     },
-    "reason": "Finite independence does not construct the required coherent λ₀-model chain. Each Theorem 7.13 all-dominated increment must be embedded into the fixed section over the prior stage and specified copy, with coherent maps and unions at limits.",
-    "score": 100,
+    "reason": "Finite independence does not construct the required coherent λ₀-model chain. Each Theorem 7.13 all-dominated increment must be embedded into the fixed section over the prior stage and specified copy, with coherent maps and unions at limits. Re-attempted after the Section 10.7 hull/avoid were proved at scheme level: the chain needs the model-level statements (IsProductOverModel), which need a bridge from the abstract MinimalData predicates to IsProductTied that does not exist; hardness incremented by 10.",
+    "score": 110,
     "tier": "T5",
     "tierName": "major theorem"
    },
-   "startStep": "Formalize the witness chain inside a λ₀-section, beginning with its index type and transition-arrow invariant."
+   "startStep": "First build the bridge from MinimalData.realizes/productCopies (unique_ext, exists_ext, tower) to IsProductTied of the single-model scheme at lam0, so that infra_10_7_prime_hull / prime_avoid (scheme level) give the model-level omitting models; then the successor and limit steps of the chain."
   },
   {
    "id": "infra_10_7_st_copies",

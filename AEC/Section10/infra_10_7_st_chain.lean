@@ -49,6 +49,16 @@ theorem infra_10_7_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (∀ i j, i < j → ∀ y ∈ xN i, y ∈ Set.range (a j)) ∧
       (∀ i, IsProductOverModel D (fa i) (a i) (xN i)) := by
   /- Proof notes for a later attempt:
+     * Update (after `infra_10_7_prime_hull` / `infra_10_7_prime_avoid` were proved): both are
+       now stated and proved at the level of the single-model scheme (objects `SMObject`,
+       `IsProductTied` hypotheses), not for the abstract `MinimalData` predicates. This chain
+       needs them at model level: each stage `A_i` must satisfy `IsProductOverModel D (fa i) (a i)
+       (xN i)`, i.e. omitting models `M' ≤ Ns` for `D.realizes`/`productCopies`, and the stages
+       must be built from `FiniteIndependent`/`IsProductOverBase` hypotheses. No bridge from the
+       abstract `realizes`/`productCopies` (via `unique_ext`, `exists_ext`, `tower`) to
+       `IsProductTied` of the scheme at `lam0` exists, so the successor step cannot be started.
+     * The limit steps additionally need finite domination inside `Ns` and the union `Aθ` to
+       contain the lifted `Z` parameters (see the next note).
      * The λ₀-sized section must contain `M₀`, `Z`, and all copies `x_i`;
        the cardinal bounds make this possible by downward Löwenheim–Skolem.
      * The union `Aθ` must also contain the lifted `Z`-parameters. The current

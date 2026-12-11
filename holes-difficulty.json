@@ -7470,8 +7470,8 @@
    "statementTokens": null,
    "unfinishedBlockers": 0
   },
-  "reason": "Finite independence does not construct the required coherent λ₀-model chain. Each Theorem 7.13 all-dominated increment must be embedded into the fixed section over the prior stage and specified copy, with coherent maps and unions at limits.",
-  "score": 100,
+  "reason": "Finite independence does not construct the required coherent λ₀-model chain. Each Theorem 7.13 all-dominated increment must be embedded into the fixed section over the prior stage and specified copy, with coherent maps and unions at limits. Re-attempted after the Section 10.7 hull/avoid were proved at scheme level: the chain needs the model-level statements (IsProductOverModel), which need a bridge from the abstract MinimalData predicates to IsProductTied that does not exist; hardness incremented by 10.",
+  "score": 110,
   "tier": "T5",
   "tierName": "major theorem"
  },
