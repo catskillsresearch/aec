@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:37:16Z",
+ "updated": "2026-12-11T11:37:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -47,13 +47,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_10_9_bad_pair",
-   "from": "open",
-   "to": "blocked"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -9553,7 +9547,7 @@
    "file": "AEC/Section10/infra_10_9_bad_pair.lean",
    "status": "blocked",
    "blocker": null,
-   "detail": "TRANSITIVE-BLOCKED on infra_10_8_prescription, infra_9_3_remaining, infra_9_8_remaining. A proper pair of size λ yields two pointed models of equal larger size with different point-set cardinals.",
+   "detail": "A proper pair of size λ yields two pointed models of equal larger size with different point-set cardinals.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -15181,10 +15175,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 96,
+    "score": 106,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "The general PlacedTester does not handle queries tagged across designated parts. A new valid-vector/frozen-data witness argument must preserve each part tag through coordinatewise embeddings and bound bad witnesses uniformly.",
+    "reason": "Lemma 4.7 applies only after a tagged frozen-layout/vector class is formalized. Its embeddings must preserve designated-part tags and c, then bound bad witnesses uniformly; the current PlacedTester has no such tagged-layout API.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,

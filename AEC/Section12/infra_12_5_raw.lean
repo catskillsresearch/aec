@@ -42,6 +42,11 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
        lengths indexed by tile label and strict cuts of the frozen order.
        Formalizing the valid-vector class and its coordinatewise embeddings is
        the core gap before applying the existing witness-set lemma.
+     * Lemma 4.7 can bound a definable class of ordinal vectors once that class
+       is built, but the current `Layout`/`PlacedTester` API has no representation
+       of rational fibers partitioned by designated `J_A` tags. The first
+       reusable step is a tagged frozen-layout type with embeddings that
+       preserve each tag and the retained tuple `c`.
      * Keep the corrected `hquery` bound, which includes `ι`; the earlier
        statement omitting it is refuted by `AEC.Audit.lemma_12_5_original_false`.
   -/

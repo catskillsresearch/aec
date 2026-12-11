@@ -6684,10 +6684,10 @@
   }
  },
  "infra_12_5_raw": {
-  "score": 96,
+  "score": 106,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The general PlacedTester does not handle queries tagged across designated parts. A new valid-vector/frozen-data witness argument must preserve each part tag through coordinatewise embeddings and bound bad witnesses uniformly.",
+  "reason": "Lemma 4.7 applies only after a tagged frozen-layout/vector class is formalized. Its embeddings must preserve designated-part tags and c, then bound bad witnesses uniformly; the current PlacedTester has no such tagged-layout API.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
