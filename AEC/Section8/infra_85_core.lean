@@ -62,6 +62,10 @@ theorem infra_85_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
        return only `True`; they are not usable proof steps. Formalize the
        small-pair construction and its type transport before deriving marked
        union and common-upper-bound clauses.
+     * The direct componentwise-union route therefore stops before the
+       conclusion: the AEC chain-union maps provide the underlying `X` and
+       `Y` cocones, but no existing declaration assembles their marks into a
+       `MarkedPair` with the required marginal and whole-union domination.
   -/
   sorry
 

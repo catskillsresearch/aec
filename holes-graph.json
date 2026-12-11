@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:31:40Z",
+ "updated": "2026-12-11T11:32:06Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -50223,10 +50223,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 96,
+    "score": 106,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Underlying chain unions do not yield a marked union: AllDominated fails to pass to spanning-limit tuples without the paper's scheduled approximate retractions and type preservation over the full union base; current step declarations are only True stubs.",
+    "reason": "Underlying chain unions do not yield a marked union: AllDominated fails to pass to spanning-limit tuples without the paper's scheduled approximate retractions and type preservation over the full union base; all six infra_85_*_general step declarations in Lemma85Steps.lean are only True stubs.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
