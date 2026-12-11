@@ -31,55 +31,43 @@ questioned test, their placed comparisons disagree and yield a witness within th
 bound. Its second-part parameters lie in A_{H'}, already embedded into C; its
 first-part parameters lie in the original U. This is the required small witness."
 
-The witness is one joint test from `U` and `C` of size at most `g(max(σ, ℵ₀))`, the
-Proposition 6.3 bound of `TT`, on which `v` and `v'` disagree. The `C`-part factors
-through `A_{H'} → C`. Tests in `U'` are read by the specified map. This is not
-`Lemma84Conclusion`. The frame's levels are also required to lie in the retained
-Lemma 8.3 source tail, so its presentations are available at these exact levels.
-
-Fidelity note (Dec 11 audit): the paper's `k(σ)` is the Proposition 6.3 function for the fixed
-two-segment layout (8) with designated term parts ("Close ν under the testing and placement
-costs for this fixed layout"; Proposition 6.3 is stated per fixed natural layout, and designated
-parts are covered by its ordinal-vector argument). Here the bound is `TT.g (max σ ℵ₀)`, the
-whole-model testing function of `Infra72TestingTail` (`infra_84_layout_bound_general` identifies
-the two). That identification is an interpretation, not in the paper, and may be stronger than
-the paper's claim; a faithful form would carry its own layout-testing function with closure of
-`ν` under it. The `AH`, `jAH` witnesses are also existential, which is weaker than "A_{H'},
-already embedded into C".
--/
+The bound is the paper's `k(σ) < ν` (aec.tex 3417 "Close ν under the testing and placement
+costs for this fixed layout"): it is chosen on a tail before the frame, the layout and the
+candidates, so it is uniform in the objects. The witness is one joint test from `U` and `C`
+of size at most `k ν σ` on which `v` and `v'` disagree; its `C`-part factors through the built
+`A_{H'} → C`. Tests in `U'` are read by the specified map. This is not `Lemma84Conclusion`
+(it concerns one questioned test of a frame, on a tail where the layout is built). -/
 theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
-    (_hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (_hTA : P.TiedAlongGeneral)
-    (_hord : IsOrdinaryScheme W) (_hElig : EligibleSubclass W.eligible W.eligible)
-    (_hsub : Infra84Subobject W) (_hstrip : Infra84Strip)
-    (_hembed : Infra84Embed W) (_h67 : Infra84Cor67 W) (_hbound : Infra84Bound W)
+    (hpack : IsWorkingPackage W) {DD : DistinguishedData W}
     (source : Infra84TailData W P DD)
-    (layout : Infra84LayoutTail W P source)
-    (TT : Infra72TestingTail W W.eligible) (F : Infra84Frame W P)
-    (hνlayout : F.ν ∈ layout.T) (hμlayout : F.μ ∈ layout.T)
-    (hνsource : F.ν ∈ source.source.data.T)
-    (hμsource : F.μ ∈ source.source.data.T)
-    (hνT : F.ν ∈ TT.T) (σ : Cardinal.{u}) (hσ : σ < F.ν)
-    {α : Type u} (v : α → Occurrence K S (W.asSystem F.hμ F.Tt))
-    (v' : α → Occurrence K S (W.asSystem F.hμ F.Tt')) (hα : #α ≤ σ)
-    (hdis : ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
-      (F.candT v F.ZU F.ZC) (F.candT' v' F.ZU F.ZC)) :
-    ∃ (ιU' ιC' : Type u)
-      (ZU' : ιU' → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
-      (ZC' : ιC' → Occurrence K S (W.asSystem F.hμ F.C))
-      (AH : W.Object F.M.μ F.M.hμ)
-      (jAH : SystemArrow K S (W.asSystem F.M.hμ AH) (W.asSystem F.hμ F.C)),
-      W.permitted (X := AH) (Y := F.C) jAH ∧
-      #ιU' + #ιC' ≤ TT.g (max σ ℵ₀) ∧
-      (∃ z : ιC' → Occurrence K S (W.asSystem F.M.hμ AH), ∀ i, ZC' i = jAH.mapOcc (z i)) ∧
-      ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
-        (F.candT v ZU' ZC') (F.candT' v' ZU' ZC') := by
-  obtain ⟨B, zC, hzC, ⟨localRealizations⟩⟩ :=
-    infra_84_questioned_local_realizations_general W hpack layout F hνlayout hμlayout
-      hσ v v' hα
-  exact infra_84_questioned_bounded_separation_general W TT F hνT σ hσ v v' hα
-    B zC hzC localRealizations hdis
+    (layout : Infra84LayoutTail W P source) :
+    ∃ T : Set Cardinal.{u}, ∃ _hT : Tail W.eligible T, T ⊆ layout.T ∧
+      ∃ k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
+        ∀ ν, ν ∈ T → ∀ σ, σ < ν → k ν σ < ν ∧
+          ∀ (F : Infra84Frame W P), F.ν = ν → F.μ ∈ T →
+            ∀ {α : Type u} (v : α → Occurrence K S (W.asSystem F.hμ F.Tt))
+              (v' : α → Occurrence K S (W.asSystem F.hμ F.Tt')), #α ≤ σ →
+              ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
+                (F.candT v F.ZU F.ZC) (F.candT' v' F.ZU F.ZC) →
+              ∃ (B : Infra84Built F) (ιU' ιC' : Type u)
+                (ZU' : ιU' → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
+                (ZC' : ιC' → Occurrence K S (W.asSystem F.hμ F.C)),
+                #ιU' + #ιC' ≤ k ν σ ∧
+                (∃ z : ιC' → Occurrence K S (W.asSystem B.base.hμ B.AH),
+                  ∀ i, ZC' i = B.jAH.mapOcc (z i)) ∧
+                ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
+                  (F.candT v ZU' ZC') (F.candT' v' ZU' ZC') := by
+  obtain ⟨T, hT, hTsub, k, hk⟩ := infra_84_questioned_small_test_general W layout
+  refine ⟨T, hT, hTsub, k, fun ν hν σ hσ => ⟨(hk ν hν σ hσ).1, ?_⟩⟩
+  intro F hFν hFμ α v v' hα hdis
+  obtain ⟨B, zC, hzC, ⟨loc⟩⟩ :=
+    infra_84_questioned_local_realizations_general W hpack layout F
+      (hFν ▸ hTsub hν) (hTsub hFμ) (σ := σ) (hFν ▸ hσ) v v' hα
+  obtain ⟨test⟩ := (hk ν hν σ hσ).2 F hFν hFμ v v' hα B zC hzC loc hdis
+  obtain ⟨ιU', ιC', ZU', ZC', hle, hfac, hdis'⟩ :=
+    infra_84_questioned_bounded_separation_general test
+  exact ⟨B, ιU', ιC', ZU', ZC', hle, hfac, hdis'⟩
 
 end
 end AEC

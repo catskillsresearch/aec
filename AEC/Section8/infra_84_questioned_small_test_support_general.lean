@@ -18,28 +18,24 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- The paper's bounded-separation step for Lemma 8.4 (aec.tex:3414–3416).
-Given local realizations over the common layout, extract a separating test
-whose first segment lies in `U` and whose second segment factors through
-`A_{H'} → C`. -/
+/-- The paper's bounded-separation step for Lemma 8.4 (aec.tex:3414–3416): "its second-part
+parameters lie in `A_{H'}`, already embedded into `C`; its first-part parameters lie in the
+original `U`". A separating test whose first segment lies in `U` and whose second segment lies
+in the built `A_{H'}` (read in `C` through `B.jAH`), of total size at most the bound `b`. -/
 structure Infra84QuestionedSmallTest {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {P : StationaryPrescription K S W}
-    (TT : Infra72TestingTail W W.eligible) (F : Infra84Frame W P)
-    (σ : Cardinal.{u}) {α : Type u}
+    {P : StationaryPrescription K S W} (b : Cardinal.{u})
+    (F : Infra84Frame W P) (B : Infra84Built F) {α : Type u}
     (v : α → Occurrence K S (W.asSystem F.hμ F.Tt))
     (v' : α → Occurrence K S (W.asSystem F.hμ F.Tt')) where
-  AH : W.Object F.M.μ F.M.hμ
-  jAH : SystemArrow K S (W.asSystem F.M.hμ AH) (W.asSystem F.hμ F.C)
-  hjAH : W.permitted (X := AH) (Y := F.C) jAH
   ιU' : Type u
   ιAH' : Type u
   ZU' : ιU' → Occurrence K S (W.asSystem F.M.hμ F.M.Y)
-  ZAH' : ιAH' → Occurrence K S (W.asSystem F.M.hμ AH)
-  hbound : #ιU' + #ιAH' ≤ TT.g (max σ ℵ₀)
+  ZAH' : ιAH' → Occurrence K S (W.asSystem B.base.hμ B.AH)
+  hbound : #ιU' + #ιAH' ≤ b
   hdis : ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
-    (F.candT v ZU' (fun i => jAH.mapOcc (ZAH' i)))
-    (F.candT' v' ZU' (fun i => jAH.mapOcc (ZAH' i)))
+    (F.candT v ZU' (fun i => B.jAH.mapOcc (ZAH' i)))
+    (F.candT' v' ZU' (fun i => B.jAH.mapOcc (ZAH' i)))
 
 /-- The local realizations still disagree after adjoining the marked tuple to both
 layout tuples. If those larger tuples agreed, restricting away the mark would give

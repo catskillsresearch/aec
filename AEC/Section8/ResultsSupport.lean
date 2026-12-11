@@ -232,13 +232,17 @@ def Lemma84Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
                 (Sum.elim v' (Sum.elim (fun i => uT'.mapOcc (iso.onY.mapOcc (ZU i)))
                   (fun i => cT'.mapOcc (ZC i))))
 
-/-- **Lemma 8.5** (Chain closure; restated cycle 95 to the English). English: "At further
-sufficiently closed levels, C^b has unions of increasing chains of total size equal to the level.
-The union is a marked pair. The common-upper-bound clause holds as well, including into an
-eligible larger level." Mirrors Definition 5.2(1) (`HasChainUnions`) for marked pairs and marked
-arrows: the chain arrows compose on both components, the union `U` is a marked pair at the level
-with a cocone of marked arrows, and every cocone of marked arrows into a marked pair at an equal
-or larger level of the tail factors through `U`. Hypotheses: the Section 8 conventions. -/
+/-- **Lemma 8.5** (Chain closure). English: "At further sufficiently closed levels, C^b has unions
+of increasing chains of total size equal to the level. The union is a marked pair. The
+common-upper-bound clause holds as well, including into an eligible larger level." This is
+Definition 5.2(1) (`HasChainUnions`) for marked pairs and marked arrows, clause by clause: the chain
+is indexed by a nonempty linear order of marked pairs at the level `μ`, with marked arrows `le i j`
+for `i ≤ j` that are the identity at `i = i` and compose on both components; its union has total
+size `μ` (at each vertex of `X` and of `Y` a set of at most `μ` members represents every element up
+to the chain identifications); the union `U` is a marked pair at the level `μ` with a cocone of
+marked arrows that jointly covers both components (it is the union, not a larger pair); and every
+cocone of marked arrows into a marked pair at an eligible level `≥ μ` factors through `U` by a
+marked arrow. Hypotheses: the Section 8 conventions. -/
 def Lemma85Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop :=
   ∃ T, ∃ _hT : Tail W.eligible T,
@@ -246,16 +250,28 @@ def Lemma85Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (M : index → MarkedPair K S W P),
       (∀ i, (M i).μ = μ) →
       ∀ (le : ∀ i j, i ≤ j → MarkedArrow K S W P (M i) (M j)),
+      (∀ i, (le i i le_rfl).onX = SystemArrow.refl _ ∧ (le i i le_rfl).onY = SystemArrow.refl _) →
       (∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
         SystemArrow.comp (le i j hij).onX (le j k hjk).onX = (le i k (hij.trans hjk)).onX ∧
         SystemArrow.comp (le i j hij).onY (le j k hjk).onY = (le i k (hij.trans hjk)).onY) →
-      #index ≤ μ →
+      (∀ v, ∃ A : Set (Σ i, ((W.asSystem (M i).hμ (M i).X).obj v).carrier), #A ≤ μ ∧
+        ∀ i (x : ((W.asSystem (M i).hμ (M i).X).obj v).carrier), ∃ p, p ∈ A ∧
+          ∃ (k : index) (hik : i ≤ k) (hpk : p.1 ≤ k),
+            (le i k hik).onX.onVertex v x = (le p.1 k hpk).onX.onVertex v p.2) →
+      (∀ v, ∃ A : Set (Σ i, ((W.asSystem (M i).hμ (M i).Y).obj v).carrier), #A ≤ μ ∧
+        ∀ i (x : ((W.asSystem (M i).hμ (M i).Y).obj v).carrier), ∃ p, p ∈ A ∧
+          ∃ (k : index) (hik : i ≤ k) (hpk : p.1 ≤ k),
+            (le i k hik).onY.onVertex v x = (le p.1 k hpk).onY.onVertex v p.2) →
       ∃ U : MarkedPair K S W P, U.μ = μ ∧
         ∃ incl : ∀ i, MarkedArrow K S W P (M i) U,
           (∀ i j (hij : i ≤ j),
             SystemArrow.comp (le i j hij).onX (incl j).onX = (incl i).onX ∧
             SystemArrow.comp (le i j hij).onY (incl j).onY = (incl i).onY) ∧
-          ∀ (Z : MarkedPair K S W P), Z.μ ∈ T → μ ≤ Z.μ →
+          (∀ v (x : ((W.asSystem U.hμ U.X).obj v).carrier),
+            ∃ i y, (incl i).onX.onVertex v y = x) ∧
+          (∀ v (x : ((W.asSystem U.hμ U.Y).obj v).carrier),
+            ∃ i y, (incl i).onY.onVertex v y = x) ∧
+          ∀ (Z : MarkedPair K S W P), Z.μ ∈ W.eligible → μ ≤ Z.μ →
             ∀ (toZ : ∀ i, MarkedArrow K S W P (M i) Z),
             (∀ i j (hij : i ≤ j),
               SystemArrow.comp (le i j hij).onX (toZ j).onX = (toZ i).onX ∧

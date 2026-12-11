@@ -19,43 +19,39 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- First extract one bounded test in the two layout segments. The shared record
-keeps the selected lists fixed for the subsequent transport and assembly steps.
-
-Fidelity note (Dec 11 audit): the paper's `k(σ)` is the Proposition 6.3 function for the fixed
-two-segment layout (8) with designated term parts ("Close ν under the testing and placement
-costs for this fixed layout"; Proposition 6.3 is stated per fixed natural layout, and designated
-parts are covered by its ordinal-vector argument). Here the bound is `TT.g (max σ ℵ₀)`, the
-whole-model testing function of `Infra72TestingTail` (`infra_84_layout_bound_general` identifies
-the two). That identification is an interpretation, not in the paper, and may be stronger than
-the paper's claim; a faithful form would carry its own layout-testing function with closure of
-`ν` under it. The `AH`, `jAH` witnesses are also existential, which is weaker than "A_{H'},
-already embedded into C".
--/
+/-- First extract one bounded test in the two layout segments (aec.tex 3414–3416). The bound is
+the paper's `k(σ)`: it is chosen on a tail before the frame, the built layout `B`, and the
+candidates, so it does not depend on `H`, `H'`, `V` or the objects, and `ν` is closed under it
+("Close ν under the testing and placement costs for this fixed layout"). If the candidates
+disagree on the questioned test, they disagree on a test with first part in `U` and second part
+in the built `A_{H'}` (read in `C` through `B.jAH`), of size at most `k ν σ`. -/
 theorem infra_84_questioned_small_test_general
     {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S)
-    {P : StationaryPrescription K S W}
-    (TT : Infra72TestingTail W W.eligible) (F : Infra84Frame W P)
-    (hνT : F.ν ∈ TT.T) (σ : Cardinal.{u}) (hσ : σ < F.ν)
-    {α : Type u} (v : α → Occurrence K S (W.asSystem F.hμ F.Tt))
-    (v' : α → Occurrence K S (W.asSystem F.hμ F.Tt')) (hα : #α ≤ σ)
-    (B : Infra84Built F)
-    (zC : F.questC → Occurrence K S (W.asSystem B.base.hμ B.AH))
-    (hzC : ∀ i, F.ZC i = B.jAH.mapOcc (zC i))
-    (localRealizations : Infra84QuestionedLocalRealizations F B zC v v')
-    (hdis : ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
-      (F.candT v F.ZU F.ZC) (F.candT' v' F.ZU F.ZC)) :
-    Nonempty (Infra84QuestionedSmallTest TT F σ v v') := by
-  obtain ⟨β, c, hc, hsep⟩ := infra84_questioned_small_base_query_general
-    W TT F hνT σ hσ v v' hα B zC hzC localRealizations hdis
+    {P : StationaryPrescription K S W} {DD : DistinguishedData W}
+    {source : Infra84TailData W P DD} (layout : Infra84LayoutTail W P source) :
+    ∃ T : Set Cardinal.{u}, ∃ _hT : Tail W.eligible T, T ⊆ layout.T ∧
+      ∃ k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
+        ∀ ν, ν ∈ T → ∀ σ, σ < ν → k ν σ < ν ∧
+          ∀ (F : Infra84Frame W P), F.ν = ν → F.μ ∈ T →
+            ∀ {α : Type u} (v : α → Occurrence K S (W.asSystem F.hμ F.Tt))
+              (v' : α → Occurrence K S (W.asSystem F.hμ F.Tt')), #α ≤ σ →
+              ∀ (B : Infra84Built F)
+                (zC : F.questC → Occurrence K S (W.asSystem B.base.hμ B.AH)),
+                (∀ i, F.ZC i = B.jAH.mapOcc (zC i)) →
+                Infra84QuestionedLocalRealizations F B zC v v' →
+                ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
+                  (F.candT v F.ZU F.ZC) (F.candT' v' F.ZU F.ZC) →
+                Nonempty (Infra84QuestionedSmallTest (k ν σ) F B v v') := by
   /- Proof notes for a later attempt:
+     * Restated (Dec 11) to the paper's form: the bound `k ν σ` is existential and chosen on a
+       tail before the frame, `B` and the candidates (the paper's "bound `k(σ) < ν`, uniform in
+       these objects", with `ν` closed under it), instead of the whole-model testing function
+       `TT.g (max σ ℵ₀)` of `Infra72TestingTail`; and the second part of the witness lies in the
+       built `A_{H'}` read in `C` through `B.jAH` (it was an arbitrary level-`ν` object). The
+       earlier `TT`-bound version is still obtained by
+       `infra84_questioned_small_base_query_general` for a separating tuple anywhere in `U_{H'}`.
      * Re-examined from scratch (Dec 11); conclusions, in order of usefulness:
-     * (a) `AH`/`jAH` in `Infra84QuestionedSmallTest` are existential fields, so the goal is
-       just a test `(ZU', ZC')` with `ZU'` in `U`, `ZC'` anywhere in `C`, of total size at most
-       `TT.g (max σ ℵ₀)`, that still separates `candT`/`candT'`; any small `ZC'` lies in a
-       level-`ν` hull (cf. `infra_72_level_hull` in the single-model case). The built layout `B` matters only through the
-       separating tuple `c`.
      * (b) What `infra84_questioned_small_base_query_general` gives is a separating `c` anywhere
        in `U_{H'}`. `leftRealizes`/`rightRealizes` match the two hosts with `Tt`/`Tt'` only on the
        layout list and the candidate, so `c` can be pulled back to `Tt`/`Tt'` only when it lies in
@@ -75,10 +71,9 @@ theorem infra_84_questioned_small_test_general
        presentation of the pair template is a natural term presentation into the already working
        scheme C"). Without that link `U_H` and `A_{H'}` cannot be read as sets of positions in
        `N.pres`, so the one-segment `TT.bound` cannot be restricted to designated parts.
-     * (f) The bound `TT.g (max σ ℵ₀)` is the one-segment tester bound. The paper's `k(σ)` comes from
-       the two-segment layout ("Close ν under the testing and placement costs for this fixed
-       layout"); `TT.T` is closed only under `TT.g`. If the designated-part bound is larger, the
-       conclusion should carry its own bound and `Infra72TestingTail` its closure.
+     * (f) The paper's `k(σ)` comes from the two-segment layout ("Close ν under the testing and
+       placement costs for this fixed layout"), not from the whole-model tester `TT.g`; this is why
+       the statement now has an existential `k`.
      * Plan for a real attempt: (1) add to `Lemma83Data` (or `Infra84Built`) the link of (e);
        (2) prove a designated-part tester for `Lex (I₁ ⊕ I₂)` (the frozen-data and bad-vector
        argument of Prop. 4.8 restricted to terms in one part; the same gap as `infra_12_5_raw`);

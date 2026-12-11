@@ -26,29 +26,13 @@ theorem infra_85_core {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
-    ∃ T, ∃ _hT : Tail W.eligible T,
-      ∀ μ, μ ∈ T → ∀ (index : Type u) [LinearOrder index] [Nonempty index]
-        (M : index → MarkedPair K S W P),
-        (∀ i, (M i).μ = μ) →
-        ∀ (le : ∀ i j, i ≤ j → MarkedArrow K S W P (M i) (M j)),
-        (∀ i j k (hij : i ≤ j) (hjk : j ≤ k),
-          SystemArrow.comp (le i j hij).onX (le j k hjk).onX = (le i k (hij.trans hjk)).onX ∧
-          SystemArrow.comp (le i j hij).onY (le j k hjk).onY = (le i k (hij.trans hjk)).onY) →
-        #index ≤ μ →
-        ∃ U : MarkedPair K S W P, U.μ = μ ∧
-          ∃ incl : ∀ i, MarkedArrow K S W P (M i) U,
-            (∀ i j (hij : i ≤ j),
-              SystemArrow.comp (le i j hij).onX (incl j).onX = (incl i).onX ∧
-              SystemArrow.comp (le i j hij).onY (incl j).onY = (incl i).onY) ∧
-            ∀ (Z : MarkedPair K S W P), Z.μ ∈ W.eligible → μ ≤ Z.μ →
-              ∀ (toZ : ∀ i, MarkedArrow K S W P (M i) Z),
-              (∀ i j (hij : i ≤ j),
-                SystemArrow.comp (le i j hij).onX (toZ j).onX = (toZ i).onX ∧
-                SystemArrow.comp (le i j hij).onY (toZ j).onY = (toZ i).onY) →
-              ∃ toU : MarkedArrow K S W P U Z, ∀ i,
-                SystemArrow.comp (incl i).onX toU.onX = (toZ i).onX ∧
-                SystemArrow.comp (incl i).onY toU.onY = (toZ i).onY := by
+    Lemma85Conclusion W P := by
   /- Proof notes for a later attempt:
+     * Restated (Dec 11) clause by clause as Definition 5.2(1) (`HasChainUnions`) for marked
+       pairs: identity at `i = i`, total size `μ` of the union at each vertex of `X` and `Y`
+       (instead of the stronger `#index ≤ μ`), covering of both components by the inclusions, and
+       factorization of every cocone into an eligible level `≥ μ`. The covering clause is part of
+       "union": it is what `U.X`, `U.Y` being the unions `C`, `T` of the chain means.
      * Re-assessed (Dec 11): a massive project. The union of a marked-pair chain is a marked pair
        only after the small-pair construction with scheduled approximate retractions (equation
        (9) in `Section8/text.md`) shows whole-union domination; the `infra_85_*_general` steps in
