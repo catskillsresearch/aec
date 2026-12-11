@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-11T13:11:53Z",
+ "updated": "2026-12-11T13:12:57Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 31,
  "doneCount": 1678,
  "counts": {
-  "open": 18,
-  "blocked": 29,
+  "open": 16,
+  "blocked": 31,
   "deferred": 0,
   "provisional": 100,
   "done": 1678,
@@ -20,8 +20,8 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 18,
-  "blocked": 29,
+  "open": 16,
+  "blocked": 31,
   "deferred": 0,
   "provisional": 70,
   "done": 1508,
@@ -47,21 +47,32 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_6_presents",
+   "from": "open",
+   "to": "blocked"
+  },
+  {
+   "id": "infra_11_6_rich",
+   "from": "open",
+   "to": "blocked"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
    "T4": 10,
-   "T5": 8
+   "T5": 6
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
    "T4": 15,
-   "T5": 7
+   "T5": 9
   },
   "deferred": {
    "T1": 0,
@@ -10360,7 +10371,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 9,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10462,7 +10473,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10518,7 +10529,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10552,7 +10563,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10612,7 +10623,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 11
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10644,7 +10655,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10698,7 +10709,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11065,7 +11076,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 12,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11251,7 +11262,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 11,
+   "column": 12,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11931,7 +11942,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "startStep": "Rewrite the goal as G_L-freeness of tp(a_n/U) and list the exact product and domination hypotheses needed.",
    "difficulty": {
     "features": {
@@ -11976,7 +11987,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12017,7 +12028,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "startStep": "Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y.",
    "difficulty": {
     "features": {
@@ -12060,7 +12071,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 13,
    "startStep": "Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data.",
    "difficulty": {
     "features": {
@@ -12167,7 +12178,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12252,7 +12263,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12581,7 +12592,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 12,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12669,7 +12680,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 13
   },
   {
    "id": "infra_11_13_embed",
@@ -12715,7 +12726,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 14
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13647,8 +13658,8 @@
    "label": "infra_11_6_presents",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_presents.lean",
-   "status": "open",
-   "detail": "Prop 11.6: tiled orders at mu present objects of G_L uniform at mu (aec.tex 4406-4412: X_s = E(I_s); relative bases H_s independent by the circuit/buffer argument; Theorem 10.5).",
+   "status": "blocked",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_6_rank. Prop 11.6: tiled orders at mu present objects of G_L uniform at mu (aec.tex 4406-4412: X_s = E(I_s); relative bases H_s independent by the circuit/buffer argument; Theorem 10.5).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13657,9 +13668,12 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_6_rank"
+   ],
    "declKind": "theorem",
    "deps": [
+    "infra_11_6_rank",
     "infra_11_pointed_system",
     "lemma_11_2",
     "theorem_10_5"
@@ -13672,7 +13686,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Build the tiled presentation at level μ and verify its point-set and relative-basis clauses.",
+   "startStep": "Blocked on the rank clause (infra_11_6_rank, itself on corollary_10_10): UniformAt μ needs relative pieces of rank μ. After that: build the tiled presentation at level μ and verify its point-set and relative-basis clauses.",
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -13709,7 +13723,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 9,
+   "column": 8,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13734,8 +13748,8 @@
    "label": "infra_11_6_rich",
    "section": 11,
    "file": "AEC/Section11/infra_11_6_rich.lean",
-   "status": "open",
-   "detail": "Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
+   "status": "blocked",
+   "detail": "TRANSITIVE-BLOCKED on infra_11_6_presents. Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13744,14 +13758,17 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_11_6_presents"
+   ],
    "declKind": "theorem",
    "deps": [
     "infra_11_6_arrows",
+    "infra_11_6_presents",
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 9,
+   "column": 10,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14044,7 +14061,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 11,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14466,7 +14483,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14,
+   "column": 15,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14838,7 +14855,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14,
+   "column": 15,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14879,7 +14896,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14,
+   "column": 15,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15372,7 +15389,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14,
+   "column": 15,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15495,7 +15512,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15,
+   "column": 16,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16654,7 +16671,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_14_4_assemble",
@@ -17005,7 +17022,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 16
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17279,7 +17296,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 17
   },
   {
    "id": "infra_14_5_remaining",
@@ -70636,6 +70653,16 @@
    "note": "Theorem 9.6 needs joint boundary-diagram preservation, not only the current one-face fragment."
   },
   {
+   "from": "infra_11_6_rank",
+   "to": "infra_11_6_presents",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_11_6_presents",
+   "to": "infra_11_6_rich",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -70774,5 +70801,5 @@
  "frontier": [
   "infra_84_questioned_small_test_general"
  ],
- "columnCount": 16
+ "columnCount": 17
 }
