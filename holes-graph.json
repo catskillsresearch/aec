@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:29:14Z",
+ "updated": "2026-12-11T11:29:55Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 35,
  "doneCount": 1669,
@@ -51117,10 +51117,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 96,
+    "score": 106,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "The reverse type implication needs a C-amalgam lifting property: SchemeProjection.Comparison controls retained tuples only, while SameGaloisType over C includes forgotten base components. No fullness or generation clause currently supplies that lift.",
+    "reason": "The reverse type implication needs a C-amalgam lifting property: RetainedOver.toFull is over the full C-base, but SchemeProjection.Comparison only controls tuples in vertices in vmap's image. No fullness or generation clause supplies an extension fixing forgotten components.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,

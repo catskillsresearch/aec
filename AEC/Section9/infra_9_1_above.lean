@@ -58,6 +58,12 @@ theorem infra_9_1_above {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u
        lift to a common `C`-amalgam fixing those forgotten base components.
        `SchemeProjection` currently has no lift/fullness or generation field
        that supplies such an extension.
+     * Concretely, `RetainedOver.toFull` uses the full `C`-base `X`, but
+       `SchemeProjection.Comparison` only compares `P.full` tuples whose
+       entries already lie in vertices in the image of `vmap`. It gives no
+       control over how a retained tuple interacts with forgotten vertices of
+       `X`; the reverse implication cannot be obtained by applying comparison
+       to an amalgam in `D`.
      * Before proving the equivalence, either derive this lifting property
        from the two working packages, or identify the needed extra hypothesis
        (for example, that the forgotten base data are determined by the

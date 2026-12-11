@@ -6696,10 +6696,10 @@
   }
  },
  "infra_9_1_above": {
-  "score": 96,
+  "score": 106,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The reverse type implication needs a C-amalgam lifting property: SchemeProjection.Comparison controls retained tuples only, while SameGaloisType over C includes forgotten base components. No fullness or generation clause currently supplies that lift.",
+  "reason": "The reverse type implication needs a C-amalgam lifting property: RetainedOver.toFull is over the full C-base, but SchemeProjection.Comparison only controls tuples in vertices in vmap's image. No fullness or generation clause supplies an extension fixing forgotten components.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
