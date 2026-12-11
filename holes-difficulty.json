@@ -7847,18 +7847,6 @@
   "tier": "T2",
   "tierName": "medium"
  },
- "infra_11_5_glue_pointed": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Comparison of the two layers' copies of M0 through the glued maps; pointwise agreement is mechanical bookkeeping.",
-  "score": 40,
-  "tier": "T3",
-  "tierName": "medium"
- },
  "infra_11_5_glue": {
   "features": {
    "hardDeclaredDeps": 0,

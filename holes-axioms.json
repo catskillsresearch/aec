@@ -1385,13 +1385,11 @@
   ],
   "infra_11_5_glue": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_11_5_glue_pointed": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6924,7 +6922,6 @@
   ],
   "lemma_11_5": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7416,7 +7413,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-11T12:46:38Z",
+ "generated": "2026-12-11T12:53:27Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

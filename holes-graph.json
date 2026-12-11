@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-11T12:48:22Z",
+ "updated": "2026-12-11T12:53:27Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 32,
- "doneCount": 1675,
+ "sorryCount": 31,
+ "doneCount": 1678,
  "counts": {
-  "open": 18,
-  "blocked": 30,
+  "open": 17,
+  "blocked": 29,
   "deferred": 1,
-  "provisional": 101,
-  "done": 1675,
+  "provisional": 100,
+  "done": 1678,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "deferred": 0,
-  "provisional": 31,
-  "done": 169,
+  "provisional": 30,
+  "done": 170,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 18,
-  "blocked": 30,
+  "open": 17,
+  "blocked": 29,
   "deferred": 1,
   "provisional": 70,
-  "done": 1506,
+  "done": 1508,
   "idk": 0
  },
  "legend": {
@@ -47,19 +47,35 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_11_5_glue",
+   "from": "blocked",
+   "to": "done"
+  },
+  {
+   "id": "infra_11_5_glue_pointed",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "lemma_11_5",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 10,
    "T5": 7
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
-   "T3": 7,
+   "T3": 6,
    "T4": 15,
    "T5": 7
   },
@@ -13185,7 +13201,7 @@
    "label": "Lemma 11.5: last axis, arrow to system",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_glue.lean",
-   "status": "blocked",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4372 \"Conversely, extend pieces of X to pieces of Y along such an arrow ... The span identities give a system of shape L'.\"",
    "path": "main",
@@ -13196,9 +13212,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "infra_11_5_glue_pointed"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_11_5_glue_pointed",
@@ -13207,7 +13221,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -13230,7 +13243,7 @@
    "label": "Lemma 11.5: last axis, glued system pointed",
    "section": 11,
    "file": "AEC/Section11/infra_11_5_glue_pointed.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4372: the glued system carries the copies of M0 of its layers X and Y.",
    "path": "main",
@@ -13249,12 +13262,11 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "column": 13,
-   "startStep": "Compare the copies of M₀ from the two layers through the glued maps and prove pointwise agreement.",
+   "startStep": "",
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14168,8 +14180,7 @@
    ],
    "blockers": [
     "claim_11_13",
-    "infra_11_9_remaining",
-    "lemma_11_5"
+    "infra_11_9_remaining"
    ],
    "axioms": [
     "propext",
@@ -54050,7 +54061,7 @@
    "label": "Thm 11.5",
    "section": 11,
    "file": "AEC/Section11/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
    "path": "main",
    "kind": "goal",
@@ -54070,13 +54081,10 @@
     "infra_11_5_union",
     "lemma_11_4"
    ],
-   "blockers": [
-    "infra_11_5_glue"
-   ],
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
+   "blockers": [],
+   "detail": "Restated (Dec 8, interpretation): all clauses of aec.tex 4362-4364 for G_L above a threshold (comp, coherence, union, restrict, split, glue, maps); old composition kept as GeometricArrow.exists_comp.",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
