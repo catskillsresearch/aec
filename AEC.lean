@@ -505,6 +505,7 @@ public import AEC.Section8.infra_83_eval_ddgen_general
 public import AEC.Section8.infra_83_eval_template_general
 public import AEC.Section8.Lemma83GeneralCharts
 public import AEC.Section8.Lemma83GeneralChartsObj
+public import AEC.Section8.Lemma83GeneralChartsT
 public import AEC.Section8.infra_83_chart_order_general
 public import AEC.Section8.infra_83_colMap_functor
 public import AEC.Section8.infra_83_charts_size_general

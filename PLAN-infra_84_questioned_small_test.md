@@ -118,7 +118,7 @@ Existing infrastructure the proof should use (do not rewrite):
 
 ## 3. What is missing (G1–G6), in dependency order
 
-### G1. A natural presentation of the **Y-side** of the pair template, with horizontal terms
+### G1. (DONE, commit after `5da35f4e`) A natural presentation of the **Y-side** of the pair template, with horizontal terms
 The designated parts live in `U_{H'} = Y_{H'}` (upper object), whose elements are terms over the
 **horizontal** well-order `H'`. `Lemma83Conclusion`/`Lemma83Data` carry only `template : TermTemplate K S.doubled`
 with *no* `FiniteSupport` and *no* `natural` clause, so the designated Lemma 6.5 cannot be applied
@@ -139,7 +139,9 @@ What the construction does provide (`AEC/Section8/Lemma83GeneralCharts*.lean`,
   `infra_83_charts_size_padded Hc I … 0`). `infra_84_built` already uses it for `A_{H'}` (the X side),
   via `TT : Infra72TestingTail Wpull …`.
 
-**Task G1:** the same for `t = 1` (the `Z`/`Y` side). `chPullTemplate`, `chPullFS`, `ChPullLabel`,
+**G1 status:** `AEC/Section8/Lemma83GeneralChartsT.lean` now contains the kind-parameterized port: `ChPullLabelT Hc kd fs v`, `chPullTemplateT Hc kd`, `chPullFST Hc kd fs`, `chPointMap_patternT`, and `chPullNaturalPresentationT Hc kd fs N T hT hLang : NaturalPresentationT (W.restrictEligible T …) (chPullTemplateT Hc kd) (chPullFST Hc kd fs) padded` for any chart kind `kd : Fin 3` (use `kd = 1` for `Y`/`Z`). It was produced mechanically from the `kd = 0` development (no behaviour change for `kd = 0`; the old files are untouched) and is axiom-clean. The remaining text of this item is kept for context.
+
+**Original task G1:** the same for `t = 1` (the `Z`/`Y` side). `chPullTemplate`, `chPullFS`, `ChPullLabel`,
 `chPullRealize*`, `chPullRealize_surjective`, `chPullRealize_map`, `pattern_vertex`,
 `chPullPointPattern`, `chPullPresentationObject/Equiv`, `chPullNaturalPresentation` hard-code the
 kind `0` (`G Hc 0`, `Ch Hc 0`, `chPointMap Hc 0`, `chMap Hc 0`, `hG Hc 0`, …) but the underlying
