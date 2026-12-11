@@ -64,12 +64,14 @@ theorem infra_84_questioned_small_test_general
      strip. Charts83G.chPullXY_termRep(_along) supplies a Y-term for a pulled X-term
      over the same order.
 
-     Missing: export a full chart/range certificate from the constructor and require it
-     in this helper, then translate these model-level template terms into the fixed
-     tester's designated terms and prove one chart simultaneously reads both legs, with
-     the ambient diagrams. Term surjectivity only names each selected e(layA(z)); it
-     does not give a preimage for another substitution of the same label. B.Compares
-     starts with leg entries, not chart terms. No uniform bound or counterexample follows.
+     The canonical raw arrows now have a proved two-way range description in
+     infra84_canonical_two_leg_ranges: layU is the transported Y-chart from H, and
+     layA is the X-to-Y template edge at H'. This uses one D.template Y-chart.
+
+     Missing: export this result through the constructor's dependent layout transport,
+     identify that chart with the fixed kind-1 natural tester, and pass the resulting
+     common-chart certificate here. Then the ambient diagrams must be transported
+     together with the readings. No uniform bound or counterexample follows.
   -/
   sorry
 
