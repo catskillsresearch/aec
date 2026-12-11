@@ -868,7 +868,6 @@
   ],
   "infra_10_7_prime_avoid": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7419,7 +7418,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-11T12:03:34Z",
+ "generated": "2026-12-11T12:11:14Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

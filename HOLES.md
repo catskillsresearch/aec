@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-11T12:03:41Z\
-**`sorry` tokens in `AEC/`:** 35 · 21 open · 31 blocked · 0 deferred · 0 idk · 1672 done + 101 provisional · 1825 nodes.
+**Updated:** 2026-12-11T12:11:19Z\
+**`sorry` tokens in `AEC/`:** 34 · 20 open · 31 blocked · 0 deferred · 0 idk · 1673 done + 101 provisional · 1825 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,10 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_10_7_prime_avoid` | blocked | open |
-| `infra_10_7_prime_hull` | open | done |
-| `infra_11_12_ch_union` | deferred | done |
-| `infra_11_12_chosen` | blocked | done |
+| `infra_10_7_prime_avoid` | open | done |
 
 ## Open now
 
@@ -29,7 +26,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 |---|---|---|---|---|---|
 | `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces | `AEC/Section9/Results.lean` | Connect the claim to the actual IteratedIncrement construction (or a precise joint-coherence invariant), then prove preservation for BoundaryElt-indexed tuples; do not treat the generic FaceFamily counterexample as refuting the paper theorem. |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` | Define the pointed-object packaging first, then prove it is preserved by the existing scheme maps. |  |
-| `infra_10_7_prime_avoid` | infra | Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form) | `AEC/Section10/infra_10_7_prime_avoid.lean` | Apply infra_10_7_prime_hull to the transported base and ys, then bridge IsProductOverBase (realizes / productCopies in an extension) to the Galois type of y over the hull to use Proposition 7.5(3) and Lemma 10.1. |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` | Formalize the witness chain inside a λ₀-section, beginning with its index type and transition-arrow invariant. |  |
 | `infra_10_8_prescription` | infra | 10.8 anchored prescription | `AEC/Section10/infra_10_8_prescription.lean` | Separate the anchored prescription into uniqueness, free-arrow preservation, and recurrence; formalize uniqueness first. |  |
 | `infra_11_10_tb_build` | infra | Claim 11.10: tree of extensions and rich leaves | `AEC/Section11/infra_11_10_tb_build.lean` | Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves. |  |
@@ -1869,7 +1865,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_10_7_known_product` | infra | 10.7 a known product of copies of p^B |  |
 | done | `infra_10_7_main_construction` | infra | proposition_10_7: main construction or reduction from English |  |
 | done | `infra_10_7_outside` | infra | 10.7 independent entries lie outside the base |  |
-| open | `infra_10_7_prime_avoid` | infra | Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form) |  |
+| done | `infra_10_7_prime_avoid` | infra | Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form, scheme level) |  |
 | done | `infra_10_7_prime_hull` | infra | Prop 10.7 helper: placed all-dominated hull (Thm 7.9 existence + same-level primeness) |  |
 | provisional | `infra_10_7_remaining` | infra | infra_10_7_remaining: remaining hole upstream of infra_10_7_assemble | `infra_10_7_to_product` |
 | blocked | `infra_10_7_same_type` | infra | 10.7 converse: same type as a known product | `infra_10_7_st_chain` |

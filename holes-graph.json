@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-11T12:03:41Z",
+ "updated": "2026-12-11T12:11:19Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 35,
- "doneCount": 1672,
+ "sorryCount": 34,
+ "doneCount": 1673,
  "counts": {
-  "open": 21,
+  "open": 20,
   "blocked": 31,
   "deferred": 0,
   "provisional": 101,
-  "done": 1672,
+  "done": 1673,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 21,
+  "open": 20,
   "blocked": 31,
   "deferred": 0,
   "provisional": 70,
-  "done": 1503,
+  "done": 1504,
   "idk": 0
  },
  "legend": {
@@ -50,22 +50,7 @@
  "statusChanges": [
   {
    "id": "infra_10_7_prime_avoid",
-   "from": "blocked",
-   "to": "open"
-  },
-  {
-   "id": "infra_10_7_prime_hull",
    "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_ch_union",
-   "from": "deferred",
-   "to": "done"
-  },
-  {
-   "id": "infra_11_12_chosen",
-   "from": "blocked",
    "to": "done"
   }
  ],
@@ -74,7 +59,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 11,
+   "T4": 10,
    "T5": 1
   },
   "blocked": {
@@ -8516,16 +8501,16 @@
   },
   {
    "id": "infra_10_7_prime_avoid",
-   "label": "Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form)",
+   "label": "Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form, scheme level)",
    "section": 10,
    "file": "AEC/Section10/infra_10_7_prime_avoid.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "aec.tex 4082 (Proposition 10.7): with ys ++ [y] a product over the pointed base B, a λ₀-model M' ≤ N containing B and ys omits y (hull by primeness, freeness by Prop 7.5(3), outside by Lemma 10.1). For infra_10_7_st_chain (IsProductOverModel clause). Replaces the unsupported hypothesis 'y outside cl(P(B) ∪ ys)'.",
+   "detail": "aec.tex 4082 (Proposition 10.7): y nonalgebraic over X with product with ys over X is omitted by the all-dominated hull of X + ys placed in H by primeness (hull by Thm 7.9 / 7.13(3), freeness by Prop 7.5(3), outside by Lemma 10.1). For infra_10_7_st_chain (IsProductOverModel clause). Replaces the unsupported hypothesis 'y outside cl(P(B) ∪ ys)'.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
-   "paper": "Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form)",
+   "paper": "Prop 10.7 helper: next entry of a product is omitted by the placed hull (avoiding form, scheme level)",
    "sectionTitle": "Section 10",
    "verified": true,
    "sorryCount": 1,
@@ -8538,12 +8523,11 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "column": 1,
-   "startStep": "Apply infra_10_7_prime_hull to the transported base and ys, then bridge IsProductOverBase (realizes / productCopies in an extension) to the Galois type of y over the hull to use Proposition 7.5(3) and Lemma 10.1.",
+   "startStep": "",
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 1,
@@ -70603,7 +70587,6 @@
   }
  ],
  "frontier": [
-  "infra_10_7_prime_avoid",
   "infra_84_questioned_small_test_general"
  ],
  "columnCount": 16

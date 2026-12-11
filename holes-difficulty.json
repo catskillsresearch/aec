@@ -7846,17 +7846,5 @@
   "score": 25,
   "tier": "T2",
   "tierName": "medium"
- },
- "infra_10_7_prime_avoid": {
-  "features": {
-   "hardDeclaredDeps": 1,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "Hull placement is proved; omitting y needs a bridge from IsProductOverBase to single-model Galois types (Prop 7.5(3), Lemma 10.1). Initial score 60.",
-  "score": 60,
-  "tier": "T4",
-  "tierName": "hard"
  }
 }
