@@ -33,6 +33,14 @@ The [three verified helpers](./AEC/Section8/infra_84_questioned_small_test_suppo
 
 One possible relaxation if the labels of the second part depend on `B`: keep the label type, arity, natural relation and colour type fixed, but take the supremum of the testing functions over *all* families `D : Set (Set lab × Set (Fin 2))` before choosing the tail. This is a small index type, so the supremum at a fixed arity is still a cardinal in the same universe. Prove the resulting uniform domination explicitly if using this variant. It does **not** make an arbitrary subset of realized terms definable by labels and colours.
 
+### One-leg testing reduction: steps 1–2 completed
+
+The general mixed-level testing machinery now includes [`infra_79s_shrink_one_query_leg`](./AEC/Section7/infra_79s_id_testing.lean): freeze any bounded tuple (including the candidate and a chosen list from the opposite leg) as tuple coordinates, section the second ambient to level `ν`, and use same-type agreement to extend agreement from small queries to every joint list of size `< ν`. The result accepts arbitrary working schemes and does not require either ambient to be the constructor's preferred layout.
+
+The wrapper [`infra_79s_id_testing_one_query_leg`](./AEC/Section7/infra_79s_id_testing.lean) supplies a tail and a query bound `τ < ν` from `infra_79s_id_testing`. For fixed levels and tuple-size bound `σ`, this `τ` is selected before the base object, ambient objects, candidate tuples, and frozen opposite-leg coordinates. Thus the bound needed for the mixed test is obtained by adding the size of the frozen tuple to `τ`; it is not chosen from the questioned list.
+
+Both declarations compile. This completes the abstract one-leg reduction and its uniform-bound step, **not** `infra_84_questioned_small_test_general`: the target has no hypothesis that either questioned leg is bounded, and the reduction does not prove that one is bounded or solve the arbitrary-`B` chart-coverage implication above. Next, connect this reduction to the target only after establishing the needed small-leg condition without strengthening the theorem.
+
 ## 2. How to construct and test the chart in the canonical case
 
 - Start with `H ↪o H'` and colour its initial segment `0` and the appended strip `1`. For the `U`-part, represent an occurrence by a kind-1 term over `H` and carry the term along the inclusion. Use `chPullRealize_mapT` and surjectivity, not an arbitrary isomorphism on the empty list.

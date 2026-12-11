@@ -2,7 +2,9 @@ module
 
 public import AEC.Section7.infra_72_differing_test
 public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section7.infra_79s_tied_congr
 public import AEC.Section6.infra_67s_realize_larger
+public import AEC.Section6.infra_613s_trans
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme
@@ -229,6 +231,126 @@ theorem infra_79s_id_testing {K : AbstractElementaryClass.{u}} {S : SystemShape.
       infra_79s_testing_level hW tail hνT r1 r2 e h1' h2 (le_max_right _ _) hρν
         (hσ.trans (le_max_left _ _)) (fun Z hZ => htest Z hZ)
     exact ⟨ν, hν, T1, f1, f2, hf1, hf2, hc, fun i => hd i⟩
+
+/-- If two bounded tuples over a level-`ν` base agree on small queries from that base, then they
+agree on every query whose joint size is below `ν`, provided the mixed-level tester identifies
+their types. One tuple may live in a larger-level host; the other is cut down to a level-`ν`
+section first. This is the one-leg shrinking step: coordinates in the other leg are frozen as
+part of the tuple, so only the queried leg is tested. -/
+theorem infra_79s_shrink_one_query_leg
+    {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} (hW : IsWorkingPackage W)
+    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    (hνμ : ν ≤ μ) {X : W.Object ν hν}
+    (T0 T1 : W.Object μ hμ)
+    (x0 : SystemArrow K S (W.asSystem hν X) (W.asSystem hμ T0))
+    (x1 : SystemArrow K S (W.asSystem hν X) (W.asSystem hμ T1))
+    (hx0 : W.permitted (X := X) (Y := T0) x0)
+    (hx1 : W.permitted (X := X) (Y := T1) x1)
+    {ι : Type u} {σ τ : Cardinal.{u}} (hσ : σ < ν) (hτ : τ < ν)
+    (d0 : ι → Occurrence K S (W.asSystem hμ T0))
+    (d1 : ι → Occurrence K S (W.asSystem hμ T1))
+    (hι : #ι ≤ σ)
+    (hsmall : ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν X)),
+      #β ≤ τ →
+      W.DiagramEq (X := T0) (Y := T1)
+        (typeJoint (p := ⟨μ, hμ, T0, x0, hx0, ι, d0⟩) Z)
+        (typeJoint (p := ⟨μ, hμ, T1, x1, hx1, ι, d1⟩) Z))
+    (hidentify : ∀ (r1 r2 : TupleOver K S W hν X) (e : r1.idx ≃ r2.idx),
+      r1.ν = μ → r2.ν = ν → #r1.idx ≤ σ →
+      (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν X)), #β ≤ τ →
+        W.DiagramEq (X := r1.host) (Y := r2.host)
+          (alignJoint e (typeJoint (p := r1) Z)) (typeJoint (p := r2) Z)) →
+      SameGaloisType r1 r2 e (Equiv.refl _))
+    {β : Type u} (Z : β → Occurrence K S (W.asSystem hν X))
+    (hjoint : #(ι ⊕ β) < ν) :
+    W.DiagramEq (X := T0) (Y := T1)
+      (typeJoint (p := ⟨μ, hμ, T0, x0, hx0, ι, d0⟩) Z)
+      (typeJoint (p := ⟨μ, hμ, T1, x1, hx1, ι, d1⟩) Z) := by
+  classical
+  let q0 : TupleOver K S W hν X := ⟨μ, hμ, T0, x0, hx0, ι, d0⟩
+  let q1 : TupleOver K S W hν X := ⟨μ, hμ, T1, x1, hx1, ι, d1⟩
+  obtain ⟨C, j, inc, val, hj, hinc, hc, hv⟩ :=
+    infra_79s_tuple_section hW T1 x1 hx1 d1 hνμ (hι.trans hσ.le)
+  let r2 : TupleOver K S W hν X := ⟨ν, hν, C, inc, hinc, ι, val⟩
+  have hsum (β : Type u) (hβ : #β ≤ τ) : #(ι ⊕ β) < ν := by
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact add_lt_of_lt (W.eligible_infinite ν hν) (hι.trans_lt hσ) (hβ.trans_lt hτ)
+  have hpush (β : Type u) (Y : β → Occurrence K S (W.asSystem hν X))
+      (hjoint : #(ι ⊕ β) < ν) :
+      W.DiagramEq (X := C) (Y := T1)
+        (typeJoint (p := r2) Y) (typeJoint (p := q1) Y) := by
+    have d := W.diagram_preserved C T1 j hj (typeJoint (p := r2) Y)
+      hjoint (hjoint.trans_le hνμ)
+    have heq : ∀ i, (⟨(typeJoint (p := r2) Y i).1,
+        j.onVertex _ (typeJoint (p := r2) Y i).2⟩ :
+          Occurrence K S (W.asSystem hμ T1)) = typeJoint (p := q1) Y i := by
+      intro i
+      cases i with
+      | inl k => exact hv k
+      | inr b =>
+        change j.mapOcc (inc.mapOcc (Y b)) = x1.mapOcc (Y b)
+        rw [← SystemArrow.mapOcc_comp, hc]
+    exact infra_613s_diagramEq_of_eq d (fun _ => rfl) heq
+  have hagree : ∀ {β : Type u} (Y : β → Occurrence K S (W.asSystem hν X)),
+      #β ≤ τ →
+      W.DiagramEq (X := q0.host) (Y := r2.host)
+        (alignJoint (Equiv.refl ι) (typeJoint (p := q0) Y))
+        (typeJoint (p := r2) Y) := by
+    intro β Y hβ
+    have d := hpush β Y (hsum β hβ)
+    have dsmall := hsmall Y hβ
+    have dsmall' := infra_613s_diagramEq_of_eq
+      (xs' := alignJoint (Equiv.refl ι) (typeJoint (p := q0) Y))
+      (ys' := typeJoint (p := q1) Y) dsmall
+      (fun i => by cases i <;> rfl) (fun _ => rfl)
+    exact W.diagram_trans _ _ _ _ _ _ dsmall'
+      (W.diagram_symm _ _ _ _ d)
+  have hsame := hidentify q0 r2 (Equiv.refl ι) rfl rfl hι hagree
+  have dSame := infra_79s_diagramEq_of_sameGalois hsame Z
+    (hjoint.trans_le hνμ) hjoint
+  have dSame' := infra_613s_diagramEq_of_eq
+    (xs' := typeJoint (p := q0) Z) (ys' := typeJoint (p := r2) Z) dSame
+    (fun i => by cases i <;> rfl) (fun i => by cases i <;> rfl)
+  have dPush := hpush β Z hjoint
+  exact W.diagram_trans _ _ _ _ _ _ dSame' dPush
+
+/-- Uniform one-leg shrinking on a tail. For tuple coordinates of size at most `σ`, the opposite
+leg may be frozen into those coordinates; the returned query bound depends only on the two levels
+and `σ`, not on the objects, tuples, or frozen coordinates. -/
+theorem infra_79s_id_testing_one_query_leg
+    {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧
+      ∀ ν l, ν ∈ T → l ∈ T →
+        ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
+        ∀ σ, σ < ν → ∃ τ, τ < ν ∧
+          ∀ (X : W.Object ν hν) (T0 T1 : W.Object l hl)
+            (x0 : SystemArrow K S (W.asSystem hν X) (W.asSystem hl T0))
+            (hx0 : W.permitted (X := X) (Y := T0) x0)
+            (x1 : SystemArrow K S (W.asSystem hν X) (W.asSystem hl T1))
+            (hx1 : W.permitted (X := X) (Y := T1) x1),
+            ∀ {ι : Type u} (d0 : ι → Occurrence K S (W.asSystem hl T0))
+              (d1 : ι → Occurrence K S (W.asSystem hl T1)),
+              #ι ≤ σ →
+              (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν X)), #β ≤ τ →
+                W.DiagramEq (X := T0) (Y := T1)
+                  (typeJoint (p := ⟨l, hl, T0, x0, hx0, ι, d0⟩) Z)
+                  (typeJoint (p := ⟨l, hl, T1, x1, hx1, ι, d1⟩) Z)) →
+              ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν X)),
+                #(ι ⊕ β) < ν →
+                W.DiagramEq (X := T0) (Y := T1)
+                  (typeJoint (p := ⟨l, hl, T0, x0, hx0, ι, d0⟩) Z)
+                  (typeJoint (p := ⟨l, hl, T1, x1, hx1, ι, d1⟩) Z) := by
+  obtain ⟨T, hT, hidentify⟩ := infra_79s_id_testing W hW T5 hT5
+  refine ⟨T, hT, ?_⟩
+  intro ν l hνT hlT hν hl hνl σ hσ
+  obtain ⟨τ, hτ, htest⟩ := hidentify ν l hνT hlT hν hl hνl σ hσ
+  refine ⟨τ, hτ, ?_⟩
+  intro X T0 T1 x0 hx0 x1 hx1 ι d0 d1 hι hsmall β Z hjoint
+  exact infra_79s_shrink_one_query_leg hW hνl T0 T1 x0 x1 hx0 hx1 hσ hτ d0 d1 hι hsmall
+    (fun r1 r2 e h1 h2 hidx hagree => htest X r1 r2 e h1 h2 hidx hagree) Z hjoint
 
 end
 end AEC
