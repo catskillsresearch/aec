@@ -1256,7 +1256,6 @@
   ],
   "infra_11_12_fh_scheme": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7413,7 +7412,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-11T12:53:27Z",
+ "generated": "2026-12-11T13:14:51Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",

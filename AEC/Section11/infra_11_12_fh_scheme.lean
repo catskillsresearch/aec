@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section11.Claim1112
+public import AEC.Section7.GeneralTheorem79Scheme
 
 /-!
 - result: Claim 11.12 (Bounded rank cost and chosen coordinates), in `G_L`
@@ -30,7 +31,21 @@ theorem infra_11_12_fh_scheme (K : AbstractElementaryClass.{u}) (S : SystemShape
     (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T) :
     ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
       FiniteHullScheme K S W Gd T' hT' := by
-  sorry
+  obtain ⟨Cl⟩ := general_levelClosure W hpack T hTe
+  obtain ⟨T79, hE, h79⟩ := general_theorem_7_9_scheme W hpack T hTe Cl
+  have hEe : EligibleSubclass W.eligible T79 := EligibleSubclass.trans hE hTe
+  refine ⟨T79, hE, ⟨hEe.1, hEe.2.1⟩, ?_⟩
+  intro μ hμ X Y sf hsf ι d hι
+  have hfin : Finite ι := Cardinal.lt_aleph0_iff_finite.mp hι
+  let p : TupleOver K S W (hEe.1 hμ) X :=
+    asTuple (W := W) sf hsf (fun i => (Gd.F Y).occOf (d i).1 (d i).2)
+  obtain ⟨Z, sz, hsz, b, hAll, hGal⟩ := (h79 μ hμ X p).1 rfl hfin
+  have hbd : #p.idx < μ := by
+    have h1 : #p.idx < ℵ₀ := hι
+    exact h1.trans_le (W.eligible_infinite μ (hEe.1 hμ))
+  obtain ⟨sk, hsk, hcomp, hmap⟩ := (h79 μ hμ X p).2.2 rfl hbd Z sz hsz b hAll hGal μ
+    (hEe.1 hμ) Y sf hsf (fun i => (Gd.F Y).occOf (d i).1 (d i).2) le_rfl (SameGaloisType.refl p)
+  exact ⟨Z, sz, hsz, sk, hsk, b, hcomp, hAll, hmap⟩
 
 end
 end AEC

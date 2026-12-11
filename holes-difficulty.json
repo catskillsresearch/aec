@@ -7979,18 +7979,6 @@
   "tier": "T5",
   "tierName": "major theorem"
  },
- "infra_11_12_fh_scheme": {
-  "features": {
-   "hardDeclaredDeps": 0,
-   "sorryAxInAxioms": true,
-   "statementTokens": null,
-   "unfinishedBlockers": 0
-  },
-  "reason": "All-dominated hull of X + d in G_L embedded into Y; analogous to the Section 10.7 hull but in the geometric scheme.",
-  "score": 85,
-  "tier": "T5",
-  "tierName": "major theorem"
- },
  "infra_11_13_dom_onto": {
   "features": {
    "hardDeclaredDeps": 0,

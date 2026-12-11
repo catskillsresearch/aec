@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-11T13:12:57Z\
-**`sorry` tokens in `AEC/`:** 31 · 16 open · 31 blocked · 0 deferred · 0 idk · 1678 done + 100 provisional · 1825 nodes.
+**Updated:** 2026-12-11T13:14:51Z\
+**`sorry` tokens in `AEC/`:** 30 · 15 open · 31 blocked · 0 deferred · 0 idk · 1679 done + 100 provisional · 1825 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,8 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_11_6_presents` | open | blocked |
-| `infra_11_6_rich` | open | blocked |
+| `infra_11_12_fh_scheme` | open | done |
 
 ## Open now
 
@@ -34,7 +33,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) | `AEC/Section11/infra_11_12_fb_dominated.lean` | Rewrite the goal as G_L-freeness of tp(a_n/U) and list the exact product and domination hypotheses needed. |  |
 | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) | `AEC/Section11/infra_11_12_fb_product.lean` | Extract the witnessing chain and isolate a stage where a_n and d have the required product over X. |  |
 | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension | `AEC/Section11/infra_11_12_fh_image.lean` | Construct the image U as a re-pieced G_L subextension and verify both maps X → U → Y. |  |
-| `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) | `AEC/Section11/infra_11_12_fh_scheme.lean` | Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data. |  |
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
@@ -1982,11 +1980,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | open | `infra_11_12_fb_dominated` | infra | 11.12 domination makes tp(a_n/U) free from X (G_L) |  |
 | open | `infra_11_12_fb_product` | infra | 11.12 some a_n and d have product over X (G_L) |  |
 | open | `infra_11_12_fh_image` | infra | 11.12 the image U is a G_L subextension |  |
-| open | `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) |  |
+| done | `infra_11_12_fh_scheme` | infra | 11.12 all-dominated hull over X + d embedded into Y (scheme) |  |
 | provisional | `infra_11_12_finite` | infra | Claim 11.12 finite cost | `infra_11_12_finite_bound`, `infra_11_12_finite_hull` |
 | blocked | `infra_11_12_finite_bound` | infra | Claim 11.12 complements are finite | `infra_11_12_fb_dominated`, `infra_11_12_fb_product` |
 | done | `infra_11_12_finite_chain` | infra | Claim 11.12 witnessing chain |  |
-| blocked | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `infra_11_12_fh_image`, `infra_11_12_fh_scheme` |
+| blocked | `infra_11_12_finite_hull` | infra | Claim 11.12 finite hull | `infra_11_12_fh_image` |
 | done | `infra_11_12_key_estimate` | infra | claim_11_12: key estimate / bound / isolation step |  |
 | done | `infra_11_12_main_construction` | infra | claim_11_12: main construction or reduction from English |  |
 | provisional | `infra_11_12_remaining` | infra | infra_11_12_remaining: remaining hole upstream of infra_11_12_assemble | `infra_11_12_finite` |

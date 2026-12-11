@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-11T13:12:57Z",
+ "updated": "2026-12-11T13:14:51Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 31,
- "doneCount": 1678,
+ "sorryCount": 30,
+ "doneCount": 1679,
  "counts": {
-  "open": 16,
+  "open": 15,
   "blocked": 31,
   "deferred": 0,
   "provisional": 100,
-  "done": 1678,
+  "done": 1679,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 16,
+  "open": 15,
   "blocked": 31,
   "deferred": 0,
   "provisional": 70,
-  "done": 1508,
+  "done": 1509,
   "idk": 0
  },
  "legend": {
@@ -49,14 +49,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_11_6_presents",
+   "id": "infra_11_12_fh_scheme",
    "from": "open",
-   "to": "blocked"
-  },
-  {
-   "id": "infra_11_6_rich",
-   "from": "open",
-   "to": "blocked"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -65,7 +60,7 @@
    "T2": 0,
    "T3": 0,
    "T4": 10,
-   "T5": 6
+   "T5": 5
   },
   "blocked": {
    "T1": 0,
@@ -12048,7 +12043,7 @@
    "label": "11.12 all-dominated hull over X + d embedded into Y (scheme)",
    "section": 11,
    "file": "AEC/Section11/infra_11_12_fh_scheme.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "aec.tex 4528 'take an all-dominated object over X + d and embed it into Y by Proposition 7.5': Z all-dominated over X + b, sk : Z → Y over X with sk(b) = d (FiniteHullScheme).",
    "path": "main",
@@ -12067,12 +12062,11 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
    "column": 13,
-   "startStep": "Apply the all-dominated hull construction to X+d and arrange its embedding into Y fixing the prescribed data.",
+   "startStep": "",
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12236,8 +12230,7 @@
    "sorryCount": 1,
    "holes": [],
    "blockers": [
-    "infra_11_12_fh_image",
-    "infra_11_12_fh_scheme"
+    "infra_11_12_fh_image"
    ],
    "declKind": "theorem",
    "deps": [
@@ -13659,7 +13652,7 @@
    "section": 11,
    "file": "AEC/Section11/infra_11_6_presents.lean",
    "status": "blocked",
-   "detail": "TRANSITIVE-BLOCKED on infra_11_6_rank. Prop 11.6: tiled orders at mu present objects of G_L uniform at mu (aec.tex 4406-4412: X_s = E(I_s); relative bases H_s independent by the circuit/buffer argument; Theorem 10.5).",
+   "detail": "Prop 11.6: tiled orders at mu present objects of G_L uniform at mu (aec.tex 4406-4412: X_s = E(I_s); relative bases H_s independent by the circuit/buffer argument; Theorem 10.5).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -13749,7 +13742,7 @@
    "section": 11,
    "file": "AEC/Section11/infra_11_6_rich.lean",
    "status": "blocked",
-   "detail": "TRANSITIVE-BLOCKED on infra_11_6_presents. Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
+   "detail": "Prop 11.6(3): simultaneous rich extension of a presentation with any pieces (aec.tex 4399, 4420; Lemma 11.4; clause (2)).",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
