@@ -6362,6 +6362,7 @@
   ],
   "infra_84_layout_type_general": [
    "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6447,7 +6448,6 @@
   ],
   "infra_84_questioned_small_test_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6493,6 +6493,11 @@
    "Quot.sound"
   ],
   "infra_84_small_witness_general": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_source_strip_language": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -7411,7 +7416,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-11T20:47:55Z",
+ "generated": "2026-12-12T00:46:08Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8697,6 +8702,7 @@
   "infra_84_segment_chart_of_diagramEq": "theorem",
   "infra_84_single": "theorem",
   "infra_84_small_witness_general": "theorem",
+  "infra_84_source_strip_language": "theorem",
   "infra_84_strip_extension": "theorem",
   "infra_84_strip_extension_general": "theorem",
   "infra_84_strip_general": "theorem",

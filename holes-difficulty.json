@@ -6671,11 +6671,11 @@
    "unfinishedBlockers": 0
   }
  },
- "infra_84_questioned_small_test_general": {
-  "score": 124,
+ "infra_84_source_strip_language": {
+  "score": 120,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The fixed horizontal presentation, designated tester, whole U-segment range, and simultaneous small-support chart for the chosen question are proved. The remaining arbitrary-layout step needs leg readings for all substitutions allowed by the fixed designated labels and colours, not just representatives of the questioned AH entries. Independent embeddings for the two legs do not give that joint diagram. Hardness incremented by 10 after the unfinished two-leg attempt.",
+  "reason": "Every consumer is proved from this certificate, including arbitrary-layout coverage, the uniform tail bound and witness extraction. What remains is the concrete Lemma 8.3 comparison: bounded lists, not single terms, must compute the same relation at all eligible well-orders, with X labels evaluated across the inclusion into Y. The current Template83ChartProvenance exports only the X-side baseTerms, so the Y-side joint naturality has to be derived or exported from the construction.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
