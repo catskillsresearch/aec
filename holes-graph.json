@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12T13:45:15Z",
+ "updated": "2026-12-12T14:32:25Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 27,
- "doneCount": 1701,
+ "sorryCount": 26,
+ "doneCount": 1705,
  "counts": {
-  "open": 13,
-  "blocked": 29,
-  "deferred": 0,
-  "provisional": 89,
-  "done": 1701,
+  "open": 12,
+  "blocked": 28,
+  "deferred": 1,
+  "provisional": 86,
+  "done": 1705,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "deferred": 0,
-  "provisional": 28,
-  "done": 172,
+  "provisional": 27,
+  "done": 173,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 13,
-  "blocked": 29,
-  "deferred": 0,
-  "provisional": 61,
-  "done": 1529,
+  "open": 12,
+  "blocked": 28,
+  "deferred": 1,
+  "provisional": 59,
+  "done": 1532,
   "idk": 0
  },
  "legend": {
@@ -47,27 +47,53 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_86_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_scheme",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_9_3_succ",
+   "from": "blocked",
+   "to": "deferred"
+  },
+  {
+   "id": "theorem_8_6",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 9,
+   "T4": 8,
    "T5": 4
   },
   "blocked": {
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 14,
+   "T4": 13,
    "T5": 8
   },
   "deferred": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 0,
+   "T4": 1,
    "T5": 0
   },
   "idk": {
@@ -51079,9 +51105,9 @@
    "label": "theorem_8_6 assemble English steps",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into theorem_8_6; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into theorem_8_6; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -51099,12 +51125,9 @@
     "infra_86_remaining",
     "lemma_8_5"
    ],
-   "blockers": [
-    "infra_86_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -51487,9 +51510,9 @@
    "label": "infra_86_remaining: remaining hole upstream of infra_86_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_86_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Theorem 8.6 assemble residual; English-step tips not discharged for general W.",
+   "detail": "Theorem 8.6 assemble residual; English-step tips not discharged for general W.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -51498,9 +51521,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_86_scheme"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -51522,7 +51543,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -51533,7 +51553,7 @@
    "label": "Thm 8.6 doubled scheme",
    "section": 8,
    "file": "AEC/Section8/infra_86_scheme.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
    "detail": "The marked-pair construction is a working scheme on the doubled shape.",
    "path": "main",
@@ -51552,7 +51572,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -51640,8 +51659,7 @@
     "theorem_8_6"
    ],
    "blockers": [
-    "infra_9_1_remaining",
-    "theorem_8_6"
+    "infra_9_1_remaining"
    ],
    "axioms": [
     "propext",
@@ -52461,7 +52479,7 @@
    "label": "9.3 successor marked increment",
    "section": 9,
    "file": "AEC/Section9/infra_9_3_succ.lean",
-   "status": "blocked",
+   "status": "deferred",
    "blocker": null,
    "detail": "The root projection keeps the prescription stationary, and Theorem 8.6 adds one axis.",
    "path": "main",
@@ -52472,9 +52490,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "theorem_8_6"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "theorem_8_6"
@@ -57179,9 +57195,9 @@
    "label": "Thm 8.6",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: theorem_8_6 := infra_86_assemble (no sorry on paper goal). Holes on English-step tips. RESTATED (grokbot_01 Phase 0), open with sorry. Input: IsWorkingPackage W, nonempty objects at every eligible level, stationary prescription P, eligible subclass R. Output W' on SystemShape.doubled S (X-copy, Y-copy, inclusion edges): working package, eligible subclass of R, nonempty objects, every object vertexwise iso to a marked pair at its level, every marked pair at an eligible level of W' iso to an object. Arrow/MarkedArrow correspondence not yet stated. Former statement degenerate (WorkingScheme.emptied). Blocked on lemma_8_3..8_5.",
+   "detail": "Glue: theorem_8_6 := infra_86_assemble (no sorry on paper goal). Holes on English-step tips. RESTATED (grokbot_01 Phase 0), open with sorry. Input: IsWorkingPackage W, nonempty objects at every eligible level, stationary prescription P, eligible subclass R. Output W' on SystemShape.doubled S (X-copy, Y-copy, inclusion edges): working package, eligible subclass of R, nonempty objects, every object vertexwise iso to a marked pair at its level, every marked pair at an eligible level of W' iso to an object. Arrow/MarkedArrow correspondence not yet stated. Former statement degenerate (WorkingScheme.emptied). Blocked on lemma_8_3..8_5.",
    "restated": true,
    "path": "main",
    "kind": "goal",
@@ -57194,12 +57210,9 @@
    "deps": [
     "infra_86_assemble"
    ],
-   "blockers": [
-    "infra_86_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71046,7 +71059,6 @@
  ],
  "frontier": [
   "fid_95_joint_boundary",
-  "infra_86_scheme",
   "infra_9_1_above"
  ],
  "columnCount": 15
