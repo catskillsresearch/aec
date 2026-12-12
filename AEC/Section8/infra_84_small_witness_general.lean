@@ -39,7 +39,7 @@ of size at most `k ν σ` on which `v` and `v'` disagree; its `C`-part factors t
 (it concerns one questioned test of a frame, on a tail where the layout is built). -/
 theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W}
+    (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral) {DD : DistinguishedData W}
     (source : Infra84TailData W P DD)
     (layout : Infra84LayoutTail W P source) :
     ∃ T : Set Cardinal.{u}, ∃ _hT : Tail W.eligible T, T ⊆ layout.T ∧
@@ -58,7 +58,7 @@ theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : Sy
                   ∀ i, ZC' i = B.jAH.mapOcc (z i)) ∧
                 ¬ W.DiagramEq (X := F.Tt) (Y := F.Tt')
                   (F.candT v ZU' ZC') (F.candT' v' ZU' ZC') := by
-  obtain ⟨T, hT, hTsub, k, hk⟩ := infra_84_questioned_small_test_general W layout
+  obtain ⟨T, hT, hTsub, k, hk⟩ := infra_84_questioned_small_test_general W hpack hTA layout
   refine ⟨T, hT, hTsub, k, fun ν hν σ hσ => ⟨(hk ν hν σ hσ).1, ?_⟩⟩
   intro F hFν hFμ α v v' hα hdis
   obtain ⟨B, hD, hstep, hB⟩ := layout.built F (hFν ▸ hTsub hν) (hTsub hFμ)

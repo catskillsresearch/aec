@@ -5,6 +5,7 @@ public import AEC.Section8.infra_84_iso_over_A
 public import AEC.Section8.infra_84_joint_T
 public import AEC.Section8.infra_84_joint_Tprime
 public import AEC.Section8.infra_84_joint_diag
+public import AEC.Section8.infra_84_strip_language
 
 /-!
 - result: Lemma 8.4 (Testing beside an isolated small upper object)
@@ -32,6 +33,8 @@ structure Infra84LayoutTail {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   eligible : EligibleSubclass W.eligible T
   source_subset : T ⊆ source.source.data.T
   D : Lemma83Data W P
+  template_subset : T ⊆ D.T
+  language : Nonempty D.StripLanguage
   built : ∀ (F : Infra84Frame W P), F.ν ∈ T → F.μ ∈ T →
     ∃ B : Infra84Built F, B.D = D ∧ Infra84Built.HasTemplateStep B ∧
       ∀ {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y)), #ι < F.ν →
@@ -59,9 +62,10 @@ theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : Syst
     (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) :
     Nonempty (Infra84LayoutTail W P source) := by
-  obtain ⟨D, T, hT, hTD, hEligible, hSourceSubset, -, hF⟩ :=
+  obtain ⟨D, rfl, T, hT, hTD, hEligible, hSourceSubset, -, hF⟩ :=
     infra_84_built W P hpack harr hfix hiso hTA hord hElig source hsub hstrip hembed h67
-  refine ⟨⟨T, hT, hEligible, hSourceSubset, D, ?_⟩⟩
+  refine ⟨⟨T, hT, hEligible, hSourceSubset, _, hTD,
+    infra_84_source_strip_language source hpack harr hiso, ?_⟩⟩
   intro F hν hμ
   obtain ⟨B, hD, hmarg, hstep⟩ := hF F hν hμ
   refine ⟨B, hD, hstep, ?_⟩

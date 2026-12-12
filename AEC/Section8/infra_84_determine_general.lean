@@ -45,7 +45,7 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     infra_84_layout_type_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
       tail hsub hstrip hembed h67
   have hready := tail.ready
-  obtain ⟨T, hT, hTsub, k, hk⟩ := infra_84_small_witness_general W P _hpack tail layout
+  obtain ⟨T, hT, hTsub, k, hk⟩ := infra_84_small_witness_general W P _hpack _hTA tail layout
   have hTsource : T ⊆ tail.source.data.T := fun _ hμ => layout.source_subset (hTsub hμ)
   have hreadyT := hready.restrict hTsource
   refine ⟨T, hT, k, ?_⟩

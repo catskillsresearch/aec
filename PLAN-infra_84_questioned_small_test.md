@@ -1,6 +1,14 @@
 # Finishing `infra_84_questioned_small_test_general`
 
-**Verdict:** the testing argument looks doable for the two-segment chart constructed in the proof of Lemma 8.4. For the [exact Lean statement](./AEC/Section8/infra_84_questioned_small_test_general.lean), there is one further mathematical obligation: obtain a suitable chart **for the `B` supplied by the caller**. That is not established, and failure to establish it is not a counterexample. Start by testing that obligation, not by porting the whole proof of Lemma 6.5.
+## Current status: conditional proof, one constructor obligation
+
+[The small-test theorem](./AEC/Section8/infra_84_questioned_small_test_general.lean) is proved for an arbitrary caller-supplied `B`, given the standing working-package and tied-along hypotheses and a `StripLanguage` carried by the layout. Its proof chooses the designated tester and a closed tail before the frame. It places each candidate once at `μ`, applies the tester, and splits the separating enumeration into `U` and `AH` indices without increasing its cardinality. The bound is `g (max σ ℵ₀)`.
+
+The [raw readings](./AEC/Section8/infra_84_raw_question_chart.lean) are also proved from that language. The two parts are Y labels supported on the old segment and X labels supported anywhere in `H'`. The X labels are evaluated through `base.incl`; the proof never identifies the caller's `layA` with this inclusion. It carries the bounded **joint** diagram to both ambients instead.
+
+**Remaining `sorry`:** [`infra_84_source_strip_language`](./AEC/Section8/infra_84_strip_language.lean) must supply finite-support syntax for the constructed doubled template and a natural relation computing the upper-object diagrams of those term lists. The [layout constructor](./AEC/Section8/infra_84_layout_type_general.lean) uses that stub. Proving the small-test implication does not discharge it.
+
+## Earlier attempts (historical)
 
 This supersedes the global placement strategy in revision `ac075a40`; that revision retains the earlier G1–G6 implementation notes.
 
