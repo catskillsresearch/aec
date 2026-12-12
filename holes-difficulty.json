@@ -6732,10 +6732,10 @@
   }
  },
  "infra_9_1_above": {
-  "score": 116,
+  "score": 126,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The reverse type implication needs a C-amalgam lifting property: RetainedOver.toFull is over the full C-base, but SchemeProjection.Comparison only controls tuples in vertices in vmap's image. No fullness or generation clause supplies an extension fixing forgotten components. Re-assessed Dec 11: the paper states Prop 9.1 for an arbitrary projection; the gap is the unformalized presentation/saturation and Lemma 6.4 profile argument with projected requests. Hardness incremented by 10.",
+  "reason": "Clause (1) forward is proved (infra_9_1_forward); the hole keeps (1) reverse, (2), (3), (4). (1) reverse: Comparison only controls retained lists and SchemeProjection has no fullness field, so the paper's orbit count is needed: witnessed free sequences, a general-scheme Lemma 7.12 (general_lemma_7_12 is one-vertex only), Lemma 6.1 (general_lemma_6_1_scheme). (2): Lemma 6.4 with projected requests (general_lemma_6_4 places full C-requests only). (3)-(4) are degenerate as stated (fid_91_tied_free_lifts). Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
@@ -6768,10 +6768,10 @@
   }
  },
  "fid_95_joint_boundary": {
-  "score": 112,
+  "score": 122,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "The current Lean lemma is only single-face transport; cross-face equality needs the actual IteratedIncrement structure or an explicit joint-coherence invariant. The generic FaceFamily counterexample exposes missing hypotheses but does not refute the paper's marked C_n theorem. Attempted: the paper proves Lemma 9.5 with Theorem 9.6 by induction on n using Theorem 9.3 (IteratedIncrement), which is still open (infra_9_3_succ blocked); the facewise fragment cannot be extended without it. Hardness incremented by 10.",
+  "reason": "Needs a statement repair first (mark-preserving boundary maps; a mark-moving face map is a counterexample to the current joint form). The proof is the paper's simultaneous induction with Theorem 9.6 using Theorem 9.3 (IteratedIncrement; infra_9_3_succ open). Dimensions 0 and 1 and the layer extraction are proved. Hardness incremented by 10.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": false,
@@ -8060,6 +8060,18 @@
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "fid_91_tied_free_lifts": {
+  "score": 45,
+  "tier": "T3",
+  "tierName": "medium",
+  "reason": "Statement work: restate clauses (3)-(4) of infra_9_1_above / infra_9_1_remaining / infra_9_1_assemble / proposition_9_1 with General.IsTiedFreeMixed and General.IsProductTied; decide iff vs implication and whether a Convention 5.3 hypothesis (exists T5, EligibleSubclass) is needed, as in general_theorem_6_10_scheme. No Lean consumer of proposition_9_1 exists. The restated (3)-(4) proofs are much harder: D-approximation sequences do not pull back to C.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": false,
    "statementTokens": null,
    "unfinishedBlockers": 0
   }
