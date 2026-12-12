@@ -38,17 +38,18 @@ theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : System
     (_hord : IsOrdinaryScheme W) (_hElig : EligibleSubclass W.eligible W.eligible)
     (hsub : Infra84Subobject W) (hstrip : Infra84Strip)
     (hembed : Infra84Embed W) (h67 : Infra84Cor67 W) (_hbound : Infra84Bound W) :
-    Lemma84Conclusion W P := by
+    ∃ T, ∃ hE : EligibleSubclass W.eligible T, Lemma84TestingOn W P ⟨hE.1, hE.2.1⟩ := by
   obtain ⟨tail⟩ :=
     infra_84_tail W _hpack _harr _hfix _hiso _hTA _hord _hElig
   obtain ⟨layout⟩ :=
     infra_84_layout_type_general W P _hpack _harr _hfix _hiso _hTA _hord _hElig
       tail hsub hstrip hembed h67
   have hready := tail.ready
-  obtain ⟨T, hT, hTsub, k, hk⟩ := infra_84_small_witness_general W P _hpack _hTA tail layout
+  obtain ⟨T, hE, hTsub, k, hk⟩ := infra_84_small_witness_general W P _hpack _hTA tail layout
+  have hT : Tail W.eligible T := ⟨hE.1, hE.2.1⟩
   have hTsource : T ⊆ tail.source.data.T := fun _ hμ => layout.source_subset (hTsub hμ)
   have hreadyT := hready.restrict hTsource
-  refine ⟨T, hT, k, ?_⟩
+  refine ⟨T, hE, k, ?_⟩
   intro ν hν σ hσ
   obtain ⟨hlt, hwitness⟩ := hk ν hν σ hσ
   refine ⟨hlt, ?_⟩

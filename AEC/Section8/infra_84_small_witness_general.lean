@@ -42,7 +42,7 @@ theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : Sy
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral) {DD : DistinguishedData W}
     (source : Infra84TailData W P DD)
     (layout : Infra84LayoutTail W P source) :
-    ∃ T : Set Cardinal.{u}, ∃ _hT : Tail W.eligible T, T ⊆ layout.T ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧ T ⊆ layout.T ∧
       ∃ k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
         ∀ ν, ν ∈ T → ∀ σ, σ < ν → k ν σ < ν ∧
           ∀ (F : Infra84Frame W P), F.ν = ν → F.μ ∈ T →

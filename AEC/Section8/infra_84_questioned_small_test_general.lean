@@ -168,7 +168,7 @@ theorem infra_84_questioned_small_test_general
     {P : StationaryPrescription K S W} {DD : DistinguishedData W}
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     {source : Infra84TailData W P DD} (layout : Infra84LayoutTail W P source) :
-    ∃ T : Set Cardinal.{u}, ∃ _hT : Tail W.eligible T, T ⊆ layout.T ∧
+    ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧ T ⊆ layout.T ∧
       ∃ k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
         ∀ ν, ν ∈ T → ∀ σ, σ < ν → k ν σ < ν ∧
           ∀ (F : Infra84Frame W P), F.ν = ν → F.μ ∈ T →
@@ -183,21 +183,18 @@ theorem infra_84_questioned_small_test_general
   obtain ⟨g, -, -, hg⟩ := C.rel.exists_designatedTester (layout.D.stripParts C.fs)
   let R := eligibleTail layout.T (Order.succ #(layout.D.StripLabel C.fs))
   have hR := layout.eligible.tail (Order.succ #(layout.D.StripLabel C.fs))
-  let T := {ν ∈ R | ℵ₀ < ν ∧ ∀ τ, ℵ₀ ≤ τ → τ < ν → g τ < ν}
-  have hT : Tail W.eligible T := by
-    refine ⟨fun _ h => hR.1 h.1, fun κ => ?_⟩
-    obtain ⟨μ, hκ, hμ, h0, hcl⟩ := general_closedTail_under (singleModelData_of_categorical K)
-      R hR.2.1 hR.2.2 g κ
-    exact ⟨μ, hκ, hμ.1, h0, hcl⟩
-  refine ⟨T, hT, fun _ h => h.1.1, fun _ σ => g (max σ ℵ₀), ?_⟩
+  obtain ⟨Cl⟩ := general_levelClosure W hpack R hR
+  obtain ⟨T, hT, hsub, hclosed⟩ := General.infra_general_tail_closed_under_subclass hR Cl g
+  have hTR {μ} (hμ : μ ∈ T) : μ ∈ R := (hsub hμ).1
+  refine ⟨T, hT, fun _ h => (hTR h).1, fun _ σ => g (max σ ℵ₀), ?_⟩
   intro ν hν σ hσ
-  have hs := max_lt hσ hν.2.1
-  have hb := hν.2.2 _ (le_max_right σ ℵ₀) hs
+  have hs := max_lt hσ (hclosed ν hν).1
+  have hb := (hclosed ν hν).2 _ (le_max_right σ ℵ₀) hs
   refine ⟨hb, ?_⟩
   intro F hF hμ α v v' hα B hD hstep hc hdis
   subst ν
   exact small_test_of_readings hpack hTA layout.D C hg F B hD hstep hc
-    (layout.template_subset hμ.1.1) hν.2.1 ((Order.lt_succ _).trans_le hν.1.2)
+    (layout.template_subset (hTR hμ).1) (hclosed _ hν).1 ((Order.lt_succ _).trans_le (hTR hν).2)
     (le_max_right _ _) hs hb v v' (hα.trans (le_max_left _ _)) hdis
 
 end

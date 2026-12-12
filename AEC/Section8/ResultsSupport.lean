@@ -173,11 +173,11 @@ theorem Lemma83ConclusionIn.toConclusion {K : AbstractElementaryClass.{u}} {S : 
   obtain ⟨F, T, hT, val, eX, eY, -, h1, h2, h3⟩ := h
   exact ⟨F, T, hT, val, eX, eY, h1, h2, h3⟩
 
-/-- The full conclusion of **Lemma 8.4**. For the single-model scheme the remaining
-designated-witness requirement is characterized by `lemma84Conclusion_iff_thin_witness`. -/
-def Lemma84Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop :=
-    ∃ T, ∃ hT : Tail W.eligible T, ∃ k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
+/-- Two-part testing on a specified class of levels. -/
+def Lemma84TestingOn {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    {T : Set Cardinal.{u}} (hT : Tail W.eligible T) : Prop :=
+    ∃ k : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
       ∀ ν, ν ∈ T → ∀ σ, σ < ν → k ν σ < ν ∧
         ∀ μ (hμ : μ ∈ T), ν < μ →
         ∀ (M M' : MarkedPair K S W P), M.μ = ν → M'.μ = ν →
@@ -231,6 +231,12 @@ def Lemma84Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
                 (Sum.elim v (Sum.elim (fun i => uT.mapOcc (ZU i)) (fun i => cT.mapOcc (ZC i))))
                 (Sum.elim v' (Sum.elim (fun i => uT'.mapOcc (iso.onY.mapOcc (ZU i)))
                   (fun i => cT'.mapOcc (ZC i))))
+
+/-- The full conclusion of **Lemma 8.4**. For the single-model scheme the remaining
+designated-witness requirement is characterized by `lemma84Conclusion_iff_thin_witness`. -/
+def Lemma84Conclusion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (P : StationaryPrescription K S W) : Prop :=
+  ∃ T, ∃ hT : Tail W.eligible T, Lemma84TestingOn W P hT
 
 /-- **Lemma 8.5** (Chain closure). English: "At further sufficiently closed levels, C^b has unions
 of increasing chains of total size equal to the level. The union is a marked pair. The

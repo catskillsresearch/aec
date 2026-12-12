@@ -63,8 +63,89 @@ theorem infra_85_arrow_ext {X Y : SystemObject K S} {f g : SystemArrow K S X Y}
   ext x
   exact eq_of_heq (Sigma.mk.inj_iff.mp (h ⟨v, x⟩)).2
 
-/-- The union of an `ω`-chain of level-`ν` subobjects of one ambient object, with
+/-- The union of a nonempty chain of at most `ν` level-`ν` subobjects, with
 its factorization clause into any object receiving the stages compatibly. -/
+theorem infra_85_image_union (hu : HasChainUnions W) {ν lam : Cardinal.{u}}
+    {hν : ν ∈ W.eligible} {hlam : lam ∈ W.eligible} (hνlam : ν ≤ lam)
+    {X : W.Object lam hlam} {I : Type u} [LinearOrder I] [Nonempty I]
+    (hI : #I ≤ ν) (A : I → General.LevelSubobject hν X)
+    (hA : Monotone fun n => (A n).image) :
+    ∃ V : General.LevelSubobject hν X, V.image = ⋃ n, (A n).image ∧
+      ∀ {ρ : Cardinal.{u}} (hρ : ρ ∈ W.eligible) (Z : W.Object ρ hρ)
+        (toZ : ∀ n, SystemArrow K S (W.asSystem hν (A n).obj) (W.asSystem hρ Z)),
+        (∀ n, W.permitted (X := (A n).obj) (Y := Z) (toZ n)) →
+        (∀ n m, n ≤ m → ∀ y y', (A n).into.mapOcc y = (A m).into.mapOcc y' →
+          (toZ n).mapOcc y = (toZ m).mapOcc y') →
+        ν ≤ ρ →
+        ∃ f : SystemArrow K S (W.asSystem hν V.obj) (W.asSystem hρ Z),
+          W.permitted (X := V.obj) (Y := Z) f ∧
+          ∀ n y u, V.into.mapOcc u = (A n).into.mapOcc y →
+            f.mapOcc u = (toZ n).mapOcc y := by
+  classical
+  let obj (n : I) := (A n).obj
+  let toX (n : I) := (A n).into
+  have fac (i j : I) (hij : i ≤ j) :
+      ∃ g : SystemArrow K S (W.asSystem hν (obj i)) (W.asSystem hν (obj j)),
+        W.permitted (X := obj i) (Y := obj j) g ∧ g.comp (toX j) = toX i := by
+    exact General.factorImage (toX i) (toX j) (A i).permitted (A j).permitted
+      fun a => by
+        obtain ⟨b, hb⟩ := hA hij (Set.mem_range_self a)
+        exact ⟨b, hb.symm⟩
+  choose g hg hcomp using fac
+  have cancel {n : I} {Y : SystemObject K S}
+      {p q : SystemArrow K S Y (W.asSystem hν (obj n))}
+      (h : p.comp (toX n) = q.comp (toX n)) : p = q := by
+    apply infra_85_arrow_ext
+    intro o
+    apply (toX n).mapOcc_injective
+    exact congrArg (fun a => a.mapOcc o) h
+  have hrefl (i : I) : g i i le_rfl = SystemArrow.refl _ := by
+    apply cancel (n := i)
+    rw [hcomp]
+    rfl
+  have htrans (i j k : I) (hij : i ≤ j) (hjk : j ≤ k) :
+      (g i j hij).comp (g j k hjk) = g i k (hij.trans hjk) := by
+    apply cancel (n := k)
+    rw [SystemArrow.comp_assoc, hcomp, hcomp, hcomp]
+  obtain ⟨V, inc, hinc, hincc, hcover, hfactor⟩ :=
+    hu.union hν I obj g hg hrefl htrans (by
+      intro v
+      refine ⟨Set.univ, ?_, fun i x => ⟨⟨i, x⟩, Set.mem_univ _, i, le_rfl, le_rfl, rfl⟩⟩
+      have hcard : #I * ν ≤ ν := mul_le_of_le (W.eligible_infinite _ hν) hI le_rfl
+      simpa [mk_univ, mk_sigma, show (fun n => #((W.asSystem hν (obj n)).obj v).carrier) =
+        fun _ => ν from funext (fun n => W.vertex_card hν (obj n) v),
+        sum_const, lift_id] using hcard)
+  obtain ⟨iV, hiV, hV⟩ := hfactor hlam X toX (fun i => (A i).permitted) hcomp hνlam
+  have hpt (u : Occurrence K S (W.asSystem hν V)) : ∃ n y, (inc n).mapOcc y = u := by
+    obtain ⟨v, x⟩ := u
+    obtain ⟨i, y, hy⟩ := hcover v x
+    exact ⟨i, ⟨v, y⟩, congrArg (Sigma.mk v) hy⟩
+  have hinto (n : I) (y) : iV.mapOcc ((inc n).mapOcc y) = (toX n).mapOcc y :=
+    congrArg (fun f => f.mapOcc y) (hV n)
+  refine ⟨⟨V, iV, hiV⟩, Set.Subset.antisymm ?_ ?_, ?_⟩
+  · rintro _ ⟨u, rfl⟩
+    obtain ⟨n, y, rfl⟩ := hpt u
+    exact Set.mem_iUnion.mpr ⟨n, ⟨y, (hinto n y).symm⟩⟩
+  · intro x hx
+    obtain ⟨n, ⟨a, ha⟩⟩ := Set.mem_iUnion.mp hx
+    exact ⟨(inc n).mapOcc a, (hinto n a).trans ha⟩
+  · intro ρ hρ Z toZ htoZ hcompat hνρ
+    obtain ⟨f, hf, hfc⟩ := hfactor hρ Z toZ htoZ
+      (fun i j hij => by
+        apply infra_85_arrow_ext
+        intro o
+        exact (hcompat i j hij o ((g i j hij).mapOcc o)
+          (congrArg (fun f => f.mapOcc o) (hcomp i j hij)).symm).symm) hνρ
+    refine ⟨f, hf, ?_⟩
+    intro n y u hu'
+    have hu'' : u = (inc n).mapOcc y := by
+      apply iV.mapOcc_injective
+      exact hu'.trans (hinto n y).symm
+    rw [hu'']
+    exact congrArg (fun f => f.mapOcc y) (hfc n)
+
+/-- Countable specialization, with the original natural-number index in the
+universe of the caller. -/
 theorem infra_85_omega_union (hu : HasChainUnions W) {ν lam : Cardinal.{u}}
     {hν : ν ∈ W.eligible} {hlam : lam ∈ W.eligible} (hνlam : ν ≤ lam)
     {X : W.Object lam hlam} (A : ℕ → General.LevelSubobject hν X)
@@ -80,71 +161,17 @@ theorem infra_85_omega_union (hu : HasChainUnions W) {ν lam : Cardinal.{u}}
           W.permitted (X := V.obj) (Y := Z) f ∧
           ∀ n y u, V.into.mapOcc u = (A n).into.mapOcc y →
             f.mapOcc u = (toZ n).mapOcc y := by
-  classical
-  let obj (n : ULift.{u} ℕ) := (A n.down).obj
-  let toX (n : ULift.{u} ℕ) := (A n.down).into
-  have fac (i j : ULift.{u} ℕ) (hij : i ≤ j) :
-      ∃ g : SystemArrow K S (W.asSystem hν (obj i)) (W.asSystem hν (obj j)),
-        W.permitted (X := obj i) (Y := obj j) g ∧ g.comp (toX j) = toX i := by
-    exact General.factorImage (toX i) (toX j) (A i.down).permitted (A j.down).permitted
-      fun a => by
-        obtain ⟨b, hb⟩ := hA hij (Set.mem_range_self a)
-        exact ⟨b, hb.symm⟩
-  choose g hg hcomp using fac
-  have cancel {n : ULift.{u} ℕ} {Y : SystemObject K S}
-      {p q : SystemArrow K S Y (W.asSystem hν (obj n))}
-      (h : p.comp (toX n) = q.comp (toX n)) : p = q := by
-    apply infra_85_arrow_ext
-    intro o
-    apply (toX n).mapOcc_injective
-    exact congrArg (fun a => a.mapOcc o) h
-  have hrefl (i : ULift.{u} ℕ) : g i i le_rfl = SystemArrow.refl _ := by
-    apply cancel (n := i)
-    rw [hcomp]
-    rfl
-  have htrans (i j k : ULift.{u} ℕ) (hij : i ≤ j) (hjk : j ≤ k) :
-      (g i j hij).comp (g j k hjk) = g i k (hij.trans hjk) := by
-    apply cancel (n := k)
-    rw [SystemArrow.comp_assoc, hcomp, hcomp, hcomp]
-  obtain ⟨V, inc, hinc, hincc, hcover, hfactor⟩ :=
-    hu.union hν (ULift.{u} ℕ) obj g hg hrefl htrans (by
-      intro v
-      refine ⟨Set.univ, ?_, fun i x => ⟨⟨i, x⟩, Set.mem_univ _, i, le_rfl, le_rfl, rfl⟩⟩
-      have hω : #(ULift.{u} ℕ) ≤ ν := by
-        simpa [mk_uLift, mk_nat, lift_aleph0] using W.eligible_infinite ν hν
-      have hcard : #(ULift.{u} ℕ) * ν ≤ ν :=
-        mul_le_of_le (W.eligible_infinite _ hν) hω le_rfl
-      simpa [mk_univ, mk_sigma, show (fun n => #((W.asSystem hν (obj n)).obj v).carrier) =
-        fun _ => ν from funext (fun n => W.vertex_card hν (obj n) v),
-        sum_const, lift_id, mk_uLift, mk_nat, lift_aleph0] using hcard)
-  obtain ⟨iV, hiV, hV⟩ := hfactor hlam X toX (fun i => (A i.down).permitted) hcomp hνlam
-  have hpt (u : Occurrence K S (W.asSystem hν V)) : ∃ n y, (inc n).mapOcc y = u := by
-    obtain ⟨v, x⟩ := u
-    obtain ⟨i, y, hy⟩ := hcover v x
-    exact ⟨i, ⟨v, y⟩, congrArg (Sigma.mk v) hy⟩
-  have hinto (n : ULift.{u} ℕ) (y) : iV.mapOcc ((inc n).mapOcc y) = (toX n).mapOcc y :=
-    congrArg (fun f => f.mapOcc y) (hV n)
-  refine ⟨⟨V, iV, hiV⟩, Set.Subset.antisymm ?_ ?_, ?_⟩
-  · rintro _ ⟨u, rfl⟩
-    obtain ⟨n, y, rfl⟩ := hpt u
-    exact Set.mem_iUnion.mpr ⟨n.down, ⟨y, (hinto n y).symm⟩⟩
-  · intro x hx
-    obtain ⟨n, ⟨a, ha⟩⟩ := Set.mem_iUnion.mp hx
-    exact ⟨(inc (ULift.up n)).mapOcc a, (hinto (ULift.up n) a).trans ha⟩
-  · intro ρ hρ Z toZ htoZ hcompat hνρ
-    obtain ⟨f, hf, hfc⟩ := hfactor hρ Z (fun n => toZ n.down) (fun n => htoZ n.down)
-      (fun i j hij => by
-        apply infra_85_arrow_ext
-        intro o
-        exact (hcompat i.down j.down hij o ((g i j hij).mapOcc o)
-          (congrArg (fun f => f.mapOcc o) (hcomp i j hij)).symm).symm) hνρ
-    refine ⟨f, hf, ?_⟩
-    intro n y u hu'
-    have hu'' : u = (inc (ULift.up n)).mapOcc y := by
-      apply iV.mapOcc_injective
-      exact hu'.trans (hinto (ULift.up n) y).symm
-    rw [hu'']
-    exact congrArg (fun f => f.mapOcc y) (hfc (ULift.up n))
+  obtain ⟨V, hV, hfac⟩ := infra_85_image_union hu hνlam (I := ULift.{u} ℕ)
+    (by simpa [mk_uLift, mk_nat, lift_aleph0] using W.eligible_infinite ν hν)
+    (fun n => A n.down) (fun _ _ h => hA h)
+  refine ⟨V, hV.trans ?_, ?_⟩
+  · ext x
+    simp only [Set.mem_iUnion]
+    exact ⟨fun ⟨n, hn⟩ => ⟨n.down, hn⟩, fun ⟨n, hn⟩ => ⟨ULift.up n, hn⟩⟩
+  · intro ρ hρ Z toZ hZ hc hle
+    obtain ⟨f, hf, hh⟩ := hfac hρ Z (fun n => toZ n.down) (fun n => hZ n.down)
+      (fun i j => hc i.down j.down) hle
+    exact ⟨f, hf, fun n => hh (ULift.up n)⟩
 
 namespace MarkedChain85.RawUnion
 

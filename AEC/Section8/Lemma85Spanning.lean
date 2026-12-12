@@ -1,13 +1,14 @@
 module
 
-public import AEC.Section8.Lemma85Countable
+public import AEC.Section8.Lemma85Recursion
+public import AEC.Section7.infra_79s_descent
 
 /-!
 # Whole-base transfer for tuples spanning the chain
 
 A tuple not contained in one stage is transferred by `infra_85_countable_transfer`
-when the chain has a cofinal `ω`-sequence of stages. The remaining case is a
-chain with no such sequence.
+when the chain has a cofinal `ω`-sequence of stages. Otherwise induction on
+cofinality supplies marked unions at the proper limits of a cofinal subchain.
 -/
 
 @[expose] public section
@@ -23,31 +24,60 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 namespace MarkedChain85.RawUnion
 
-/-- Transfer for a tuple not contained in any stage, when the chain has no
-cofinal `ω`-sequence of stages. The small-pair chain then has proper limit stages.
+/-- At a proper limit, the large marked pair supplies the isolation hypothesis
+needed by Theorem 7.9 to make the union of the small pairs all-dominated. -/
+theorem infra_85_limit_descent [CategoricalUnbounded K]
+    (hW : IsWorkingPackage W) (T5 : Set Cardinal.{u})
+    (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ R, EligibleSubclass T5 R ∧
+      ∀ {ν : Cardinal.{u}} {hν : ν ∈ W.eligible}
+        (hνR : ν ∈ R) {M : MarkedPair K S W P} (hMR : M.μ ∈ R)
+        (hνM : ν ≤ M.μ)
+        (A U : W.Object ν hν)
+        (toA : SystemArrow K S (W.asSystem hν A) (W.asSystem M.hμ M.X))
+        (toU : SystemArrow K S (W.asSystem hν U) (W.asSystem M.hμ M.Y))
+        (incl' : SystemArrow K S (W.asSystem hν A) (W.asSystem hν U))
+        (htoA : W.permitted (X := A) (Y := M.X) toA)
+        (htoU : W.permitted (X := U) (Y := M.Y) toU)
+        (hincl' : W.permitted (X := A) (Y := U) incl')
+        (hsq : ∀ v, (M.incl.onVertex v).comp (toA.onVertex v) =
+          (toU.onVertex v).comp (incl'.onVertex v))
+        {ιs : Type u} (r : ιs → SystemArrow K S
+          (W.asSystem M.hμ M.Y) (W.asSystem M.hμ M.X))
+        (hrcard : #ιs = ν)
+        (hr : ∀ i, W.permitted (X := M.Y) (Y := M.X) (r i))
+        (halmost : ∀ a : Occurrence K S (W.asSystem M.hμ M.X),
+          Finite {i : ιs //
+            (r i).onVertex a.1 ((M.incl.onVertex a.1) a.2) ≠ a.2})
+        (himages : ∀ v i (x : ((W.asSystem hν U).obj v).carrier),
+          ∃ y, toA.onVertex v y = (r i).onVertex v (toU.onVertex v x))
+        (b' : M.bIdx → Occurrence K S (W.asSystem hν U))
+        (hb' : #M.bIdx < ν)
+        (hb : ∀ k, M.b k = ⟨(b' k).1, toU.onVertex (b' k).1 (b' k).2⟩),
+        AllDominated incl' hincl' M.bIdx b' := by
+  obtain ⟨R, hR, descend⟩ := infra_79s_descent W hW T5 hT5
+  refine ⟨R, hR, ?_⟩
+  intro ν hν hνR M hMR hνM A U toA toU incl' htoA htoU hincl' hsq
+    ιs r hrcard hr halmost himages b' hb' hb
+  apply descend ν M.μ hνR hMR hν M.hμ hνM M.X M.Y A U toA toU M.incl incl'
+    htoA htoU M.incl_arrow hincl' hsq r hrcard hr halmost himages
+    b' M.b hb' hb
+  intro J c hJ
+  exact M.dominated J c (hJ.trans_le hνM)
 
-The construction of `infra_85_countable_transfer` stops at such a limit:
-`infra_85_types_of_retractions` gives the type over the union base only for
-tuples of the small union top shorter than its level, while
-`infra_85_stage_extend` needs the type of its whole enumeration to extend the map
-past the limit. A retraction-closed pair at a higher level containing the small
-union would give that type, but its arrow into the comparison object must extend
-the old map, which is the same extension problem one level up. The paper passes
-the limit with only short tuples matched: Lemma 8.4 reduces the joint tests with
-the old small top to bounded ones and compact placement realizes them together.
-Compact placement needs coherence and simultaneous local realization of the
-requests, and neither is available from the existing lemmas.
+private def TransferAtCof (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    (μ δ : Cardinal.{u}) : Prop :=
+  ∀ (I : Type u) [LinearOrder I] [Nonempty I], Order.cof I = δ →
+    ∀ (C : MarkedChain85 W P μ I) (U : C.RawUnion) (B : W.Object μ C.eligible)
+      (j : General.ObjectArrow U.X B) (hj : W.permitted U.X B j)
+      (b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)),
+      SameGaloisType (asTuple U.incl U.incl_arrow U.mark) (asTuple j hj b)
+        (Equiv.refl _) (Equiv.refl _) → AllDominated j hj _ b → U.TransfersTo B j hj b
 
-Theorem 7.9 applied to `(mark, d)` isolates relative to the whole tuple, not
-relative to the mark. Independent stage maps do not suffice. At proper limits
-schedule (10)-(11) before taking underlying unions, without assuming marked
-chain closure at the smaller level.
-
-Not attempted: `infra_85_countable_transfer` applies to every countable subchain,
-so its raw union should be a marked pair mapping into this union. That would let
-the stages be taken closed under countable unions before the small pairs are
-chosen. It does not by itself give the type of a whole small enumeration at a
-limit. -/
+/-- Choose the eligible levels before inducting on cofinality. The induction
+hypothesis marks the actual raw union of each nonempty proper prefix. The
+small comparison chain keeps a permitted arrow at level `ν`; the final
+retractions compare only the mark and the requested tuple, of total size `< ν`. -/
 theorem infra_85_uncountable_transfer [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
@@ -67,7 +97,90 @@ theorem infra_85_uncountable_transfer [CategoricalUnbounded K]
         (¬ ∃ s : ℕ → I, Monotone s ∧ ∀ x, ∃ n, x ≤ s n) →
         ∀ (α : Type u) (d : α → Occurrence K S (W.asSystem C.eligible U.Y)),
           #α < μ → ¬ U.InOneStage d → U.TransfersTupleTo B j hj b d := by
-  sorry
+  classical
+  obtain ⟨Cl⟩ := general_levelClosure W hW T5 hT5
+  obtain ⟨Rs, hs, stage⟩ := infra_85_requested_stage hW harr hfix hiso hTA hord hElig T5 hT5
+  obtain ⟨Rl, hl, descend⟩ := infra_85_mark_limit_square hW hTA T5 hT5
+  obtain ⟨Rt, ht, types⟩ := infra_85_types_of_retractions hW T5 hT5 Cl
+  obtain ⟨Rr, he, hsub, ret⟩ := infra_72s_ret_subclass W hW T5 hT5
+  have hr : EligibleSubclass T5 Rr := ⟨hsub, he.2⟩
+  have hcl : EligibleSubclass T5 (testingClosed Cl Order.succ) := by
+    refine ⟨fun _ h => h.1.1, fun κ => ?_, testingClosed_countablySupClosed Cl hT5.2.2 _⟩
+    obtain ⟨μ, hκ, h, h0, hg⟩ :=
+      general_closedTail_under Cl.P T5 hT5.2.1 hT5.2.2 Order.succ κ
+    exact ⟨μ, hκ, h, h0, hg⟩
+  let R := ((Rs ∩ Rl) ∩ Rt) ∩ testingClosed Cl Order.succ
+  have hR : EligibleSubclass T5 R := ((hs.inter hl).inter ht).inter hcl
+  obtain ⟨Rm, hm, mark⟩ := infra_85_union_mark_subclass hW hTA T5 hT5
+  obtain ⟨Rc, hc, compare⟩ := infra_85_comparison_object (P := P) hW T5 hT5 Cl
+  obtain ⟨Ro, ho, one⟩ := infra_85_stage_transfer hW hTA T5 hT5
+  refine ⟨_, ((hR.lim.inter hr).inter (hm.inter hc)).inter ho, ?_⟩
+  rintro μ ⟨⟨⟨⟨hμR, hlim⟩, hμr⟩, hμm, hμc⟩, hμo⟩
+  obtain ⟨⟨⟨hμs, hμl⟩, hμt⟩, -⟩ := hμR
+  have small {κ : Cardinal.{u}} (hκ : κ < μ) : ∃ ν ∈ R, κ < ν ∧ ν < μ := by
+    have hn : (R ∩ Set.Iio μ).Nonempty := by
+      by_contra h
+      rw [Set.not_nonempty_iff_eq_empty] at h
+      have h0 : sSup (∅ : Set Cardinal.{u}) = μ := h ▸ hlim.1
+      rw [csSup_empty] at h0
+      exact hlim.2.ne (bot_eq_zero'.symm.trans h0)
+    obtain ⟨ν, ⟨hν, hle⟩, hlt⟩ := exists_lt_of_lt_csSup hn (hlim.1.symm ▸ hκ)
+    exact ⟨ν, hν, hlt, hle⟩
+  have allCof (δ : Cardinal.{u}) : TransferAtCof W P μ δ := by
+    induction δ using WellFoundedLT.induction with
+    | ind δ ih =>
+      intro I _ _ hδ C U B j hj b hb hd α d hα
+      have hmU := mark μ hμm I C U
+      by_cases hspan : U.InOneStage d
+      · exact one μ hμo I C U B j hj b hmU hb hd α d hα hspan
+      obtain ⟨ν, hνR, hαν, hνμ⟩ := small hα
+      have hν := hT5.1 (hR.1 hνR)
+      obtain ⟨⟨⟨hνs, hνl⟩, hνt⟩, hνcl⟩ := hνR
+      obtain ⟨J, _, _, _, s, hs, hcof, hcard, hprefix⟩ := regular_cofinal_subchain I
+      have hJ : #J ≤ ν := hcard.le.trans ((U.cof_le_of_spans d hspan).trans hαν.le)
+      haveI : NoMaxOrder J := ⟨fun k => by
+        by_contra! hk
+        apply hspan
+        have avail a : d a ∈ Set.range (U.legY (s k)).mapOcc := by
+          obtain ⟨i, y, hy⟩ := U.coversY (d a).1 (d a).2
+          obtain ⟨_, ⟨l, rfl⟩, hi⟩ := hcof i
+          exact U.range_legY_mono (hi.trans (hs.monotone (hk l)))
+            ⟨⟨_, y⟩, congrArg (Sigma.mk (d a).1) hy⟩
+        exact ⟨s k, fun a => (avail a).choose, fun a => (avail a).choose_spec⟩⟩
+      have makePrefix (k : J) : ∃ D : U.MarkedPrefix, Nonempty (Set.Iio k) →
+          Set.range D.x.mapOcc = ⋃ i : Set.Iio k, Set.range (U.legX (s i.val)).mapOcc ∧
+          Set.range D.y.mapOcc = ⋃ i : Set.Iio k, Set.range (U.legY (s i.val)).mapOcc := by
+        by_cases hn : Nonempty (Set.Iio k)
+        · letI := hn
+          let s' (i : Set.Iio k) := s i.val
+          have hs' : Monotone s' := fun _ _ h => hs.monotone h
+          have hlt := (hprefix k).trans_eq hδ
+          have hsize := (hprefix k).le.trans ((U.cof_le_of_spans d hspan).trans hα.le)
+          let C' := C.subchain s' hs' hsize
+          obtain ⟨V⟩ := C'.rawUnion_nonempty hW.1
+          obtain ⟨e, he⟩ := mark μ hμm _ C' V
+          obtain ⟨B', j', hj', b', hd', hb'⟩ := compare μ hμc _ C' V
+          have ht' := ih _ ((Order.cof_le_cardinalMk (Set.Iio k)).trans_lt hlt) _ rfl C' V B' j' hj' b' hb' hd'
+          have hdom := V.dominated_of_transfer hW (ret μ hμr).1 hd' ht'
+          obtain ⟨x, y, hx, hy, sq, -, -, rx, ry, mk⟩ := U.subchain_legs s' hs' hsize V
+          exact ⟨⟨V.toMarked e he hdom, rfl, x, y, hx, hy, sq, C.markEquiv (s' C'.origin), mk⟩,
+            fun _ => ⟨rx, ry⟩⟩
+        · exact ⟨U.stagePrefix (s k), fun h => (hn h).elim⟩
+      choose D hD using makePrefix
+      have rt (k : J) := exists_retractions85 (D k).level hνμ.le (ret μ hμr).2
+        ((D k).x.comp U.incl) (W.comp _ _ (D k).hx U.incl_arrow)
+      let r k := (rt k).some
+      obtain ⟨rT⟩ := exists_retractions85 rfl hνμ.le (ret μ hμr).2 U.incl U.incl_arrow
+      obtain ⟨rB⟩ := exists_retractions85 rfl hνμ.le (ret μ hμr).2 j hj
+      obtain ⟨p, coh, mk, entries, req⟩ := infra_85_comparison_chain hW hνμ.le hJ s hs.monotone
+        D (fun k hn => (hD k hn).1) (fun k hn => (hD k hn).2) r rT rB d hαν.le
+        (stage hν U B j hj b hνs hμs hνμ hmU hb hd)
+        (fun k q hmk hA hV => descend U q (D k) hνl hμl hνμ.le hmk hA hV (r k).r
+          (mk_out ν) (r k).hr (r k).fixes)
+      exact infra_85_final_square hW hνμ.le hJ s hs.monotone hcof hj rT rB d hαν p coh mk entries req
+        (types hνt hμt hνμ.le hνcl U.incl j U.incl_arrow hj)
+  intro I _ _ C U B j hj b _ hb hd _ α d hα _
+  exact allCof (Order.cof I) I rfl C U B j hj b hb hd α d hα
 
 /-- Transfer for a tuple not contained in any stage: split on whether the chain
 has a cofinal `ω`-sequence of stages. -/

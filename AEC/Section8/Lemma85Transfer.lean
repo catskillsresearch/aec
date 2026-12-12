@@ -6,6 +6,7 @@ public import AEC.Section7.GeneralTheorem79Scheme
 public import AEC.Section6.infra_610s_unique
 public import AEC.Section6.infra_613s_local
 public import AEC.Section7.infra_72s_mixed_isolated
+public import AEC.Section7.infra_72s_ret_subclass
 public import AEC.Section8.TiedAlongGeneral
 
 /-!
@@ -420,6 +421,27 @@ def InOneStage {α : Type u} (d : α → Occurrence K S (W.asSystem C.eligible U
   ∃ i, ∃ dᵢ : α → Occurrence K S (W.asSystem (C.pair i).hμ (C.pair i).Y),
     ∀ a, (U.legY i).mapOcc (dᵢ a) = d a
 
+/-- Isolation for one transferred tuple needs only its own realization, not a
+transfer hypothesis for every bounded tuple in the raw union. -/
+theorem isolated_of_transferred_tuple (hW : IsWorkingPackage W)
+    (hap : General.AmalgamationAt W C.eligible) {B : W.Object μ C.eligible}
+    {j : SystemArrow K S (W.asSystem C.eligible U.X) (W.asSystem C.eligible B)}
+    {hj : W.permitted U.X B j}
+    {b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)}
+    (hd : AllDominated j hj _ b) {α : Type u}
+    {d : α → Occurrence K S (W.asSystem C.eligible U.Y)} (hα : #α < μ)
+    (ht : U.TransfersTupleTo B j hj b d) :
+    IsRelativelyIsolated (asTuple U.incl U.incl_arrow (seqJoint U.mark d)) (Equiv.refl _) := by
+  have : Finite (C.pair C.origin).bIdx := Finite.of_equiv _
+    ((C.pair C.origin).realEq.trans (P.arity _ _)).symm
+  obtain ⟨d', he⟩ := ht
+  exact isolated_of_same_type hW hap
+    (q := asTuple U.incl U.incl_arrow (seqJoint U.mark d)) (r := asTuple j hj (seqJoint b d'))
+    (Equiv.refl _) (Equiv.refl _) rfl rfl
+    (WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite _ C.eligible)
+      ((lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ C.eligible)) hα)
+    he (hd α d' hα)
+
 theorem dominated_of_transfer (hW : IsWorkingPackage W)
     (hap : General.AmalgamationAt W C.eligible)
     {B : W.Object μ C.eligible}
@@ -427,18 +449,8 @@ theorem dominated_of_transfer (hW : IsWorkingPackage W)
     {hj : W.permitted (X := U.X) (Y := B) j}
     {b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)}
     (hd : AllDominated j hj _ b) (ht : U.TransfersTo B j hj b) :
-    AllDominated U.incl U.incl_arrow _ U.mark := by
-  have : Finite (C.pair C.origin).bIdx := Finite.of_equiv _
-    ((C.pair C.origin).realEq.trans (P.arity _ _)).symm
-  have hb : #(C.pair C.origin).bIdx < μ :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite μ C.eligible)
-  intro α d hα
-  obtain ⟨d', hh⟩ := ht α d hα
-  exact isolated_of_same_type hW hap
-    (q := asTuple U.incl U.incl_arrow (seqJoint U.mark d))
-    (r := asTuple j hj (seqJoint b d')) (β := (C.pair C.origin).bIdx) (γ := α)
-    (Equiv.refl _) (Equiv.refl _) rfl rfl
-    (WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite μ C.eligible) hb hα) hh (hd α d' hα)
+    AllDominated U.incl U.incl_arrow _ U.mark :=
+  fun α d hα => U.isolated_of_transferred_tuple hW hap hd hα (ht α d hα)
 
 theorem realizes_of_transfer (hW : IsWorkingPackage W)
     (hap : General.AmalgamationAt W C.eligible)
@@ -474,19 +486,18 @@ theorem hasUnion_of_transfer (hW : IsWorkingPackage W)
 
 end MarkedChain85.RawUnion
 
-/-- The common finite mark of every raw union realizes the prescription on a
-tail. This does not use domination of the union. -/
-theorem infra_85_union_mark [CategoricalUnbounded K]
+/-- Finite mark continuity on a subclass chosen before induction on the chain. -/
+theorem infra_85_union_mark_subclass [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ R, ∃ _hR : Tail W.eligible R, R ⊆ T5 ∧
+    ∃ R, EligibleSubclass T5 R ∧
       ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
         (C : MarkedChain85 W P μ I) (U : C.RawUnion),
         ∃ e, SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
           (P.assign C.eligible U.X) e (Equiv.refl _) := by
   obtain ⟨T1, h1, hm⟩ := infra_85_mark_on_chain hW hTA T5 hT5
-  obtain ⟨R, hR, hsub, hap⟩ := retAmalgamationTail W hW T1 (h1.trans hT5)
-  refine ⟨R, hR, fun μ hμ => h1.1 (hsub hμ), ?_⟩
+  obtain ⟨R, hR, hsub, hap⟩ := infra_72s_ret_subclass W hW T1 (h1.trans hT5)
+  refine ⟨R, ⟨hsub.trans h1.1, hR.2⟩, ?_⟩
   intro μ hμ I _ _ C U
   have : Finite (C.pair C.origin).bIdx := Finite.of_equiv _
     ((C.pair C.origin).realEq.trans (P.arity _ _)).symm
@@ -505,6 +516,19 @@ theorem infra_85_union_mark [CategoricalUnbounded K]
   generalize (C.pair i).μ = ν at hi hlev ⊢
   subst ν
   exact (hap μ hμ).1
+
+/-- The common finite mark of every raw union realizes the prescription on a
+tail. This does not use domination of the union. -/
+theorem infra_85_union_mark [CategoricalUnbounded K]
+    (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ R, ∃ _hR : Tail W.eligible R, R ⊆ T5 ∧
+      ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
+        (C : MarkedChain85 W P μ I) (U : C.RawUnion),
+        ∃ e, SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
+          (P.assign C.eligible U.X) e (Equiv.refl _) := by
+  obtain ⟨R, hR, mark⟩ := infra_85_union_mark_subclass hW hTA T5 hT5
+  exact ⟨R, ⟨hR.1.trans hT5.1, hR.2.1⟩, hR.1, mark⟩
 
 /-- Theorem 7.9 supplies the all-dominated comparison object with the same finite
 mark type as the raw union. It does not yet identify tuples extending the mark. -/
