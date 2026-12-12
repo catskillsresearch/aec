@@ -29,8 +29,9 @@ open FirstOrder Cardinal
 theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
-    (P : SchemeProjection C D) (hP : P.Comparison) :
-    ∃ T, ∃ hT : Tail C.eligible T,
+    (P : SchemeProjection C D) (hP : P.Comparison)
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), #q.idx < μ →
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
@@ -44,49 +45,51 @@ theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbound
         (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
         (hf : C.permitted (X := X) (Y := Y) f)
         (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
-        (e : p.idx ≃ q.idx), #q.idx < min μ ν →
-        (IsFreeLift p.toFull q.toFull f hf e ↔
-          IsFreeLift p.toProj q.toProj (P.arr X Y f hf) (P.arr_permitted X Y f hf) e)) ∧
-      -- (4) witnessed free products project (`fid_91_free_products`)
+        (e : p.idx ≃ q.idx), #q.idx < μ →
+        (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
+          SameGaloisType p.toProj
+            (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
+            e (Equiv.refl _))) ∧
+      (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
+        ∀ (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
+          (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
+          (hf : C.permitted (X := X) (Y := Y) f)
+          (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
+          (e : p.idx ≃ q.idx), p.ν = μ → q.ν = ν → #p.idx < μ →
+          (General.IsTiedFreeMixed f p.toFull q.toFull e ↔
+            General.IsTiedFreeMixed (P.arr X Y f hf) p.toProj q.toProj e)) ∧
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (p q joint : P.RetainedOver (Tail.mem hT hμ) X)
-        (e : p.idx ⊕ q.idx ≃ joint.idx), #p.idx < μ → #q.idx < μ →
-        (IsProduct p.toFull q.toFull joint.toFull e ↔
-          IsProduct p.toProj q.toProj joint.toProj e)) := by
+        (e : p.idx ⊕ q.idx ≃ joint.idx), p.ν = μ → q.ν = μ → joint.ν = μ →
+        #p.idx < μ → #q.idx < μ →
+        (General.IsProductTied p.toFull q.toFull joint.toFull e ↔
+          General.IsProductTied p.toProj q.toProj joint.toProj e)) := by
   have := infra_9_1_setup
   have := infra_9_1_main_construction
   have := infra_9_1_key_estimate
   have := infra_9_1_coherence
   have := infra_9_1_closure
-  exact infra_9_1_remaining C D hC hD P hP
+  exact infra_9_1_remaining C D hC hD P hP T5 hT5
 /-- **Proposition 9.1** (Type correspondence under projection). Let `P : C → D` forget some
 components, both schemes working packages, `P` taking objects and arrows (including mixed) to
 objects and arrows, and the diagram comparison holding on bounded retained tuples. At
 sufficiently closed levels, restriction induces a bijection `tp_C(v/X) ↦ tp_D(v/PX)` on types of
 bounded tuples in retained sorts, commuting with restriction, isomorphisms, and free lifting
 along arrows (including mixed), and taking witnessed free products to their projected witnessed
-free products.
-
-**Statement (restated, honest form, open):** the projection is explicit
-(`AEC/Section9/Projection.lean`, `SchemeProjection`, `Comparison`). On a tail `T`:
-(1) injectivity + well-definedness: two bounded retained tuples over `X` have the same `C`-type
-iff their projections have the same `D`-type over `P X`; (2) surjectivity: every bounded `D`-type
-over `P X` is the projection of a retained `C`-type over `X`; (3) free lifts correspond along
-permitted arrows between levels of `T` with arities below the smaller level (includes
-isomorphisms and restriction along arrows); (4) witnessed free products (`IsProduct`)
-correspond under projection (`fid_91_free_products`). The former statement had no projection
-(it only restated `diagram_preserved`) and was degenerate.
-
-The forward half of (1) holds at every level (`infra_9_1_forward`). Fidelity gap
-(`fid_91_tied_free_lifts`): the untied `IsFreeLift` is equivalent to its restriction clause
-(`Audit.isFreeLift_iff_sameGaloisType_restrict`), so (3) only says that restrictions correspond and
-(4) only that "`joint` has marginals `p` and `q`" corresponds. The paper's notions are the tied
-`General.IsTiedFreeMixed` and `General.IsProductTied`. -/
+free products. More precisely, for a Convention 5.3 subclass `T5`, the conclusions hold on a
+refined tail `T` with `EligibleSubclass T5 T`: (1)-(2) give the type correspondence
+(well-definedness, injectivity, and surjectivity); (3) states that it commutes with restriction;
+(4) states mixed tied free lifts correspond when the base level is at most the target level and
+the tuple arity is below the base level; (5) states tied witnessed binary products correspond.
+The former untied `IsFreeLift` / `IsProduct` clauses were degenerate
+(`fid_91_tied_free_lifts`); the faithful formulations are `General.IsTiedFreeMixed` and
+`General.IsProductTied`. -/
 theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
-    (P : SchemeProjection C D) (hP : P.Comparison) :
-    ∃ T, ∃ hT : Tail C.eligible T,
+    (P : SchemeProjection C D) (hP : P.Comparison)
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), #q.idx < μ →
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
@@ -100,16 +103,27 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
         (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
         (hf : C.permitted (X := X) (Y := Y) f)
         (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
-        (e : p.idx ≃ q.idx), #q.idx < min μ ν →
-        (IsFreeLift p.toFull q.toFull f hf e ↔
-          IsFreeLift p.toProj q.toProj (P.arr X Y f hf) (P.arr_permitted X Y f hf) e)) ∧
+        (e : p.idx ≃ q.idx), #q.idx < μ →
+        (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
+          SameGaloisType p.toProj
+            (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
+            e (Equiv.refl _))) ∧
+      (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
+        ∀ (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
+          (f : SystemArrow K S (C.asSystem _ X) (C.asSystem _ Y))
+          (hf : C.permitted (X := X) (Y := Y) f)
+          (p : P.RetainedOver (Tail.mem hT hμ) X) (q : P.RetainedOver (Tail.mem hT hν) Y)
+          (e : p.idx ≃ q.idx), p.ν = μ → q.ν = ν → #p.idx < μ →
+          (General.IsTiedFreeMixed f p.toFull q.toFull e ↔
+            General.IsTiedFreeMixed (P.arr X Y f hf) p.toProj q.toProj e)) ∧
       -- (4) witnessed free products project (`fid_91_free_products`)
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (p q joint : P.RetainedOver (Tail.mem hT hμ) X)
-        (e : p.idx ⊕ q.idx ≃ joint.idx), #p.idx < μ → #q.idx < μ →
-        (IsProduct p.toFull q.toFull joint.toFull e ↔
-          IsProduct p.toProj q.toProj joint.toProj e)) :=
-  infra_9_1_assemble C D hC hD P hP
+        (e : p.idx ⊕ q.idx ≃ joint.idx), p.ν = μ → q.ν = μ → joint.ν = μ →
+        #p.idx < μ → #q.idx < μ →
+        (General.IsProductTied p.toFull q.toFull joint.toFull e ↔
+          General.IsProductTied p.toProj q.toProj joint.toProj e)) :=
+  infra_9_1_assemble C D hC hD P hP T5 hT5
 theorem infra_9_2_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)

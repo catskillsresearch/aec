@@ -62,16 +62,6 @@ theorem vmap_injective (hP : P.Comparison) {μ : Cardinal.{u}} {hμ : μ ∈ C.e
       ((hP X X xs ys hone hone).mp hCeq)
   exact (congrArg Sigma.fst (hf PUnit.unit)).symm
 
-/-- The projected arrow, read through the vertex isomorphisms. -/
-theorem arr_apply {μ ν : Cardinal.{u}} {hμ : μ ∈ C.eligible} {hν : ν ∈ C.eligible}
-    (X : C.Object μ hμ) (Y : C.Object ν hν)
-    (f : SystemArrow K S (C.asSystem hμ X) (C.asSystem hν Y))
-    (hf : C.permitted (X := X) (Y := Y) f) (v : S'.Vertex)
-    (y : ((D.asSystem (P.levels hμ) (P.obj X)).obj v).carrier) :
-    (P.arr X Y f hf).onVertex v y = P.iso Y v (f.onVertex (P.vmap v) ((P.iso X v).symm y)) := by
-  conv_lhs => rw [← (P.iso X v).apply_symm_apply y]
-  exact P.arr_comm X Y f hf v _
-
 /-- Two retained occurrences identified in a common `C`-object stay identified after projection. -/
 theorem proj_occ_eq (hinj : Function.Injective P.vmap) {ρ μ₁ μ₂ : Cardinal.{u}}
     {hρ : ρ ∈ C.eligible} {h₁ : μ₁ ∈ C.eligible} {h₂ : μ₂ ∈ C.eligible}

@@ -60,9 +60,9 @@ theorem isFreeFrom_of_approximationSequence
 
 /-- **`IsFreeLift` is only its restriction clause**, in any working scheme and across levels. An
 approximation sequence with empty index and `τ = 0` meets the majority clause, which then only
-quantifies over the empty query. So a Lean statement that `IsFreeLift` corresponds under some map
-(e.g. clause (3) of `proposition_9_1`) asserts only that restrictions correspond; the honest
-free-lift notion is the tied `General.IsTiedFreeMixed`. -/
+quantifies over the empty query. Thus the former untied free-lift clause in Proposition 9.1 asserted
+only that restrictions correspond; Proposition 9.1 now states restriction commutation separately
+and uses the tied `General.IsTiedFreeMixed` for free lifts. -/
 theorem isFreeLift_iff_sameGaloisType_restrict {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
     {A : W.Object μ hμ} {B : W.Object ν hν}
