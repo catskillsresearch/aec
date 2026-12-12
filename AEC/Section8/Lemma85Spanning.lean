@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section8.Lemma85Recursion
-public import AEC.Section7.infra_79s_descent
 
 /-!
 # Whole-base transfer for tuples spanning the chain
@@ -23,47 +22,6 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   {W : WorkingScheme K S} {P : StationaryPrescription K S W}
 
 namespace MarkedChain85.RawUnion
-
-/-- At a proper limit, the large marked pair supplies the isolation hypothesis
-needed by Theorem 7.9 to make the union of the small pairs all-dominated. -/
-theorem infra_85_limit_descent [CategoricalUnbounded K]
-    (hW : IsWorkingPackage W) (T5 : Set Cardinal.{u})
-    (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ R, EligibleSubclass T5 R ∧
-      ∀ {ν : Cardinal.{u}} {hν : ν ∈ W.eligible}
-        (hνR : ν ∈ R) {M : MarkedPair K S W P} (hMR : M.μ ∈ R)
-        (hνM : ν ≤ M.μ)
-        (A U : W.Object ν hν)
-        (toA : SystemArrow K S (W.asSystem hν A) (W.asSystem M.hμ M.X))
-        (toU : SystemArrow K S (W.asSystem hν U) (W.asSystem M.hμ M.Y))
-        (incl' : SystemArrow K S (W.asSystem hν A) (W.asSystem hν U))
-        (htoA : W.permitted (X := A) (Y := M.X) toA)
-        (htoU : W.permitted (X := U) (Y := M.Y) toU)
-        (hincl' : W.permitted (X := A) (Y := U) incl')
-        (hsq : ∀ v, (M.incl.onVertex v).comp (toA.onVertex v) =
-          (toU.onVertex v).comp (incl'.onVertex v))
-        {ιs : Type u} (r : ιs → SystemArrow K S
-          (W.asSystem M.hμ M.Y) (W.asSystem M.hμ M.X))
-        (hrcard : #ιs = ν)
-        (hr : ∀ i, W.permitted (X := M.Y) (Y := M.X) (r i))
-        (halmost : ∀ a : Occurrence K S (W.asSystem M.hμ M.X),
-          Finite {i : ιs //
-            (r i).onVertex a.1 ((M.incl.onVertex a.1) a.2) ≠ a.2})
-        (himages : ∀ v i (x : ((W.asSystem hν U).obj v).carrier),
-          ∃ y, toA.onVertex v y = (r i).onVertex v (toU.onVertex v x))
-        (b' : M.bIdx → Occurrence K S (W.asSystem hν U))
-        (hb' : #M.bIdx < ν)
-        (hb : ∀ k, M.b k = ⟨(b' k).1, toU.onVertex (b' k).1 (b' k).2⟩),
-        AllDominated incl' hincl' M.bIdx b' := by
-  obtain ⟨R, hR, descend⟩ := infra_79s_descent W hW T5 hT5
-  refine ⟨R, hR, ?_⟩
-  intro ν hν hνR M hMR hνM A U toA toU incl' htoA htoU hincl' hsq
-    ιs r hrcard hr halmost himages b' hb' hb
-  apply descend ν M.μ hνR hMR hν M.hμ hνM M.X M.Y A U toA toU M.incl incl'
-    htoA htoU M.incl_arrow hincl' hsq r hrcard hr halmost himages
-    b' M.b hb' hb
-  intro J c hJ
-  exact M.dominated J c (hJ.trans_le hνM)
 
 private def TransferAtCof (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (μ δ : Cardinal.{u}) : Prop :=

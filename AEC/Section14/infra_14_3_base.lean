@@ -100,9 +100,9 @@ theorem infra_14_3_base (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   have hTf : ∀ i, EligibleSubclass Set.univ (Tf i) := by
     intro i
     by_cases h : Admissible i.1 (↑i.2 : Set (Finset (Fin i.1)))
-    · simp only [Tf, dif_pos h]
+    · simp only [Tf, dite_eq_left h]
       exact (Classical.choose_spec (allk i.1 h)).1
-    · simp only [Tf, dif_neg h]
+    · simp only [Tf, dite_eq_right h]
       exact ⟨subset_rfl, fun κ => ⟨κ, le_rfl, trivial⟩, ⟨fun _ _ _ => trivial⟩⟩
   obtain ⟨e, he⟩ := exists_surjective_nat ι
   obtain ⟨γ, hγκ, hγT⟩ := exists_mem_iInter_eligible (fun m => Tf (e m))
@@ -120,7 +120,7 @@ theorem infra_14_3_base (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   have hAd : Admissible n (↑F) := by simpa [hFL] using hL
   have hθ : γ ∈ Classical.choose (allk n hL) := by
     have h1 : γ ∈ Tf ⟨n, F⟩ := hγmem _
-    simp only [Tf, dif_pos hAd] at h1
+    simp only [Tf, dite_eq_left hAd] at h1
     have : Classical.choose (allk n hL) = Classical.choose (allk n hAd) := by
       subst hFL
       rfl

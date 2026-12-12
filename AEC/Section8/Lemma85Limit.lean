@@ -4,7 +4,7 @@ public import AEC.Section8.Lemma85SmallPair
 public import AEC.Section8.Lemma85Subchain
 public import AEC.Section8.Lemma85SuccessorArrow
 
-/-! # Unions and retraction requests at limits of the small comparison pairs -/
+/-! # Unions and marked descent at limits of the small comparison pairs -/
 
 @[expose] public section
 
@@ -209,34 +209,5 @@ theorem infra_85_mark_limit_square [CategoricalUnbounded K]
   exact congrArg p.f.mapOcc (p.V.into.mapOcc_injective h)
 
 end RawUnion
-
-/-- At `k` include requests from earlier choices that are already available.
-There is no need to select a least stage of availability, or to guess the
-images of the as-yet unchosen comparison arrow at `k`. -/
-def due85 {J A : Type u} [LinearOrder J] (base : J → Set A)
-    (request : J → Set A) (k : J) : Set A :=
-  (⋃ i : Set.Iio k, request i.val) ∩ base k
-
-theorem due85_card {J A : Type u} [LinearOrder J] {ν : Cardinal.{u}} (hinf : ℵ₀ ≤ ν)
-    (base : J → Set A) (request : J → Set A) (hJ : #J ≤ ν)
-    (hr : ∀ i, #(request i) ≤ ν) (k : J) : #(due85 base request k) ≤ ν := by
-  apply (mk_le_mk_of_subset Set.inter_subset_left).trans
-  exact (mk_iUnion_le _).trans (mul_le_of_le hinf
-    ((mk_le_of_injective (Subtype.val_injective (p := fun i : J => i < k))).trans hJ)
-    (ciSup_le' fun i => hr i.val))
-
-/-- All requests targeted at a limit are met strictly before it. This applies
-both to a proper open prefix and to the final, cofinal chain. -/
-theorem due85_before_limit {J A : Type u} [LinearOrder J] [NoMaxOrder J]
-    {base small request : J → Set A} (hbase : Monotone base)
-    (hsmall : ∀ k, due85 base request k ⊆ small k) {i : J} {a : A}
-    (ha : a ∈ request i) (hav : a ∈ ⋃ k, base k) :
-    ∃ k, i < k ∧ a ∈ small k := by
-  obtain ⟨m, hm⟩ := Set.mem_iUnion.mp hav
-  obtain ⟨k, hk⟩ := exists_gt (max i m)
-  have hi := (le_max_left i m).trans_lt hk
-  exact ⟨k, hi, hsmall k ⟨Set.mem_iUnion.mpr ⟨⟨i, hi⟩, ha⟩,
-    hbase ((le_max_right i m).trans hk.le) hm⟩⟩
-
 end MarkedChain85
 end AEC

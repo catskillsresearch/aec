@@ -154,21 +154,15 @@ theorem lemma_8_4 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma84Conclusion W P :=
   infra_84_assemble W P hpack harr hfix hiso hTA hord hElig
-/-- English (Lemma 8.5): assemble chain closure from English-step tips. -/
+/-- Lemma 8.5: chain closure for marked pairs. -/
 theorem infra_85_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
-    Lemma85Conclusion W P := by
-  have := infra_85_fix_level_general W P hpack harr hiso
-  have := infra_85_mark_continuity_general W P hpack harr hiso
-  have := infra_85_isolation_proper_general W P hpack harr hiso
-  have := infra_85_small_pair_system_general W P hpack harr hiso
-  have := infra_85_extend_via_84_general W P hpack harr hiso
-  have := infra_85_limit_union_general W P hpack harr hiso
-  exact infra_85_remaining W P hpack harr hfix hiso hTA hord hElig
+    Lemma85Conclusion W P :=
+  infra_85_remaining W P hpack harr hfix hiso hTA hord hElig
 theorem lemma_8_5 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
