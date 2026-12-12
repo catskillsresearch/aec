@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T16:22:54Z\
-**`sorry` tokens in `AEC/`:** 26 · 13 open · 28 blocked · 1 deferred · 0 idk · 1706 done + 86 provisional · 1834 nodes.
+**Updated:** 2026-12-12T18:01:31Z\
+**`sorry` tokens in `AEC/`:** 26 · 12 open · 28 blocked · 1 deferred · 0 idk · 1707 done + 86 provisional · 1834 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -22,7 +22,6 @@ _None._
 
 | Node | Kind | Label | File | Start here | Blocked by |
 |---|---|---|---|---|---|
-| `fid_91_tied_free_lifts` | fid | Prop 9.1 (3)-(4): tied free lifts and products | `AEC/Section9/Results.lean` | Restate clauses (3)-(4) through infra_9_1_above -> infra_9_1_remaining -> infra_9_1_assemble -> proposition_9_1 with General.IsTiedFreeMixed (for p.toFull, q.toFull along f and their projections along P.arr f) and General.IsProductTied; add a Convention 5.3 EligibleSubclass hypothesis if the tied clauses need it, then rebuild. |  |
 | `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces | `AEC/Section9/Results.lean` | Restate BoundaryMap (and lemma_9_5 / infra_9_6_above) so face maps are projected-scheme arrows, at least mark-preserving; then prove joint preservation for BoundaryElt-indexed tuples by induction on n with Theorem 9.6, using the layer extraction from IteratedIncrement. |  |
 | `infra_10_6_scheme` | infra | 10.6 pointed working scheme | `AEC/Section10/infra_10_6_scheme.lean` | Define the pointed-object packaging first, then prove it is preserved by the existing scheme maps. |  |
 | `infra_10_7_st_chain` | infra | 10.7 converse: Theorem 7.13 chain in a λ₀-section | `AEC/Section10/infra_10_7_st_chain.lean` | First build the bridge from MinimalData.realizes/productCopies (unique_ext, exists_ext, tower) to IsProductTied of the single-model scheme at lam0, so that infra_10_7_prime_hull / prime_avoid (scheme level) give the model-level omitting models; then the successor and limit steps of the chain. |  |
@@ -524,19 +523,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -950,6 +936,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1688,11 +1687,11 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 |---|---|---|---|---|
 | provisional | `corollary_9_2` | goal | Cor 9.2 | `infra_9_2_assemble` |
 | done | `fid_91_free_products` | fid | fid_91_free_products |  |
-| open | `fid_91_tied_free_lifts` | fid | Prop 9.1 (3)-(4): tied free lifts and products |  |
+| done | `fid_91_tied_free_lifts` | fid | Prop 9.1: tied free lifts and products |  |
 | done | `fid_93_def91_iterated` | fid | fid_93_def91_iterated |  |
 | open | `fid_95_joint_boundary` | fid | Lemma 9.5: joint boundary diagrams across faces |  |
 | open | `infra_9_1_above` | infra | Prop 9.1 above a threshold |  |
-| provisional | `infra_9_1_assemble` | infra | proposition_9_1 assemble | `fid_91_tied_free_lifts`, `infra_9_1_remaining` |
+| provisional | `infra_9_1_assemble` | infra | proposition_9_1 assemble | `infra_9_1_remaining` |
 | done | `infra_9_1_closure` | infra | proposition_9_1: closure / packaging into the stated conclusion |  |
 | done | `infra_9_1_coherence` | infra | proposition_9_1: coherence / arrows / diagrams |  |
 | done | `infra_9_1_forward` | infra | Prop 9.1: type map well defined |  |

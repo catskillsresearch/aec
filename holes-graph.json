@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-12T16:22:54Z",
+ "updated": "2026-12-12T18:01:31Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 26,
- "doneCount": 1706,
+ "doneCount": 1707,
  "counts": {
-  "open": 13,
+  "open": 12,
   "blocked": 28,
   "deferred": 1,
   "provisional": 86,
-  "done": 1706,
+  "done": 1707,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 13,
+  "open": 12,
   "blocked": 28,
   "deferred": 1,
   "provisional": 59,
-  "done": 1533,
+  "done": 1534,
   "idk": 0
  },
  "legend": {
@@ -52,7 +52,7 @@
   "open": {
    "T1": 0,
    "T2": 0,
-   "T3": 1,
+   "T3": 0,
    "T4": 8,
    "T5": 4
   },
@@ -1117,7 +1117,7 @@
    "file": "AEC/Audit/FreeFromVacuous.lean",
    "status": "done",
    "blocker": null,
-   "detail": "Done (no sorry): Audit.isFreeFrom_of_approximationSequence. The IsFreeLift majority clause does not tie Z0/xs to the query Z or to q, so IsFreeFrom f hf q holds for every q whose restriction q.restrict f hf has one ApproximationSequence (witness q.restrict itself, constant query, typeJoint majority via infra_610_majority_eq_type). Consequences: Lean lemma_6_11 and proposition_6_13 conclusions (IsFreeFrom) are degenerate; the Prop 7.8 local-character contradiction must use tied freeness (IsTiedFree). General form: Audit.isFreeLift_iff_sameGaloisType_restrict proves IsFreeLift p q f hf e iff SameGaloisType p (q.restrict f hf) e refl for every working scheme and across levels (empty approximation sequence with tau = 0), so Prop 9.1 clauses (3)-(4) are degenerate (fid_91_tied_free_lifts).",
+   "detail": "Done (no sorry): Audit.isFreeFrom_of_approximationSequence. The IsFreeLift majority clause does not tie Z0/xs to the query Z or to q, so IsFreeFrom f hf q holds for every q whose restriction q.restrict f hf has one ApproximationSequence (witness q.restrict itself, constant query, typeJoint majority via infra_610_majority_eq_type). Consequences: Lean lemma_6_11 and proposition_6_13 conclusions (IsFreeFrom) are degenerate; the Prop 7.8 local-character contradiction must use tied freeness (IsTiedFree). General form: Audit.isFreeLift_iff_sameGaloisType_restrict proves IsFreeLift p q f hf e iff SameGaloisType p (q.restrict f hf) e refl for every working scheme and across levels (empty approximation sequence with tau = 0). The former untied clauses (3)-(4) of Prop 9.1 were degenerate and are now restated with tied predicates (fid_91_tied_free_lifts).",
    "path": "main",
    "kind": "audit",
    "paperGoal": false,
@@ -1948,7 +1948,7 @@
    "file": "AEC/Section9/Results.lean",
    "status": "done",
    "blocker": null,
-   "detail": "FIDELITY (closed): proposition_9_1 now states that witnessed free products (IsProduct) correspond under SchemeProjection, alongside the type bijection and free-lift clauses. Proof remains open.",
+   "detail": "FIDELITY (closed): proposition_9_1 states that witnessed binary products (General.IsProductTied) correspond under SchemeProjection, alongside type correspondence, restriction commutation, and tied free lifting. Proof remains open.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
@@ -1975,29 +1975,29 @@
   },
   {
    "id": "fid_91_tied_free_lifts",
-   "label": "Prop 9.1 (3)-(4): tied free lifts and products",
+   "label": "Prop 9.1: tied free lifts and products",
    "section": 9,
    "file": "AEC/Section9/Results.lean",
-   "status": "open",
+   "status": "done",
    "blocker": null,
-   "detail": "FIDELITY: clauses (3)-(4) of proposition_9_1 use the untied IsFreeLift / IsProduct. Audit.isFreeLift_iff_sameGaloisType_restrict shows IsFreeLift is just its restriction clause in every working scheme (empty approximation sequence, tau = 0), so (3) only says restrictions correspond and (4) only that having marginals p and q corresponds. The paper's free lifts and witnessed free products are the tied General.IsTiedFreeMixed and General.IsProductTied (general_theorem_6_10_scheme, general_proposition_6_12_scheme).",
+   "detail": "FIDELITY (closed): proposition_9_1 now states restriction commutation separately and uses General.IsTiedFreeMixed for mixed free lifts and General.IsProductTied for witnessed binary products. All four Section 9 statements carry the Convention 5.3 input and its refined EligibleSubclass. The proofs of the tied clauses remain open in infra_9_1_above.",
    "path": "main",
    "kind": "fid",
    "paperGoal": false,
-   "paper": "Prop 9.1 (3)-(4): tied free lifts and products",
+   "paper": "Prop 9.1: tied free lifts and products",
    "sectionTitle": "Section 9",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [],
    "blockers": [],
    "idk": false,
-   "startStep": "Restate clauses (3)-(4) through infra_9_1_above -> infra_9_1_remaining -> infra_9_1_assemble -> proposition_9_1 with General.IsTiedFreeMixed (for p.toFull, q.toFull along f and their projections along P.arr f) and General.IsProductTied; add a Convention 5.3 EligibleSubclass hypothesis if the tied clauses need it, then rebuild.",
+   "startStep": "DONE: restated all four Section 9 statements with the tied mixed free-lift and product predicates, added the Convention 5.3 input, and verified the projection/restriction glue.",
    "difficulty": {
     "score": 45,
     "tier": "T3",
     "tierName": "medium",
-    "reason": "Statement work: restate clauses (3)-(4) of infra_9_1_above / infra_9_1_remaining / infra_9_1_assemble / proposition_9_1 with General.IsTiedFreeMixed and General.IsProductTied; decide iff vs implication and whether a Convention 5.3 hypothesis (exists T5, EligibleSubclass) is needed, as in general_theorem_6_10_scheme. No Lean consumer of proposition_9_1 exists. The restated (3)-(4) proofs are much harder: D-approximation sequences do not pull back to C.",
+    "reason": "Statement restatement verified: restriction commutation is explicit, tied free lifts/products use their exact level and arity bounds, and the result carries the Convention 5.3 input. Proof work remains in infra_9_1_above; projecting C-approximation sequences requires retained-valued sequence extraction and D-side uniqueness, while D-sequences need not lift to C.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": false,
@@ -51605,7 +51605,7 @@
    "file": "AEC/Section9/infra_9_1_above.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Reverse of clause (1) (projected D-types equal implies C-types equal), surjectivity (2), and the free-lift and product clauses (3)-(4) on one common tail. The forward half of (1) is infra_9_1_forward.",
+   "detail": "Reverse of clause (1), surjectivity (2), mixed tied free lifting (3), and tied products (4) on a common refined tail. Restriction commutation is derived in infra_9_1_remaining; the forward half of (1) is infra_9_1_forward.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -51625,10 +51625,10 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 126,
+    "score": 140,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Clause (1) forward is proved (infra_9_1_forward); the hole keeps (1) reverse, (2), (3), (4). (1) reverse: Comparison only controls retained lists and SchemeProjection has no fullness field, so the paper's orbit count is needed: witnessed free sequences, a general-scheme Lemma 7.12 (general_lemma_7_12 is one-vertex only), Lemma 6.1 (general_lemma_6_1_scheme). (2): Lemma 6.4 with projected requests (general_lemma_6_4 places full C-requests only). (3)-(4) are degenerate as stated (fid_91_tied_free_lifts). Hardness incremented by 10.",
+    "reason": "Clause (1) reverse: Comparison controls only retained lists and SchemeProjection has no fullness field, so the paper's orbit-count route needs a general-scheme Lemma 7.12 and witnessed free-sequence construction. Clause (2): Lemma 6.4 needs a projected-request variant. The new tied free-lift clause adds real mathematics: project retained-valued C-approximation sequences, transfer tests/moves via Comparison, and compare with D's 6.10 lift; products then use tied uniqueness/independence and arr_comp. The restriction clause is derived from (1).",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -51668,7 +51668,6 @@
     "theorem_8_6"
    ],
    "blockers": [
-    "fid_91_tied_free_lifts",
     "infra_9_1_remaining"
    ],
    "axioms": [
@@ -51873,7 +51872,7 @@
    "file": "AEC/Section9/infra_9_1_remaining.lean",
    "status": "provisional",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Combines infra_9_1_forward (clause (1) forward) with the open hole infra_9_1_above (the rest).",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Combines infra_9_1_forward (clause (1) forward) with infra_9_1_above, derives restriction commutation from type correspondence, and returns all four faithful clauses.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -70979,7 +70978,7 @@
    "from": "fid_91_tied_free_lifts",
    "to": "infra_9_1_assemble",
    "kind": "hard",
-   "note": "Clauses (3)-(4) use untied IsFreeLift / IsProduct, which only record restrictions and marginals."
+   "note": "Statement restatement replaces degenerate untied predicates with tied mixed free lifts/products and adds the Convention 5.3 refinement."
   },
   {
    "from": "lemma_6_1",
@@ -71124,7 +71123,6 @@
   }
  ],
  "frontier": [
-  "fid_91_tied_free_lifts",
   "fid_95_joint_boundary",
   "infra_9_1_above"
  ],
