@@ -612,11 +612,10 @@ theorem infra_85_types_of_retractions [CategoricalUnbounded K]
 
 namespace MarkedChain85.RawUnion
 
-/-- Transfer on the image of a single stage. `stage_tuple_type_at_stage` supplies
-the realization over the stage base. What remains is to transport the prescribed
-tied-free mark marginal on both sides and use `infra_72s_tied_of_isolated_mixed`
-and Theorem 6.10 over the union base. The Lemma 7.2 subclass is independent of
-the tuple size; an isolating fragment alone is not the required type equality. -/
+/-- Transfer on the image of a single stage. Lemma 7.2 pushes the isolating
+fragment to the union base because the carried mark is tied free. The
+realization step of Proposition 7.5 then extends the matching mark in `B`
+to a realization of the isolated joint type over that whole base. -/
 theorem infra_85_stage_transfer [CategoricalUnbounded K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
@@ -633,7 +632,50 @@ theorem infra_85_stage_transfer [CategoricalUnbounded K]
         AllDominated j hj _ b →
         ∀ (α : Type u) (d : α → Occurrence K S (W.asSystem C.eligible U.Y)),
           #α < μ → U.InOneStage d → U.TransfersTupleTo B j hj b d := by
-  sorry
+  obtain ⟨R, hR, push⟩ := infra_85_isolating_fragment_of_mixed hW T5 hT5
+  refine ⟨R, hR, ?_⟩
+  rintro μ hμ I _ _ C U B j hj b ⟨e, he⟩ hm _ α d hα ⟨i, t, ht⟩
+  let M := C.pair i
+  let σ := C.markEquiv i
+  have hlev : M.μ = μ := C.level i
+  have : Finite M.bIdx := Finite.of_equiv _ (M.realEq.trans (P.arity _ _)).symm
+  have hb : #M.bIdx < M.μ :=
+    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ M.hμ)
+  have htlen : #α < M.μ := hα.trans_eq hlev.symm
+  let p := asTuple M.incl M.incl_arrow (seqJoint M.b t)
+  let q := asTuple U.incl U.incl_arrow (seqJoint (U.mark ∘ σ) d)
+  have hmark := infra_82_mark_tied_general P hTA hlev.le M.incl M.incl_arrow U.incl
+    U.incl_arrow (U.legX i) (U.legX_arrow i) (U.legY i) (U.legY_arrow i)
+    (U.square i) M.b U.mark σ M.realEq M.realizes e he (U.preserves_mark i)
+  have hext : SameGaloisType p (q.restrict (U.legX i) (U.legX_arrow i))
+      (Equiv.refl _) (Equiv.refl _) := by
+    refine ⟨μ, C.eligible, U.Y, U.legY i, SystemArrow.refl _, U.legY_arrow i,
+      W.structural_iso _ _ _ (W.isStructIso_refl _), ?_, ?_⟩
+    · exact fun v => congrArg (fun f => f.onVertex v) (U.square i)
+    · rintro (k | a)
+      · exact U.preserves_mark i k
+      · exact ht a
+  obtain ⟨ι, Z, hZ⟩ := IsIsolatingFragment.of_relativelyIsolated (M.dominated α t htlen)
+  have hiso := push (U.legX i) (U.legX_arrow i) p q (Equiv.refl _) (Equiv.refl _) Z
+    hlev.le (hlev ▸ hμ : M.μ ∈ R) hμ
+    (WorkingScheme.sum_mk_lt_of_lt (W.eligible_infinite _ M.hμ) hb htlen)
+    rfl rfl hZ hext hmark
+  -- Start the realization step with only the mark matched, in stage coordinates.
+  obtain ⟨d', -, hjoint⟩ := infra_75s_es_step_iso W hW C.eligible U.X U.Y U.incl
+    U.incl_arrow (U.mark ∘ σ) (hb.trans_eq hlev) B j hj (b ∘ σ)
+    (PEmpty.elim : PEmpty.{u+1} → _) d PEmpty.elim (fun a => a.elim) hα
+    (IsRelativelyIsolated.of_fragment hiso) PEmpty.elim (by
+      obtain ⟨ρ, hρ, H, f, g, hf, hg, hc, hv⟩ := hm
+      refine ⟨ρ, hρ, H, f, g, hf, hg, hc, ?_⟩
+      rintro (k | a)
+      · exact hv (σ k)
+      · exact a.elim)
+  obtain ⟨ρ, hρ, H, f, g, hf, hg, hc, hv⟩ := hjoint
+  refine ⟨d', ρ, hρ, H, f, g, hf, hg, hc, ?_⟩
+  rintro (k | a)
+  · obtain ⟨k, rfl⟩ := σ.surjective k
+    exact hv (.inl k)
+  · exact hv (.inr a)
 
 /-- Transfer for a tuple not contained in any stage. Independent stage maps do
 not suffice: extend compatible maps via compact placement and Lemma 8.4, and
