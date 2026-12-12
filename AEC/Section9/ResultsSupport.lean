@@ -97,6 +97,55 @@ theorem infra_9_6_closure : True := trivial
 abbrev BoundaryElt {K : AbstractElementaryClass.{u}} {n : ℕ} (J : FaceFamily K n) : Type u :=
   Σ s : {s : Set (Fin n) // IsProper s}, (J.obj s.1).carrier
 
+/-- The induced function on occurrence-tagged boundary elements. -/
+def BoundaryMap.mapBoundary {K : AbstractElementaryClass.{u}} {n : ℕ}
+    {J Kf : FaceFamily K n} (h : BoundaryMap K J Kf) :
+    BoundaryElt J → BoundaryElt Kf :=
+  fun ⟨⟨s, hs⟩, x⟩ => ⟨⟨s, hs⟩, h.onFace hs x⟩
+
+/-- Every proper face of the one-axis cube is its base face. -/
+theorem IsProper.fin_one_eq_empty {s : Set (Fin 1)} (hs : IsProper s) : s = ∅ := by
+  by_contra hne
+  obtain ⟨i, hi⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  apply hs
+  ext j
+  constructor
+  · intro _
+    simp
+  · intro _
+    have hji : j = i := Subsingleton.elim _ _
+    rw [hji]
+    exact hi
+
+/-- The empty face is proper in dimension one. -/
+theorem IsProper.empty_fin_one : IsProper (∅ : Set (Fin 1)) := by
+  intro heq
+  have hmem : (0 : Fin 1) ∈ (∅ : Set (Fin 1)) := by
+    rw [heq]
+    simp
+  exact hmem
+
+/-- In dimension one, a tagged boundary element is canonically its base-face element. -/
+noncomputable def BoundaryElt.finOneEquiv {K : AbstractElementaryClass.{u}}
+    (J : FaceFamily K 1) : BoundaryElt J ≃ (J.obj ∅).carrier where
+  toFun b := (IsProper.fin_one_eq_empty b.1.2) ▸ b.2
+  invFun x := ⟨⟨∅, IsProper.empty_fin_one⟩, x⟩
+  left_inv b := by
+    rcases b with ⟨⟨s, hs⟩, x⟩
+    have hface := IsProper.fin_one_eq_empty hs
+    subst s
+    rfl
+  right_inv _ := rfl
+
+/-- In dimension zero there are no proper faces, hence no boundary occurrences. -/
+theorem boundaryElt_isEmpty_fin_zero {K : AbstractElementaryClass.{u}}
+    (J : FaceFamily K 0) : IsEmpty (BoundaryElt J) := by
+  refine ⟨?_⟩
+  rintro ⟨⟨s, hs⟩, x⟩
+  apply hs
+  ext i
+  exact Fin.elim0 i
+
 /-! English proof-step infra for `lemma_9_7` -/
 /-- English proof step for `lemma_9_7`: setup / hypotheses / standing conventions. -/
 theorem infra_9_7_setup : True := trivial

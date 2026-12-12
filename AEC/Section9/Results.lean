@@ -187,13 +187,35 @@ Proof notes for the full (joint boundary) Lemma 9.5, board node `fid_95_joint_bo
   on the base with projected diagrams; for `n = m + 1` it writes the two objects as
   `(X⁻ ≤ Y⁻, b⁻)`, `(X⁺ ≤ Y⁺, b⁺)` over `C_m`, derives the type equality over `X⁻` along the
   base arrow `e`, and then uses homogeneity and the lower-dimensional completion (Theorem 9.6 at
-  `m`) in the placement argument. So the full statement needs `CubeScheme.IteratedIncrement`
-  (Theorem 9.3, still open: `infra_9_3_succ`, `infra_9_3_remaining`) and cannot be proved from the
-  facewise fragment alone.
+  `m`) in the placement argument. For a particular cube, the result can be conditional on its
+  `CubeScheme.IteratedIncrement` witness; the still-open existence proof in Theorem 9.3 is not a
+  blocker for that conditional result.
 * The generic `FaceFamily` statement is refuted by the audit counterexample, so any restatement
   must be over `CubeScheme.IteratedIncrement` (or an explicit joint-coherence invariant), with
   `BoundaryElt`-indexed tuples on the boundary union and equality data on the overlaps.
-* Prerequisites to record on the board: `infra_9_3_succ` and the Theorem 9.6 step at `m`. -/
+* Statement repair needed first: `BoundaryMap` only records compatible strong face maps, but the
+  paper's boundary map consists of arrows `h_s : P_s J → P_s K` of `C_{|s|}`, which carry marks
+  to marks. The newest mark of `C_{m+1}` sits at the singleton face of the new axis, a proper
+  face once `m + 1 ≥ 2`; permitted arrows, hence `IsStructIso` matches and `DiagramEq`, preserve
+  it. A face map moving that mark (vector spaces: `X ⊕ ⟨b⟩` with `b ↦ 2b` on that face and the
+  identity elsewhere) falsifies the joint Lemma 9.5 and the current `infra_9_6_above`. Restate
+  both with face maps that are projected-scheme arrows (at least mark-preserving).
+* `BoundaryMap.toSystemArrow` packages the compatible strong maps as an arrow of the proper-face
+  diagram, but it does not prove that the arrow is permitted by a projected marked scheme.
+  At a successor, `Layer.lowerSystemArrow` and `Layer.upperBoundaryMap` now extract the full
+  lower-layer system arrow and the upper-layer boundary map from `IteratedIncrement`'s layer
+  projections. At the zero root, `AtZero.markData_none` now records the required absence of
+  marks; thus the 1-dimensional lower-layer strong arrow is permitted by the predecessor's
+  `IsMarked.arrows`. The remaining 1-dimensional bridge is to identify retained tuples under
+  the layer projection when its vertex map is only propositionally, not definitionally, the
+  empty face. In higher dimensions, the upper-layer boundary still does not derive the required
+  projected permission or new-mark matching. Do not assume either obligation or the desired
+  joint-diagram conclusion.
+* `lemma_9_5_joint_fin_zero` proves the empty-boundary case, and
+  `lemma_9_5_joint_fin_one` handles arbitrary tagged boundary lists by reducing them to the unique
+  proper face. These low-dimensional cases do not perform the successor return-tree step.
+* The remaining mathematical dependency is the return-tree type argument using lower-dimensional
+  completion, followed by the pair-diagram comparison and compact-placement completion. -/
 theorem lemma_9_5 (K : AbstractElementaryClass.{u}) (n : ℕ)
     (J Kf : FaceFamily K n) (h : BoundaryMap K J Kf) (D : StableDiagram K)
     (hpres : ∀ {M N : Model K.τ} {β : Type u}
@@ -230,6 +252,85 @@ theorem lemma_9_5 (K : AbstractElementaryClass.{u}) (n : ℕ)
   exact htrans _ _ _ σ hσ _ _ _ _ _ _
     (htrans _ _ _ σ hσ _ _ _ _ _ _
       (D.symm hσ _ _ _ _ _ _ h1) h2) h3
+
+/-- In dimension zero, joint boundary-diagram preservation is vacuous because the boundary has
+no occurrences. -/
+theorem lemma_9_5_joint_fin_zero (K : AbstractElementaryClass.{u})
+    (C : CubeScheme K 0) {μ ν : Cardinal.{u}}
+    {hμ : μ ∈ C.W.eligible} {hν : ν ∈ C.W.eligible}
+    (J : C.W.Object μ hμ) (Kf : C.W.Object ν hν) {α : Type u}
+    (xs : α → BoundaryElt (C.faces hμ J))
+    (ys : α → BoundaryElt (C.faces hν Kf)) :
+    C.W.DiagramEq (X := J) (Y := Kf)
+      (fun i => C.boundaryOcc J (xs i).1.1 (xs i).2)
+      (fun i => C.boundaryOcc Kf (ys i).1.1 (ys i).2) := by
+  letI : IsEmpty α :=
+    ⟨fun i => (boundaryElt_isEmpty_fin_zero (C.faces hμ J)).false (xs i)⟩
+  let e : α ≃ PEmpty.{u + 1} := Equiv.equivOfIsEmpty _ _
+  let xso : α → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hμ J) :=
+    fun i => C.boundaryOcc J (xs i).1.1 (xs i).2
+  let yso : α → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hν Kf) :=
+    fun i => C.boundaryOcc Kf (ys i).1.1 (ys i).2
+  apply (C.W.diagram_reindex J Kf e xso yso).2
+  have hx : (fun b : PEmpty.{u + 1} => xso (e.symm b)) = fun b => b.elim := by
+    funext b
+    exact b.elim
+  have hy : (fun b : PEmpty.{u + 1} => yso (e.symm b)) = fun b => b.elim := by
+    funext b
+    exact b.elim
+  rw [hx, hy]
+  exact C.W.diagram_empty J Kf
+
+/-- In dimension one, the facewise transport lemma covers arbitrary tagged boundary lists:
+there is only one proper face, namely the base. -/
+theorem lemma_9_5_joint_fin_one (K : AbstractElementaryClass.{u})
+    (J Kf : FaceFamily K 1) (h : BoundaryMap K J Kf) (D : StableDiagram K)
+    (hpres : ∀ {M N : Model K.τ} {β : Type u}
+        (f : Language.Embedding K.τ M.carrier N.carrier) (zs : β → M.carrier)
+        (σ : Cardinal.{u}) (hσ : #β ≤ σ) (hM : K.Mem M) (hN : K.Mem N)
+        (hMcard : D.t σ ≤ Model.card M) (hNcard : D.t σ ≤ Model.card N),
+        K.Strong f → D.same hσ hM hN hMcard hNcard zs (fun i => f (zs i)))
+    (htrans : ∀ {M N P : Model K.τ} {β : Type u}
+        (xs : β → M.carrier) (ys : β → N.carrier) (zs : β → P.carrier)
+        (σ : Cardinal.{u}) (hσ : #β ≤ σ)
+        (hM : K.Mem M) (hN : K.Mem N) (hP : K.Mem P)
+        (hMcard : D.t σ ≤ Model.card M) (hNcard : D.t σ ≤ Model.card N)
+        (hPcard : D.t σ ≤ Model.card P),
+        D.same hσ hM hN hMcard hNcard xs ys →
+        D.same hσ hN hP hNcard hPcard ys zs →
+        D.same hσ hM hP hMcard hPcard xs zs)
+    {α : Type u} (xs : α → BoundaryElt J) (σ : Cardinal.{u})
+    (hσ : #α ≤ σ)
+    (hfaceJ : D.t σ ≤ Model.card (J.obj ∅))
+    (hfaceK : D.t σ ≤ Model.card (Kf.obj ∅))
+    (htopJ : D.t σ ≤ Model.card (J.obj Set.univ))
+    (htopK : D.t σ ≤ Model.card (Kf.obj Set.univ)) :
+    D.same hσ (J.inK Set.univ) (Kf.inK Set.univ) htopJ htopK
+      (fun i => J.incl (Set.subset_univ ∅) (BoundaryElt.finOneEquiv J (xs i)))
+      (fun i => Kf.incl (Set.subset_univ ∅)
+        (BoundaryElt.finOneEquiv Kf (h.mapBoundary (xs i)))) := by
+  have hs0 : IsProper (∅ : Set (Fin 1)) := IsProper.empty_fin_one
+  have hface := lemma_9_5 K 1 J Kf h D hpres htrans
+    (s := (∅ : Set (Fin 1))) hs0
+    (xs := fun i => BoundaryElt.finOneEquiv J (xs i)) σ hσ
+    hfaceJ hfaceK htopJ htopK
+  have hmap (i : α) :
+      BoundaryElt.finOneEquiv Kf (h.mapBoundary (xs i)) =
+        h.onFace hs0 (BoundaryElt.finOneEquiv J (xs i)) := by
+    rcases xs i with ⟨⟨s, hs⟩, x⟩
+    have hface' := IsProper.fin_one_eq_empty hs
+    subst s
+    rfl
+  have htuples :
+      (fun i => Kf.incl (Set.subset_univ ∅)
+        (BoundaryElt.finOneEquiv Kf (h.mapBoundary (xs i)))) =
+      (fun i => Kf.incl (Set.subset_univ ∅)
+        (h.onFace hs0 (BoundaryElt.finOneEquiv J (xs i)))) := by
+    funext i
+    rw [hmap i]
+  rw [htuples]
+  exact hface
+
 theorem infra_9_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {B : SingleModelData K} {r : StationaryPrescription K _ B.scheme}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement B.scheme r n C p) :

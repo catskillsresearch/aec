@@ -490,6 +490,7 @@ noncomputable def zeroRoot (B : SingleModelData K) : CubeScheme.AtZero (zeroCube
   arr_permitted := fun _ _ _ _ => trivial
   arr_comm := fun _ _ _ _ _ _ => rfl
   eligible := rfl
+  markData_none := rfl
   objects := fun _ _ => Function.bijective_id
   comparison := by
     intro μ ν hμ hν X Y α xs ys _ _

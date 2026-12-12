@@ -41,6 +41,35 @@ private theorem layerFace_mono (upper : Bool) : Monotone (layerFace (n := n) upp
   · exact Set.image_mono h
   · exact Set.insert_subset_insert (Set.image_mono h)
 
+private theorem layerFace_lower_proper (s : Set (Fin n)) :
+    IsProper (layerFace (n := n) false s) := by
+  intro heq
+  have hlast : Fin.last n ∈ layerFace (n := n) false s := by
+    rw [heq]
+    simp
+  have himage : Fin.last n ∈ Fin.castSucc '' s := by
+    simpa [layerFace] using hlast
+  rcases himage with ⟨i, hi, hEq⟩
+  exact Fin.castSucc_ne_last i hEq
+
+private theorem layerFace_upper_proper {s : Set (Fin n)} (hs : IsProper s) :
+    IsProper (layerFace (n := n) true s) := by
+  intro heq
+  apply hs
+  ext i
+  constructor
+  · intro _
+    simp
+  · intro _
+    by_contra hi
+    have hmem : Fin.castSucc i ∈ layerFace (n := n) true s := by
+      rw [heq]
+      simp
+    simp only [layerFace, Set.mem_insert_iff, Set.mem_image] at hmem
+    rcases hmem with hlast | ⟨j, hj, hEq⟩
+    · exact Fin.castSucc_ne_last i hlast
+    · exact hi (Fin.castSucc_injective _ hEq ▸ hj)
+
 /-- Reindex the vertices of the actual doubled shape of Theorem 8.6. Removing the last
 axis recovers the old face; testing its membership recovers the layer. The full cube also
 specifies the composite inclusions, which are determined by `CubeScheme.edge_trans`. -/
@@ -69,6 +98,149 @@ structure Layer (D : CubeScheme K (n + 1)) (C : CubeScheme K n) (upper : Bool)
     iso A ⟨t⟩ ((D.faces hμ A).incl (show (vmap ⟨s⟩).down ⊆ (vmap ⟨t⟩).down by
       rw [face, face]; exact layerFace_mono upper h) x) =
       (C.faces (levels hμ) (obj A)).incl h (iso A ⟨s⟩ x)
+
+namespace Layer
+
+variable {upper : Bool} {L : Layer D C upper}
+variable {μ ν : Cardinal.{u}} {hμ : μ ∈ D.W.eligible} {hν : ν ∈ D.W.eligible}
+variable (A : D.W.Object μ hμ) (B : D.W.Object ν hν)
+
+/-- Transport a map on one boundary face through the layer comparison isomorphisms. -/
+def inducedFaceMap
+    (h : BoundaryMap K (D.faces hμ A) (D.faces hν B))
+    (s : Set (Fin n)) (hs : IsProper ((L.vmap ⟨s⟩).down)) :
+    Language.Embedding K.τ
+      ((C.faces (L.levels hμ) (L.obj A)).obj s).carrier
+      ((C.faces (L.levels hν) (L.obj B)).obj s).carrier :=
+  (L.iso B ⟨s⟩).toEmbedding.comp
+    ((h.onFace hs).comp (L.iso A ⟨s⟩).symm.toEmbedding)
+
+/-- The transported face map is strong. -/
+theorem inducedFaceMap_strong
+    (h : BoundaryMap K (D.faces hμ A) (D.faces hν B))
+    (s : Set (Fin n)) (hs : IsProper ((L.vmap ⟨s⟩).down)) :
+    K.Strong (L.inducedFaceMap A B h s hs) := by
+  unfold inducedFaceMap
+  exact K.strong_trans _ _
+    (K.strong_trans _ _ (strong_of_equiv K (L.iso A ⟨s⟩).symm
+      ((C.faces (L.levels hμ) (L.obj A)).inK s)) (h.onFace_strong hs))
+    (strong_of_equiv K (L.iso B ⟨s⟩)
+      ((D.faces hν B).inK ((L.vmap ⟨s⟩).down)))
+
+/-- Transported maps commute with the face inclusions. -/
+theorem inducedFaceMap_compat
+    (h : BoundaryMap K (D.faces hμ A) (D.faces hν B))
+    {s t : Set (Fin n)} (hst : s ⊆ t)
+    (hs : IsProper ((L.vmap ⟨s⟩).down)) (ht : IsProper ((L.vmap ⟨t⟩).down)) :
+    ((L.inducedFaceMap A B h t ht).comp
+        ((C.faces (L.levels hμ) (L.obj A)).incl hst)) =
+      (((C.faces (L.levels hν) (L.obj B)).incl hst).comp
+        (L.inducedFaceMap A B h s hs)) := by
+  let hst' : (L.vmap ⟨s⟩).down ⊆ (L.vmap ⟨t⟩).down := by
+    rw [L.face, L.face]
+    exact layerFace_mono upper hst
+  apply Language.Embedding.ext
+  intro x
+  simp only [Language.Embedding.comp_apply, inducedFaceMap,
+    Language.Equiv.coe_toEmbedding]
+  have hAedge0 :
+      (L.iso A ⟨t⟩)
+          ((D.faces hμ A).incl hst' ((L.iso A ⟨s⟩).symm x)) =
+        (C.faces (L.levels hμ) (L.obj A)).incl hst
+          ((L.iso A ⟨s⟩) ((L.iso A ⟨s⟩).symm x)) := by
+    exact L.edge A hst ((L.iso A ⟨s⟩).symm x)
+  have hsx : (L.iso A ⟨s⟩) ((L.iso A ⟨s⟩).symm x) = x :=
+    Language.Equiv.apply_symm_apply _ _
+  have hAedge' :
+      (L.iso A ⟨t⟩)
+          ((D.faces hμ A).incl hst' ((L.iso A ⟨s⟩).symm x)) =
+        (C.faces (L.levels hμ) (L.obj A)).incl hst x :=
+    hAedge0.trans (congrArg ((C.faces (L.levels hμ) (L.obj A)).incl hst) hsx)
+  have hAback :
+      (L.iso A ⟨t⟩).symm
+          ((C.faces (L.levels hμ) (L.obj A)).incl hst x) =
+        (D.faces hμ A).incl hst' ((L.iso A ⟨s⟩).symm x) := by
+    exact (congrArg (L.iso A ⟨t⟩).symm hAedge'.symm).trans
+      (Language.Equiv.symm_apply_apply _ _)
+  have hcompat :
+      h.onFace ht ((D.faces hμ A).incl hst' ((L.iso A ⟨s⟩).symm x)) =
+        (D.faces hν B).incl hst' (h.onFace hs ((L.iso A ⟨s⟩).symm x)) := by
+    calc
+      _ = ((h.onFace ht).comp ((D.faces hμ A).incl hst'))
+          ((L.iso A ⟨s⟩).symm x) := rfl
+      _ = (((D.faces hν B).incl hst').comp (h.onFace hs))
+          ((L.iso A ⟨s⟩).symm x) :=
+        DFunLike.congr_fun (h.compat hs ht hst') ((L.iso A ⟨s⟩).symm x)
+      _ = _ := rfl
+  have hBedge :
+      (L.iso B ⟨t⟩)
+          ((D.faces hν B).incl hst' (h.onFace hs ((L.iso A ⟨s⟩).symm x))) =
+        (C.faces (L.levels hν) (L.obj B)).incl hst
+          ((L.iso B ⟨s⟩) (h.onFace hs ((L.iso A ⟨s⟩).symm x))) := by
+    exact L.edge B hst (h.onFace hs ((L.iso A ⟨s⟩).symm x))
+  have h1 := congrArg (L.iso B ⟨t⟩) (congrArg (h.onFace ht) hAback)
+  have h2 := congrArg (L.iso B ⟨t⟩) hcompat
+  exact h1.trans (h2.trans hBedge)
+
+/-- Restrict a boundary map on a successor cube to the boundary of either layer. -/
+def inducedBoundaryMap
+    (h : BoundaryMap K (D.faces hμ A) (D.faces hν B))
+    (faceProper : ∀ s : Set (Fin n), IsProper s →
+      IsProper (layerFace (n := n) upper s)) :
+    BoundaryMap K (C.faces (L.levels hμ) (L.obj A))
+      (C.faces (L.levels hν) (L.obj B)) where
+  onFace hs := by
+    exact L.inducedFaceMap A B h _ (by
+      rw [L.face]
+      exact faceProper _ hs)
+  onFace_strong hs := by
+    exact L.inducedFaceMap_strong A B h _ (by
+      rw [L.face]
+      exact faceProper _ hs)
+  compat hs ht hst :=
+    L.inducedFaceMap_compat A B h hst
+      (by rw [L.face]; exact faceProper _ hs)
+      (by rw [L.face]; exact faceProper _ ht)
+
+/-- If every face in a layer lies in the successor boundary, the induced maps form a full
+system arrow on the previous cube. -/
+def inducedSystemArrow
+    (h : BoundaryMap K (D.faces hμ A) (D.faces hν B))
+    (faceProper : ∀ s : Set (Fin n), IsProper (layerFace (n := n) upper s)) :
+    SystemArrow K (cubeShape.{u} n)
+      (C.W.asSystem (L.levels hμ) (L.obj A))
+      (C.W.asSystem (L.levels hν) (L.obj B)) where
+  onVertex v := L.inducedFaceMap A B h v.down (by
+    rw [L.face]
+    exact faceProper v.down)
+  onVertex_strong v := L.inducedFaceMap_strong A B h v.down (by
+    rw [L.face]
+    exact faceProper v.down)
+  comm := by
+    intro i j hst
+    exact L.inducedFaceMap_compat A B h hst
+      (by rw [L.face]; exact faceProper i.down)
+      (by rw [L.face]; exact faceProper j.down)
+
+/-- The lower layer of an increment is entirely contained in the successor boundary, so a
+boundary map induces a full arrow on its projected working schemes. -/
+def lowerSystemArrow {L : Layer D C false}
+    (A : D.W.Object μ hμ) (B : D.W.Object ν hν)
+    (h : BoundaryMap K (D.faces hμ A) (D.faces hν B)) :
+    SystemArrow K (cubeShape.{u} n)
+      (C.W.asSystem (L.levels hμ) (L.obj A))
+      (C.W.asSystem (L.levels hν) (L.obj B)) :=
+  L.inducedSystemArrow A B h (layerFace_lower_proper (n := n))
+
+/-- The upper layer of an increment inherits a boundary map on its proper faces. -/
+def upperBoundaryMap {L : Layer D C true}
+    (A : D.W.Object μ hμ) (B : D.W.Object ν hν)
+    (h : BoundaryMap K (D.faces hμ A) (D.faces hν B)) :
+    BoundaryMap K (C.faces (L.levels hμ) (L.obj A))
+      (C.faces (L.levels hν) (L.obj B)) :=
+  L.inducedBoundaryMap A B h (fun s hs => layerFace_upper_proper (n := n) hs)
+
+end Layer
 
 /-- Definition 8.1 on the two actual layers of `A`: the vertical edge is a permitted
 inclusion, the mark realizes `p`, and the upper layer is all-dominated over the lower layer
@@ -133,6 +305,7 @@ projection identifies the objects, arrows and bounded diagrams; the sole face is
 structure AtZero (C : CubeScheme K 0) (W : WorkingScheme K oneVertexShape)
     extends SchemeProjection C.W W where
   eligible : C.W.eligible = W.eligible
+  markData_none : C.markData = DistinguishedData.none C.W
   objects : ∀ μ (hμ : μ ∈ C.W.eligible), Function.Bijective (obj (hμ := hμ))
   comparison : toSchemeProjection.Comparison
   full : ∀ {μ ν} {hμ : μ ∈ C.W.eligible} {hν : ν ∈ C.W.eligible}
