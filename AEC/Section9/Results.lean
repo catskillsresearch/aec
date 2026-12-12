@@ -75,7 +75,13 @@ over `P X` is the projection of a retained `C`-type over `X`; (3) free lifts cor
 permitted arrows between levels of `T` with arities below the smaller level (includes
 isomorphisms and restriction along arrows); (4) witnessed free products (`IsProduct`)
 correspond under projection (`fid_91_free_products`). The former statement had no projection
-(it only restated `diagram_preserved`) and was degenerate. -/
+(it only restated `diagram_preserved`) and was degenerate.
+
+The forward half of (1) holds at every level (`infra_9_1_forward`). Fidelity gap
+(`fid_91_tied_free_lifts`): the untied `IsFreeLift` is equivalent to its restriction clause
+(`Audit.isFreeLift_iff_sameGaloisType_restrict`), so (3) only says that restrictions correspond and
+(4) only that "`joint` has marginals `p` and `q`" corresponds. The paper's notions are the tied
+`General.IsTiedFreeMixed` and `General.IsProductTied`. -/
 theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)

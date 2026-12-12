@@ -1,11 +1,13 @@
 module
 
 public import AEC.Section9.infra_9_1_above
+public import AEC.Section9.infra_9_1_forward
 
 /-!
 # Hole tip `infra_9_1_remaining`
 
-Proposition 9.1 on the tail of eligible levels above its threshold.
+Proposition 9.1 on the tail of eligible levels above its threshold. The forward half of clause (1)
+is `infra_9_1_forward` (every level); the rest is the open hole `infra_9_1_above`.
 -/
 
 @[expose] public section
@@ -45,7 +47,9 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
         (e : p.idx ⊕ q.idx ≃ joint.idx), #p.idx < μ → #q.idx < μ →
         (IsProduct p.toFull q.toFull joint.toFull e ↔
           IsProduct p.toProj q.toProj joint.toProj e)) := by
-  exact infra_9_1_above C D hC hD P hP
+  obtain ⟨T, hT, h1, h2, h3, h4⟩ := infra_9_1_above C D hC hD P hP
+  exact ⟨T, hT, fun μ hμ X p q e hq =>
+    ⟨infra_9_1_forward P hP X p q e, h1 μ hμ X p q e hq⟩, h2, h3, h4⟩
 
 end
 end AEC

@@ -27,8 +27,8 @@ theorem infra_9_1_above {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
     ∃ T, ∃ hT : Tail C.eligible T,
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (p q : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx), #q.idx < μ →
-        (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
-          SameGaloisType p.toProj q.toProj e (Equiv.refl _))) ∧
+        SameGaloisType p.toProj q.toProj e (Equiv.refl _) →
+          SameGaloisType p.toFull q.toFull e (Equiv.refl _)) ∧
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
         (q : TupleOver K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
         ∃ (p : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx),
@@ -47,31 +47,33 @@ theorem infra_9_1_above {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
         (IsProduct p.toFull q.toFull joint.toFull e ↔
           IsProduct p.toProj q.toProj joint.toProj e)) := by
   /- Proof notes for a later attempt:
-     * Re-assessed (Dec 11): the paper states Proposition 9.1 for an arbitrary
-       projection under the working package and the diagram comparison, so the
-       Lean statement is the paper's, not a cube-scheme specialization. The gap is
-       a proof gap: the paper's surjectivity argument presents `X = F(I)` on a
-       well-order, realizes the projected diagram by saturation in `D`, and reruns
-       the Lemma 6.4 profile/witness argument with projected requests only; that
-       argument is not yet formalized for `SchemeProjection`.
-     * `P.Comparison` compares diagrams only for tuples in the retained
-       vertices (`SchemeProjection.Retained`). The first goal compares types
-       over the entire `C`-base, including its forgotten vertices.
-     * A common amalgam witnessing equality after projection need not visibly
-       lift to a common `C`-amalgam fixing those forgotten base components.
-       `SchemeProjection` currently has no lift/fullness or generation field
-       that supplies such an extension.
-     * Concretely, `RetainedOver.toFull` uses the full `C`-base `X`, but
-       `SchemeProjection.Comparison` only compares `P.full` tuples whose
-       entries already lie in vertices in the image of `vmap`. It gives no
-       control over how a retained tuple interacts with forgotten vertices of
-       `X`; the reverse implication cannot be obtained by applying comparison
-       to an amalgam in `D`.
-     * Before proving the equivalence, either derive this lifting property
-       from the two working packages, or identify the needed extra hypothesis
-       (for example, that the forgotten base data are determined by the
-       retained part). The free-lift and product clauses depend on this type
-       correspondence and do not bypass it.
+     * Clause (1) forward (`tp_C ↦ tp_D` is well defined) is proved at every level and arity in
+       `infra_9_1_forward` (`AEC/Section9/infra_9_1_forward.lean`): the `C`-amalgam is pushed
+       through `P`; `vmap` is injective by `SchemeProjection.vmap_injective` (comparison of a
+       one-element list plus `D.diagram_iso`). This hole keeps only the reverse implication.
+     * Reverse of (1) (injectivity) has no lifting shortcut: `P.Comparison` controls only lists
+       in retained vertices, while `toFull` types are over all of `X`, forgotten vertices
+       included, and `SchemeProjection` has no fullness/generation field. The paper's route
+       (text.md:32-46) is orbit counting: a witness `f` from `X` separating `q₀ ≠ q₁`, `χ` with
+       `χ^(|f|+ℵ₀) = χ` and `2^χ < μ`, for each `η ∈ 2^χ` a witnessed free sequence with
+       marginals `q_{η(i)}`, Lemma 7.12 to make all projected sequences one type, comparison to
+       make their `C`-diagrams equal, homogeneity onto one object, then `2^χ` diagrams of `f`
+       against the `χ` bound of Lemma 6.1 (`general_lemma_6_1_scheme`). Missing in Lean: a
+       general-scheme Lemma 7.12 (`general_lemma_7_12` is only for one-vertex schemes with
+       `W = Cl.P.scheme`) and a general-scheme witnessed free sequence construction.
+     * (2) surjectivity (text.md:24-30) reruns Lemma 6.4 with *projected* requests: present
+       `X = F(I)`, realize each bounded projected request in `P X` by `D`-saturation, compare
+       continuations with no new event via `P.Comparison`. `general_lemma_6_4` places full
+       `C`-diagram requests only; a projected-request variant is needed.
+     * (3)-(4) as formalized are degenerate: `Audit.isFreeLift_iff_sameGaloisType_restrict`
+       shows `IsFreeLift p q f hf e ↔ SameGaloisType p (q.restrict f hf) e (Equiv.refl _)` (the
+       majority clause is met by an empty approximation sequence with `τ = 0`). So (3) is only
+       clause (1) for `q` restricted along `f`, and (4) only constrains marginals. The paper's
+       free lifts are the tied `General.IsTiedFreeMixed` / `General.IsProductTied` used by
+       `general_theorem_6_10_scheme` and `general_proposition_6_12_scheme`; restating (3)-(4)
+       is tracked by `fid_91_tied_free_lifts`.
+     * Keep one common tail: `Tail` only asks for unboundedness, so intersections of tails need
+       not be tails, and the clauses cannot be proved on separate tails and then combined.
   -/
   sorry
 

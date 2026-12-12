@@ -19,7 +19,9 @@ the majority answer on each `Z` *is* `q`'s diagram on `Z`) is much stronger. Eve
 whose conclusion is only `IsFreeFrom` (e.g. Prop 6.13 local character `infra_613_local`,
 `infra_613_continuity`, `infra_611_isFreeFrom`) is therefore weaker than its English statement,
 and the Prop 7.8 local-character contradiction cannot be run on it: "free from an earlier stage"
-carries no information. This file is sorry-free.
+carries no information. `isFreeLift_iff_sameGaloisType_restrict` shows the same for every
+working scheme and across levels: with `τ = 0` and an empty index, `IsFreeLift` is equivalent to
+its restriction clause. This file is sorry-free.
 -/
 
 namespace AEC
@@ -55,6 +57,31 @@ theorem isFreeFrom_of_approximationSequence
   let Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
     fun _ => ⟨PUnit.unit, Classical.choice hne⟩
   exact ⟨Z0, typeJoint (p := q.restrict f hf) Z0, infra_610_majority_eq_type seq Z0 hι⟩
+
+/-- **`IsFreeLift` is only its restriction clause**, in any working scheme and across levels. An
+approximation sequence with empty index and `τ = 0` meets the majority clause, which then only
+quantifies over the empty query. So a Lean statement that `IsFreeLift` corresponds under some map
+(e.g. clause (3) of `proposition_9_1`) asserts only that restrictions correspond; the honest
+free-lift notion is the tied `General.IsTiedFreeMixed`. -/
+theorem isFreeLift_iff_sameGaloisType_restrict {S : SystemShape.{u}} {W : WorkingScheme K S}
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f) (e : p.idx ≃ q.idx) :
+    IsFreeLift p q f hf e ↔ SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) := by
+  refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
+  have hμ0 : (0 : Cardinal.{u}) < μ := aleph0_pos.trans_le (W.eligible_infinite μ hμ)
+  let I : ApproximationSequence p :=
+    { τ := 0
+      κIndex := PEmpty.{u + 1}
+      family := fun i => i.elim
+      concat_bounded := by simpa using hμ0
+      few_exceptions := fun _ _ => by simp }
+  refine ⟨I, fun {ι} Z hι => ?_⟩
+  have hιe : IsEmpty ι := Cardinal.mk_eq_zero_iff.mp (nonpos_iff_eq_zero.mp hι)
+  refine ⟨fun j => hιe.elim j, Sum.elim (fun i => q.val (e i)) (fun j => hιe.elim j), ?_⟩
+  simp [IsMajorityValue, I]
 
 end Audit
 end AEC
