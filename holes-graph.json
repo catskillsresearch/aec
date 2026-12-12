@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-12T02:38:33Z",
+ "updated": "2026-12-12T02:52:26Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 30,
+ "sorryCount": 31,
  "doneCount": 1679,
  "counts": {
-  "open": 15,
+  "open": 16,
   "blocked": 30,
   "deferred": 0,
-  "provisional": 104,
+  "provisional": 105,
   "done": 1679,
   "idk": 0
  },
@@ -20,10 +20,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 15,
+  "open": 16,
   "blocked": 30,
   "deferred": 0,
-  "provisional": 74,
+  "provisional": 75,
   "done": 1509,
   "idk": 0
  },
@@ -47,13 +47,19 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_84_source_strip_language",
+   "from": "open",
+   "to": "provisional"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 11,
+   "T4": 12,
    "T5": 4
   },
   "blocked": {
@@ -49770,39 +49776,81 @@
    }
   },
   {
+   "id": "infra_84_source_strip_finite_support",
+   "label": "8.4 positive-arity strip finite support",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_strip_language.lean",
+   "status": "open",
+   "detail": "Construct positive-arity finite support for the retained doubled template on arbitrary linear orders; existing provenance identifies only its X chart on eligible well-orders.",
+   "path": "main",
+   "sorryCount": 1,
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "startStep": "Trace the concrete FbT construction through Template83ChartProvenance and retain or derive finite support on arbitrary linear orders, including positive arity.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 positive-arity strip finite support",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 95,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Recover positive-arity finite support on arbitrary linear orders from constructor provenance currently retained only on well-orders.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_84_source_strip_language",
    "label": "8.4 strip-language certificate from Lemma 8.3 data",
    "section": 8,
    "file": "AEC/Section8/infra_84_strip_language.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Construct finite-support syntax and a NatRel on the doubled Lemma 8.3 template whose bounded lists compute actual upper-object diagrams, with X labels read through the inclusion into Y and Y labels read directly. It mentions no layout, candidate, or testing bound. Every downstream consumer (the layout constructor and the small-test theorem) takes it as the `StripLanguage` certificate.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assembled from positive-arity finite support and a natural translation into the Y chart with permitted realization. The proof uses the existing natural presentation and bounded joint diagram preservation, but remains conditional on those two obligations.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 strip-language certificate from Lemma 8.3 data",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
-   "holes": [
-    "sorry"
+   "sorryCount": 0,
+   "holes": [],
+   "deps": [
+    "infra_84_source_strip_finite_support",
+    "infra_84_source_strip_translation"
    ],
-   "deps": [],
-   "blockers": [],
+   "blockers": [
+    "infra_84_source_strip_finite_support",
+    "infra_84_source_strip_translation"
+   ],
    "idk": false,
    "declKind": "theorem",
    "column": 1,
-   "startStep": "Open infra_83_eval_template_general at the concrete X and Y chart constructions and export the finite-support syntax; then prove that mixed X-as-edge and Y-direct lists have exactly the diagrams asserted by StripLanguage.diagram.",
    "difficulty": {
-    "score": 120,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Every consumer is proved from this certificate, including arbitrary-layout coverage, the uniform tail bound and witness extraction. What remains is the concrete Lemma 8.3 comparison: bounded lists, not single terms, must compute the same relation at all eligible well-orders, with X labels evaluated across the inclusion into Y. The current Template83ChartProvenance exports only the X-side baseTerms, so the Y-side joint naturality has to be derived or exported from the construction.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "The certificate is assembled conditionally on finite support and a realized natural translation into the Y chart.",
     "features": {
-     "hardDeclaredDeps": 0,
+     "hardDeclaredDeps": 2,
      "sorryAxInAxioms": true,
      "statementTokens": null,
-     "unfinishedBlockers": 0
+     "unfinishedBlockers": 2
     }
    },
    "axioms": [
@@ -49811,6 +49859,45 @@
     "Classical.choice",
     "Quot.sound"
    ]
+  },
+  {
+   "id": "infra_84_source_strip_translation",
+   "label": "8.4 strip translation and Y-chart realization",
+   "section": 8,
+   "file": "AEC/Section8/infra_84_strip_language.lean",
+   "status": "open",
+   "detail": "Construct a natural translation of doubled-template terms to the Y chart together with permitted arrows realizing the translated X and Y readings in every eligible well-order.",
+   "path": "main",
+   "sorryCount": 1,
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "startStep": "Export the concrete Y-chart and edge provenance, then connect it to the X-to-Y term representation and naturality lemmas.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.4 strip translation and Y-chart realization",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 120,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Retain a natural X/Y term translation and its permitted realization in the concrete Y chart; existing provenance exports only X-side base terms.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_84_strip_extension",
@@ -70363,6 +70450,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_84_source_strip_finite_support",
+   "to": "infra_84_source_strip_language",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_84_source_strip_translation",
+   "to": "infra_84_source_strip_language",
+   "kind": "hard"
+  },
+  {
    "from": "infra_84_source_strip_language",
    "to": "infra_84_questioned_small_test_general",
    "kind": "hard"
@@ -70923,7 +71020,8 @@
   }
  ],
  "frontier": [
-  "infra_84_source_strip_language",
+  "infra_84_source_strip_finite_support",
+  "infra_84_source_strip_translation",
   "infra_85_spanning_transfer",
   "infra_85_stage_transfer"
  ],

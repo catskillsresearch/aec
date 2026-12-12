@@ -6672,10 +6672,34 @@
   }
  },
  "infra_84_source_strip_language": {
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "The certificate is assembled conditionally on finite support and a realized natural translation into the Y chart.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 2
+  }
+ },
+ "infra_84_source_strip_finite_support": {
+  "score": 95,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Recover positive-arity finite support on arbitrary linear orders from constructor provenance currently retained only on well-orders.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_84_source_strip_translation": {
   "score": 120,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Every consumer is proved from this certificate, including arbitrary-layout coverage, the uniform tail bound and witness extraction. What remains is the concrete Lemma 8.3 comparison: bounded lists, not single terms, must compute the same relation at all eligible well-orders, with X labels evaluated across the inclusion into Y. The current Template83ChartProvenance exports only the X-side baseTerms, so the Y-side joint naturality has to be derived or exported from the construction.",
+  "reason": "Retain a natural X/Y term translation and its permitted realization in the concrete Y chart; existing provenance exports only X-side base terms.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

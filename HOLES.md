@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T02:38:33Z\
-**`sorry` tokens in `AEC/`:** 30 · 15 open · 30 blocked · 0 deferred · 0 idk · 1679 done + 104 provisional · 1828 nodes.
+**Updated:** 2026-12-12T02:52:26Z\
+**`sorry` tokens in `AEC/`:** 31 · 16 open · 30 blocked · 0 deferred · 0 idk · 1679 done + 105 provisional · 1830 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,9 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_84_source_strip_language` | open | provisional |
 
 ## Open now
 
@@ -33,7 +35,8 @@ _None._
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_84_source_strip_language` | infra | 8.4 strip-language certificate from Lemma 8.3 data | `AEC/Section8/infra_84_strip_language.lean` | Open infra_83_eval_template_general at the concrete X and Y chart constructions and export the finite-support syntax; then prove that mixed X-as-edge and Y-direct lists have exactly the diagrams asserted by StripLanguage.diagram. |  |
+| `infra_84_source_strip_finite_support` | infra | 8.4 positive-arity strip finite support | `AEC/Section8/infra_84_strip_language.lean` | Trace the concrete FbT construction through Template83ChartProvenance and retain or derive finite support on arbitrary linear orders, including positive arity. |  |
+| `infra_84_source_strip_translation` | infra | 8.4 strip translation and Y-chart realization | `AEC/Section8/infra_84_strip_language.lean` | Export the concrete Y-chart and edge provenance, then connect it to the X-to-Y term representation and naturality lemmas. |  |
 | `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple | `AEC/Section8/Lemma85Transfer.lean` | Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits. |  |
 | `infra_85_stage_transfer` | infra | 8.5 whole-base transfer for a stage-contained tuple | `AEC/Section8/Lemma85Transfer.lean` | Transport the prescribed tied-free mark marginals to the stage and comparison realizations, then apply mixed Lemma 7.2 and free-lift uniqueness. |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
@@ -1624,7 +1627,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
 | done | `infra_84_single` | infra | 8.4 for P.scheme: host witnesses and designated tests with one bounded leg |  |
 | provisional | `infra_84_small_witness_general` | infra | 8.4 small witness | `infra_84_layout_type_general`, `infra_84_questioned_small_test_general` |
-| open | `infra_84_source_strip_language` | infra | 8.4 strip-language certificate from Lemma 8.3 data |  |
+| open | `infra_84_source_strip_finite_support` | infra | 8.4 positive-arity strip finite support |  |
+| provisional | `infra_84_source_strip_language` | infra | 8.4 strip-language certificate from Lemma 8.3 data | `infra_84_source_strip_finite_support`, `infra_84_source_strip_translation` |
+| open | `infra_84_source_strip_translation` | infra | 8.4 strip translation and Y-chart realization |  |
 | done | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
 | done | `infra_84_strip_extension_general` | infra | 8.4 universal strip (general) |  |
 | done | `infra_84_strip_general` | infra | 8.4 strip extension |  |
