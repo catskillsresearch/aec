@@ -10,6 +10,8 @@ $$
 
 The parameters on the left are all of $X$, including its forgotten components. The bijection commutes with restriction and isomorphisms, and with free lifting along arrows, including mixed arrows when the tuple arities and the required testing bounds lie below the smaller level. It also takes witnessed free products to their projected witnessed free products.
 
+**Lean proof status.** [Surjectivity](ProjectionSurjectivity.lean) gives a retained representative at the base level even if the input has a larger host. [Mixed free lifts](ProjectionTiedLift.lean) and [witnessed products](ProjectionProducts.lean) project forward; their converses follow from injectivity at the target level. The [remaining goal](infra_9_1_above.lean) is injectivity over the full base for arbitrary hosts. The [orbit-counting argument](ProjectionOrbit.lean) handles same-level hosts once the binary branches and their whole projected diagrams are supplied.
+
 **[Results.lean](Results.lean)**
 
 @import "Results.lean"

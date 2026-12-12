@@ -20,18 +20,14 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- An object at level `ν` has a permitted arrow into an object at any larger level of the tail. -/
-theorem infra_79s_lift_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ T, EligibleSubclass T5 T ∧
-      ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →
-      ∀ (X : W.Object ν hν),
-        ∃ (B : W.Object l hl) (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B)),
-          W.permitted (X := X) (Y := B) ι := by
+/-- Presentation arrows take any object into a larger eligible level, without a closure
+hypothesis on its source. -/
+theorem WorkingScheme.liftBase {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) {ν l : Cardinal.{u}}
+    (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible) (hνl : ν < l) (X : W.Object ν hν) :
+    ∃ (B : W.Object l hl) (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B)),
+      W.permitted (X := X) (Y := B) ι := by
   classical
-  refine ⟨T5, ⟨subset_rfl, hT5.2.1, hT5.2.2⟩, ?_⟩
-  intro ν l hνT hlT hν hl hνl X
   obtain ⟨D⟩ := hW.presentations.exists_data
   -- every object is a well-ordered presentation `F(I)` (Def 5.2(2))
   obtain ⟨I, _, _, _, hI, φ, hφ⟩ := D.onto hν X
@@ -58,6 +54,17 @@ theorem infra_79s_lift_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{
   let g' : I ↪o J := OrderEmbedding.ofStrictMono g (fun a b h => g.map_rel_iff.2 h)
   obtain ⟨arr, harr, -⟩ := D.arrow hν hl I J hI hJ g'
   exact ⟨D.pres hl J hJ, SystemArrow.comp ψ arr, W.comp ψ arr hψ harr⟩
+
+/-- An object at level `ν` has a permitted arrow into an object at any larger level of the tail. -/
+theorem infra_79s_lift_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    ∃ T, EligibleSubclass T5 T ∧
+      ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →
+      ∀ (X : W.Object ν hν),
+        ∃ (B : W.Object l hl) (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B)),
+          W.permitted (X := X) (Y := B) ι :=
+  ⟨T5, ⟨subset_rfl, hT5.2.1, hT5.2.2⟩, fun _ _ _ _ => W.liftBase hW⟩
 
 end
 end AEC

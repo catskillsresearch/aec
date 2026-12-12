@@ -1,6 +1,8 @@
 module
 
 public import AEC.Section9.ResultsSupport
+public import AEC.Section9.ProjectionProducts
+public import AEC.Section9.ProjectionSurjectivity
 
 /-!
 - result: Proposition 9.1 (Type correspondence under projection)
@@ -48,44 +50,37 @@ theorem infra_9_1_above {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
         #p.idx < μ → #q.idx < μ →
         (General.IsProductTied p.toFull q.toFull joint.toFull e ↔
           General.IsProductTied p.toProj q.toProj joint.toProj e)) := by
-  /- Proof notes for a later attempt:
-     * Clause (1) forward (`tp_C ↦ tp_D` is well defined) is proved at every level and arity in
-       `infra_9_1_forward` (`AEC/Section9/infra_9_1_forward.lean`): the `C`-amalgam is pushed
-       through `P`; `vmap` is injective by `SchemeProjection.vmap_injective` (comparison of a
-       one-element list plus `D.diagram_iso`). This hole keeps only the reverse implication.
-     * Reverse of (1) (injectivity) has no lifting shortcut: `P.Comparison` controls only lists
-       in retained vertices, while `toFull` types are over all of `X`, forgotten vertices
-       included, and `SchemeProjection` has no fullness/generation field. The paper's route
-       (text.md:32-46) is orbit counting: a witness `f` from `X` separating `q₀ ≠ q₁`, `χ` with
-       `χ^(|f|+ℵ₀) = χ` and `2^χ < μ`, for each `η ∈ 2^χ` a witnessed free sequence with
-       marginals `q_{η(i)}`, Lemma 7.12 to make all projected sequences one type, comparison to
-       make their `C`-diagrams equal, homogeneity onto one object, then `2^χ` diagrams of `f`
-       against the `χ` bound of Lemma 6.1 (`general_lemma_6_1_scheme`). Missing in Lean: a
-       general-scheme Lemma 7.12 (`general_lemma_7_12` is only for one-vertex schemes with
-       `W = Cl.P.scheme`) and a general-scheme witnessed free sequence construction.
-     * (2) surjectivity (text.md:24-30) reruns Lemma 6.4 with *projected* requests: present
-       `X = F(I)`, realize each bounded projected request in `P X` by `D`-saturation, compare
-       continuations with no new event via `P.Comparison`. `general_lemma_6_4` places full
-       `C`-diagram requests only; a projected-request variant is needed.
-     * The restriction clause follows from (1): restrict the `RetainedOver` tuple along `f`,
-       use `RetainedOver.toFull_restrict` / `toProj_restrict`, and apply the equivalence in (1).
-     * The tied free-lift conjunct (Proposition 9.1 clause (3)) is not the degenerate untied
-       `IsFreeLift`. Its forward direction is the new core: project C-approximation sequences to
-       D. D-sequences need not lift to C. A C-sequence must first be made retained-valued (remove
-       the countably many possible exceptions to its empty-query test); then `P.Comparison`
-       transfers its tests and moves. Compare against D's 6.10 lift using a one-sequence form of
-       `infra_610s_unique`, then use `infra_79s_tiedFreeMixed_right_congr`. The reverse direction
-       uses the C lift from 6.10, a retained copy, clause (1), and D uniqueness.
-     * The tied-product conjunct (Proposition 9.1 clause (4)) uses the canonical witness from
-       `infra_612s_exist`, uniqueness/independence in C and D, the tied-lift result, clause (1),
-       and `SchemeProjection.arr_comp`.
-     * The Convention 5.3 input `T5` is required by the tied 6.10/6.12 schemes. Preserve the
-       resulting `EligibleSubclass T5 T` alongside `Tail C.eligible T` so refinements can be
-       intersected before forming the common tail.
-     * Keep one common tail: `Tail` only asks for unboundedness, so intersections of tails need
-       not be tails, and the clauses cannot be proved on separate tails and then combined.
-  -/
-  sorry
+  have reflect : ∃ U, EligibleSubclass T5 U ∧ ∀ μ ∈ U, P.ReflectsTypesAt μ := by
+    /- `SchemeProjection.sameLevel_of_binaryBranches` in `ProjectionOrbit.lean`
+       proves the counting contradiction, including choice of χ and
+       testing against forgotten parameters. Its outstanding input is a branch family with
+       the assigned full marginals and equal *whole* projected diagrams at limit lengths.
+       A candidate common chain uses one fresh `RetFiber μ` after each stage. The
+       `infra_67s_strip_embed` factorization embeds either 6.10 lift over that stage in the
+       same successor strip. At limits every term has finite support. Compare the projected
+       witnessing chains using `infra_713s_wu_good`: the public `infra_713s_witness_unique`
+       asks for finite entries, whereas that recursion only needs the total cardinal bound.
+
+       Both hosts in `ReflectsTypesAt` can be off level. `infra_79s_id_testing` handles only
+       one such host. Cutting both down identifies the small representatives, but does not
+       give a common object receiving the original hosts. `infra_79s_trans_at` needs the
+       middle host to bound both ends. This last transport must not be inferred simply from
+       same-level injectivity or from surjectivity. -/
+    sorry
+  obtain ⟨U, hU, inj⟩ := reflect
+  obtain ⟨V, hV, onto⟩ := P.surjectiveOnTypes hC hD T5 hT5
+  obtain ⟨W, hW, free, prod⟩ := P.compatOnTypes hC hD hP T5 hT5
+  have hT := hU.inter (hV.inter hW)
+  have ht : Tail C.eligible (U ∩ (V ∩ W)) := ⟨fun _ h => hT5.1 (hT.1 h), hT.2.1⟩
+  refine ⟨_, hT, ht, fun μ m => inj μ m.1 _, ?_, ?_, ?_⟩
+  · intro μ m X q hq
+    obtain ⟨p, e, -, h⟩ := onto μ m.2.1 _ X q hq
+    exact ⟨p, e, h⟩
+  · intro μ m ν n hle X Y f hf p q e hp hq hi
+    exact free μ ν m.2.2 n.2.2 _ _ hle X Y f hf p q e hp hq hi (inj ν n.1)
+  · intro μ m X p q j e hp hq hj hi hqidx
+    obtain ⟨fw, rev⟩ := prod μ m.2.2 _ X p q j e hp hq hj hi hqidx
+    exact ⟨fw, rev (inj μ m.1)⟩
 
 end
 end AEC

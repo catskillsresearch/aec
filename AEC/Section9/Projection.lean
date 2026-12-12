@@ -58,6 +58,17 @@ def proj {μ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {X : C.Object μ hμ} {α
     (xs : P.Retained X α) : α → Occurrence K S' (D.asSystem (P.levels hμ) (P.obj X)) :=
   fun i => ⟨(xs i).1, P.iso X _ (xs i).2⟩
 
+/-- Read occurrences of `P X` in the corresponding retained vertices of `X`. -/
+def unproj {μ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {X : C.Object μ hμ}
+    {α : Type u} (xs : α → Occurrence K S' (D.asSystem _ (P.obj X))) : P.Retained X α :=
+  fun i => ⟨(xs i).1, (P.iso X _).symm (xs i).2⟩
+
+@[simp] theorem proj_unproj {μ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {X : C.Object μ hμ}
+    {α : Type u} (xs : α → Occurrence K S' (D.asSystem _ (P.obj X))) :
+    P.proj (P.unproj xs) = xs := by
+  funext i
+  exact congrArg (Sigma.mk (xs i).1) ((P.iso X _).apply_symm_apply _)
+
 /-- **Diagram comparison hypothesis** of Proposition 9.1: for bounded retained tuples (bounded at
 both levels), equality of `C`-diagrams is equivalent to equality of projected `D`-diagrams. -/
 def Comparison : Prop :=
