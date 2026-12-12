@@ -1028,6 +1028,12 @@
     "infra_78s_scc_copy",
     "infra_713s_wt_succ",
     "infra_713s_wt_limit",
-    "infra_85_countable_transfer"
+    "infra_85_countable_transfer",
+    "infra_85_uncountable_transfer",
+    "infra_85_spanning_transfer",
+    "infra_85_core",
+    "infra_85_remaining",
+    "infra_85_assemble",
+    "lemma_8_5"
   ]
 }

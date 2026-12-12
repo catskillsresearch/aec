@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T03:51:47Z\
-**`sorry` tokens in `AEC/`:** 28 · 13 open · 30 blocked · 0 deferred · 0 idk · 1694 done + 95 provisional · 1832 nodes.
+**Updated:** 2026-12-12T13:31:14Z\
+**`sorry` tokens in `AEC/`:** 27 · 13 open · 29 blocked · 0 deferred · 0 idk · 1701 done + 89 provisional · 1832 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,7 +16,16 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-_None._
+| Id | Was | Now |
+|---|---|---|
+| `infra_85_assemble` | provisional | done |
+| `infra_85_core` | provisional | done |
+| `infra_85_remaining` | provisional | done |
+| `infra_85_spanning_transfer` | provisional | done |
+| `infra_85_uncountable_transfer` | open | done |
+| `infra_86_from_lemma_8_5` | provisional | done |
+| `infra_86_scheme` | blocked | open |
+| `lemma_8_5` | provisional | done |
 
 ## Open now
 
@@ -33,7 +42,7 @@ _None._
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_85_uncountable_transfer` | infra | 8.5 spanning transfer for uncountably cofinal chains | `AEC/Section8/Lemma85Spanning.lean` | Construct compatible small-pair maps through successor stages and schedule retraction families at each proper limit and the final limit. |  |
+| `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `AEC/Section8/infra_86_scheme.lean` | Define the doubled system shape and prove its object and arrow clauses independently. |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
 
 ## Deferred (needs a reviewed first step)
@@ -198,7 +207,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` |  |
 | done | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` |  |
 | done | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` |  |
-| provisional | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_85_assemble` |
+| done | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` |  |
 | done | `lemma_9_5` | Lem 9.5 facewise fragment only | `AEC/Section9/Results.lean` |  |
 | provisional | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` | `infra_9_7_assemble` |
 | done | `proposition_10_2` | Prop 10.2 | `AEC/Section10/Results.lean` |  |
@@ -1646,8 +1655,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_two_segment_placement` | infra | Lemma 6.4 over the two-segment layout (8): compact placement in E(I1 +lex I2) |  |
 | done | `infra_84_two_segment_tester` | infra | Prop 6.3 for the two-segment layout (8): one placed-testing bound g for every I1 +lex I2 |  |
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
-| provisional | `infra_85_assemble` | infra | lemma_8_5 assemble English steps | `infra_85_remaining` |
-| provisional | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `infra_85_spanning_transfer` |
+| done | `infra_85_assemble` | infra | lemma_8_5 assemble English steps |  |
+| done | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold |  |
 | done | `infra_85_countable_transfer` | infra | 8.5 spanning transfer for countably cofinal chains |  |
 | done | `infra_85_extend_via_84_general` | infra | 8.5 extend maps via Lem 8.4 testing (general) |  |
 | done | `infra_85_fix_level_general` | infra | 8.5 fix µ closed under 8.4 (general) |  |
@@ -1655,13 +1664,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
 | done | `infra_85_limit_union_general` | infra | 8.5 limit stages and union/upper bound (general) |  |
 | done | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) |  |
-| provisional | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble | `infra_85_core` |
+| done | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble |  |
 | done | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
-| provisional | `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple | `infra_85_uncountable_transfer` |
+| done | `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple |  |
 | done | `infra_85_stage_transfer` | infra | 8.5 whole-base transfer for a stage-contained tuple |  |
-| open | `infra_85_uncountable_transfer` | infra | 8.5 spanning transfer for uncountably cofinal chains |  |
+| done | `infra_85_uncountable_transfer` | infra | 8.5 spanning transfer for uncountably cofinal chains |  |
 | done | `infra_86_arrows` | infra | 8.6 arrows of C^b preserve its data |  |
-| provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
+| provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_remaining` |
 | done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |
 | done | `infra_86_correspond` | infra | Thm 8.6 marked-pair correspondence |  |
 | done | `infra_86_correspond_arrow` | infra | 8.6 permitted arrow is a marked arrow |  |
@@ -1670,13 +1679,13 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_86_eligible_subclass_retained` | infra | 8.6 eligible-subclass retained |  |
 | done | `infra_86_from_lemma_8_2` | infra | 8.6 from Lemma 8.2 |  |
 | done | `infra_86_from_lemma_8_3` | infra | 8.6 from Lemma 8.3 |  |
-| provisional | `infra_86_from_lemma_8_5` | infra | 8.6 from Lemma 8.5 | `lemma_8_5` |
+| done | `infra_86_from_lemma_8_5` | infra | 8.6 from Lemma 8.5 |  |
 | provisional | `infra_86_remaining` | infra | infra_86_remaining: remaining hole upstream of infra_86_assemble | `infra_86_scheme` |
-| blocked | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `lemma_8_5` |
+| open | `infra_86_scheme` | infra | Thm 8.6 doubled scheme |  |
 | done | `lemma_8_2` | goal | Lem 8.2 |  |
 | done | `lemma_8_3` | goal | Lem 8.3 |  |
 | done | `lemma_8_4` | goal | Lem 8.4 |  |
-| provisional | `lemma_8_5` | goal | Lem 8.5 | `infra_85_assemble` |
+| done | `lemma_8_5` | goal | Lem 8.5 |  |
 | provisional | `theorem_8_6` | goal | Thm 8.6 | `infra_86_assemble` |
 | done | `tpB_coherent_colors_formula2_demand` | goal | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand |  |
 

@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12T03:51:47Z",
+ "updated": "2026-12-12T13:31:14Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 28,
- "doneCount": 1694,
+ "sorryCount": 27,
+ "doneCount": 1701,
  "counts": {
   "open": 13,
-  "blocked": 30,
+  "blocked": 29,
   "deferred": 0,
-  "provisional": 95,
-  "done": 1694,
+  "provisional": 89,
+  "done": 1701,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "deferred": 0,
-  "provisional": 29,
-  "done": 171,
+  "provisional": 28,
+  "done": 172,
   "idk": 0
  },
  "subgoalCounts": {
   "open": 13,
-  "blocked": 30,
+  "blocked": 29,
   "deferred": 0,
-  "provisional": 66,
-  "done": 1523,
+  "provisional": 61,
+  "done": 1529,
   "idk": 0
  },
  "legend": {
@@ -47,7 +47,48 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [],
+ "statusChanges": [
+  {
+   "id": "infra_85_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_85_core",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_85_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_85_spanning_transfer",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_85_uncountable_transfer",
+   "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_from_lemma_8_5",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_86_scheme",
+   "from": "blocked",
+   "to": "open"
+  },
+  {
+   "id": "lemma_8_5",
+   "from": "provisional",
+   "to": "done"
+  }
+ ],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -60,7 +101,7 @@
    "T1": 0,
    "T2": 1,
    "T3": 6,
-   "T4": 15,
+   "T4": 14,
    "T5": 8
   },
   "deferred": {
@@ -2025,7 +2066,7 @@
    "idk": false,
    "startStep": "Connect the claim to the actual IteratedIncrement construction (or a precise joint-coherence invariant), then prove preservation for BoundaryElt-indexed tuples; do not treat the generic FaceFamily counterexample as refuting the paper theorem.",
    "kind": "fid",
-   "column": 2,
+   "column": 1,
    "difficulty": {
     "score": 112,
     "tier": "T4",
@@ -7819,7 +7860,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -8149,7 +8190,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 6,
+   "column": 5,
    "paperGoal": false,
    "paper": "10.7 later entries of a long list",
    "sectionTitle": "Section 10",
@@ -8622,7 +8663,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 5,
+   "column": 4,
    "paperGoal": false,
    "paper": "10.7 converse: same type as a known product",
    "sectionTitle": "Section 10",
@@ -8705,7 +8746,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 4,
+   "column": 3,
    "paperGoal": false,
    "paper": "10.7 converse: Theorem 7.13 chain in a λ₀-section",
    "sectionTitle": "Section 10",
@@ -9403,7 +9444,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 5,
+   "column": 4,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -9583,7 +9624,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 6,
+   "column": 5,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 3,
@@ -10360,7 +10401,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "startStep": "Write the tree-stage invariant for branch objects, witness tuples, and extension arrows before constructing rich leaves.",
    "difficulty": {
     "features": {
@@ -10462,7 +10503,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 10,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10518,7 +10559,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_10_tree_leaves",
@@ -10552,7 +10593,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10612,7 +10653,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 10
+   "column": 9
   },
   {
    "id": "infra_11_10_zero_card",
@@ -10644,7 +10685,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 8,
+   "column": 7,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -10698,7 +10739,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 9,
+   "column": 8,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -11065,7 +11106,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 11,
+   "column": 10,
    "startStep": "Translate failure of freshness into a rank bound and isolate the contradiction with the fresh singleton."
   },
   {
@@ -11251,7 +11292,7 @@
    "holes": [],
    "declKind": "theorem",
    "idk": false,
-   "column": 11,
+   "column": 10,
    "paperGoal": false,
    "paper": "11.11 a nonempty fresh tuple is a product",
    "sectionTitle": "Section 11",
@@ -11975,7 +12016,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 11,
    "startStep": "Extract the witnessing chain and isolate a stage where a_n and d have the required product over X.",
    "difficulty": {
     "features": {
@@ -12016,7 +12057,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 12,
+   "column": 11,
    "startStep": "Decide how the re-pieced object U is obtained: GLSchemeBase.realize does not fix the face vertex bijection, so either strengthen realize (same SchemeFace, new pieces) or restate FiniteHullImage; then re-piece G Z along the Lemma 11.4 extension of the pieces of X (see proof notes).",
    "difficulty": {
     "features": {
@@ -12164,7 +12205,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_11_12_finite_chain",
@@ -12248,7 +12289,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_11_12_key_estimate",
@@ -12577,7 +12618,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 11,
+   "column": 10,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -12665,7 +12706,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 12
+   "column": 11
   },
   {
    "id": "infra_11_13_embed",
@@ -12711,7 +12752,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 13
+   "column": 12
   },
   {
    "id": "infra_11_13_enum_fresh",
@@ -13664,7 +13705,7 @@
     "theorem_10_5"
    ],
    "idk": false,
-   "column": 8,
+   "column": 7,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13708,7 +13749,7 @@
     "corollary_10_10"
    ],
    "idk": false,
-   "column": 7,
+   "column": 6,
    "axioms": [
     "propext",
     "sorryAx",
@@ -13753,7 +13794,7 @@
     "lemma_11_4"
    ],
    "idk": false,
-   "column": 9,
+   "column": 8,
    "axioms": [
     "propext",
     "sorryAx",
@@ -14046,7 +14087,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 10,
+   "column": 9,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14468,7 +14509,7 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "column": 14,
+   "column": 13,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -14840,7 +14881,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14,
+   "column": 13,
    "startStep": "State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant."
   },
   {
@@ -14881,7 +14922,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14,
+   "column": 13,
    "startStep": "Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument."
   },
   {
@@ -15374,7 +15415,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 14,
+   "column": 13,
    "startStep": "Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound."
   },
   {
@@ -15497,7 +15538,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15,
+   "column": 14,
    "startStep": "First prove a μ-sized convex strip can avoid the old tuple supports, then state realization over the outside layout."
   },
   {
@@ -16656,7 +16697,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "infra_14_4_assemble",
@@ -17007,7 +17048,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 15
+   "column": 14
   },
   {
    "id": "infra_14_4_zero_system",
@@ -17281,7 +17322,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 16
+   "column": 15
   },
   {
    "id": "infra_14_5_remaining",
@@ -50491,15 +50532,15 @@
    "label": "lemma_8_5 assemble English steps",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_8_5; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_8_5; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "lemma_8_5 assemble English steps",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
@@ -50513,12 +50554,9 @@
     "infra_85_small_pair_system_general",
     "lemma_8_4"
    ],
-   "blockers": [
-    "infra_85_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -50542,20 +50580,18 @@
    "label": "Lem 8.5 chain unions above a threshold",
    "section": 8,
    "file": "AEC/Section8/infra_85_core.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The chain-union conclusion is assembled without a direct sorry, conditional on stage-contained and spanning-tuple whole-base transfer.",
+   "detail": "Whole-base transfer for stage-contained and spanning tuples gives domination of the raw union. Finite mark continuity then makes it a marked union.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.5 chain unions above a threshold",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_85_spanning_transfer"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_85_spanning_transfer",
@@ -50564,7 +50600,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -50848,20 +50883,18 @@
    "label": "infra_85_remaining: remaining hole upstream of infra_85_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_85_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 8.5 assemble residual; English-step tips not discharged for general W.",
+   "detail": "The general marked-pair chain-union conclusion follows from infra_85_core.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "infra_85_remaining: remaining hole upstream of infra_85_assemble",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_85_core"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -50881,7 +50914,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -50932,14 +50964,13 @@
    "label": "8.5 whole-base transfer for a spanning tuple",
    "section": 8,
    "file": "AEC/Section8/Lemma85Spanning.lean",
-   "status": "provisional",
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Case split proved: countable-cofinality chains use compatible small-pair maps and retractions; uncountable-cofinality chains remain open at proper limit stages.",
+   "status": "done",
+   "detail": "Both cofinality cases transfer a spanning tuple jointly with the mark to the same comparison object over the whole union base.",
    "path": "main",
    "sorryCount": 0,
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -50948,15 +50979,13 @@
    "paperGoal": false,
    "paper": "8.5 whole-base transfer for a spanning tuple",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "holes": [],
    "deps": [
     "infra_85_countable_transfer",
     "infra_85_uncountable_transfer"
    ],
-   "blockers": [
-    "infra_85_uncountable_transfer"
-   ],
+   "blockers": [],
    "difficulty": {
     "score": 116,
     "tier": "T4",
@@ -51014,23 +51043,22 @@
    "label": "8.5 spanning transfer for uncountably cofinal chains",
    "section": 8,
    "file": "AEC/Section8/Lemma85Spanning.lean",
-   "status": "open",
-   "detail": "Transfer a spanning tuple through proper limit stages when the chain has no cofinal ω-sequence. Compact placement, coherent local realizability, and Lemma 8.4 must preserve whole-limit types over the union base.",
+   "status": "done",
+   "detail": "Induction on cofinality marks the raw unions of proper prefixes. Compatible small-pair maps and the two final retraction families transfer the spanning tuple over the whole union base.",
    "path": "main",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Construct compatible small-pair maps through successor stages and schedule retraction families at each proper limit and the final limit.",
+   "startStep": "",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 spanning transfer for uncountably cofinal chains",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "holes": [],
    "deps": [],
    "blockers": [],
@@ -51113,9 +51141,7 @@
     "lemma_8_5"
    ],
    "blockers": [
-    "infra_86_from_lemma_8_5",
-    "infra_86_remaining",
-    "lemma_8_5"
+    "infra_86_remaining"
    ],
    "axioms": [
     "propext",
@@ -51462,9 +51488,9 @@
    "label": "8.6 from Lemma 8.5",
    "section": 8,
    "file": "AEC/Section8/Theorem86Steps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). English: Lem 8.5 supplies union-object and upper-bound assertions.",
+   "detail": "English: Lem 8.5 supplies union-object and upper-bound assertions.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -51476,9 +51502,7 @@
    "deps": [
     "lemma_8_5"
    ],
-   "blockers": [
-    "lemma_8_5"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -51550,7 +51574,7 @@
    "label": "Thm 8.6 doubled scheme",
    "section": 8,
    "file": "AEC/Section8/infra_86_scheme.lean",
-   "status": "blocked",
+   "status": "open",
    "blocker": null,
    "detail": "The marked-pair construction is a working scheme on the doubled shape.",
    "path": "main",
@@ -51561,9 +51585,7 @@
    "verified": false,
    "sorryCount": 1,
    "holes": [],
-   "blockers": [
-    "lemma_8_5"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "lemma_8_5"
@@ -51587,7 +51609,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Define the doubled system shape and prove its object and arrow clauses independently."
   },
   {
@@ -51628,7 +51650,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 2,
+   "column": 1,
    "startStep": "Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts."
   },
   {
@@ -51939,7 +51961,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3
+   "column": 2
   },
   {
    "id": "infra_9_2_assemble",
@@ -52505,7 +52527,7 @@
     "Quot.sound"
    ],
    "idk": false,
-   "column": 3,
+   "column": 2,
    "difficulty": {
     "features": {
      "hardDeclaredDeps": 0,
@@ -52600,7 +52622,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 3,
+   "column": 2,
    "startStep": "After the joint-boundary lemma is proved, encode the binary return tree and common accumulator; keep only coherent boundary maps in the invariant."
   },
   {
@@ -52911,7 +52933,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 4,
+   "column": 3,
    "startStep": "After Theorem 9.6 is available, set up the boundary-automorphism orbit contradiction with a bounded fixing tuple."
   },
   {
@@ -53223,7 +53245,7 @@
      "unfinishedBlockers": 0
     }
    },
-   "column": 5,
+   "column": 4,
    "startStep": "After Theorem 9.6 and Lemma 9.7 are available, formalize one back-and-forth step preserving all bounded boundary tests."
   },
   {
@@ -55592,26 +55614,23 @@
    "label": "Lem 8.5",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_8_5 := infra_85_assemble (no sorry on paper goal). Holes on English-step tips. Cycle 95 restatement to the English: increasing chains (LinearOrder index, coherent MarkedArrows on both components, #index ≤ μ) have a marked-pair union U at μ with a cocone, and the common-upper-bound clause into any marked pair at an equal or larger tail level (mirrors HasChainUnions). Hypotheses: IsWorkingPackage W, Section8Arrows W. Open; needs lemma_8_4 (paper proof) and the unrestricted general-scheme Sections 6–7 calculus. Former weaker family-upper-bound statement proved for P.scheme (infra_85_lemma_8_5_single).",
+   "detail": "On a tail of eligible levels, increasing chains of marked pairs of total size μ have a marked-pair union at μ. The union factors into each common marked upper bound at an eligible level at least μ.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
    "paper": "Lem 8.5",
    "sectionTitle": "Section 8",
-   "verified": false,
+   "verified": true,
    "sorryCount": 0,
    "holes": [],
    "deps": [
     "infra_85_assemble"
    ],
-   "blockers": [
-    "infra_85_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71067,7 +71086,9 @@
   }
  ],
  "frontier": [
-  "infra_85_uncountable_transfer"
+  "fid_95_joint_boundary",
+  "infra_86_scheme",
+  "infra_9_1_above"
  ],
- "columnCount": 16
+ "columnCount": 15
 }

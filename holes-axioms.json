@@ -6614,13 +6614,11 @@
   ],
   "infra_85_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_85_core": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6661,7 +6659,6 @@
   ],
   "infra_85_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6672,7 +6669,6 @@
   ],
   "infra_85_spanning_transfer": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6683,7 +6679,6 @@
   ],
   "infra_85_uncountable_transfer": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7164,7 +7159,6 @@
   ],
   "lemma_8_5": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7441,7 +7435,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-12T03:51:32Z",
+ "generated": "2026-12-12T13:30:46Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
