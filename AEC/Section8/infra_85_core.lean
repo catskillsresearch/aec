@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.Lemma85Transfer
+public import AEC.Section8.Lemma85Spanning
 import AEC.Section7.infra_79s_galois_trans
 
 /-!

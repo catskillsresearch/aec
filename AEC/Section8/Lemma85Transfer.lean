@@ -677,64 +677,6 @@ theorem infra_85_stage_transfer [CategoricalUnbounded K]
     exact hv (.inl k)
   · exact hv (.inr a)
 
-/-- Transfer for a tuple not contained in any stage. Independent stage maps do
-not suffice: extend compatible maps via compact placement and Lemma 8.4, and
-schedule both retraction families even for the final limit. The limit type
-calculation itself is `infra_85_types_of_retractions`.
-
-Theorem 7.9 applied to `(mark, d)` isolates relative to the whole tuple, not
-relative to the mark. `General.exists_retraction_closed_pair` gives a small
-source pair but no extension of the old map. At a successor, compact placement
-needs both coherence and simultaneous local realization; the Lemma 8.4 bounded
-separator requires a built layout and does not by itself prove local realization.
-At limits schedule (10)-(11) before taking underlying unions, without assuming
-marked chain closure at the smaller level. -/
-theorem infra_85_spanning_transfer [CategoricalUnbounded K]
-    (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
-    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible)
-    (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
-    ∃ R, EligibleSubclass T5 R ∧
-      ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
-        (C : MarkedChain85 W P μ I) (U : C.RawUnion) (B : W.Object μ C.eligible)
-        (j : SystemArrow K S (W.asSystem C.eligible U.X) (W.asSystem C.eligible B))
-        (hj : W.permitted (X := U.X) (Y := B) j)
-        (b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)),
-        (∃ e, SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
-          (P.assign C.eligible U.X) e (Equiv.refl _)) →
-        SameGaloisType (asTuple U.incl U.incl_arrow U.mark) (asTuple j hj b)
-          (Equiv.refl _) (Equiv.refl _) →
-        AllDominated j hj _ b →
-        ∀ (α : Type u) (d : α → Occurrence K S (W.asSystem C.eligible U.Y)),
-          #α < μ → ¬ U.InOneStage d → U.TransfersTupleTo B j hj b d := by
-  sorry
-
-/-- Choose the transfer levels before the chain; both cases then use the same
-comparison object and the same realization of the prescribed mark. -/
-theorem infra_85_transfers_to_by_cases [CategoricalUnbounded K]
-    (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
-    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
-    ∃ R, EligibleSubclass W.eligible R ∧
-      ∀ μ, μ ∈ R → ∀ (I : Type u) [LinearOrder I] [Nonempty I]
-        (C : MarkedChain85 W P μ I) (U : C.RawUnion) (B : W.Object μ C.eligible)
-        (j : SystemArrow K S (W.asSystem C.eligible U.X) (W.asSystem C.eligible B))
-        (hj : W.permitted (X := U.X) (Y := B) j)
-        (b : (C.pair C.origin).bIdx → Occurrence K S (W.asSystem C.eligible B)),
-        (∃ e, SameGaloisType (asTuple U.incl U.incl_arrow U.mark)
-          (P.assign C.eligible U.X) e (Equiv.refl _)) →
-        SameGaloisType (asTuple U.incl U.incl_arrow U.mark) (asTuple j hj b)
-          (Equiv.refl _) (Equiv.refl _) →
-        AllDominated j hj _ b → U.TransfersTo B j hj b := by
-  obtain ⟨Rs, hs, stage⟩ := infra_85_stage_transfer hW hTA W.eligible hElig
-  obtain ⟨Rl, hl, spanning⟩ :=
-    infra_85_spanning_transfer hW harr hfix hiso hTA hord hElig W.eligible hElig
-  refine ⟨Rs ∩ Rl, hs.inter hl, ?_⟩
-  rintro μ ⟨hμs, hμl⟩ I _ _ C U B j hj b hr hm hd α d hα
-  by_cases h : U.InOneStage d
-  · exact stage μ hμs I C U B j hj b hr hm hd α d hα h
-  · exact spanning μ hμl I C U B j hj b hr hm hd α d hα h
-
 end MarkedChain85.RawUnion
 
 end AEC
