@@ -83,6 +83,7 @@ structure Template83ChartProvenance {K : AbstractElementaryClass.{u}} {S : Syste
     (D : Template83G W P R DD SL Hc) : Prop where
   baseTerms : Nonempty (Template83ChartBaseTerms D)
   upperTerms : Nonempty (Template83ChartUpperTerms D)
+  template_eq : D.F = Charts83G.FbT Hc
 
 /-- English (Lemma 8.3 proof, aec.tex 3362-3370): "Write the resulting chart orders as J_H, W_H,
 Z_H, and the underlying objects as X_H, Y_H, L_H. The evaluation and representation functions give
@@ -185,7 +186,7 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       finitary := hfin, smallF := Charts83G.infra_83_eval_small_general Hc A, retSupp := hrS
       cJH := Charts83G.cH Hc A 0, cWH := Charts83G.cH Hc A 2, chartLink := hlink
       repX := rX, repL := rL, occTerm := hoT, vtxH := hvH, repLH := hrL }, rfl, ?_⟩
-  refine ⟨?_, ?_⟩
+  refine ⟨?_, ?_, rfl⟩
   · refine ⟨{
       chartBaseTerm := ?_
       chartBaseTerm_edge := ?_

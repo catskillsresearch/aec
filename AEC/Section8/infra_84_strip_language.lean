@@ -112,16 +112,90 @@ structure StripLanguage (D : Lemma83Data W P) where
 
 end Lemma83Data
 
-/-- The retained doubled template has positive-arity finite support on arbitrary linear orders.
-The constructor uses `FbT`, but the retained X-chart identification only covers
-eligible well-orders, not arbitrary linear orders. Positive arity allows
-translation even over the empty order. -/
+/-- Each half of the doubled template uses its chart's finite-stage labels.
+For an edge crossing the two halves, compare the two placements of the joint
+finite support using the commuting square of the template arrow. -/
+private theorem fbT_positiveFiniteSupport {R : Set Cardinal.{u}} {SL : SampleLang83G W P R}
+    (Hc : Hulls83G SL) :
+    ∃ fs : (Charts83G.FbT Hc).FiniteSupport, ∀ v l, 0 < fs.arity v l := by
+  classical
+  let F := Charts83G.FbT Hc
+  let kind : S.doubled.Vertex → Fin 3 := Sum.elim (fun _ => 0) (fun _ => 1)
+  let vertex : S.doubled.Vertex → S.Vertex := Sum.elim id id
+  let Lab (v : S.doubled.Vertex) := Charts83G.ChPullLabelT Hc (kind v) SL.fs (vertex v)
+  let ar (v) (l : Lab v) := l.stage + 1
+  let read {I : Type u} [LinearOrder I] [Nonempty I] (v : S.doubled.Vertex) :
+      SupportTerm (Lab v) (ar v) I → ((F.present I).obj v).carrier := by
+    cases v with
+    | inl v => exact Charts83G.chPullRealizeT Hc 0 SL.fs v
+    | inr v => exact Charts83G.chPullRealizeT Hc 1 SL.fs v
+  have move {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
+      (f : I ↪o J) (v) (t : SupportTerm (Lab v) (ar v) I) :
+      (F.onOrder f).onVertex v (read v t) = read v (SupportTerm.along f t) := by
+    cases v with
+    | inl v => exact Charts83G.chPullRealize_mapT Hc 0 SL.fs f v t
+    | inr v => exact Charts83G.chPullRealize_mapT Hc 1 SL.fs f v t
+  refine ⟨{
+    Lab := Lab, arity := ar, realize := read
+    realize_surjective := ?_, realize_map := move
+    pattern_vertex := ?_, pattern_edge := ?_
+  }, fun _ _ => Nat.succ_pos _⟩
+  · intro I _ _ v
+    cases v with
+    | inl v => exact Charts83G.chPullRealize_surjectiveT Hc 0 SL.fs v
+    | inr v => exact Charts83G.chPullRealize_surjectiveT Hc 1 SL.fs v
+  · intro I _ _ v
+    cases v with
+    | inl v => exact (Charts83G.chPullFST Hc 0 SL.fs).pattern_vertex (I := I) v
+    | inr v => exact (Charts83G.chPullFST Hc 1 SL.fs).pattern_vertex (I := I) v
+  · intro I _ _ i j h a b p p' q q' hp hp' hq hq' hpat
+    let xs := Sum.elim p q
+    let ys := Sum.elim p' q'
+    have heq : ∀ z w, xs z = xs w ↔ ys z = ys w := by
+      rintro (k | k) (l | l)
+      · exact hp.injective.eq_iff.trans hp'.injective.eq_iff.symm
+      · exact (hpat k l).1
+      · exact eq_comm.trans ((hpat l k).1.trans eq_comm)
+      · exact hq.injective.eq_iff.trans hq'.injective.eq_iff.symm
+    have hlt : ∀ z w, xs z < xs w ↔ ys z < ys w := by
+      rintro (k | k) (l | l)
+      · exact hp.lt_iff_lt.trans hp'.lt_iff_lt.symm
+      · exact (hpat k l).2.1
+      · exact (hpat l k).2.2
+      · exact hq.lt_iff_lt.trans hq'.lt_iff_lt.symm
+    obtain ⟨e, he⟩ := Charts83G.finiteConfig_orderIso xs ys heq hlt
+    let U := Finset.univ.image xs
+    let coord (z) : ↥U := ⟨xs z, Finset.mem_image_of_mem xs (Finset.mem_univ z)⟩
+    let : Nonempty ↥U := ⟨coord (.inl 0)⟩
+    let ta : SupportTerm (Lab i) (ar i) ↥U := ⟨a, fun k => coord (.inl k), fun _ _ hk => hp hk⟩
+    let tb : SupportTerm (Lab j) (ar j) ↥U := ⟨b, fun k => coord (.inr k), fun _ _ hk => hq hk⟩
+    have placed (f : ↥U ↪o I) :
+        (F.present I).edge h (read i (SupportTerm.along f ta)) = read j (SupportTerm.along f tb) ↔
+          (F.present ↥U).edge h (read i ta) = read j tb := by
+      rw [← move f i ta, ← move f j tb]
+      have hc := DFunLike.congr_fun ((F.onOrder f).comm h) (read i ta)
+      simp only [Language.Embedding.comp_apply] at hc
+      rw [← hc]
+      exact ((F.onOrder f).onVertex j).injective.eq_iff
+    let g := e.toOrderEmbedding.trans (OrderEmbedding.subtype (· ∈ Finset.univ.image ys))
+    have ha : SupportTerm.along g ta = ⟨a, p', hp'⟩ :=
+      SupportTerm.ext_of_label_eq rfl fun k => congrArg Subtype.val (he (.inl k))
+    have hb : SupportTerm.along g tb = ⟨b, q', hq'⟩ :=
+      SupportTerm.ext_of_label_eq rfl fun k => congrArg Subtype.val (he (.inr k))
+    have hg := placed g
+    rw [ha, hb] at hg
+    exact (placed (OrderEmbedding.subtype (· ∈ U))).trans hg.symm
+
+/-- The retained template is the doubled chart construction, so its
+positive-arity finite support is available on arbitrary linear orders. -/
 theorem infra_84_source_strip_finite_support [CategoricalUnbounded K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     ∃ fs : (source.toLemma83Data hpack harr hiso).template.FiniteSupport,
       ∀ v l, 0 < fs.arity v l := by
-  sorry
+  change ∃ fs : source.source.data.F.FiniteSupport, ∀ v l, 0 < fs.arity v l
+  rw [source.chart.template_eq]
+  exact fbT_positiveFiniteSupport source.source.hulls
 
 /-- The Y chart's natural presentation, restricted to the source tail. -/
 noncomputable def infra_84_source_strip_y_presentation {DD : DistinguishedData W}
