@@ -8050,5 +8050,18 @@
   "score": 104,
   "tier": "T5",
   "tierName": "major theorem"
+ },
+ "nodes": {},
+ "infra_85_uncountable_transfer": {
+  "score": 116,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "At proper limits, whole small-pair enumerations need a bounded type match; compact placement and Lemma 8.4 must supply coherent local realizability.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
  }
 }

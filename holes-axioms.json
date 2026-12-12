@@ -6624,6 +6624,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_85_countable_transfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_85_extend_via_84_general": [
    "propext",
    "Classical.choice",
@@ -6673,6 +6678,12 @@
   ],
   "infra_85_stage_transfer": [
    "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_85_uncountable_transfer": [
+   "propext",
+   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7430,7 +7441,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-12T03:15:29Z",
+ "generated": "2026-12-12T03:51:32Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8742,6 +8753,7 @@
   "infra_84_two_segment_witness": "theorem",
   "infra_85_assemble": "theorem",
   "infra_85_core": "theorem",
+  "infra_85_countable_transfer": "theorem",
   "infra_85_extend_via_84_general": "theorem",
   "infra_85_fix_level_general": "theorem",
   "infra_85_isolation_proper_general": "theorem",
@@ -8752,6 +8764,7 @@
   "infra_85_small_pair_system_general": "theorem",
   "infra_85_spanning_transfer": "theorem",
   "infra_85_stage_transfer": "theorem",
+  "infra_85_uncountable_transfer": "theorem",
   "infra_86_arrows": "theorem",
   "infra_86_assemble": "theorem",
   "infra_86_componentwise_coherence": "theorem",

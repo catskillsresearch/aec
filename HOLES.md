@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T03:15:29Z\
-**`sorry` tokens in `AEC/`:** 28 · 13 open · 30 blocked · 0 deferred · 0 idk · 1693 done + 94 provisional · 1830 nodes.
+**Updated:** 2026-12-12T03:51:47Z\
+**`sorry` tokens in `AEC/`:** 28 · 13 open · 30 blocked · 0 deferred · 0 idk · 1694 done + 95 provisional · 1832 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -16,20 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_84_assemble` | provisional | done |
-| `infra_84_core` | provisional | done |
-| `infra_84_determine_general` | provisional | done |
-| `infra_84_layout_type_general` | provisional | done |
-| `infra_84_questioned_small_test_general` | provisional | done |
-| `infra_84_remaining` | provisional | done |
-| `infra_84_small_witness_general` | provisional | done |
-| `infra_84_source_strip_finite_support` | open | done |
-| `infra_84_source_strip_language` | provisional | done |
-| `infra_85_extend_via_84_general` | provisional | done |
-| `infra_85_fix_level_general` | provisional | done |
-| `lemma_8_4` | provisional | done |
+_None._
 
 ## Open now
 
@@ -46,7 +33,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple | `AEC/Section8/Lemma85Transfer.lean` | Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits. |  |
+| `infra_85_uncountable_transfer` | infra | 8.5 spanning transfer for uncountably cofinal chains | `AEC/Section8/Lemma85Spanning.lean` | Construct compatible small-pair maps through successor stages and schedule retraction families at each proper limit and the final limit. |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
 
 ## Deferred (needs a reviewed first step)
@@ -535,19 +522,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 
 | Status | Node | Kind | Label | Blocked by |
 |---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
 | done | `audit_7_12_vacuous` | audit | Audit: lemma_7_12 vacuous (empty chain) |  |
 | done | `fid_72_mixed_sentence` | fid | fid_72_mixed_sentence |  |
 | done | `fid_75_clauses` | fid | fid_75_clauses |  |
@@ -961,6 +935,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1661,6 +1648,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
 | provisional | `infra_85_assemble` | infra | lemma_8_5 assemble English steps | `infra_85_remaining` |
 | provisional | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `infra_85_spanning_transfer` |
+| done | `infra_85_countable_transfer` | infra | 8.5 spanning transfer for countably cofinal chains |  |
 | done | `infra_85_extend_via_84_general` | infra | 8.5 extend maps via Lem 8.4 testing (general) |  |
 | done | `infra_85_fix_level_general` | infra | 8.5 fix µ closed under 8.4 (general) |  |
 | done | `infra_85_isolation_proper_general` | infra | 8.5 isolation at proper stages (general) |  |
@@ -1669,8 +1657,9 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_85_mark_continuity_general` | infra | 8.5 mark stationary continuity (general) |  |
 | provisional | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble | `infra_85_core` |
 | done | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
-| open | `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple |  |
+| provisional | `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple | `infra_85_uncountable_transfer` |
 | done | `infra_85_stage_transfer` | infra | 8.5 whole-base transfer for a stage-contained tuple |  |
+| open | `infra_85_uncountable_transfer` | infra | 8.5 spanning transfer for uncountably cofinal chains |  |
 | done | `infra_86_arrows` | infra | 8.6 arrows of C^b preserve its data |  |
 | provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
 | done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |

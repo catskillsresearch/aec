@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-12T03:15:29Z",
+ "updated": "2026-12-12T03:51:47Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 28,
- "doneCount": 1693,
+ "doneCount": 1694,
  "counts": {
   "open": 13,
   "blocked": 30,
   "deferred": 0,
-  "provisional": 94,
-  "done": 1693,
+  "provisional": 95,
+  "done": 1694,
   "idk": 0
  },
  "goalCounts": {
@@ -23,8 +23,8 @@
   "open": 13,
   "blocked": 30,
   "deferred": 0,
-  "provisional": 65,
-  "done": 1522,
+  "provisional": 66,
+  "done": 1523,
   "idk": 0
  },
  "legend": {
@@ -47,68 +47,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_84_assemble",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_core",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_determine_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_layout_type_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_questioned_small_test_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_remaining",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_small_witness_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_source_strip_finite_support",
-   "from": "open",
-   "to": "done"
-  },
-  {
-   "id": "infra_84_source_strip_language",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_85_extend_via_84_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "infra_85_fix_level_general",
-   "from": "provisional",
-   "to": "done"
-  },
-  {
-   "id": "lemma_8_4",
-   "from": "provisional",
-   "to": "done"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -50644,6 +50583,44 @@
    "column": 1
   },
   {
+   "id": "infra_85_countable_transfer",
+   "label": "8.5 spanning transfer for countably cofinal chains",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Countable.lean",
+   "status": "done",
+   "detail": "Proved by a cofinal ω sequence of small stage pairs. Each bounded list is extended with Proposition 7.5; the final limit uses scheduled retractions and the retraction type lemma.",
+   "path": "main",
+   "sorryCount": 0,
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "startStep": "",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 spanning transfer for countably cofinal chains",
+   "sectionTitle": "Section 8",
+   "verified": true,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Build a countable small-pair tower, extend bounded lists through each stage, and schedule the final retractions.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": false,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
    "id": "infra_85_extend_via_84_general",
    "label": "8.5 extend maps via Lem 8.4 testing (general)",
    "section": 8,
@@ -50954,11 +50931,11 @@
    "id": "infra_85_spanning_transfer",
    "label": "8.5 whole-base transfer for a spanning tuple",
    "section": 8,
-   "file": "AEC/Section8/Lemma85Transfer.lean",
-   "status": "open",
-   "detail": "Transfer a tuple not contained in any one chain stage. The proposed route builds compatible small-pair maps using compact placement and Lemma 8.4, with both retraction families scheduled through proper and final limits.",
+   "file": "AEC/Section8/Lemma85Spanning.lean",
+   "status": "provisional",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Case split proved: countable-cofinality chains use compatible small-pair maps and retractions; uncountable-cofinality chains remain open at proper limit stages.",
    "path": "main",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "declKind": "theorem",
    "axioms": [
     "propext",
@@ -50966,25 +50943,30 @@
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits.",
+   "startStep": "",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 whole-base transfer for a spanning tuple",
    "sectionTitle": "Section 8",
    "verified": false,
    "holes": [],
-   "deps": [],
-   "blockers": [],
+   "deps": [
+    "infra_85_countable_transfer",
+    "infra_85_uncountable_transfer"
+   ],
+   "blockers": [
+    "infra_85_uncountable_transfer"
+   ],
    "difficulty": {
     "score": 116,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Build compatible small-pair maps preserving full-base joint types and schedule retractions at proper and final limits.",
+    "reason": "The countable-cofinality case is proved; finish the uncountable-cofinality proper-limit construction.",
     "features": {
-     "hardDeclaredDeps": 0,
+     "hardDeclaredDeps": 1,
      "sorryAxInAxioms": true,
      "statementTokens": null,
-     "unfinishedBlockers": 0
+     "unfinishedBlockers": 1
     }
    },
    "column": 1
@@ -51021,6 +51003,45 @@
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": false,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_85_uncountable_transfer",
+   "label": "8.5 spanning transfer for uncountably cofinal chains",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Spanning.lean",
+   "status": "open",
+   "detail": "Transfer a spanning tuple through proper limit stages when the chain has no cofinal ω-sequence. Compact placement, coherent local realizability, and Lemma 8.4 must preserve whole-limit types over the union base.",
+   "path": "main",
+   "sorryCount": 1,
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "startStep": "Construct compatible small-pair maps through successor stages and schedule retraction families at each proper limit and the final limit.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 spanning transfer for uncountably cofinal chains",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 116,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "At proper limits, whole small-pair enumerations need a bounded type match; compact placement and Lemma 8.4 must supply coherent local realizability.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
      "statementTokens": null,
      "unfinishedBlockers": 0
     }
@@ -70900,6 +70921,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_85_countable_transfer",
+   "to": "infra_85_spanning_transfer",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_uncountable_transfer",
+   "to": "infra_85_spanning_transfer",
+   "kind": "hard"
+  },
+  {
    "from": "lemma_6_1",
    "to": "proposition_6_3",
    "kind": "soft",
@@ -71036,7 +71067,7 @@
   }
  ],
  "frontier": [
-  "infra_85_spanning_transfer"
+  "infra_85_uncountable_transfer"
  ],
  "columnCount": 16
 }
