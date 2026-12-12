@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T13:31:14Z\
+**Updated:** 2026-12-12T13:45:15Z\
 **`sorry` tokens in `AEC/`:** 27 · 13 open · 29 blocked · 0 deferred · 0 idk · 1701 done + 89 provisional · 1832 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,16 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_85_assemble` | provisional | done |
-| `infra_85_core` | provisional | done |
-| `infra_85_remaining` | provisional | done |
-| `infra_85_spanning_transfer` | provisional | done |
-| `infra_85_uncountable_transfer` | open | done |
-| `infra_86_from_lemma_8_5` | provisional | done |
-| `infra_86_scheme` | blocked | open |
-| `lemma_8_5` | provisional | done |
+_None._
 
 ## Open now
 
