@@ -113,9 +113,9 @@ structure StripLanguage (D : Lemma83Data W P) where
 end Lemma83Data
 
 /-- The retained doubled template has positive-arity finite support on arbitrary linear orders.
-The constructor uses `FbT`, but the retained provenance currently identifies
-only its X chart on eligible well-orders; well-orders do not cover arbitrary
-linear orders. Positive arity allows translation even over the empty order. -/
+The constructor uses `FbT`, but the retained X-chart identification only covers
+eligible well-orders, not arbitrary linear orders. Positive arity allows
+translation even over the empty order. -/
 theorem infra_84_source_strip_finite_support [CategoricalUnbounded K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
@@ -180,10 +180,9 @@ def Infra84StripRealizes [CategoricalUnbounded K]
       W.permitted (X := (D.val I hI).Y) (Y := N.pres hI I rfl) a ∧
       ∀ t, a.mapOcc (D.stripOcc fs hI t) = N.occ hI I rfl (tr.term t)
 
-/-- Retain both the natural term translation and its realization in the actual
-Y objects. The construction currently exports only X-side chart provenance.
-The X-to-Y term representation lemmas apply to the concrete charts, but the
-retained template and its Y reading still need to be connected to those charts. -/
+/-- Choose Y-chart representatives on each label's finite input order, then
+substitute positions. The retained upper-chart identification gives naturality
+and realizes the translation by a permitted arrow on eligible well-orders. -/
 theorem infra_84_source_strip_translation [CategoricalUnbounded K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
@@ -192,7 +191,110 @@ theorem infra_84_source_strip_translation [CategoricalUnbounded K]
     ∃ tr : Infra84StripTranslation (source.toLemma83Data hpack harr hiso) fs
       (Charts83G.chPullFST source.source.hulls 1 source.source.samples.fs),
       Infra84StripRealizes source hpack harr hiso fs tr := by
-  sorry
+  classical
+  let D := source.toLemma83Data hpack harr hiso
+  let Tm := Charts83G.chPullTemplateT source.source.hulls 1
+  let ys := Charts83G.chPullFST source.source.hulls 1 source.source.samples.fs
+  obtain ⟨chart⟩ := source.chart.upperTerms
+  let read : ∀ {I : Type u} [LinearOrder I] [Nonempty I],
+      SupportTerm (D.StripLabel fs) (D.stripArity fs) I →
+        Occurrence K S (Tm.present I) := by
+    intro I _ _
+    rintro ⟨⟨v, l⟩, pos, inc⟩
+    cases v with
+    | inl v =>
+      exact ⟨v, chart.upperTerm I v ((D.template.present I).edge
+        (show S.doubled.specified (Sum.inl v) (Sum.inr v) from rfl)
+        (fs.realize _ ⟨l, pos, inc⟩))⟩
+    | inr v => exact ⟨v, chart.upperTerm I v (fs.realize _ ⟨l, pos, inc⟩)⟩
+  have read_along {I J : Type u} [LinearOrder I] [Nonempty I]
+      [LinearOrder J] [Nonempty J] (f : I ↪o J)
+      (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I) :
+      read (SupportTerm.along f t) = (Tm.onOrder f).mapOcc (read t) := by
+    obtain ⟨⟨v, l⟩, pos, inc⟩ := t
+    cases v with
+    | inl v =>
+      have hc := DFunLike.congr_fun ((D.template.onOrder f).comm
+        (show S.doubled.specified (Sum.inl v) (Sum.inr v) from rfl))
+        (fs.realize _ ⟨l, pos, inc⟩)
+      simp only [Language.Embedding.comp_apply] at hc
+      apply congrArg (fun x => (⟨v, x⟩ : Occurrence K S (Tm.present J)))
+      exact ((congrArg (fun x => chart.upperTerm J v ((D.template.present J).edge
+          (show S.doubled.specified (Sum.inl v) (Sum.inr v) from rfl) x))
+        (fs.realize_map f (Sum.inl v) ⟨l, pos, inc⟩).symm).trans
+        (congrArg (chart.upperTerm J v) hc.symm)).trans
+        (chart.upperTerm_natural I J f v _)
+    | inr v =>
+      apply congrArg (fun x => (⟨v, x⟩ : Occurrence K S (Tm.present J)))
+      exact (congrArg (chart.upperTerm J v)
+        (fs.realize_map f (Sum.inr v) ⟨l, pos, inc⟩).symm).trans
+        (chart.upperTerm_natural I J f v _)
+  let eval : ∀ {I : Type u} [LinearOrder I] [Nonempty I],
+      SupportTerm (General.SigLab (W := W.withTemplate Tm) ys)
+        (General.sigArity (W := W.withTemplate Tm) ys) I →
+        Occurrence K S (Tm.present I) :=
+    fun t => ⟨t.label.1, ys.realize t.label.1 (General.sigTerm t)⟩
+  have eval_along {I J : Type u} [LinearOrder I] [Nonempty I]
+      [LinearOrder J] [Nonempty J] (f : I ↪o J)
+      (t : SupportTerm (General.SigLab (W := W.withTemplate Tm) ys)
+        (General.sigArity (W := W.withTemplate Tm) ys) I) :
+      eval (SupportTerm.along f t) = (Tm.onOrder f).mapOcc (eval t) := by
+    exact congrArg (fun x => (⟨t.label.1, x⟩ : Occurrence K S (Tm.present J)))
+      (ys.realize_map f t.label.1 (General.sigTerm t)).symm
+  let seed (l : D.StripLabel fs) :
+      SupportTerm (D.StripLabel fs) (D.stripArity fs)
+        (ULift.{u} (Fin (D.stripArity fs l))) :=
+    ⟨l, ULift.up, fun _ _ h => h⟩
+  let (l : D.StripLabel fs) : Nonempty (ULift.{u} (Fin (D.stripArity fs l))) :=
+    ⟨⟨⟨0, hpositive l.1 l.2⟩⟩⟩
+  have hrep (l : D.StripLabel fs) :
+      ∃ s : SupportTerm (General.SigLab (W := W.withTemplate Tm) ys)
+        (General.sigArity (W := W.withTemplate Tm) ys)
+        (ULift.{u} (Fin (D.stripArity fs l))), eval s = read (seed l) := by
+    obtain ⟨s, hs⟩ := ys.realize_surjective (read (seed l)).1 (read (seed l)).2
+    refine ⟨⟨⟨(read (seed l)).1, s.label⟩, s.pos, s.increasing⟩, ?_⟩
+    exact congrArg (fun x => (⟨(read (seed l)).1, x⟩ :
+      Occurrence K S (Tm.present (ULift.{u} (Fin (D.stripArity fs l)))))) hs
+  choose rep hrep using hrep
+  let posMap {I : Type u} [LinearOrder I]
+      (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I) :
+      ULift.{u} (Fin (D.stripArity fs t.label)) ↪o I :=
+    OrderEmbedding.ofStrictMono (fun a => t.pos a.down) (fun _ _ h => t.increasing h)
+  let tr : Infra84StripTranslation D fs ys := {
+    term := fun t => SupportTerm.along (posMap t) (rep t.label)
+    along := fun f t => rfl }
+  have hterm {I : Type u} [LinearOrder I] [Nonempty I]
+      (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I) :
+      eval (tr.term t) = read t := by
+    change eval (SupportTerm.along (posMap t) (rep t.label)) = _
+    exact (eval_along (posMap t) (rep t.label)).trans
+      ((congrArg (Tm.onOrder (posMap t)).mapOcc (hrep t.label)).trans
+        (read_along (posMap t) (seed t.label)).symm)
+  refine ⟨tr, ?_⟩
+  intro I _ _ _ hI
+  let : Fact (IsPadded I) := ⟨infra_84_wellOrder_padded I⟩
+  let N := infra_84_source_strip_y_presentation source
+  obtain ⟨a, ha, he⟩ := chart.upperTerm_realizes I hI
+  refine ⟨a, ha, ?_⟩
+  intro t
+  let embed (x : Occurrence K S (Tm.present I)) :
+      Occurrence K S (W.asSystem (D.hT.1 hI) (N.pres hI I rfl)) :=
+    ⟨x.1, N.e hI I rfl x.1 x.2⟩
+  have ht := congrArg embed (hterm t)
+  change N.occ hI I rfl (tr.term t) = embed (read t) at ht
+  refine Eq.trans ?_ ht.symm
+  obtain ⟨⟨v, l⟩, pos, inc⟩ := t
+  cases v with
+  | inl v =>
+    change (⟨v, a.onVertex v ((D.val I hI).incl.onVertex v
+      (D.eX I hI v (fs.realize _ ⟨l, pos, inc⟩)))⟩ : Occurrence K S
+      (W.asSystem (D.hT.1 hI) (N.pres hI I rfl))) = _
+    rw [(D.values I hI).2.1]
+    exact congrArg (fun x => (⟨v, x⟩ : Occurrence K S
+      (W.asSystem (D.hT.1 hI) (N.pres hI I rfl)))) (he v _)
+  | inr v =>
+    exact congrArg (fun x => (⟨v, x⟩ : Occurrence K S
+      (W.asSystem (D.hT.1 hI) (N.pres hI I rfl)))) (he v _)
 
 /-- Calibrate a bounded joint list in the actual upper object against the
 translated list in the concrete Y-chart presentation. This is a joint diagram

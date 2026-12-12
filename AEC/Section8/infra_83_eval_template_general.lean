@@ -54,11 +54,35 @@ structure Template83ChartBaseTerms {K : AbstractElementaryClass.{u}} {S : System
       (W.template.onOrder (Charts83G.chMap Hc 0 f)).onVertex v
         (chartBaseTerm I hI v x)
 
+/-- The upper chart identification on all nonempty orders, with its actual
+permitted realization at eligible levels. -/
+structure Template83ChartUpperTerms {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
+    {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
+    (D : Template83G W P R DD SL Hc) where
+  upperTerm : ∀ (I : Type u) [LinearOrder I] [Nonempty I] (v : S.Vertex),
+    ((D.F.present I).obj (Sum.inr v)).carrier ≃[K.τ]
+      ((W.template.present (Charts83G.Ch Hc 1 I)).obj v).carrier
+  upperTerm_natural : ∀ (I J : Type u) [LinearOrder I] [Nonempty I]
+    [LinearOrder J] [Nonempty J] (f : I ↪o J) (v : S.Vertex)
+    (x : ((D.F.present I).obj (Sum.inr v)).carrier),
+    upperTerm J v ((D.F.onOrder f).onVertex (Sum.inr v) x) =
+      (W.template.onOrder (Charts83G.chMap Hc 1 f)).onVertex v (upperTerm I v x)
+  upperTerm_realizes : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
+    (hI : #I ∈ D.T),
+    ∃ a : SystemArrow K S (W.asSystem (D.hT.1 hI) (D.Y I hI))
+        (W.asSystem (D.hT.1 hI) (Charts83G.Yo Hc D.toEvalCol83G SL.pres I hI)),
+      W.permitted (X := D.Y I hI)
+        (Y := Charts83G.Yo Hc D.toEvalCol83G SL.pres I hI) a ∧
+      ∀ v x, a.onVertex v (D.eY I hI v x) =
+        Charts83G.eYo Hc D.toEvalCol83G SL.pres I hI v (upperTerm I v x)
+
 structure Template83ChartProvenance {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc) : Prop where
   baseTerms : Nonempty (Template83ChartBaseTerms D)
+  upperTerms : Nonempty (Template83ChartUpperTerms D)
 
 /-- English (Lemma 8.3 proof, aec.tex 3362-3370): "Write the resulting chart orders as J_H, W_H,
 Z_H, and the underlying objects as X_H, Y_H, L_H. The evaluation and representation functions give
@@ -161,17 +185,26 @@ theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
       finitary := hfin, smallF := Charts83G.infra_83_eval_small_general Hc A, retSupp := hrS
       cJH := Charts83G.cH Hc A 0, cWH := Charts83G.cH Hc A 2, chartLink := hlink
       repX := rX, repL := rL, occTerm := hoT, vtxH := hvH, repLH := hrL }, rfl, ?_⟩
-  refine ⟨?_⟩
-  refine ⟨{
-    chartBaseTerm := ?_
-    chartBaseTerm_edge := ?_
-    chartBaseTerm_natural := ?_ }⟩
-  · intro I _ _ _ hI v
-    exact Language.Equiv.refl K.τ
-      ((W.template.present (Charts83G.Ch Hc 0 I)).obj v).carrier
-  · intro I _ _ _ hI i j h x
-    rfl
-  · intro I J _ _ _ _ _ _ f hI hJ v x
+  refine ⟨?_, ?_⟩
+  · refine ⟨{
+      chartBaseTerm := ?_
+      chartBaseTerm_edge := ?_
+      chartBaseTerm_natural := ?_ }⟩
+    · intro I _ _ _ hI v
+      exact Language.Equiv.refl K.τ
+        ((W.template.present (Charts83G.Ch Hc 0 I)).obj v).carrier
+    · intro I _ _ _ hI i j h x
+      rfl
+    · intro I J _ _ _ _ _ _ f hI hJ v x
+      rfl
+  · refine ⟨{
+      upperTerm := fun I _ _ v => Language.Equiv.refl K.τ
+        ((W.template.present (Charts83G.Ch Hc 1 I)).obj v).carrier
+      upperTerm_natural := fun I J _ _ _ _ f v x => rfl
+      upperTerm_realizes := ?_ }⟩
+    intro I _ _ _ hI
+    refine ⟨SystemArrow.refl _, W.structural_iso _ _ _ (W.isStructIso_refl _), ?_⟩
+    intro v x
     rfl
 
 end
