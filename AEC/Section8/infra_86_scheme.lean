@@ -1,6 +1,7 @@
 module
 
 public import AEC.Section8.ResultsSupport
+public import AEC.Section8.infra_86_presentation
 
 /-!
 - result: Theorem 8.6 (The marked-increment working package)
@@ -31,7 +32,14 @@ theorem infra_86_scheme {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
     ∃ W' : MarkedPairScheme W P,
       IsWorkingPackage W'.scheme ∧ EligibleSubclass R W'.scheme.eligible ∧
       ∀ μ (hμ : μ ∈ W'.scheme.eligible), Nonempty (W'.scheme.Object μ hμ) := by
-  sorry
+  obtain ⟨source, T, ready⟩ :=
+    infra_86_ready W P hW harr hfix hiso hTA hord hElig R hR
+  refine ⟨ready.markedScheme hR hW harr hiso, ?_, ready.subclass, ?_⟩
+  · exact ⟨ready.hasChainUnions hR hW harr hiso, ready.hasMixedDownward hR hW harr hiso,
+      ready.isSaturated hR hW harr hiso, ready.satisfiesExhaustion hR hW harr hiso,
+      ready.hasTermPresentations hR hW harr hiso⟩
+  · intro μ hμ
+    exact ⟨PUnit.unit⟩
 
 end
 end AEC
