@@ -57,6 +57,12 @@ theorem infra_84_questioned_small_test_general
      in U (B.chart_over_U). Also, once U readings are chosen, B.exists_iso_over_AH
      aligns a bounded U list and all of B.AH between the ambients at level μ.
 
+     The helper infra_84_bounded_raw_layout_transfer now proves, for arbitrary B,
+     that any bounded chosen (u, b, z) tuple read through the raw strip arrows has
+     the same diagram as that tuple read through layU and layA, with the questioned
+     tuple order preserved. It does not produce tagged readings for all designated
+     tester terms, which is still the gap below.
+
      The terms can now be generated at the level of B.D.template:
      exists_U_templateTerm reads U through the H chart, exists_AH_templateTerm
      reads AH through the H' chart, incl_templateTerm identifies the inclusion with

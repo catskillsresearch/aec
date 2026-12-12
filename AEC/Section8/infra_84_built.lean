@@ -27,7 +27,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- The mark remains a prescribed realization after transporting it through two marked arrows. -/
-private theorem infra84_marked_realizes_composite
+theorem infra84_marked_realizes_composite
     {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {M N L : MarkedPair K S W P}
