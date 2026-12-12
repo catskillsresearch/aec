@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-12T03:09:32Z",
+ "updated": "2026-12-12T03:15:29Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 29,
- "doneCount": 1681,
+ "sorryCount": 28,
+ "doneCount": 1693,
  "counts": {
-  "open": 14,
+  "open": 13,
   "blocked": 30,
   "deferred": 0,
-  "provisional": 105,
-  "done": 1681,
+  "provisional": 94,
+  "done": 1693,
   "idk": 0
  },
  "goalCounts": {
   "open": 0,
   "blocked": 0,
   "deferred": 0,
-  "provisional": 30,
-  "done": 170,
+  "provisional": 29,
+  "done": 171,
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 14,
+  "open": 13,
   "blocked": 30,
   "deferred": 0,
-  "provisional": 75,
-  "done": 1511,
+  "provisional": 65,
+  "done": 1522,
   "idk": 0
  },
  "legend": {
@@ -49,8 +49,63 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_source_strip_translation",
+   "id": "infra_84_assemble",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_core",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_determine_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_layout_type_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_questioned_small_test_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_remaining",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_small_witness_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_source_strip_finite_support",
    "from": "open",
+   "to": "done"
+  },
+  {
+   "id": "infra_84_source_strip_language",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_85_extend_via_84_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "infra_85_fix_level_general",
+   "from": "provisional",
+   "to": "done"
+  },
+  {
+   "id": "lemma_8_4",
+   "from": "provisional",
    "to": "done"
   }
  ],
@@ -59,7 +114,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 10,
+   "T4": 9,
    "T5": 4
   },
   "blocked": {
@@ -47399,9 +47454,9 @@
    "label": "lemma_8_4 assemble English steps",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assemble English-step tips into lemma_8_4; paper goal is glue with no sorry.",
+   "detail": "Assemble English-step tips into lemma_8_4; paper goal is glue with no sorry.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47421,12 +47476,9 @@
     "infra_84_thin_witness_general",
     "lemma_8_3"
    ],
-   "blockers": [
-    "infra_84_remaining"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47723,9 +47775,9 @@
    "label": "Lem 8.4 testing bound",
    "section": 8,
    "file": "AEC/Section8/infra_84_core.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
+   "detail": "Comparisons beside an isolated small pair are determined by tests below a uniform bound.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47734,9 +47786,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_84_determine_general"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_bound_general",
@@ -47750,7 +47800,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -47773,9 +47822,9 @@
    "label": "8.4 determination",
    "section": 8,
    "file": "AEC/Section8/infra_84_determine_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Agreement on tests of size at most k(σ) determines every joint test of size < ν.",
+   "detail": "Agreement on tests of size at most k(σ) determines every joint test of size < ν.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -47784,10 +47833,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_84_layout_type_general",
-    "infra_84_small_witness_general"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_bound_step_general",
@@ -47803,7 +47849,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -48978,9 +49023,9 @@
    "label": "8.4 layout joint type",
    "section": 8,
    "file": "AEC/Section8/infra_84_layout_type_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). On a tail where Lemma 8.3 holds, the joint type in T and in T' equals the type in layout (8), and the diagrams agree.",
+   "detail": "On a tail where Lemma 8.3 holds, the joint type in T and in T' equals the type in layout (8), and the diagrams agree.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -48989,9 +49034,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_84_source_strip_language"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_built",
@@ -49008,7 +49051,6 @@
    "idk": false,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -49465,9 +49507,9 @@
    "label": "8.4 questioned small-test transfer",
    "section": 8,
    "file": "AEC/Section8/infra_84_questioned_small_test_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Proved for every caller-supplied layout B, with a uniform bound chosen on a closed tail before the frame. The proof is conditional: it uses the strip-language certificate carried by the layout (`layout.language`), which infra_84_source_strip_language must supply. The theorem has no sorry and its own axioms are standard.",
+   "detail": "Proved for every caller-supplied layout B, with a uniform bound chosen on a closed tail before the frame. The proof is conditional: it uses the strip-language certificate carried by the layout (`layout.language`), which infra_84_source_strip_language must supply. The theorem has no sorry and its own axioms are standard.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49479,9 +49521,7 @@
    "deps": [
     "infra_84_source_strip_language"
    ],
-   "blockers": [
-    "infra_84_source_strip_language"
-   ],
+   "blockers": [],
    "idk": false,
    "axioms": [
     "propext",
@@ -49554,9 +49594,9 @@
    "label": "infra_84_remaining: remaining hole upstream of infra_84_assemble",
    "section": 8,
    "file": "AEC/Section8/infra_84_remaining.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Lemma 8.4 assemble residual (Lemma84Conclusion); English-step tips not discharged for general W.",
+   "detail": "Lemma 8.4 assemble residual (Lemma84Conclusion); English-step tips not discharged for general W.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49565,9 +49605,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_84_core"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "difficulty": {
     "score": 50,
@@ -49587,7 +49625,6 @@
    "column": 1,
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -49730,9 +49767,9 @@
    "label": "8.4 small witness",
    "section": 8,
    "file": "AEC/Section8/infra_84_small_witness_general.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Disagreement on the questioned test yields a joint test of size at most g(max(σ, ℵ₀)) from U and from A_H' inside C.",
+   "detail": "Disagreement on the questioned test yields a joint test of size at most g(max(σ, ℵ₀)) from U and from A_H' inside C.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49741,10 +49778,7 @@
    "verified": false,
    "sorryCount": 0,
    "holes": [],
-   "blockers": [
-    "infra_84_layout_type_general",
-    "infra_84_questioned_small_test_general"
-   ],
+   "blockers": [],
    "declKind": "theorem",
    "deps": [
     "infra_84_layout_bound_general",
@@ -49780,18 +49814,17 @@
    "label": "8.4 positive-arity strip finite support",
    "section": 8,
    "file": "AEC/Section8/infra_84_strip_language.lean",
-   "status": "open",
-   "detail": "Construct positive-arity finite support for the retained doubled template on arbitrary linear orders; existing provenance identifies only its X chart on eligible well-orders.",
+   "status": "done",
+   "detail": "Proved using the finite-stage chart labels on both halves of the doubled template; the cross-edge support law follows by identifying the common finite order pattern of the two position lists.",
    "path": "main",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Trace the concrete FbT construction through Template83ChartProvenance and retain or derive finite support on arbitrary linear orders, including positive arity.",
+   "startStep": "",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 positive-arity strip finite support",
@@ -49804,10 +49837,10 @@
     "score": 95,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Recover positive-arity finite support on arbitrary linear orders from constructor provenance currently retained only on well-orders.",
+    "reason": "Use finite-stage chart labels on the base and upper charts and prove that the inclusion edge respects their joint finite order patterns.",
     "features": {
      "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
+     "sorryAxInAxioms": false,
      "statementTokens": null,
      "unfinishedBlockers": 0
     }
@@ -49819,9 +49852,9 @@
    "label": "8.4 strip-language certificate from Lemma 8.3 data",
    "section": 8,
    "file": "AEC/Section8/infra_84_strip_language.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Assembled from positive-arity finite support and a natural translation into the Y chart with permitted realization. The proof uses the existing natural presentation and bounded joint diagram preservation, but remains conditional on those two obligations.",
+   "detail": "Assembled from positive-arity finite support and a natural translation into the Y chart with permitted realization. The proof uses the existing natural presentation and bounded joint diagram preservation, but remains conditional on those two obligations.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -49834,9 +49867,7 @@
     "infra_84_source_strip_finite_support",
     "infra_84_source_strip_translation"
    ],
-   "blockers": [
-    "infra_84_source_strip_finite_support"
-   ],
+   "blockers": [],
    "idk": false,
    "declKind": "theorem",
    "column": 1,
@@ -49854,7 +49885,6 @@
    },
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ]
@@ -50545,10 +50575,7 @@
     "lemma_8_4"
    ],
    "blockers": [
-    "infra_85_extend_via_84_general",
-    "infra_85_fix_level_general",
-    "infra_85_remaining",
-    "lemma_8_4"
+    "infra_85_remaining"
    ],
    "axioms": [
     "propext",
@@ -50621,9 +50648,9 @@
    "label": "8.5 extend maps via Lem 8.4 testing (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma85Steps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -50635,9 +50662,7 @@
    "deps": [
     "lemma_8_4"
    ],
-   "blockers": [
-    "lemma_8_4"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -50663,9 +50688,9 @@
    "label": "8.5 fix µ closed under 8.4 (general)",
    "section": 8,
    "file": "AEC/Section8/Lemma85Steps.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
+   "detail": "Closed packaging stub (vacuous Lean conclusion); English content still to be restated.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -50677,9 +50702,7 @@
    "deps": [
     "lemma_8_4"
    ],
-   "blockers": [
-    "lemma_8_4"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
     "Classical.choice",
@@ -55508,9 +55531,9 @@
    "label": "Lem 8.4",
    "section": 8,
    "file": "AEC/Section8/Results.lean",
-   "status": "provisional",
+   "status": "done",
    "blocker": null,
-   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). Glue: lemma_8_4 := infra_84_assemble (no sorry on paper goal). Holes on English-step tips. Full English configuration and Lemma84Conclusion unchanged: tests in U,C of total size at most k(ν,σ) determine all joint tests of size < ν. The unrestricted P.scheme implication is equivalent to that unrestricted designated-witness Prop (unproved); the scoped rigidity theorem is insufficient. The general scheme also needs the general calculus and Lemma 8.3.",
+   "detail": "Glue: lemma_8_4 := infra_84_assemble (no sorry on paper goal). Holes on English-step tips. Full English configuration and Lemma84Conclusion unchanged: tests in U,C of total size at most k(ν,σ) determine all joint tests of size < ν. The unrestricted P.scheme implication is equivalent to that unrestricted designated-witness Prop (unproved); the scoped rigidity theorem is insufficient. The general scheme also needs the general calculus and Lemma 8.3.",
    "path": "main",
    "kind": "goal",
    "paperGoal": true,
@@ -55522,12 +55545,9 @@
    "deps": [
     "infra_84_assemble"
    ],
-   "blockers": [
-    "infra_84_assemble"
-   ],
+   "blockers": [],
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
@@ -71016,7 +71036,6 @@
   }
  ],
  "frontier": [
-  "infra_84_source_strip_finite_support",
   "infra_85_spanning_transfer"
  ],
  "columnCount": 16

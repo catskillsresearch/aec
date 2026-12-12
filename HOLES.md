@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T03:09:32Z\
-**`sorry` tokens in `AEC/`:** 29 · 14 open · 30 blocked · 0 deferred · 0 idk · 1681 done + 105 provisional · 1830 nodes.
+**Updated:** 2026-12-12T03:15:29Z\
+**`sorry` tokens in `AEC/`:** 28 · 13 open · 30 blocked · 0 deferred · 0 idk · 1693 done + 94 provisional · 1830 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,18 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_source_strip_translation` | open | done |
+| `infra_84_assemble` | provisional | done |
+| `infra_84_core` | provisional | done |
+| `infra_84_determine_general` | provisional | done |
+| `infra_84_layout_type_general` | provisional | done |
+| `infra_84_questioned_small_test_general` | provisional | done |
+| `infra_84_remaining` | provisional | done |
+| `infra_84_small_witness_general` | provisional | done |
+| `infra_84_source_strip_finite_support` | open | done |
+| `infra_84_source_strip_language` | provisional | done |
+| `infra_85_extend_via_84_general` | provisional | done |
+| `infra_85_fix_level_general` | provisional | done |
+| `lemma_8_4` | provisional | done |
 
 ## Open now
 
@@ -35,7 +46,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_2_step` | infra | Thm 12.2 one shape | `AEC/Section12/infra_12_2_step.lean` | State the boundary-diagram and inside-target extension substeps separately; start with the exact occurrence-tagged boundary invariant. |  |
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
-| `infra_84_source_strip_finite_support` | infra | 8.4 positive-arity strip finite support | `AEC/Section8/infra_84_strip_language.lean` | Trace the concrete FbT construction through Template83ChartProvenance and retain or derive finite support on arbitrary linear orders, including positive arity. |  |
 | `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple | `AEC/Section8/Lemma85Transfer.lean` | Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits. |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
 
@@ -200,7 +210,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `lemma_7_6` | Lem 7.6 | `AEC/Section7/Results.lean` |  |
 | done | `lemma_8_2` | Lem 8.2 | `AEC/Section8/Results.lean` |  |
 | done | `lemma_8_3` | Lem 8.3 | `AEC/Section8/Results.lean` |  |
-| provisional | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` | `infra_84_assemble` |
+| done | `lemma_8_4` | Lem 8.4 | `AEC/Section8/Results.lean` |  |
 | provisional | `lemma_8_5` | Lem 8.5 | `AEC/Section8/Results.lean` | `infra_85_assemble` |
 | done | `lemma_9_5` | Lem 9.5 facewise fragment only | `AEC/Section9/Results.lean` |  |
 | provisional | `lemma_9_7` | Lem 9.7 | `AEC/Section9/Results.lean` | `infra_9_7_assemble` |
@@ -520,6 +530,19 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `stationary_free_extension_exists` | goal | Infra: free-lift existence |  |
 | done | `theorem_6_10` | goal | Thm 6.10 |  |
 | done | `theorem_6_6` | goal | Thm 6.6 |  |
+
+### Section 7
+
+| Status | Node | Kind | Label | Blocked by |
+|---|---|---|---|---|
+| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
+| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
+| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
+| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
+| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
+| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
+| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
+| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 7
 
@@ -938,19 +961,6 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `proposition_7_8` | goal | Prop 7.8 |  |
 | done | `theorem_7_13` | goal | Thm 7.13 |  |
 | done | `theorem_7_9` | goal | Thm 7.9 |  |
-
-### Section 7
-
-| Status | Node | Kind | Label | Blocked by |
-|---|---|---|---|---|
-| done | `infra_711_succ_assembly` | infra | 7.11 successor from the product over M_i |  |
-| done | `infra_711_succ_base_change` | infra | 7.11 successor: products lift freely to M_i |  |
-| done | `infra_711_succ_pair` | infra | 7.11 successor: (x, b_i) has tied products with selections below i |  |
-| done | `infra_711_succ_product` | infra | 7.11 successor: x and b_i have tied product over M_i |  |
-| done | `infra_711_succ_product_glue` | infra | 7.11 successor product from pair + base change |  |
-| done | `infra_75_eval_product` | infra | 7.5(3) steps (i)-(iii): x has tied product with (b,Z) over X for every bounded test Z ⊆ Y |  |
-| done | `infra_75_eval_project` | infra | 7.5(3) step (iv): products with every (b,Z) give free evaluation of x on bounded tests |  |
-| done | `infra_75_free_eval_glue` | infra | infra_75_free_eval_of_parts: free evaluation from eval_product and eval_project |  |
 
 ### Section 8
 
@@ -1549,7 +1559,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_agreeOn_of_generator_tests` | infra | Lemma 8.4 (P.scheme): bounded generator tests (parameters from E(X+i0)) give placed agreement on X |  |
 | done | `infra_84_agree_of_amalgam` | infra | Lemma 8.4 (P.scheme): a common amalgam over E(I) gives placed agreement on every small position set |  |
 | done | `infra_84_align_common` | infra | 8.4 align joint lists |  |
-| provisional | `infra_84_assemble` | infra | lemma_8_4 assemble English steps | `infra_84_remaining` |
+| done | `infra_84_assemble` | infra | lemma_8_4 assemble English steps |  |
 | done | `infra_84_base_testing_single` | infra | Lemma 8.4 for P.scheme: one-base testing bound (tests from C) |  |
 | done | `infra_84_bound_general` | infra | 8.4 testing bound |  |
 | done | `infra_84_bound_step_general` | infra | 8.4 two-segment bound |  |
@@ -1560,8 +1570,8 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_built_strip` | infra | 8.4 strip value |  |
 | done | `infra_84_closedLevel_single` | infra | Eligible levels of P are ClosedLevel K P.E P.D P.g |  |
 | done | `infra_84_cor67_general` | infra | 8.4 Corollary 6.7 |  |
-| provisional | `infra_84_core` | infra | Lem 8.4 testing bound | `infra_84_determine_general` |
-| provisional | `infra_84_determine_general` | infra | 8.4 determination | `infra_84_layout_type_general`, `infra_84_small_witness_general` |
+| done | `infra_84_core` | infra | Lem 8.4 testing bound |  |
+| done | `infra_84_determine_general` | infra | 8.4 determination |  |
 | done | `infra_84_diagonal_tail` | infra | Lemma 8.4 uniformity: diagonal recursion tail |  |
 | done | `infra_84_embed_general` | infra | 8.4 embed into the strip |  |
 | done | `infra_84_generator_transfer_iff` | infra | Lemma 8.4 (P.scheme): tests with <= chi parameters from E(X+i0) iff all bounded tests from E(X+i0) (EM-style transfer) |  |
@@ -1598,7 +1608,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_layout_tests_determined` | infra | Lemma 8.4 (P.scheme): Lemma 7.2 determines the layout tests (equal diagrams with every bounded parameter list of B, incl. mixed terms) |  |
 | done | `infra_84_layout_tiedFree` | infra | 8.4 layout tied-free |  |
 | done | `infra_84_layout_type_determined` | infra | Layout (8): Lemma 7.2 determines the joint type of (U-tuple, b) over A_{H'} or C (mixed level) |  |
-| provisional | `infra_84_layout_type_general` | infra | 8.4 layout joint type | `infra_84_source_strip_language` |
+| done | `infra_84_layout_type_general` | infra | 8.4 layout joint type |  |
 | done | `infra_84_lift_mu` | infra | 8.4 lift to μ |  |
 | done | `infra_84_local_real_general` | infra | 8.4 local realization |  |
 | done | `infra_84_local_realization_sameD` | infra | Layout (8): a bounded test in T as a D-diagram in a level-nu model over A |  |
@@ -1615,18 +1625,18 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_placed_general` | infra | 8.4 placed comparison |  |
 | done | `infra_84_present_Fb_general` | infra | 8.4 present as F^b(H) (general) |  |
 | done | `infra_84_present_general` | infra | 8.4 present the pair |  |
-| provisional | `infra_84_questioned_small_test_general` | infra | 8.4 questioned small-test transfer | `infra_84_source_strip_language` |
+| done | `infra_84_questioned_small_test_general` | infra | 8.4 questioned small-test transfer |  |
 | done | `infra_84_range_map_subset` | infra | Order presentations: E(A) via f lies in the sub-presentation E(X) when f lands in X |  |
 | done | `infra_84_ready_subclass` | infra | Lemma 8.4 ready on an eligible subclass |  |
-| provisional | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble | `infra_84_core` |
+| done | `infra_84_remaining` | infra | infra_84_remaining: remaining hole upstream of infra_84_assemble |  |
 | done | `infra_84_sameD_of_eq` | infra | Pointwise rewriting in D-diagram equality |  |
 | done | `infra_84_same_relevel_single` | infra | Change of bound for D.same in two models of an eligible size |  |
 | done | `infra_84_scheme_diagramEq_iff_sameD` | infra | Bridge: P.scheme DiagramEq = canonical-bound D-diagrams of values |  |
 | done | `infra_84_segment_chart_of_diagramEq` | infra | Lemma 8.4 (P.scheme): segment-compatible chart of the layout object, given equal diagrams of the two copies of the U_H segment |  |
 | done | `infra_84_single` | infra | 8.4 for P.scheme: host witnesses and designated tests with one bounded leg |  |
-| provisional | `infra_84_small_witness_general` | infra | 8.4 small witness | `infra_84_layout_type_general`, `infra_84_questioned_small_test_general` |
-| open | `infra_84_source_strip_finite_support` | infra | 8.4 positive-arity strip finite support |  |
-| provisional | `infra_84_source_strip_language` | infra | 8.4 strip-language certificate from Lemma 8.3 data | `infra_84_source_strip_finite_support` |
+| done | `infra_84_small_witness_general` | infra | 8.4 small witness |  |
+| done | `infra_84_source_strip_finite_support` | infra | 8.4 positive-arity strip finite support |  |
+| done | `infra_84_source_strip_language` | infra | 8.4 strip-language certificate from Lemma 8.3 data |  |
 | done | `infra_84_source_strip_translation` | infra | 8.4 strip translation and Y-chart realization |  |
 | done | `infra_84_strip_extension` | infra | 8.4 universal strip (L1) |  |
 | done | `infra_84_strip_extension_general` | infra | 8.4 universal strip (general) |  |
@@ -1649,10 +1659,10 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_two_segment_placement` | infra | Lemma 6.4 over the two-segment layout (8): compact placement in E(I1 +lex I2) |  |
 | done | `infra_84_two_segment_tester` | infra | Prop 6.3 for the two-segment layout (8): one placed-testing bound g for every I1 +lex I2 |  |
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
-| provisional | `infra_85_assemble` | infra | lemma_8_5 assemble English steps | `infra_85_extend_via_84_general`, `infra_85_fix_level_general`, `infra_85_remaining`, `lemma_8_4` |
+| provisional | `infra_85_assemble` | infra | lemma_8_5 assemble English steps | `infra_85_remaining` |
 | provisional | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `infra_85_spanning_transfer` |
-| provisional | `infra_85_extend_via_84_general` | infra | 8.5 extend maps via Lem 8.4 testing (general) | `lemma_8_4` |
-| provisional | `infra_85_fix_level_general` | infra | 8.5 fix µ closed under 8.4 (general) | `lemma_8_4` |
+| done | `infra_85_extend_via_84_general` | infra | 8.5 extend maps via Lem 8.4 testing (general) |  |
+| done | `infra_85_fix_level_general` | infra | 8.5 fix µ closed under 8.4 (general) |  |
 | done | `infra_85_isolation_proper_general` | infra | 8.5 isolation at proper stages (general) |  |
 | done | `infra_85_lemma_8_5_single` | infra | Lean lemma_8_5 statement for the Prop 5.6 scheme |  |
 | done | `infra_85_limit_union_general` | infra | 8.5 limit stages and union/upper bound (general) |  |
@@ -1676,7 +1686,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | blocked | `infra_86_scheme` | infra | Thm 8.6 doubled scheme | `lemma_8_5` |
 | done | `lemma_8_2` | goal | Lem 8.2 |  |
 | done | `lemma_8_3` | goal | Lem 8.3 |  |
-| provisional | `lemma_8_4` | goal | Lem 8.4 | `infra_84_assemble` |
+| done | `lemma_8_4` | goal | Lem 8.4 |  |
 | provisional | `lemma_8_5` | goal | Lem 8.5 | `infra_85_assemble` |
 | provisional | `theorem_8_6` | goal | Thm 8.6 | `infra_86_assemble` |
 | done | `tpB_coherent_colors_formula2_demand` | goal | Lemma 8.3: coherent colors with formulas on coordinates and increasing pairs, under the joint size/saturation demand |  |

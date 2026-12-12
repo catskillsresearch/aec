@@ -6114,7 +6114,6 @@
   ],
   "infra_84_assemble": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6170,13 +6169,11 @@
   ],
   "infra_84_core": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_84_determine_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6362,7 +6359,6 @@
   ],
   "infra_84_layout_type_general": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6463,7 +6459,6 @@
   ],
   "infra_84_remaining": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -6499,13 +6494,11 @@
   ],
   "infra_84_source_strip_finite_support": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
   "infra_84_source_strip_language": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7155,7 +7148,6 @@
   ],
   "lemma_8_4": [
    "propext",
-   "sorryAx",
    "Classical.choice",
    "Quot.sound"
   ],
@@ -7438,7 +7430,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-12T03:09:32Z",
+ "generated": "2026-12-12T03:15:29Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
