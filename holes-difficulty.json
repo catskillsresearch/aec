@@ -6891,7 +6891,7 @@
   "score": 116,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Underlying chain unions do not yield a marked union: AllDominated fails to pass to spanning-limit tuples without the paper's scheduled approximate retractions and type preservation over the full union base; all six infra_85_*_general step declarations in Lemma85Steps.lean are only True stubs. Re-assessed Dec 11: a massive project. The union of a marked-pair chain is a marked pair only after the small-pair construction with scheduled approximate retractions (equation (9) in `Section8/text Hardness incremented by 10.",
+  "reason": "Structural unions and mark continuity are proved, but whole-union domination for spanning-limit tuples still requires compatible small-pair maps preserving types over the full union base and scheduled approximate retractions. The Lemma85Steps declarations are only True stubs.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,

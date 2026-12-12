@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T00:46:12Z",
+ "updated": "2026-12-12T01:22:11Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
  "sorryCount": 29,
  "doneCount": 1679,
@@ -47,23 +47,7 @@
   "grokbot_02: audit_free_from_vacuous (AEC/Audit/FreeFromVacuous.lean) shows untied IsFreeFrom is vacuous; lemma_6_11 and proposition_6_13 demoted to blocked (degenerate=true) with tied restatements proposed; new open tip infra_78_tied_local_character. Edge reconciliation: 4 edges present in holes-edges.txt but missing from holes-graph.json added (infra_7_10_list_chain -> 7.11/7.12/7.13, infra_78_tuple_amalgam_large -> infra_78_cross_level_galois). Follow-up audit (grokbot_02, Lars decision): proposition_6_12, lemma_6_17, infra_78_finite_continuity also demoted to blocked/degenerate with tied restatements proposed.",
   "Open tasks require a manually reviewed startStep and satisfied hard predecessors; difficulty scores only help choose among open tasks."
  ],
- "statusChanges": [
-  {
-   "id": "infra_84_layout_type_general",
-   "from": "done",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_84_questioned_small_test_general",
-   "from": "blocked",
-   "to": "provisional"
-  },
-  {
-   "id": "infra_84_small_witness_general",
-   "from": "blocked",
-   "to": "provisional"
-  }
- ],
+ "statusChanges": [],
  "difficultyCounts": {
   "open": {
    "T1": 0,
@@ -50509,7 +50493,7 @@
    "file": "AEC/Section8/infra_85_core.lean",
    "status": "open",
    "blocker": null,
-   "detail": "Increasing chains of marked pairs of the right cardinality have a marked-pair union.",
+   "detail": "Structural unions, prescribed mark continuity, comparison objects, and the final retraction comparison are proved. Whole-union domination remains open for tuples spanning the chain.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
@@ -50532,7 +50516,7 @@
     "score": 116,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Underlying chain unions do not yield a marked union: AllDominated fails to pass to spanning-limit tuples without the paper's scheduled approximate retractions and type preservation over the full union base; all six infra_85_*_general step declarations in Lemma85Steps.lean are only True stubs. Re-assessed Dec 11: a massive project. The union of a marked-pair chain is a marked pair only after the small-pair construction with scheduled approximate retractions (equation (9) in `Section8/text Hardness incremented by 10.",
+    "reason": "Structural unions and mark continuity are proved, but whole-union domination for spanning-limit tuples still requires compatible small-pair maps preserving types over the full union base and scheduled approximate retractions. The Lemma85Steps declarations are only True stubs.",
     "features": {
      "hardDeclaredDeps": 0,
      "sorryAxInAxioms": true,
@@ -50541,7 +50525,7 @@
     }
    },
    "column": 1,
-   "startStep": "Construct the chain-limit marked pair and verify the induced maps and marked data clause by clause."
+   "startStep": "Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits."
   },
   {
    "id": "infra_85_extend_via_84_general",

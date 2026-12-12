@@ -2,7 +2,7 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T00:46:12Z\
+**Updated:** 2026-12-12T01:22:11Z\
 **`sorry` tokens in `AEC/`:** 29 · 14 open · 30 blocked · 0 deferred · 0 idk · 1679 done + 103 provisional · 1826 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
@@ -16,11 +16,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 ## Status changes on last rebuild
 
-| Id | Was | Now |
-|---|---|---|
-| `infra_84_layout_type_general` | done | provisional |
-| `infra_84_questioned_small_test_general` | blocked | provisional |
-| `infra_84_small_witness_general` | blocked | provisional |
+_None._
 
 ## Open now
 
@@ -38,7 +34,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_12_3_above` | infra | Lem 12.3 above a threshold | `AEC/Section12/infra_12_3_above.lean` | Formalize the occurrence-tagged boundary-list conclusion before attempting the return-tree argument. |  |
 | `infra_12_5_raw` | infra | Lem 12.5 testing bound | `AEC/Section12/infra_12_5_raw.lean` | Fix the two tuple arities and isolate the bounded-query equivalence needed to define a monotone test bound. |  |
 | `infra_84_source_strip_language` | infra | 8.4 strip-language certificate from Lemma 8.3 data | `AEC/Section8/infra_84_strip_language.lean` | Open infra_83_eval_template_general at the concrete X and Y chart constructions and export the finite-support syntax; then prove that mixed X-as-edge and Y-direct lists have exactly the diagrams asserted by StripLanguage.diagram. |  |
-| `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` | Construct the chain-limit marked pair and verify the induced maps and marked data clause by clause. |  |
+| `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `AEC/Section8/infra_85_core.lean` | Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits. |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
 
 ## Deferred (needs a reviewed first step)
