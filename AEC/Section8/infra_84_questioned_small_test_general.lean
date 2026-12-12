@@ -63,6 +63,14 @@ theorem infra_84_questioned_small_test_general
      tuple order preserved. It does not produce tagged readings for all designated
      tester terms, which is still the gap below.
 
+     In particular, the current arbitrary-B fields hglue, hfree, hUH,
+     HasTemplateStep and Compares do not state a range-covering relation for
+     layA. chart_over_U covers the first chart segment through layU, but there
+     is no corresponding result showing that every designated second-segment
+     evaluation belongs to the image of layA in that same chart. The raw
+     constructor range theorem applies only to its canonical arrows; diagram
+     transfer cannot turn it into this missing pointwise range fact.
+
      The terms can now be generated at the level of B.D.template:
      exists_U_templateTerm reads U through the H chart, exists_AH_templateTerm
      reads AH through the H' chart, incl_templateTerm identifies the inclusion with
