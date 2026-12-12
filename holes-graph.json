@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-12T01:22:11Z",
+ "updated": "2026-12-12T02:38:33Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 29,
+ "sorryCount": 30,
  "doneCount": 1679,
  "counts": {
-  "open": 14,
+  "open": 15,
   "blocked": 30,
   "deferred": 0,
-  "provisional": 103,
+  "provisional": 104,
   "done": 1679,
   "idk": 0
  },
@@ -20,10 +20,10 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 14,
+  "open": 15,
   "blocked": 30,
   "deferred": 0,
-  "provisional": 73,
+  "provisional": 74,
   "done": 1509,
   "idk": 0
  },
@@ -53,7 +53,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 10,
+   "T4": 11,
    "T5": 4
   },
   "blocked": {
@@ -50491,20 +50491,26 @@
    "label": "Lem 8.5 chain unions above a threshold",
    "section": 8,
    "file": "AEC/Section8/infra_85_core.lean",
-   "status": "open",
+   "status": "provisional",
    "blocker": null,
-   "detail": "Structural unions, prescribed mark continuity, comparison objects, and the final retraction comparison are proved. Whole-union domination remains open for tuples spanning the chain.",
+   "detail": "PROVISIONAL (proof checks, no sorry of its own; waiting on dependencies or a sorry lemma). The chain-union conclusion is assembled without a direct sorry, conditional on stage-contained and spanning-tuple whole-base transfer.",
    "path": "main",
    "kind": "infra",
    "paperGoal": false,
    "paper": "Lem 8.5 chain unions above a threshold",
    "sectionTitle": "Section 8",
    "verified": false,
-   "sorryCount": 1,
+   "sorryCount": 0,
    "holes": [],
-   "blockers": [],
+   "blockers": [
+    "infra_85_spanning_transfer",
+    "infra_85_stage_transfer"
+   ],
    "declKind": "theorem",
-   "deps": [],
+   "deps": [
+    "infra_85_spanning_transfer",
+    "infra_85_stage_transfer"
+   ],
    "idk": false,
    "axioms": [
     "propext",
@@ -50513,19 +50519,18 @@
     "Quot.sound"
    ],
    "difficulty": {
-    "score": 116,
-    "tier": "T4",
-    "tierName": "hard",
-    "reason": "Structural unions and mark continuity are proved, but whole-union domination for spanning-limit tuples still requires compatible small-pair maps preserving types over the full union base and scheduled approximate retractions. The Lemma85Steps declarations are only True stubs.",
+    "score": 30,
+    "tier": "T2",
+    "tierName": "easy",
+    "reason": "The chain-union conclusion is assembled conditionally on the stage-contained and spanning-tuple transfer lemmas.",
     "features": {
-     "hardDeclaredDeps": 0,
+     "hardDeclaredDeps": 2,
      "sorryAxInAxioms": true,
      "statementTokens": null,
-     "unfinishedBlockers": 0
+     "unfinishedBlockers": 2
     }
    },
-   "column": 1,
-   "startStep": "Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits."
+   "column": 1
   },
   {
    "id": "infra_85_extend_via_84_general",
@@ -50837,6 +50842,84 @@
     "tierName": "medium"
    },
    "column": 10
+  },
+  {
+   "id": "infra_85_spanning_transfer",
+   "label": "8.5 whole-base transfer for a spanning tuple",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Transfer.lean",
+   "status": "open",
+   "detail": "Transfer a tuple not contained in any one chain stage. The proposed route builds compatible small-pair maps using compact placement and Lemma 8.4, with both retraction families scheduled through proper and final limits.",
+   "path": "main",
+   "sorryCount": 1,
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "startStep": "Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 whole-base transfer for a spanning tuple",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 116,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Build compatible small-pair maps preserving full-base joint types and schedule retractions at proper and final limits.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
+  },
+  {
+   "id": "infra_85_stage_transfer",
+   "label": "8.5 whole-base transfer for a stage-contained tuple",
+   "section": 8,
+   "file": "AEC/Section8/Lemma85Transfer.lean",
+   "status": "open",
+   "detail": "Transfer a stage-contained tuple jointly with the mark over the entire union base. The stage embedding matches its type over the stage base; the actual mark marginals must be shown tied free and their joint lifts identified.",
+   "path": "main",
+   "sorryCount": 1,
+   "declKind": "theorem",
+   "axioms": [
+    "propext",
+    "sorryAx",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "startStep": "Transport the prescribed tied-free mark marginals to the stage and comparison realizations, then apply mixed Lemma 7.2 and free-lift uniqueness.",
+   "kind": "infra",
+   "paperGoal": false,
+   "paper": "8.5 whole-base transfer for a stage-contained tuple",
+   "sectionTitle": "Section 8",
+   "verified": false,
+   "holes": [],
+   "deps": [],
+   "blockers": [],
+   "difficulty": {
+    "score": 75,
+    "tier": "T4",
+    "tierName": "hard",
+    "reason": "Lift stage-base marked joint type agreement to the whole union base using tied-free marginals and uniqueness.",
+    "features": {
+     "hardDeclaredDeps": 0,
+     "sorryAxInAxioms": true,
+     "statementTokens": null,
+     "unfinishedBlockers": 0
+    }
+   },
+   "column": 1
   },
   {
    "id": "infra_86_arrows",
@@ -66125,6 +66208,16 @@
    "kind": "hard"
   },
   {
+   "from": "infra_85_stage_transfer",
+   "to": "infra_85_core",
+   "kind": "hard"
+  },
+  {
+   "from": "infra_85_spanning_transfer",
+   "to": "infra_85_core",
+   "kind": "hard"
+  },
+  {
    "from": "infra_85_core",
    "to": "infra_85_remaining",
    "kind": "hard"
@@ -70831,7 +70924,8 @@
  ],
  "frontier": [
   "infra_84_source_strip_language",
-  "infra_85_core"
+  "infra_85_spanning_transfer",
+  "infra_85_stage_transfer"
  ],
  "columnCount": 16
 }

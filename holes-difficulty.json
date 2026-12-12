@@ -6888,10 +6888,34 @@
   }
  },
  "infra_85_core": {
+  "score": 30,
+  "tier": "T2",
+  "tierName": "easy",
+  "reason": "The chain-union conclusion is assembled conditionally on the stage-contained and spanning-tuple transfer lemmas.",
+  "features": {
+   "hardDeclaredDeps": 2,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 2
+  }
+ },
+ "infra_85_stage_transfer": {
+  "score": 75,
+  "tier": "T4",
+  "tierName": "hard",
+  "reason": "Lift stage-base marked joint type agreement to the whole union base using tied-free marginals and uniqueness.",
+  "features": {
+   "hardDeclaredDeps": 0,
+   "sorryAxInAxioms": true,
+   "statementTokens": null,
+   "unfinishedBlockers": 0
+  }
+ },
+ "infra_85_spanning_transfer": {
   "score": 116,
   "tier": "T4",
   "tierName": "hard",
-  "reason": "Structural unions and mark continuity are proved, but whole-union domination for spanning-limit tuples still requires compatible small-pair maps preserving types over the full union base and scheduled approximate retractions. The Lemma85Steps declarations are only True stubs.",
+  "reason": "Build compatible small-pair maps preserving full-base joint types and schedule retractions at proper and final limits.",
   "features": {
    "hardDeclaredDeps": 0,
    "sorryAxInAxioms": true,
