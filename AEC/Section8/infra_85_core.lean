@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.ResultsSupport
+public import AEC.Section8.Lemma85Transfer
 
 /-!
 - result: Lemma 8.5 (Chain closure)
@@ -27,38 +27,40 @@ theorem infra_85_core {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
     (hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hord : IsOrdinaryScheme W) (hElig : EligibleSubclass W.eligible W.eligible) :
     Lemma85Conclusion W P := by
+  apply infra_85_of_domination _hpack hTA
   /- Proof notes for a later attempt:
-     * Restated (Dec 11) clause by clause as Definition 5.2(1) (`HasChainUnions`) for marked
-       pairs: identity at `i = i`, total size `μ` of the union at each vertex of `X` and `Y`
-       (instead of the stronger `#index ≤ μ`), covering of both components by the inclusions, and
-       factorization of every cocone into an eligible level `≥ μ`. The covering clause is part of
-       "union": it is what `U.X`, `U.Y` being the unions `C`, `T` of the chain means.
-     * Re-assessed (Dec 11): a massive project. The union of a marked-pair chain is a marked pair
-       only after the small-pair construction with scheduled approximate retractions (equation
-       (9) in `Section8/text.md`) shows whole-union domination; the `infra_85_*_general` steps in
-       `Lemma85Steps.lean` are `True` placeholders. Likely needs its own multi-file development
-       (small marked pairs inside the chain, type transport over the union base) before the
-       marked union and common-upper-bound clauses can be derived.
-     * `hpack` supplies unions and cocones for the underlying X- and Y-chains,
-       but the componentwise union is not yet a `MarkedPair`: the mark's
-       coherence, its prescribed marginal over the union base, and
-       `AllDominated` for the whole union still have to be proved.
-     * `AllDominated` is not a formal consequence of stagewise domination.
-       For a tuple spanning a limit, the English proof constructs small marked
-       pairs inside the chain and maps them into an all-dominated extension,
-       preserving types over the entire union base.
-     * The key limit invariant requires scheduled approximate retractions and
-       equation (9) in `AEC/Section8/text.md`: every bounded tuple from a
-       small top has the same type over the full union base as its image.
-       Ordinary chain-union clauses do not establish this.
-     * The current `infra_85_*_general` declarations in `Lemma85Steps.lean`
-       return only `True`; they are not usable proof steps. Formalize the
-       small-pair construction and its type transport before deriving marked
-       union and common-upper-bound clauses.
-     * The direct componentwise-union route therefore stops before the
-       conclusion: the AEC chain-union maps provide the underlying `X` and
-       `Y` cocones, but no existing declaration assembles their marks into a
-       `MarkedPair` with the required marginal and whole-union domination.
+     * The structural and finite-mark parts are now proved in Lemma85Union and
+       Lemma85Transfer. `rawUnion_nonempty` uses only HasChainUnions, including the
+       exact total-size hypotheses (no bound on #index). It constructs both unions,
+       their inclusion, and a common mark, even with repeated entries and without
+       composition laws for the markMap permutations. `hasUnion_of_raw` supplies
+       coverage and factorization into every eligible larger marked upper bound.
+     * `infra_85_union_mark` proves the prescribed marginal for arbitrary nonempty
+       linear chains: a monotone cofinal ordinal enumeration, finite local character,
+       and uniqueness of tied-free lifts. `infra_85_of_domination` therefore leaves
+       only AllDominated for every raw union on an eligible subclass.
+     * `RawUnion.dominated_of_transfer` reduces that goal to `RawUnion.TransfersTo`:
+       every bounded tuple, jointly with the mark, must have the same type over the
+       entire union base in an all-dominated comparison object.
+       `infra_85_comparison_object` supplies those objects using Theorem 7.9, but
+       does not supply these joint identifications.
+     * The endpoint of the limit argument is proved as `infra_85_types_of_retractions`.
+       `RetractedComparison85` records one small base/top, its maps into both actual
+       ambients, and both retraction families with their images in the common small
+       base. Lemma 6.17 on both sides and uniqueness give equation (9), without
+       small-pair chain closure or isolation of the final source union.
+     * What is still missing is the construction of those compatible maps and
+       scheduled retraction-closed data for each tuple spanning the large chain.
+       The one-sided `General.exists_retraction_closed_pair` only constructs a
+       small source pair; it does not extend the old map into the comparison object
+       while retaining types over the full union base. Compact placement requires
+       coherent, simultaneously realizable parameter requests, not just separate
+       stage embeddings. Lemma 8.4 must upgrade the maintained bounded joint tests.
+     * At a proper limit, stagewise comparisons alone do not cover tuples spanning
+       that limit. Schedule both families' images before taking the underlying
+       unions, including the family for the final limit, exactly as in (10)-(11)
+       of Section8/text.md. Do not assume the desired pair-chain closure at the
+       smaller level. The True-valued Lemma85Steps declarations do not fill this gap.
   -/
   sorry
 
