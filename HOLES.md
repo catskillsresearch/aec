@@ -2,8 +2,8 @@
 
 A **done** node is verified or axiom-clean with its hard prerequisites satisfied. An unfinished tip is **open** only when all its hard prerequisites are satisfied and the catalog records a concrete, reviewed first step. A node with satisfied prerequisites but no reviewed first step is **deferred**, not green. Difficulty scores are a heuristic for choosing among open tasks; they do not determine readiness. Soft edges do not affect status. The previous long-form narrative (statement audits, counterexamples, cascade notes) is in [`HOLES-NOTES.md`](HOLES-NOTES.md).
 
-**Updated:** 2026-12-12T02:52:26Z\
-**`sorry` tokens in `AEC/`:** 31 · 16 open · 30 blocked · 0 deferred · 0 idk · 1679 done + 105 provisional · 1830 nodes.
+**Updated:** 2026-12-12T02:58:00Z\
+**`sorry` tokens in `AEC/`:** 30 · 15 open · 30 blocked · 0 deferred · 0 idk · 1680 done + 105 provisional · 1830 nodes.
 
 **Live board:** [`holes.html`](holes.html) (graph embedded; or `scripts/serve_holes.sh` → http://127.0.0.1:8771/holes.html).
 
@@ -18,7 +18,7 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 
 | Id | Was | Now |
 |---|---|---|
-| `infra_84_source_strip_language` | open | provisional |
+| `infra_85_stage_transfer` | open | done |
 
 ## Open now
 
@@ -38,7 +38,6 @@ scripts/serve_holes.sh           # http://127.0.0.1:8771/holes.html
 | `infra_84_source_strip_finite_support` | infra | 8.4 positive-arity strip finite support | `AEC/Section8/infra_84_strip_language.lean` | Trace the concrete FbT construction through Template83ChartProvenance and retain or derive finite support on arbitrary linear orders, including positive arity. |  |
 | `infra_84_source_strip_translation` | infra | 8.4 strip translation and Y-chart realization | `AEC/Section8/infra_84_strip_language.lean` | Export the concrete Y-chart and edge provenance, then connect it to the X-to-Y term representation and naturality lemmas. |  |
 | `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple | `AEC/Section8/Lemma85Transfer.lean` | Construct compatible small-pair maps preserving joint types over the whole union base, and schedule both retraction families through proper and final limits. |  |
-| `infra_85_stage_transfer` | infra | 8.5 whole-base transfer for a stage-contained tuple | `AEC/Section8/Lemma85Transfer.lean` | Transport the prescribed tied-free mark marginals to the stage and comparison realizations, then apply mixed Lemma 7.2 and free-lift uniqueness. |  |
 | `infra_9_1_above` | infra | Prop 9.1 above a threshold | `AEC/Section9/infra_9_1_above.lean` | Unpack the retained-type map and prove bounded-arity injectivity and surjectivity before handling free lifts. |  |
 
 ## Deferred (needs a reviewed first step)
@@ -1652,7 +1651,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | done | `infra_84_two_segment_tester` | infra | Prop 6.3 for the two-segment layout (8): one placed-testing bound g for every I1 +lex I2 |  |
 | done | `infra_84_two_segment_witness` | infra | Layout (8): a disagreement of placed comparisons has a small witness split into first-part (U) and second-part (A_{H'}) parameters |  |
 | provisional | `infra_85_assemble` | infra | lemma_8_5 assemble English steps | `infra_85_extend_via_84_general`, `infra_85_fix_level_general`, `infra_85_remaining`, `lemma_8_4` |
-| provisional | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `infra_85_spanning_transfer`, `infra_85_stage_transfer` |
+| provisional | `infra_85_core` | infra | Lem 8.5 chain unions above a threshold | `infra_85_spanning_transfer` |
 | provisional | `infra_85_extend_via_84_general` | infra | 8.5 extend maps via Lem 8.4 testing (general) | `lemma_8_4` |
 | provisional | `infra_85_fix_level_general` | infra | 8.5 fix µ closed under 8.4 (general) | `lemma_8_4` |
 | done | `infra_85_isolation_proper_general` | infra | 8.5 isolation at proper stages (general) |  |
@@ -1662,7 +1661,7 @@ A done row certifies the Lean statement at the scope shown. In particular, a Pat
 | provisional | `infra_85_remaining` | infra | infra_85_remaining: remaining hole upstream of infra_85_assemble | `infra_85_core` |
 | done | `infra_85_small_pair_system_general` | infra | 8.5 small-pair systems in the chain (general) |  |
 | open | `infra_85_spanning_transfer` | infra | 8.5 whole-base transfer for a spanning tuple |  |
-| open | `infra_85_stage_transfer` | infra | 8.5 whole-base transfer for a stage-contained tuple |  |
+| done | `infra_85_stage_transfer` | infra | 8.5 whole-base transfer for a stage-contained tuple |  |
 | done | `infra_86_arrows` | infra | 8.6 arrows of C^b preserve its data |  |
 | provisional | `infra_86_assemble` | infra | theorem_8_6 assemble English steps | `infra_86_from_lemma_8_5`, `infra_86_remaining`, `lemma_8_5` |
 | done | `infra_86_componentwise_coherence` | infra | 8.6 componentwise coherence / MarkedArrow |  |

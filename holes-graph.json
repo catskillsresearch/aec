@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-12T02:52:26Z",
+ "updated": "2026-12-12T02:58:00Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 31,
- "doneCount": 1679,
+ "sorryCount": 30,
+ "doneCount": 1680,
  "counts": {
-  "open": 16,
+  "open": 15,
   "blocked": 30,
   "deferred": 0,
   "provisional": 105,
-  "done": 1679,
+  "done": 1680,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 16,
+  "open": 15,
   "blocked": 30,
   "deferred": 0,
   "provisional": 75,
-  "done": 1509,
+  "done": 1510,
   "idk": 0
  },
  "legend": {
@@ -49,9 +49,9 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_84_source_strip_language",
+   "id": "infra_85_stage_transfer",
    "from": "open",
-   "to": "provisional"
+   "to": "done"
   }
  ],
  "difficultyCounts": {
@@ -59,7 +59,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 12,
+   "T4": 11,
    "T5": 4
   },
   "blocked": {
@@ -50590,8 +50590,7 @@
    "sorryCount": 0,
    "holes": [],
    "blockers": [
-    "infra_85_spanning_transfer",
-    "infra_85_stage_transfer"
+    "infra_85_spanning_transfer"
    ],
    "declKind": "theorem",
    "deps": [
@@ -50974,18 +50973,17 @@
    "label": "8.5 whole-base transfer for a stage-contained tuple",
    "section": 8,
    "file": "AEC/Section8/Lemma85Transfer.lean",
-   "status": "open",
-   "detail": "Transfer a stage-contained tuple jointly with the mark over the entire union base. The stage embedding matches its type over the stage base; the actual mark marginals must be shown tied free and their joint lifts identified.",
+   "status": "done",
+   "detail": "Proved by pushing the stage tuple's isolating fragment to the union base with Lemma 7.2, then extending the matching mark to a realization of the isolated joint type with Proposition 7.5.",
    "path": "main",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Transport the prescribed tied-free mark marginals to the stage and comparison realizations, then apply mixed Lemma 7.2 and free-lift uniqueness.",
+   "startStep": "",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.5 whole-base transfer for a stage-contained tuple",
@@ -51001,7 +50999,7 @@
     "reason": "Lift stage-base marked joint type agreement to the whole union base using tied-free marginals and uniqueness.",
     "features": {
      "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
+     "sorryAxInAxioms": false,
      "statementTokens": null,
      "unfinishedBlockers": 0
     }
@@ -71022,8 +71020,7 @@
  "frontier": [
   "infra_84_source_strip_finite_support",
   "infra_84_source_strip_translation",
-  "infra_85_spanning_transfer",
-  "infra_85_stage_transfer"
+  "infra_85_spanning_transfer"
  ],
  "columnCount": 16
 }

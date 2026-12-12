@@ -6497,7 +6497,19 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "infra_84_source_strip_finite_support": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "infra_84_source_strip_language": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_84_source_strip_translation": [
    "propext",
    "sorryAx",
    "Classical.choice",
@@ -6657,6 +6669,17 @@
    "Quot.sound"
   ],
   "infra_85_small_pair_system_general": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_85_spanning_transfer": [
+   "propext",
+   "sorryAx",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infra_85_stage_transfer": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -7416,7 +7439,7 @@
    "Quot.sound"
   ]
  },
- "generated": "2026-12-12T00:46:08Z",
+ "generated": "2026-12-12T02:57:30Z",
  "kinds": {
   "AllDominated.append": "theorem",
   "NatRel.exists_placedTester": "theorem",
@@ -8702,7 +8725,9 @@
   "infra_84_segment_chart_of_diagramEq": "theorem",
   "infra_84_single": "theorem",
   "infra_84_small_witness_general": "theorem",
+  "infra_84_source_strip_finite_support": "theorem",
   "infra_84_source_strip_language": "theorem",
+  "infra_84_source_strip_translation": "theorem",
   "infra_84_strip_extension": "theorem",
   "infra_84_strip_extension_general": "theorem",
   "infra_84_strip_general": "theorem",
@@ -8734,6 +8759,8 @@
   "infra_85_mark_continuity_general": "theorem",
   "infra_85_remaining": "theorem",
   "infra_85_small_pair_system_general": "theorem",
+  "infra_85_spanning_transfer": "theorem",
+  "infra_85_stage_transfer": "theorem",
   "infra_86_arrows": "theorem",
   "infra_86_assemble": "theorem",
   "infra_86_componentwise_coherence": "theorem",
