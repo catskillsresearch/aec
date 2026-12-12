@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-12T02:58:00Z",
+ "updated": "2026-12-12T03:09:32Z",
  "paper": "Eventual categoricity for abstract elementary classes (Shelah’s eventual categoricity conjecture, formalized in Lean 4)",
- "sorryCount": 30,
- "doneCount": 1680,
+ "sorryCount": 29,
+ "doneCount": 1681,
  "counts": {
-  "open": 15,
+  "open": 14,
   "blocked": 30,
   "deferred": 0,
   "provisional": 105,
-  "done": 1680,
+  "done": 1681,
   "idk": 0
  },
  "goalCounts": {
@@ -20,11 +20,11 @@
   "idk": 0
  },
  "subgoalCounts": {
-  "open": 15,
+  "open": 14,
   "blocked": 30,
   "deferred": 0,
   "provisional": 75,
-  "done": 1510,
+  "done": 1511,
   "idk": 0
  },
  "legend": {
@@ -49,7 +49,7 @@
  ],
  "statusChanges": [
   {
-   "id": "infra_85_stage_transfer",
+   "id": "infra_84_source_strip_translation",
    "from": "open",
    "to": "done"
   }
@@ -59,7 +59,7 @@
    "T1": 0,
    "T2": 0,
    "T3": 0,
-   "T4": 11,
+   "T4": 10,
    "T5": 4
   },
   "blocked": {
@@ -49835,8 +49835,7 @@
     "infra_84_source_strip_translation"
    ],
    "blockers": [
-    "infra_84_source_strip_finite_support",
-    "infra_84_source_strip_translation"
+    "infra_84_source_strip_finite_support"
    ],
    "idk": false,
    "declKind": "theorem",
@@ -49865,18 +49864,17 @@
    "label": "8.4 strip translation and Y-chart realization",
    "section": 8,
    "file": "AEC/Section8/infra_84_strip_language.lean",
-   "status": "open",
-   "detail": "Construct a natural translation of doubled-template terms to the Y chart together with permitted arrows realizing the translated X and Y readings in every eligible well-order.",
+   "status": "done",
+   "detail": "Choose Y-chart representatives on each label's finite input order and substitute along order embeddings. The retained upper-chart identification realizes the translation by a permitted arrow on each eligible well-order, reading X labels through the inclusion.",
    "path": "main",
-   "sorryCount": 1,
+   "sorryCount": 0,
    "declKind": "theorem",
    "axioms": [
     "propext",
-    "sorryAx",
     "Classical.choice",
     "Quot.sound"
    ],
-   "startStep": "Export the concrete Y-chart and edge provenance, then connect it to the X-to-Y term representation and naturality lemmas.",
+   "startStep": "",
    "kind": "infra",
    "paperGoal": false,
    "paper": "8.4 strip translation and Y-chart realization",
@@ -49889,10 +49887,10 @@
     "score": 120,
     "tier": "T4",
     "tierName": "hard",
-    "reason": "Retain a natural X/Y term translation and its permitted realization in the concrete Y chart; existing provenance exports only X-side base terms.",
+    "reason": "Construct one natural X/Y term translation with a permitted realization in the concrete Y chart.",
     "features": {
      "hardDeclaredDeps": 0,
-     "sorryAxInAxioms": true,
+     "sorryAxInAxioms": false,
      "statementTokens": null,
      "unfinishedBlockers": 0
     }
@@ -71019,7 +71017,6 @@
  ],
  "frontier": [
   "infra_84_source_strip_finite_support",
-  "infra_84_source_strip_translation",
   "infra_85_spanning_transfer"
  ],
  "columnCount": 16
