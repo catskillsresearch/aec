@@ -1523,7 +1523,7 @@ def abstract_tex(files) -> str:
     ax = axioms_used()
     axs = ", ".join("\\texttt{" + esc_text(a) + "}" for a in ax) if ax else "the standard axioms"
     return (
-        r"This is a Lean~4 formalization, carried out with AI assistance (Grok~4.7 and Grok Bot), of the English text "
+        r"This is a Lean~4 formalization, carried out with AI assistance, of the English text "
         r"of the OpenAI preprint \emph{Eventual categoricity for abstract elementary classes} (September 24, 2026) "
         r"\cite{OpenAI2026Eventual}, whose abstract reads:" "\n\n"
         r"\begin{quote}\emph{We prove Shelah's eventual categoricity conjecture for abstract elementary classes in ZFC. "
@@ -1639,10 +1639,29 @@ def introduction(files, root_lf, numbers, overview) -> str:
         out.append("\\end{itemize}\n")
     out.append("\\subsection*{Acknowledgements}\\addcontentsline{toc}{subsection}{Acknowledgements}\n")
     out.append(
-        r"The Lean code, the working notes and this writeup were produced with AI assistance, chiefly Grok~4.7 "
-        r"\cite{Grk47} and Grok Bot \cite{GrokBot26}; the other models listed in the references were used during the "
-        r"project. Authorship follows the COPE position statement on AI tools \cite{COPE24}: the AI systems are tools "
-        r"and are not authors. The AI-generated translations and condensed descriptions are marked as such." "\n")
+        r"This formalization was directed throughout by its author, Lars Warren Ericson, who is its "
+        r"primary agent. It is not a fully automated formalization: over several months he used several "
+        r"platforms in an ad hoc way, moving among them to direct the proof, as recorded in the Palomar "
+        r"registration metadata (\texttt{formalization.yaml}). The platforms and the models used through "
+        r"them were:" "\n"
+        r"\begin{itemize}\small" "\n"
+        r"\item \textbf{Grok Bot} \cite{GrokBot26}, an autonomous assistant directed in chat, which chose "
+        r"its underlying models automatically from Cursor's pool of frontier models (\texttt{grok-bot-default})." "\n"
+        r"\item \textbf{The Cursor editor}, mostly in Auto mode, which routes each request to a model from "
+        r"Cursor's pool. Models used include Grok~4.7 \cite{Grk47} (\texttt{grok-4.7-xhigh-fast}), Composer~2.5 "
+        r"\cite{Cmp25} (\texttt{composer-2.5} and \texttt{composer-2.5-fast}), GPT-6.2 Astra "
+        r"(\texttt{gpt-6.2-astra-high}), and Google Gemini~4 Argon \cite{G4Argon26}, Gemini~4 Carbon "
+        r"\cite{G4Carbon26} and Gemini~4 Neon \cite{G4Neon26}." "\n"
+        r"\item \textbf{GitHub Copilot} \cite{CopilotFusion26} in VS Code, through Copilot Fusion (Standard and "
+        r"Max) and by direct model choice. Models used include Claude Fable~5.2, Claude Opus~5.5, Claude "
+        r"Sonnet~5.5, GPT-6 Astra, GPT-6.2 Astra, GPT-6.3 Astra, GPT-6 Luna \cite{GPT6Luna26}, GPT-6.1 Terra, "
+        r"GPT-6 Sol, GPT-6.2 Sol and MAI Code 2 Flash." "\n"
+        r"\item \textbf{Google AI Studio}, using Google Gemini~4 Neon, Gemini~4 Hydrogen, Gemini~4 Carbon and "
+        r"Gemini~3.8 Flash." "\n"
+        r"\end{itemize}" "\n"
+        r"No single model was the primary agent. Authorship follows the COPE position statement on AI tools "
+        r"\cite{COPE24}: the AI systems are tools and are not authors. The author takes full responsibility "
+        r"for the mathematical content and every formal claim." "\n")
     out.append("\\subsection*{Structure of the development}\\addcontentsline{toc}{subsection}{Structure of the development}\n")
     out.append(figure_tex(overview))
     out.append(r"The root module below imports every module of the development; the sections that follow take "
