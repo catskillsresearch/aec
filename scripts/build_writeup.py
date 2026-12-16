@@ -1553,7 +1553,7 @@ def abstract_tex(files) -> str:
 def front_matter(files) -> str:
     return (
         "\\maketitle\n\n\\begin{center}\n  \\small\n  \\textbf{ORCID:} 0000-0001-8299-9361 \\\\\n"
-        "  \\textbf{Palomar Registration:} TBD\n\\end{center}\n\n"
+        "  \\textbf{Palomar Registration:} Registration under way\n\\end{center}\n\n"
         "\\begin{abstract}\n" + abstract_tex(files) + "\n\\end{abstract}\n\n"
         "\\clearpage\n\\tableofcontents\n\\clearpage\n\\listoffigures\n\\clearpage\n"
     )
