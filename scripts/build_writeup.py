@@ -34,6 +34,16 @@ BUILD = ROOT / ".build" / "aec"
 FIG = ROOT / "writeup-figures"
 OUT = ROOT / "aec.tex"
 REPO_URL = "https://github.com/catskillsresearch/aec"
+# Hexagon edition (python3 scripts/build_writeup.py --hexagon <commit>): no Lean listings (each module
+# keeps its bold GitHub link, pinned to <commit>), only the level-1 blueprints (overview, one per
+# section, appendix), output in hexagon/ with the PNGs beside aec.tex.  Hexagon times out on the
+# full edition and counts every file in the zip.
+HEXAGON = "--hexagon" in sys.argv
+GIT_REF = sys.argv[sys.argv.index("--hexagon") + 1] if HEXAGON else "main"
+if HEXAGON:
+    OUT = ROOT / "hexagon" / "aec.tex"
+OPENAI_COMMIT = "1581d4cbdd69a0faf34b2089614fe2a814316a6a"
+OPENAI_PREPRINT_DIR = "preprints/Eventual-Categoricity-for-Abstract-Elementary-Classes-September-24-2026"
 BT = chr(96)
 sys.path.insert(0, str(SCRIPTS))
 import writeup_lean_sanitize as LS  # noqa: E402
@@ -1171,12 +1181,77 @@ GUIDE = [
     ("Proposition 10.6", "Interpretation",
      r"The proposition concerns strong copies of the chosen base with one fixed full enumeration diagram, "
      r"not all strong copies; Lean states this restriction explicitly."),
+    ("Section 13 (Proposition 13.1, Lemmas 13.2--13.4, Theorem 13.5)", "Narrower formal statements",
+     r"The Lean statements of Section~13 are narrower than their English counterparts. Proposition~13.1 asserts "
+     r"only that some adequacy predicate over a fixed menu characterizes $G_\omega(\Phi)$, without first-order "
+     r"definability, descriptor sets or the definitions of objects, arrows and comparisons; Lemma~13.2 concludes "
+     r"only that adequate levels are $\Phi$-closed working levels, not the mixed presentation, coherence, LS, "
+     r"diagram, saturation and map conditions; Lemma~13.3 proves only that every request has an ordinal "
+     r"totalization; Lemma~13.4 omits the absorption clause; and Theorem~13.5 gives unboundedly many $\Phi$-closed "
+     r"countable-cofinality strong limits in $G_\omega(\Phi)$ above any threshold, without the finite-depth "
+     r"conclusions asserted at them. No other module imports Section~13; Section~14 obtains its common level "
+     r"directly. Each result of Section~13 carries a note on the scope of its formal statement."),
     ("Lemma 10.8", "Interpretation",
      r"The majority prescription is an explicit rule on bounded queries over the named approximation list, "
      r"with the testing arity exposed. The existence step either restricts $r$ or freely lifts it along a "
      r"name-preserving embedding, depending on which model is larger, where the text always passes through "
      r"a larger lift."),
 ]
+
+
+SCOPE_NOTES = {
+    "13.1":
+     r"The Lean \texttt{proposition\_13\_1} is much narrower than the proposition. For a given ordinal function "
+     r"$\Phi$ it asserts only that there are an adequacy interpretation $A$, which assigns a property of cardinals "
+     r"to each item of a fixed seven-item menu (presentation, orbit, chain union, root prescription, boundary, "
+     r"geometric, natural layout), and a descriptor $d$, a finite list of menu items, such that for every cardinal "
+     r"$\mu$, $\mathrm{Adeq}(A,d,\mu)$ holds if and only if $\mu\in G_\omega(\Phi)$. The proof interprets every "
+     r"item as membership in $G_\omega(\Phi)$ and lets $d$ request the single item \emph{presentation}, so the "
+     r"equivalence is immediate. The formal statement says nothing about first-order formulas of set theory or "
+     r"definability; about the set $\mathcal D$ of normalized descriptors and the set-sized bound on their codes "
+     r"(item~4); about standardized objects and arrows, the categories $\mathcal C_n$ or the systems $\mathcal G_L$ "
+     r"(item~1); or about the definitions of orbit comparison, type comparison, relative isolation, the root "
+     r"marginal and the projection and boundary conditions, and their agreement with the preceding sections "
+     r"(item~2). Contrary to item~3, its adequacy predicate is defined from the closure function $\Phi$.",
+    "13.2":
+     r"The Lean \texttt{lemma\_13\_2} is narrower than the lemma. Given $\Phi$, an adequacy interpretation $A$ and "
+     r"a descriptor $d$ such that $\mathrm{Adeq}(A,d,\cdot)$ holds exactly on $G_\omega(\Phi)$, and a class $S$ of "
+     r"cardinals on which $\mathrm{Adeq}(A,d,\cdot)$ holds, it concludes only that every $\mu\in S$ is a working "
+     r"level (an infinite strong limit cardinal of countable cofinality) strictly closed under $\Phi$, that is, "
+     r"$\mu\in G_0(\Phi)$. It does not assert the mixed presentation, coherence, LS, diagram, saturation or map "
+     r"conditions, does not distinguish the two applications or the chart clause, and does not formalize the "
+     r"sentences about preliminary descriptors and their natural-interpretation flag.",
+    "13.3":
+     r"The Lean \texttt{lemma\_13\_3} proves only the last sentence of the lemma, in a general form: every "
+     r"ordinal-indexed family of requests (sets of ordinals) has a totalization, whose value is the least element "
+     r"of the request when the request is nonempty and $0$ otherwise. The fixed finite register of first-order "
+     r"bound requests, their parameters, and the elimination of references to earlier refinements by a fixed "
+     r"finite number of substitutions are not formalized.",
+    "13.4":
+     r"The Lean \texttt{lemma\_13\_4} proves the first two sentences of the lemma, for an arbitrary ordinal "
+     r"function $\Phi$: each $G_j(\Phi)$ is unbounded and closed under suprema of strictly increasing "
+     r"$\omega$-sequences of its members, and $G_\omega(\Phi)$ is unbounded. The absorption clause (a finite "
+     r"sequence of register refinements applied to a class containing $G_j$ yields a class containing some "
+     r"$G_{j+m}$) is not stated in Lean.",
+    "13.5":
+     r"The Lean \texttt{theorem\_13\_5} is narrower than the theorem. For an arbitrary ordinal function $\Phi$ "
+     r"and a cardinal $\kappa$ it gives a cardinal $\mu\ge\kappa$ in $G_\omega(\Phi)$ that is an infinite strong "
+     r"limit of countable cofinality; with the unboundedness of $G_\omega(\Phi)$ from \texttt{lemma\_13\_4}, this "
+     r"gives an unbounded class of such levels and one above any threshold (a set of thresholds is handled through "
+     r"its supremum). It does not state the finite-depth conclusions that the theorem asserts at these levels: the "
+     r"working packages, projection and type correspondences, amalgamated completion and exact boundary lifting "
+     r"for every $\mathcal C_n$ in the marked application, or categoricity, the working packages, basis lifting "
+     r"and exact boundary lifting for every finite shape in the geometric application. Those conclusions are not "
+     r"derived from Section~13 in Lean: no module outside Section~13 imports it, and Section~14 obtains its common "
+     r"level $\gamma$ directly (\texttt{exists\_mem\_iInter\_eligible} in "
+     r"\texttt{AEC/\allowbreak Section14/\allowbreak infra\_14\_3\_base.lean}), with its further choices of "
+     r"$\gamma$ recorded as explicit hypotheses.",
+}
+
+
+def scope_note(num: str) -> str:
+    return ("\\par\\medskip\\noindent\\textbf{Scope of the formal statement (" + num + ").} " +
+            SCOPE_NOTES[num] + "\\par\\medskip\n")
 
 
 ENGLISH_REPAIRS = [
@@ -1240,6 +1315,8 @@ def tex_title(t: str) -> str:
 
 
 def listing(lf) -> str:
+    if HEXAGON:
+        return ""
     try:
         code = LS.sanitize_lean_for_arxiv(lf.text, source_name=lf.rel)
     except TypeError:
@@ -1251,14 +1328,17 @@ def listing(lf) -> str:
 
 
 def file_section(lf, level="subsubsection", box=None, see=None) -> str:
-    url = f"{REPO_URL}/blob/main/{lf.rel}"
+    url = f"{REPO_URL}/blob/{GIT_REF}/{lf.rel}"
     out = [f"\\{level}{{{tex_title(lf.title)}}}\\label{{lean:{lf.mod}}}\n"]
     if box:
         out.append(box)
     elif see:
         out.append(see)
     out.append(translation(lf) + "\n")
-    out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(lf.rel) + "}}\\\\*\\nopagebreak\n")
+    if HEXAGON:
+        out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(lf.rel) + "}}\\par\\smallskip\n")
+    else:
+        out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(lf.rel) + "}}\\\\*\\nopagebreak\n")
     out.append(listing(lf))
     return "\n".join(out)
 
@@ -1270,8 +1350,8 @@ def sourcebox(p, labels, types, cites, note="") -> str:
     return "\\begin{sourcequote}{" + title + "}\n" + piece_body(p, labels, types, cites) + "\n\\end{sourcequote}\n"
 
 
-def sub_blueprint(name, flist, caption):
-    if len(flist) < 2:
+def sub_blueprint(name, flist, caption, level2=True):
+    if (HEXAGON and level2) or len(flist) < 2:
         return []
     ids = [lf.mod for lf in flist]
     lab = {lf.mod: f"{lf.number} {plain(lf.title)}" for lf in flist}
@@ -1379,9 +1459,15 @@ def main() -> int:
         f0 = [lf for q in sec_pieces if q.sub[0] == 0 for lf in topo_sort(q.files)]
         figs = sub_blueprint(f"blueprint-s{n:02d}-0-opening-text", f0,
                              f"Blueprint of the opening text of Section {n}: one node per Lean module section; "
-                             f"an arrow from A to B means that A imports B")
+                             f"an arrow from A to B means that A imports B",
+                             level2=len(sub_nodes) > 1)
         figlog += figs
         body.append(figure_tex(figs))
+        last_stmt = {}
+        for i, q in enumerate(sec_pieces):
+            c = q.container
+            if c is not None and not c.get("proof") and c.get("num") in SCOPE_NOTES:
+                last_stmt[c["num"]] = i
         cur_sub = 0
         for p in sec_pieces:
             if p.sub[0] != cur_sub:
@@ -1397,11 +1483,13 @@ def main() -> int:
                 figlog += figs
                 body.append(figure_tex(figs))
             fl = topo_sort(p.files)
+            pi = sec_pieces.index(p)
+            note = next((scope_note(num) for num, i in last_stmt.items() if i == pi), "")
             if not fl:
-                body.append(sourcebox(p, labels, types, cites))
+                body.append(sourcebox(p, labels, types, cites) + note)
                 continue
             first = fl[0]
-            body.append(file_section(first, box=sourcebox(p, labels, types, cites)))
+            body.append(file_section(first, box=sourcebox(p, labels, types, cites) + note))
             for lf in fl[1:]:
                 see = ("\\noindent\\emph{This module verifies the same passage as Section~\\ref{lean:" + first.mod +
                        "} (" + esc_text(p.file) + f", lines {p.l1}--{p.l2}).}}\\par\\smallskip\n")
@@ -1431,6 +1519,14 @@ def main() -> int:
            "\\begin{document}\n" + fm + doc_body +
            "\n\\clearpage\n\\section*{References}\\addcontentsline{toc}{section}{References}\n"
            "\\nocite{*}\n\\bibliographystyle{plainnat}\n\\bibliography{references}\n\\end{document}\n")
+    if HEXAGON:
+        tex = tex.replace("\\graphicspath{{writeup-figures/}}", "\\graphicspath{{./}}")
+        if OUT.parent.exists():
+            shutil.rmtree(OUT.parent)
+        OUT.parent.mkdir(parents=True)
+        for png, *_ in figlog:
+            shutil.copy2(FIG / png, OUT.parent / png)
+        shutil.copy2(ROOT / "references.bib", OUT.parent / "references.bib")
     OUT.write_text(tex)
     BUILD.mkdir(parents=True, exist_ok=True)
     report = {
@@ -1515,6 +1611,10 @@ def axioms_used():
             ax.update(nd.get("axioms") or [])
         return sorted(ax)
     except Exception:
+        pass
+    try:  # fresh clone without holes-graph.json: the axioms the comparator checks (PALOMAR_PREFLIGHT.md)
+        return sorted(json.loads((ROOT / "comparator.json").read_text())["permitted_axioms"])
+    except Exception:
         return []
 
 
@@ -1533,7 +1633,8 @@ def abstract_tex(files) -> str:
         r"The formalization is complete. The uniform eventual categoricity theorem (Theorem~1.2), its qualitative "
         r"form (Theorem~1.3) and the numbered definitions, lemmas, propositions, claims and theorems on which their "
         r"proofs rest are stated and proved in Lean~4 on top of Mathlib (Theorem~9.3 in the restricted form that the "
-        r"later results use; see the introduction), with no \texttt{sorry} and no axiom beyond "
+        r"later results use, and the results of Section~13, which the Lean proofs do not use, in narrower forms; see "
+        r"the introduction), with no \texttt{sorry} and no axiom beyond "
         + axs + r". The development has " + f"{nf:,}" + r" Lean files, " + f"{nd:,}" + r" declarations and "
         + f"{nl:,}" + r" lines; \texttt{lake build} finishes with no errors and no warnings." "\n\n"
         r"No counterexample to a theorem of the paper, read with the paper's standing hypotheses and conventions, "
@@ -1545,15 +1646,36 @@ def abstract_tex(files) -> str:
         r"Every workaround and divergence from the text is itemized in the introduction." "\n\n"
         r"The reference text is the author's original \LaTeX{} source of the preprint, which this writeup quotes "
         r"verbatim, piece by piece, each followed by an AI-generated mathematical-English translation of the Lean "
-        r"code that verifies it and by that code itself. OpenAI and the authors of the preprint did not participate "
-        r"in, review or endorse this formalization."
+        r"code that verifies it and " + (
+            r"by a hyperlink to that Lean file on GitHub at commit \texttt{" + GIT_REF[:8] + r"}; the Lean source "
+            r"itself is not printed. " if HEXAGON else r"by that code itself. ") +
+        r"OpenAI and the authors of the preprint did not participate in, review or endorse this formalization."
+    )
+
+
+def licence_notice() -> str:
+    tree = f"https://github.com/openai/math/tree/{OPENAI_COMMIT}/{OPENAI_PREPRINT_DIR}"
+    lic = f"https://github.com/openai/math/blob/{OPENAI_COMMIT}/LICENSE"
+    return (
+        r"\begin{center}\begin{minipage}{0.92\textwidth}\small" "\n"
+        r"\textbf{Copyright and licence.} The passages quoted in the green boxes, and the preprint abstract quoted "
+        r"below, come from the \href{" + tree + r"}{\LaTeX{} source of the preprint} in the \texttt{openai/math} "
+        r"repository at commit \texttt{" + OPENAI_COMMIT + r"}, and remain under the "
+        r"\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License, Version~2.0} "
+        r"(\url{https://www.apache.org/licenses/LICENSE-2.0}; the \href{" + lic + r"}{licence file at that commit}). "
+        r"That repository has no NOTICE file and no copyright notice beyond the licence. The passages are verbatim, "
+        r"except that the text is divided into pieces and cross-references are resolved to their printed numbers. "
+        r"The copyright line \textquotedblleft\textcopyright\ 2026 Lars Warren Ericson\textquotedblright{} and the "
+        r"CC~BY~4.0 licence of this record apply only to the author's own text (introduction, mathematical-English "
+        r"expositions of the Lean modules, notes, headings) and the blueprint diagrams, not to the quoted passages." "\n"
+        r"\end{minipage}\end{center}" "\n"
     )
 
 
 def front_matter(files) -> str:
     return (
         "\\maketitle\n\n\\begin{center}\n  \\small\n  \\textbf{ORCID:} 0000-0001-8299-9361 \\\\\n"
-        "  \\textbf{Palomar Registration:} Registration under way\n\\end{center}\n\n"
+        "  \\textbf{Palomar Registration:} Registration under way\n\\end{center}\n\n" + licence_notice() + "\n"
         "\\begin{abstract}\n" + abstract_tex(files) + "\n\\end{abstract}\n\n"
         "\\clearpage\n\\tableofcontents\n\\clearpage\n\\listoffigures\n\\clearpage\n"
     )
@@ -1573,7 +1695,9 @@ def introduction(files, root_lf, numbers, overview) -> str:
         r"$\mu(\lambda)\ge\lambda$ such that an abstract elementary class $K$ with $\mathrm{LS}(K)\le\lambda$ that is "
         r"categorical in one cardinal $\kappa\ge\mu(\lambda)$ is categorical in every cardinal $\kappa'\ge\mu(\lambda)$." "\n\n"
         r"The formalization is complete: every statement of the paper on the route to Theorems~1.2 and~1.3 is "
-        r"verified by Lean code, with no \texttt{sorry} and only Lean's standard axioms. The divergences listed "
+        r"verified by Lean code, with no \texttt{sorry} and only Lean's standard axioms. The statements of "
+        r"Section~13 are formalized only in narrower forms, which the Lean proofs of Theorems~1.2 and~1.3 do not use; "
+        r"each is noted below and beside the result. The divergences listed "
         r"below are all the places where the Lean development reads, restricts, repairs or re-proves something "
         r"differently from the text; none of them is smoothed over." "\n")
     out.append("\\subsection*{Reference text and method}\\addcontentsline{toc}{subsection}{Reference text and method}\n")
@@ -1590,9 +1714,16 @@ def introduction(files, root_lf, numbers, overview) -> str:
         r"that is verified by Lean code is followed by one subsection per Lean file attached to it. Every Lean file "
         r"of the development has its own subsection, titled in mathematical English. It consists of an "
         r"AI-generated mathematical-English translation of the module's definitions and theorems, written from the "
-        r"Lean code alone; a hyperlink to the file on GitHub; and the complete, syntax-highlighted Lean source." "\n\n"
-        r"Each section and subsection opens with a blueprint drawn from the Lean import graph: the nodes are the "
-        r"titles of the subsections, and an arrow from $A$ to $B$ means that a module of $A$ imports a module of $B$." "\n")
+        r"Lean code alone; " + (
+            r"and a bold hyperlink to the file on GitHub at commit \texttt{" + GIT_REF[:8] + r"}, where the "
+            r"Lean source can be read. To keep this edition short enough to compile in one sitting, the Lean "
+            r"source is not printed here." if HEXAGON else
+            r"a hyperlink to the file on GitHub; and the complete, syntax-highlighted Lean source.") + "\n\n" + (
+            r"Each section opens with a blueprint drawn from the Lean import graph: the nodes are the "
+            r"titles of the subsections, and an arrow from $A$ to $B$ means that a module of $A$ imports a module of $B$." "\n"
+            if HEXAGON else
+            r"Each section and subsection opens with a blueprint drawn from the Lean import graph: the nodes are the "
+            r"titles of the subsections, and an arrow from $A$ to $B$ means that a module of $A$ imports a module of $B$." "\n"))
     out.append("\\subsection*{Dependencies}\\addcontentsline{toc}{subsection}{Dependencies}\n")
     out.append(
         r"The development is built with Lean \texttt{v4.36.0-rc2} and Mathlib at the tag \texttt{v4.36.0-rc2}; it has "
@@ -1666,11 +1797,14 @@ def introduction(files, root_lf, numbers, overview) -> str:
     out.append(figure_tex(overview))
     out.append(r"The root module below imports every module of the development; the sections that follow take "
                r"the paper in order." "\n")
-    url = f"{REPO_URL}/blob/main/{root_lf.rel}"
+    url = f"{REPO_URL}/blob/{GIT_REF}/{root_lf.rel}"
     out.append("\\subsubsection*{" + tex_title(root_lf.title) + "}\\addcontentsline{toc}{subsubsection}{" +
                tex_title(root_lf.title) + "}\n")
     out.append(translation(root_lf) + "\n")
-    out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(root_lf.rel) + "}}\\\\*\\nopagebreak\n")
+    if HEXAGON:
+        out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(root_lf.rel) + "}}\\par\\smallskip\n")
+    else:
+        out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(root_lf.rel) + "}}\\\\*\\nopagebreak\n")
     out.append(listing(root_lf))
     return "\n".join(out)
 
