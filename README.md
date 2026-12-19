@@ -1,5 +1,6 @@
 [![Lean 4](https://img.shields.io/github/actions/workflow/status/catskillsresearch/aec/build.yml?label=Lean%204)](https://github.com/catskillsresearch/aec/actions/workflows/build.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25311689.svg)](https://doi.org/10.5281/zenodo.25311689)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000069.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000069)
 
 # Lean formalization of OpenAI English proof of AEC eventual categoricity
 This is a Lean 4 formalization, carried out with AI assistance, of the English text of the OpenAI preprint [Eventual categoricity for abstract elementary classes (September 24, 2026)](https://raw.githubusercontent.com/openai/math/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Eventual-Categoricity-for-Abstract-Elementary-Classes-September-24-2026/paper.pdf), whose abstract reads:
