@@ -1675,7 +1675,7 @@ def licence_notice() -> str:
 def front_matter(files) -> str:
     return (
         "\\maketitle\n\n\\begin{center}\n  \\small\n  \\textbf{ORCID:} 0000-0001-8299-9361 \\\\\n"
-        "  \\textbf{Palomar Registration:} Registration under way\n\\end{center}\n\n" + licence_notice() + "\n"
+        "  \\textbf{Palomar Registration:} \\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000069&version=1}{PALOMAR-2026-12-19-000069 (version 1)}\n\\end{center}\n\n" + licence_notice() + "\n"
         "\\begin{abstract}\n" + abstract_tex(files) + "\n\\end{abstract}\n\n"
         "\\clearpage\n\\tableofcontents\n\\clearpage\n\\listoffigures\n\\clearpage\n"
     )
