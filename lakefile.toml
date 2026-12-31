@@ -31,6 +31,10 @@ rev = "v4.36.0-rc2"
 [[lean_lib]]
 name = "AEC"
 
+# Separate library for statement audits and counterexamples (not imported by AEC).
+[[lean_lib]]
+name = "AECAudit"
+
 # Opt-in Palomar statement and solution modules: lake build Challenge Solution
 [[lean_lib]]
 name = "Challenge"

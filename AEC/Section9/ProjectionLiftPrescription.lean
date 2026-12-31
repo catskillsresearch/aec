@@ -1,7 +1,6 @@
 module
 
 public import AEC.Section9.ProjectionPrescription
-import AEC.Audit.FreeFromVacuous
 
 @[expose] public section
 
@@ -97,7 +96,7 @@ theorem exists_liftPrescription [CategoricalUnbounded K] (v : S.Vertex)
       arity := fun hμ X => pos _ hμ X
       assign_level := fun hμ X => lev _ hμ X
       along := fun {μ ν hμ hν X Y} f hf =>
-        ⟨_, (Audit.isFreeLift_iff_sameGaloisType_restrict _ _ f hf _).2
+        ⟨_, (isFreeLift_iff_sameGaloisType_restrict _ _ f hf _).2
           (along hμ hν X Y f hf).1⟩ }
   refine ⟨T, hT, p, ⟨rfl, ?_⟩, fun X Y f hf _ => (along _ _ X Y f hf).1,
     fun X Y f hf => along _ _ X Y f hf⟩

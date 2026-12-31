@@ -1,6 +1,6 @@
 module
 
-public import AEC.Audit.TinyAEC
+public import AECAudit.TinyAEC
 public import AEC.Section2.DirectedLimit
 
 @[expose] public section
