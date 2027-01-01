@@ -62,58 +62,58 @@ theorem size (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #
 /-- `X_I = F(J_I)`. -/
 noncomputable def Xo (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) :
     W.Object #I (A.hT.1 hI) :=
-  @General.NaturalPresentation.pres _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I) _ _
+  @General.NaturalPresentationT.pres _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I) _ _
     ⟨((size Hc A I hI).1 0).2⟩ ((size Hc A I hI).1 0).1
 
 /-- `Y_I ≃ F(Z_I)`. -/
 noncomputable def Yo (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) :
     W.Object #I (A.hT.1 hI) :=
-  @General.NaturalPresentation.pres _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 1 I) _ _
+  @General.NaturalPresentationT.pres _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 1 I) _ _
     ⟨((size Hc A I hI).1 1).2⟩ ((size Hc A I hI).1 1).1
 
 /-- `L_I = F(J_I + W_I)`. -/
 noncomputable def Lo (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) :
     W.Object #I (A.hT.1 hI) :=
-  @General.NaturalPresentation.pres _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) _ _
+  @General.NaturalPresentationT.pres _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) _ _
     ⟨(size Hc A I hI).2.2⟩ (size Hc A I hI).2.1
 
 noncomputable def eXo (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     (v : S.Vertex) : ((W.template.present (Ch Hc 0 I)).obj v).carrier ≃[K.τ]
       ((W.asSystem (A.hT.1 hI) (Xo Hc A N I hI)).obj v).carrier :=
-  @General.NaturalPresentation.e _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I) _ _
+  @General.NaturalPresentationT.e _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I) _ _
     ⟨((size Hc A I hI).1 0).2⟩ ((size Hc A I hI).1 0).1 v
 
 noncomputable def eYo (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     (v : S.Vertex) : ((W.template.present (Ch Hc 1 I)).obj v).carrier ≃[K.τ]
       ((W.asSystem (A.hT.1 hI) (Yo Hc A N I hI)).obj v).carrier :=
-  @General.NaturalPresentation.e _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 1 I) _ _
+  @General.NaturalPresentationT.e _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 1 I) _ _
     ⟨((size Hc A I hI).1 1).2⟩ ((size Hc A I hI).1 1).1 v
 
 noncomputable def eLo (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     (v : S.Vertex) : ((W.template.present (Ch Hc 0 I ⊕ₗ Ch Hc 2 I)).obj v).carrier ≃[K.τ]
       ((W.asSystem (A.hT.1 hI) (Lo Hc A N I hI)).obj v).carrier :=
-  @General.NaturalPresentation.e _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) _ _
+  @General.NaturalPresentationT.e _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) _ _
     ⟨(size Hc A I hI).2.2⟩ (size Hc A I hI).2.1 v
 
 theorem eXo_edge (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     {i j : S.Vertex} (h : S.specified i j) x :
     (W.asSystem (A.hT.1 hI) (Xo Hc A N I hI)).edge h (eXo Hc A N I hI i x) =
       eXo Hc A N I hI j ((W.template.present (Ch Hc 0 I)).edge h x) :=
-  @General.NaturalPresentation.e_edge _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I) _ _
+  @General.NaturalPresentationT.e_edge _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I) _ _
     ⟨((size Hc A I hI).1 0).2⟩ ((size Hc A I hI).1 0).1 _ _ h x
 
 theorem eYo_edge (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     {i j : S.Vertex} (h : S.specified i j) x :
     (W.asSystem (A.hT.1 hI) (Yo Hc A N I hI)).edge h (eYo Hc A N I hI i x) =
       eYo Hc A N I hI j ((W.template.present (Ch Hc 1 I)).edge h x) :=
-  @General.NaturalPresentation.e_edge _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 1 I) _ _
+  @General.NaturalPresentationT.e_edge _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 1 I) _ _
     ⟨((size Hc A I hI).1 1).2⟩ ((size Hc A I hI).1 1).1 _ _ h x
 
 theorem eLo_edge (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T)
     {i j : S.Vertex} (h : S.specified i j) x :
     (W.asSystem (A.hT.1 hI) (Lo Hc A N I hI)).edge h (eLo Hc A N I hI i x) =
       eLo Hc A N I hI j ((W.template.present (Ch Hc 0 I ⊕ₗ Ch Hc 2 I)).edge h x) :=
-  @General.NaturalPresentation.e_edge _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) _ _
+  @General.NaturalPresentationT.e_edge _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I) _ _
     ⟨(size Hc A I hI).2.2⟩ (size Hc A I hI).2.1 _ _ h x
 
 /-- The inclusion `X_I → Y_I` (the transport `ι` read through the presentations). -/

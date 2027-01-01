@@ -96,7 +96,8 @@ also between levels, exactly as `F` in `HasTermPresentations`. `atLevel` is its 
 of its term lists are natural, including in the order enlargements and padded orders used"; Lemma 12.5 proof
 (aec.tex 4814), as in Proposition 4.8: "Diagrams on any particular set-sized query can be evaluated in a
 sufficiently large eligible padded presentation". For `F` (`Adm = IsPadded`) it is trivial. -/
-structure NaturalPresentation (W : WorkingScheme K S) (fs : W.template.FiniteSupport)
+structure NaturalPresentationT (W : WorkingScheme K S) (Tm : TermTemplate K S)
+    (fs : Tm.FiniteSupport)
     (Adm : ∀ (J : Type u) [LinearOrder J], Prop) where
   adm_mono : ∀ (I J : Type u) [LinearOrder I] [LinearOrder J], Adm I → (I ↪o J) → #J = #I → Adm J
   adm_padded : ∀ (J : Type u) [LinearOrder J], IsPadded J → Adm J
@@ -104,18 +105,18 @@ structure NaturalPresentation (W : WorkingScheme K S) (fs : W.template.FiniteSup
     [Fact (Adm I)], #I = μ → W.Object μ hμ
   e : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]
     [Fact (Adm I)] (hI : #I = μ) (v : S.Vertex),
-    ((W.template.present I).obj v).carrier ≃[K.τ] ((W.asSystem hμ (pres hμ I hI)).obj v).carrier
+    ((Tm.present I).obj v).carrier ≃[K.τ] ((W.asSystem hμ (pres hμ I hI)).obj v).carrier
   e_edge : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [Nonempty I]
     [Fact (Adm I)] (hI : #I = μ) {i j : S.Vertex}
-    (h : S.specified i j) (x : ((W.template.present I).obj i).carrier),
+    (h : S.specified i j) (x : ((Tm.present I).obj i).carrier),
     (W.asSystem hμ (pres hμ I hI)).edge h (e hμ I hI i x) =
-      e hμ I hI j ((W.template.present I).edge h x)
+      e hμ I hI j ((Tm.present I).edge h x)
   arrow : ∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
     (I J : Type u) [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     [Fact (Adm I)] [Fact (Adm J)] (f : I ↪o J) (hI : #I = μ) (hJ : #J = ν),
     ∃ arr : SystemArrow K S (W.asSystem hμ (pres hμ I hI)) (W.asSystem hν (pres hν J hJ)),
       W.permitted (X := pres hμ I hI) (Y := pres hν J hJ) arr ∧
-      ∀ v x, arr.onVertex v (e hμ I hI v x) = e hν J hJ v ((W.template.onOrder f).onVertex v x)
+      ∀ v x, arr.onVertex v (e hμ I hI v x) = e hν J hJ v ((Tm.onOrder f).onVertex v x)
   natural : ∀ {μ ν : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hν : ν ∈ W.eligible)
     (J J' : Type u) [LinearOrder J] [LinearOrder J'] [Nonempty J] [Nonempty J']
     [Fact (Adm J)] [Fact (Adm J')] (hJ : #J = μ) (hJ' : #J' = ν) {α : Type u} (_hαμ : #α < μ)
@@ -127,6 +128,11 @@ structure NaturalPresentation (W : WorkingScheme K S) (fs : W.template.FiniteSup
       (fun i => ⟨v i, e hν J' hJ' (v i) (fs.realize (v i)
         ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
           ρ.strictMono.comp ((t i).increasing.codRestrict (fun a => hU i a))⟩)⟩)
+
+/-- Natural presentation for the scheme's own fixed template `W.template`. -/
+abbrev NaturalPresentation (W : WorkingScheme K S) (fs : W.template.FiniteSupport)
+    (Adm : ∀ (J : Type u) [LinearOrder J], Prop) :=
+  NaturalPresentationT W W.template fs Adm
 
 /-- The restriction of a cross-level natural presentation to one eligible level. -/
 def NaturalPresentation.atLevel {W : WorkingScheme K S} {fs : W.template.FiniteSupport}

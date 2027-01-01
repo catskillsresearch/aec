@@ -1686,8 +1686,8 @@ theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
     have hM := hMark seqM Z Z0 hlong hβτ hβ hmoveM
     have hLJ : typeJoint (p := qj) Z0 = fun t => typeJoint (p := q) Z0 (φ t) :=
       funext fun t => hTJ Z0 t
-    have hRJ : AEC.General.infra_612_anchored (Equiv.refl (M.bIdx ⊕ ι)) qjB.incl qjB.val Z =
-        fun t => AEC.General.infra_612_anchored (Equiv.refl M.bIdx) qB.incl qB.val Z (φ t) := by
+    have hRJ : AEC.infra_612_anchored (Equiv.refl (M.bIdx ⊕ ι)) qjB.incl qjB.val Z =
+        fun t => AEC.infra_612_anchored (Equiv.refl M.bIdx) qB.incl qB.val Z (φ t) := by
       funext t
       cases t with
       | inl x =>
@@ -1697,7 +1697,7 @@ theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
       | inr _ => rfl
     have hD := W.diagram_reindex q.host qB.host φ.symm
       (typeJoint (p := q) Z0)
-      (AEC.General.infra_612_anchored (Equiv.refl M.bIdx) qB.incl qB.val Z)
+      (AEC.infra_612_anchored (Equiv.refl M.bIdx) qB.incl qB.val Z)
     simp only [Equiv.symm_symm] at hD
     rw [← hLJ, ← hRJ] at hD
     exact hD.mp hM
@@ -1739,7 +1739,7 @@ theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
       | inr j => rfl
     have himgR : (fun s => (⟨(R0 s).1, N.incl.onVertex (R0 s).1 (R0 s).2⟩ :
         Occurrence K S (W.asSystem N.hμ N.Y))) =
-        AEC.General.infra_612_anchored (Equiv.refl M.bIdx) N.incl qB.val Z := by
+        AEC.infra_612_anchored (Equiv.refl M.bIdx) N.incl qB.val Z := by
       funext s
       cases s with
       | inl i => exact IsEmpty.elim hE' i
@@ -1774,12 +1774,12 @@ theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
     intro seq β Z Z0 hlong hβτ hβ hmove
     have h := hJ seq Z Z0 hlong hβτ hβ hmove
     have hAnch :
-        AEC.General.infra_612_anchored (Equiv.refl (M.bIdx ⊕ ι))
+        AEC.infra_612_anchored (Equiv.refl (M.bIdx ⊕ ι))
           (asTuple N.incl N.incl_arrow
             (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t i)))).incl
           (asTuple N.incl N.incl_arrow
             (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t i)))).val Z =
-        AEC.General.infra_612_anchored (Equiv.sumCongr f.markMap (Equiv.refl ι))
+        AEC.infra_612_anchored (Equiv.sumCongr f.markMap (Equiv.refl ι))
           (asTuple N.incl N.incl_arrow
             (seqJoint N.b (fun i => f.onY.mapOcc (t i)))).incl
           (asTuple N.incl N.incl_arrow
@@ -1935,7 +1935,7 @@ theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
       | inr _ => rfl
     have himgR : (fun s => (⟨(R0 s).1, N.incl.onVertex (R0 s).1 (R0 s).2⟩ :
         Occurrence K S (W.asSystem N.hμ N.Y))) =
-        AEC.General.infra_612_anchored (Equiv.sumCongr f.markMap (Equiv.refl ι))
+        AEC.infra_612_anchored (Equiv.sumCongr f.markMap (Equiv.refl ι))
           N.incl qB.val Z := by
       funext s
       cases s with

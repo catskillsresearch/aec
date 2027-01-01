@@ -99,7 +99,7 @@ theorem infra_713s_cf_project {K : AbstractElementaryClass.{u}} {S : SystemShape
     have d1 := hT seq Y Y0 hlong hβτ hβμ hmv
     have d1' : W.DiagramEq (X := p.host) (Y := qB.host)
         (typeJoint (p := p.reindex ρ) Y0)
-        (General.infra_612_anchored (Equiv.refl ι) q'.incl q'.val Y) :=
+        (infra_612_anchored (Equiv.refl ι) q'.incl q'.val Y) :=
       infra_613s_diagramEq_of_eq (WorkingScheme.diagramEq_precomp p.host qB.host _ _
         (jointReindex (β := β) ρ) (jointReindex_injective ρ hρ) d1)
         (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
@@ -121,8 +121,8 @@ theorem infra_713s_cf_project {K : AbstractElementaryClass.{u}} {S : SystemShape
   have hsq : #(ι ⊕ γ) < q'.ν := by rw [hq'ν]; exact hsum
   have dS := infra_79s_diagramEq_of_sameGalois hS Z hsr hsq
   have dS' : W.DiagramEq (X := r.host) (Y := q'.host)
-      (General.infra_612_anchored er r.incl r.val Z)
-      (General.infra_612_anchored (Equiv.refl ι) q'.incl q'.val Z) :=
+      (infra_612_anchored er r.incl r.val Z)
+      (infra_612_anchored (Equiv.refl ι) q'.incl q'.val Z) :=
     infra_613s_diagramEq_of_eq dS (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
   exact W.diagram_trans _ r.host q'.host _ _ _ dL dS'
 
@@ -460,80 +460,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 namespace General
 
-/-- A tied list witnessing chain without its freeness field (Definition 7.10 minus
-`tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr`). -/
-structure TiedListPreChain {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ} (L : TupleList W hμ A) [LinearOrder L.δ] where
-  stage : WithTop L.δ → W.Object μ hμ
-  into : ∀ j, SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ (stage j))
-  into_arrow : ∀ j, W.permitted (X := A) (Y := stage j) (into j)
-  step : ∀ {i j : WithTop L.δ}, i ≤ j →
-    SystemArrow K S (W.asSystem hμ (stage i)) (W.asSystem hμ (stage j))
-  step_arrow : ∀ {i j : WithTop L.δ} (h : i ≤ j), W.permitted (X := stage i) (Y := stage j) (step h)
-  step_comp : ∀ {i j k : WithTop L.δ} (hij : i ≤ j) (hjk : j ≤ k) (v : S.Vertex),
-    ((step hjk).onVertex v).comp ((step hij).onVertex v) = (step (hij.trans hjk)).onVertex v
-  into_step : ∀ {i j : WithTop L.δ} (h : i ≤ j) (v : S.Vertex),
-    ((step h).onVertex v).comp ((into i).onVertex v) = (into j).onVertex v
-  first : ∀ i, (∀ k, i ≤ k) → ∀ v, Function.Bijective ((into i).onVertex v)
-  continuous : ∀ j, (∀ i, ¬ i ⋖ j) → (∃ i, i < j) →
-    ∀ v (x : ((W.asSystem hμ (stage j)).obj v).carrier),
-      ∃ i, ∃ h : i < j, ∃ y, (step h.le).onVertex v y = x
-  top : W.Object μ hμ
-  toTop : SystemArrow K S (W.asSystem hμ (stage ⊤)) (W.asSystem hμ top)
-  toTop_arrow : W.permitted (X := stage ⊤) (Y := top) toTop
-  listToTop : SystemArrow K S (W.asSystem hμ L.host) (W.asSystem hμ top)
-  listToTop_arrow : W.permitted (X := L.host) (Y := top) listToTop
-  comm_A : ∀ v, (toTop.onVertex v).comp ((into ⊤).onVertex v) =
-    (listToTop.onVertex v).comp (L.incl.onVertex v)
-  mark : ∀ (i : L.δ) (j : WithTop L.δ), (i : WithTop L.δ) < j →
-    L.indexAt i → Occurrence K S (W.asSystem hμ (stage j))
-  mark_step : ∀ (i : L.δ) {j k : WithTop L.δ} (hj : (i : WithTop L.δ) < j) (hjk : j ≤ k)
-    (a : L.indexAt i), (step hjk).mapOcc (mark i j hj a) = mark i k (lt_of_lt_of_le hj hjk) a
-  mark_spec : ∀ (i : L.δ) (a : L.indexAt i),
-    toTop.mapOcc (mark i ⊤ (WithTop.coe_lt_top i) a) = listToTop.mapOcc (L.val i a)
 
-namespace TiedListPreChain
-
-variable {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-  {A : W.Object μ hμ} {L : TupleList W hμ A} [LinearOrder L.δ]
-
-/-- All-dominated increments (Definition 7.10). -/
-def AllDominatedIncrement (C : TiedListPreChain L) : Prop :=
-  ∀ (i : L.δ) (j : WithTop L.δ) (h : (i : WithTop L.δ) ⋖ j),
-    AllDominated (C.step h.le) (C.step_arrow h.le) (L.indexAt i) (C.mark i j h.lt)
-
-/-- The freeness field of Definition 7.10 at `i`: `tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr_{Mᵢ}` (tied). -/
-def FreeAt (C : TiedListPreChain L) (i : L.δ) : Prop :=
-  IsTiedFree (C.into (i : WithTop L.δ))
-    ((asTuple (C.step (le_top : (i : WithTop L.δ) ≤ ⊤)) (C.step_arrow _)
-        (C.mark i ⊤ (WithTop.coe_lt_top i))).restrict (C.into (i : WithTop L.δ)) (C.into_arrow _))
-    (asTuple (C.step (le_top : (i : WithTop L.δ) ≤ ⊤)) (C.step_arrow _)
-      (C.mark i ⊤ (WithTop.coe_lt_top i)))
-    (Equiv.refl _)
-
-/-- A pre-chain whose marks are free is a tied witnessing chain. -/
-def toChain (C : TiedListPreChain L) (hfree : ∀ i, C.FreeAt i) : TiedListWitnessingChain L where
-  stage := C.stage
-  into := C.into
-  into_arrow := C.into_arrow
-  step := C.step
-  step_arrow := C.step_arrow
-  step_comp := C.step_comp
-  into_step := C.into_step
-  first := C.first
-  continuous := C.continuous
-  top := C.top
-  toTop := C.toTop
-  toTop_arrow := C.toTop_arrow
-  listToTop := C.listToTop
-  listToTop_arrow := C.listToTop_arrow
-  comm_A := C.comm_A
-  mark := C.mark
-  mark_step := C.mark_step
-  mark_spec := C.mark_spec
-  free := hfree
-
-end TiedListPreChain
 end General
 
 end
@@ -851,7 +778,7 @@ theorem infra_713s_cf_project_mixed {K : AbstractElementaryClass.{u}} {S : Syste
     have d1 := hT seq Y Y0 hlong hβτ hβν hmv
     have d1' : W.DiagramEq (X := p.host) (Y := qB.host)
         (typeJoint (p := p.reindex ρ) Y0)
-        (General.infra_612_anchored (Equiv.refl ι) q'.incl q'.val Y) :=
+        (infra_612_anchored (Equiv.refl ι) q'.incl q'.val Y) :=
       infra_613s_diagramEq_of_eq (WorkingScheme.diagramEq_precomp p.host qB.host _ _
         (jointReindex (β := β) ρ) (jointReindex_injective ρ hρ) d1)
         (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
@@ -873,8 +800,8 @@ theorem infra_713s_cf_project_mixed {K : AbstractElementaryClass.{u}} {S : Syste
   have hsq : #(ι ⊕ γ) < q'.ν := by rw [hq'ν]; exact hsum
   have dS := infra_79s_diagramEq_of_sameGalois hS Z hsr hsq
   have dS' : W.DiagramEq (X := r.host) (Y := q'.host)
-      (General.infra_612_anchored er r.incl r.val Z)
-      (General.infra_612_anchored (Equiv.refl ι) q'.incl q'.val Z) :=
+      (infra_612_anchored er r.incl r.val Z)
+      (infra_612_anchored (Equiv.refl ι) q'.incl q'.val Z) :=
     infra_613s_diagramEq_of_eq dS (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
   exact W.diagram_trans _ r.host q'.host _ _ _ dL dS'
 
@@ -1861,7 +1788,7 @@ theorem infra_713s_tiedFree_of_bijective {W : WorkingScheme K S} {μ : Cardinal.
     | inr t => exact hZ' t
   rw [hpush] at h2
   have hJ : typeJoint (p := q.restrict f hf) Z' =
-      General.infra_612_anchored (Equiv.refl (q.restrict f hf).idx) q.incl q.val Z := by
+      infra_612_anchored (Equiv.refl (q.restrict f hf).idx) q.incl q.val Z := by
     funext t
     cases t with
     | inl a => rfl
@@ -2120,13 +2047,13 @@ theorem infra_713s_productTied_level {W : WorkingScheme K S} (hW : IsWorkingPack
     have hsz : #(q.idx ⊕ ι) < μ := by
       rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
       exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hidx hιν
-    let xs1 := General.infra_612_anchored (ey.trans e1.symm) y1.incl y1.val Z
+    let xs1 := infra_612_anchored (ey.trans e1.symm) y1.incl y1.val Z
     have hs1 : #(q.idx ⊕ ι) < y1.ν := by rw [hy1]; exact hsz
     have D := W.diagram_preserved y1.host y0.host ry hry xs1 hs1
       (infra_79s_lt_of_arrow ry xs1 hs1)
     have hpush : (fun t => (⟨(xs1 t).1, ry.onVertex (xs1 t).1 (xs1 t).2⟩ :
         Occurrence K S (W.asSystem y0.hν y0.host))) =
-        General.infra_612_anchored ey y0.incl y0.val Z := by
+        infra_612_anchored ey y0.incl y0.val Z := by
       funext t
       rcases t with k | j
       · have := hR1.2 (e1.symm (ey k))

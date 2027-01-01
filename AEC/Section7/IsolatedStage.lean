@@ -41,7 +41,7 @@ noncomputable def infra_78_fullChain (hρ : ℵ₀ ≤ ρ) (M : Infra78Matrix P 
     (l : ∀ j, SystemArrow K oneVertexShape (P.scheme.asSystem hκ (M.X j)) (P.scheme.asSystem hκ U))
     (hl : ∀ {a b : (Order.succ ρ).ord.ToType} (h : a ≤ b), SystemArrow.comp (M.stepX h) (l b) = l a)
     (hcov : ∀ x : U.model.carrier, ∃ j y, (l j).onVertex PUnit.unit y = x) :
-    SameLevelChain P hκ where
+    SameLevelChain P.scheme hκ where
   δ := (Order.succ ρ).ord
   hlim := infra_78_full_ord_limit hρ
   obj α hα := M.X (Ordinal.ToType.mk ⟨α, hα⟩)

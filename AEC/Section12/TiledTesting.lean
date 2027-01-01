@@ -60,44 +60,11 @@ end TiledTesting
 is `v (c, col) × ℚ` with the lexicographic order (horizontal positions of nonexceptional fibres,
 each with its full rational fibre). -/
 structure RLayout {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ}
-    (F : CFrozen lab arity σ m) (v : LowerSet ↥F.F.T × Fin m → Ordinal.{u}) where
-  I : Type u
-  L : Type u
-  [ordI : LinearOrder I]
-  [ordL : LinearOrder L]
-  [neI : Nonempty I]
-  e : I ↪o L
-  ιT : ↥F.F.T ↪o L
-  κ : I → Fin m
-  κ_mono : Monotone κ
-  cover : ∀ x : L, x ∈ Set.range ιT ∨ x ∈ Set.range e
-  base_iff : ∀ t, ιT t ∈ Set.range e ↔ t ∈ F.F.base
-  base_col : ∀ (i : I) (t : ↥F.F.T) (ht : t ∈ F.F.base), e i = ιT t → κ i = F.col ⟨t, ht⟩
+    (F : CFrozen lab arity σ m) (v : LowerSet ↥F.F.T × Fin m → Ordinal.{u})
+    extends ColoredLayoutBase F where
   comp : ∀ (c : LowerSet ↥F.F.T) (col : Fin m),
     Nonempty ({i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col} ≃o
       ((v (c, col)).ToType ×ₗ ULift.{u} ℚ))
-
-attribute [instance] RLayout.ordI RLayout.ordL RLayout.neI
-
-namespace RLayout
-
-variable {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ} {F : CFrozen lab arity σ m}
-
-/-- The first placement of a tiled configuration. -/
-@[reducible] def plc {v : LowerSet ↥F.F.T × Fin m → Ordinal.{u}} (W : RLayout F v) :
-    Placement lab arity W.I ↥F.F.A where
-  J := W.L
-  f := W.e
-  z := fun a => SupportTerm.along W.ιT (F.F.z a)
-
-/-- The second placement of a tiled configuration. -/
-@[reducible] def plc' {v : LowerSet ↥F.F.T × Fin m → Ordinal.{u}} (W : RLayout F v) :
-    Placement lab arity W.I ↥F.F.A where
-  J := W.L
-  f := W.e
-  z := fun a => SupportTerm.along W.ιT (F.F.z' a)
-
-end RLayout
 
 /-- The class of ordinal vectors of valid tiled configurations with frozen record `F` in which
 the two candidate comparisons differ on some designated parameter query. -/

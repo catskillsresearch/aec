@@ -32,7 +32,7 @@ variable {K : AbstractElementaryClass.{u}}
 def infra_711_belowChain {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ} {L : TupleList P.scheme hμ A} [LinearOrder L.δ] [L.FiniteEach]
     [WellFoundedLT L.δ] (C : TiedListWitnessingChain L) (j : WithTop L.δ)
-    (hnc : ∀ i, ¬ i ⋖ j) (hex : ∃ i, i < j) : SameLevelChain P hμ := by
+    (hnc : ∀ i, ¬ i ⋖ j) (hex : ∃ i, i < j) : SameLevelChain P.scheme hμ := by
   classical
   let α := {i : WithTop L.δ // i < j}
   let r : α → α → Prop := (· < ·)

@@ -48,7 +48,7 @@ theorem infra_610s_tied_at {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
             ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
               General.infra_78_isMoveMixed f seq Z Z0 ∧
               IsMajorityValue seq Z0 qB.hν qB.host
-                (General.infra_612_anchored eB qB.incl qB.val Z) := by
+                (infra_612_anchored eB qB.incl qB.val Z) := by
   classical
   obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
   obtain ⟨T1, h1, Hseq⟩ := infra_69s_exists_seq W hW T5 hT5
@@ -232,14 +232,14 @@ theorem infra_610s_exist {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B)),
         #ι ≤ seqX.τ → ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
           General.infra_78_isMoveMixed f seqX Z Z0 ∧
-          IsMajorityValue seqX Z0 qX.hν qX.host (General.infra_612_anchored eX qX.incl qX.val Z)) →
+          IsMajorityValue seqX Z0 qX.hν qX.host (infra_612_anchored eX qX.incl qX.val Z)) →
       ∀ (seq' : ApproximationSequence p) {ι : Type u}
         (Z : ι → Occurrence K S (W.asSystem hμ B))
         (Z0' : ι → Occurrence K S (W.asSystem hν A)),
         seq'.τ + ℵ₀ < #(seq'.κIndex) → #ι ≤ seq'.τ → #ι ≤ seqX.τ → #ι < ν →
         General.infra_78_isMoveMixed f seq' Z Z0' →
         W.DiagramEq (X := p.host) (Y := qX.host)
-          (typeJoint (p := p) Z0') (General.infra_612_anchored eX qX.incl qX.val Z) := by
+          (typeJoint (p := p) Z0') (infra_612_anchored eX qX.incl qX.val Z) := by
     intro seqX qX eX hlongX hmajX seq' ι Z Z0' hlong' hι' hιX hιν hmv
     obtain ⟨Z0, hmv0, hmaj0⟩ := hmajX Z hιX
     have hκ : #ι + ℵ₀ < #(seqX.κIndex) := (add_le_add hιX le_rfl).trans_lt hlongX
@@ -260,11 +260,11 @@ theorem infra_610s_exist {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B)),
         #ι ≤ seq1.τ → ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
           General.infra_78_isMoveMixed f seq1 Z Z0 ∧
-          IsMajorityValue seq1 Z0 q1.hν q1.host (General.infra_612_anchored e1 q1.incl q1.val Z)) →
+          IsMajorityValue seq1 Z0 q1.hν q1.host (infra_612_anchored e1 q1.incl q1.val Z)) →
       (∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B)),
         #ι ≤ seq2.τ → ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
           General.infra_78_isMoveMixed f seq2 Z Z0 ∧
-          IsMajorityValue seq2 Z0 q2.hν q2.host (General.infra_612_anchored e2 q2.incl q2.val Z)) →
+          IsMajorityValue seq2 Z0 q2.hν q2.host (infra_612_anchored e2 q2.incl q2.val Z)) →
       SameGaloisType q1 q2 e1.symm e2.symm := by
     intro seq1 seq2 q1 q2 e1 e2 h1ν h2ν ht1 ht2 hl1 hl2 hm1 hm2
     by_contra hneq

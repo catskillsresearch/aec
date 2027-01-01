@@ -52,27 +52,27 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-- **Product of types (tied).** `joint` is `p ⊗ q`: the type over `A` of a realization `x`
 of `p` followed by a tied free lift `y` of `q` to the host of `x`. -/
-def IsProductTied {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ}
-    (p q joint : TupleOver K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) :
+def IsProductTied {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A : W.Object μ hμ}
+    (p q joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) :
     Prop :=
-  ∃ (x : TupleOver K oneVertexShape P.scheme hμ A) (ex : p.idx ≃ x.idx),
+  ∃ (x : TupleOver K S W hμ A) (ex : p.idx ≃ x.idx),
     SameGaloisType p x ex (Equiv.refl x.idx) ∧
-    ∃ (y : TupleOver K oneVertexShape P.scheme x.hν x.host) (ey : q.idx ≃ y.idx),
+    ∃ (y : TupleOver K S W x.hν x.host) (ey : q.idx ≃ y.idx),
       IsTiedFreeMixed x.incl q y ey ∧
       SameGaloisType joint (x.join y)
         (e.symm.trans (Equiv.sumCongr ex ey)) (Equiv.refl (x.idx ⊕ y.idx))
 
 /-- **Finite products (tied).** `joint` is `b 0 ⊗ ⋯ ⊗ b (n-1)` (left-bracketed), with `E`
 identifying the coordinates `Σ i, (b i).idx` with those of `joint`. -/
-def IsFiniteProductTied {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ} :
-    (n : ℕ) → (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A) →
-    (joint : TupleOver K oneVertexShape P.scheme hμ A) →
+def IsFiniteProductTied {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A : W.Object μ hμ} :
+    (n : ℕ) → (b : Fin n → TupleOver K S W hμ A) →
+    (joint : TupleOver K S W hμ A) →
     ((Σ i, (b i).idx) ≃ joint.idx) → Prop
   | 0, _, joint, _ => IsEmpty joint.idx
   | n + 1, b, joint, E =>
-      ∃ (left : TupleOver K oneVertexShape P.scheme hμ A)
+      ∃ (left : TupleOver K S W hμ A)
         (El : (Σ i : Fin n, (b i.castSucc).idx) ≃ left.idx),
         IsFiniteProductTied n (fun i => b i.castSucc) left El ∧
         ∃ e : left.idx ⊕ (b (Fin.last n)).idx ≃ joint.idx,
@@ -122,9 +122,9 @@ theorem infra_612_tied_exists
     p.idx p.val q hνq hqσ
 
 /-- Reindexing both sides of a Galois identification along one equivalence. -/
-theorem infra_612_sameGalois_trans_equiv {P : SingleModelData K} {μ : Cardinal.{u}}
-    {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A} {ι ι' : Type u}
+theorem infra_612_sameGalois_trans_equiv {S : SystemShape.{u}} {W : WorkingScheme K S}
+    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+    {t1 t2 : TupleOver K S W hμ A} {ι ι' : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) (g : ι ≃ ι') :
     SameGaloisType t1 t2 (e1.trans g) (e2.trans g) := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
@@ -1575,14 +1575,14 @@ theorem infra_612_comb : ∀ (n : ℕ) (κ : Fin n → Type u) {c : Cardinal.{u}
 
 
 /-- Finite tied products with every partial product at the level of `A`. -/
-def IsFiniteProductTiedLevel {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ} :
-    (n : ℕ) → (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A) →
-    (joint : TupleOver K oneVertexShape P.scheme hμ A) →
+def IsFiniteProductTiedLevel {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A : W.Object μ hμ} :
+    (n : ℕ) → (b : Fin n → TupleOver K S W hμ A) →
+    (joint : TupleOver K S W hμ A) →
     ((Σ i, (b i).idx) ≃ joint.idx) → Prop
   | 0, _, joint, _ => IsEmpty joint.idx
   | n + 1, b, joint, E =>
-      ∃ (left : TupleOver K oneVertexShape P.scheme hμ A)
+      ∃ (left : TupleOver K S W hμ A)
         (El : (Σ i : Fin n, (b i.castSucc).idx) ≃ left.idx),
         left.ν = μ ∧
         IsFiniteProductTiedLevel n (fun i => b i.castSucc) left El ∧
@@ -1590,6 +1590,16 @@ def IsFiniteProductTiedLevel {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : 
           IsProductTied left (b (Fin.last n)) joint e ∧
           (∀ (i : Fin n) (k : (b i.castSucc).idx), E ⟨i.castSucc, k⟩ = e (Sum.inl (El ⟨i, k⟩))) ∧
           (∀ k : (b (Fin.last n)).idx, E ⟨Fin.last n, k⟩ = e (Sum.inr k))
+
+theorem IsFiniteProductTiedLevel.toPlain {S : SystemShape.{u}}
+    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ} :
+    ∀ (n : ℕ) (b : Fin n → TupleOver K S W hμ A)
+      (joint : TupleOver K S W hμ A) (E : (Σ i, (b i).idx) ≃ joint.idx),
+      IsFiniteProductTiedLevel n b joint E → IsFiniteProductTied n b joint E
+  | 0, _, _, _, h => h
+  | n + 1, b, joint, E, h => by
+    obtain ⟨left, El, -, hL, e, hP, h1, h2⟩ := h
+    exact ⟨left, El, IsFiniteProductTiedLevel.toPlain n _ left El hL, e, hP, h1, h2⟩
 
 
 /-- Split the last factor off a `Fin (n+1)`-indexed sigma (with a parameter summand). -/

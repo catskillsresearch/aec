@@ -136,8 +136,8 @@ structure CFrozen (lab : Type u) (arity : lab → ℕ) (σ : Cardinal.{u}) (m : 
 base order carries a monotone colouring `κ` extending the frozen colours of `T`, and the
 component of `I \ T` in each strict cut `c` of `T` is cut again by colour: its part of colour
 `col` is a well-order of length `v (c, col)`. -/
-structure CLayout {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ}
-    (F : CFrozen lab arity σ m) (v : LowerSet ↥F.F.T × Fin m → Ordinal.{u}) where
+structure ColoredLayoutBase {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ}
+    (F : CFrozen lab arity σ m) where
   I : Type u
   L : Type u
   [ordI : LinearOrder I]
@@ -150,29 +150,35 @@ structure CLayout {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : 
   cover : ∀ x : L, x ∈ Set.range ιT ∨ x ∈ Set.range e
   base_iff : ∀ t, ιT t ∈ Set.range e ↔ t ∈ F.F.base
   base_col : ∀ (i : I) (t : ↥F.F.T) (ht : t ∈ F.F.base), e i = ιT t → κ i = F.col ⟨t, ht⟩
-  comp : ∀ (c : LowerSet ↥F.F.T) (col : Fin m),
-    Nonempty ({i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col} ≃o
-      (v (c, col)).ToType)
 
-attribute [instance] CLayout.ordI CLayout.ordL CLayout.neI
-
-namespace CLayout
-
-variable {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ} {F : CFrozen lab arity σ m}
+attribute [instance] ColoredLayoutBase.ordI ColoredLayoutBase.ordL ColoredLayoutBase.neI
 
 /-- The first placement of a coloured layout. -/
-@[reducible] def plc {v : LowerSet ↥F.F.T × Fin m → Ordinal.{u}} (W : CLayout F v) :
+@[reducible] def ColoredLayoutBase.plc {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ}
+    {F : CFrozen lab arity σ m} (W : ColoredLayoutBase F) :
     Placement lab arity W.I ↥F.F.A where
   J := W.L
   f := W.e
   z := fun a => SupportTerm.along W.ιT (F.F.z a)
 
 /-- The second placement of a coloured layout. -/
-@[reducible] def plc' {v : LowerSet ↥F.F.T × Fin m → Ordinal.{u}} (W : CLayout F v) :
+@[reducible] def ColoredLayoutBase.plc' {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ}
+    {F : CFrozen lab arity σ m} (W : ColoredLayoutBase F) :
     Placement lab arity W.I ↥F.F.A where
   J := W.L
   f := W.e
   z := fun a => SupportTerm.along W.ιT (F.F.z' a)
+
+structure CLayout {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ}
+    (F : CFrozen lab arity σ m) (v : LowerSet ↥F.F.T × Fin m → Ordinal.{u})
+    extends ColoredLayoutBase F where
+  comp : ∀ (c : LowerSet ↥F.F.T) (col : Fin m),
+    Nonempty ({i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col} ≃o
+      (v (c, col)).ToType)
+
+namespace CLayout
+
+variable {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ} {F : CFrozen lab arity σ m}
 
 /-- **Coordinatewise domination gives a colour-preserving order embedding** of the smaller
 configuration into the larger one, fixing `T` and preserving the base positions. -/

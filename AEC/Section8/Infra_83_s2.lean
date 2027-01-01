@@ -155,13 +155,13 @@ theorem infra_83_eval_dd_maps_general {K : AbstractElementaryClass.{u}} {S : Sys
   have key : ∀ (t : Fin 3) (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
       [LinearOrder J] [WellFoundedLT J] [Nonempty J] (f : I ↪o J) (hI : #I ∈ A.T) (hJ : #J ∈ A.T),
       ∃ arr : SystemArrow K S (W.asSystem (A.hT.1 hI)
-          (@General.NaturalPresentation.pres _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc t I) _ _
+          (@General.NaturalPresentationT.pres _ _ _ _ _ _ N _ (A.hT.1 hI) (Ch Hc t I) _ _
             ⟨((size Hc A I hI).1 t).2⟩ ((size Hc A I hI).1 t).1))
-          (W.asSystem (A.hT.1 hJ) (@General.NaturalPresentation.pres _ _ _ _ _ N _ (A.hT.1 hJ)
+          (W.asSystem (A.hT.1 hJ) (@General.NaturalPresentationT.pres _ _ _ _ _ _ N _ (A.hT.1 hJ)
             (Ch Hc t J) _ _ ⟨((size Hc A J hJ).1 t).2⟩ ((size Hc A J hJ).1 t).1)),
-        W.permitted (X := _) (Y := _) arr ∧ ∀ v x, arr.onVertex v (@General.NaturalPresentation.e _ _ _ _ _ N _
+        W.permitted (X := _) (Y := _) arr ∧ ∀ v x, arr.onVertex v (@General.NaturalPresentationT.e _ _ _ _ _ _ N _
           (A.hT.1 hI) (Ch Hc t I) _ _ ⟨((size Hc A I hI).1 t).2⟩ ((size Hc A I hI).1 t).1 v x) =
-          @General.NaturalPresentation.e _ _ _ _ _ N _ (A.hT.1 hJ) (Ch Hc t J) _ _
+          @General.NaturalPresentationT.e _ _ _ _ _ _ N _ (A.hT.1 hJ) (Ch Hc t J) _ _
             ⟨((size Hc A J hJ).1 t).2⟩ ((size Hc A J hJ).1 t).1 v
             ((W.template.onOrder (chMap Hc t f)).onVertex v x) := by
     intro t I J _ _ _ _ _ _ f hI hJ

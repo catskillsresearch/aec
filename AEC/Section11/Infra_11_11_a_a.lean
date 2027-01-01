@@ -91,7 +91,7 @@ theorem infra_11_11_fl_majority {K : AbstractElementaryClass.{u}} {S : SystemSha
     (seq : ApproximationSequence p) (hlen : seq.τ + ℵ₀ < #seq.κIndex) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ V)) (hι : #ι ≤ seq.τ) (hιμ : #ι < μ) :
     #{i : seq.κIndex // ¬ W.DiagramEq (X := q.host) (Y := V)
-        (General.infra_612_anchored e q.incl q.val Z)
+        (infra_612_anchored e q.incl q.val Z)
         (seqJoint (fun j => (⟨(seq.family i j).1, f.onVertex (seq.family i j).1
           (seq.family i j).2⟩ : Occurrence K S (W.asSystem hμ V))) Z)} ≤ #ι + ℵ₀ := by
   classical
@@ -160,7 +160,7 @@ theorem infra_11_11_fl_value_diag {K : AbstractElementaryClass.{u}} {S : SystemS
     rw [heq] at h
     exact h
   have hT := htf seq Z Z0 hlen hτ0 hμ0 hmove
-  have hA : General.infra_612_anchored e q.incl q.val Z =
+  have hA : infra_612_anchored e q.incl q.val Z =
       Sum.elim (fun j => q.val (e j)) (fun j : PEmpty.{u+1} => j.elim) := by
     funext t
     cases t with
@@ -353,11 +353,11 @@ theorem infra_11_11_pp_push {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     rw [mk_sum, lift_id, lift_id]
     exact (add_lt_of_lt hinf hpi h3).trans_le hlev
   have hpres := W.diagram_preserved q.host H k hk
-    (General.infra_612_anchored e q.incl q.val Z) hlen hlen
-  have heq : (fun t => (⟨(General.infra_612_anchored e q.incl q.val Z t).1,
-      k.onVertex _ (General.infra_612_anchored e q.incl q.val Z t).2⟩ :
+    (infra_612_anchored e q.incl q.val Z) hlen hlen
+  have heq : (fun t => (⟨(infra_612_anchored e q.incl q.val Z t).1,
+      k.onVertex _ (infra_612_anchored e q.incl q.val Z t).2⟩ :
         Occurrence K S (W.asSystem q.hν H))) =
-      General.infra_612_anchored e (SystemArrow.comp q.incl k)
+      infra_612_anchored e (SystemArrow.comp q.incl k)
         (fun i => ⟨(q.val i).1, k.onVertex (q.val i).1 (q.val i).2⟩) Z := by
     funext t
     rcases t with i | j <;> rfl

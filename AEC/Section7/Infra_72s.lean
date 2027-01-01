@@ -54,18 +54,18 @@ theorem infra_72s_mixed_answer {K : AbstractElementaryClass.{u}} {S : SystemShap
     (hZ : ∀ k, j.mapOcc (Z₁ k) = Z k)
     (Z0 : ι → Occurrence K S (W.asSystem hν A))
     (ans : W.DiagramEq (X := q.host) (Y := C) (typeJoint (p := q) Z0)
-      (General.infra_612_anchored eB inc' val' Z₁)) :
+      (infra_612_anchored eB inc' val' Z₁)) :
     W.DiagramEq (X := q.host) (Y := qB.host) (typeJoint (p := q) Z0)
-      (General.infra_612_anchored eB qB.incl qB.val Z) := by
+      (infra_612_anchored eB qB.incl qB.val Z) := by
   have hcard : #(q.idx ⊕ ι) < ν := by
     rw [mk_sum, lift_id, lift_id]
     exact add_lt_of_lt (W.eligible_infinite ν hν) hidx hι
   have hp := W.diagram_preserved C qB.host jC hjC
-    (General.infra_612_anchored eB inc' val' Z₁) hcard (hcard.trans_le hBν)
-  have hpush : (fun t => (⟨(General.infra_612_anchored eB inc' val' Z₁ t).1,
-      jC.onVertex _ (General.infra_612_anchored eB inc' val' Z₁ t).2⟩ :
+    (infra_612_anchored eB inc' val' Z₁) hcard (hcard.trans_le hBν)
+  have hpush : (fun t => (⟨(infra_612_anchored eB inc' val' Z₁ t).1,
+      jC.onVertex _ (infra_612_anchored eB inc' val' Z₁ t).2⟩ :
         Occurrence K S (W.asSystem qB.hν qB.host))) =
-      General.infra_612_anchored eB qB.incl qB.val Z := by
+      infra_612_anchored eB qB.incl qB.val Z := by
     funext t
     rcases t with k | k
     · exact hval (eB k)
@@ -216,14 +216,14 @@ theorem infra_72s_mixed_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.
     exact W.diagram_trans _ _ _ _ _ _ (hmv i) hp
   have d1 := hMarg seq (General.pushParams j Z) Z0 hlong hιτ hιν hmv'
   have hp := W.diagram_preserved C qB.host jC hjC
-    (General.infra_612_anchored (Equiv.refl uIdx) inc'
+    (infra_612_anchored (Equiv.refl uIdx) inc'
       (fun i => val' ((eB.symm.trans e).symm (Sum.inl i))) Z) hcard (hcard.trans_le hBν)
-  have hpush : (fun t => (⟨(General.infra_612_anchored (Equiv.refl uIdx) inc'
+  have hpush : (fun t => (⟨(infra_612_anchored (Equiv.refl uIdx) inc'
       (fun i => val' ((eB.symm.trans e).symm (Sum.inl i))) Z t).1,
-      jC.onVertex _ (General.infra_612_anchored (Equiv.refl uIdx) inc'
+      jC.onVertex _ (infra_612_anchored (Equiv.refl uIdx) inc'
       (fun i => val' ((eB.symm.trans e).symm (Sum.inl i))) Z t).2⟩ :
         Occurrence K S (W.asSystem qB.hν qB.host))) =
-      General.infra_612_anchored (Equiv.refl uIdx) qB.incl
+      infra_612_anchored (Equiv.refl uIdx) qB.incl
         (fun i => qB.val ((eB.symm.trans e).symm (Sum.inl i))) (General.pushParams j Z) := by
     funext t
     rcases t with k | k

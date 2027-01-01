@@ -110,8 +110,8 @@ theorem infra_75s_pf_tests {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           General.IsTiedFreeMixed f (q.restrict f hf) qB eB →
           ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ B)), #β ≤ τ0 →
             W.DiagramEq (X := qB.host) (Y := q.host)
-              (General.infra_612_anchored eB qB.incl qB.val Z)
-              (General.infra_612_anchored (Equiv.refl q.idx) q.incl q.val Z)) →
+              (infra_612_anchored eB qB.incl qB.val Z)
+              (infra_612_anchored (Equiv.refl q.idx) q.incl q.val Z)) →
         General.IsTiedFreeMixed f (q.restrict f hf) q (Equiv.refl _) := by
   classical
   obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
@@ -131,14 +131,14 @@ theorem infra_75s_pf_tests {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     infra_79s_testing_level hW tail hμT qB q eB.symm hqB hq (le_max_right _ _) hρμ hBσ
       (fun {β} Z hβ => by
         have d := htest qB eB hqB hT Z hβ
-        have e1 : General.infra_612_anchored eB qB.incl qB.val Z =
+        have e1 : infra_612_anchored eB qB.incl qB.val Z =
             alignJoint eB.symm (typeJoint (p := qB) Z) := by
           funext t
           rcases t with i | j
           · show qB.val (eB i) = qB.val (eB.symm.symm i)
             rfl
           · rfl
-        have e2 : General.infra_612_anchored (Equiv.refl q.idx) q.incl q.val Z =
+        have e2 : infra_612_anchored (Equiv.refl q.idx) q.incl q.val Z =
             typeJoint (p := q) Z := by
           funext t
           rcases t with i | j <;> rfl
@@ -193,11 +193,11 @@ theorem infra_75s_target_push {K : AbstractElementaryClass.{u}} {S : SystemShape
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hpμ hιμ
   have hp := W.diagram_preserved qB.host T g hg
-    (General.infra_612_anchored eB qB.incl qB.val Z) (by rw [hqBν]; exact hα) hα
-  have hpush : (fun t => (⟨(General.infra_612_anchored eB qB.incl qB.val Z t).1,
-      g.onVertex _ (General.infra_612_anchored eB qB.incl qB.val Z t).2⟩ :
+    (infra_612_anchored eB qB.incl qB.val Z) (by rw [hqBν]; exact hα) hα
+  have hpush : (fun t => (⟨(infra_612_anchored eB qB.incl qB.val Z t).1,
+      g.onVertex _ (infra_612_anchored eB qB.incl qB.val Z t).2⟩ :
         Occurrence K S (W.asSystem hμ T))) =
-      General.infra_612_anchored (Equiv.refl _) (SystemArrow.comp qB.incl g)
+      infra_612_anchored (Equiv.refl _) (SystemArrow.comp qB.incl g)
         (fun k => g.mapOcc (qB.val (eB k))) Z := by
     funext t
     cases t <;> rfl
@@ -484,8 +484,8 @@ theorem infra_75s_pf_project {K : AbstractElementaryClass.{u}} {S : SystemShape.
           General.IsTiedFreeMixed f (x.restrict f hf) qB eB →
           ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ Y)), #β < μ →
             W.DiagramEq (X := qB.host) (Y := x.host)
-              (General.infra_612_anchored eB qB.incl qB.val Z)
-              (General.infra_612_anchored (Equiv.refl x.idx) x.incl x.val Z)) := by
+              (infra_612_anchored eB qB.incl qB.val Z)
+              (infra_612_anchored (Equiv.refl x.idx) x.incl x.val Z)) := by
   classical
   obtain ⟨T1, h1, H610, -⟩ := general_theorem_6_10_scheme W hW T5 hT5
   obtain ⟨T2, h2, Hsym⟩ := infra_612s_symm W hW T5 hT5
@@ -529,8 +529,8 @@ theorem infra_75s_pf_project {K : AbstractElementaryClass.{u}} {S : SystemShape.
   have D' := WorkingScheme.diagramEq_precomp (W := W) _ _ _ _ ρ hρ D
   let Z' : β → Occurrence K S (W.asSystem hν H) := fun d => xi.mapOcc (Z d)
   have Dx : W.DiagramEq (X := H) (Y := y.host)
-      (General.infra_612_anchored (Equiv.refl idx) xi val Z)
-      (General.infra_612_anchored ey y.incl y.val Z') :=
+      (infra_612_anchored (Equiv.refl idx) xi val Z)
+      (infra_612_anchored ey y.incl y.val Z') :=
     infra_75s_deq D' (by funext t; cases t <;> rfl) (by funext t; cases t <;> rfl)
   obtain ⟨seq, hτlo, hlong, -, -⟩ := Hseq ν m3 hμ q rfl hxμ #β hβ
   obtain ⟨Z0, hZ0⟩ := infra_610s_ta_move hW f hf le_rfl seq Z hβ

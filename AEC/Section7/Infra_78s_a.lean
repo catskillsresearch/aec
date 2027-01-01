@@ -1309,7 +1309,7 @@ theorem infra_78s_return {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       fu.onVertex _ (typeJoint (p := asTuple (SystemArrow.comp φ incl)
       (W.comp φ incl (W.structural_iso X A φ hφ) hincl) b) Z t).2⟩ :
         Occurrence K S (W.asSystem hκ (M.Ys i)))) =
-      General.infra_612_anchored (Equiv.refl _) (M.j i) (M.b i) Zk := by
+      infra_612_anchored (Equiv.refl _) (M.j i) (M.b i) Zk := by
     funext t
     cases t with
     | inl a => exact hb a

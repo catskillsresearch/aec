@@ -46,5 +46,31 @@ def SameGaloisType {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       ⟨(t2.val (e2.symm i)).1,
           f2.onVertex (t2.val (e2.symm i)).1 (t2.val (e2.symm i)).2⟩
 
+/-- An increasing chain of objects at one eligible level, indexed by a nonzero limit
+ordinal, together with a cocone whose legs jointly cover the union. -/
+structure SameLevelChain {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+    (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) where
+  δ : Ordinal.{u}
+  hlim : (0 : Ordinal.{u}) < δ ∧ Order.IsSuccLimit δ
+  obj : (i : Ordinal.{u}) → i < δ → W.Object μ hμ
+  le : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ), i ≤ j →
+    SystemArrow K S (W.asSystem hμ (obj i hi)) (W.asSystem hμ (obj j hj))
+  le_arrow : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hij : i ≤ j),
+    W.permitted (X := obj i hi) (Y := obj j hj) (le hi hj hij)
+  le_comp : ∀ {i j k : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hk : k < δ)
+    (hij : i ≤ j) (hjk : j ≤ k),
+    SystemArrow.comp (le hi hj hij) (le hj hk hjk) = le hi hk (hij.trans hjk)
+  unionObj : W.Object μ hμ
+  toUnion : ∀ (i : Ordinal.{u}) (hi : i < δ),
+    SystemArrow K S (W.asSystem hμ (obj i hi)) (W.asSystem hμ unionObj)
+  toUnion_arrow : ∀ i (hi : i < δ),
+    W.permitted (X := obj i hi) (Y := unionObj) (toUnion i hi)
+  toUnion_comp : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hij : i ≤ j),
+    SystemArrow.comp (le hi hj hij) (toUnion j hj) = toUnion i hi
+  joint : ∀ x : Occurrence K S (W.asSystem hμ unionObj),
+    ∃ i : Ordinal.{u}, ∃ hi : i < δ,
+      ∃ y : Occurrence K S (W.asSystem hμ (obj i hi)),
+        (⟨y.1, (toUnion i hi).onVertex y.1 y.2⟩ : Occurrence K S (W.asSystem hμ unionObj)) = x
+
 end
 end AEC

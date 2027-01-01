@@ -321,7 +321,7 @@ theorem infra_78_stg_ord_limit (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSu
 /-- The stages below a limit `i` as a `SameLevelChain` with union `X_i` (needs the composition
 law and continuity at limits). -/
 noncomputable def infra_78_stageChain (hM : M.CompLaw) (hC : M.ContAtLimits)
-    (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) : SameLevelChain P hκ where
+    (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) : SameLevelChain P.scheme hκ where
   δ := (Ordinal.ToType.toOrd i).1
   hlim := infra_78_stg_ord_limit i hi
   obj α hα := M.X (infra_78_stg i α hα)

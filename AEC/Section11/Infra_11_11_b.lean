@@ -865,9 +865,9 @@ theorem infra_11_11_pp_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{
   have hd := htf'' seq Z Z0 h1 h2 h3 hmove
   have key : W.DiagramEq (X := Y) (Y := Y1) (typeJoint (p := asTuple sf hsf (fun _ : PUnit.{u+1} =>
         (Gd.F Y).toOccurrence (⟨s, hs, a⟩ : Coordinate (Gd.G Y)))) Z0)
-      (General.infra_612_anchored eB (SystemArrow.comp (SystemArrow.comp incl k) k1)
+      (infra_612_anchored eB (SystemArrow.comp (SystemArrow.comp incl k) k1)
         (fun i => ⟨(val i).1, k1.onVertex (val i).1 (k.onVertex (val i).1 (val i).2)⟩) Z) := hd
-  have heq : General.infra_612_anchored (Equiv.refl PUnit.{u+1})
+  have heq : infra_612_anchored (Equiv.refl PUnit.{u+1})
       (SystemArrow.comp (SystemArrow.comp incl k) k1)
       (fun _ : PUnit.{u+1} => (Gd.F Y1).toOccurrence (⟨s, hs, φ1 s (castCarrier hvt
         ((Gd.F H').carrier (⟨(val (eB PUnit.unit)).1,
@@ -875,7 +875,7 @@ theorem infra_11_11_pp_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{
             Occurrence K S (W.asSystem hμe H')).1 (⟨(val (eB PUnit.unit)).1,
           k.onVertex (val (eB PUnit.unit)).1 (val (eB PUnit.unit)).2⟩ :
             Occurrence K S (W.asSystem hμe H')).2))⟩ : Coordinate (Gd.G Y1))) Z =
-      General.infra_612_anchored eB (SystemArrow.comp (SystemArrow.comp incl k) k1)
+      infra_612_anchored eB (SystemArrow.comp (SystemArrow.comp incl k) k1)
         (fun i => ⟨(val i).1, k1.onVertex (val i).1 (k.onVertex (val i).1 (val i).2)⟩) Z := by
     funext t
     rcases t with i | j
@@ -1189,12 +1189,12 @@ theorem infra_11_11_fl_approx (hpack : IsWorkingPackage W) (hD : D.ProductAxioms
     (by rw [hτ']; exact Cardinal.mk_le_aleph0)
     (lt_of_lt_of_le (Cardinal.lt_aleph0_of_finite _) hinf)
   let Bset : Set Iset := {i | ¬ W.DiagramEq (X := q.host) (Y := V)
-    (General.infra_612_anchored e q.incl q.val Zc)
+    (infra_612_anchored e q.incl q.val Zc)
     (seqJoint (fun j => (⟨(seq.family i.1 j).1, f.onVertex (seq.family i.1 j).1
       (seq.family i.1 j).2⟩ : Occurrence K S (W.asSystem _ V))) Zc)}
   have hB : #Bset ≤ ℵ₀ := by
     refine le_trans (fla_mk_sub (fun x => ¬ W.DiagramEq (X := q.host) (Y := V)
-      (General.infra_612_anchored e q.incl q.val Zc)
+      (infra_612_anchored e q.incl q.val Zc)
       (seqJoint (fun j => (⟨(seq.family x j).1, f.onVertex (seq.family x j).1
         (seq.family x j).2⟩ : Occurrence K S (W.asSystem _ V))) Zc)) (fun b : Bset => b.1.1)
       (fun a b h => Subtype.ext (Subtype.ext h)) (fun b => b.2)) (hmaj.trans ?_)

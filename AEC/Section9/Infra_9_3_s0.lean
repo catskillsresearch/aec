@@ -678,16 +678,16 @@ theorem lift_tiedFreeMixed {B : SingleModelData K} {μ ν : Cardinal.{u}}
       (fun t => (typeJoint (p := p) Z0' t).2) := by
     funext t
     cases t <;> rfl
-  have hright : (fun t => (General.infra_612_anchored e
+  have hright : (fun t => (infra_612_anchored e
       (liftTuple q).incl (liftTuple q).val Z t).2) =
-      (fun t => (General.infra_612_anchored e q.incl q.val Z' t).2) := by
+      (fun t => (infra_612_anchored e q.incl q.val Z' t).2) := by
     funext t
     cases t <;> rfl
   have hiff : (zeroScheme B).DiagramEq (X := p.host) (Y := q.host)
       (typeJoint (p := liftTuple p) Z0)
-      (General.infra_612_anchored e (liftTuple q).incl (liftTuple q).val Z) ↔
+      (infra_612_anchored e (liftTuple q).incl (liftTuple q).val Z) ↔
     B.scheme.DiagramEq (X := p.host) (Y := q.host)
-      (typeJoint (p := p) Z0') (General.infra_612_anchored e q.incl q.val Z') := by
+      (typeJoint (p := p) Z0') (infra_612_anchored e q.incl q.val Z') := by
     exact iff_of_eq (congr_arg₂
       (fun xs ys => DiagramEq (liftTuple p).hν (liftTuple q).hν
         (liftTuple p).host (liftTuple q).host xs ys)

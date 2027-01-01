@@ -29,68 +29,13 @@ open FirstOrder Cardinal
 namespace General
 
 /-- Finite tied products with every partial product at the level of `A`. -/
-def IsFiniteProductTiedLevel {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ} :
-    (n : ℕ) → (b : Fin n → TupleOver K S W hμ A) →
-    (joint : TupleOver K S W hμ A) →
-    ((Σ i, (b i).idx) ≃ joint.idx) → Prop
-  | 0, _, joint, _ => IsEmpty joint.idx
-  | n + 1, b, joint, E =>
-      ∃ (left : TupleOver K S W hμ A)
-        (El : (Σ i : Fin n, (b i.castSucc).idx) ≃ left.idx),
-        left.ν = μ ∧
-        IsFiniteProductTiedLevel n (fun i => b i.castSucc) left El ∧
-        ∃ e : left.idx ⊕ (b (Fin.last n)).idx ≃ joint.idx,
-          IsProductTied left (b (Fin.last n)) joint e ∧
-          (∀ (i : Fin n) (k : (b i.castSucc).idx), E ⟨i.castSucc, k⟩ = e (Sum.inl (El ⟨i, k⟩))) ∧
-          (∀ k : (b (Fin.last n)).idx, E ⟨Fin.last n, k⟩ = e (Sum.inr k))
-
-theorem IsFiniteProductTiedLevel.toPlain {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ} :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K S W hμ A)
-      (joint : TupleOver K S W hμ A) (E : (Σ i, (b i).idx) ≃ joint.idx),
-      IsFiniteProductTiedLevel n b joint E → IsFiniteProductTied n b joint E
-  | 0, _, _, _, h => h
-  | n + 1, b, joint, E, h => by
-    obtain ⟨left, El, -, hL, e, hP, h1, h2⟩ := h
-    exact ⟨left, El, IsFiniteProductTiedLevel.toPlain n _ left El hL, e, hP, h1, h2⟩
+abbrev IsFiniteProductTiedLevel := @AEC.IsFiniteProductTiedLevel
 
 end General
 
-/-- Reindexing both sides of a Galois identification along one equivalence (any scheme). -/
-theorem infra_612s_sameGalois_trans_equiv {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ A} {ι ι' : Type u}
-    {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) (g : ι ≃ ι') :
-    SameGaloisType t1 t2 (e1.trans g) (e2.trans g) := by
-  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
-  exact ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, fun i => hv (g.symm i)⟩
-
-/-- `a ⊕ (b ⊕ c) ≃ b ⊕ (a ⊕ c)`. -/
-def infra_612s_swap3 (a b c : Type u) : a ⊕ (b ⊕ c) ≃ b ⊕ (a ⊕ c) where
-  toFun
-    | Sum.inl x => Sum.inr (Sum.inl x)
-    | Sum.inr (Sum.inl y) => Sum.inl y
-    | Sum.inr (Sum.inr z) => Sum.inr (Sum.inr z)
-  invFun
-    | Sum.inl y => Sum.inr (Sum.inl y)
-    | Sum.inr (Sum.inl x) => Sum.inl x
-    | Sum.inr (Sum.inr z) => Sum.inr (Sum.inr z)
-  left_inv := by rintro (x | y | z) <;> rfl
-  right_inv := by rintro (y | x | z) <;> rfl
-
-/-- `(a ⊕ b) ⊕ c ≃ b ⊕ (a ⊕ c)`. -/
-def infra_612s_swap3' (a b c : Type u) : (a ⊕ b) ⊕ c ≃ b ⊕ (a ⊕ c) where
-  toFun
-    | Sum.inl (Sum.inl x) => Sum.inr (Sum.inl x)
-    | Sum.inl (Sum.inr y) => Sum.inl y
-    | Sum.inr z => Sum.inr (Sum.inr z)
-  invFun
-    | Sum.inl y => Sum.inl (Sum.inr y)
-    | Sum.inr (Sum.inl x) => Sum.inl (Sum.inl x)
-    | Sum.inr (Sum.inr z) => Sum.inr z
-  left_inv := by rintro ((x | y) | z) <;> rfl
-  right_inv := by rintro (y | x | z) <;> rfl
+abbrev infra_612s_sameGalois_trans_equiv := @AEC.infra_612_sameGalois_trans_equiv
+abbrev infra_612s_swap3 := @AEC.infra_612_swap3
+abbrev infra_612s_swap3' := @AEC.infra_612_swap3'
 
 /-- `SameGaloisType` ⇒ `DiagramEq` of aligned type-joints, hosts at any levels (parameters bounded
 below the level of `A`; any scheme, port of `infra_612_dEq_of_sameGalois`). -/

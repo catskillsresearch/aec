@@ -486,7 +486,7 @@ theorem general_lemma_6_17_at {K : AbstractElementaryClass.{u}} {S : SystemShape
     | inl j => exact hI k j
     | inr b => exact (fix hk b).symm
   have N := hrows ⟨fun j => .inr (k, j), by intro _ _ h; simpa using h⟩
-  have hanch : typeJoint (p := q) Z = General.infra_612_anchored (Equiv.refl dIdx) q.incl q.val Z :=
+  have hanch : typeJoint (p := q) Z = infra_612_anchored (Equiv.refl dIdx) q.incl q.val Z :=
     funext fun j => by cases j <;> rfl
   exact W.diagram_trans _ _ _ _ _ _ lower (W.diagram_trans _ _ _ _ _ _ E
     (W.diagram_trans _ _ _ _ _ _ N (W.diagram_symm _ _ _ _ (hanch ▸ R))))

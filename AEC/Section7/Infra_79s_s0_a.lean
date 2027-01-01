@@ -59,7 +59,7 @@ theorem infra_79s_anchor_answers {K : AbstractElementaryClass.{u}} {S : SystemSh
     · exact hagree i k
     · rfl
   have d := hT seq Z' Z0 hlen hβτ hβν hmove
-  have e : General.infra_612_anchored (Equiv.refl (q.restrict ι hι).idx) q.incl q.val Z' =
+  have e : infra_612_anchored (Equiv.refl (q.restrict ι hι).idx) q.incl q.val Z' =
       typeJoint (p := q.restrict j hj) Z0 := by
     funext t
     rcases t with k | x <;> rfl
@@ -888,7 +888,7 @@ theorem infra_79s_tiedFreeMixed_left_congr {K : AbstractElementaryClass.{u}}
   have d := H seqT Z Z0 hlenT le_rfl hιν hmoveT
   have d' := infra_79s_dEq_transport d (Equiv.sumCongr e (Equiv.refl ι))
     (xs' := fun s => typeJoint (p := q) Z0 (Sum.map e id s))
-    (ys' := General.infra_612_anchored (e.trans eB) qB.incl qB.val Z)
+    (ys' := infra_612_anchored (e.trans eB) qB.incl qB.val Z)
     (fun _ => rfl) (by rintro (k | x) <;> rfl)
   exact W.diagram_trans _ _ _ _ _ _ (hD Z0 hιν) d'
 

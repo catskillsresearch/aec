@@ -85,15 +85,15 @@ theorem infra_73_h_lt {P : SingleModelData K} {σ μ : Cardinal.{u}}
 /-- A parameter list `Z` in `B` is a sequence-move of `Z₀` in `A` when every copy of the
 approximation family keeps its diagram. -/
 def infra_73_isMove
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+    {q : TupleOver K S W hμ A}
     (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)) : Prop :=
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hμ A)) : Prop :=
   ∀ i : seq.κIndex,
-    P.scheme.DiagramEq (X := A) (Y := B)
+    W.DiagramEq (X := A) (Y := B)
       (seqJoint (seq.family i) Z0)
       (seqJoint
         (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
@@ -111,19 +111,19 @@ joint, so `DiagramEq (Sum.elim xs xs') (Sum.elim ys ys')` is not available from
 joint: `hExt` matches `typeJoint q Z₀` with `anchored (pushParams f Z₀)`, while a
 sequence-move only identifies the parameter lists `Z₀` and `Z`. -/
 def IsTiedFree
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+    {A B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+    (q : TupleOver K S W hμ A)
+    (qB : TupleOver K S W hμ B)
     (eB : q.idx ≃ qB.idx) : Prop :=
   ∀ (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hμ A)),
     seq.τ + ℵ₀ < #(seq.κIndex) →
     #ι ≤ seq.τ → #ι < μ →
     infra_73_isMove f seq Z Z0 →
-    P.scheme.DiagramEq (X := q.host) (Y := qB.host)
+    W.DiagramEq (X := q.host) (Y := qB.host)
       (typeJoint (p := q) Z0)
       (infra_612_anchored eB qB.incl qB.val Z)
 
