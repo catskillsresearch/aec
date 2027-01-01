@@ -25,31 +25,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_612s_exists_outside_union {κ ι : Type u} (S : Set κ) (F : ι → Set κ)
-    {c : Cardinal.{u}} (hc : ℵ₀ ≤ c) (hcι : c ≤ #ι) (hS : #S ≤ c) (hF : ∀ i, #(F i) ≤ c)
-    (hlt : #ι < #κ) : ∃ k, k ∉ S ∧ ∀ i, k ∉ F i := by
-  classical
-  by_contra hcon
-  push Not at hcon
-  have hι : ℵ₀ ≤ #ι := hc.trans hcι
-  have hcov : (Set.univ : Set κ) ⊆ S ∪ ⋃ i, F i := fun k _ => by
-    by_cases hk : k ∈ S
-    · exact Or.inl hk
-    · obtain ⟨i, hi⟩ := hcon k hk
-      exact Or.inr (Set.mem_iUnion.2 ⟨i, hi⟩)
-  have hU : #(⋃ i, F i) ≤ #ι := by
-    refine (Cardinal.mk_iUnion_le _).trans ?_
-    calc #ι * ⨆ i, #(F i) ≤ #ι * #ι :=
-          mul_le_mul' le_rfl (ciSup_le' fun i => (hF i).trans hcι)
-      _ = #ι := Cardinal.mul_eq_self hι
-  have h1 : #κ ≤ #ι :=
-    calc #κ = #(Set.univ : Set κ) := Cardinal.mk_univ.symm
-      _ ≤ #(S ∪ ⋃ i, F i : Set κ) := Cardinal.mk_le_mk_of_subset hcov
-      _ ≤ #S + #(⋃ i, F i) := Cardinal.mk_union_le _ _
-      _ ≤ #ι + #ι := add_le_add (hS.trans hcι) hU
-      _ = #ι := Cardinal.add_eq_self hι
-  exact absurd hlt (not_lt.2 h1)
-
 set_option maxHeartbeats 6400000 in
 /-- **Associativity of `p ⊗ q ⊗ r`, intermediate products and joints at the level of `A` (any
 scheme; port of `infra_612_tied_assoc_level_joints`).** The English three-dimensional array
@@ -177,12 +152,12 @@ theorem infra_612s_assoc_level_joints
     infra_612s_product_entry hW q r x3 ex3 hSx3 y3 ey3 hTy3 b c (Z'' i) hqμ
       (hlt (hsum hqσ hpβ)) (hlt (hsum hrσ hpβ)) ((hsum hqσ hpβ).trans hsc) hclong
   choose C4 hC4 hE4 using h4
-  obtain ⟨k, hk1, hk4⟩ := infra_612s_exists_outside_union C1 C4 hEinf hEa'
+  obtain ⟨k, hk1, hk4⟩ := infra_612_exists_outside_union C1 C4 hEinf hEa'
     (hC1.trans (hE (hsum hpqσ hβs))) (fun i => (hC4 i).trans (hE (hsum hqσ hpβ))) hac
   -- `p ⊗ q` on the list `Z'_k`: columns `j` of `b`
   obtain ⟨C2, hC2, hE2⟩ := infra_612s_product_entry hW p q x ex hSx y ey hTy a b (Z' k) hpμ
     (hlt (hsum hpσ hrβ)) (hlt (hsum hqσ hrβ)) ((hsum hpσ hrβ).trans hsb) hblong
-  obtain ⟨j, hj2, hjb⟩ := infra_612s_exists_outside_union C2
+  obtain ⟨j, hj2, hjb⟩ := infra_612_exists_outside_union C2
     (fun i => {j | ¬ W.DiagramEq (X := q.host) (Y := A)
       (typeJoint (p := q) (Sum.elim (c.family k) (Z'' i)))
       (seqJoint (b.family j) (Sum.elim (c.family k) (Z'' i)))}) hEinf hEa'
@@ -191,7 +166,7 @@ theorem infra_612s_assoc_level_joints
   -- `p ⊗ (q ⊗ r)`: columns `n` of `L`
   obtain ⟨C3, hC3, hE3⟩ := infra_612s_product_entry hW p qr x2 ex2 hSx2 y2 ey2 hTy2 a L Y hpμ
     (hlt hpβ) (hlt (hsum hqrσ hβs)) (hpβ.trans hsL) hLlong
-  obtain ⟨n, hn3, hnX⟩ := infra_612s_exists_outside_union C3
+  obtain ⟨n, hn3, hnX⟩ := infra_612_exists_outside_union C3
     (fun i => {n | ¬ W.DiagramEq (X := qr.host) (Y := A)
       (typeJoint (p := qr) (Z'' i)) (seqJoint (L.family n) (Z'' i))}) hEinf hEa'
     (hC3.trans (hE hpβ)) (fun i => (L.few_exceptions _ (hpβ.trans hsL)).trans (hE hpβ)) haL
@@ -423,7 +398,7 @@ section
 - result: Proposition 6.12 (products of bounded types), arbitrary working scheme
 - step: permutation invariance of finite products, for the actual `μ`-types
 - excerpt: aec.tex 2733 "Finite products associate, are permutation invariant, and commute with coordinate projections."
-- proof: the English array argument in `n` dimensions: increasing Lemma 6.9 sequences for the factors; generic entries of a finite product (`infra_612s_finite_generic`, built one factor at a time with `infra_612s_product_entry`); a tuple of indices avoiding all bad sets for both orders (`infra_612s_comb`); Theorem 6.6 (`infra_72_differing_test`) closes. Copies at the level of `A` of finite products are finite products (`infra_612s_finiteLevel_copy`).
+- proof: the English array argument in `n` dimensions: increasing Lemma 6.9 sequences for the factors; generic entries of a finite product (`infra_612s_finite_generic`, built one factor at a time with `infra_612s_product_entry`); a tuple of indices avoiding all bad sets for both orders (`infra_612_comb`); Theorem 6.6 (`infra_72_differing_test`) closes. Copies at the level of `A` of finite products are finite products (`infra_612s_finiteLevel_copy`).
 - note: any-scheme port of the single-model `infra_612_tied_finite_perm_level (via copies)` (`AEC/Section6/ProductTied.lean`, clause of `proposition_6_12`); arities `< μ` (bounded at the smallest level, 2733), as in `general_theorem_6_10_scheme`. Piece of `general_proposition_6_12_scheme`.
 -/
 
@@ -436,98 +411,6 @@ universe u
 set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
-
-theorem infra_612s_card_sigma_fin {n : ℕ} (α : Fin n → Type u) {σ : Cardinal.{u}}
-    (hσ : ℵ₀ ≤ σ) (h : ∀ i, #(α i) ≤ σ) : #(Σ i, α i) ≤ σ := by
-  rw [Cardinal.mk_sigma]
-  refine (Cardinal.sum_le_sum _ (fun _ => σ) h).trans ?_
-  rw [Cardinal.sum_const]
-  simp only [Cardinal.mk_fin, Cardinal.lift_natCast, Cardinal.lift_uzero]
-  exact (mul_le_mul' (Cardinal.natCast_lt_aleph0 (n := n)).le le_rfl).trans (Cardinal.aleph0_mul_eq hσ).le
-
-theorem infra_612s_card_pi_fin {n : ℕ} (α : Fin n → Type u) {σ : Cardinal.{u}}
-    (hσ : ℵ₀ ≤ σ) (h : ∀ i, #(α i) ≤ σ) : #((i : Fin n) → α i) ≤ σ := by
-  rw [Cardinal.mk_pi]
-  refine (Cardinal.prod_le_prod _ (fun _ => σ) h).trans ?_
-  rw [Cardinal.prod_const]
-  simp only [Cardinal.mk_fin, Cardinal.lift_natCast, Cardinal.lift_uzero, Cardinal.power_natCast]
-  exact Cardinal.power_nat_le hσ
-
-/-- **Generic tuples.** For index types of strictly increasing infinite sizes above `c`, and
-bad sets `G i k ⊆ κ i` of size `≤ c` not depending on the `i`-th coordinate of `k`, some tuple
-avoids all its bad sets (choose coordinates from the longest down). -/
-theorem infra_612s_comb : ∀ (n : ℕ) (κ : Fin n → Type u) {c : Cardinal.{u}}, ℵ₀ ≤ c →
-    (∀ i, c < #(κ i)) → (∀ i j : Fin n, i < j → #(κ i) < #(κ j)) →
-    ∀ (G : (i : Fin n) → ((j : Fin n) → κ j) → Set (κ i)),
-    (∀ i k, #(G i k) ≤ c) →
-    (∀ i k k', (∀ j, j ≠ i → k j = k' j) → G i k = G i k') →
-    ∃ k : (j : Fin n) → κ j, ∀ i, k i ∉ G i k
-  | 0, κ, c, _, _, _, G, _, _ => ⟨fun i => i.elim0, fun i => i.elim0⟩
-  | n + 1, κ, c, hc, hlen, hmono, G, hG, hind => by
-    classical
-    have hne : Nonempty (κ (Fin.last n)) := by
-      by_contra hne
-      rw [not_nonempty_iff] at hne
-      have h2 := hlen (Fin.last n)
-      rw [Cardinal.mk_eq_zero] at h2
-      exact absurd h2 (not_lt.2 bot_le)
-    obtain ⟨w0⟩ := hne
-    let κ' : Fin n → Type u := fun j => κ j.castSucc
-    -- a bound `M` for the shorter coordinates
-    obtain ⟨M, hcM, hM, hMlt⟩ : ∃ M : Cardinal.{u}, c ≤ M ∧ (∀ j, #(κ' j) ≤ M) ∧
-        M < #(κ (Fin.last n)) := by
-      rcases n with _ | m
-      · exact ⟨c, le_rfl, fun j => j.elim0, hlen _⟩
-      · refine ⟨#(κ (Fin.last m).castSucc), (hlen _).le, fun j => ?_, hmono _ _ ?_⟩
-        · rcases (Fin.le_last j).lt_or_eq with hj | hj
-          · exact (hmono _ _ (Fin.castSucc_lt_castSucc_iff.2 hj)).le
-          · rw [hj]
-        · exact Fin.castSucc_lt_last _
-    have hMinf : ℵ₀ ≤ M := hc.trans hcM
-    let U : Set (κ (Fin.last n)) :=
-      ⋃ k' : ((j : Fin n) → κ' j), G (Fin.last n) (Fin.snoc (α := κ) k' w0)
-    have hU : #U ≤ M := by
-      refine (Cardinal.mk_iUnion_le _).trans ?_
-      calc #((j : Fin n) → κ' j) * ⨆ k', #(G (Fin.last n) (Fin.snoc (α := κ) k' w0))
-          ≤ M * M := mul_le_mul' (infra_612s_card_pi_fin κ' hMinf hM)
-            (ciSup_le' fun k' => (hG _ _).trans hcM)
-        _ = M := Cardinal.mul_eq_self hMinf
-    obtain ⟨v, hv⟩ : ∃ v, v ∉ U := by
-      by_contra hall
-      push Not at hall
-      have : #(κ (Fin.last n)) ≤ M :=
-        (Cardinal.mk_le_mk_of_subset (s := Set.univ) (fun v _ => hall v)).trans' 
-          Cardinal.mk_univ.ge |>.trans hU
-      exact absurd hMlt (not_lt.2 this)
-    let G' : (j : Fin n) → ((j' : Fin n) → κ' j') → Set (κ' j) :=
-      fun j k' => G j.castSucc (Fin.snoc (α := κ) k' v)
-    obtain ⟨k', hk'⟩ := infra_612s_comb n κ' hc (fun j => hlen _)
-      (fun i j hij => hmono _ _ (Fin.castSucc_lt_castSucc_iff.2 hij)) G'
-      (fun j k' => hG _ _)
-      (fun j k₁ k₂ h => hind _ _ _ (by
-        intro i hi
-        induction i using Fin.lastCases with
-        | last => simp
-        | cast i =>
-          simp only [Fin.snoc_castSucc]
-          exact h i (fun hh => hi (by rw [hh]))))
-    refine ⟨Fin.snoc (α := κ) k' v, fun i => ?_⟩
-    induction i using Fin.lastCases with
-    | last =>
-      rw [Fin.snoc_last]
-      intro hmem
-      apply hv
-      refine Set.mem_iUnion.2 ⟨k', ?_⟩
-      rwa [hind (Fin.last n) (Fin.snoc (α := κ) k' w0) (Fin.snoc (α := κ) k' v) (by
-        intro j hj
-        induction j using Fin.lastCases with
-        | last => exact absurd rfl hj
-        | cast j => simp)]
-    | cast j =>
-      rw [Fin.snoc_castSucc]
-      exact hk' j
-
-
 
 /-- Split the last factor off a `Fin (n+1)`-indexed sigma (with a parameter summand). -/
 def infra_612s_finSplit {n : ℕ} {α : Fin (n + 1) → Type u} {β : Type u} :
@@ -636,7 +519,7 @@ theorem infra_612s_finite_generic
       exact Cardinal.add_le_of_le hσ hU hV
     have hlt : ∀ {U : Type u}, #U ≤ σ + t → #U < μ := fun h => h.trans_lt ht
     have hleftσ : #left.idx ≤ σ := (Cardinal.mk_congr El).symm.trans_le
-      (infra_612s_card_sigma_fin _ hσ (fun i => (hb _).2))
+      (infra_612_card_sigma_fin _ hσ (fun i => (hb _).2))
     have hlastσ : #(b (Fin.last n)).idx ≤ σ := (hb _).2
     have IH := infra_612s_finite_generic hW tail hμT Hseq σ hσ hσlt ht n (fun i => b i.castSucc) left El
       hL (fun i => hb _) (fun i => s i.castSucc) (fun i => hs _) (β := (b (Fin.last n)).idx ⊕ β)
@@ -823,8 +706,8 @@ theorem infra_612s_tied_finite_perm_level
   classical
   have hμ0 : ℵ₀ < μ := (tail.mem hμT).2.1
   have hj₁σ : #j₁.idx ≤ σ := (Cardinal.mk_congr E₁).symm.trans_le
-    (infra_612s_card_sigma_fin _ hσ (fun i => (hb i).2))
-  have hsigσ : #(Σ i, (b i).idx) ≤ σ := infra_612s_card_sigma_fin _ hσ (fun i => (hb i).2)
+    (infra_612_card_sigma_fin _ hσ (fun i => (hb i).2))
+  have hsigσ : #(Σ i, (b i).idx) ≤ σ := infra_612_card_sigma_fin _ hσ (fun i => (hb i).2)
   by_contra hneq
   obtain ⟨β, Y, hβ, hnot⟩ :=
     infra_72_differing_test hW tail hμT j₁ j₂ E₁.symm
@@ -845,7 +728,7 @@ theorem infra_612s_tied_finite_perm_level
   let G : (i : Fin n) → ((j : Fin n) → κ j) → Set (κ i) := fun i k =>
     F i k ∪ (fun v : κ i => cast (congrArg κ (π.apply_symm_apply i).symm) v) ⁻¹'
       F' (π.symm i) (fun j => k (π j))
-  obtain ⟨k, hk⟩ := infra_612s_comb n κ hcinf
+  obtain ⟨k, hk⟩ := infra_612_comb n κ hcinf
     (fun i => ((hs i).1.trans le_self_add).trans_lt (hs i).2) hsmono G
     (fun i k => by
       refine (Cardinal.mk_union_le _ _).trans ?_
@@ -908,7 +791,7 @@ theorem infra_612s_finiteLevel_copy {K : AbstractElementaryClass.{u}} {S : Syste
   | n + 1, b, hb, j, E, h, j', r, hR, hj' => by
       obtain ⟨left, El, hlν, hL, e, hprod, hE1, hE2⟩ := h
       have hlσ : #left.idx ≤ σ := (Cardinal.mk_congr El).symm.trans_le
-        (infra_612s_card_sigma_fin _ hσ (fun i => (hb i.castSucc).2))
+        (infra_612_card_sigma_fin _ hσ (fun i => (hb i.castSucc).2))
       refine ⟨left, El, hlν, hL, e.trans r.symm, ?_, ?_, ?_⟩
       · exact infra_612s_isProductTied_copy left (b (Fin.last n))
           (Hwit left _ hlν (hb _).1 ((hb _).2.trans_lt hσlt))
@@ -977,7 +860,7 @@ section
 - result: Proposition 6.12 (products of bounded types), arbitrary working scheme
 - step: finite products commute with coordinate projections
 - excerpt: aec.tex 2733 "Finite products associate, are permutation invariant, and commute with coordinate projections."
-- proof: the English array argument in `n` dimensions as for permutations (`infra_612s_finite_generic` for `j` and for the subproduct `j'`, `infra_612s_comb`, Theorem 6.6 closes), restricting the generic entries of `j` to the chosen factors; level copies by `infra_612s_finiteLevel_copy`.
+- proof: the English array argument in `n` dimensions as for permutations (`infra_612s_finite_generic` for `j` and for the subproduct `j'`, `infra_612_comb`, Theorem 6.6 closes), restricting the generic entries of `j` to the chosen factors; level copies by `infra_612s_finiteLevel_copy`.
 - note: any-scheme port of the single-model `infra_612_tied_finite_proj_level (via copies)` (`AEC/Section6/ProductTied.lean`, clause of `proposition_6_12`); arities `< μ` (bounded at the smallest level, 2733), as in `general_theorem_6_10_scheme`. Piece of `general_proposition_6_12_scheme`.
 -/
 
@@ -1016,7 +899,7 @@ theorem infra_612s_tied_finite_proj_level
       (Equiv.refl _) E'.symm := by
   classical
   have hμ0 : ℵ₀ < μ := (tail.mem hμT).2.1
-  have hqσ : #(Σ i, (b (sf i)).idx) ≤ σ := infra_612s_card_sigma_fin _ hσ (fun i => (hb _).2)
+  have hqσ : #(Σ i, (b (sf i)).idx) ≤ σ := infra_612_card_sigma_fin _ hσ (fun i => (hb _).2)
   by_contra hneq
   obtain ⟨β, Y, hβ, hnot⟩ :=
     infra_72_differing_test hW tail hμT
@@ -1038,7 +921,7 @@ theorem infra_612s_tied_finite_proj_level
     F i k ∪ (if hi : ∃ a, sf a = i then
       (fun v : κ i => cast (congrArg κ (Classical.choose_spec hi).symm) v) ⁻¹'
         F' (Classical.choose hi) (fun a => k (sf a)) else ∅)
-  obtain ⟨k, hk⟩ := infra_612s_comb n κ hcinf
+  obtain ⟨k, hk⟩ := infra_612_comb n κ hcinf
     (fun i => ((hs i).1.trans le_self_add).trans_lt (hs i).2) hsmono G
     (fun i k => by
       refine (Cardinal.mk_union_le _ _).trans ?_
