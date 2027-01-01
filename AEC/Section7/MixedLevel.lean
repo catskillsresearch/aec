@@ -28,15 +28,15 @@ variable {K : AbstractElementaryClass.{u}}
 /-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
 answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
 def infra_78_isMoveMixed
-    {P : SingleModelData K} {ν μ : Cardinal.{u}} {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    {q : TupleOver K oneVertexShape P.scheme hν A}
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    {q : TupleOver K S W hν A}
     (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A)) : Prop :=
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
   ∀ i : seq.κIndex,
-    P.scheme.DiagramEq (X := A) (Y := B)
+    W.DiagramEq (X := A) (Y := B)
       (seqJoint (seq.family i) Z0)
       (seqJoint
         (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
@@ -46,19 +46,19 @@ def infra_78_isMoveMixed
 `μ` (queries bounded below the smaller level `ν`). For `ν = μ` it has the same shape as
 `IsTiedFree`. -/
 def IsTiedFreeMixed
-    {P : SingleModelData K} {ν μ : Cardinal.{u}} {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    (q : TupleOver K oneVertexShape P.scheme hν A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+    {A : W.Object ν hν} {B : W.Object μ hμ}
+    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+    (q : TupleOver K S W hν A)
+    (qB : TupleOver K S W hμ B)
     (eB : q.idx ≃ qB.idx) : Prop :=
   ∀ (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A)),
+    (Z : ι → Occurrence K S (W.asSystem hμ B))
+    (Z0 : ι → Occurrence K S (W.asSystem hν A)),
     seq.τ + ℵ₀ < #(seq.κIndex) →
     #ι ≤ seq.τ → #ι < ν →
     infra_78_isMoveMixed f seq Z Z0 →
-    P.scheme.DiagramEq (X := q.host) (Y := qB.host)
+    W.DiagramEq (X := q.host) (Y := qB.host)
       (typeJoint (p := q) Z0)
       (infra_612_anchored eB qB.incl qB.val Z)
 

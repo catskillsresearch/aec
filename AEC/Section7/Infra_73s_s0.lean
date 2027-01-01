@@ -529,7 +529,7 @@ theorem infra_73s_tied_of_fixed {K : AbstractElementaryClass.{u}} {S : SystemSha
       exact W.diagram_refl _ _
     have d := hTt seq Y Y hlong hβτ hβμ hmove
     have eL : alignJoint eT.symm (typeJoint (p := qT) Y) =
-        General.infra_612_anchored eT qT.incl qT.val Y :=
+        infra_612_anchored eT qT.incl qT.val Y :=
       funext (by rintro (i | j) <;> rfl)
     have eR : alignJoint (Equiv.refl q.idx) (typeJoint (p := q) Y) = typeJoint (p := q) Y :=
       funext (by rintro (i | j) <;> rfl)

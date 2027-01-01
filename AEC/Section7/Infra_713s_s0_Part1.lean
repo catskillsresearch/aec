@@ -99,7 +99,7 @@ theorem infra_713s_cf_project {K : AbstractElementaryClass.{u}} {S : SystemShape
     have d1 := hT seq Y Y0 hlong hβτ hβμ hmv
     have d1' : W.DiagramEq (X := p.host) (Y := qB.host)
         (typeJoint (p := p.reindex ρ) Y0)
-        (General.infra_612_anchored (Equiv.refl ι) q'.incl q'.val Y) :=
+        (infra_612_anchored (Equiv.refl ι) q'.incl q'.val Y) :=
       infra_613s_diagramEq_of_eq (WorkingScheme.diagramEq_precomp p.host qB.host _ _
         (jointReindex (β := β) ρ) (jointReindex_injective ρ hρ) d1)
         (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
@@ -121,8 +121,8 @@ theorem infra_713s_cf_project {K : AbstractElementaryClass.{u}} {S : SystemShape
   have hsq : #(ι ⊕ γ) < q'.ν := by rw [hq'ν]; exact hsum
   have dS := infra_79s_diagramEq_of_sameGalois hS Z hsr hsq
   have dS' : W.DiagramEq (X := r.host) (Y := q'.host)
-      (General.infra_612_anchored er r.incl r.val Z)
-      (General.infra_612_anchored (Equiv.refl ι) q'.incl q'.val Z) :=
+      (infra_612_anchored er r.incl r.val Z)
+      (infra_612_anchored (Equiv.refl ι) q'.incl q'.val Z) :=
     infra_613s_diagramEq_of_eq dS (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
   exact W.diagram_trans _ r.host q'.host _ _ _ dL dS'
 
@@ -778,7 +778,7 @@ theorem infra_713s_cf_project_mixed {K : AbstractElementaryClass.{u}} {S : Syste
     have d1 := hT seq Y Y0 hlong hβτ hβν hmv
     have d1' : W.DiagramEq (X := p.host) (Y := qB.host)
         (typeJoint (p := p.reindex ρ) Y0)
-        (General.infra_612_anchored (Equiv.refl ι) q'.incl q'.val Y) :=
+        (infra_612_anchored (Equiv.refl ι) q'.incl q'.val Y) :=
       infra_613s_diagramEq_of_eq (WorkingScheme.diagramEq_precomp p.host qB.host _ _
         (jointReindex (β := β) ρ) (jointReindex_injective ρ hρ) d1)
         (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
@@ -800,8 +800,8 @@ theorem infra_713s_cf_project_mixed {K : AbstractElementaryClass.{u}} {S : Syste
   have hsq : #(ι ⊕ γ) < q'.ν := by rw [hq'ν]; exact hsum
   have dS := infra_79s_diagramEq_of_sameGalois hS Z hsr hsq
   have dS' : W.DiagramEq (X := r.host) (Y := q'.host)
-      (General.infra_612_anchored er r.incl r.val Z)
-      (General.infra_612_anchored (Equiv.refl ι) q'.incl q'.val Z) :=
+      (infra_612_anchored er r.incl r.val Z)
+      (infra_612_anchored (Equiv.refl ι) q'.incl q'.val Z) :=
     infra_613s_diagramEq_of_eq dS (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
   exact W.diagram_trans _ r.host q'.host _ _ _ dL dS'
 
@@ -2047,13 +2047,13 @@ theorem infra_713s_productTied_level {W : WorkingScheme K S} (hW : IsWorkingPack
     have hsz : #(q.idx ⊕ ι) < μ := by
       rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
       exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hidx hιν
-    let xs1 := General.infra_612_anchored (ey.trans e1.symm) y1.incl y1.val Z
+    let xs1 := infra_612_anchored (ey.trans e1.symm) y1.incl y1.val Z
     have hs1 : #(q.idx ⊕ ι) < y1.ν := by rw [hy1]; exact hsz
     have D := W.diagram_preserved y1.host y0.host ry hry xs1 hs1
       (infra_79s_lt_of_arrow ry xs1 hs1)
     have hpush : (fun t => (⟨(xs1 t).1, ry.onVertex (xs1 t).1 (xs1 t).2⟩ :
         Occurrence K S (W.asSystem y0.hν y0.host))) =
-        General.infra_612_anchored ey y0.incl y0.val Z := by
+        infra_612_anchored ey y0.incl y0.val Z := by
       funext t
       rcases t with k | j
       · have := hR1.2 (e1.symm (ey k))

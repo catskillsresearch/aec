@@ -390,7 +390,7 @@ theorem infra_79s_m76_majority {K : AbstractElementaryClass.{u}} {S : SystemShap
       ∀ k, k ∉ E →
         W.DiagramEq (X := qA.host) (Y := qB.host)
           (typeJoint (p := qA) (Sq.family k))
-          (General.infra_612_anchored e qB.incl qB.val Y) := by
+          (infra_612_anchored e qB.incl qB.val Y) := by
   classical
   let Q : TupleOver K S W hl B := ⟨l, hl, B, SystemArrow.refl _,
     W.structural_iso B B (SystemArrow.refl _) (W.isStructIso_refl B), β, Y⟩
@@ -622,7 +622,7 @@ theorem infra_79s_tied_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.
           (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ ht) hgood) (hW0 j.1)
         have c4 := WorkingScheme.diagramEq_precomp (W := W) _ _ _ _ (Sum.map e1.symm id)
           (Sum.map_injective.mpr ⟨e1.symm.injective, Function.injective_id⟩) c3
-        have hx : (fun t => General.infra_612_anchored e1 m.incl m.val Wq
+        have hx : (fun t => infra_612_anchored e1 m.incl m.val Wq
             (Sum.map e1.symm id t)) = typeJoint (p := m) Wq := by
           funext t
           rcases t with k | x
@@ -664,8 +664,8 @@ theorem infra_79s_tied_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.
       rw [Equiv.symm_apply_apply]
       rfl
     · rfl
-  have hy : (fun t => General.infra_612_anchored e2 r.incl r.val Z (Sum.map e1 id t)) =
-      General.infra_612_anchored (e1.trans e2) r.incl r.val Z := by
+  have hy : (fun t => infra_612_anchored e2 r.incl r.val Z (Sum.map e1 id t)) =
+      infra_612_anchored (e1.trans e2) r.incl r.val Z := by
     funext t
     rcases t with k' | x <;> rfl
   rw [hx, hy] at c2
@@ -717,8 +717,8 @@ theorem infra_79s_tiedFreeMixed_right_congr {K : AbstractElementaryClass.{u}}
     exact Cardinal.add_lt_of_lt (W.eligible_infinite ν hν) hidx hιν
   have D := infra_79s_diagramEq_of_sameGalois hS Z (hsz.trans_le hν1) (hsz.trans_le hν2)
   have D' := infra_79s_dEq_transport D (Equiv.sumCongr (eB.trans e') (Equiv.refl ι))
-    (xs' := General.infra_612_anchored eB qB.incl qB.val Z)
-    (ys' := General.infra_612_anchored (eB.trans e') qB'.incl qB'.val Z)
+    (xs' := infra_612_anchored eB qB.incl qB.val Z)
+    (ys' := infra_612_anchored (eB.trans e') qB'.incl qB'.val Z)
     (by
       rintro (k | x)
       · change qB.val (eB k) = qB.val (e'.symm (e' (eB k)))

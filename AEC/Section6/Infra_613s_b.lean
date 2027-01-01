@@ -275,8 +275,8 @@ theorem infra_613s_upto {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   have hs2 : #(q.idx ⊕ ι) < q.ν := by rw [hqν]; exact hsum
   have dS := infra_79s_diagramEq_of_sameGalois hS Z hs1 hs2
   have dS' : W.DiagramEq (X := qB.host) (Y := q.host)
-      (General.infra_612_anchored eB qB.incl qB.val Z)
-      (General.infra_612_anchored (Equiv.refl q.idx) q.incl q.val Z) :=
+      (infra_612_anchored eB qB.incl qB.val Z)
+      (infra_612_anchored (Equiv.refl q.idx) q.incl q.val Z) :=
     infra_613s_diagramEq_of_eq dS (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
   exact W.diagram_trans _ qB.host q.host _ _ _ dL dS'
 

@@ -430,7 +430,7 @@ theorem infra_612s_symm_copies
       (W.diagram_trans _ _ _ _ _ _ Fj (hZ0 j))
     have D₁ := infra_612s_dEq_of_sameGalois hS'₁ (Sum.elim (b.family j) Y) hpμ hqβμ
     have C1' := infra_79s_dEq_transport C1 (infra_612s_swap3 p.idx q.idx β)
-      (xs' := fun s => General.infra_612_anchored ey₁ y₁.incl y₁.val W₁ (infra_612s_swap3 p.idx q.idx β s))
+      (xs' := fun s => infra_612_anchored ey₁ y₁.incl y₁.val W₁ (infra_612s_swap3 p.idx q.idx β s))
       (ys' := alignJoint ex₁.symm (typeJoint (p := x₁) (Sum.elim (b.family j) Y)))
       (fun _ => rfl) (by rintro (k | l | c) <;> rfl)
     have G1' := infra_79s_dEq_transport Gij (Equiv.refl _)
@@ -444,7 +444,7 @@ theorem infra_612s_symm_copies
       (W.diagram_trans _ _ _ _ _ _ Fi (hZ0' i))
     have D₂ := infra_612s_dEq_of_sameGalois hS'₂ (Sum.elim (a.family i) Y) hqμ hpβμ
     have C2' := infra_79s_dEq_transport C2 (infra_612s_swap3 q.idx p.idx β)
-      (xs' := fun s => General.infra_612_anchored ey₂ y₂.incl y₂.val W₂ (infra_612s_swap3 q.idx p.idx β s))
+      (xs' := fun s => infra_612_anchored ey₂ y₂.incl y₂.val W₂ (infra_612s_swap3 q.idx p.idx β s))
       (ys' := alignJoint ex₂.symm (typeJoint (p := x₂) (Sum.elim (a.family i) Y)))
       (fun _ => rfl) (by rintro (k | l | c) <;> rfl)
     have G2' := infra_79s_dEq_transport Gji (Equiv.refl _)
@@ -455,7 +455,7 @@ theorem infra_612s_symm_copies
       (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ D₂) G2')
     -- compare in the coordinates `q ⊕ (p ⊕ β)`
     have fin1' := infra_79s_dEq_transport fin1 (infra_612s_swap3 q.idx p.idx β)
-      (xs' := General.infra_612_anchored ey₁ y₁.incl y₁.val W₁)
+      (xs' := infra_612_anchored ey₁ y₁.incl y₁.val W₁)
       (ys' := seqJoint (b.family j) (Sum.elim (a.family i) Y))
       (by rintro (k | l | c) <;> rfl) (by rintro (k | l | c) <;> rfl)
     have H := W.diagram_trans _ _ _ _ _ _ fin1' (W.diagram_symm _ _ _ _ fin2)
@@ -668,7 +668,7 @@ theorem infra_612s_product_entry
     (W.diagram_trans _ _ _ _ _ _ Fj (hZ0 j))
   have D₁ := infra_612s_dEq_of_sameGalois hS' (Sum.elim (b.family j) Y) hpν hqβν
   have C1' := infra_79s_dEq_transport C1 (infra_612s_swap3 p.idx q.idx β)
-    (xs' := fun s => General.infra_612_anchored ey y.incl y.val Wq (infra_612s_swap3 p.idx q.idx β s))
+    (xs' := fun s => infra_612_anchored ey y.incl y.val Wq (infra_612s_swap3 p.idx q.idx β s))
     (ys' := alignJoint ex.symm (typeJoint (p := x) (Sum.elim (b.family j) Y)))
     (fun _ => rfl) (by rintro (k | l | c) <;> rfl)
   have G1' := infra_79s_dEq_transport Gij (Equiv.refl _)
@@ -880,8 +880,8 @@ theorem infra_612s_tiedFreeMixed_copy {K : AbstractElementaryClass.{u}} {S : Sys
   have D2 := infra_612s_dEq_of_sameGalois hR Z hq (h3.trans_le hνμ')
   have D3 := infra_612s_dEq_comp D2 (Sum.map eB id)
     (Sum.map_injective.mpr ⟨eB.injective, Function.injective_id⟩)
-    (xs' := General.infra_612_anchored eB qB.incl qB.val Z)
-    (ys' := General.infra_612_anchored (eB.trans r.symm) qB'.incl qB'.val Z)
+    (xs' := infra_612_anchored eB qB.incl qB.val Z)
+    (ys' := infra_612_anchored (eB.trans r.symm) qB'.incl qB'.val Z)
     (by rintro (a | b) <;> rfl) (by rintro (a | b) <;> rfl)
   exact W.diagram_trans _ _ _ _ _ _ D1 D3
 

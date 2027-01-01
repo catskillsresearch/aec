@@ -538,7 +538,7 @@ theorem infra_72_anchored_of_same {K : AbstractElementaryClass.{u}} {S : SystemS
     (hSame : SameGaloisType q (qB.restrict ψ hψ) e (eB.symm.trans e)) :
     W.DiagramEq (X := q.host) (Y := qB.host)
       (typeJoint (p := q) Z')
-      (General.infra_612_anchored eB qB.incl qB.val Z) := by
+      (infra_612_anchored eB qB.incl qB.val Z) := by
   let e' : qB.idx ≃ uIdx ⊕ cIdx := eB.symm.trans e
   let q' : TupleOver K S W hν A := qB.restrict ψ hψ
   have hsum : #((uIdx ⊕ cIdx) ⊕ ι) < ν := by
@@ -577,14 +577,14 @@ theorem infra_72_anchored_of_same {K : AbstractElementaryClass.{u}} {S : SystemS
     dsimp [e']
     rw [Equiv.symm_apply_apply]
   have hR : (fun b => alignJoint e' (typeJoint (p := q') Z') (eqv.symm b)) =
-      General.infra_612_anchored eB qB.incl qB.val Z := by
+      infra_612_anchored eB qB.incl qB.val Z := by
     funext b
     cases b with
     | inl k =>
       change qB.val (e'.symm (e k)) = qB.val (eB k)
       rw [hkey]
     | inr j =>
-      have hrhs : General.infra_612_anchored eB qB.incl qB.val Z (Sum.inr j) =
+      have hrhs : infra_612_anchored eB qB.incl qB.val Z (Sum.inr j) =
           (⟨(Z j).1, qB.incl.onVertex (Z j).1 (Z j).2⟩ :
             Occurrence K S (W.asSystem qB.hν qB.host)) := rfl
       rw [hrhs, hZ j]
@@ -620,7 +620,7 @@ theorem infra_72_marginal_test_agrees {K : AbstractElementaryClass.{u}} {S : Sys
     infra_72_pulled_is_move f ψ hψ seq Zimg Y hfamily (fun _ => rfl) hαν hαμ
   have hT := hMarg seq Zimg Y hlong hβτ hβν hmove
   have hAns :
-      General.infra_612_anchored (Equiv.refl uIdx)
+      infra_612_anchored (Equiv.refl uIdx)
         (qB.marginal (eB.symm.trans e)).incl
         (qB.marginal (eB.symm.trans e)).val Zimg =
       typeJoint (p := qu') Y := by
@@ -675,7 +675,7 @@ theorem infra_72_tied_step_of_marginal {K : AbstractElementaryClass.{u}} {S : Sy
       (Equiv.refl uIdx) (Equiv.refl uIdx)) :
     W.DiagramEq (X := q.host) (Y := qB.host)
       (typeJoint (p := q) Z0)
-      (General.infra_612_anchored eB qB.incl qB.val Z) := by
+      (infra_612_anchored eB qB.incl qB.val Z) := by
   let e' : qB.idx ≃ uIdx ⊕ cIdx := eB.symm.trans e
   let q' : TupleOver K S W hν A := qB.restrict ψ hψ
   have hFrag := infra_72_fragment_diagram_scheme W hW f hf ψ hψ q qB eB e Wfrag hψW
@@ -1099,8 +1099,8 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         change q.val (e.symm (Sum.inl k)) = q.val (φ.symm k)
         rw [hφ]
       | inr _ => rfl
-    have hRJ : AEC.General.infra_612_anchored (Equiv.refl uIdx) quB.incl quB.val Z =
-        fun t => AEC.General.infra_612_anchored eB qB.incl qB.val Z (ψ.symm t) := by
+    have hRJ : AEC.infra_612_anchored (Equiv.refl uIdx) quB.incl quB.val Z =
+        fun t => AEC.infra_612_anchored eB qB.incl qB.val Z (ψ.symm t) := by
       funext t
       cases t with
       | inl k =>
@@ -1109,7 +1109,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         rw [show (eB.symm.trans e).symm (Sum.inl k) = eB (e.symm (Sum.inl k)) from rfl, hφ]
       | inr _ => rfl
     have hD := W.diagram_reindex q.host qB.host ψ (typeJoint (p := q) Z0)
-      (AEC.General.infra_612_anchored eB qB.incl qB.val Z)
+      (AEC.infra_612_anchored eB qB.incl qB.val Z)
     rw [← hLJ, ← hRJ] at hD
     exact hD.mpr hM
   have infra_72_tied_step_at_level {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -1133,7 +1133,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx)) :
       W.DiagramEq (X := q.host) (Y := qB.host)
         (typeJoint (p := q) Z0)
-        (General.infra_612_anchored eB qB.incl qB.val Z) := by
+        (infra_612_anchored eB qB.incl qB.val Z) := by
     have infra_72_move_iso_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         (W : WorkingScheme K S) (hW : IsWorkingPackage W)
         {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}

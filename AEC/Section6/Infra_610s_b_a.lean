@@ -86,7 +86,7 @@ theorem infra_610s_ta_place {K : AbstractElementaryClass.{u}} {S : SystemShape.{
         ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
           General.infra_78_isMoveMixed f seq Z Z0 ∧
           IsMajorityValue seq Z0 qB.hν qB.host
-            (General.infra_612_anchored eB qB.incl qB.val Z) := by
+            (infra_612_anchored eB qB.incl qB.val Z) := by
   classical
   have hμC : μ ∈ tail.C.tail := (tail.mem hμT).1
   have hμ0 : ℵ₀ < μ := (tail.mem hμT).2.1
@@ -197,7 +197,7 @@ theorem infra_610s_ta_place {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     funext c; cases c <;> rfl
   rw [e3] at c3
   have e4 : Sum.elim z (fun b => (tail.N.atLevel hμ).pushOcc slot hI hJ' (pl b)) =
-      General.infra_612_anchored (Equiv.refl p.idx) incl z Z := by
+      infra_612_anchored (Equiv.refl p.idx) incl z Z := by
     funext c
     rcases c with a | b
     · rfl

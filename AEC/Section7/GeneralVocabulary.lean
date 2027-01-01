@@ -76,42 +76,8 @@ abbrev infra_612_anchored := @AEC.infra_612_anchored
 abbrev infra_73_isMove := @AEC.infra_73_isMove
 abbrev IsTiedFree := @AEC.IsTiedFree
 
-/-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
-answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
-def infra_78_isMoveMixed
-    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
-    {A : W.Object ν hν} {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    {q : TupleOver K S W hν A}
-    (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ B))
-    (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
-  ∀ i : seq.κIndex,
-    W.DiagramEq (X := A) (Y := B)
-      (seqJoint (seq.family i) Z0)
-      (seqJoint
-        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
-        Z)
-
-/-- **Mixed-level tied freeness**: `IsTiedFree` with the base `A` at level `ν` and `B` at level
-`μ` (queries bounded below the smaller level `ν`). For `ν = μ` it has the same shape as
-`IsTiedFree`. -/
-def IsTiedFreeMixed
-    {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
-    {A : W.Object ν hν} {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    (q : TupleOver K S W hν A)
-    (qB : TupleOver K S W hμ B)
-    (eB : q.idx ≃ qB.idx) : Prop :=
-  ∀ (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ B))
-    (Z0 : ι → Occurrence K S (W.asSystem hν A)),
-    seq.τ + ℵ₀ < #(seq.κIndex) →
-    #ι ≤ seq.τ → #ι < ν →
-    infra_78_isMoveMixed f seq Z Z0 →
-    W.DiagramEq (X := q.host) (Y := qB.host)
-      (typeJoint (p := q) Z0)
-      (infra_612_anchored eB qB.incl qB.val Z)
+abbrev infra_78_isMoveMixed := @AEC.infra_78_isMoveMixed
+abbrev IsTiedFreeMixed := @AEC.IsTiedFreeMixed
 
 def pushParams {S : SystemShape.{u}} {W : WorkingScheme K S} {μ ν : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
@@ -139,35 +105,8 @@ def IsRestrictIsolatingFragment
         (alignJoint e (typeJoint (p := qB) Z)) (alignJoint e' (typeJoint (p := qB') Z)) →
       SameGaloisType (qB.restrict f hf) (qB'.restrict f hf) e e'
 
-/-- **Product of types (tied).** `joint` is `p ⊗ q`: the type over `A` of a realization `x`
-of `p` followed by a tied free lift `y` of `q` to the host of `x`. -/
-def IsProductTied {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ}
-    (p q joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) :
-    Prop :=
-  ∃ (x : TupleOver K S W hμ A) (ex : p.idx ≃ x.idx),
-    SameGaloisType p x ex (Equiv.refl x.idx) ∧
-    ∃ (y : TupleOver K S W x.hν x.host) (ey : q.idx ≃ y.idx),
-      IsTiedFreeMixed x.incl q y ey ∧
-      SameGaloisType joint (x.join y)
-        (e.symm.trans (Equiv.sumCongr ex ey)) (Equiv.refl (x.idx ⊕ y.idx))
-
-/-- **Finite products (tied).** `joint` is `b 0 ⊗ ⋯ ⊗ b (n-1)` (left-bracketed), with `E`
-identifying the coordinates `Σ i, (b i).idx` with those of `joint`. -/
-def IsFiniteProductTied {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ} :
-    (n : ℕ) → (b : Fin n → TupleOver K S W hμ A) →
-    (joint : TupleOver K S W hμ A) →
-    ((Σ i, (b i).idx) ≃ joint.idx) → Prop
-  | 0, _, joint, _ => IsEmpty joint.idx
-  | n + 1, b, joint, E =>
-      ∃ (left : TupleOver K S W hμ A)
-        (El : (Σ i : Fin n, (b i.castSucc).idx) ≃ left.idx),
-        IsFiniteProductTied n (fun i => b i.castSucc) left El ∧
-        ∃ e : left.idx ⊕ (b (Fin.last n)).idx ≃ joint.idx,
-          IsProductTied left (b (Fin.last n)) joint e ∧
-          (∀ (i : Fin n) (k : (b i.castSucc).idx), E ⟨i.castSucc, k⟩ = e (Sum.inl (El ⟨i, k⟩))) ∧
-          (∀ k : (b (Fin.last n)).idx, E ⟨Fin.last n, k⟩ = e (Sum.inr k))
+abbrev IsProductTied := @AEC.IsProductTied
+abbrev IsFiniteProductTied := @AEC.IsFiniteProductTied
 
 /-- The marks `b ⊆ Y`, read as a tuple over `X` hosted with `x`. -/
 def infra_75_markOver {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y : W.Object μ hμ}
@@ -240,12 +179,7 @@ variable {S : SystemShape.{u}} {W : WorkingScheme K S}
 abbrev TiedListPreChain := @AEC.TiedListPreChain
 abbrev TiedListWitnessingChain := @AEC.TiedListWitnessingChain
 
-def ProductIndependentTied (L : TupleList W hμ A) : Prop :=
-  ∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-    ∃ (joint : TupleOver K S W hμ A)
-      (E : (Σ i, (L.one (ix i)).idx) ≃ joint.idx),
-      IsFiniteProductTied n (fun i => L.one (ix i)) joint E ∧
-      SameGaloisType (L.subConcat n ix) joint E (Equiv.refl joint.idx)
+abbrev ProductIndependentTied := @AEC.ProductIndependentTied
 
 end chain
 

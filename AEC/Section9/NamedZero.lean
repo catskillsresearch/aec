@@ -287,8 +287,8 @@ private theorem drop_type (t : TupleOver K _ W hμ A) {ι : Type u}
 
 private theorem drop_anchored (q : TupleOver K _ W hν B) {α ι : Type u} (e : α ≃ q.idx)
     (Z : ι → Occurrence K _ ((scheme W).asSystem hν B)) :
-    (fun k => dropOcc (General.infra_612_anchored e (liftTuple q).incl (liftTuple q).val Z k)) =
-      General.infra_612_anchored e q.incl q.val (fun j => dropOcc (Z j)) := by
+    (fun k => dropOcc (infra_612_anchored e (liftTuple q).incl (liftTuple q).val Z k)) =
+      infra_612_anchored e q.incl q.val (fun j => dropOcc (Z j)) := by
   funext k; cases k <;> rfl
 
 private theorem approximation_iff (t : TupleOver K _ W hμ A) {ι : Type u}
