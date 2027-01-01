@@ -1,5 +1,6 @@
 module
 
+public import AEC.Section8.MarkedPairScheme
 public import AEC.Section14.ResultsSupport
 public import AEC.Section10.ResultsSupport
 public import AEC.Section14.LiftStage
@@ -1026,15 +1027,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-private noncomputable def equivOfBij143 {L : Language} {M N : Type u} [L.Structure M]
-    [L.Structure N] (f : M ↪[L] N) (hb : Function.Bijective (f : M → N)) : M ≃[L] N where
-  toFun := f
-  invFun := (Equiv.ofBijective (f : M → N) hb).invFun
-  left_inv := (Equiv.ofBijective (f : M → N) hb).left_inv
-  right_inv := (Equiv.ofBijective (f : M → N) hb).right_inv
-  map_fun' := f.map_fun'
-  map_rel' := f.map_rel'
-
 theorem infra_14_3_st_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)
     {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
@@ -1069,8 +1061,8 @@ theorem infra_14_3_st_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnb
     (hcard X fun s hs => (hassign s hs).1 ▸ A.lower s hs)
   have bY : Function.Bijective (Y.le ha.2.1) := hγinact Y PY ha
     (hcard Y fun s hs => (hassign s hs).2 ▸ A.lower s hs)
-  let φX := equivOfBij143 (X.le ha.2.1) bX
-  let φY := equivOfBij143 (Y.le ha.2.1) bY
+  let φX := MarkedPairScheme.equivOfBijective (X.le ha.2.1) bX
+  let φY := MarkedPairScheme.equivOfBijective (Y.le ha.2.1) bY
   have Xtr : ∀ {r s t : Finset (Fin n)} (h1 : r ⊆ s) (h2 : s ⊆ t) (h3 : r ⊆ t) z,
       X.le h2 (X.le h1 z) = X.le h3 z :=
     fun h1 h2 h3 z => (congrArg (fun e => e z) (X.le_trans h1 h2)).symm
@@ -1554,17 +1546,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- A bijective embedding as an isomorphism. -/
-noncomputable def equivOfBij143r {L : Language} {M N : Type u} [L.Structure M]
-    [L.Structure N] (f : M ↪[L] N) (hb : Function.Bijective (f : M → N)) : M ≃[L] N where
-  toFun := f
-  invFun := (Equiv.ofBijective (f : M → N) hb).invFun
-  left_inv := (Equiv.ofBijective (f : M → N) hb).left_inv
-  right_inv := (Equiv.ofBijective (f : M → N) hb).right_inv
-  map_fun' := f.map_fun'
-  map_rel' := f.map_rel'
-
-
 theorem infra_14_3_st_restrict {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
@@ -1603,7 +1584,7 @@ theorem infra_14_3_st_restrict {K : AbstractElementaryClass.{u}} {D : MinimalDat
   have cY : ∀ {s t : Finset (Fin n)} (hst : s ⊆ t) (y : (C.UY.vertex s).carrier),
       C.intoY.onVertex t (C.UY.le hst y) = Y.le hst (C.intoY.onVertex s y) :=
     fun hst y => DFunLike.congr_fun (C.intoY.comm hst) y
-  refine ⟨{ onFace := fun s hs => equivOfBij143r (g s hs) (gbij s hs)
+  refine ⟨{ onFace := fun s hs => MarkedPairScheme.equivOfBijective (g s hs) (gbij s hs)
             onFace_strong := fun s hs => strong_of_equiv K _ (C.UX.inK s)
             comm := ?_ }, ?_, ?_⟩
   · intro s t hs ht hst

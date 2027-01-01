@@ -35,6 +35,21 @@ def castCarrier {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fi
     (x : (Y.vertex s).carrier) : (Y.vertex t).carrier :=
   (congrArg (fun u => (Y.vertex u).carrier) h) ▸ x
 
+theorem castCarrier_trans {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
+    {Y : GeometricSystem K n L} {r s t : Finset (Fin n)} (e1 : r = s) (e2 : s = t)
+    (w : (Y.vertex r).carrier) :
+    castCarrier e2 (castCarrier e1 w) = castCarrier (e1.trans e2) w := by
+  subst e1; subst e2; rfl
+
+theorem castCarrier_self {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
+    {Y : GeometricSystem K n L} {r : Finset (Fin n)} (e : r = r) (w : (Y.vertex r).carrier) :
+    castCarrier e w = w := rfl
+
+theorem castCarrier_inj {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
+    {Y : GeometricSystem K n L} {a b : Finset (Fin n)} (e : a = b)
+    {x y : (Y.vertex a).carrier} (h : castCarrier e x = castCarrier e y) : x = y := by
+  subst e; exact h
+
 /-- **Definition 11.8** for an index of any cardinality. A `List` is finite, while a bounded
 fresh list in the claims may have any size below the level. The entries lie in the
 complementary pieces of some extension of the pieces of `X`, and they are distinct occurrences:

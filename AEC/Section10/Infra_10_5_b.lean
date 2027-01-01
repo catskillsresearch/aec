@@ -77,15 +77,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-private theorem forces_mono {K : AbstractElementaryClass.{u}} (D : MinimalData K)
-    (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
-    {F G : Set M.carrier} {x : M.carrier} (hFG : F ⊆ G)
-    (h : Forces D M incl F x) : Forces D M incl G x := by
-  intro N g f0 b hN hg hf0 hcard hcomp hb hcov W f Dmod d0 dW hW hDm hf hdW hcardW hcardD hface hhit
-  exact h N g f0 b hN hg hf0 hcard hcomp hb (fun a ha => hcov a (hFG ha))
-    W f Dmod d0 dW hW hDm hf hdW hcardW hcardD hface
-    (fun a ha c hc => hhit a (hFG ha) c hc)
-
 private theorem finiteIndependent_nil {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier) :
     FiniteIndependent D M incl [] := by
@@ -481,16 +472,6 @@ private theorem closure_iff_forces_rel_closed (K : AbstractElementaryClass.{u}) 
       ∀ z, InPointSet D M incl z →
         (z ∈ pointClosure D M incl G ↔ Forces D M incl G z) := by
   simpa using infra_10_5_forces K D hD M incl hM hstrong hcard hls0
-
-private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : MinimalData K)
-    (hD : D.ProductAxioms) (M : Model K.τ)
-    (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (hM : K.Mem M)
-    {x : M.carrier} (hx : InPointSet D M incl x) : D.realizes M incl x := by
-  obtain ⟨N0, f0, g0, b0, hN0, hf0, hg0, _, hcomp0, hb0, hr0⟩ := hx
-  have hiff := hD.map_strong N0 M f0 g0 [b0] hN0 hM hf0 hg0
-  have hleft : D.productCopies N0 f0 [b0] := (D.singleton N0 f0 b0).mpr hr0
-  have hright : D.productCopies M (g0.comp f0) [g0 b0] := hiff.mp hleft
-  simpa [hcomp0, hb0, D.singleton] using hright
 
 theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms)

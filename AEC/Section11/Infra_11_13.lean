@@ -34,16 +34,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem castCarrier_self_dom {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Y : GeometricSystem K n L} {a : Finset (Fin n)} (h : a = a) (x : (Y.vertex a).carrier) :
-    castCarrier h x = x := rfl
-
-theorem castCarrier_trans_dom {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Y : GeometricSystem K n L} {r s t : Finset (Fin n)} (e1 : r = s) (e2 : s = t)
-    (w : (Y.vertex r).carrier) :
-    castCarrier e2 (castCarrier e1 w) = castCarrier (e1.trans e2) w := by
-  subst e1; subst e2; rfl
-
 theorem castCarrier_map_dom {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
     {X Y : GeometricSystem K n L}
     (φ : ∀ t, Language.Embedding K.τ (X.vertex t).carrier (Y.vertex t).carrier)
@@ -300,7 +290,7 @@ theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
           Set.range (e.onVertex s) := by
       rintro s _ ⟨x, rfl⟩
       obtain ⟨h, hx⟩ := hea ((Gd.F U).vertex.symm s)
-      rw [hx, castCarrier_trans_dom, castCarrier_map_dom e.onVertex]
+      rw [hx, castCarrier_trans, castCarrier_map_dom e.onVertex]
       exact ⟨_, rfl⟩
     have hf_range : ∀ s (x : ((Gd.G X).vertex s).carrier),
         f.onVertex s x ∈ Set.range (e.onVertex s) := by
@@ -311,8 +301,8 @@ theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
         ⟨incl.onVertex _ _, by rw [← hcomp]; rfl⟩
       rw [hxf] at h1
       simp only [Equiv.apply_symm_apply] at h1
-      rw [castCarrier_trans_dom, castCarrier_map_dom f.onVertex, castCarrier_trans_dom,
-        castCarrier_self_dom] at h1
+      rw [castCarrier_trans, castCarrier_map_dom f.onVertex, castCarrier_trans,
+        castCarrier_self] at h1
       exact h1
     have hb_range : ∀ i, b i ∈ Set.range (e.onVertex (label i)) := by
       intro i
@@ -323,7 +313,7 @@ theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
       obtain ⟨rfl, hh⟩ := Sigma.mk.inj_iff.1 hci
       have h1 := hA (label i) _ ⟨z, eq_of_heq hh⟩
       simp only [Equiv.apply_symm_apply] at h1
-      rw [castCarrier_trans_dom, castCarrier_self_dom] at h1
+      rw [castCarrier_trans, castCarrier_self] at h1
       exact h1
     have hpiece_range : ∀ s (hs : s ∈ L) w, w ∈ (Gd.G U).piece s hs →
         w ∈ Set.range (e.onVertex s) := by
@@ -392,7 +382,7 @@ theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
     apply ((Gd.F U).carrier v).injective
     rw [hx]
     simp only [Equiv.apply_symm_apply]
-    rw [castCarrier_map_dom e.onVertex, castCarrier_trans_dom, castCarrier_self_dom, hz]
+    rw [castCarrier_map_dom e.onVertex, castCarrier_trans, castCarrier_self, hz]
   have infra_11_13_dom_transport {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Z U : W.Object μ hμ}
       (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Z))

@@ -1,5 +1,6 @@
 module
 
+public import AEC.Section11.TiledRich
 public import AEC.Section11.Claim1112Bounded
 public import AEC.Section11.Infra_11_5_b
 public import AEC.Section11.Claim1110Pos
@@ -1673,23 +1674,6 @@ theorem GeometricSystem.IsPointed.witnessing_inPoint (hD : D.ProductAxioms)
   subst this
   exact hxP
 
-/-- A pointed system re-pieced by a witnessing partition is pointed with the same copies. -/
-def infra_11_12_repiecePointed {X : GeometricSystem K n L} (PX : X.IsPointed D)
-    (P : ∀ s, s ∈ L → Set (X.vertex s).carrier) (hP : X.IsWitnessingPartition P) :
-    (X.repiece P).IsPointed D where
-  copy := PX.copy
-  copy_strong := PX.copy_strong
-  copy_delta := PX.copy_delta
-  root_diagram := PX.root_diagram
-  copy_comm := PX.copy_comm
-  inP_eq t := by
-    show PointClosureOf (X.indep t) _ = _
-    rw [← hP.2.2 t, PX.inP_eq]
-    rfl
-  indep_eq := PX.indep_eq
-  piece_disjoint := hP.1
-  piece_indep F hF hsub := (PX.indep_eq _ F).mp (hP.2.1 F hF hsub)
-
 /-- A pointed system uniform at `µ`, between `X` and `Y` by arrows of `G_L` composing to `f`, is a
 subextension in `G_L` (aec.tex 4332 "The resulting scheme is denoted G_L"; 4338 arrows). -/
 theorem infra_11_12_cu_realize [CategoricalUnbounded K] {S : SystemShape.{u}}
@@ -2067,7 +2051,7 @@ theorem infra_11_12_ch_union (K : AbstractElementaryClass.{u}) (S : SystemShape.
   -- the span identities (aec.tex 4542 "Thus the span identities hold in both directions")
   have hwit : (Gd.G b.U).IsWitnessingPartition P' :=
     ⟨hw.1, hw.2, infra_11_12_cu_span hD hls0 (Gd.P b.U) hUL P' hP'pt hcl⟩
-  let PP' := infra_11_12_repiecePointed (Gd.P b.U) P' hwit
+  let PP' := GeometricSystem.IsPointed.repiece (Gd.P b.U) P' hwit
   have huni : ((Gd.G b.U).repiece P').UniformAt μ := by
     refine ⟨(Gd.uniform μ hW b.U).1, fun s hs => ?_⟩
     show #(P' s hs) = μ
@@ -2215,17 +2199,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem castCarrier_trans_faces {K : AbstractElementaryClass.{u}} {n : ℕ}
-    {L : Set (Finset (Fin n))} {Y : GeometricSystem K n L} {a b c : Finset (Fin n)}
-    (e1 : a = b) (e2 : b = c) (x : (Y.vertex a).carrier) :
-    castCarrier e2 (castCarrier e1 x) = castCarrier (e1.trans e2) x := by
-  subst e1; subst e2; rfl
-
-theorem castCarrier_inj_faces {K : AbstractElementaryClass.{u}} {n : ℕ}
-    {L : Set (Finset (Fin n))} {Y : GeometricSystem K n L} {a b : Finset (Fin n)}
-    (e : a = b) {x y : (Y.vertex a).carrier} (h : castCarrier e x = castCarrier e y) : x = y := by
-  subst e; exact h
-
 /-- Agreement with faces is compatible with composition (aec.tex 4528). -/
 theorem infra_11_12_fh_faces {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ ν ρ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
@@ -2246,10 +2219,10 @@ theorem infra_11_12_fh_faces {K : AbstractElementaryClass.{u}} {S : SystemShape.
   obtain ⟨e1, h1⟩ := hg w
   obtain ⟨e2, h2⟩ := hh w
   obtain ⟨e3, h3⟩ := hf w
-  apply castCarrier_inj_faces e3
+  apply castCarrier_inj e3
   rw [← h3]
   change _ = Fy.carrier w (sh.onVertex w (sg.onVertex w x))
-  rw [h2, h1, PointedSystemMap.onVertex_castCarrier_occ, castCarrier_trans_faces]
+  rw [h2, h1, PointedSystemMap.onVertex_castCarrier_occ, castCarrier_trans]
   rfl
 
 end
@@ -2519,7 +2492,7 @@ theorem infra_11_12_fh_inv_aux {K : AbstractElementaryClass.{u}} {S : SystemShap
   obtain ⟨e1, h1⟩ := ha v
   obtain ⟨e2, h2⟩ := hb v
   apply (F1.carrier v).injective
-  rw [h2, h1, PointedSystemMap.onVertex_castCarrier_occ, hab, castCarrier_trans_faces]
+  rw [h2, h1, PointedSystemMap.onVertex_castCarrier_occ, hab, castCarrier_trans]
   rfl
 
 /-- The re-pieced hull as an object of `G_L` (aec.tex 4528). -/

@@ -507,7 +507,7 @@ open FirstOrder Cardinal
 
 
 
-private theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem realizes_of_point {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     (hD : D.ProductAxioms) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (hM : K.Mem M)
     {x : M.carrier} (hx : InPointSet D M incl x) : D.realizes M incl x := by
@@ -744,7 +744,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-private theorem forces_mono {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem forces_mono {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     {F G : Set M.carrier} {x : M.carrier} (hFG : F ⊆ G)
     (h : Forces D M incl F x) : Forces D M incl G x := by

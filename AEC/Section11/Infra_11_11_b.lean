@@ -936,21 +936,6 @@ theorem fla_mk_sub {α β : Type u} (Q : β → Prop) (g : α → β) (hg : Func
   Cardinal.mk_le_of_injective (f := fun a => (⟨g a, h a⟩ : {b // Q b}))
     (fun a b hab => hg (by injection hab))
 
-theorem fla_cast_trans {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Y : GeometricSystem K n L} {r s t : Finset (Fin n)} (e1 : r = s) (e2 : s = t)
-    (w : (Y.vertex r).carrier) :
-    castCarrier e2 (castCarrier e1 w) = castCarrier (e1.trans e2) w := by
-  subst e1; subst e2; rfl
-
-theorem fla_cast_self {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Y : GeometricSystem K n L} {r : Finset (Fin n)} (e : r = r) (w : (Y.vertex r).carrier) :
-    castCarrier e w = w := rfl
-
-theorem fla_cast_inj {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Y : GeometricSystem K n L} {a b : Finset (Fin n)} (e : a = b)
-    {x y : (Y.vertex a).carrier} (h : castCarrier e x = castCarrier e y) : x = y := by
-  subst e; exact h
-
 /-- Copied from `SchemeFace.flaOcc_castCarrier` (infra_11_12_fh_occ), to keep this file
 independent of that node. -/
 theorem fla_occOf_cast {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -975,7 +960,7 @@ theorem fla_occOf_inj {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     x = y := by
   simp only [SchemeFace.flaOcc, Sigma.mk.inj_iff, heq_eq_eq, true_and,
     Equiv.apply_eq_iff_eq] at h
-  exact fla_cast_inj _ h
+  exact castCarrier_inj _ h
 
 /-- A coordinate is the transported carrier image of its face occurrence. -/
 theorem fla_occ_coord {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -1009,8 +994,8 @@ theorem fla_face_occ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨hv, hz⟩ := hag w
   have h1 : φ (Fx.vertex w) (Fx.carrier w z) =
       castCarrier hv.symm (Fy.carrier w (sf.onVertex w z)) := by
-    rw [hz, fla_cast_trans, fla_cast_self]
-  rw [fla_cast_self, h1, fla_occOf_cast]
+    rw [hz, castCarrier_trans, castCarrier_self]
+  rw [castCarrier_self, h1, fla_occOf_cast]
   rfl
 
 theorem fla_geo_occ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}

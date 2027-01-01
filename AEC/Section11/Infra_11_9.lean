@@ -835,7 +835,7 @@ theorem infra_11_9_sc_forth
       obtain ⟨e2, h2⟩ := hgfaces v
       refine ⟨e1.trans e2, fun x => ?_⟩
       show (Gd.F U').carrier v (sg.onVertex v (A.sxu.onVertex v x)) = _
-      rw [h2, h1, GeometricArrow.onVertex_castCarrier, castCarrier_trans_faces, hxu']
+      rw [h2, h1, GeometricArrow.onVertex_castCarrier, castCarrier_trans, hxu']
   refine ⟨{
     U := U'
     sxu := SystemArrow.comp A.sxu sg

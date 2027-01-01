@@ -1,5 +1,6 @@
 module
 
+public import AEC.Section8.MarkedPairScheme
 public import AEC.Section12.BoundaryMatch
 public import AEC.Section4.Prop43BAF
 public import AEC.Section10.ResultsSupport
@@ -2385,16 +2386,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- A bijective embedding as an isomorphism. -/
-private noncomputable def equivOfBij12 {L : Language} {M N : Type u} [L.Structure M]
-    [L.Structure N] (f : M ↪[L] N) (hb : Function.Bijective (f : M → N)) : M ≃[L] N where
-  toFun := f
-  invFun := (Equiv.ofBijective (f : M → N) hb).invFun
-  left_inv := (Equiv.ofBijective (f : M → N) hb).left_inv
-  right_inv := (Equiv.ofBijective (f : M → N) hb).right_inv
-  map_fun' := f.map_fun'
-  map_rel' := f.map_rel'
-
 theorem infra_12_2_succ_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (n : ℕ)
     {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) (htop : Finset.univ ∉ L) :
@@ -2417,9 +2408,9 @@ theorem infra_12_2_succ_inactive (K : AbstractElementaryClass.{u}) [CategoricalU
   have bY : ∀ t, Function.Bijective (Y.le (ha t).2.1) :=
     fun t => hbij Y PY (ha t) (hcard Y hY _ (ha t).1)
   let φX : ∀ t, (X.vertex (a t)).carrier ≃[K.τ] (X.vertex t).carrier :=
-    fun t => equivOfBij12 (X.le (ha t).2.1) (bX t)
+    fun t => MarkedPairScheme.equivOfBijective (X.le (ha t).2.1) (bX t)
   let φY : ∀ t, (Y.vertex (a t)).carrier ≃[K.τ] (Y.vertex t).carrier :=
-    fun t => equivOfBij12 (Y.le (ha t).2.1) (bY t)
+    fun t => MarkedPairScheme.equivOfBijective (Y.le (ha t).2.1) (bY t)
   have Xtr : ∀ {r s t : Finset (Fin (n + 1))} (h1 : r ⊆ s) (h2 : s ⊆ t) (h3 : r ⊆ t) z,
       X.le h2 (X.le h1 z) = X.le h3 z :=
     fun h1 h2 h3 z => (congrArg (fun e => e z) (X.le_trans h1 h2)).symm
