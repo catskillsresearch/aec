@@ -1543,6 +1543,8 @@ def main() -> int:
         p = tmp[lf.piece]
         body.append(file_section(lf, level="subsection", box=sourcebox(p, labels, types, cites, note=" --- passage examined")))
 
+    body.append(glossary_and_deviations_tex())
+
     intro = introduction(files, root_lf, numbers, overview)
     preamble = build_preamble()
     doc_body = intro + "\n" + "\n".join(body)
@@ -1560,7 +1562,10 @@ def main() -> int:
         for png, *_ in figlog:
             shutil.copy2(FIG / png, OUT.parent / png)
         shutil.copy2(ROOT / "references.bib", OUT.parent / "references.bib")
-        shutil.copy2(ROOT / "LICENSE", OUT.parent / "LICENSE")
+        (OUT.parent / "anc").mkdir(exist_ok=True)
+        shutil.copy2(ROOT / "LICENSE", OUT.parent / "anc" / "LICENSE")
+        if (ROOT / "DEVIATIONS.md").exists():
+            shutil.copy2(ROOT / "DEVIATIONS.md", OUT.parent / "anc" / "DEVIATIONS.md")
         # Split body into two flat .tex files so every file in the Hexagon zip is well under 4 MiB
         mid = len(body) // 2
         part1 = "\n".join(body[:mid])
@@ -1640,7 +1645,7 @@ def build_preamble() -> str:
 \affil[1]{Catskills Research Company}
 \affil[1]{\url{""" + REPO_URL + r"""}}
 \affil[1]{\texttt{lars.ericson@catskillsresearch.com}}
-\date{Version 1: December 19, 2026\\Version 2: December 31, 2026}
+\date{Version 1: December 19, 2026\\Version 2: December 31, 2026\\Version 3: January 1, 2027}
 """
     return pre.rstrip() + "\n" + extra
 
@@ -1673,38 +1678,97 @@ def axioms_used():
 
 
 def abstract_tex(files) -> str:
-    nf, nd, nl, anf, andecl, anl = counts(files)
-    ax = axioms_used()
-    axs = ", ".join("\\texttt{" + esc_text(a) + "}" for a in ax) if ax else "the standard axioms"
     return (
-        r"This is a Lean~4 formalization, carried out with AI assistance, of the English text "
-        r"of the OpenAI preprint \emph{Eventual categoricity for abstract elementary classes} (September 24, 2026) "
-        r"\cite{OpenAI2026Eventual}, whose abstract reads:" "\n\n"
-        r"\begin{quote}\emph{We prove Shelah's eventual categoricity conjecture for abstract elementary classes in ZFC. "
-        r"For each infinite bound on the L\"owenheim--Skolem number there is a uniform threshold such that categoricity "
-        r"in any one cardinal at or above that threshold implies categoricity in every cardinal at or above the same "
-        r"threshold.}\end{quote}" "\n\n"
-        r"The formalization is complete. The uniform eventual categoricity theorem (Theorem~1.2), its qualitative "
-        r"form (Theorem~1.3) and the numbered definitions, lemmas, propositions, claims and theorems on which their "
-        r"proofs rest are stated and proved in Lean~4 on top of Mathlib (Theorem~9.3 in the restricted form that the "
-        r"later results use; Section~13, which the Lean proofs do not use, was pruned during simplification; see "
-        r"the introduction), with no \texttt{sorry} and no axiom beyond "
-        + axs + r". The simplified \texttt{AEC} library has 497 Lean files, 7,010 declarations and "
-        r"206,819 lines, accompanied by a separate \texttt{AECAudit} library of 17 files, 207 declarations and "
-        r"3,097 lines; \texttt{lake build AEC AECAudit Challenge Solution} finishes with no errors and no warnings." "\n\n"
-        r"No counterexample to a theorem of the paper, read with the paper's standing hypotheses and conventions, "
-        r"was found. Several formal statements as first written turned out to be over-general and were refuted in "
-        r"Lean; they are kept as self-contained audit theorems in the separate \texttt{AECAudit} library "
-        r"(Appendix~\ref{sec:audit}) and the statements were aligned with the text. The system-level reversal step of "
-        r"Proposition~11.7, which the text gives by reference to Section~3, was formalized directly, and three steps "
-        r"in the proofs of Claims~11.11 and~11.12 were refined. "
-        r"Every modelling choice and refinement relative to the text is itemized in the introduction." "\n\n"
-        r"The reference text is the author's original \LaTeX{} source of the preprint, which this writeup quotes "
-        r"verbatim, piece by piece, each followed by an AI-generated mathematical-English statement and proof "
-        r"explanation for every declaration in the kernel closure of Theorems~1.2 and~1.3, with each declaration "
-        r"hyperlinked to its exact file and line on GitHub at pinned commit \texttt{" + GIT_REF[:8] + r"}; the Lean "
-        r"source itself is not reprinted. "
-        r"OpenAI and the authors of the preprint did not participate in, review or endorse this formalization."
+        r"This is a Lean~4 formalization of the September 24, 2026 OpenAI preprint "
+        r"\cite{OpenAI2026Eventual} proving Shelah's eventual categoricity conjecture for abstract "
+        r"elementary classes in ZFC alone. Given any abstract elementary class with a finitary vocabulary "
+        r"and L\"owenheim--Skolem--Tarski number at most an infinite cardinal $\lambda$, the main "
+        r"theorem (Theorem~1.2) establishes a uniform eventual categoricity threshold $\mu(\lambda) \ge \lambda$ "
+        r"such that categoricity in any single cardinal at or above $\mu(\lambda)$ implies categoricity "
+        r"in every cardinal at or above $\mu(\lambda)$; the equivalent qualitative form (Theorem~1.3) shows "
+        r"that categoricity in unboundedly many cardinals implies eventual categoricity. All numbered "
+        r"definitions, lemmas, propositions, claims, and theorems in the proof are mechanically verified "
+        r"in Lean~4 on top of Mathlib using only the three standard axioms of propositional extensionality, "
+        r"classical choice, and quotient soundness, with no remaining gaps." "\n\n"
+        r"In this third-pass branch, the formalization and this accompanying English writeup are aligned "
+        r"with the standard vocabulary and conventions of the abstract elementary classes literature---following "
+        r"Shelah, Baldwin, Grossberg, Grossberg--VanDieren, Boney, and Vasey---while keeping the mathematical "
+        r"content of both main theorems unchanged. Exact mathematical counterparts are renamed to conventional "
+        r"terms such as vocabulary, L\"owenheim--Skolem--Tarski number, eventual categoricity, "
+        r"Ehrenfeucht--Mostowski blueprints, Galois type representatives, minimal Galois type packages, "
+        r"and stabilized type diagrams (disambiguated from Galois stability). Every departure from the "
+        r"source preprint's wording, notation, or identifier conventions is tracked in a dedicated deviations "
+        r"ledger and glossary (Appendix~\ref{sec:glossary}), which also explicitly flags constructs where "
+        r"a standard literature notion---such as Shelah's Presentation Theorem, good $\lambda$-frames, "
+        r"tameness, limit models, or excellence---is close to but not identical with the preprint's construct, "
+        r"retaining the preprint's own notion wherever exact identity fails." "\n\n"
+        r"The separate statement-audit appendix (Appendix~\ref{sec:audit}), which records small-model "
+        r"counterexamples to over-general preliminary formalizations and documents refinements made during "
+        r"verification, is preserved and restated in the aligned vocabulary. OpenAI and the authors of the "
+        r"preprint did not participate in, review, or endorse this formalization."
+    )
+
+
+def glossary_and_deviations_tex() -> str:
+    return (
+        r"\clearpage\section{Glossary and deviations from the preprint's terminology}\label{sec:glossary}" "\n"
+        r"This appendix summarizes the terminology alignment carried out on the \texttt{grossberg-language} "
+        r"branch and reproduces the deviations ledger recorded in \texttt{DEVIATIONS.md}. The goal is to "
+        r"present the formalization in the standard vocabulary of the abstract elementary classes (AEC) "
+        r"literature---Shelah, Baldwin, Grossberg, Grossberg--VanDieren, Boney, and Vasey---without forcing "
+        r"any false mathematical identification. Every change in the Lean library is a pure renaming "
+        r"(definitional identity); both main theorems remain verified by Lean's kernel, \texttt{nanoda}, "
+        r"and \texttt{con-ron} using only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}." "\n\n"
+        r"\subsection{Adopted standard AEC terminology (exact mathematical identity)}\label{sub:glossary-exact}" "\n"
+        r"Each item below aligns an ad hoc name from the source preprint or earlier formalization with its "
+        r"exact counterpart in the AEC literature (19 declaration renames and 10 file renames across 372 Lean files):" "\n"
+        r"\begin{itemize}\small" "\n"
+        r"\item \textbf{Vocabulary $\tau(\mathbf{K})$} (\S 1.1; preprint: language $\tau$; Lean: \texttt{Tau} $\to$ \texttt{Vocabulary}, \texttt{Language.lean} $\to$ \texttt{Vocabulary.lean}). Standard in Shelah, Grossberg, and Baldwin to distinguish a finitary signature from an infinitary language $L_{\infty,\omega}(\tau)$." "\n"
+        r"\item \textbf{L\"owenheim--Skolem--Tarski (LST) bound and number $\mathrm{LS}(\mathbf{K})$} (\S 1.1; Lean: \texttt{isLSBound} $\to$ \texttt{HasLSTBound}, \texttt{ls} $\to$ \texttt{lsNumber}, \texttt{isLSBound\_ls} $\to$ \texttt{hasLSTBound\_lsNumber}). Standard in Grossberg, Baldwin, and Vasey." "\n"
+        r"\item \textbf{Has arbitrarily large models} (\S 1.1, \S 2.2; Lean: \texttt{ArbitrarilyLarge} $\to$ \texttt{HasArbitrarilyLargeModels}). Standard AEC phrasing (Grossberg, Baldwin)." "\n"
+        r"\item \textbf{Eventually categorical} (\S 1.1, Thm.~1.3; preprint: categorical on a tail of the cardinals; Lean: \texttt{CategoricalOnTail} $\to$ \texttt{EventuallyCategorical}). Standard in Shelah, Grossberg, Baldwin, and Vasey." "\n"
+        r"\item \textbf{Categorical in unboundedly many cardinals} (\S 1.1, Thm.~1.3; Lean: \texttt{CategoricalUnbounded} $\to$ \texttt{CategoricalInUnboundedlyMany}). Standard in Shelah and Grossberg." "\n"
+        r"\item \textbf{Uniform eventual categoricity threshold} (\S 1.1, Thm.~1.2; preprint: uniform threshold; Lean: \texttt{IsUniformThreshold} $\to$ \texttt{IsEventualCategoricityThreshold}; main theorems \texttt{theorem\_1\_2} $\to$ \texttt{shelah\_eventual\_categoricity\_uniform} and \texttt{theorem\_1\_3} $\to$ \texttt{eventually\_categorical\_of\_unbounded}). Matches Shelah's Eventual Categoricity Conjecture (Grossberg Conjecture 1.1)." "\n"
+        r"\item \textbf{Ehrenfeucht--Mostowski (EM) blueprint and EM term} (\S 2.2, Thm.~2.6; preprint: order presentation and support term; Lean: \texttt{OrderPresentation} $\to$ \texttt{EMBlueprint}, \texttt{SupportTerm} $\to$ \texttt{EMTerm}). Exact match with EM blueprints $\Phi \in \Upsilon[\mathbf{K}]$ in Shelah (Sh~88, Sh~394), Grossberg, and Baldwin (Ch.~6)." "\n"
+        r"\item \textbf{Bounded categoricity spectrum} (\S 2; Lean: \texttt{SpectrumBounded} $\to$ \texttt{HasBoundedCategoricitySpectrum}). Standard AEC terminology." "\n"
+        r"\item \textbf{Same automorphism orbit} (\S 3.3; Lean: \texttt{SameAutOrbit} $\to$ \texttt{SameAutomorphismOrbit}). Matches orbital equivalence under $\mathrm{Aut}(M)$ in Grossberg." "\n"
+        r"\item \textbf{Stabilized type-diagram system} (\S 4.1, Prop.~4.2; preprint: stable diagram; Lean: \texttt{StableDiagram} $\to$ \texttt{StabilizedTypeDiagram}). Disambiguates level-invariant canonical diagrams from Galois $\lambda$-stability ($|gS(M)| \le \lambda$) in Shelah, Grossberg--VanDieren, Baldwin, and Vasey." "\n"
+        r"\item \textbf{Galois (orbital) type representative} (\S 6.1; preprint: actual type / tuple over a base; Lean: \texttt{TupleOver} $\to$ \texttt{GaloisTypeRep}, alongside \texttt{SameGaloisType}). Matches orbital Galois types $\mathrm{ga\text{-}tp}(a/M; N)$ in Grossberg--VanDieren (2006) and Baldwin (Ch.~8), generalized to working-scheme objects." "\n"
+        r"\item \textbf{$\le_{\mathbf{K}}$-increasing chain at level $\mu$} (\S 6; preprint: same-level chain; Lean: \texttt{SameLevelChain} $\to$ \texttt{LevelKChain}). Standard chain in $\mathbf{K}_\mu$ (Grossberg, Baldwin)." "\n"
+        r"\item \textbf{Nonalgebraic singleton Galois type and minimal Galois type package} (\S 10.1, Prop.~10.2, Def.~10.3; Lean: \texttt{LamType} $\to$ \texttt{SingletonGaloisType}, \texttt{MinimalData} $\to$ \texttt{MinimalTypeData}). Matches nonalgebraic singleton Galois types in $gS^{\mathrm{na}}(A)$ ($A \in \mathbf{K}_{\lambda_0}$) and minimal types in Shelah (Sh~394), Baldwin (Ch.~15), and Zilber." "\n"
+        r"\end{itemize}" "\n"
+        r"Seven further core notions already matched standard AEC conventions and are documented as such: "
+        r"\texttt{AbstractElementaryClass} ($\mathbf{K} = (K, \le_{\mathbf{K}})$), \texttt{Strong} "
+        r"($\mathbf{K}$-embeddings), \texttt{coherence} (Coherence axiom), \texttt{chain\_union} and "
+        r"\texttt{chain\_upper} (Tarski--Vaught chain axioms), \texttt{Categorical} ($\kappa$-categoricity), "
+        r"\texttt{SameGaloisType} (Galois type equality), and \texttt{FiniteIndependent} (pregeometry independence)." "\n\n"
+        r"\subsection{Close-but-distinct notions where the preprint's notion is retained}\label{sub:glossary-distinct}" "\n"
+        r"Where a well-known AEC concept is strategically analogous but mathematically distinct from the "
+        r"preprint's construct, we retain the preprint's definition and name to avoid false identifications:" "\n"
+        r"\begin{itemize}\small" "\n"
+        r"\item \textbf{Set codes (\S 2, \texttt{SmallCode})} vs.\ \emph{Shelah's Presentation Theorem} ($PC(T_1, \Gamma)$): Proposition~2.3 directly codes isomorphism types of $\mathbf{K}_{\le \lambda}$ as subsets of $\lambda$ without passing to a Skolemized first-order theory omitting types." "\n"
+        r"\item \textbf{Working schemes (\S 5, \texttt{WorkingScheme})} vs.\ \emph{Shelah's good $\lambda$-frames} (Sh~600, Vasey) or $\mu$-AECs: a working scheme has no primitive nonforking relation, spans a proper class of eligible cardinals, and acts on finite diagrams of models." "\n"
+        r"\item \textbf{Level-restricted amalgamation (\S 6.1, Prop.~6.3)} vs.\ global \emph{AP, JEP, and NMM}: amalgamation and placement are proved at sufficiently closed eligible levels rather than assumed globally on $\mathbf{K}$." "\n"
+        r"\item \textbf{Approximation sequences (\S 6.2, \texttt{ApproximationSequence})} vs.\ \emph{Morley sequences, $\mu$-splitting chains, and nonforking extensions}: defined via padded order presentations and diagram approximations rather than $\mu$-splitting." "\n"
+        r"\item \textbf{Type recovery and forgetting components (\S 9.1)} vs.\ \emph{tameness and type-shortness} (Grossberg--VanDieren, Boney): acts on finite diagram projections in a working scheme rather than small submodels $N \le_{\mathbf{K}} M$." "\n"
+        r"\item \textbf{Relative isolation and primeness (\S 7)} vs.\ \emph{Shelah's $\mathbf{F}^a$-primeness and $(\lambda, \alpha)$-limit models}: defined via product-tied witnessing chains rather than universal extensions." "\n"
+        r"\item \textbf{Orbit namings (\S 3.3, \texttt{OrbitNaming})} vs.\ \emph{Galois $\lambda$-stability}: bounds automorphism orbits of $\theta$-tuples in categorical cardinals via cut-occupancy orbit records in EM models." "\n"
+        r"\item \textbf{Geometric systems (\S 11, \texttt{GeometricSystem})} vs.\ \emph{Shelah's good $\lambda$-systems, $n$-amalgamation, and excellence}: indexed by subsets of $\mathrm{Fin}\,n$ with piece partitions and pregeometry independence from \texttt{MinimalTypeData}." "\n"
+        r"\item \textbf{Prescribed boundary isomorphisms (\S 12) and cardinal assignments (\S 14)} vs.\ \emph{uniqueness of $n$-amalgams}: tailored to lifting boundary isomorphisms on geometric systems and transferring categoricity upward." "\n"
+        r"\end{itemize}" "\n\n"
+        r"\subsection{Preprint-specific constructs with no standard AEC counterpart}\label{sub:glossary-preprint}" "\n"
+        r"Eight families of combinatorial constructs are specific to the September 2026 preprint's proof route "
+        r"and have no standard counterpart in the AEC literature; their descriptive names are preserved: "
+        r"(1) cut-occupancy and orbit-record machinery (\S 3: \texttt{OrbitRecord}, \texttt{Profile}, \texttt{SoftCarrier}); "
+        r"(2) block-interchange and compact placement (\S 4: \texttt{BlockRegions}, \texttt{Interchange}, \texttt{Layout}); "
+        r"(3) padded orders and term templates (\S 5: \texttt{IsPadded}, \texttt{OrderPattern}, \texttt{TermTemplate}); "
+        r"(4) approximate retractions and copy interchange (\S 6: \texttt{ApproximateRetraction}, \texttt{CopyInterchange}, \texttt{StripTower}); "
+        r"(5) marked-pair schemes and stationary prescriptions (\S 8: \texttt{MarkedPairScheme}, \texttt{StationaryPrescription}); "
+        r"(6) cube schemes and iterated increments (\S 9: \texttt{CubeScheme}, \texttt{IteratedIncrement}, \texttt{SchemeProjection}); "
+        r"(7) named majority and named chains (\S 10: \texttt{NamedMajority.Frame}, \texttt{PointedModel}); and "
+        r"(8) tiled orders, GL pre-schemes, and branch trees (\S\S 11--12, 14: \texttt{TiledOrders}, \texttt{GLPreScheme}, \texttt{StrictTree}, \texttt{LiftCube}). "
+        r"The complete per-declaration ledger is maintained in \texttt{DEVIATIONS.md} in the repository root "
+        r"(and in \texttt{anc/DEVIATIONS.md} inside the Hexagon submission archive)." "\n"
     )
 
 

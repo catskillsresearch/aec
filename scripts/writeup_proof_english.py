@@ -20,7 +20,7 @@ PAPER_RES_RE = re.compile(
 
 # Common foundational type-formers that add noise if listed in every proof's dependency list
 BOILERPLATE_DEPS = {
-    'AEC.AbstractElementaryClass', 'AEC.Model', 'AEC.Model.card', 'AEC.ls',
+    'AEC.AbstractElementaryClass', 'AEC.Model', 'AEC.Model.card', 'AEC.lsNumber',
     'AEC.SystemShape', 'AEC.SystemObject', 'AEC.SystemArrow', 'AEC.SystemArrow.comp',
     'AEC.SystemArrow.mapOcc', 'AEC.Occurrence', 'AEC.WorkingScheme',
     'AEC.SingleModelData', 'AEC.SingleModelData.scheme', 'AEC.SingleModelData.eligible',

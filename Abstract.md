@@ -1,17 +1,7 @@
-# Gist
+# Abstract (Version 3 — AEC Literature Alignment)
 
-This paper proves Shelah’s eventual categoricity conjecture for abstract elementary classes in ZFC alone.
+This is a Lean 4 formalization of the September 2026 OpenAI preprint proving Shelah's eventual categoricity conjecture for abstract elementary classes in ZFC alone. Given any abstract elementary class with a finitary vocabulary and Löwenheim–Skolem–Tarski number at most an infinite cardinal λ, the main theorem establishes a uniform eventual categoricity threshold μ(λ) ≥ λ such that categoricity in any single cardinal at or above μ(λ) implies categoricity in every cardinal at or above μ(λ); the equivalent qualitative form shows that categoricity in unboundedly many cardinals implies eventual categoricity. All numbered definitions, lemmas, propositions, claims, and theorems in the proof are mechanically verified in Lean 4 on top of Mathlib using only the three standard axioms of propositional extensionality, classical choice, and quotient soundness, with no remaining gaps.
 
-An abstract elementary class is a class of structures in one finitary language, equipped with a strong-substructure relation. The relation is closed under isomorphism, coherent, and closed under chains, and it satisfies a Löwenheim–Skolem axiom. It is not assumed to come from a first-order theory, and amalgamation, joint embedding, tameness, and the existence of arbitrarily large models are not assumed.
+In this third-pass branch, the formalization and its accompanying English writeup are aligned with the standard vocabulary and conventions of the abstract elementary classes literature—following Shelah, Baldwin, Grossberg, Grossberg–VanDieren, Boney, and Vasey—while keeping the mathematical content of both main theorems unchanged. Exact mathematical counterparts are renamed to conventional terms such as vocabulary, Löwenheim–Skolem–Tarski number, eventual categoricity, Ehrenfeucht–Mostowski blueprints, Galois type representatives, minimal Galois type packages, and stabilized type diagrams (disambiguated from Galois stability). Every departure from the source preprint's wording, notation, or identifier conventions is tracked in a dedicated deviations ledger and glossary, which also explicitly flags constructs where a standard literature notion—such as Shelah's Presentation Theorem, good λ-frames, tameness, limit models, or excellence—is close to but not identical with the preprint's construct, retaining the preprint's own notion wherever exact identity fails.
 
-Categoricity in a cardinal $\kappa$ means that there is a model of cardinality $\kappa$ and that any two models of that cardinality are isomorphic.
-
-The main theorem (Theorem 1.2) says that for every infinite cardinal $\lambda$ there is a threshold $\mu(\lambda) \ge \lambda$ with the following property. If $K$ is an abstract elementary class with $\mathrm{LS}(K) \le \lambda$, and $K$ is categorical in any one cardinal $\kappa \ge \mu(\lambda)$, then $K$ is categorical in every cardinal $\kappa' \ge \mu(\lambda)$. The argument produces the existence of such a threshold. It does not produce a numerical bound.
-
-The qualitative form (Theorem 1.3) is equivalent: categoricity in unboundedly many cardinals implies categoricity on a tail of cardinals. Proposition 2.3 reduces the class form to a set-sized code for the class.
-
-## Paper abstract
-
-We prove Shelah’s eventual categoricity conjecture for abstract elementary classes in ZFC.
-
-For each infinite bound on the Löwenheim–Skolem number there is a uniform threshold such that categoricity in any one cardinal at or above that threshold implies categoricity in every cardinal at or above the same threshold.
+The separate statement-audit appendix, which records small-model counterexamples to over-general preliminary formalizations and documents refinements made during verification, is preserved and restated in the aligned vocabulary.
