@@ -1,18 +1,22 @@
-import Lean
-import Solution
-import AECAudit
+module
+
+public import Lean
+public import Solution
+public import AECAudit
+
+@[expose] public section
 
 open Lean
 
 def isNoiseName (n : Name) : Bool :=
   let s := n.toString
-  s.containsSubstr "._proof_" || s.containsSubstr ".match_" ||
-  s.containsSubstr ".rec" || s.containsSubstr ".casesOn" ||
-  s.containsSubstr ".noConfusion" || s.containsSubstr ".below" ||
-  s.containsSubstr ".brecOn" || s.containsSubstr ".binductionOn" ||
-  s.containsSubstr ".sizeOf_spec" || s.containsSubstr "._cstage" ||
-  s.containsSubstr "._closed_" || s.containsSubstr "._sunfold" ||
-  s.containsSubstr "._eq_" || s.endsWith ".mk" || s.endsWith ".inj" ||
+  ((s.splitOn "._proof_").length > 1) || ((s.splitOn ".match_").length > 1) ||
+  ((s.splitOn ".rec").length > 1) || ((s.splitOn ".casesOn").length > 1) ||
+  ((s.splitOn ".noConfusion").length > 1) || ((s.splitOn ".below").length > 1) ||
+  ((s.splitOn ".brecOn").length > 1) || ((s.splitOn ".binductionOn").length > 1) ||
+  ((s.splitOn ".sizeOf_spec").length > 1) || ((s.splitOn "._cstage").length > 1) ||
+  ((s.splitOn "._closed_").length > 1) || ((s.splitOn "._sunfold").length > 1) ||
+  ((s.splitOn "._eq_").length > 1) || s.endsWith ".mk" || s.endsWith ".inj" ||
   s.endsWith ".injEq" || s.endsWith ".ctorIdx" || s.endsWith ".toCtorIdx"
 
 def modToFile (m : Name) : String :=
@@ -91,3 +95,5 @@ def main : IO Unit := do
   let j := Json.mkObj entries.toList
   IO.FS.writeFile ".build/aec/writeup_meta.json" j.compress
   IO.println s!"Wrote .build/aec/writeup_meta.json: total={entries.size}, in_closure={nClosure}, in_audit={nAudit}"
+
+end

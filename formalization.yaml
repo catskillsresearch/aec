@@ -4,6 +4,14 @@ version: "v0.4"
 project:
   name: "Eventual categoricity for abstract elementary classes in Lean 4"
   description: >-
+    Version 2 (December 31, 2026) simplifies the library while preserving the
+    formalized results of version 1 (December 19, 2026). The AEC library has
+    497 Lean files, 206,819 lines and 7,010 declarations. The separate AECAudit
+    library, containing statement audits and counterexamples and not imported
+    by AEC, has 17 Lean files, 3,097 lines and 207 declarations.
+    The simplification separated the audit library, pruned unused code,
+    consolidated modules and unified structures and predicates.
+
     A Lean 4 / Mathlib formalization of OpenAI's preprint "Eventual categoricity
     for abstract elementary classes" (September 24, 2026). Compared results:
     Theorem 1.2 (uniform eventual categoricity) and Theorem 1.3 (the qualitative
@@ -80,7 +88,7 @@ automation:
       framework: "Grok Bot (Cursor)"
       role: >-
         Autonomous assistant directed by Lars Warren Ericson in chat. Wrote and
-        repaired Lean 4 / Mathlib proofs, ran lake builds on his PC, maintained
+        refined Lean 4 / Mathlib proofs, ran lake builds on his PC, maintained
         the holes board and notes, and prepared the Challenge / Solution /
         comparator.json packaging. Grok Bot chooses its underlying models
         automatically from Cursor's pool of frontier models.
@@ -96,7 +104,7 @@ automation:
         - "Google Gemini 4 Neon"
       framework: "Cursor IDE (Auto mode and direct model choice)"
       role: >-
-        Interactive Lean 4 proof development and repair driven directly by Lars
+        Interactive Lean 4 proof development and refinement driven directly by Lars
         Warren Ericson in the Cursor editor, mostly in Auto mode, which routes
         each request to a model from Cursor's pool of frontier models. Models
         listed are those shown in his Cursor usage dashboard plus those recorded
@@ -131,7 +139,7 @@ automation:
       framework: "Google AI Studio"
       role: >-
         Chat-based help with Lean 4 proof ideas, English proof alignment and
-        repairs, directed by Lars Warren Ericson, using Gemini models in Google AI
+        refinements, directed by Lars Warren Ericson, using Gemini models in Google AI
         Studio.
     - method: manual
       models: []

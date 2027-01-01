@@ -1052,7 +1052,7 @@ def render_graph(name: str, nodes, labels, edges, caption: str):
 LABELS = ["REPAIR OF ENGLISH PROOF", "REPAIR OF STUB DECOMPOSITION", "INTERPRETATION", "CORRECTION"]
 LABEL_TEXT = {"REPAIR OF ENGLISH PROOF": "Refinement of the proof",
               "REPAIR OF STUB DECOMPOSITION": "Refinement of the Lean decomposition (not of the text)",
-              "INTERPRETATION": "Interpretation", "CORRECTION": "Correction of a copy of the text"}
+              "INTERPRETATION": "Interpretation", "CORRECTION": "Revision of a copy of the text"}
 
 
 def ref_of(s: str, numbers) -> str | None:
@@ -1640,7 +1640,7 @@ def build_preamble() -> str:
 \affil[1]{Catskills Research Company}
 \affil[1]{\url{""" + REPO_URL + r"""}}
 \affil[1]{\texttt{lars.ericson@catskillsresearch.com}}
-\date{\today}
+\date{Version 1: December 19, 2026\\Version 2: December 31, 2026}
 """
     return pre.rstrip() + "\n" + extra
 
@@ -1730,7 +1730,7 @@ def licence_notice() -> str:
 def front_matter(files) -> str:
     return (
         "\\maketitle\n\n\\begin{center}\n  \\small\n  \\textbf{ORCID:} 0000-0001-8299-9361 \\\\\n"
-        "  \\textbf{Palomar Registration:} \\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000069&version=1}{PALOMAR-2026-12-19-000069 (version 1)}\n\\end{center}\n\n" + licence_notice() + "\n"
+        "  \\textbf{Palomar Registration:} TBD \\\\\n  Version 1 of the formalization was registered as PALOMAR-2026-12-19-000069.\n\\end{center}\n\n" + licence_notice() + "\n"
         "\\begin{abstract}\n" + abstract_tex(files) + "\n\\end{abstract}\n\n"
         "\\clearpage\n\\tableofcontents\n\\clearpage\n\\listoffigures\n\\clearpage\n"
     )
@@ -1818,10 +1818,10 @@ def introduction(files, root_lf, numbers, overview) -> str:
     out.append(
         r"The items below are every workaround or divergence recorded during the formalization. The first group "
         r"is the summary that the project maintained for readers. The second lists formal statements that were "
-        r"first written over-generally, refuted in Lean and corrected. The third is the correction of the copies "
+        r"first written over-generally, refuted in Lean and revised. The third is the revision of the copies "
         r"of the text. The fourth group gives the refinements of the English proof. The last group lists, by result, every entry of the working notes labelled "
         r"\emph{refinement of the English proof}, \emph{restructuring of the Lean decomposition}, \emph{interpretation} or "
-        r"\emph{correction}. A restructuring of the Lean decomposition changes how a Lean proof was split into lemmas, "
+        r"\emph{revision}. A restructuring of the Lean decomposition changes how a Lean proof was split into lemmas, "
         r"not the mathematics of the paper. The descriptions are condensed mechanically from the notes." "\n")
     out.append("\\paragraph{Summary of the principal divergences.}\n\\begin{itemize}\\small")
     for ref, kind, txt in GUIDE:
@@ -1835,8 +1835,8 @@ def introduction(files, root_lf, numbers, overview) -> str:
     for name, txt in audits:
         out.append("\\item " + esc_tt(name) + ": " + md_inline(txt))
     out.append("\\end{itemize}\n")
-    out.append("\\paragraph{Corrections of the copies of the text.}\n\\begin{itemize}\\small")
-    out.append(r"\item \textbf{General} (Correction). In the OCR copies of the text used early in the project, displayed "
+    out.append("\\paragraph{Revisions of the copies of the text.}\n\\begin{itemize}\\small")
+    out.append(r"\item \textbf{General} (Revision). In the OCR copies of the text used early in the project, displayed "
                r"formulas had been interleaved with the surrounding prose (for example in the limit passage of "
                r"Theorem~14.3). They were replaced by the author's text; this writeup quotes the author's source directly.")
     out.append("\\end{itemize}\n")
@@ -1851,7 +1851,9 @@ def introduction(files, root_lf, numbers, overview) -> str:
         for it in lst:
             desc_clean = re.sub(r"\bREPAIR OF STUB DECOMPOSITION\b", "RESTRUCTURING OF STUB DECOMPOSITION", it["desc"])
             desc_clean = re.sub(r"\brepair of the English proof\b", "refinement of the English proof", desc_clean, flags=re.I)
-            desc_clean = re.sub(r"\btext-extraction defect\b", "text-extraction artefact", desc_clean, flags=re.I)
+            desc_clean = desc_clean.replace("was a text-extraction defect", "resulted from interleaved text in an early copy")
+            desc_clean = desc_clean.replace("(not a , not a )", "(not a refinement of the English proof, not a restructuring of the Lean decomposition)")
+            desc_clean = desc_clean.replace("the corrected text", "the revised text")
             desc_clean = re.sub(r"\brepair\b", "refinement", desc_clean, flags=re.I)
             desc_clean = re.sub(r"\bdefect\b", "artefact", desc_clean, flags=re.I)
             out.append("\\item \\textbf{" + esc_text(it["ref"]) + "}. " + md_inline(desc_clean))

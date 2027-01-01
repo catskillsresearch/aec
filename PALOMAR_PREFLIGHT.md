@@ -26,7 +26,7 @@ restrictions in the Lean formalization:
 
 | Result | Lean status relative to the paper |
 | --- | --- |
-| Theorem 9.3 | The [retained-object theorem](AEC/Section9/infra_9_3_retained.lean) proves the same-level object, face isomorphism and mark correspondences for every order-preserving choice of axes. Bounded diagram comparison, including mixed levels, is proved for each [elementary deletion](AEC/Section9/infra_9_3_deletion_succ.lean); the object theorem does not state it for arbitrary composites. The [Section 9 proof note](AEC/Section9/text.md) distinguishes the isolating-fragment argument from the manuscript's approximation lists. |
+| Theorem 9.3 | The [retained-object theorem](AEC/Section9/infra_9_3_retained.lean) proves the same-level object, face isomorphism and mark correspondences for every order-preserving choice of axes. Bounded diagram comparison, including mixed levels, is proved for each [elementary deletion](AEC/Section9/Infra_9_3_s0.lean); the object theorem does not state it for arbitrary composites. The [Section 9 proof note](AEC/Section9/text.md) distinguishes the isolating-fragment argument from the manuscript's approximation lists. |
 | Lemma 9.5 and Theorem 9.6 | The explicit `IteratedIncrement` witness unpacks the paper's construction of `C_n`. The explicit `PreservesMarks` condition unpacks Definition 9.4, where boundary face maps are arrows in projected marked schemes. These are faithful encodings, not additional English hypotheses. |
 | Lemma 9.7 and Theorem 9.8 | The same `C_n` witness and boundary-occurrence representation make the intended objects explicit. For Theorem 9.8, `PreservesMarks` is already part of the paper's boundary-isomorphism definition; Lean spells it out because `BoundaryMap` alone records only compatible strong face maps. |
 | Proposition 10.6 | The named scheme represents exactly the strong pointed copies with one fixed full enumeration diagram (`PointedCopies.RealizesDiagram`). This restores the restriction already present in the English statement; the former unrestricted representation clause was too broad. The legacy `MinimalData.Delta` invariant, constructed as `True`, is not used as evidence of that full diagram. |
@@ -58,7 +58,7 @@ unpacks that setting rather than extending the claim to arbitrary face
 families. This is a dependency-fidelity disclosure, not an additional
 Palomar comparison target.
 
-The [Proposition 10.6 construction](AEC/Section10/infra_10_6_scheme.lean)
+The [Proposition 10.6 construction](AEC/Section10/Infra_10_6_b.lean)
 chooses a strong placement of the base enumeration and applies Proposition 5.7
 with fixed supporting positions, as in the paper. Its Section 11 zero-axis
 caller now uses the model-level product and bounded-testing arguments over
@@ -91,12 +91,12 @@ sketched only:
 
 Lean now writes out both parts at the system level. This is **new formalization
 of an underspecified step**, and it does not deviate from the paper's route.
-[`infra_11_7_common_profile`](AEC/Section11/infra_11_7_profile.lean) produces two
+[`infra_11_7_common_profile`](AEC/Section11/Infra_11_7_Part1.lean) produces two
 categorical levels `a < µ` with `θ⁺ ≤ a` and `a^θ ≤ µ`. These levels share a
 cofinally recurring profile: orbit names, the named arrow relation, and the
 partial map from tiled support records to names. They also come with the
 profile ordinals that the alignment theorem consumes.
-[`infra_11_7_reversal`](AEC/Section11/infra_11_7_reversal.lean) carries out the
+[`infra_11_7_reversal`](AEC/Section11/Infra_11_7_Part2.lean) carries out the
 two-union contradiction and proves eventual reversal at each fixed arity for
 Definition 11.1 arrows. Its sole hypotheses are those of Proposition 11.7, and it
 assumes neither profile recurrence nor reversal. `infra_11_7_reversal_on` gives
@@ -115,7 +115,7 @@ counterexample arose. Two points of route are disclosed.
   uniform systems of the level; under categoricity these coincide with
   automorphism orbits.
 
-[`infra_11_7_objects`](AEC/Section11/infra_11_7_objects.lean) is proved, as is
+[`infra_11_7_objects`](AEC/Section11/Infra_11_7_Part2.lean) is proved, as is
 `proposition_11_7`.
 
 Proposition 11.7 has two further points.
@@ -132,7 +132,7 @@ Proposition 11.7 has two further points.
   (Section 1, axiom (3)), and Lemma 11.5's union is a transfinite recursion.
   Lean proves the coded union for well-ordered index orders. It then handles an
   arbitrary chain by restricting to a well-ordered cofinal subchain
-  ([`GLPreScheme.chain_union_arrows_linear`](AEC/Section11/infra_11_7_union_linear.lean)).
+  ([`GLPreScheme.chain_union_arrows_linear`](AEC/Section11/Infra_11_7_Part1.lean)).
   The text does not state this standard step, and no hypothesis is added.
 
 ## Local checks (Dec 15, 2026, on `main`)
