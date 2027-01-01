@@ -115,7 +115,7 @@ counterexample arose. Two points of route are disclosed.
   uniform systems of the level; under categoricity these coincide with
   automorphism orbits.
 
-[`infra_11_7_objects`](AEC/Section11/Infra_11_7_Part2.lean) is proved, as is
+[`infra_11_7_package`](AEC/Section11/Infra_11_7_Part2.lean) is proved, as is
 `proposition_11_7`.
 
 Proposition 11.7 has two further points.
