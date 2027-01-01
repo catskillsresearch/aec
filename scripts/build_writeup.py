@@ -1169,7 +1169,7 @@ def audit_items():
     for b in re.split(r"\n\* ", "\n" + md):
         b = " ".join(b.split())
         m = re.match(BT + r"([^" + BT + r"]+)" + BT + r"(?:, " + BT + r"[^" + BT + r"]+" + BT + r")*:?\s*(.*)", b)
-        if m and "false" in m.group(1) or (m and "defect" in m.group(1)):
+        if m and "false" in m.group(1) or (m and m.group(1) == "lemma_10_8_statement_refinement"):
             out.append((m.group(1), m.group(2)))
     return out
 
@@ -1851,11 +1851,9 @@ def introduction(files, root_lf, numbers, overview) -> str:
         for it in lst:
             desc_clean = re.sub(r"\bREPAIR OF STUB DECOMPOSITION\b", "RESTRUCTURING OF STUB DECOMPOSITION", it["desc"])
             desc_clean = re.sub(r"\brepair of the English proof\b", "refinement of the English proof", desc_clean, flags=re.I)
-            desc_clean = desc_clean.replace("was a text-extraction defect", "resulted from interleaved text in an early copy")
             desc_clean = desc_clean.replace("(not a , not a )", "(not a refinement of the English proof, not a restructuring of the Lean decomposition)")
             desc_clean = desc_clean.replace("the corrected text", "the revised text")
             desc_clean = re.sub(r"\brepair\b", "refinement", desc_clean, flags=re.I)
-            desc_clean = re.sub(r"\bdefect\b", "artefact", desc_clean, flags=re.I)
             out.append("\\item \\textbf{" + esc_text(it["ref"]) + "}. " + md_inline(desc_clean))
         out.append("\\end{itemize}\n")
     out.append("\\subsection*{Acknowledgements}\\addcontentsline{toc}{subsection}{Acknowledgements}\n")

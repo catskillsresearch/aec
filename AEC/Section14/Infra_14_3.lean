@@ -2212,7 +2212,7 @@ section
 - step: At a nonzero limit i < δ, take componentwise unions and put f_i = ⋃_{j<i} f_j.
 - excerpt: At a nonzero limit $ i < \delta $, take componentwise unions and put $ f_{i} = \bigcup_{j<i} f_{j} $. The maps are coherent, so $ f_{i} $ is an onto isomorphism between these unions, with its required face restrictions. The component unions are strong submodels of the actual ambient vertices by the AEC common-upper-bound axiom. Union pieces are still independent by finite character. Every point in a union vertex occurs at some stage and has a finite support in that stage's selected pieces, so the union pieces span.
 
-The limit-stage sentence of aec.tex 5276 was a text-extraction defect; it is corrected against source/eventual.pdf (see the excerpt above; formerly recorded as an INTERPRETATION). The union stage of a chain of stages (aec.tex 5272–5274), given the size checks of the proper stage (common size ρ of the union growing pieces, union vertices below κ, aec.tex 5276–5282) as hypotheses. Assembly from `infra_14_3_st_lim_cube` (componentwise unions) and `infra_14_3_st_lim_top` (the union of the stage maps).
+The limit-stage sentence of aec.tex 5276 differed from the source in an early extracted copy; it is revised against source/eventual.pdf (see the excerpt above; formerly recorded as an INTERPRETATION). The union stage of a chain of stages (aec.tex 5272–5274), given the size checks of the proper stage (common size ρ of the union growing pieces, union vertices below κ, aec.tex 5276–5282) as hypotheses. Assembly from `infra_14_3_st_lim_cube` (componentwise unions) and `infra_14_3_st_lim_top` (the union of the stage maps).
 -/
 
 

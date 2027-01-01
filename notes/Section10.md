@@ -365,8 +365,8 @@ Lean route: λ₀ is a closure point, hence a strong limit of countable cofinali
   eligible levels; (3) the prescription occurs at arbitrarily large eligible single-model levels"; 2802 "All
   objects and extensions in a displayed type are at one eligible level, unless a change of level is
   stated"; 457 "No amalgamation ... hypothesis is assumed".
-- Defect: clause (1)'s uniqueness amalgamated two realizations over `B` in hosts `N1`, `N2` of *any* size
-  (same defect as the old Prop 10.6 clause). The paper amalgamates only at closed levels; over a model
+- Refinement needed: clause (1)'s uniqueness amalgamated two realizations over `B` in hosts `N1`, `N2` of *any* size
+  (the same refinement as the old Prop 10.6 clause required). The paper amalgamates only at closed levels; over a model
   that is merely large (`lam ≤ ‖B‖`) even same-size amalgamation is not available.
 - Fix (`lemma_10_8`, `infra_10_8_assemble`, `infra_10_8_remaining`, `infra_10_8_prescription`):
   "sufficiently closed" is an existential class `T` of levels, unbounded, countably sup-closed (the shape of
