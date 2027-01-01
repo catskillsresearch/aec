@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section11.ResultsSupport
-public import AEC.Section11.infra_11_5_glue_system
+public import AEC.Section11.Infra_11_5_a
 public import AEC.Section11.GLRichExtension
 
 /-!

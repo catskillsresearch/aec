@@ -1,9 +1,9 @@
 module
 
 public import AEC.Section7.GeneralVocabulary
-public import AEC.Section6.infra_610s_ta_move
+public import AEC.Section6.Infra_610s_b_a
 public import AEC.Section6.infra_613s_trans
-public import AEC.Section7.infra_79s_tied_congr
+public import AEC.Section7.Infra_79s_s0_a
 
 /-!
 # Proposition 6.12, arbitrary working scheme: vocabulary

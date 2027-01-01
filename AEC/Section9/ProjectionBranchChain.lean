@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section9.ProjectionOffLevel
-public import AEC.Section7.infra_713s_wt_prechain
+public import AEC.Section7.Infra_713s_s1
 
 /-!
 Branch chains for Proposition 9.1 (injectivity): a continuous chain at one level `μ` inside an

@@ -6,7 +6,7 @@ public import AEC.Section9.ProjectionOrbit
 public import AEC.Section9.ProjectionTiedLift
 public import AEC.Section9.BoundedWitnessUnique
 public import AEC.Section9.infra_9_1_forward
-public import AEC.Section11.infra_11_10_strong_part
+public import AEC.Section11.Infra_11_10_s0_a
 
 /-!
 Proposition 9.1, injectivity at the base level. The binary branches of the orbit-counting

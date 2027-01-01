@@ -40,18 +40,7 @@ variable {K : AbstractElementaryClass.{u}}
 noncomputable def infra_78_pick {E : Type u} (ρ : Cardinal.{u}) (Q : Set E → Prop) : Set E :=
   if h : ∃ T : Set E, #T ≤ ρ ∧ Q T then Classical.choose h else ∅
 
-theorem infra_78_pick_card {E : Type u} (ρ : Cardinal.{u}) (Q : Set E → Prop) :
-    #(infra_78_pick ρ Q) ≤ ρ := by
-  unfold infra_78_pick
-  split_ifs with h
-  · exact (Classical.choose_spec h).1
-  · simp
 
-theorem infra_78_pick_spec {E : Type u} {ρ : Cardinal.{u}} {Q : Set E → Prop}
-    (h : ∃ T : Set E, #T ≤ ρ ∧ Q T) : Q (infra_78_pick ρ Q) := by
-  unfold infra_78_pick
-  split_ifs
-  exact (Classical.choose_spec h).2
 
 section
 variable {P : SingleModelData K} {ρ κ : Cardinal.{u}} {hκ : κ ∈ P.eligible}
@@ -653,6 +642,17 @@ theorem infra_78_pair_bookkeeping_close {ρ ℓ : Cardinal.{u}} (hℓel : ℓ �
         ∃ seq : ApproximationSequence (infra_78_pairListTuple f hf d), seq.τ = ℓ ∧
           ℓ + ℵ₀ < #seq.κIndex ∧
           ∀ a b, (Sum.inl (X.val (seq.family a b)) : X.model.carrier ⊕ Y.model.carrier) ∈ T') := by
+  have infra_78_pick_card {E : Type u} (ρ : Cardinal.{u}) (Q : Set E → Prop) :
+      #(infra_78_pick ρ Q) ≤ ρ := by
+    unfold infra_78_pick
+    split_ifs with h
+    · exact (Classical.choose_spec h).1
+    · simp
+  have infra_78_pick_spec {E : Type u} {ρ : Cardinal.{u}} {Q : Set E → Prop}
+      (h : ∃ T : Set E, #T ≤ ρ ∧ Q T) : Q (infra_78_pick ρ Q) := by
+    unfold infra_78_pick
+    split_ifs
+    exact (Classical.choose_spec h).2
   have hℓ : ℵ₀ ≤ ℓ := P.aleph0_le hℓel
   have hρ : ℵ₀ ≤ ρ := hℓ.trans hℓρ.le
   have hF : ∀ s : Set (X.model.carrier ⊕ Y.model.carrier), #s ≤ ℓ →

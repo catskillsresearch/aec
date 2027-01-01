@@ -269,42 +269,7 @@ theorem infra_73_family_card
 
 /-! ## Tests separate distinct Galois types -/
 
-theorem infra_73_sgt_restrict_refl
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A}
-    (e : t1.idx ≃ t2.idx)
-    (h : SameGaloisType t1
-      (t2.restrict (SystemArrow.refl (P.scheme.asSystem hμ A)) trivial) e (Equiv.refl t2.idx)) :
-    SameGaloisType t1 t2 e (Equiv.refl t2.idx) := by
-  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
-  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, ?_, ?_⟩
-  · intro v
-    ext x
-    have hc := DFunLike.congr_fun (hcomm v) x
-    simp only [TupleOver.restrict, SystemArrow.comp, SystemArrow.refl,
-      Language.Embedding.comp_apply, Language.Embedding.refl_apply] at hc
-    exact hc
-  · intro i
-    have hv := hval i
-    simp only [TupleOver.restrict, Equiv.refl_apply] at hv
-    exact hv
 
-theorem infra_73_sgt_common
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ}
-    {q q' : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
-    (e : q.idx ≃ ι) (e' : q'.idx ≃ ι)
-    (h : SameGaloisType q q' (e.trans e'.symm) (Equiv.refl q'.idx)) :
-    SameGaloisType q q' e e' := by
-  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
-  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
-  intro k
-  have hv := hval (e'.symm k)
-  have hidx : (e.trans e'.symm).symm (e'.symm k) = e.symm k := by
-    rw [Equiv.symm_trans_apply, Equiv.symm_symm, e'.apply_symm_apply]
-  rw [hidx, Equiv.refl_symm, Equiv.refl_apply] at hv
-  exact hv
 
 set_option maxHeartbeats 800000 in
 theorem infra_73_differing_test
@@ -322,6 +287,41 @@ theorem infra_73_differing_test
       ¬ P.scheme.DiagramEq (X := q.host) (Y := q'.host)
         (alignJoint e (typeJoint (p := q) Z))
         (alignJoint e' (typeJoint (p := q') Z)) := by
+  have infra_73_sgt_restrict_refl
+      {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
+      {A : P.scheme.Object μ hμ}
+      {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A}
+      (e : t1.idx ≃ t2.idx)
+      (h : SameGaloisType t1
+        (t2.restrict (SystemArrow.refl (P.scheme.asSystem hμ A)) trivial) e (Equiv.refl t2.idx)) :
+      SameGaloisType t1 t2 e (Equiv.refl t2.idx) := by
+    rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, ?_, ?_⟩
+    · intro v
+      ext x
+      have hc := DFunLike.congr_fun (hcomm v) x
+      simp only [TupleOver.restrict, SystemArrow.comp, SystemArrow.refl,
+        Language.Embedding.comp_apply, Language.Embedding.refl_apply] at hc
+      exact hc
+    · intro i
+      have hv := hval i
+      simp only [TupleOver.restrict, Equiv.refl_apply] at hv
+      exact hv
+  have infra_73_sgt_common
+      {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
+      {A : P.scheme.Object μ hμ}
+      {q q' : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+      (e : q.idx ≃ ι) (e' : q'.idx ≃ ι)
+      (h : SameGaloisType q q' (e.trans e'.symm) (Equiv.refl q'.idx)) :
+      SameGaloisType q q' e e' := by
+    rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
+    intro k
+    have hv := hval (e'.symm k)
+    have hidx : (e.trans e'.symm).symm (e'.symm k) = e.symm k := by
+      rw [Equiv.symm_trans_apply, Equiv.symm_symm, e'.apply_symm_apply]
+    rw [hidx, Equiv.refl_symm, Equiv.refl_apply] at hv
+    exact hv
   classical
   by_contra hall
   push Not at hall

@@ -1,7 +1,6 @@
 module
 
-public import AEC.Section9.infra_9_3_succ
-public import AEC.Section9.infra_9_3_deletion_succ
+public import AEC.Section9.Infra_9_3_s0
 
 /-!
 - result: Theorem 9.3 (Finite marked systems)

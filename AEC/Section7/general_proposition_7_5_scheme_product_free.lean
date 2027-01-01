@@ -1,8 +1,6 @@
 module
 
-public import AEC.Section7.infra_75s_pf_tests
-public import AEC.Section7.infra_75s_pf_product
-public import AEC.Section7.infra_75s_pf_project
+public import AEC.Section7.Infra_75s_b
 
 /-!
 - result: Proposition 7.5 (3), arbitrary working scheme

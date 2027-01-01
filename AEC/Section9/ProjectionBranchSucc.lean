@@ -1,11 +1,10 @@
 module
 
 public import AEC.Section9.ProjectionBranchChain
-public import AEC.Section6.infra_610s_exist
-public import AEC.Section6.infra_67s_realize_larger
-public import AEC.Section7.infra_79s_id_testing
-public import AEC.Section7.infra_79s_tied_type
-public import AEC.Section7.infra_79s_tied_congr
+public import AEC.Section6.Infra_610s_b_b
+public import AEC.Section6.Infra_67s
+public import AEC.Section7.Infra_79s_s0_b
+public import AEC.Section7.Infra_79s_s0_a
 
 /-!
 The successor hypothesis of the branch recursion for Proposition 9.1: on a refined class, the

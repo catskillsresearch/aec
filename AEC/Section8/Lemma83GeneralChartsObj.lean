@@ -1,10 +1,8 @@
 module
 
-public import AEC.Section8.infra_83_XY_transport_general
-public import AEC.Section8.infra_83_charts_size_general
-public import AEC.Section8.infra_83_colMap_functor
-public import AEC.Section8.infra_83_vertex_ls_general
-public import AEC.Section7.infra_72_testing_tail
+public import AEC.Section8.Infra_83_s1
+public import AEC.Section8.Infra_83_s0
+public import AEC.Section7.Infra_72
 
 /-!
 # Lemma 8.3, any scheme: the objects of the evaluation (definitions)

@@ -1,7 +1,6 @@
 module
 
-public import AEC.Section8.infra_83_chart_order_general
-public import AEC.Section8.infra_83_colMap_functor
+public import AEC.Section8.Infra_83_s0
 public import AEC.Section8.OrderColimit83
 public import AEC.Section8.HullColorsFormula83
 

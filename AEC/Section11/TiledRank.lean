@@ -2,7 +2,7 @@ module
 
 public import AEC.Section11.TiledMoveGeom
 import AEC.Section8.LabLang83
-import AEC.Section10.infra_10_5_rel_closed
+import AEC.Section10.Infra_10_5_b
 
 @[expose] public section
 

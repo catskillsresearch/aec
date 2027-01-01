@@ -67,12 +67,6 @@ theorem GeometricArrow.onVertex_castCarrier {K : AbstractElementaryClass.{u}} {n
     g.onVertex t (castCarrier e w) = castCarrier e (g.onVertex s w) := by
   subst e; rfl
 
-theorem castCarrier_trans {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {Y : GeometricSystem K n L} {r s t : Finset (Fin n)} (e1 : r = s) (e2 : s = t)
-    (w : (Y.vertex r).carrier) :
-    castCarrier e2 (castCarrier e1 w) = castCarrier (e1.trans e2) w := by
-  subst e1; subst e2; rfl
-
 /-- A piece is bounded by the total complementary size. -/
 theorem mk_le_complementTotal {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))} {Y : GeometricSystem K n L}
     (extra : ∀ s, s ∈ L → Set (Y.vertex s).carrier) (s : Finset (Fin n)) (hs : s ∈ L) :

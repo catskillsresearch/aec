@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section8.ResultsSupport
-public import AEC.Section6.infra_67s_strip_embed
+public import AEC.Section6.Infra_67s
 
 /-!
 Shared statements of the Lemma 8.4 proof steps (aec.tex 3407–3417).

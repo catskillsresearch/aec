@@ -3,7 +3,7 @@ module
 public import AEC.Section9.Projection
 public import AEC.Section6.general_lemma_6_1_scheme
 public import AEC.Section6.ProductTiedScheme
-public import AEC.Section7.infra_72_differing_test
+public import AEC.Section7.Infra_72
 
 @[expose] public section
 

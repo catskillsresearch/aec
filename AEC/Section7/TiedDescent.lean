@@ -32,31 +32,31 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-! ## Tails for a larger arity -/
 
-theorem infra_76_pad_recursion_mono_sigma {σ σ' b a : Cardinal.{u}} (hσ : σ ≤ σ')
-    (i : Ordinal.{u}) :
-    infra_69_pad_recursion σ b a i ≤ infra_69_pad_recursion σ' b a i := by
-  refine WellFounded.induction
-    (C := fun i => infra_69_pad_recursion σ b a i ≤ infra_69_pad_recursion σ' b a i)
-    wellFounded_lt i ?_
-  intro i ih
-  by_cases h0 : i = 0
-  · rw [h0, infra_69_pad_recursion_zero, infra_69_pad_recursion_zero]
-  · by_cases hsuc : ∃ j, i = Order.succ j
-    · obtain ⟨j, hj⟩ := hsuc
-      have hlt : j < i := by rw [hj]; exact Order.lt_succ j
-      rw [hj, infra_69_pad_recursion_succ, infra_69_pad_recursion_succ]
-      exact add_le_add (add_le_add
-        (power_le_power_left two_ne_zero (ih j hlt)) hσ) le_rfl
-    · rw [infra_69_pad_recursion_limit h0 (fun j hj => hsuc ⟨j, hj⟩),
-        infra_69_pad_recursion_limit h0 (fun j hj => hsuc ⟨j, hj⟩)]
-      haveI : Nonempty (Set.Iio i) := ⟨⟨0,
-        lt_of_le_of_ne (bot_le : (0 : Ordinal.{u}) ≤ i) (Ne.symm h0)⟩⟩
-      exact ciSup_le fun t => (ih t.1 t.2).trans
-        (le_ciSup (f := fun t : Set.Iio i => infra_69_pad_recursion σ' b a t.1)
-          bddAbove_of_small t)
 
 theorem infra_76_rec_mono {P : SingleModelData K} {σ σ' μ : Cardinal.{u}} (hσ : σ ≤ σ')
     (h : μ ∈ recursionClosedLevels P σ') : μ ∈ recursionClosedLevels P σ := by
+  have infra_76_pad_recursion_mono_sigma {σ σ' b a : Cardinal.{u}} (hσ : σ ≤ σ')
+      (i : Ordinal.{u}) :
+      infra_69_pad_recursion σ b a i ≤ infra_69_pad_recursion σ' b a i := by
+    refine WellFounded.induction
+      (C := fun i => infra_69_pad_recursion σ b a i ≤ infra_69_pad_recursion σ' b a i)
+      wellFounded_lt i ?_
+    intro i ih
+    by_cases h0 : i = 0
+    · rw [h0, infra_69_pad_recursion_zero, infra_69_pad_recursion_zero]
+    · by_cases hsuc : ∃ j, i = Order.succ j
+      · obtain ⟨j, hj⟩ := hsuc
+        have hlt : j < i := by rw [hj]; exact Order.lt_succ j
+        rw [hj, infra_69_pad_recursion_succ, infra_69_pad_recursion_succ]
+        exact add_le_add (add_le_add
+          (power_le_power_left two_ne_zero (ih j hlt)) hσ) le_rfl
+      · rw [infra_69_pad_recursion_limit h0 (fun j hj => hsuc ⟨j, hj⟩),
+          infra_69_pad_recursion_limit h0 (fun j hj => hsuc ⟨j, hj⟩)]
+        haveI : Nonempty (Set.Iio i) := ⟨⟨0,
+          lt_of_le_of_ne (bot_le : (0 : Ordinal.{u}) ≤ i) (Ne.symm h0)⟩⟩
+        exact ciSup_le fun t => (ih t.1 t.2).trans
+          (le_ciSup (f := fun t : Set.Iio i => infra_69_pad_recursion σ' b a t.1)
+            bddAbove_of_small t)
   refine ⟨h.1, fun β₀ hβ₀ => ?_⟩
   have h' := h.2 β₀ hβ₀
   unfold infra_69_pad_recursion_closed at h' ⊢

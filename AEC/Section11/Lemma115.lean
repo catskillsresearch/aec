@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section11.PointedSystem
-public import AEC.Section10.infra_10_5_pres
+public import AEC.Section10.Infra_10_5_a
 
 /-!
 # Lemma 11.5: the two layers of a system on one more axis

@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section9.IncrementTransfer
-public import AEC.Section8.infra_86_pair_system
+public import AEC.Section8.Infra_86
 
 @[expose] public section
 

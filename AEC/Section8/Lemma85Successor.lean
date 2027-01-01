@@ -3,8 +3,8 @@ module
 public import AEC.Section8.Lemma85Placement
 public import AEC.Section8.Lemma85Countable
 public import AEC.Section7.infra_73s_uniform_fragment
-public import AEC.Section7.infra_79s_galois_trans
-public import AEC.Section8.infra_84_core
+public import AEC.Section7.Infra_79s_s0_a
+public import AEC.Section8.Infra_84_Part2
 
 /-! # Successor placement inside a stage of a marked chain -/
 

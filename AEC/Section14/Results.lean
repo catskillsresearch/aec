@@ -1,11 +1,10 @@
 module
 
 public import AEC.Section14.ResultsSupport
-public import AEC.Section14.infra_14_2_partitions
-public import AEC.Section14.infra_14_2_subcubes
-public import AEC.Section14.infra_14_3_remaining
-public import AEC.Section14.infra_14_4_remaining
-public import AEC.Section14.infra_14_5_remaining
+public import AEC.Section14.Infra_14_2
+public import AEC.Section14.Infra_14_3
+public import AEC.Section14.Infra_14_4
+public import AEC.Section14.Infra_14_5
 
 /-!
 # Parent module (assemble + paper goals)

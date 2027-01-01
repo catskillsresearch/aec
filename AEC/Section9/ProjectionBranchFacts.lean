@@ -1,10 +1,10 @@
 module
 
 public import AEC.Section9.ProjectionBranchChain
-public import AEC.Section7.infra_79s_galois_trans
-public import AEC.Section7.infra_79s_tied_type
-public import AEC.Section7.infra_713s_lift_proj_mixed
-public import AEC.Section7.infra_713s_witness_unique
+public import AEC.Section7.Infra_79s_s0_a
+public import AEC.Section7.Infra_79s_s0_b
+public import AEC.Section7.Infra_713s_s0_Part1
+public import AEC.Section7.Infra_713s_s0_Part2
 
 /-!
 Facts about the branch chains of Proposition 9.1: each mark realizes its prescribed type over the

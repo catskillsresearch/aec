@@ -1,14 +1,12 @@
 module
 
-public import AEC.Section9.infra_9_1_remaining
+public import AEC.Section9.Infra_9_1_s1
 import AEC.Section9.infra_9_2_above
 import AEC.Section7.general_proposition_7_3
-import AEC.Section7.infra_72_tied_of_isolated_scheme
-import AEC.Section7.infra_713s_cf_project_mixed
-import AEC.Section7.infra_713s_wp_transfer
-import AEC.Section7.infra_79s_lift_free
-import AEC.Section7.infra_79s_tied_trans
-import AEC.Section7.infra_79s_tied_type
+import AEC.Section7.Infra_72
+import AEC.Section7.Infra_713s_s0_Part1
+import AEC.Section7.Infra_79s_s1
+import AEC.Section7.Infra_79s_s0_b
 
 @[expose] public section
 

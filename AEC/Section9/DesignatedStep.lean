@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section9.DesignatedC
-public import AEC.Section7.infra_72_testing_tail
+public import AEC.Section7.Infra_72
 public import AEC.Section7.GeneralCompactPlacement
 public import AEC.Section7.GeneralDesignatedTesting
 

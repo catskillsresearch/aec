@@ -203,15 +203,15 @@ theorem infra_78_stage_trichotomy (k : (Order.succ ρ).ord.ToType) :
   · exact Or.inr (Or.inl hs)
   exact Or.inr (Or.inr ⟨hmin, fun b hb => hs ⟨b, hb⟩⟩)
 
-theorem infra_78_Iio_card_le (k : (Order.succ ρ).ord.ToType) : #(Set.Iio k) ≤ ρ := by
-  have h := Cardinal.mk_Iio_lt k (by rw [mk_ord_toType, Ordinal.type_toType])
-  rw [mk_ord_toType] at h
-  exact Order.lt_succ_iff.1 h
 
 include hρκ in
 /-- **Size**: every bookkeeping set has size `≤ ρ` if the seed set does. -/
 theorem infra_78_rc_card (hρ : ℵ₀ ≤ ρ) (h0 : #s0.e.R ≤ ρ) (k : (Order.succ ρ).ord.ToType) :
     #(infra_78_rcObj Xb hℓel cand s0 e0 k).e.R ≤ ρ := by
+  have infra_78_Iio_card_le (k : (Order.succ ρ).ord.ToType) : #(Set.Iio k) ≤ ρ := by
+    have h := Cardinal.mk_Iio_lt k (by rw [mk_ord_toType, Ordinal.type_toType])
+    rw [mk_ord_toType] at h
+    exact Order.lt_succ_iff.1 h
   induction k using WellFoundedLT.induction with
   | _ k IH =>
   rcases infra_78_stage_trichotomy k with hmin | ⟨β, hβ⟩ | hk

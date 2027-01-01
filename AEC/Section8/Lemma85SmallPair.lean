@@ -1,8 +1,8 @@
 module
 
 public import AEC.Section8.Lemma85Countable
-public import AEC.Section7.infra_79s_descent
-public import AEC.Section7.infra_79s_rp_family
+public import AEC.Section7.Infra_79s_s1
+public import AEC.Section7.Infra_79s_s0_b
 
 /-! # Small marked pairs containing prescribed entries for Lemma 8.5 -/
 

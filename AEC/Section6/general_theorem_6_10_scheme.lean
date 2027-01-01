@@ -1,7 +1,6 @@
 module
 
-public import AEC.Section6.infra_610s_exist
-public import AEC.Section6.infra_610s_unique
+public import AEC.Section6.Infra_610s_b_b
 
 /-!
 - result: Theorem 6.10 (stationary free extension), arbitrary working scheme, mixed levels

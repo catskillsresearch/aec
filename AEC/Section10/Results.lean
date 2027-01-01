@@ -2,31 +2,20 @@ module
 
 public import AEC.Section10.ResultsSupport
 public import AEC.Section10.infra_10_10_remaining
-public import AEC.Section10.infra_10_10_rank
-public import AEC.Section10.infra_10_1_remaining
-public import AEC.Section10.infra_10_2_base
-public import AEC.Section10.infra_10_2_type
-public import AEC.Section10.infra_10_2_product
-public import AEC.Section10.infra_10_2_delta
-public import AEC.Section10.infra_10_4_omit_to_indep
-public import AEC.Section10.infra_10_5_omit_union
-public import AEC.Section10.infra_10_5_pregeom
-public import AEC.Section10.infra_10_5_forces
-public import AEC.Section10.infra_10_5_card
-public import AEC.Section10.infra_10_5_pres
-public import AEC.Section10.infra_10_5_rel_closed
-public import AEC.Section10.infra_10_6_scheme
-public import AEC.Section10.infra_10_7_st_defs
-public import AEC.Section10.infra_10_7_st_testing_level
-public import AEC.Section10.infra_10_7_st_uniq_support
-public import AEC.Section10.infra_10_6_pB_seed
-public import AEC.Section10.infra_10_7_image
+public import AEC.Section10.Infra_10_10_s0
+public import AEC.Section10.Infra_10_1
+public import AEC.Section10.Infra_10_2_a
+public import AEC.Section10.Infra_10_2_b
+public import AEC.Section10.Infra_10_4
+public import AEC.Section10.Infra_10_5_a
+public import AEC.Section10.Infra_10_5_b
+public import AEC.Section10.Infra_10_6_b
+public import AEC.Section10.Infra_10_7_s0
 public import AEC.Section2.FiniteHull
 public import AEC.Section4.StableDiagramConstruction
-public import AEC.Section10.infra_10_7_known_product
-public import AEC.Section10.infra_10_7_same_type
-public import AEC.Section10.infra_10_8_prescription
-public import AEC.Section10.infra_10_9_remaining
+public import AEC.Section10.Infra_10_7_s1
+public import AEC.Section10.Infra_10_8_b
+public import AEC.Section10.Infra_10_9_b
 
 /-!
 # Parent module (assemble + paper goals)

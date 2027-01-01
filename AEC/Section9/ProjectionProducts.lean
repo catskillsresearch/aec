@@ -2,11 +2,10 @@ module
 
 public import AEC.Section9.ProjectionTiedLift
 public import AEC.Section9.infra_9_1_forward
-public import AEC.Section6.infra_610s_exist
-public import AEC.Section6.infra_610s_unique
-public import AEC.Section6.infra_612s_indep
-public import AEC.Section7.infra_79s_lift_base
-public import AEC.Section7.infra_79s_tied_type
+public import AEC.Section6.Infra_610s_b_b
+public import AEC.Section6.Infra_612s_a
+public import AEC.Section7.Infra_79s_s0_a
+public import AEC.Section7.Infra_79s_s0_b
 
 @[expose] public section
 

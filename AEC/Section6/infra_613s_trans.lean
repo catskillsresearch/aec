@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section7.GeneralPackage
-public import AEC.Section6.infra_610s_ta_move
+public import AEC.Section6.Infra_610s_b_a
 public import AEC.Section7.TiedLocalCharacter
 
 /-!

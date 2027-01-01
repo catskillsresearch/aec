@@ -1,30 +1,18 @@
 module
 
 public import AEC.Section11.ResultsSupport
-public import AEC.Section11.infra_11_10_remaining
-public import AEC.Section11.infra_11_11_remaining
-public import AEC.Section11.infra_11_12_remaining
-public import AEC.Section11.infra_11_13_remaining
+public import AEC.Section11.Infra_11_10_s1
+public import AEC.Section11.Infra_11_11_b
+public import AEC.Section11.Infra_11_12
+public import AEC.Section11.Infra_11_13
 public import AEC.Section11.Claim1113
 public import AEC.Section11.Proposition116
-public import AEC.Section11.infra_11_7_remaining
-public import AEC.Section11.infra_11_9_remaining
-public import AEC.Section11.infra_11_5_comp
-public import AEC.Section11.infra_11_5_coherence
-public import AEC.Section11.infra_11_5_union
-public import AEC.Section11.infra_11_5_restrict_admissible
-public import AEC.Section11.infra_11_5_restrict_systems
-public import AEC.Section11.infra_11_5_split
-public import AEC.Section11.infra_11_5_glue_system
-public import AEC.Section11.infra_11_5_glue_pointed
-public import AEC.Section11.infra_11_5_maps
-public import AEC.Section11.infra_11_4_assemble
-public import AEC.Section11.infra_11_4_criterion_fwd
-public import AEC.Section11.infra_11_4_extend_of_preserves
-public import AEC.Section11.infra_11_4_lower_span
-public import AEC.Section11.infra_11_4_replace_one
-public import AEC.Section11.infra_11_4_piece_relbasis
-public import AEC.Section11.infra_11_4_extend_relbasis
+public import AEC.Section11.Infra_11_7_Part2
+public import AEC.Section11.Infra_11_9
+public import AEC.Section11.Infra_11_5_b
+public import AEC.Section11.Infra_11_5_a
+public import AEC.Section11.Infra_11_4_b
+public import AEC.Section11.Infra_11_4_a
 
 /-!
 # Parent module (assemble + paper goals)

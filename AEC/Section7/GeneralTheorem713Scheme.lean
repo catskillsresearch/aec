@@ -1,9 +1,7 @@
 module
 
 public import AEC.Section7.GeneralTheorem79Scheme
-public import AEC.Section7.infra_713s_unique
-public import AEC.Section7.infra_713s_lift
-public import AEC.Section7.infra_713s_continuity
+public import AEC.Section7.Infra_713s_s1
 
 /-!
 # Theorem 7.13 for an arbitrary working scheme

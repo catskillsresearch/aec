@@ -1,8 +1,8 @@
 module
 
 public import AEC.Section11.Lemma115
-public import AEC.Section11.infra_11_4_criterion_fwd
-public import AEC.Section11.infra_11_4_extend_of_preserves
+public import AEC.Section11.Infra_11_4_a
+public import AEC.Section11.Infra_11_4_b
 public import AEC.Section2.ChainLift
 
 /-!

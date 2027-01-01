@@ -1,8 +1,8 @@
 module
 
-public import AEC.Section7.infra_78s_pair
-public import AEC.Section7.infra_78s_rename_iso
-public import AEC.Section7.infra_79s_mixed_76
+public import AEC.Section7.Infra_78s_b
+public import AEC.Section7.Infra_78s_a
+public import AEC.Section7.Infra_79s_s1
 
 /-!
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme

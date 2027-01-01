@@ -3,9 +3,8 @@ module
 public import AEC.Section9.ResultsSupport
 public import AEC.Section9.PairedInduction
 public import AEC.Section9.BoundaryMarks
-public import AEC.Section7.infra_79s_id_testing
-public import AEC.Section7.infra_79s_tied_congr
-public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section7.Infra_79s_s0_b
+public import AEC.Section7.Infra_79s_s0_a
 public import AEC.Section6.General615
 public import AEC.Section2.FiniteHull
 

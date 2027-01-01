@@ -344,36 +344,7 @@ noncomputable def infra_78_closureStage {E : Type u} {W : Type u} [LinearOrder W
   (wellFounded_lt (α := W)).fix (fun i rec => R₀ ∪ ⋃ j : Set.Iio i, (rec j.1 j.2 ∪
     ⋃ s : {s : Set E // s ⊆ rec j.1 j.2 ∧ #s ≤ ℓ}, F s.1))
 
-theorem infra_78_closureStage_eq {E W : Type u} [LinearOrder W] [WellFoundedLT W]
-    (R₀ : Set E) (ℓ : Cardinal.{u}) (F : Set E → Set E) (i : W) :
-    infra_78_closureStage R₀ ℓ F i = R₀ ∪ ⋃ j : Set.Iio i, (infra_78_closureStage R₀ ℓ F j.1 ∪
-      ⋃ s : {s : Set E // s ⊆ infra_78_closureStage R₀ ℓ F j.1 ∧ #s ≤ ℓ}, F s.1) := by
-  unfold infra_78_closureStage
-  rw [WellFounded.fix_eq]
 
-theorem infra_78_small_subsets_card {E : Type u} (A : Set E) {ℓ ρ : Cardinal.{u}}
-    (hρ : ℵ₀ ≤ ρ) (hpow : ρ ^ ℓ = ρ) (hA : #A ≤ ρ) :
-    #{s : Set E // s ⊆ A ∧ #s ≤ ℓ} ≤ ρ := by
-  classical
-  have hinj : Function.Injective (fun s : {s : Set E // s ⊆ A ∧ #s ≤ ℓ} =>
-      (⟨Subtype.val ⁻¹' s.1, (Cardinal.mk_preimage_of_injective _ _ Subtype.val_injective).trans
-        s.2.2⟩ : {t : Set A // #t ≤ ℓ})) := by
-    intro t1 t2 hE
-    obtain ⟨s1, h1, k1⟩ := t1
-    obtain ⟨s2, h2, k2⟩ := t2
-    have heq' : (Subtype.val ⁻¹' s1 : Set A) = Subtype.val ⁻¹' s2 := congrArg Subtype.val hE
-    apply Subtype.ext
-    ext x
-    constructor
-    · intro hx
-      have : (⟨x, h1 hx⟩ : A) ∈ (Subtype.val ⁻¹' s2 : Set A) := heq' ▸ hx
-      exact this
-    · intro hx
-      have : (⟨x, h2 hx⟩ : A) ∈ (Subtype.val ⁻¹' s1 : Set A) := heq'.symm ▸ hx
-      exact this
-  refine (Cardinal.mk_le_of_injective hinj).trans ((Cardinal.mk_bounded_set_le A ℓ).trans ?_)
-  calc max #A ℵ₀ ^ ℓ ≤ ρ ^ ℓ := Cardinal.power_le_power_right (max_le hA hρ)
-    _ = ρ := hpow
 
 /-- **Cardinal closure for `λ⁺` steps (proved).** If `ℵ₀ ≤ λ < ρ = ρ^λ` and every set of size
 at most `λ` requests at most `ρ` points, then every `R₀` of size at most `ρ` lies in a set `R` of
@@ -383,6 +354,35 @@ theorem infra_78_cardinal_closure {E : Type u} (R₀ : Set E) {ℓ ρ : Cardinal
     (hℓ : ℵ₀ ≤ ℓ) (hℓρ : ℓ < ρ) (hpow : ρ ^ ℓ = ρ) (F : Set E → Set E)
     (hF : ∀ s : Set E, #s ≤ ℓ → #(F s) ≤ ρ) (hR₀ : #R₀ ≤ ρ) :
     ∃ R : Set E, R₀ ⊆ R ∧ #R ≤ ρ ∧ ∀ s ⊆ R, #s ≤ ℓ → F s ⊆ R := by
+  have infra_78_closureStage_eq {E W : Type u} [LinearOrder W] [WellFoundedLT W]
+      (R₀ : Set E) (ℓ : Cardinal.{u}) (F : Set E → Set E) (i : W) :
+      infra_78_closureStage R₀ ℓ F i = R₀ ∪ ⋃ j : Set.Iio i, (infra_78_closureStage R₀ ℓ F j.1 ∪
+        ⋃ s : {s : Set E // s ⊆ infra_78_closureStage R₀ ℓ F j.1 ∧ #s ≤ ℓ}, F s.1) := by
+    unfold infra_78_closureStage
+    rw [WellFounded.fix_eq]
+  have infra_78_small_subsets_card {E : Type u} (A : Set E) {ℓ ρ : Cardinal.{u}}
+      (hρ : ℵ₀ ≤ ρ) (hpow : ρ ^ ℓ = ρ) (hA : #A ≤ ρ) :
+      #{s : Set E // s ⊆ A ∧ #s ≤ ℓ} ≤ ρ := by
+    classical
+    have hinj : Function.Injective (fun s : {s : Set E // s ⊆ A ∧ #s ≤ ℓ} =>
+        (⟨Subtype.val ⁻¹' s.1, (Cardinal.mk_preimage_of_injective _ _ Subtype.val_injective).trans
+          s.2.2⟩ : {t : Set A // #t ≤ ℓ})) := by
+      intro t1 t2 hE
+      obtain ⟨s1, h1, k1⟩ := t1
+      obtain ⟨s2, h2, k2⟩ := t2
+      have heq' : (Subtype.val ⁻¹' s1 : Set A) = Subtype.val ⁻¹' s2 := congrArg Subtype.val hE
+      apply Subtype.ext
+      ext x
+      constructor
+      · intro hx
+        have : (⟨x, h1 hx⟩ : A) ∈ (Subtype.val ⁻¹' s2 : Set A) := heq' ▸ hx
+        exact this
+      · intro hx
+        have : (⟨x, h2 hx⟩ : A) ∈ (Subtype.val ⁻¹' s1 : Set A) := heq'.symm ▸ hx
+        exact this
+    refine (Cardinal.mk_le_of_injective hinj).trans ((Cardinal.mk_bounded_set_le A ℓ).trans ?_)
+    calc max #A ℵ₀ ^ ℓ ≤ ρ ^ ℓ := Cardinal.power_le_power_right (max_le hA hρ)
+      _ = ρ := hpow
   classical
   let W : Type u := (Order.succ ℓ).ord.ToType
   have hρ : ℵ₀ ≤ ρ := hℓ.trans hℓρ.le

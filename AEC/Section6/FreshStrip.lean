@@ -68,20 +68,7 @@ noncomputable def infra_615_tower (P : SingleModelData K) (κ : Cardinal.{u}) : 
         ((2 : Cardinal.{u}) ^ prev ⊔ closureBound P.D.t P.g prev)
         (infra_69_pad_recursion prev (max (ls K) ℵ₀) prev (Order.succ prev).ord))
 
-theorem infra_615_tower_strictMono (P : SingleModelData K) (κ : Cardinal.{u}) :
-    StrictMono (infra_615_tower P κ) := by
-  refine strictMono_nat_of_lt_succ fun n => ?_
-  have hlt : infra_615_tower P κ n <
-      max ((2 : Cardinal.{u}) ^ infra_615_tower P κ n ⊔
-          closureBound P.D.t P.g (infra_615_tower P κ n))
-        (infra_69_pad_recursion (infra_615_tower P κ n) (max (ls K) ℵ₀)
-          (infra_615_tower P κ n) (Order.succ (infra_615_tower P κ n)).ord) :=
-    (cantor _).trans_le (le_sup_left.trans (le_max_left _ _))
-  exact hlt.trans (Order.lt_succ _)
 
-theorem infra_615_tower_le_iSup (P : SingleModelData K) (κ : Cardinal.{u}) (n : ℕ) :
-    infra_615_tower P κ n ≤ ⨆ n, infra_615_tower P κ n :=
-  le_ciSup (f := infra_615_tower P κ) bddAbove_of_small n
 
 /-- Eligible levels at which every smaller infinite length is profile-recursion closed.
 Approximation sequences for the exhaustion are taken at those lengths. -/
@@ -92,6 +79,19 @@ def infra_615_closed (P : SingleModelData K) : Set Cardinal.{u} :=
 theorem infra_615_tail (P : SingleModelData K) :
     infra_615_closed P ⊆ P.eligible ∧
       ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ infra_615_closed P := by
+  have infra_615_tower_strictMono (P : SingleModelData K) (κ : Cardinal.{u}) :
+      StrictMono (infra_615_tower P κ) := by
+    refine strictMono_nat_of_lt_succ fun n => ?_
+    have hlt : infra_615_tower P κ n <
+        max ((2 : Cardinal.{u}) ^ infra_615_tower P κ n ⊔
+            closureBound P.D.t P.g (infra_615_tower P κ n))
+          (infra_69_pad_recursion (infra_615_tower P κ n) (max (ls K) ℵ₀)
+            (infra_615_tower P κ n) (Order.succ (infra_615_tower P κ n)).ord) :=
+      (cantor _).trans_le (le_sup_left.trans (le_max_left _ _))
+    exact hlt.trans (Order.lt_succ _)
+  have infra_615_tower_le_iSup (P : SingleModelData K) (κ : Cardinal.{u}) (n : ℕ) :
+      infra_615_tower P κ n ≤ ⨆ n, infra_615_tower P κ n :=
+    le_ciSup (f := infra_615_tower P κ) bddAbove_of_small n
   refine ⟨fun μ hμ => hμ.1, fun κ => ?_⟩
   let b : Cardinal.{u} := max (ls K) ℵ₀
   let t := P.D.t
@@ -1355,33 +1355,7 @@ theorem stripBase_step {J : Type u} [LinearOrder J] (μ : Cardinal.{u}) (n : ℕ
   ext x
   exact stripBaseFun_left μ n x
 
-theorem infra_615_push_step (P : SingleModelData K) {J : Type u} [LinearOrder J] [Nonempty J]
-    (μ : Cardinal.{u}) (n : ℕ) (x : (P.E.obj (StripBase (J := J) μ (n + 1))).carrier) :
-    P.E.map (stripBaseEmb μ (n + 2))
-        (P.E.map (sumLexEmbedLeftIncl (StripBase (J := J) μ (n + 1)) (lvlOrder μ)) x) =
-      P.E.map (stripBaseEmb μ (n + 1)) x := by
-  let left := sumLexEmbedLeftIncl (StripBase (J := J) μ (n + 1)) (lvlOrder μ)
-  have happ := congrArg (fun (e : Language.Embedding K.τ
-      (P.E.obj (StripBase (J := J) μ (n + 1))).carrier
-      (P.E.obj (FreshOrder J μ)).carrier) => e x)
-    (P.E.map_comp left (stripBaseEmb μ (n + 2)))
-  have hcomp : ((P.E.map (stripBaseEmb μ (n + 2))).comp (P.E.map left)) x =
-      P.E.map (stripBaseEmb μ (n + 2)) (P.E.map left x) := rfl
-  exact hcomp.symm.trans (happ.symm.trans
-    (congrArg (fun e => P.E.map e x) (stripBase_step μ (n + 1))))
 
-theorem infra_615_push_base (P : SingleModelData K) {J : Type u} [LinearOrder J] [Nonempty J]
-    (μ : Cardinal.{u}) (n : ℕ) (a : (P.E.obj J).carrier) :
-    P.E.map (stripBaseEmb μ (n + 1)) (P.E.map (baseIncl (J := J) μ n) a) =
-      P.E.map (sumLexEmbedLeftIncl J (ℕ ×ₗ lvlOrder μ)) a := by
-  have happ := congrArg (fun (e : Language.Embedding K.τ (P.E.obj J).carrier
-      (P.E.obj (FreshOrder J μ)).carrier) => e a)
-    (P.E.map_comp (baseIncl (J := J) μ n) (stripBaseEmb μ (n + 1)))
-  have hcomp : ((P.E.map (stripBaseEmb μ (n + 1))).comp
-      (P.E.map (baseIncl (J := J) μ n))) a =
-    P.E.map (stripBaseEmb μ (n + 1)) (P.E.map (baseIncl (J := J) μ n) a) := rfl
-  exact hcomp.symm.trans (happ.symm.trans
-    (congrArg (fun e => P.E.map e a) (baseIncl_push μ n)))
 
 /-! ## Exhausting the extension -/
 
@@ -1526,6 +1500,32 @@ theorem infra_615_exhaust_embed
         (P.E.obj (FreshOrder J μ)).carrier,
       K.Strong g ∧ ∀ a, g (f a) =
         P.E.map (sumLexEmbedLeftIncl J (ℕ ×ₗ lvlOrder μ)) a := by
+  have infra_615_push_step (P : SingleModelData K) {J : Type u} [LinearOrder J] [Nonempty J]
+      (μ : Cardinal.{u}) (n : ℕ) (x : (P.E.obj (StripBase (J := J) μ (n + 1))).carrier) :
+      P.E.map (stripBaseEmb μ (n + 2))
+          (P.E.map (sumLexEmbedLeftIncl (StripBase (J := J) μ (n + 1)) (lvlOrder μ)) x) =
+        P.E.map (stripBaseEmb μ (n + 1)) x := by
+    let left := sumLexEmbedLeftIncl (StripBase (J := J) μ (n + 1)) (lvlOrder μ)
+    have happ := congrArg (fun (e : Language.Embedding K.τ
+        (P.E.obj (StripBase (J := J) μ (n + 1))).carrier
+        (P.E.obj (FreshOrder J μ)).carrier) => e x)
+      (P.E.map_comp left (stripBaseEmb μ (n + 2)))
+    have hcomp : ((P.E.map (stripBaseEmb μ (n + 2))).comp (P.E.map left)) x =
+        P.E.map (stripBaseEmb μ (n + 2)) (P.E.map left x) := rfl
+    exact hcomp.symm.trans (happ.symm.trans
+      (congrArg (fun e => P.E.map e x) (stripBase_step μ (n + 1))))
+  have infra_615_push_base (P : SingleModelData K) {J : Type u} [LinearOrder J] [Nonempty J]
+      (μ : Cardinal.{u}) (n : ℕ) (a : (P.E.obj J).carrier) :
+      P.E.map (stripBaseEmb μ (n + 1)) (P.E.map (baseIncl (J := J) μ n) a) =
+        P.E.map (sumLexEmbedLeftIncl J (ℕ ×ₗ lvlOrder μ)) a := by
+    have happ := congrArg (fun (e : Language.Embedding K.τ (P.E.obj J).carrier
+        (P.E.obj (FreshOrder J μ)).carrier) => e a)
+      (P.E.map_comp (baseIncl (J := J) μ n) (stripBaseEmb μ (n + 1)))
+    have hcomp : ((P.E.map (stripBaseEmb μ (n + 1))).comp
+        (P.E.map (baseIncl (J := J) μ n))) a =
+      P.E.map (stripBaseEmb μ (n + 1)) (P.E.map (baseIncl (J := J) μ n) a) := rfl
+    exact hcomp.symm.trans (happ.symm.trans
+      (congrArg (fun e => P.E.map e a) (baseIncl_push μ n)))
   classical
   have hμel : μ ∈ P.eligible := hμ.1
   haveI : CategoricalUnbounded K := P.D.categoricalUnbounded

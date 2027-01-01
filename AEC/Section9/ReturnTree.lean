@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section9.BoundaryMarks
-public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section7.Infra_79s_s0_a
 public import AEC.Section2.ChainLift
 public import AEC.Section6.general_lemma_6_1_scheme
 

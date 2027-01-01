@@ -3,10 +3,9 @@ module
 public import AEC.Section8.Lemma85Union
 public import AEC.Section7.GeneralIsolation
 public import AEC.Section7.GeneralTheorem79Scheme
-public import AEC.Section6.infra_610s_unique
-public import AEC.Section6.infra_613s_local
-public import AEC.Section7.infra_72s_mixed_isolated
-public import AEC.Section7.infra_72s_ret_subclass
+public import AEC.Section6.Infra_610s_b_b
+public import AEC.Section6.Infra_613s_b
+public import AEC.Section7.Infra_72s
 public import AEC.Section8.TiedAlongGeneral
 
 /-!

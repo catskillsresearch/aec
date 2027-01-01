@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section9.infra_9_1_remaining
+public import AEC.Section9.Infra_9_1_s1
 
 @[expose] public section
 

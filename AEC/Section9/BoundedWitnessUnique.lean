@@ -1,7 +1,6 @@
 module
 
-public import AEC.Section7.infra_713s_wu_recursion
-public import AEC.Section7.infra_713s_witness_unique
+public import AEC.Section7.Infra_713s_s0_Part2
 
 /-!
 Lemma 7.12(2) (uniqueness of witnessing chains) for lists whose entries are only bounded in

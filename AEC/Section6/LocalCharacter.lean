@@ -173,72 +173,6 @@ theorem infra_613_mk_coe {o : Ordinal.{u}} (i : Set.Iio o) :
 
 /-! ## Pulling a sequence into a stage -/
 
-theorem infra_613_pull_exceptions
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ B)
-    (seq : ApproximationSequence p)
-    {S : Set seq.κIndex}
-    (family' : ↥S → p.idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
-    (hpush : ∀ s j, pushOcc f (family' s j) = seq.family s.1 j)
-    (hidxμ : #p.idx < μ) (hτμ : seq.τ < μ)
-    {β : Type u}
-    (Z0 : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
-    (hβ : #β ≤ seq.τ) :
-    # {s : ↥S //
-        ¬ P.scheme.DiagramEq (X := (p.restrict f hf).host) (Y := A)
-          (typeJoint (p := p.restrict f hf) Z0) (seqJoint (family' s) Z0)} ≤
-      #β + aleph0 := by
-  classical
-  let pR := p.restrict f hf
-  let Zb : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B) :=
-    fun b => pushOcc f (Z0 b)
-  have hjoint : #(p.idx ⊕ β) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (P.aleph0_le hμ) hidxμ (hβ.trans_lt hτμ)
-  have htype : typeJoint (p := pR) Z0 = typeJoint (p := p) Zb := by
-    funext t
-    cases t <;> rfl
-  have hpres : ∀ s : ↥S,
-      P.scheme.DiagramEq (X := A) (Y := B)
-        (seqJoint (family' s) Z0) (seqJoint (seq.family s.1) Zb) := by
-    intro s
-    have hraw := P.scheme.diagram_preserved A B f hf (seqJoint (family' s) Z0) hjoint hjoint
-    have hseq : seqJoint (fun j => pushOcc f (family' s j)) Zb =
-        seqJoint (seq.family s.1) Zb := by
-      have hfam : (fun j => pushOcc f (family' s j)) = seq.family s.1 :=
-        funext fun j => hpush s j
-      rw [hfam]
-    have hform : (fun i =>
-        ⟨(seqJoint (family' s) Z0 i).1,
-          f.onVertex (seqJoint (family' s) Z0 i).1 (seqJoint (family' s) Z0 i).2⟩) =
-        fun i => pushOcc f (seqJoint (family' s) Z0 i) := by
-      funext i; rfl
-    rw [hform, seqJoint_pushOcc, hseq] at hraw
-    exact hraw
-  let φ :
-      {s : ↥S // ¬ P.scheme.DiagramEq (X := pR.host) (Y := A)
-          (typeJoint (p := pR) Z0) (seqJoint (family' s) Z0)} →
-      {k : seq.κIndex // ¬ P.scheme.DiagramEq (X := p.host) (Y := B)
-          (typeJoint (p := p) Zb) (seqJoint (seq.family k) Zb)} :=
-    fun ⟨s, hs⟩ => ⟨s.1, by
-      intro hgood
-      apply hs
-      have hback : P.scheme.DiagramEq (X := p.host) (Y := A)
-          (typeJoint (p := p) Zb) (seqJoint (family' s) Z0) :=
-        P.scheme.diagram_trans p.host B A
-          (typeJoint (p := p) Zb) (seqJoint (seq.family s.1) Zb)
-          (seqJoint (family' s) Z0) hgood
-          (P.scheme.diagram_symm A B _ _ (hpres s))
-      rw [← htype] at hback
-      exact hback⟩
-  have hφ : Injective φ := by
-    rintro ⟨s, hs⟩ ⟨s', hs'⟩ h
-    have hv : (φ ⟨s, hs⟩).1 = (φ ⟨s', hs'⟩).1 := congrArg Subtype.val h
-    exact Subtype.ext (Subtype.ext hv)
-  exact (Cardinal.mk_le_of_injective hφ).trans (seq.few_exceptions Zb hβ)
 
 /-- Majority values of the pulled stage sequence on queries from the union. -/
 theorem infra_613_stage_majority
@@ -309,6 +243,72 @@ theorem infra_613_trap_in_stage
           seq.τ + aleph0 < #seq'.κIndex ∧
           #seq'.κIndex < μ ∧
           ∀ s j, pushOcc (C.toUnion i hi) (seq'.family s j) = seq.family (emb s) j := by
+  have infra_613_pull_exceptions
+      {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
+      {A B : P.scheme.Object μ hμ}
+      (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
+      (hf : P.scheme.permitted (X := A) (Y := B) f)
+      (p : TupleOver K oneVertexShape P.scheme hμ B)
+      (seq : ApproximationSequence p)
+      {S : Set seq.κIndex}
+      (family' : ↥S → p.idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
+      (hpush : ∀ s j, pushOcc f (family' s j) = seq.family s.1 j)
+      (hidxμ : #p.idx < μ) (hτμ : seq.τ < μ)
+      {β : Type u}
+      (Z0 : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
+      (hβ : #β ≤ seq.τ) :
+      # {s : ↥S //
+          ¬ P.scheme.DiagramEq (X := (p.restrict f hf).host) (Y := A)
+            (typeJoint (p := p.restrict f hf) Z0) (seqJoint (family' s) Z0)} ≤
+        #β + aleph0 := by
+    classical
+    let pR := p.restrict f hf
+    let Zb : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B) :=
+      fun b => pushOcc f (Z0 b)
+    have hjoint : #(p.idx ⊕ β) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (P.aleph0_le hμ) hidxμ (hβ.trans_lt hτμ)
+    have htype : typeJoint (p := pR) Z0 = typeJoint (p := p) Zb := by
+      funext t
+      cases t <;> rfl
+    have hpres : ∀ s : ↥S,
+        P.scheme.DiagramEq (X := A) (Y := B)
+          (seqJoint (family' s) Z0) (seqJoint (seq.family s.1) Zb) := by
+      intro s
+      have hraw := P.scheme.diagram_preserved A B f hf (seqJoint (family' s) Z0) hjoint hjoint
+      have hseq : seqJoint (fun j => pushOcc f (family' s j)) Zb =
+          seqJoint (seq.family s.1) Zb := by
+        have hfam : (fun j => pushOcc f (family' s j)) = seq.family s.1 :=
+          funext fun j => hpush s j
+        rw [hfam]
+      have hform : (fun i =>
+          ⟨(seqJoint (family' s) Z0 i).1,
+            f.onVertex (seqJoint (family' s) Z0 i).1 (seqJoint (family' s) Z0 i).2⟩) =
+          fun i => pushOcc f (seqJoint (family' s) Z0 i) := by
+        funext i; rfl
+      rw [hform, seqJoint_pushOcc, hseq] at hraw
+      exact hraw
+    let φ :
+        {s : ↥S // ¬ P.scheme.DiagramEq (X := pR.host) (Y := A)
+            (typeJoint (p := pR) Z0) (seqJoint (family' s) Z0)} →
+        {k : seq.κIndex // ¬ P.scheme.DiagramEq (X := p.host) (Y := B)
+            (typeJoint (p := p) Zb) (seqJoint (seq.family k) Zb)} :=
+      fun ⟨s, hs⟩ => ⟨s.1, by
+        intro hgood
+        apply hs
+        have hback : P.scheme.DiagramEq (X := p.host) (Y := A)
+            (typeJoint (p := p) Zb) (seqJoint (family' s) Z0) :=
+          P.scheme.diagram_trans p.host B A
+            (typeJoint (p := p) Zb) (seqJoint (seq.family s.1) Zb)
+            (seqJoint (family' s) Z0) hgood
+            (P.scheme.diagram_symm A B _ _ (hpres s))
+        rw [← htype] at hback
+        exact hback⟩
+    have hφ : Injective φ := by
+      rintro ⟨s, hs⟩ ⟨s', hs'⟩ h
+      have hv : (φ ⟨s, hs⟩).1 = (φ ⟨s', hs'⟩).1 := congrArg Subtype.val h
+      exact Subtype.ext (Subtype.ext hv)
+    exact (Cardinal.mk_le_of_injective hφ).trans (seq.few_exceptions Zb hβ)
   classical
   rcases hside with hsmall | hbig
   · -- The whole concatenation is shorter than the cofinality.

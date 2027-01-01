@@ -447,24 +447,6 @@ def infra_78_padMap {uIdx J cIdx Kp ι : Type u} (eK : cIdx ≃ J ⊕ Kp) :
   | Sum.inl (Sum.inr k) => Sum.elim (fun j => Sum.inl (Sum.inr j)) (fun kk => Sum.inr (Sum.inr kk)) (eK k)
   | Sum.inr z => Sum.inr (Sum.inl z)
 
-theorem infra_78_padMap_injective {uIdx J cIdx Kp ι : Type u} (eK : cIdx ≃ J ⊕ Kp) :
-    Function.Injective (infra_78_padMap (uIdx := uIdx) (ι := ι) eK) := by
-  let g : (uIdx ⊕ J) ⊕ (ι ⊕ Kp) → (uIdx ⊕ cIdx) ⊕ ι
-    | Sum.inl (Sum.inl u) => Sum.inl (Sum.inl u)
-    | Sum.inl (Sum.inr j) => Sum.inl (Sum.inr (eK.symm (Sum.inl j)))
-    | Sum.inr (Sum.inl z) => Sum.inr z
-    | Sum.inr (Sum.inr kk) => Sum.inl (Sum.inr (eK.symm (Sum.inr kk)))
-  refine Function.LeftInverse.injective (g := g) ?_
-  intro a
-  rcases a with (u | k) | z
-  · rfl
-  · show g (Sum.elim _ _ (eK k)) = _
-    rcases hk : eK k with j | kk
-    · show Sum.inl (Sum.inr (eK.symm (Sum.inl j))) = _
-      rw [← hk, Equiv.symm_apply_apply]
-    · show Sum.inl (Sum.inr (eK.symm (Sum.inr kk))) = _
-      rw [← hk, Equiv.symm_apply_apply]
-  · rfl
 
 /-- **Isolation of a shorter list from isolation of its padding** (no non-injective diagram
 reindexing). If the padded tuple `(u, d)` is relatively isolated over `u` (fragment `Z`), then
@@ -477,6 +459,24 @@ theorem infra_78_isolated_of_pad (q : TupleOver K S W hμ base) {uIdx J cIdx Kp 
     (hμ0 : ℵ₀ ≤ μ) (hKp : #Kp < μ)
     (h : IsRelativelyIsolated (infra_78_padTuple q e eK w) (Equiv.refl (uIdx ⊕ cIdx))) :
     IsRelativelyIsolated q e := by
+  have infra_78_padMap_injective {uIdx J cIdx Kp ι : Type u} (eK : cIdx ≃ J ⊕ Kp) :
+      Function.Injective (infra_78_padMap (uIdx := uIdx) (ι := ι) eK) := by
+    let g : (uIdx ⊕ J) ⊕ (ι ⊕ Kp) → (uIdx ⊕ cIdx) ⊕ ι
+      | Sum.inl (Sum.inl u) => Sum.inl (Sum.inl u)
+      | Sum.inl (Sum.inr j) => Sum.inl (Sum.inr (eK.symm (Sum.inl j)))
+      | Sum.inr (Sum.inl z) => Sum.inr z
+      | Sum.inr (Sum.inr kk) => Sum.inl (Sum.inr (eK.symm (Sum.inr kk)))
+    refine Function.LeftInverse.injective (g := g) ?_
+    intro a
+    rcases a with (u | k) | z
+    · rfl
+    · show g (Sum.elim _ _ (eK k)) = _
+      rcases hk : eK k with j | kk
+      · show Sum.inl (Sum.inr (eK.symm (Sum.inl j))) = _
+        rw [← hk, Equiv.symm_apply_apply]
+      · show Sum.inl (Sum.inr (eK.symm (Sum.inr kk))) = _
+        rw [← hk, Equiv.symm_apply_apply]
+    · rfl
   obtain ⟨ι, Z, hι, H⟩ := h
   refine ⟨ι ⊕ Kp, Sum.elim Z (fun _ => w), ?_, ?_⟩
   · rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]

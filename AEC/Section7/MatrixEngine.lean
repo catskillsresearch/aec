@@ -250,17 +250,6 @@ theorem infra_78_stageArr_id {E : Type u} (s : Infra78Stage P hκ E) :
     infra_78_StageArr s s infra_78_stepId :=
   ⟨infra_78_isArr_id _, infra_78_isArr_id _, rfl⟩
 
-theorem infra_78_stageArr_comp {E : Type u} {s t w : Infra78Stage P hκ E} {f g : Infra78Step κ}
-    (hf : infra_78_StageArr s t f) (hg : infra_78_StageArr t w g) :
-    infra_78_StageArr s w (infra_78_stepComp f g) := by
-  refine ⟨?_, ?_, ?_⟩
-  · show infra_78_IsArr s.X w.X (g.1 ∘ f.1); exact infra_78_isArr_comp hf.1 hg.1
-  · show infra_78_IsArr s.Y w.Y (g.2 ∘ f.2); exact infra_78_isArr_comp hf.2.1 hg.2.1
-  funext x
-  show w.p (g.1 (f.1 x)) = g.2 (f.2 (s.p x))
-  have h1 : t.p (f.1 x) = f.2 (s.p x) := congrFun hf.2.2 x
-  have h2 : w.p (g.1 (f.1 x)) = g.2 (t.p (f.1 x)) := congrFun hg.2.2 (f.1 x)
-  rw [h2, h1]
 
 include hρκ in
 /-- The engine laws for the plain-data matrix recursion. -/
@@ -271,6 +260,17 @@ theorem infra_78_pairChain_laws
     (∀ k, infra_78_pcMap s0 sop limE k k = infra_78_stepId) ∧
     (∀ i j k, i ≤ j → j ≤ k → infra_78_pcMap s0 sop limE i k =
       infra_78_stepComp (infra_78_pcMap s0 sop limE i j) (infra_78_pcMap s0 sop limE j k)) := by
+  have infra_78_stageArr_comp {E : Type u} {s t w : Infra78Stage P hκ E} {f g : Infra78Step κ}
+      (hf : infra_78_StageArr s t f) (hg : infra_78_StageArr t w g) :
+      infra_78_StageArr s w (infra_78_stepComp f g) := by
+    refine ⟨?_, ?_, ?_⟩
+    · show infra_78_IsArr s.X w.X (g.1 ∘ f.1); exact infra_78_isArr_comp hf.1 hg.1
+    · show infra_78_IsArr s.Y w.Y (g.2 ∘ f.2); exact infra_78_isArr_comp hf.2.1 hg.2.1
+    funext x
+    show w.p (g.1 (f.1 x)) = g.2 (f.2 (s.p x))
+    have h1 : t.p (f.1 x) = f.2 (s.p x) := congrFun hf.2.2 x
+    have h2 : w.p (g.1 (f.1 x)) = g.2 (t.p (f.1 x)) := congrFun hg.2.2 (f.1 x)
+    rw [h2, h1]
   refine infra_78_coherent_chain_engine s0 infra_78_stepId infra_78_stepComp sop
     (infra_78_pairLop s0 limE) infra_78_StageArr infra_78_stageArr_id
     (fun hf hg => infra_78_stageArr_comp hf hg) (fun _ => rfl) (fun _ _ _ => rfl) hsop ?_
