@@ -30,7 +30,7 @@ Lift `X` to `L` at a larger level `l ∈ T`; Corollary 6.7 (`infra_67s_realize_l
 extends `P X → P L` along `f` to `k : Z → P L`. Cutting `L` down in `C` to a level-`μ` section
 containing the retained image of `Z` (`SchemeProjection.sectionContaining`) gives `X → X*` and
 `Z → P X*` over `P X`. -/
-theorem infra_9_2_above {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
+theorem infra_9_2_above {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison)

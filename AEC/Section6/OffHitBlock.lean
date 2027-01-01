@@ -666,22 +666,22 @@ instance : Nonempty (Dst X) :=
 
 /-- The joint list after the block interchange: clusters move, parameters stay. -/
 noncomputable def movedJoint {lab : Type u} {arity : lab → ℕ} {α β : Type u}
-    (t : α → SupportTerm lab arity (Src X))
-    (s : β → SupportTerm lab arity (Src X))
+    (t : α → EMTerm lab arity (Src X))
+    (s : β → EMTerm lab arity (Src X))
     (ht : ∀ a k, (t a).pos k ∉ X.regions.second)
     (hs : ∀ b k, (s b).pos k ∉ X.regions.first) :
-    α ⊕ β → SupportTerm lab arity (Dst X) :=
+    α ⊕ β → EMTerm lab arity (Dst X) :=
   Sum.elim (fun a => X.interchange.move (t a) (Or.inl (ht a)))
     (fun b => X.interchange.move (s b) (Or.inr (hs b)))
 
 /-- English Lemma 6.1, second sentence: natural diagrams are unchanged by simultaneous
 disjoint block transpositions. Each slot is one region, and a parameter crosses at most
 one slot, so the transpositions are simultaneous. In Lean that sentence is Lemma 4.6. -/
-theorem sameNaturalDiagram (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K)
+theorem sameNaturalDiagram (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : ℵ₀ ≤ σ)
-    (t : α → SupportTerm E.lab E.arity (Src X))
-    (s : β → SupportTerm E.lab E.arity (Src X))
+    (t : α → EMTerm E.lab E.arity (Src X))
+    (s : β → EMTerm E.lab E.arity (Src X))
     (ht : ∀ a k, (t a).pos k ∉ X.regions.second)
     (hs : ∀ b k, (s b).pos k ∉ X.regions.first) :
     SameNaturalDiagram K E D σ hjoint (Sum.elim t s)

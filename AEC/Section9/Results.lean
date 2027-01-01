@@ -36,7 +36,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
+theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison)
@@ -47,7 +47,7 @@ theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbound
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
           SameGaloisType p.toProj q.toProj e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
+        (q : GaloisTypeRep K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
         ∃ (p : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx),
           SameGaloisType p.toProj q e (Equiv.refl _)) ∧
       (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
@@ -58,7 +58,7 @@ theorem infra_9_1_assemble {K : AbstractElementaryClass.{u}} [CategoricalUnbound
         (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
           SameGaloisType p.toProj
-            (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
+            (GaloisTypeRep.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
             e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
         ∀ (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
@@ -91,7 +91,7 @@ the tuple arity is below the base level; (5) states tied witnessed binary produc
 The former untied `IsFreeLift` / `IsProduct` clauses were degenerate
 (`fid_91_tied_free_lifts`); the faithful formulations are `General.IsTiedFreeMixed` and
 `General.IsProductTied`. -/
-theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
+theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison)
@@ -102,7 +102,7 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
           SameGaloisType p.toProj q.toProj e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
+        (q : GaloisTypeRep K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
         ∃ (p : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx),
           SameGaloisType p.toProj q e (Equiv.refl _)) ∧
       (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
@@ -113,7 +113,7 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
         (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
           SameGaloisType p.toProj
-            (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
+            (GaloisTypeRep.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
             e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
         ∀ (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
@@ -131,7 +131,7 @@ theorem proposition_9_1 {K : AbstractElementaryClass.{u}} [CategoricalUnbounded 
         (General.IsProductTied p.toFull q.toFull joint.toFull e ↔
           General.IsProductTied p.toProj q.toProj joint.toProj e)) :=
   infra_9_1_assemble C D hC hD P hP T5 hT5
-theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+theorem infra_9_8_assemble (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
@@ -164,7 +164,7 @@ for the boundary parameters; the empty match is Lemma 9.5; the extension step
 (`CubeScheme.exact_step`) uses the fixing data of Lemma 9.7, homogeneity, the completion of
 Theorem 9.6 and Proposition 6.3 on the boundary sorts (`designated_testing`); the alternating
 countable union is `exact_back_and_forth`. -/
-theorem theorem_9_8 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+theorem theorem_9_8 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,

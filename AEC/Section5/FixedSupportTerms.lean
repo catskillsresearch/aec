@@ -164,7 +164,7 @@ theorem exists_split {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [Linear
 /-- Split-label realization in `F (J ⊕ₗ H)`: realize the original label on the full list. -/
 def splitRealize {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {F : TermTemplate K S}
     (Φ : F.FiniteSupport) (J : Type u) [LinearOrder J] [Nonempty J] {H : Type u} [LinearOrder H]
-    [Nonempty H] (v : S.Vertex) (t : SupportTerm (SplitLabel (Φ.Lab v) (Φ.arity v) J) SplitLabel.arity' H) :
+    [Nonempty H] (v : S.Vertex) (t : EMTerm (SplitLabel (Φ.Lab v) (Φ.arity v) J) SplitLabel.arity' H) :
     ((F.withFixedSupport J).present H).obj v |>.carrier :=
   Φ.realize (I := J ⊕ₗ H) v ⟨t.label.label, splitPos t.label t.pos,
     splitPos_strictMono t.label t.increasing⟩
@@ -179,20 +179,20 @@ theorem splitRealize_surjective {K : AbstractElementaryClass.{u}} {S : SystemSha
   refine ⟨⟨b, q, hq⟩, ?_⟩
   unfold splitRealize
   congr 1
-  exact (SupportTerm.ext_of_label_eq hb.symm heq).symm
+  exact (EMTerm.ext_of_label_eq hb.symm heq).symm
 
 theorem splitRealize_map {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {F : TermTemplate K S} (Φ : F.FiniteSupport) (J : Type u) [LinearOrder J] [Nonempty J]
     {H H' : Type u} [LinearOrder H] [LinearOrder H'] [Nonempty H] [Nonempty H']
     (f : H ↪o H') (v : S.Vertex)
-    (t : SupportTerm (SplitLabel (Φ.Lab v) (Φ.arity v) J) SplitLabel.arity' H) :
+    (t : EMTerm (SplitLabel (Φ.Lab v) (Φ.arity v) J) SplitLabel.arity' H) :
     ((F.withFixedSupport J).onOrder f).onVertex v (splitRealize Φ J v t) =
       splitRealize Φ J v ⟨t.label, f ∘ t.pos, f.strictMono.comp t.increasing⟩ := by
   unfold splitRealize
   change (F.onOrder (sumLexEmbedRight (J := J) f)).onVertex v _ = _
   rw [Φ.realize_map]
   congr 1
-  exact SupportTerm.ext_of_label_eq rfl (fun i => congrFun (sumLexEmbedRight_splitPos f t.label t.pos) i)
+  exact EMTerm.ext_of_label_eq rfl (fun i => congrFun (sumLexEmbedRight_splitPos f t.label t.pos) i)
 
 theorem splitPos_pair {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [LinearOrder J]
     [LinearOrder H] {b b' : SplitLabel Lab arity J} (h : b = b')
@@ -214,7 +214,7 @@ theorem splitPos_pair {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [Linea
 /-- Pattern evaluation for split labels: same split labels and the same pattern of the
 `H`-positions give the same pattern of the full lists on `J ⊕ₗ H`. -/
 theorem splitPattern {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [LinearOrder J]
-    [LinearOrder H] {n : ℕ} (t s : Fin n → SupportTerm (SplitLabel Lab arity J)
+    [LinearOrder H] {n : ℕ} (t s : Fin n → EMTerm (SplitLabel Lab arity J)
       SplitLabel.arity' H)
     (hlabel : ∀ i, (t i).label = (s i).label)
     (heq : ∀ i j (a : Fin (t i).label.arity') (b : Fin (t j).label.arity'),
@@ -246,9 +246,9 @@ theorem splitPattern {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [Linear
     exact ⟨heq i j c d, hlt i j c d⟩
 
 /-- Full support term on `J ⊕ₗ H` of a split term. -/
-def SupportTerm.unsplit {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [LinearOrder J]
-    [LinearOrder H] (t : SupportTerm (SplitLabel Lab arity J) SplitLabel.arity' H) :
-    SupportTerm Lab arity (J ⊕ₗ H) :=
+def EMTerm.unsplit {Lab : Type u} {arity : Lab → ℕ} {J H : Type u} [LinearOrder J]
+    [LinearOrder H] (t : EMTerm (SplitLabel Lab arity J) SplitLabel.arity' H) :
+    EMTerm Lab arity (J ⊕ₗ H) :=
   ⟨t.label.label, splitPos t.label t.pos, splitPos_strictMono t.label t.increasing⟩
 
 /-- **Finite supports of the fixed-support template** (proof of Proposition 5.7): split labels

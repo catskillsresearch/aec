@@ -3,8 +3,8 @@ module
 public import AEC.Section4.NaturalDiagram
 public import AEC.Section4.UniformTesting
 public import AEC.Section4.BlockInterchange
-public import AEC.Section2.SupportTerm
-public import AEC.Section1.UnboundedCategoricity
+public import AEC.Section2.EMTerm
+public import AEC.Section1.CategoricalInUnboundedlyMany
 
 @[expose] public section
 
@@ -50,34 +50,34 @@ open FirstOrder Cardinal
 
 section NaturalDiagramAPI
 
-variable {K : AbstractElementaryClass.{u}} (E : OrderPresentation K) (D : StableDiagram K)
+variable {K : AbstractElementaryClass.{u}} (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
 
 /-- Every index order extends to one whose presentation has at least `θ` elements. -/
 theorem exists_large_extension (I : Type u) [LinearOrder I] [Nonempty I] (θ : Cardinal.{u}) :
     ∃ (L : Type u) (_ : LinearOrder L) (_ : Nonempty L) (_ : I ↪o L),
       θ ≤ Model.card (E.obj L) := by
-  set κ : Cardinal.{u} := θ ⊔ #I ⊔ ls K ⊔ aleph0 with hκdef
+  set κ : Cardinal.{u} := θ ⊔ #I ⊔ lsNumber K ⊔ aleph0 with hκdef
   have hκinf : aleph0 ≤ κ := le_sup_right
-  have hκls : ls K ≤ κ := le_sup_right.trans le_sup_left
+  have hκlsNumber : lsNumber K ≤ κ := le_sup_right.trans le_sup_left
   have hκI : #I ≤ κ := (le_sup_right.trans le_sup_left).trans le_sup_left
   have hκθ : θ ≤ κ := ((le_sup_left.trans le_sup_left).trans le_sup_left)
   refine ⟨I ⊕ₗ Below κ, inferInstance, inferInstance, sumLexEmbedLeftIncl I (Below κ), ?_⟩
-  exact hκθ.trans (orderPresentation_obj_card E (mk_sumLex_below hκinf hκI) hκls hκinf).ge
+  exact hκθ.trans (orderPresentation_obj_card E (mk_sumLex_below hκinf hκI) hκlsNumber hκinf).ge
 
 /-- Every index order extends to one whose presentation has a categoricity size at least
 `θ`. -/
-theorem exists_categorical_extension [CategoricalUnbounded K] (I : Type u) [LinearOrder I]
+theorem exists_categorical_extension [CategoricalInUnboundedlyMany K] (I : Type u) [LinearOrder I]
     [Nonempty I] (θ : Cardinal.{u}) :
     ∃ (L : Type u) (_ : LinearOrder L) (_ : Nonempty L) (_ : I ↪o L),
       θ ≤ Model.card (E.obj L) ∧ Categorical K (Model.card (E.obj L)) := by
   obtain ⟨κ, hκ, hcat⟩ :=
-    CategoricalUnbounded.unbounded (K := K) (θ ⊔ #I ⊔ ls K ⊔ aleph0)
+    CategoricalInUnboundedlyMany.unbounded (K := K) (θ ⊔ #I ⊔ lsNumber K ⊔ aleph0)
   have hκinf : aleph0 ≤ κ := le_sup_right.trans hκ
-  have hκls : ls K ≤ κ := (le_sup_right.trans le_sup_left).trans hκ
+  have hκlsNumber : lsNumber K ≤ κ := (le_sup_right.trans le_sup_left).trans hκ
   have hκI : #I ≤ κ := ((le_sup_right.trans le_sup_left).trans le_sup_left).trans hκ
   have hκθ : θ ≤ κ := ((le_sup_left.trans le_sup_left).trans le_sup_left).trans hκ
   have hcard : Model.card (E.obj (I ⊕ₗ Below κ)) = κ :=
-    orderPresentation_obj_card E (mk_sumLex_below hκinf hκI) hκls hκinf
+    orderPresentation_obj_card E (mk_sumLex_below hκinf hκI) hκlsNumber hκinf
   refine ⟨I ⊕ₗ Below κ, inferInstance, inferInstance, sumLexEmbedLeftIncl I (Below κ), ?_, ?_⟩
   · exact hκθ.trans hcard.ge
   · rw [hcard]; exact hcat
@@ -103,8 +103,8 @@ theorem same_map (hσinf : aleph0 ≤ σ) (F : I₁ ↪o I₂)
 
 /-- Natural diagram equality is transitive. -/
 theorem SameNaturalDiagram.trans (hσinf : aleph0 ≤ σ)
-    {t : γ → SupportTerm E.lab E.arity I₁} {s : γ → SupportTerm E.lab E.arity I₂}
-    {r : γ → SupportTerm E.lab E.arity I₃}
+    {t : γ → EMTerm E.lab E.arity I₁} {s : γ → EMTerm E.lab E.arity I₂}
+    {r : γ → EMTerm E.lab E.arity I₃}
     (h₁ : SameNaturalDiagram K E D σ hσ t s) (h₂ : SameNaturalDiagram K E D σ hσ s r) :
     SameNaturalDiagram K E D σ hσ t r := by
   obtain ⟨J₁, linJ₁, nonJ₁, f₁, g₁, hc₁, hM₁, hs₁⟩ := h₁
@@ -117,12 +117,12 @@ theorem SameNaturalDiagram.trans (hσinf : aleph0 ≤ σ)
   have e₁ := same_map hσinf F hc₁ hc hM₁ hM _ _ hs₁
   have e₂ := same_map hσinf H hc₂ hc hM₂ hM _ _ hs₂
   refine ⟨L, linL, inferInstance, f₁.trans F, g₂.trans H, hc, hM, ?_⟩
-  have hmid : (fun a => E.map F (E.realize (SupportTerm.along g₁ (s a)))) =
-      fun a => E.map H (E.realize (SupportTerm.along f₂ (s a))) := by
+  have hmid : (fun a => E.map F (E.realize (EMTerm.along g₁ (s a)))) =
+      fun a => E.map H (E.realize (EMTerm.along f₂ (s a))) := by
     funext a
     rw [E.realize_along, E.realize_along]
     congr 1
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    refine EMTerm.ext_of_label_eq rfl fun k => ?_
     exact hFH ((s a).pos k)
   rw [hmid] at e₁
   have e := D.trans hσ hM hM hM hc hc hc _ _ _ e₁ e₂
@@ -131,9 +131,9 @@ theorem SameNaturalDiagram.trans (hσinf : aleph0 ≤ σ)
 
 /-- A natural diagram comparison along an extension of the right index order. -/
 theorem sameNaturalDiagram_of_along_right {X : Type u} [LinearOrder X] [Nonempty X]
-    {t : γ → SupportTerm E.lab E.arity I₁} {s : γ → SupportTerm E.lab E.arity X}
+    {t : γ → EMTerm E.lab E.arity I₁} {s : γ → EMTerm E.lab E.arity X}
     (e : X ↪o I₂)
-    (h : SameNaturalDiagram K E D σ hσ t (fun a => SupportTerm.along e (s a))) :
+    (h : SameNaturalDiagram K E D σ hσ t (fun a => EMTerm.along e (s a))) :
     SameNaturalDiagram K E D σ hσ t s := by
   obtain ⟨J, linJ, nonJ, f, g, hcard, hM, hsame⟩ := h
   exact ⟨J, linJ, nonJ, f, e.trans g, hcard, hM, hsame⟩
@@ -141,14 +141,14 @@ theorem sameNaturalDiagram_of_along_right {X : Type u} [LinearOrder X] [Nonempty
 /-- A list of terms has the same natural diagram as any list it is the image of under an
 order embedding. -/
 theorem sameNaturalDiagram_of_along_eq (e : I₂ ↪o I₁)
-    (t : γ → SupportTerm E.lab E.arity I₁) (t' : γ → SupportTerm E.lab E.arity I₂)
-    (h : ∀ c, SupportTerm.along e (t' c) = t c) :
+    (t : γ → EMTerm E.lab E.arity I₁) (t' : γ → EMTerm E.lab E.arity I₂)
+    (h : ∀ c, EMTerm.along e (t' c) = t c) :
     SameNaturalDiagram K E D σ hσ t t' := by
   obtain ⟨L, linL, nonL, e₁, hcard⟩ := exists_large_extension E I₁ (D.t σ)
   have hM : K.Mem (E.obj L) := orderPresentation_obj_mem E L
   refine ⟨L, linL, nonL, e₁, e.trans e₁, hcard, hM, ?_⟩
-  have heq : (fun a => E.realize (SupportTerm.along e₁ (t a))) =
-      fun a => E.realize (SupportTerm.along (e.trans e₁) (t' a)) := by
+  have heq : (fun a => E.realize (EMTerm.along e₁ (t a))) =
+      fun a => E.realize (EMTerm.along (e.trans e₁) (t' a)) := by
     funext a
     rw [← h a]
     rfl
@@ -158,8 +158,8 @@ theorem sameNaturalDiagram_of_along_eq (e : I₂ ↪o I₁)
 /-- Natural diagram equality passes to sublists and reindexings: a diagram match in a
 presentation of categoricity size is implemented by a strong map (Proposition 4.2), which also
 matches the reindexed lists. -/
-theorem SameNaturalDiagram.comp [CategoricalUnbounded K] (hσinf : aleph0 ≤ σ)
-    {t : γ → SupportTerm E.lab E.arity I₁} {s : γ → SupportTerm E.lab E.arity I₂}
+theorem SameNaturalDiagram.comp [CategoricalInUnboundedlyMany K] (hσinf : aleph0 ≤ σ)
+    {t : γ → EMTerm E.lab E.arity I₁} {s : γ → EMTerm E.lab E.arity I₂}
     (h : SameNaturalDiagram K E D σ hσ t s) (hγ' : #γ' ≤ σ) (ι : γ' → γ) :
     SameNaturalDiagram K E D σ hγ' (fun c => t (ι c)) (fun c => s (ι c)) := by
   obtain ⟨J, linJ, nonJ, f, g, hcJ, hMJ, hsame⟩ := h
@@ -176,17 +176,17 @@ theorem SameNaturalDiagram.comp [CategoricalUnbounded K] (hσinf : aleph0 ≤ σ
 /-- A natural diagram match is a diagram match of the realized lists, when both
 presentations are above the diagram threshold. -/
 theorem SameNaturalDiagram.same (hσinf : aleph0 ≤ σ)
-    {t : γ → SupportTerm E.lab E.arity I₁} {s : γ → SupportTerm E.lab E.arity I₂}
+    {t : γ → EMTerm E.lab E.arity I₁} {s : γ → EMTerm E.lab E.arity I₂}
     (h : SameNaturalDiagram K E D σ hσ t s)
     (hc₁ : D.t σ ≤ Model.card (E.obj I₁)) (hc₂ : D.t σ ≤ Model.card (E.obj I₂))
     (hM₁ : K.Mem (E.obj I₁)) (hM₂ : K.Mem (E.obj I₂)) :
     D.same hσ hM₁ hM₂ hc₁ hc₂ (fun a => E.realize (t a)) (fun a => E.realize (s a)) := by
   obtain ⟨J, linJ, nonJ, f, g, hcJ, hMJ, hsame⟩ := h
   have h1 := D.of_strong hσ hM₁ hMJ hc₁ hcJ (fun a => E.realize (t a))
-    (fun a => E.realize (SupportTerm.along f (t a))) (E.map f) hσinf (E.map_strong f)
+    (fun a => E.realize (EMTerm.along f (t a))) (E.map f) hσinf (E.map_strong f)
     (fun a => E.realize_along f (t a))
   have h2 := D.of_strong hσ hM₂ hMJ hc₂ hcJ (fun a => E.realize (s a))
-    (fun a => E.realize (SupportTerm.along g (s a))) (E.map g) hσinf (E.map_strong g)
+    (fun a => E.realize (EMTerm.along g (s a))) (E.map g) hσinf (E.map_strong g)
     (fun a => E.realize_along g (s a))
   exact D.trans hσ hM₁ hMJ hM₂ hc₁ hcJ hc₂ _ _ _ h1
     (D.trans hσ hMJ hMJ hM₂ hcJ hcJ hc₂ _ _ _ hsame (D.symm hσ hM₂ hMJ hc₂ hcJ _ _ h2))
@@ -195,7 +195,7 @@ theorem SameNaturalDiagram.same (hσinf : aleph0 ≤ σ)
 labels and the same order pattern of positions have the same natural diagram: the supports
 are order isomorphic, and the index orders amalgamate over the isomorphism. -/
 theorem sameNaturalDiagram_of_pattern
-    (t : γ → SupportTerm E.lab E.arity I₁) (t' : γ → SupportTerm E.lab E.arity I₂)
+    (t : γ → EMTerm E.lab E.arity I₁) (t' : γ → EMTerm E.lab E.arity I₂)
     (hlab : ∀ c, (t c).label = (t' c).label)
     (hpat : ∀ c d k l (hk : k < E.arity (t c).label) (hl : l < E.arity (t d).label)
       (hk' : k < E.arity (t' c).label) (hl' : l < E.arity (t' d).label),
@@ -236,9 +236,9 @@ theorem sameNaturalDiagram_of_pattern
   obtain ⟨L, linL, nonL, e, hcard⟩ := exists_large_extension E L₀ (D.t σ)
   have hM : K.Mem (E.obj L) := orderPresentation_obj_mem E L
   refine ⟨L, linL, nonL, F.trans e, H.trans e, hcard, hM, ?_⟩
-  have key : ∀ c, SupportTerm.along (F.trans e) (t c) = SupportTerm.along (H.trans e) (t' c) := by
+  have key : ∀ c, EMTerm.along (F.trans e) (t c) = EMTerm.along (H.trans e) (t' c) := by
     intro c
-    refine SupportTerm.ext_of_label_eq (hlab c) fun k => ?_
+    refine EMTerm.ext_of_label_eq (hlab c) fun k => ?_
     have h := hFH ⟨(t c).pos k, termSupport_subset_tupleSupport t c (Set.mem_range_self k)⟩
     simp only [OrderEmbedding.coe_ofStrictMono] at h
     rw [hg₀val c k] at h
@@ -260,7 +260,7 @@ structure Placement (lab : Type u) (arity : lab → ℕ) (I : Type u) [LinearOrd
   /-- The inclusion of the old positions. -/
   f : I ↪o J
   /-- The terms of the placed tuple. -/
-  z : α → SupportTerm lab arity J
+  z : α → EMTerm lab arity J
 
 attribute [instance] Placement.ord
 
@@ -272,9 +272,9 @@ variable {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I] {α :
 instance [Nonempty I] : Nonempty P.J := ⟨P.f (Classical.arbitrary I)⟩
 
 /-- The placed tuple together with a list of parameters given by terms over `I`. -/
-def joint {β : Type u} (par : β → SupportTerm lab arity I) :
-    α ⊕ β → SupportTerm lab arity P.J :=
-  Sum.elim P.z (fun b => SupportTerm.along P.f (par b))
+def joint {β : Type u} (par : β → EMTerm lab arity I) :
+    α ⊕ β → EMTerm lab arity P.J :=
+  Sum.elim P.z (fun b => EMTerm.along P.f (par b))
 
 /-- Two positions lie in the same strict slot (cut) over the old positions `S`. The positions
 of the placement in one slot form a *cluster*. -/
@@ -543,7 +543,7 @@ theorem exists_inert_continuation (P : Placement lab arity I α) (S : Set I) :
     · exact hy.le
     · exact hy.le
   refine ⟨{ J := LowerSet ↥S ×ₗ WithTop (I ⊕ₗ P.J), f := F,
-            z := fun a => SupportTerm.along H (P.z a) },
+            z := fun a => EMTerm.along H (P.z a) },
     ⟨fun a => rfl, fun a b k l hk hl hk' hl' => H.lt_iff_lt.symm, fun a k hk hk' s hs => ?_⟩,
     ?_, ?_⟩
   · constructor
@@ -869,9 +869,9 @@ variable (P : Placement lab arity I α) {β : Type u}
 theorem termSupport_z_subset (S' : Set I) (a : α) : termSupport (P.z a) ⊆ P.joinSet S' :=
   fun _ hx => Or.inl (termSupport_subset_tupleSupport P.z a hx)
 
-theorem termSupport_par_subset {S' : Set I} {par : β → SupportTerm lab arity I}
+theorem termSupport_par_subset {S' : Set I} {par : β → EMTerm lab arity I}
     (hpar : ∀ b, termSupport (par b) ⊆ S') (b : β) :
-    termSupport (SupportTerm.along P.f (par b)) ⊆ P.joinSet S' := by
+    termSupport (EMTerm.along P.f (par b)) ⊆ P.joinSet S' := by
   rintro _ ⟨k, rfl⟩
   exact Or.inr ⟨(par b).pos k, hpar b (Set.mem_range_self k), rfl⟩
 
@@ -883,30 +883,30 @@ theorem z_notMem_second {S S' : Set I} (hP : P.NoEvent S S') (a : α)
   exact hiS (hP.1 a k i hi hiy)
 
 theorem par_notMem_first {S S' : Set I} (hP : P.NoEvent S S')
-    {par : β → SupportTerm lab arity I} (hpar : ∀ b, termSupport (par b) ⊆ S') (b : β)
-    (k : Fin (arity ((SupportTerm.along P.f (par b)).restrict (P.joinSet S')
+    {par : β → EMTerm lab arity I} (hpar : ∀ b, termSupport (par b) ⊆ S') (b : β)
+    (k : Fin (arity ((EMTerm.along P.f (par b)).restrict (P.joinSet S')
       (P.termSupport_par_subset hpar b)).label)) :
-    ((SupportTerm.along P.f (par b)).restrict (P.joinSet S')
+    ((EMTerm.along P.f (par b)).restrict (P.joinSet S')
       (P.termSupport_par_subset hpar b)).pos k ∉ (P.regions S S' hP.2).first :=
   fun h => h ⟨(par b).pos k, hpar b (Set.mem_range_self k), rfl⟩
 
 /-- The joint list of the placement and the parameters after every cluster has been moved to
 the bottom of its slot over `S`, across the new parameter positions of `S'` below it. -/
 noncomputable def normalForm {S S' : Set I} (hP : P.NoEvent S S')
-    (par : β → SupportTerm lab arity I) (hpar : ∀ b, termSupport (par b) ⊆ S') :
-    α ⊕ β → SupportTerm lab arity (P.regions S S' hP.2).Interchanged :=
+    (par : β → EMTerm lab arity I) (hpar : ∀ b, termSupport (par b) ⊆ S') :
+    α ⊕ β → EMTerm lab arity (P.regions S S' hP.2).Interchanged :=
   Sum.elim
     (fun a => (P.regions S S' hP.2).interchange.move
       ((P.z a).restrict (P.joinSet S') (P.termSupport_z_subset S' a))
       (Or.inl (P.z_notMem_second hP a)))
     (fun b => (P.regions S S' hP.2).interchange.move
-      ((SupportTerm.along P.f (par b)).restrict (P.joinSet S') (P.termSupport_par_subset hpar b))
+      ((EMTerm.along P.f (par b)).restrict (P.joinSet S') (P.termSupport_par_subset hpar b))
       (Or.inr (P.par_notMem_first hP hpar b)))
 
 end Placement
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-  {E : OrderPresentation K} {D : StableDiagram K}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+  {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
   {I : Type u} [LinearOrder I] [Nonempty I] {α β : Type u} {σ : Cardinal.{u}}
 
 /-- **Lemma 4.6 on the slots.** Moving every cluster of a placement with no new event to the
@@ -914,20 +914,20 @@ bottom of its slot does not change the joint natural diagram with the parameters
 are disjoint, so Lemma 4.6 applies simultaneously. -/
 theorem Placement.sameNaturalDiagram_normalForm (hσinf : aleph0 ≤ σ) (hjoint : #(α ⊕ β) ≤ σ)
     (P : Placement E.lab E.arity I α) {S S' : Set I} (hne : S'.Nonempty)
-    (hP : P.NoEvent S S') (par : β → SupportTerm E.lab E.arity I)
+    (hP : P.NoEvent S S') (par : β → EMTerm E.lab E.arity I)
     (hpar : ∀ b, termSupport (par b) ⊆ S') :
     haveI : Nonempty ↥(P.joinSet S') := ⟨⟨P.f hne.some, P.old_mem_joinSet hne.some_mem⟩⟩
     SameNaturalDiagram K E D σ hjoint (P.joint par) (P.normalForm hP par hpar) := by
   haveI : Nonempty ↥(P.joinSet S') := ⟨⟨P.f hne.some, P.old_mem_joinSet hne.some_mem⟩⟩
   have step1 : SameNaturalDiagram K E D σ hjoint (P.joint par)
       (Sum.elim (fun a => (P.z a).restrict (P.joinSet S') (P.termSupport_z_subset S' a))
-        (fun b => (SupportTerm.along P.f (par b)).restrict (P.joinSet S')
+        (fun b => (EMTerm.along P.f (par b)).restrict (P.joinSet S')
           (P.termSupport_par_subset hpar b))) :=
     sameNaturalDiagram_of_along_eq (OrderEmbedding.subtype (· ∈ P.joinSet S')) _ _
       (by rintro (a | b) <;> rfl)
   have step2 := lemma_4_6 K E D σ hjoint hσinf
     (fun a => (P.z a).restrict (P.joinSet S') (P.termSupport_z_subset S' a))
-    (fun b => (SupportTerm.along P.f (par b)).restrict (P.joinSet S')
+    (fun b => (EMTerm.along P.f (par b)).restrict (P.joinSet S')
       (P.termSupport_par_subset hpar b))
     (P.regions S S' hP.2) (P.z_notMem_second hP) (P.par_notMem_first hP hpar)
   exact step1.trans hσinf step2
@@ -941,7 +941,7 @@ theorem sameNaturalDiagram_of_sameProfile_noEvent (hσinf : aleph0 ≤ σ)
     (hjoint : #(α ⊕ β) ≤ σ) (P P' : Placement E.lab E.arity I α) {S S' : Set I}
     (hSS' : S ⊆ S') (hne : S'.Nonempty) (hprof : SameProfile S P P')
     (hP : P.NoEvent S S') (hP' : P'.NoEvent S S')
-    (par : β → SupportTerm E.lab E.arity I) (hpar : ∀ b, termSupport (par b) ⊆ S') :
+    (par : β → EMTerm E.lab E.arity I) (hpar : ∀ b, termSupport (par b) ⊆ S') :
     SameNaturalDiagram K E D σ hjoint (P.joint par) (P'.joint par) := by
   haveI : Nonempty ↥(P.joinSet S') := ⟨⟨P.f hne.some, P.old_mem_joinSet hne.some_mem⟩⟩
   haveI : Nonempty ↥(P'.joinSet S') := ⟨⟨P'.f hne.some, P'.old_mem_joinSet hne.some_mem⟩⟩
@@ -1091,27 +1091,27 @@ variable {K : AbstractElementaryClass.{u}} {I : Type u} [LinearOrder I] [Nonempt
 
 /-- The supports `S_X ⊆ I` of a parameter set `X ⊆ E(I)`, for the fixed term representations
 `supportTermOf` (with one extra point, so that it is nonempty). -/
-noncomputable def paramSupport (E : OrderPresentation K) (X : Set (E.obj I).carrier) : Set I :=
+noncomputable def paramSupport (E : EMBlueprint K) (X : Set (E.obj I).carrier) : Set I :=
   {Classical.arbitrary I} ∪ tupleSupport (fun x : ↥X => supportTermOf E x.1)
 
-theorem paramSupport_nonempty (E : OrderPresentation K) (X : Set (E.obj I).carrier) :
+theorem paramSupport_nonempty (E : EMBlueprint K) (X : Set (E.obj I).carrier) :
     (paramSupport E X).Nonempty :=
   ⟨Classical.arbitrary I, Or.inl rfl⟩
 
-theorem termSupport_subset_paramSupport (E : OrderPresentation K) {X : Set (E.obj I).carrier}
+theorem termSupport_subset_paramSupport (E : EMBlueprint K) {X : Set (E.obj I).carrier}
     {x : (E.obj I).carrier} (hx : x ∈ X) :
     termSupport (supportTermOf E x) ⊆ paramSupport E X :=
   fun _ hi => Or.inr (termSupport_subset_tupleSupport
     (fun x : ↥X => supportTermOf E x.1) ⟨x, hx⟩ hi)
 
-theorem paramSupport_mono (E : OrderPresentation K) {X Y : Set (E.obj I).carrier}
+theorem paramSupport_mono (E : EMBlueprint K) {X Y : Set (E.obj I).carrier}
     (h : X ⊆ Y) : paramSupport E X ⊆ paramSupport E Y := by
   rintro i (hi | hi)
   · exact Or.inl hi
   · obtain ⟨x, hx⟩ := Set.mem_iUnion.mp hi
     exact termSupport_subset_paramSupport E (h x.2) hx
 
-theorem mk_paramSupport_le (E : OrderPresentation K) {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
+theorem mk_paramSupport_le (E : EMBlueprint K) {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
     {X : Set (E.obj I).carrier} (hX : #X ≤ χ) : #(paramSupport E X) ≤ χ := by
   refine (mk_union_le _ _).trans (add_le_of_le hχ ?_ ?_)
   · rw [mk_singleton]; exact one_le_aleph0.trans hχ
@@ -1120,13 +1120,13 @@ theorem mk_paramSupport_le (E : OrderPresentation K) {χ : Cardinal.{u}} (hχ : 
 /-- The placement `P` realizes the joint diagram of the tuple `tgt` with the parameters `p`:
 the placed tuple together with the fixed term representations of the parameters has the
 natural diagram of `tgt`. -/
-def Placement.Solves (E : OrderPresentation K) (D : StableDiagram K)
+def Placement.Solves (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     (P : Placement E.lab E.arity I α) (ρ : Cardinal.{u}) {β : Type u} (hj : #(α ⊕ β) ≤ ρ)
     (p : β → (E.obj I).carrier) (tgt : α ⊕ β → (E.obj I).carrier) : Prop :=
   SameNaturalDiagram K E D ρ hj (P.joint (fun b => supportTermOf E (p b)))
     (fun i => supportTermOf E (tgt i))
 
-variable [CategoricalUnbounded K] {E : OrderPresentation K} {D : StableDiagram K}
+variable [CategoricalInUnboundedlyMany K] {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
 
 /-- Realizing a prescription realizes its restrictions, when the prescriptions restrict
 coherently. -/
@@ -1165,11 +1165,11 @@ theorem exists_local_placement {ρ : Cardinal.{u}} (hρinf : aleph0 ≤ ρ) {β 
   refine sameNaturalDiagram_of_D_same E D hj _ _ hcL hM ?_
   refine D.symm hj hM hM hcL hcL _ _ (D.of_strong hj hM hM hcL hcL _ _ g hρinf hg ?_)
   rintro (a | b)
-  · change g (E.realize (SupportTerm.along e (supportTermOf E (tgt (Sum.inl a))))) =
+  · change g (E.realize (EMTerm.along e (supportTermOf E (tgt (Sum.inl a))))) =
       E.realize (supportTermOf E (g (E.map e (tgt (Sum.inl a)))))
     rw [← E.realize_along, realize_supportTermOf, realize_supportTermOf]
-  · change g (E.realize (SupportTerm.along e (supportTermOf E (tgt (Sum.inr b))))) =
-      E.realize (SupportTerm.along e (supportTermOf E (p b)))
+  · change g (E.realize (EMTerm.along e (supportTermOf E (tgt (Sum.inr b))))) =
+      E.realize (EMTerm.along e (supportTermOf E (p b)))
     rw [← E.realize_along, ← E.realize_along, realize_supportTermOf, realize_supportTermOf]
     exact hgxy b
 
@@ -1186,9 +1186,9 @@ placement solving the prescription of the union has, at every stage, the profile
 the chosen continuations; with no new event at that stage, the no-event comparison would
 identify its diagram on the failing set with that of the chosen continuation. So it has a
 new event at every one of the `σ⁺` stages, but there are at most `σ` events. -/
-theorem compact_placement (E : OrderPresentation K) (D : StableDiagram K)
+theorem compact_placement (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     [WellFoundedLT I] (σ χ : Cardinal.{u}) (hσinf : aleph0 ≤ σ) (hσ : #α ≤ σ)
-    (hχ : ls K + σ < χ) (hpow : χ ^ σ = χ)
+    (hχ : lsNumber K + σ < χ) (hpow : χ ^ σ = χ)
     (hcardI : D.t (σ + χ) ≤ Model.card (E.obj I))
     (q : ∀ {β : Type u}, #β ≤ χ → (β → (E.obj I).carrier) → α ⊕ β → (E.obj I).carrier)
     (hnat : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → (E.obj I).carrier) (hβ' : #β ≤ σ + χ),
@@ -1202,11 +1202,11 @@ theorem compact_placement (E : OrderPresentation K) (D : StableDiagram K)
       ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → (E.obj I).carrier) (hj : #(α ⊕ β) ≤ σ + χ),
         P.Solves E D (σ + χ) hj p (q hβ p) := by
   classical
-  have hσχ : σ ≤ χ := (self_le_add_left σ (ls K)).trans hχ.le
+  have hσχ : σ ≤ χ := (self_le_add_left σ (lsNumber K)).trans hχ.le
   have hχinf : aleph0 ≤ χ := hσinf.trans hσχ
   have hρinf : aleph0 ≤ σ + χ := hσinf.trans (self_le_add_right σ χ)
   have hlab : #E.lab ≤ χ :=
-    (E.lab_small.trans E.ell_eq.le).trans ((self_le_add_right (ls K) σ).trans hχ.le)
+    (E.lab_small.trans E.ell_eq.le).trans ((self_le_add_right (lsNumber K) σ).trans hχ.le)
   have hI : K.Mem (E.obj I) := orderPresentation_obj_mem E I
   have hjoint : ∀ {β : Type u}, #β ≤ χ → #(α ⊕ β) ≤ σ + χ := fun hβ => by
     rw [mk_sum, lift_id, lift_id]; exact add_le_add hσ hβ
@@ -1266,7 +1266,7 @@ theorem compact_placement (E : OrderPresentation K) (D : StableDiagram K)
   -- the `σ⁺` stages and their union
   have hΘ : #(Below (Order.succ σ)) = Order.succ σ := mk_ord_toType _
   have hΘχ : #(Below (Order.succ σ)) ≤ χ :=
-    hΘ.le.trans (Order.succ_le_of_lt (lt_of_le_of_lt (self_le_add_left σ (ls K)) hχ))
+    hΘ.le.trans (Order.succ_le_of_lt (lt_of_le_of_lt (self_le_add_left σ (lsNumber K)) hχ))
   let X : Below (Order.succ σ) → Set (E.obj I).carrier := stageSet G
   have hXcard : ∀ i, #(X i) ≤ χ := mk_stageSet_le hχinf hΘχ G hGcard
   have hXs : #(⋃ i, G (X i)) ≤ χ :=

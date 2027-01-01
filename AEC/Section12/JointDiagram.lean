@@ -26,7 +26,7 @@ open FirstOrder Cardinal
 /-- `h` **preserves the bounded K-diagram** of the occurrence-tagged boundary list `occ`: for every
 infinite bound `σ`, the list and its prescribed image have the same `σ`-diagram in the tops. -/
 def PrescribedBoundaryIso.JointDiagramAt {K : AbstractElementaryClass.{u}} {n : ℕ}
-    {L : Set (Finset (Fin n))} (SD : StableDiagram K) {X Y : GeometricSystem K n L}
+    {L : Set (Finset (Fin n))} (SD : StabilizedTypeDiagram K) {X Y : GeometricSystem K n L}
     (h : PrescribedBoundaryIso K X Y) {α : Type u}
     (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) : Prop :=
   ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)

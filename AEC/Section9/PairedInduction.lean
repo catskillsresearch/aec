@@ -36,7 +36,7 @@ open FirstOrder Cardinal
 `C` at which `C` has boundary completion, the type over `X⁻` of a bounded upper boundary list
 with `b⁻` equals the restriction along `e` of the type of its image with `b⁺`. -/
 theorem infra_9_5_type_claim_of_completion (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] {m : ℕ}
+    [CategoricalInUnboundedlyMany K] {m : ℕ}
     {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {C : CubeScheme K (m + 1)} {p : StationaryPrescription K _ C.W}
     {D : CubeScheme K (m + 1 + 1)}
@@ -111,7 +111,7 @@ dimension one is `infra_9_5_joint_one`; in higher dimensions completion for `C` 
 claim (`infra_9_5_type_claim_of_completion`), and the type claim gives the boundary diagrams
 (`infra_9_5_joint_succ`). -/
 theorem infra_9_5_joint_of_completion (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] {n : ℕ}
+    [CategoricalInUnboundedlyMany K] {n : ℕ}
     {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {C : CubeScheme K n} {p : StationaryPrescription K _ C.W}
     {D : CubeScheme K (n + 1)} {q : StationaryPrescription K _ D.W}
@@ -143,7 +143,7 @@ theorem infra_9_5_joint_of_completion (K : AbstractElementaryClass.{u})
 (text.md:94). At sufficiently closed levels of every stage `C_n` of the iterated construction,
 mark-preserving boundary maps preserve bounded boundary diagrams, and extend to arrows into a
 same-level extension of the target. -/
-theorem infra_9_5_9_6_paired (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_9_5_9_6_paired (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {n : ℕ} {C : CubeScheme K n} {p : StationaryPrescription K _ C.W}
     (hIter : CubeScheme.IteratedIncrement W r n C p) (hC : C.IsMarked) :

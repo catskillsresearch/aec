@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section6.TupleOver
+public import AEC.Section6.GaloisTypeRep
 import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
@@ -23,7 +23,7 @@ def seqJoint {idx ι : Type u} {X : SystemObject K S}
   | Sum.inr j => Z j
 
 /-- The joint list of an actual type with parameters from its base, pushed along the inclusion. -/
-def typeJoint {p : TupleOver K S W hμ base} {ι : Type u}
+def typeJoint {p : GaloisTypeRep K S W hμ base} {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ base)) :
     p.idx ⊕ ι → Occurrence K S (W.asSystem p.hν p.host)
   | Sum.inl i => p.val i
@@ -38,8 +38,8 @@ theorem jointReindex_injective {α ι β : Type u} (ρ : ι → α) (hρ : Funct
   Sum.map_injective.mpr ⟨hρ, Function.injective_id⟩
 
 /-- The subtuple (coordinate reindexing) of an actual type. -/
-def TupleOver.reindex {ι : Type u} (p : TupleOver K S W hμ base) (ρ : ι → p.idx) :
-    TupleOver K S W hμ base where
+def GaloisTypeRep.reindex {ι : Type u} (p : GaloisTypeRep K S W hμ base) (ρ : ι → p.idx) :
+    GaloisTypeRep K S W hμ base where
   ν := p.ν
   hν := p.hν
   host := p.host
@@ -48,7 +48,7 @@ def TupleOver.reindex {ι : Type u} (p : TupleOver K S W hμ base) (ρ : ι → 
   idx := ι
   val := fun j => p.val (ρ j)
 
-theorem typeJoint_reindex {p : TupleOver K S W hμ base} {ι β : Type u}
+theorem typeJoint_reindex {p : GaloisTypeRep K S W hμ base} {ι β : Type u}
     (ρ : ι → p.idx) (Z : β → Occurrence K S (W.asSystem hμ base)) :
     typeJoint (p := p.reindex ρ) Z = typeJoint (p := p) Z ∘ jointReindex ρ := by
   funext t
@@ -127,7 +127,7 @@ concatenation, such that for every parameter enumeration `Z` of size at most `τ
 indices whose joint diagram with `Z` differs from `p ↾ Z` has size at most `|Z| + ℵ₀`.
 The same bound holds for every subtuple of the displayed tuple
 (`ApproximationSequence.subtuple_uniform`). -/
-structure ApproximationSequence (p : TupleOver K S W hμ base) where
+structure ApproximationSequence (p : GaloisTypeRep K S W hμ base) where
   τ : Cardinal.{u}
   κIndex : Type u
   family : κIndex → p.idx → Occurrence K S (W.asSystem hμ base)
@@ -144,7 +144,7 @@ tuple. For an injective reindexing `ρ : ι → p.idx` (a subtuple embedding; ev
 the reindexed type on at most `|Z| + ℵ₀` indices of any parameter query of size at most
 `seq.τ`. The joint of the subtuple is a summand of a reindexing of the full joint, so
 `DiagramEq` of the full joint implies `DiagramEq` of the restriction. -/
-abbrev ApproximationSequence.HasSubtupleBound {p : TupleOver K S W hμ base}
+abbrev ApproximationSequence.HasSubtupleBound {p : GaloisTypeRep K S W hμ base}
     (seq : ApproximationSequence p) : Prop :=
   ∀ {ι : Type u} (ρ : ι → p.idx), Function.Injective ρ →
     ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ base)),
@@ -153,7 +153,7 @@ abbrev ApproximationSequence.HasSubtupleBound {p : TupleOver K S W hμ base}
           (typeJoint (p := p.reindex ρ) Z)
           (seqJoint (fun j => seq.family i (ρ j)) Z)} ≤ #β + aleph0
 
-theorem ApproximationSequence.subtuple_uniform {p : TupleOver K S W hμ base}
+theorem ApproximationSequence.subtuple_uniform {p : GaloisTypeRep K S W hμ base}
     (seq : ApproximationSequence p) : seq.HasSubtupleBound := by
   intro ι ρ hρ β Z hβ
   have hsub : ∀ i : seq.κIndex,
@@ -171,7 +171,7 @@ theorem ApproximationSequence.subtuple_uniform {p : TupleOver K S W hμ base}
         (jointReindex ρ) (jointReindex_injective ρ hρ) hfull
     have hL := typeJoint_reindex (p := p) ρ Z
     have hR := seqJoint_reindex (seq.family i) ρ Z
-    unfold TupleOver.reindex at hL ⊢
+    unfold GaloisTypeRep.reindex at hL ⊢
     exact hL.symm ▸ hR.symm ▸ hpre
   exact (mk_subtype_mono hsub).trans (seq.few_exceptions Z hβ)
 

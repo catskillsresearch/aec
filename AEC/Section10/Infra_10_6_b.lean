@@ -32,8 +32,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_6_pB_seed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
+theorem infra_10_6_pB_seed (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
     (μ : Cardinal.{u}) (hμ : LamClosedLevel K μ) (hlμ : D.lam0 < μ)
     (Bm : Model K.τ) (c : Language.Embedding K.τ D.M0.carrier Bm.carrier) (hBm : K.Mem Bm)
     (hc : K.Strong c) (hBc : Model.card Bm = μ) :
@@ -41,7 +41,7 @@ theorem infra_10_6_pB_seed (K : AbstractElementaryClass.{u}) [CategoricalUnbound
       K.Mem H ∧ K.Strong g ∧ Model.card H = μ ∧ (∀ y, g y ≠ b) ∧ D.realizes H (g.comp c) b := by
   classical
   have hinf : aleph0 ≤ D.lam0 := hD0.1.le
-  have hls0 : ls K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
+  have hls0 : lsNumber K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
   -- a λ₀-section `A` of `Bm` containing the copy of `M₀`
   obtain ⟨A, sA, hA, hsA, hAc, hcov⟩ := exists_strong_hull_exact_card K D.lam0 hls0 hinf Bm hBm
     (by rw [hBc]; exact hlμ.le) (Set.range c) (Cardinal.mk_range_le.trans D.card_eq.le)
@@ -126,7 +126,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- The sufficiently closed single-model levels retain Convention 5.3. -/
-theorem lamClosedLevel_eligible (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
+theorem lamClosedLevel_eligible (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] :
     EligibleSubclass (singleModelData_of_categorical K).eligible
       {μ | LamClosedLevel K μ} := by
   let P := singleModelData_of_categorical K
@@ -139,7 +139,7 @@ theorem lamClosedLevel_eligible (K : AbstractElementaryClass.{u}) [CategoricalUn
   exact ⟨h.2.1, h.1⟩
 
 private theorem named_copy_exists {K : AbstractElementaryClass.{u}}
-    (P : SingleModelData K) (D : MinimalData K)
+    (P : SingleModelData K) (D : MinimalTypeData K)
     {κ : Cardinal.{u}} (hκ : κ ∈ P.eligible) (X0 : SMObject K κ)
     (c0 : Language.Embedding K.τ D.M0.carrier X0.model.carrier) (hc0 : K.Strong c0)
     (hι : #D.M0.carrier < κ) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hκμ : κ ≤ μ)

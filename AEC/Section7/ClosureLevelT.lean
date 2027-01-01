@@ -28,13 +28,13 @@ variable {K : AbstractElementaryClass.{u}}
 noncomputable def infra_78_closedTowerT (P : SingleModelData K) (T : Set Cardinal.{u})
     (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) :
     ℕ → Cardinal.{u}
-  | 0 => Classical.choose (hunb (max κ (Order.succ (max (ls K) ℵ₀))))
+  | 0 => Classical.choose (hunb (max κ (Order.succ (max (lsNumber K) ℵ₀))))
   | n + 1 =>
       let prev := infra_78_closedTowerT P T hunb κ n
       Classical.choose (hunb (Order.succ (max
         (max ((2 : Cardinal.{u}) ^ prev ⊔ closureBound P.D.t P.g prev)
-          (infra_69_pad_recursion prev (max (ls K) ℵ₀) prev (Order.succ prev).ord))
-        (max (infra_78_hBound P prev) (ls K)))))
+          (infra_69_pad_recursion prev (max (lsNumber K) ℵ₀) prev (Order.succ prev).ord))
+        (max (infra_78_hBound P prev) (lsNumber K)))))
 
 theorem infra_78_closedTowerT_mem (P : SingleModelData K) (T : Set Cardinal.{u})
     (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) (n : ℕ) :
@@ -45,7 +45,7 @@ theorem infra_78_closedTowerT_mem (P : SingleModelData K) (T : Set Cardinal.{u})
 
 theorem infra_78_closedTowerT_zero_ge (P : SingleModelData K) (T : Set Cardinal.{u})
     (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) :
-    max κ (Order.succ (max (ls K) ℵ₀)) ≤ infra_78_closedTowerT P T hunb κ 0 :=
+    max κ (Order.succ (max (lsNumber K) ℵ₀)) ≤ infra_78_closedTowerT P T hunb κ 0 :=
   (Classical.choose_spec (hunb _)).1
 
 
@@ -53,10 +53,10 @@ theorem infra_78_closedTowerT_succ_gt (P : SingleModelData K) (T : Set Cardinal.
     (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (κ : Cardinal.{u}) (n : ℕ) :
     max (max ((2 : Cardinal.{u}) ^ infra_78_closedTowerT P T hunb κ n ⊔
         closureBound P.D.t P.g (infra_78_closedTowerT P T hunb κ n))
-      (infra_69_pad_recursion (infra_78_closedTowerT P T hunb κ n) (max (ls K) ℵ₀)
+      (infra_69_pad_recursion (infra_78_closedTowerT P T hunb κ n) (max (lsNumber K) ℵ₀)
         (infra_78_closedTowerT P T hunb κ n) (Order.succ (infra_78_closedTowerT P T hunb κ n)).ord))
       (max (infra_78_hBound P (infra_78_closedTowerT P T hunb κ n))
-        (ls K)) <
+        (lsNumber K)) <
       infra_78_closedTowerT P T hunb κ (n + 1) :=
   Order.succ_le_iff.mp (Classical.choose_spec (hunb _)).1
 
@@ -66,26 +66,26 @@ dominate the closure-tower step of `infra_78_closedTowerT` has its supremum in `
 theorem infra_78_towerT_sup_mem_of (P : SingleModelData K) (T : Set Cardinal.{u})
     (hsup : CountablySupClosed T) (κ : Cardinal.{u}) (tower : ℕ → Cardinal.{u})
     (hmem : ∀ n, tower n ∈ T)
-    (h0 : max κ (Order.succ (max (ls K) ℵ₀)) ≤ tower 0)
+    (h0 : max κ (Order.succ (max (lsNumber K) ℵ₀)) ≤ tower 0)
     (hgt : ∀ n, max (max ((2 : Cardinal.{u}) ^ tower n ⊔ closureBound P.D.t P.g (tower n))
-      (infra_69_pad_recursion (tower n) (max (ls K) ℵ₀) (tower n) (Order.succ (tower n)).ord))
-      (max (infra_78_hBound P (tower n)) (ls K)) < tower (n + 1)) :
+      (infra_69_pad_recursion (tower n) (max (lsNumber K) ℵ₀) (tower n) (Order.succ (tower n)).ord))
+      (max (infra_78_hBound P (tower n)) (lsNumber K)) < tower (n + 1)) :
     κ ≤ (⨆ n, tower n) ∧ (⨆ n, tower n) ∈ General.closureTail P T := by
   have hsm : StrictMono tower := by
     refine strictMono_nat_of_lt_succ fun n => ?_
     refine ((cantor _).trans_le ?_).trans (hgt n)
     exact le_sup_left.trans ((le_max_left _ _).trans (le_max_left _ _))
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let t := P.D.t
   let g := P.g
   let μ : Cardinal.{u} := ⨆ n, tower n
   have hle : ∀ n, tower n ≤ μ := fun n => le_ciSup (f := tower) bddAbove_of_small n
-  have h0' : max κ (Order.succ (max (ls K) ℵ₀)) ≤ μ :=
+  have h0' : max κ (Order.succ (max (lsNumber K) ℵ₀)) ≤ μ :=
     h0.trans (hle 0)
   have hμge : κ ≤ μ := le_trans (le_max_left _ _) h0'
   have hinf : ℵ₀ ≤ μ :=
-    le_trans (le_max_right (ls K) ℵ₀)
-      (le_trans (le_of_lt (Order.lt_succ (max (ls K) ℵ₀)))
+    le_trans (le_max_right (lsNumber K) ℵ₀)
+      (le_trans (le_of_lt (Order.lt_succ (max (lsNumber K) ℵ₀)))
         (le_trans (le_max_right κ _) h0'))
   have hbelow : ∀ x, x < μ → ∃ n, x < tower n := fun x hx =>
     (lt_ciSup_iff' (f := tower) bddAbove_of_small).mp hx
@@ -112,10 +112,10 @@ theorem infra_78_towerT_sup_mem_of (P : SingleModelData K) (T : Set Cardinal.{u}
     · rw [Set.mem_singleton_iff] at hu
       subst hu
       exact (le_sup_right.trans hbound).trans_lt hstep
-  have hls : ls K < μ := by
-    refine (Order.lt_succ (ls K)).trans_le ?_
+  have hls : lsNumber K < μ := by
+    refine (Order.lt_succ (lsNumber K)).trans_le ?_
     refine le_trans ?_ h0'
-    exact le_trans (Order.succ_le_succ (le_max_left (ls K) ℵ₀)) (le_max_right κ _)
+    exact le_trans (Order.succ_le_succ (le_max_left (lsNumber K) ℵ₀)) (le_max_right κ _)
   have hel : μ ∈ P.eligible := ⟨hclosedFun, hls⟩
   have hrec : ∀ σ, ℵ₀ ≤ σ → σ < μ → ∀ β₀, β₀ < μ →
       infra_69_pad_recursion_closed σ b β₀ μ := by
@@ -181,13 +181,13 @@ below the previous member"). -/
 noncomputable def general_closedTowerG (P : SingleModelData K) (T : Set Cardinal.{u})
     (hunb : ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) (g : Cardinal.{u} → Cardinal.{u})
     (κ : Cardinal.{u}) : ℕ → Cardinal.{u}
-  | 0 => Classical.choose (hunb (max κ (Order.succ (max (ls K) ℵ₀))))
+  | 0 => Classical.choose (hunb (max κ (Order.succ (max (lsNumber K) ℵ₀))))
   | n + 1 =>
       let prev := general_closedTowerG P T hunb g κ n
       Classical.choose (hunb (Order.succ (max (max
         (max ((2 : Cardinal.{u}) ^ prev ⊔ closureBound P.D.t P.g prev)
-          (infra_69_pad_recursion prev (max (ls K) ℵ₀) prev (Order.succ prev).ord))
-        (max (infra_78_hBound P prev) (ls K))) (gBelow g prev))))
+          (infra_69_pad_recursion prev (max (lsNumber K) ℵ₀) prev (Order.succ prev).ord))
+        (max (infra_78_hBound P prev) (lsNumber K))) (gBelow g prev))))
 
 /-- **Closure of the tail under a bound.** For every bound `g` the closure tail `closureTail P T`
 has arbitrarily large members above `ℵ₀` closed under `g`: the supremum of `general_closedTowerG`. -/
@@ -202,14 +202,14 @@ theorem general_closedTail_under (P : SingleModelData K) (T : Set Cardinal.{u})
     cases n with
     | zero => exact (Classical.choose_spec (hunb _)).2
     | succ n => exact (Classical.choose_spec (hunb _)).2
-  have h0 : max κ (Order.succ (max (ls K) ℵ₀)) ≤ tower 0 := (Classical.choose_spec (hunb _)).1
+  have h0 : max κ (Order.succ (max (lsNumber K) ℵ₀)) ≤ tower 0 := (Classical.choose_spec (hunb _)).1
   have hgt' : ∀ n, max (max (max ((2 : Cardinal.{u}) ^ tower n ⊔ closureBound P.D.t P.g (tower n))
-      (infra_69_pad_recursion (tower n) (max (ls K) ℵ₀) (tower n) (Order.succ (tower n)).ord))
-      (max (infra_78_hBound P (tower n)) (ls K))) (gBelow g (tower n)) < tower (n + 1) :=
+      (infra_69_pad_recursion (tower n) (max (lsNumber K) ℵ₀) (tower n) (Order.succ (tower n)).ord))
+      (max (infra_78_hBound P (tower n)) (lsNumber K))) (gBelow g (tower n)) < tower (n + 1) :=
     fun n => Order.succ_le_iff.mp (Classical.choose_spec (hunb _)).1
   have hgt : ∀ n, max (max ((2 : Cardinal.{u}) ^ tower n ⊔ closureBound P.D.t P.g (tower n))
-      (infra_69_pad_recursion (tower n) (max (ls K) ℵ₀) (tower n) (Order.succ (tower n)).ord))
-      (max (infra_78_hBound P (tower n)) (ls K)) < tower (n + 1) :=
+      (infra_69_pad_recursion (tower n) (max (lsNumber K) ℵ₀) (tower n) (Order.succ (tower n)).ord))
+      (max (infra_78_hBound P (tower n)) (lsNumber K)) < tower (n + 1) :=
     fun n => lt_of_le_of_lt (le_max_left _ _) (hgt' n)
   obtain ⟨hκ, hcl⟩ := infra_78_towerT_sup_mem_of P T hsup κ tower hmem h0 hgt
   have hsm : StrictMono tower := by
@@ -219,7 +219,7 @@ theorem general_closedTail_under (P : SingleModelData K) (T : Set Cardinal.{u})
   have hle : ∀ n, tower n ≤ ⨆ n, tower n := fun n => le_ciSup (f := tower) bddAbove_of_small n
   refine ⟨_, hκ, hcl, ?_, ?_⟩
   · refine lt_of_lt_of_le ?_ (h0.trans (hle 0))
-    exact lt_of_le_of_lt (le_max_right (ls K) ℵ₀) ((Order.lt_succ _).trans_le (le_max_right _ _))
+    exact lt_of_le_of_lt (le_max_right (lsNumber K) ℵ₀) ((Order.lt_succ _).trans_le (le_max_right _ _))
   · intro σ _ hσ
     obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := tower) bddAbove_of_small).mp hσ
     exact ((le_gBelow g hn).trans_lt (lt_of_le_of_lt (le_max_right _ _) (hgt' n))).trans_le
@@ -264,7 +264,7 @@ theorem testingClosed_countablySupClosed {S : SystemShape.{u}} {W : WorkingSchem
       refine ⟨hworking, fun u hu => ⟨fun θ hθinf hθμ => ?_⟩⟩
       obtain ⟨n, hn⟩ := hbelow hθμ
       exact (((hel n).1.closed u hu).below θ hθinf hn).trans_le (hle n)
-    have hls : ls K < μ := lt_trans (hel 0).2 (hlt 0)
+    have hls : lsNumber K < μ := lt_trans (hel 0).2 (hlt 0)
     have hPel : μ ∈ P.eligible := ⟨hclosedFun, hls⟩
     have hμT : μ ∈ T := hsup.sup f (fun n => (hf n).1.1) hstrict
     refine ⟨⟨hμT, ?_, ?_⟩, lt_of_lt_of_le (hf 0).2.1 (hle 0), ?_⟩
@@ -278,7 +278,7 @@ theorem testingClosed_countablySupClosed {S : SystemShape.{u}} {W : WorkingSchem
         have hβN : β₀ < f N :=
           hnβ.trans_le (StrictMono.monotone hstrict (le_max_right nσ nβ))
         have hTN : f N ∈ infra_73_tailSet P σ := (hf N).1.2.1 σ hσ hσN
-        have hpad : infra_69_pad_recursion σ (max (ls K) ℵ₀) β₀ (Order.succ σ).ord < f N := by
+        have hpad : infra_69_pad_recursion σ (max (lsNumber K) ℵ₀) β₀ (Order.succ σ).ord < f N := by
           simpa [infra_69_pad_recursion_closed] using hTN.1.2 β₀ hβN
         exact hpad.trans_le (hle N)
       · have hT : f nσ ∈ infra_73_tailSet P σ := (hf nσ).1.2.1 σ hσ hnσ

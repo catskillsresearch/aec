@@ -35,7 +35,7 @@ theorem infra_78_move_query_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    {p : TupleOver K oneVertexShape P.scheme hν A}
+    {p : GaloisTypeRep K oneVertexShape P.scheme hν A}
     (seq : ApproximationSequence p) {ι : Type u}
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) (hιν : #ι < ν) :
     ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A),
@@ -62,7 +62,7 @@ theorem infra_78_common_move_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    {q : TupleOver K oneVertexShape P.scheme hν A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hν A}
     (seq seq' : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) (hιν : #ι < ν) :
     ∃ Z1 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A),
@@ -103,49 +103,49 @@ structure Infra78ChartSupportMixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hν A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hν A)
     (seq : ApproximationSequence p) where
   I : Type u
   linOrder : LinearOrder I
   nonempty : Nonempty I
   wf : WellFoundedLT I
   hIcard : Cardinal.mk I = μ
-  hImem : K.Mem (@OrderPresentation.obj K P.E I linOrder nonempty)
+  hImem : K.Mem (@EMBlueprint.obj K P.E I linOrder nonempty)
   χ : Cardinal.{u}
-  hχls : ls K + σ < χ
+  hχlsNumber : lsNumber K + σ < χ
   hχμ : χ < μ
   hpow : χ ^ σ = χ
   /-- Majority prescriptions need `#β ≤ seq.τ`; we take Prop 4.9’s `χ` equal to the arity. -/
   hχτ : χ = seq.τ
   /-- Stationarity length: `#β + ℵ₀ ≤ χ + ℵ₀ < #κIndex` for majority uniqueness. -/
   hκ : χ + aleph0 < #seq.κIndex
-  htestχ : P.g σ + ls K ≤ χ
-  eB : (@OrderPresentation.obj K P.E I linOrder nonempty).carrier ≃[K.τ] B.model.carrier
+  htestχ : P.g σ + lsNumber K ≤ χ
+  eB : (@EMBlueprint.obj K P.E I linOrder nonempty).carrier ≃[K.τ] B.model.carrier
   qPres : ∀ {β : Type u}, #β ≤ χ →
-    (β → (@OrderPresentation.obj K P.E I linOrder nonempty).carrier) →
-    p.idx ⊕ β → (@OrderPresentation.obj K P.E I linOrder nonempty).carrier
+    (β → (@EMBlueprint.obj K P.E I linOrder nonempty).carrier) →
+    p.idx ⊕ β → (@EMBlueprint.obj K P.E I linOrder nonempty).carrier
   hnat : ∀ {β : Type u} (hβ : #β ≤ χ)
-    (params : β → (@OrderPresentation.obj K P.E I linOrder nonempty).carrier)
+    (params : β → (@EMBlueprint.obj K P.E I linOrder nonempty).carrier)
     (hpar : #β ≤ σ + χ)
     (hcardI : P.D.t (σ + χ) ≤
-      Model.card (@OrderPresentation.obj K P.E I linOrder nonempty)),
+      Model.card (@EMBlueprint.obj K P.E I linOrder nonempty)),
     P.D.same hpar hImem hImem hcardI hcardI
       (fun b => qPres hβ params (Sum.inr b)) params
   /-- Pointwise recovery of parameters (stronger than `hnat`; from majority construction). -/
   hinr : ∀ {β : Type u} (hβ : #β ≤ χ)
-    (params : β → (@OrderPresentation.obj K P.E I linOrder nonempty).carrier)
+    (params : β → (@EMBlueprint.obj K P.E I linOrder nonempty).carrier)
     (b : β), qPres hβ params (Sum.inr b) = params b
   hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ)
-    (params : β → (@OrderPresentation.obj K P.E I linOrder nonempty).carrier)
+    (params : β → (@EMBlueprint.obj K P.E I linOrder nonempty).carrier)
     (ι : β' → β) (hjoint : #(p.idx ⊕ β') ≤ σ + χ)
     (hcardI : P.D.t (σ + χ) ≤
-      Model.card (@OrderPresentation.obj K P.E I linOrder nonempty)),
+      Model.card (@EMBlueprint.obj K P.E I linOrder nonempty)),
     P.D.same hjoint hImem hImem hcardI hcardI
       (fun i => qPres hβ params (Sum.map id ι i))
       (qPres hβ' (fun b => params (ι b)))
   /-- Each prescription is a moved majority answer on `B` (with move diagrams). -/
   hmajPres : ∀ {β : Type u} (hβ : #β ≤ χ)
-    (params : β → (@OrderPresentation.obj K P.E I linOrder nonempty).carrier),
+    (params : β → (@EMBlueprint.obj K P.E I linOrder nonempty).carrier),
     ∃ (Z0 : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A)),
       (∀ i : seq.κIndex,
         P.scheme.DiagramEq (X := A) (Y := B) (seqJoint (seq.family i) Z0)
@@ -164,7 +164,7 @@ theorem infra_78_majority_reindex_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (_hf : P.scheme.permitted (X := A) (Y := B) f)
-    {p : TupleOver K oneVertexShape P.scheme hν A}
+    {p : GaloisTypeRep K oneVertexShape P.scheme hν A}
     (hνμ : ν ≤ μ) (seq : ApproximationSequence p) (hτμ : seq.τ < μ)
     (hκ : seq.τ + aleph0 < #seq.κIndex)
     {β β' : Type u}
@@ -302,7 +302,7 @@ theorem infra_78_moved_majority_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    {p : TupleOver K oneVertexShape P.scheme hν A}
+    {p : GaloisTypeRep K oneVertexShape P.scheme hν A}
     (hνμ : ν ≤ μ) (seq : ApproximationSequence p) (hτν : seq.τ < ν)
     (hκ : seq.τ + aleph0 < #seq.κIndex)
     {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
@@ -374,20 +374,20 @@ theorem infra_78_moved_majority_mixed
   exact ⟨Z0, i, hmove, hgood, hmaj⟩
 
 /-- **E5b.** Prop 4.9 prescriptions from per-query moved majority answers (`χ = seq.τ`).
-`hls` lets `same_relevel` use intermediate bound `σ + seq.τ` (no extra `ls` bump). -/
+`hls` lets `same_relevel` use intermediate bound `σ + seq.τ` (no extra `lsNumber` bump). -/
 theorem infra_78_majority_qPres_mixed
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {ν μ : Cardinal.{u}} {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    {p : TupleOver K oneVertexShape P.scheme hν A}
+    {p : GaloisTypeRep K oneVertexShape P.scheme hν A}
     (hνμ : ν ≤ μ) (seq : ApproximationSequence p) (hτν : seq.τ < ν)
     (hκ : seq.τ + aleph0 < #seq.κIndex)
     {I : Type u} [linOrder : LinearOrder I] [nonempty : Nonempty I]
     (hImem : K.Mem (P.E.obj I))
     (eB : (P.E.obj I).carrier ≃[K.τ] B.model.carrier)
-    (hidx : #p.idx ≤ σ) (hσμ : σ < μ) (hls : ls K ≤ σ + seq.τ) :
+    (hidx : #p.idx ≤ σ) (hσμ : σ < μ) (hls : lsNumber K ≤ σ + seq.τ) :
     ∃ (qPres : ∀ {β : Type u}, #β ≤ seq.τ →
         (β → (P.E.obj I).carrier) → p.idx ⊕ β → (P.E.obj I).carrier),
       (∀ {β : Type u} (hβ : #β ≤ seq.τ) (params : β → (P.E.obj I).carrier)
@@ -526,12 +526,12 @@ theorem infra_78_chart_support_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hν A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hν A)
     (hidx : #p.idx ≤ σ)
     (hνμ : ν ≤ μ) (seq : ApproximationSequence p) (hτν : seq.τ < ν)
     (hκ : seq.τ + aleph0 < #seq.κIndex)
-    (hχls : ls K + σ < seq.τ) (hpow : seq.τ ^ σ = seq.τ)
-    (htestχ : P.g σ + ls K ≤ seq.τ) :
+    (hχlsNumber : lsNumber K + σ < seq.τ) (hpow : seq.τ ^ σ = seq.τ)
+    (htestχ : P.g σ + lsNumber K ≤ seq.τ) :
     Nonempty (Infra78ChartSupportMixed (hμ := hμ) P σ f hf p seq) := by
   classical
   have hτμ : seq.τ < μ := hτν.trans_le hνμ
@@ -539,9 +539,9 @@ theorem infra_78_chart_support_mixed
   have hκ0 : aleph0 < #seq.κIndex :=
     (self_le_add_left aleph0 seq.τ).trans_lt hκ
   obtain ⟨I, linOrder, nonempty, wf, hIcard, hImem, eB⟩ := infra_610_chart_of_B P hμ B
-  have hls : ls K ≤ σ + seq.τ := by
-    have h1 : ls K ≤ ls K + σ := le_self_add
-    have h2 : ls K + σ ≤ seq.τ := hχls.le
+  have hls : lsNumber K ≤ σ + seq.τ := by
+    have h1 : lsNumber K ≤ lsNumber K + σ := le_self_add
+    have h2 : lsNumber K + σ ≤ seq.τ := hχlsNumber.le
     have h3 : seq.τ ≤ σ + seq.τ := self_le_add_left _ _
     exact h1.trans (h2.trans h3)
   obtain ⟨qPres, hnat, hinr, hcoh, hmajPres⟩ :=
@@ -554,7 +554,7 @@ theorem infra_78_chart_support_mixed
     hIcard := hIcard
     hImem := hImem
     χ := seq.τ
-    hχls := hχls
+    hχlsNumber := hχlsNumber
     hχμ := hτμ
     hpow := hpow
     hχτ := rfl
@@ -577,17 +577,17 @@ theorem infra_78_placement_mu_hull_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     {f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B)}
     {hf : P.scheme.permitted (X := A) (Y := B) f}
-    {p : TupleOver K oneVertexShape P.scheme hν A} {seq : ApproximationSequence p}
+    {p : GaloisTypeRep K oneVertexShape P.scheme hν A} {seq : ApproximationSequence p}
     (data : Infra78ChartSupportMixed (hμ := hμ) P σ f hf p seq)
     (hidx : #p.idx ≤ σ) (hσμ : σ < μ)
     {J : Type u} [LinearOrder J] [Nonempty J]
     (emb : Language.Embedding K.τ
-      (@OrderPresentation.obj K P.E data.I data.linOrder data.nonempty).carrier
+      (@EMBlueprint.obj K P.E data.I data.linOrder data.nonempty).carrier
       (P.E.obj J).carrier)
     (hemb : K.Strong emb) (z : p.idx → (P.E.obj J).carrier) (hJ : K.Mem (P.E.obj J)) :
     ∃ (N : Model K.τ) (i : Language.Embedding K.τ N.carrier (P.E.obj J).carrier)
       (j : Language.Embedding K.τ
-        (@OrderPresentation.obj K P.E data.I data.linOrder data.nonempty).carrier N.carrier)
+        (@EMBlueprint.obj K P.E data.I data.linOrder data.nonempty).carrier N.carrier)
       (zN : p.idx → N.carrier),
       K.Mem N ∧ Model.card N = μ ∧ K.Strong i ∧ K.Strong j ∧
         (∀ a, i (j a) = emb a) ∧ ∀ a, i (zN a) = z a := by
@@ -596,7 +596,7 @@ theorem infra_78_placement_mu_hull_mixed
   letI := data.nonempty
   have hμinf : aleph0 ≤ μ := P.aleph0_le hμ
   have hIc : Model.card
-      (@OrderPresentation.obj K P.E data.I data.linOrder data.nonempty) = μ :=
+      (@EMBlueprint.obj K P.E data.I data.linOrder data.nonempty) = μ :=
     SingleModelData.card_obj_eq (P := P) hμ data.I data.hIcard
   have hEJ : μ ≤ Model.card (P.E.obj J) :=
     hIc.symm.trans_le (mk_le_of_injective emb.injective)
@@ -611,7 +611,7 @@ theorem infra_78_placement_mu_hull_mixed
   have himgA : ∀ a, ∃ x, i x = emb a := fun a => hcov _ (Or.inl ⟨a, rfl⟩)
   have himgZ : ∀ a, ∃ x, i x = z a := fun a => hcov _ (Or.inr ⟨a, rfl⟩)
   let j : Language.Embedding K.τ
-      (@OrderPresentation.obj K P.E data.I data.linOrder data.nonempty).carrier N.carrier :=
+      (@EMBlueprint.obj K P.E data.I data.linOrder data.nonempty).carrier N.carrier :=
     factorEmbedding emb i himgA
   have hj : K.Strong j := strong_factorEmbedding emb i hemb hi himgA
   choose zN hzN using himgZ
@@ -624,8 +624,8 @@ theorem infra_78_tied_of_majority_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    (p : TupleOver K oneVertexShape P.scheme hν A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hν A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx)
     (seq : ApproximationSequence p) (hlong : seq.τ + ℵ₀ < #(seq.κIndex))
     (χ : Cardinal.{u}) (hχ : χ ≤ seq.τ)
     (hmaj : ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
@@ -663,10 +663,10 @@ theorem infra_78_tied_placement_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hν A) (hidx : #p.idx ≤ σ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hν A) (hidx : #p.idx ≤ σ)
     (seq : ApproximationSequence p)
     (data : Infra78ChartSupportMixed (hμ := hμ) P σ f hf p seq) :
-    ∃ (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
+    ∃ (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
       ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
         #ι ≤ seq.τ → ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A),
           infra_78_isMoveMixed f seq Z Z0 ∧
@@ -675,10 +675,10 @@ theorem infra_78_tied_placement_mixed
   letI := data.linOrder
   letI := data.nonempty
   haveI := data.wf
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   obtain ⟨J, linJ, nonJ, fIJ, z, hJ, hPlace⟩ :=
     @proposition_4_9 K _ P.E P.D data.I data.linOrder data.nonempty data.wf
-      p.idx σ data.χ hσ hidx data.hχls data.hpow data.hImem data.qPres data.hnat data.hcoh
+      p.idx σ data.χ hσ hidx data.hχlsNumber data.hpow data.hImem data.qPres data.hnat data.hcoh
   letI := linJ
   letI := nonJ
   obtain ⟨N, i, j, zN, hN, hcN, hi, hj, hij, hiz⟩ :=
@@ -691,7 +691,7 @@ theorem infra_78_tied_placement_mixed
   let embB : Language.Embedding K.τ B.model.carrier top.model.carrier :=
     φ.toEmbedding.comp (j.comp data.eB.symm.toEmbedding)
   have hembB : K.Strong embB := K.strong_trans _ _ (K.strong_trans _ _ hsB hj) hφ
-  let qB : TupleOver K oneVertexShape P.scheme hμ B :=
+  let qB : GaloisTypeRep K oneVertexShape P.scheme hμ B :=
     { ν := μ
       hν := hμ
       host := top
@@ -728,9 +728,9 @@ theorem infra_78_tied_placement_mixed
   have hjoint : #(p.idx ⊕ ι) ≤ ρ := by
     rw [mk_sum, lift_id, lift_id]
     exact add_le_add hidx hιχ
-  have hls : ls K ≤ ρ := by
-    have h1 : ls K ≤ ls K + σ := le_self_add
-    have h2 : ls K + σ < data.χ := data.hχls
+  have hls : lsNumber K ≤ ρ := by
+    have h1 : lsNumber K ≤ lsNumber K + σ := le_self_add
+    have h2 : lsNumber K + σ < data.χ := data.hχlsNumber
     exact h1.trans (h2.le.trans le_add_self)
   have hIc : Model.card (P.E.obj data.I) = μ :=
     SingleModelData.card_obj_eq (P := P) hμ data.I data.hIcard
@@ -820,17 +820,17 @@ theorem infra_78_tied_at_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hν A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hν A)
     (hpν : p.ν = ν) (hidx : #p.idx ≤ σ) (lam : Cardinal.{u}) (hlam : lam < ν) :
-    ∃ (seq : ApproximationSequence p) (qB : TupleOver K oneVertexShape P.scheme hμ B)
-      (eB : p.idx ≃ qB.idx), qB.ν = μ ∧ lam ≤ seq.τ ∧ P.g σ + ls K ≤ seq.τ ∧
+    ∃ (seq : ApproximationSequence p) (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
+      (eB : p.idx ≃ qB.idx), qB.ν = μ ∧ lam ≤ seq.τ ∧ P.g σ + lsNumber K ≤ seq.τ ∧
       seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < ν ∧
       ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
         #ι ≤ seq.τ → ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A),
           infra_78_isMoveMixed f seq Z Z0 ∧
           IsMajorityValue seq Z0 qB.hν qB.host (infra_612_anchored eB qB.incl qB.val Z) := by
   have hσlt : σ < ν := (Order.lt_succ σ).trans_le hσν
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let τ0 : Cardinal.{u} := testCardinal b P.g σ
   have hτ0 : ℵ₀ ≤ τ0 := by
     change ℵ₀ ≤ (2 : Cardinal.{u}) ^ (P.g σ + b + σ + aleph0)
@@ -846,7 +846,7 @@ theorem infra_78_tied_at_mixed
     exact add_lt_of_lt (P.aleph0_le hν) h2 (P.aleph0_lt hν)
   have hτ0ν : τ0 < ν :=
     hν.1.working.strongLimit.isStrongPrelimit hexp0
-  obtain ⟨χ, hχls, hχν, hpow, hτ0χ', htestχ⟩ :=
+  obtain ⟨χ, hχlsNumber, hχν, hpow, hτ0χ', htestχ⟩ :=
     infra_610_choose_chi P σ hσ hν hσlt (max τ0 lam) (max_lt hτ0ν hlam)
   have hτ0χ : τ0 ≤ χ := (le_max_left _ _).trans hτ0χ'
   have hlamχ : lam ≤ χ := (le_max_right _ _).trans hτ0χ'
@@ -869,9 +869,9 @@ theorem infra_78_tied_at_mixed
               (le_self_add : (P.g σ + b) + σ ≤ ((P.g σ + b) + σ) + aleph0)))).trans_le hτ0χ
       exact hστ.le.trans (Order.le_succ _)
     exact hmul.trans_lt (by rw [hκσ]; exact hκν)
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) ν := by
-    have hβ : max (max σ τ) (max (ls K) ℵ₀) < ν :=
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) ν := by
+    have hβ : max (max σ τ) (max (lsNumber K) ℵ₀) < ν :=
       max_lt (max_lt hσlt hτν) (max_lt (P.ls_lt hν) (P.aleph0_lt hν))
     exact hrec.2 _ hβ
   obtain ⟨seq, hseqτ, hseqκ⟩ :=
@@ -880,9 +880,9 @@ theorem infra_78_tied_at_mixed
   have hκIndex : seq.τ + aleph0 < #seq.κIndex := by
     rw [hseqκ, hseqτ, add_eq_left hτ hτ]
     exact Order.lt_succ τ
-  have hχls' : ls K + σ < seq.τ := hseqτ ▸ hχls
+  have hχls' : lsNumber K + σ < seq.τ := hseqτ ▸ hχlsNumber
   have hpow' : seq.τ ^ σ = seq.τ := by rw [hseqτ]; exact hpow
-  have htestχ' : P.g σ + ls K ≤ seq.τ := hseqτ ▸ htestχ
+  have htestχ' : P.g σ + lsNumber K ≤ seq.τ := hseqτ ▸ htestχ
   obtain ⟨data⟩ :=
     infra_78_chart_support_mixed P σ hσ hν hμ (hσν.trans hνμ) f hf p hidx hνμ seq hseqτν
       hκIndex hχls' hpow' htestχ'
@@ -914,9 +914,9 @@ theorem infra_78_tied_free_lift_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hν A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hν A)
     (hpν : p.ν = ν) (hidx : #p.idx ≤ σ) :
-    ∃ (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
+    ∃ (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
       (∀ {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A)),
         #β < ν →
         P.scheme.DiagramEq (X := p.host) (Y := qB.host)
@@ -929,7 +929,7 @@ theorem infra_78_tied_free_lift_mixed
   have hidxμ : #p.idx < μ := hidx.trans_lt hσltμ
   have h0ν : (0 : Cardinal.{u}) < ν := aleph0_pos.trans (P.aleph0_lt hν)
   -- placements answer every bounded query they cover by the type of `p`
-  have hanswer : ∀ (seqX : ApproximationSequence p) (qX : TupleOver K oneVertexShape P.scheme hμ B)
+  have hanswer : ∀ (seqX : ApproximationSequence p) (qX : GaloisTypeRep K oneVertexShape P.scheme hμ B)
       (eX : p.idx ≃ qX.idx), seqX.τ + ℵ₀ < #(seqX.κIndex) →
       (∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
         #ι ≤ seqX.τ → ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A),
@@ -947,9 +947,9 @@ theorem infra_78_tied_free_lift_mixed
       (fun Z hZ => hmajX Z hZ) seq' Z Z0' hlong' hι' hιX hιν hmv
   -- two placements covering the test size have one Galois type over `B`
   have hsame : ∀ (seq1 seq2 : ApproximationSequence p)
-      (q1 q2 : TupleOver K oneVertexShape P.scheme hμ B) (e1 : p.idx ≃ q1.idx)
+      (q1 q2 : GaloisTypeRep K oneVertexShape P.scheme hμ B) (e1 : p.idx ≃ q1.idx)
       (e2 : p.idx ≃ q2.idx), q1.ν = μ → q2.ν = μ →
-      P.g σ + ls K ≤ seq1.τ → P.g σ + ls K ≤ seq2.τ →
+      P.g σ + lsNumber K ≤ seq1.τ → P.g σ + lsNumber K ≤ seq2.τ →
       seq1.τ + ℵ₀ < #(seq1.κIndex) → seq2.τ + ℵ₀ < #(seq2.κIndex) →
       (∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
         #ι ≤ seq1.τ → ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A),
@@ -1011,7 +1011,7 @@ theorem infra_78_tied_free_lift_mixed
   intro t
   cases t with
   | inl k =>
-    simp only [infra_612_anchored, alignJoint, typeJoint, TupleOver.restrict, Equiv.symm_symm]
+    simp only [infra_612_anchored, alignJoint, typeJoint, GaloisTypeRep.restrict, Equiv.symm_symm]
   | inr b => rfl
 
 /-- **`infra_78_tuple_amalgam_large` when `#B₁` is a categoricity cardinal `≥ t(μ)` (proved,
@@ -1019,8 +1019,8 @@ cycle 93).** Chart `B₁` onto `E(Below #B₁)`; the image of `A` and of `d₁` 
 sub-presentation `E(I)`, `#I = μ`; the level-`μ` amalgam of Theorem 4.11 identifies `d₀` with the
 restricted tuple, and it embeds over `E(I)` into `E(Below #B₁)` (`exists_strong_embedding_over`).
 The amalgam is `B₁` itself. -/
-theorem infra_78_tuple_amalgam_large_cat [CategoricalUnbounded K]
-    {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
+theorem infra_78_tuple_amalgam_large_cat [CategoricalInUnboundedlyMany K]
+    {E : EMBlueprint K} {D : StabilizedTypeDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
     {μ : Cardinal.{u}} (hL : ClosedLevel K E D g μ) {σ : Cardinal.{u}}
     (hσinf : aleph0 ≤ σ) (hσ : σ < μ) {α : Type u} (hα : #α ≤ σ) (A B₀ B₁ : Model K.τ)
     (f₀ : Language.Embedding K.τ A.carrier B₀.carrier)
@@ -1029,7 +1029,7 @@ theorem infra_78_tuple_amalgam_large_cat [CategoricalUnbounded K]
     (hA : K.Mem A) (hB₀ : K.Mem B₀) (hB₁ : K.Mem B₁) (hf₀ : K.Strong f₀) (hf₁ : K.Strong f₁)
     (hcA : Model.card A = μ) (hc₀ : Model.card B₀ = μ)
     (hcat : Categorical K (Model.card B₁)) (ht : D.t μ ≤ Model.card B₁)
-    (htest : ∀ {β : Type u} (_ : #β ≤ g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+    (htest : ∀ {β : Type u} (_ : #β ≤ g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
       (_ : ρ < μ) (p : β → A.carrier) (hjoint : #(α ⊕ β) ≤ ρ)
       (h₀ : D.t ρ ≤ Model.card B₀) (h₁ : D.t ρ ≤ Model.card B₁),
       D.same hjoint hB₀ hB₁ h₀ h₁
@@ -1078,7 +1078,7 @@ theorem infra_78_tuple_amalgam_large_cat [CategoricalUnbounded K]
     Classical.choose_spec (hpre _ (Or.inr ⟨i, rfl⟩))
   let r : Language.Embedding K.τ (E.obj I).carrier B₁.carrier := c.symm.toEmbedding.comp (E.map ι)
   have hr : K.Strong r := K.strong_trans _ _ hιs (strong_of_equiv K c.symm hEJ)
-  have htest' : ∀ {β : Type u} (_ : #β ≤ g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+  have htest' : ∀ {β : Type u} (_ : #β ≤ g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
       (_ : ρ < μ) (p : β → A.carrier) (hjoint : #(α ⊕ β) ≤ ρ)
       (h₀ : D.t ρ ≤ Model.card B₀) (h₁ : D.t ρ ≤ Model.card (E.obj I)),
       D.same hjoint hB₀ hEI h₀ h₁
@@ -1127,8 +1127,8 @@ theorem infra_78_tuple_amalgam_large_cat [CategoricalUnbounded K]
 Push `B₁ ≅ E(lvlOrder #B₁)` along a level embedding into `E(lvlOrder λ)`, `λ ≥ #B₁, t(μ)`
 categorical, apply `infra_78_tuple_amalgam_large_cat` there, and cut the amalgam down to a strong
 submodel of size `#B₁` containing both images (`exists_strong_hull_exact_card`). -/
-theorem infra_78_tuple_amalgam_large_categorical [CategoricalUnbounded K]
-    {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
+theorem infra_78_tuple_amalgam_large_categorical [CategoricalInUnboundedlyMany K]
+    {E : EMBlueprint K} {D : StabilizedTypeDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
     {μ : Cardinal.{u}} (hL : ClosedLevel K E D g μ) {σ : Cardinal.{u}}
     (hσinf : aleph0 ≤ σ) (hσ : σ < μ) {α : Type u} (hα : #α ≤ σ) (A B₀ B₁ : Model K.τ)
     (f₀ : Language.Embedding K.τ A.carrier B₀.carrier)
@@ -1137,7 +1137,7 @@ theorem infra_78_tuple_amalgam_large_categorical [CategoricalUnbounded K]
     (hA : K.Mem A) (hB₀ : K.Mem B₀) (hB₁ : K.Mem B₁) (hf₀ : K.Strong f₀) (hf₁ : K.Strong f₁)
     (hcA : Model.card A = μ) (hc₀ : Model.card B₀ = μ) (hc₁ : μ ≤ Model.card B₁)
     (hcat : Categorical K (Model.card B₁))
-    (htest : ∀ {β : Type u} (_ : #β ≤ g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+    (htest : ∀ {β : Type u} (_ : #β ≤ g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
       (_ : ρ < μ) (p : β → A.carrier) (hjoint : #(α ⊕ β) ≤ ρ)
       (h₀ : D.t ρ ≤ Model.card B₀) (h₁ : D.t ρ ≤ Model.card B₁),
       D.same hjoint hB₀ hB₁ h₀ h₁
@@ -1149,10 +1149,10 @@ theorem infra_78_tuple_amalgam_large_categorical [CategoricalUnbounded K]
   classical
   have hμinf : aleph0 ≤ μ := hL.inf
   have hκinf : aleph0 ≤ Model.card B₁ := hμinf.trans hc₁
-  obtain ⟨lam, hle, hcatL⟩ := CategoricalUnbounded.unbounded (K := K) (max (Model.card B₁) (D.t μ))
+  obtain ⟨lam, hle, hcatL⟩ := CategoricalInUnboundedlyMany.unbounded (K := K) (max (Model.card B₁) (D.t μ))
   have hkl : Model.card B₁ ≤ lam := (le_max_left _ _).trans hle
   have hlinf : aleph0 ≤ lam := hκinf.trans hkl
-  have hls : ls K ≤ Model.card B₁ := hL.ls_lt.le.trans hc₁
+  have hls : lsNumber K ≤ Model.card B₁ := hL.ls_lt.le.trans hc₁
   have hEκ : K.Mem (E.obj (lvlOrder (Model.card B₁))) := orderPresentation_obj_mem E _
   have hEκc : Model.card (E.obj (lvlOrder (Model.card B₁))) = Model.card B₁ :=
     orderPresentation_obj_card E (mk_lvlOrder hκinf) hls hκinf
@@ -1165,7 +1165,7 @@ theorem infra_78_tuple_amalgam_large_categorical [CategoricalUnbounded K]
   let m : Language.Embedding K.τ B₁.carrier B'.carrier := (E.map (lvlEmb hkl)).comp c.toEmbedding
   have hm : K.Strong m := K.strong_trans _ _ hc (E.map_strong _)
   have hμκ' : μ ≤ Model.card B' := by rw [hcB']; exact hc₁.trans hkl
-  have htest' : ∀ {β : Type u} (_ : #β ≤ g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+  have htest' : ∀ {β : Type u} (_ : #β ≤ g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
       (_ : ρ < μ) (p : β → A.carrier) (hjoint : #(α ⊕ β) ≤ ρ)
       (h₀ : D.t ρ ≤ Model.card B₀) (h₁ : D.t ρ ≤ Model.card B'),
       D.same hjoint hB₀ hB' h₀ h₁

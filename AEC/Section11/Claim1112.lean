@@ -43,18 +43,18 @@ abbrev singleOver {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : W
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X U : W.Object μ hμ}
     (sg : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ U))
     (hsg : W.permitted (X := X) (Y := U) sg) (o : Occurrence K S (W.asSystem hμ U)) :
-    TupleOver K S W hμ X :=
+    GaloisTypeRep K S W hμ X :=
   asTuple sg hsg (fun _ : PUnit.{u + 1} => o)
 
 /-- The same point as a (realized) one-point tuple over `U` itself: `tp(o/U)`. -/
 abbrev selfTuple {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (U : W.Object μ hμ)
-    (o : Occurrence K S (W.asSystem hμ U)) : TupleOver K S W hμ U :=
+    (o : Occurrence K S (W.asSystem hμ U)) : GaloisTypeRep K S W hμ U :=
   asTuple (SystemArrow.refl _) (W.structural_iso U U _ (W.isStructIso_refl U))
     (fun _ : PUnit.{u + 1} => o)
 
-variable (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (S : SystemShape.{u})
-  (W : WorkingScheme K S) {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (S : SystemShape.{u})
+  (W : WorkingScheme K S) {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
   (Gd : GLSchemeData W D n L)
 
 /-- `X → U → Y` is a subextension of `sf`/`f` in `G_L`: scheme arrows composing to `sf`, faces

@@ -35,8 +35,8 @@ theorem GeometricSystem.replacePiece_ne {K : AbstractElementaryClass.{u}} {n : �
     X.replacePiece R s B w hw = R w hw := by
   simp [GeometricSystem.replacePiece, h]
 
-theorem infra_11_4_replace_one (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_4_replace_one (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (PX : X.IsPointed D)
     (hX : X.LargeVertices D) (R : ∀ s, s ∈ L → Set (X.vertex s).carrier)
     (hR : X.IsWitnessingPartition R) (s : Finset (Fin n)) (hs : s ∈ L)
@@ -244,8 +244,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_4_assemble (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} :
     Lemma114Replace D n L := by
   classical
@@ -310,8 +310,8 @@ def GeometricSystem.rootReplaced {K : AbstractElementaryClass.{u}} {n : ℕ}
     ∀ s, s ∈ L → Set (Z.vertex s).carrier :=
   fun s hs => if h : s = ∅ then (by subst h; exact B) else Z.piece s hs
 
-theorem infra_11_4_replace_root (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_4_replace_root (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
       ∀ (Z Z' : GeometricSystem K n L) (PZ : Z.IsPointed D) (PZ' : Z'.IsPointed D),
@@ -413,7 +413,7 @@ theorem GeometricSystem.IndepOver.mono {K : AbstractElementaryClass.{u}} {n : �
 
 /-- Preservation of finite relative independence gives preservation for arbitrary sets: the
 definition of relative independence is finitary. -/
-theorem PointedSystemEmb.PreservesRelIndep.image {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem PointedSystemEmb.PreservesRelIndep.image {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {f : PointedSystemEmb PX PY}
     (hf : f.PreservesRelIndep) {t : Finset (Fin n)} {F : Set (X.vertex t).carrier}
@@ -434,8 +434,8 @@ theorem PointedSystemEmb.PreservesRelIndep.image {K : AbstractElementaryClass.{u
       · intro hy; obtain ⟨x, hx, rfl⟩ := hG hy; exact ⟨x, ⟨hy, hx⟩, rfl⟩
     exact (hf t G' hG'fin (hF.mono hG'F)).2.2 _ subset_rfl (hGfin) J hJ hJfin hJi
 
-theorem infra_11_4_extend_of_preserves (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_4_extend_of_preserves (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (X Y : GeometricSystem K n L) (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (hX : X.LargeVertices D) (hY : Y.LargeVertices D)
     (f : PointedSystemEmb PX PY) (hf : f.PreservesRelIndep)

@@ -28,7 +28,7 @@ variable {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
 /-- A permitted arrow between hosts, over the base and matching the values, gives the same
 type. -/
 theorem sameGalois_of_arrow {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} (t r : TupleOver K S W hμ X)
+    {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} (t r : GaloisTypeRep K S W hμ X)
     (g : SystemArrow K S (W.asSystem t.hν t.host) (W.asSystem r.hν r.host))
     (hg : W.permitted (X := t.host) (Y := r.host) g)
     (hincl : ∀ v, (g.onVertex v).comp (t.incl.onVertex v) = r.incl.onVertex v)
@@ -78,7 +78,7 @@ theorem diagramEq_flip {S : SystemShape.{u}} {W : WorkingScheme K S} {μ ν : Ca
 
 /-- On a refined class, same-level reflection of types at `μ` already reflects types whose
 second host has an arbitrary level, provided the first host lies at the base level. -/
-theorem reflects_offLevel [CategoricalUnbounded K] (hC : IsWorkingPackage C)
+theorem reflects_offLevel [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C)
     (hD : IsWorkingPackage D) (hP : P.Comparison)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∀ μ, μ ∈ T → P.ReflectsTypesAt μ →

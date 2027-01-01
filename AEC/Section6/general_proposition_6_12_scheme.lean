@@ -23,54 +23,54 @@ open FirstOrder Cardinal
 
 /-- **Proposition 6.12 (arbitrary working scheme).** -/
 theorem general_proposition_6_12_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (A : W.Object μ hμ)
-        (p q : TupleOver K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
-        (∃ (joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx), General.IsProductTied p q joint e) ∧
-        (∀ (j₁ j₂ : TupleOver K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx),
+        (p q : GaloisTypeRep K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
+        (∃ (joint : GaloisTypeRep K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx), General.IsProductTied p q joint e) ∧
+        (∀ (j₁ j₂ : GaloisTypeRep K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx),
           General.IsProductTied p q j₁ e₁ → General.IsProductTied p q j₂ e₂ →
-          ∀ (j'₁ j'₂ : TupleOver K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
+          ∀ (j'₁ j'₂ : GaloisTypeRep K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
             SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁ →
             SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂ → j'₁.ν = μ → j'₂.ν = μ →
             SameGaloisType j'₁ j'₂ (r₁.trans e₁.symm) (r₂.trans e₂.symm)) ∧
-        (∀ (j₁ j₂ : TupleOver K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx),
+        (∀ (j₁ j₂ : GaloisTypeRep K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx),
           General.IsProductTied p q j₁ e₁ → General.IsProductTied q p j₂ e₂ →
-          ∀ (j'₁ j'₂ : TupleOver K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
+          ∀ (j'₁ j'₂ : GaloisTypeRep K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
             SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁ →
             SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂ → j'₁.ν = μ → j'₂.ν = μ →
             SameGaloisType j'₁ j'₂ (r₁.trans e₁.symm)
               ((r₂.trans e₂.symm).trans (Equiv.sumComm _ _))) ∧
-        (∀ (r : TupleOver K S W hμ A), r.ν = μ → #r.idx < μ →
-          ∀ (pq qr j₁ j₂ : TupleOver K S W hμ A) (epq : p.idx ⊕ q.idx ≃ pq.idx) (eqr : q.idx ⊕ r.idx ≃ qr.idx)
+        (∀ (r : GaloisTypeRep K S W hμ A), r.ν = μ → #r.idx < μ →
+          ∀ (pq qr j₁ j₂ : GaloisTypeRep K S W hμ A) (epq : p.idx ⊕ q.idx ≃ pq.idx) (eqr : q.idx ⊕ r.idx ≃ qr.idx)
             (e₁ : pq.idx ⊕ r.idx ≃ j₁.idx) (e₂ : p.idx ⊕ qr.idx ≃ j₂.idx),
             General.IsProductTied p q pq epq → General.IsProductTied pq r j₁ e₁ →
             General.IsProductTied q r qr eqr → General.IsProductTied p qr j₂ e₂ →
             pq.ν = μ → qr.ν = μ →
-            ∀ (j'₁ j'₂ : TupleOver K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
+            ∀ (j'₁ j'₂ : GaloisTypeRep K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
             SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁ →
             SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂ → j'₁.ν = μ → j'₂.ν = μ →
             SameGaloisType j'₁ j'₂
               ((r₁.trans e₁.symm).trans ((Equiv.sumCongr epq.symm (Equiv.refl _)).trans
                 (Equiv.sumAssoc _ _ _)))
               ((r₂.trans e₂.symm).trans (Equiv.sumCongr (Equiv.refl _) eqr.symm))) ∧
-        (∀ (n : ℕ) (b : Fin n → TupleOver K S W hμ A), (∀ i, (b i).ν = μ ∧ #(b i).idx < μ) →
-          ∀ (π : Equiv.Perm (Fin n)) (j₁ j₂ : TupleOver K S W hμ A)
+        (∀ (n : ℕ) (b : Fin n → GaloisTypeRep K S W hμ A), (∀ i, (b i).ν = μ ∧ #(b i).idx < μ) →
+          ∀ (π : Equiv.Perm (Fin n)) (j₁ j₂ : GaloisTypeRep K S W hμ A)
             (E₁ : (Σ i, (b i).idx) ≃ j₁.idx) (E₂ : (Σ i, (b (π i)).idx) ≃ j₂.idx),
             General.IsFiniteProductTiedLevel n b j₁ E₁ →
             General.IsFiniteProductTiedLevel n (fun i => b (π i)) j₂ E₂ →
-            ∀ (j'₁ j'₂ : TupleOver K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
+            ∀ (j'₁ j'₂ : GaloisTypeRep K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
             SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁ →
             SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂ → j'₁.ν = μ → j'₂.ν = μ →
             SameGaloisType j'₁ j'₂ (r₁.trans E₁.symm)
               ((r₂.trans E₂.symm).trans (Equiv.sigmaCongrLeft (β := fun i => (b i).idx) π))) ∧
-        (∀ (n m : ℕ) (b : Fin n → TupleOver K S W hμ A), (∀ i, (b i).ν = μ ∧ #(b i).idx < μ) →
-          ∀ (s : Fin m ↪ Fin n) (j j' : TupleOver K S W hμ A)
+        (∀ (n m : ℕ) (b : Fin n → GaloisTypeRep K S W hμ A), (∀ i, (b i).ν = μ ∧ #(b i).idx < μ) →
+          ∀ (s : Fin m ↪ Fin n) (j j' : GaloisTypeRep K S W hμ A)
             (E : (Σ i, (b i).idx) ≃ j.idx) (E' : (Σ i, (b (s i)).idx) ≃ j'.idx),
             General.IsFiniteProductTiedLevel n b j E →
             General.IsFiniteProductTiedLevel m (fun i => b (s i)) j' E' →
-            ∀ (jc jc' : TupleOver K S W hμ A) (r : jc.idx ≃ j.idx) (r' : jc'.idx ≃ j'.idx),
+            ∀ (jc jc' : GaloisTypeRep K S W hμ A) (r : jc.idx ≃ j.idx) (r' : jc'.idx ≃ j'.idx),
             SameGaloisType j jc (Equiv.refl j.idx) r →
             SameGaloisType j' jc' (Equiv.refl j'.idx) r' → jc.ν = μ → jc'.ν = μ →
             SameGaloisType
@@ -80,8 +80,8 @@ theorem general_proposition_6_12_scheme {K : AbstractElementaryClass.{u}} {S : S
           ∀ (B : W.Object μ' hμ')
             (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ' B))
             (_hf : W.permitted (X := A) (Y := B) f)
-            (joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
-            (pB qB jB jB' : TupleOver K S W hμ' B)
+            (joint : GaloisTypeRep K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
+            (pB qB jB jB' : GaloisTypeRep K S W hμ' B)
             (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx) (eJ : joint.idx ≃ jB.idx)
             (e' : pB.idx ⊕ qB.idx ≃ jB'.idx),
             General.IsProductTied p q joint e →
@@ -89,7 +89,7 @@ theorem general_proposition_6_12_scheme {K : AbstractElementaryClass.{u}} {S : S
             General.IsTiedFreeMixed f joint jB eJ →
             General.IsProductTied pB qB jB' e' →
             joint.ν = μ → pB.ν = μ' → qB.ν = μ' →
-            ∀ (jC jC' : TupleOver K S W hμ' B)
+            ∀ (jC jC' : GaloisTypeRep K S W hμ' B)
               (rC : jC.idx ≃ jB.idx) (rC' : jC'.idx ≃ jB'.idx),
             SameGaloisType jB jC (Equiv.refl jB.idx) rC →
             SameGaloisType jB' jC' (Equiv.refl jB'.idx) rC' → jC.ν = μ' → jC'.ν = μ' →

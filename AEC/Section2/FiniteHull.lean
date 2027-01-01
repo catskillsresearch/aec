@@ -18,7 +18,7 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-- When the image of `f` lies in the image of `g`, injectivity of `g` produces the unique
 factor `A ↪ B`. It preserves and reflects the language because both outer maps do. -/
-noncomputable def factorEmbedding {L : Tau.{u}} {A B C : Type u}
+noncomputable def factorEmbedding {L : Vocabulary.{u}} {A B C : Type u}
     [L.Structure A] [L.Structure B] [L.Structure C]
     (f : A ↪[L] C) (g : B ↪[L] C) (himg : ∀ a, ∃ b, g b = f a) : A ↪[L] B where
   toFun a := Classical.choose (himg a)
@@ -42,7 +42,7 @@ noncomputable def factorEmbedding {L : Tau.{u}} {A B C : Type u}
     funext i
     exact happ (x i)
 
-theorem factorEmbedding_comp {L : Tau.{u}} {A B C : Type u}
+theorem factorEmbedding_comp {L : Vocabulary.{u}} {A B C : Type u}
     [L.Structure A] [L.Structure B] [L.Structure C]
     (f : A ↪[L] C) (g : B ↪[L] C) (himg : ∀ a, ∃ b, g b = f a) :
     g.comp (factorEmbedding f g himg) = f := by
@@ -57,12 +57,12 @@ structure ChosenHull (K : AbstractElementaryClass.{u}) (M : Model K.τ) (A : Set
   mem : K.Mem obj
   strong : K.Strong incl
   covers : ∀ a ∈ A, ∃ n, incl n = a
-  card_le : Model.card obj ≤ mk A + ls K
+  card_le : Model.card obj ≤ mk A + lsNumber K
 
 variable {M : Model K.τ} (hM : K.Mem M)
 
 noncomputable def chosenHull (A : Set M.carrier) : ChosenHull K M A := by
-  let spec := (isLSBound_ls K).2.2 M hM A
+  let spec := (hasLSTBound_lsNumber K).2.2 M hM A
   let N := Classical.choose spec
   let rest := Classical.choose_spec spec
   let f := Classical.choose rest
@@ -144,47 +144,47 @@ theorem subIncl_covers (s : {t : Finset (Fin n) // t.Nonempty})
 
 /-- Finitely many smaller hulls, each of size at most `LS(K)`, still have size at most `LS(K)`. -/
 theorem subModel_card (s : {t : Finset (Fin n) // t.Nonempty}) :
-    Model.card (subModel hM base s) ≤ ls K := by
+    Model.card (subModel hM base s) ≤ lsNumber K := by
   refine WellFounded.induction
-    (C := fun s => Model.card (subModel hM base s) ≤ ls K) cardRel_wf s ?_
+    (C := fun s => Model.card (subModel hM base s) ≤ lsNumber K) cardRel_wf s ?_
   intro s ih
-  have hall : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hle : Model.card (subModel hM base s) ≤ mk (subHull hM base s).1 + ls K :=
+  have hall : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have hle : Model.card (subModel hM base s) ≤ mk (subHull hM base s).1 + lsNumber K :=
     (subHull hM base s).2.card_le
-  have hA : mk (subHull hM base s).1 ≤ ls K := by
+  have hA : mk (subHull hM base s).1 ≤ lsNumber K := by
     rw [subHull_eq hM base s]
     have hset :
         (subHullStep hM base s (fun t _ => subHull hM base t)).1 =
           displayed base s ∪ lowerRanges s (fun t _ => subHull hM base t) := rfl
     rw [hset]
     refine (mk_union_le _ _).trans ?_
-    have himg : mk (displayed base s) ≤ ls K := by
+    have himg : mk (displayed base s) ≤ lsNumber K := by
       have hfin : (displayed base s).Finite := (s.1.finite_toSet).image base
       exact (mk_le_aleph0_iff.mpr hfin.countable).trans hall
     let recs : ∀ t : {t : Finset (Fin n) // t.Nonempty}, t.1.card < s.1.card →
         Σ A : Set M.carrier, ChosenHull K M A := fun t _ => subHull hM base t
-    have hpieces : mk (lowerRanges s recs) ≤ ls K := by
+    have hpieces : mk (lowerRanges s recs) ≤ lsNumber K := by
       let pieceSet : ULift.{u} ↥(properSubs s.1) → Set M.carrier := fun t =>
         let ht := mem_properSubs.mp t.down.2
         Set.range (recs ⟨t.down.1, ht.2.1⟩ ht.2.2).2.incl
       have hunion : lowerRanges s recs = Set.iUnion pieceSet := rfl
       rw [hunion]
       refine (mk_iUnion_le pieceSet).trans ?_
-      have hone (t : ULift.{u} ↥(properSubs s.1)) : #(pieceSet t) ≤ ls K := by
+      have hone (t : ULift.{u} ↥(properSubs s.1)) : #(pieceSet t) ≤ lsNumber K := by
         unfold pieceSet
         let ht := mem_properSubs.mp t.down.2
         refine mk_range_le.trans ?_
         exact ih ⟨t.down.1, ht.2.1⟩ ht.2.2
-      have hsup : (⨆ t, #(pieceSet t)) ≤ ls K := ciSup_le' hone
+      have hsup : (⨆ t, #(pieceSet t)) ≤ lsNumber K := ciSup_le' hone
       refine (mul_le_mul' mk_le_aleph0 hsup).trans ?_
       rw [aleph0_mul_eq hall]
     exact (add_le_add himg hpieces).trans <| by
       rw [add_eq_max hall, max_self]
   calc Model.card (subModel hM base s)
-      ≤ mk (subHull hM base s).1 + ls K := hle
-    _ = ls K + mk (subHull hM base s).1 := add_comm _ _
-    _ = max (ls K) (mk (subHull hM base s).1) := add_eq_max hall
-    _ = ls K := max_eq_left hA
+      ≤ mk (subHull hM base s).1 + lsNumber K := hle
+    _ = lsNumber K + mk (subHull hM base s).1 := add_comm _ _
+    _ = max (lsNumber K) (mk (subHull hM base s).1) := add_eq_max hall
+    _ = lsNumber K := max_eq_left hA
 
 end
 end AEC

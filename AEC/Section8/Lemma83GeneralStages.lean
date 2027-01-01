@@ -298,21 +298,21 @@ def SampleLangData83G.ExpandsBy {K : AbstractElementaryClass.{u}} {S : SystemSha
             occ ⟨v, Sm.eZ v (D.fs.realize v ⟨l, pos, h⟩)⟩) ∧
         (∀ y, Language.Structure.RelMap D.isX ![y] ↔
           ∃ v x, y = occ ⟨v, Sm.M.incl.onVertex v x⟩) ∧
-        (∀ v x, ∃ t : SupportTerm (D.fs.Lab v) (D.fs.arity v) Sm.J.α,
+        (∀ v x, ∃ t : EMTerm (D.fs.Lab v) (D.fs.arity v) Sm.J.α,
           Language.Structure.RelMap (D.repTag 0 v t.label) ![occ ⟨v, Sm.M.incl.onVertex v x⟩] ∧
           (∀ k : Fin (D.fs.arity v t.label), Language.Structure.funMap (D.coord 0 k)
             ![occ ⟨v, Sm.M.incl.onVertex v x⟩] = cJ (t.pos k)) ∧
           (∀ k, D.fs.arity v t.label ≤ k → Language.Structure.funMap (D.coord 0 k)
             ![occ ⟨v, Sm.M.incl.onVertex v x⟩] = occ ⟨v, Sm.M.incl.onVertex v x⟩) ∧
           D.fs.realize v t = (Sm.eJ v).symm x) ∧
-        (∀ v y, ∃ t : SupportTerm (D.fs.Lab v) (D.fs.arity v) Sm.Z.α,
+        (∀ v y, ∃ t : EMTerm (D.fs.Lab v) (D.fs.arity v) Sm.Z.α,
           Language.Structure.RelMap (D.repTag 1 v t.label) ![occ ⟨v, y⟩] ∧
           (∀ k : Fin (D.fs.arity v t.label),
             Language.Structure.funMap (D.coord 1 k) ![occ ⟨v, y⟩] = cZ (t.pos k)) ∧
           (∀ k, D.fs.arity v t.label ≤ k →
             Language.Structure.funMap (D.coord 1 k) ![occ ⟨v, y⟩] = occ ⟨v, y⟩) ∧
           D.fs.realize v t = (Sm.eZ v).symm y) ∧
-        (∀ v y, ∃ t : SupportTerm (D.fs.Lab v) (D.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α),
+        (∀ v y, ∃ t : EMTerm (D.fs.Lab v) (D.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α),
           Language.Structure.RelMap (D.repTag 2 v t.label) ![occ ⟨v, y⟩] ∧
           -- REPAIR OF STUB DECOMPOSITION (Dec 9): the tag is the chosen label (3347 "For each
           -- element of a chart choose a representing label")
@@ -739,7 +739,7 @@ values each of size `< #I` need not be small without a common bound. -/
   vtxH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v y,
     @Language.Structure.RelMap SL.L _ (lstr I hI) 1 (SL.vtx v) ![occH I hI ⟨v, y⟩]
   repLH : ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ T) v y,
-    ∃ t : SupportTerm (SL.fs.Lab v) (SL.fs.arity v) ((JH I hI).α ⊕ₗ (WH I hI).α),
+    ∃ t : EMTerm (SL.fs.Lab v) (SL.fs.arity v) ((JH I hI).α ⊕ₗ (WH I hI).α),
       @Language.Structure.RelMap SL.L _ (lstr I hI) 1 (SL.repTag 2 v t.label) ![occH I hI ⟨v, y⟩] ∧
       (∀ k : Fin (SL.fs.arity v t.label),
         @Language.Structure.funMap SL.L _ (lstr I hI) 1 (SL.coord 2 k) ![occH I hI ⟨v, y⟩] =

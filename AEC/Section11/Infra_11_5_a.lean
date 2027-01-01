@@ -340,8 +340,8 @@ open Glue115 in
 complements at the labels `s ∪ {k}`; its vertices are identified with those of `X` and `Y`
 compatibly with inclusions, the arrow, independence, point sets and pieces, and it is uniform
 at `µ` (aec.tex 4372). -/
-theorem infra_11_5_glue_system (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_5_glue_system (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (μ : Cardinal.{u})
     (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L) (hQu : UpwardClosed L Q)
     (X Y : GeometricSystem K n L) (hX : X.UniformAt μ) (hY : Y.UniformAt μ)
@@ -599,8 +599,8 @@ theorem infra_11_5_image_le {K : AbstractElementaryClass.{u}} {n : ℕ}
   exact Set.image_congr (fun x _ => infra_11_5_le_le Z h1 h2 h3 x)
 
 /-- Independence transfers along the inclusions of a pointed system above `λ₀` (Theorem 10.5). -/
-theorem infra_11_5_indep_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_5_indep_le (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {Z : GeometricSystem K n L} (PZ : Z.IsPointed D)
     (hcard : ∀ t, D.lam0 ≤ Model.card (Z.vertex t)) {t u : Finset (Fin n)} (h : t ⊆ u)
     (S : Set (Z.vertex t).carrier) : Z.indep t S ↔ Z.indep u (Z.le h '' S) := by
@@ -609,7 +609,7 @@ theorem infra_11_5_indep_le (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (Z.le_strong h) (PZ.copy_comm h) (hcard t) hls0 S
 
 /-- A pointed system uniform at `μ ≥ λ₀` has all vertices of size at least `λ₀`. -/
-theorem infra_11_5_card_vertex {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem infra_11_5_card_vertex {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) {Z : GeometricSystem K n L} {μ : Cardinal.{u}}
     (hZ : Z.UniformAt μ) (hμ : D.lam0 ≤ μ) (t : Finset (Fin n)) :
     D.lam0 ≤ Model.card (Z.vertex t) := by
@@ -619,8 +619,8 @@ theorem infra_11_5_card_vertex {K : AbstractElementaryClass.{u}} {D : MinimalDat
     Cardinal.mk_le_of_injective (Z.le (Finset.empty_subset t)).injective
   exact hμ.trans (h1 ▸ h2 |>.trans h3)
 
-theorem infra_11_5_split (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_5_split (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ → ∀ (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L),
       UpwardClosed L Q → Lemma115Split D hL hQ μ := by
@@ -917,8 +917,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Transport of the point set and of finite independence along an isomorphism over `M₀`. -/
-theorem glue_pointed_equiv {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem glue_pointed_equiv {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {A B : Model K.τ} (e : A.carrier ≃[K.τ] B.carrier)
     (cA : Language.Embedding K.τ D.M0.carrier A.carrier)
     (cB : Language.Embedding K.τ D.M0.carrier B.carrier) (hA : K.Mem A) (hB : K.Mem B)
@@ -954,8 +954,8 @@ theorem glue_pointed_equiv {K : AbstractElementaryClass.{u}} [CategoricalUnbound
 
 /-- The glued system is pointed, with the copies of `X` on the lower layer (aec.tex 4372).
 REPAIR OF STUB DECOMPOSITION (Dec 15): stated without a uniform level (the former hypotheses `X.UniformAt μ`, `Y.UniformAt μ`, `#C_s = μ` and `Z.UniformAt μ` were not used); Theorem 14.3 glues non-uniform layers (`infra_14_3_st_glue`). -/
-theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_5_glue_pointed (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L) (hQu : UpwardClosed L Q)
     (X Y : GeometricSystem K n L)
@@ -1238,8 +1238,8 @@ def GeometricSystem.restrictAxes (X : GeometricSystem K n L) {m : ℕ} (ι : Fin
 /-- The restriction of a witnessing partition is a witnessing partition of the restriction
 (aec.tex 4371 "retain the pieces whose labels are contained in B. They are a basis of P(X_B) and
 satisfy the required span identities"). -/
-theorem GeometricSystem.restrictAxes_witnessing [CategoricalUnbounded K] {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (X : GeometricSystem K n L) (PX : X.IsPointed D)
+theorem GeometricSystem.restrictAxes_witnessing [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (X : GeometricSystem K n L) (PX : X.IsPointed D)
     (hcard : ∀ t, D.lam0 ≤ Model.card (X.vertex t)) {m : ℕ} (ι : Fin m ↪o Fin n)
     (hA : Admissible m (restrictFamily ι L)) (R : ∀ u, u ∈ L → Set (X.vertex u).carrier)
     (hR : X.IsWitnessingPartition R) :
@@ -1274,8 +1274,8 @@ theorem GeometricSystem.restrictAxes_witnessing [CategoricalUnbounded K] {D : Mi
     exact congrArg _ (X.restrictAxes_set_eq ι R t).symm
 
 /-- The restriction of a pointed system is pointed. -/
-def GeometricSystem.IsPointed.restrictAxes [CategoricalUnbounded K] {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {X : GeometricSystem K n L} (PX : X.IsPointed D)
+def GeometricSystem.IsPointed.restrictAxes [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hcard : ∀ t, D.lam0 ≤ Model.card (X.vertex t)) {m : ℕ} (ι : Fin m ↪o Fin n)
     (hA : Admissible m (restrictFamily ι L)) : (X.restrictAxes ι hA).IsPointed D where
   copy s := PX.copy _

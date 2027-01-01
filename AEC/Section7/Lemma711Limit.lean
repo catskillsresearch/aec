@@ -28,11 +28,11 @@ open Cardinal
 variable {K : AbstractElementaryClass.{u}}
 
 
-/-- The stages below a limit stage `j`, as a `SameLevelChain` with union `M_j`. -/
+/-- The stages below a limit stage `j`, as a `LevelKChain` with union `M_j`. -/
 def infra_711_belowChain {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ} {L : TupleList P.scheme hμ A} [LinearOrder L.δ] [L.FiniteEach]
     [WellFoundedLT L.δ] (C : TiedListWitnessingChain L) (j : WithTop L.δ)
-    (hnc : ∀ i, ¬ i ⋖ j) (hex : ∃ i, i < j) : SameLevelChain P.scheme hμ := by
+    (hnc : ∀ i, ¬ i ⋖ j) (hex : ∃ i, i < j) : LevelKChain P.scheme hμ := by
   classical
   let α := {i : WithTop L.δ // i < j}
   let r : α → α → Prop := (· < ·)

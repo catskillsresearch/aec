@@ -65,7 +65,7 @@ theorem isFreeFrom_of_approximationSequence
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (seq : ApproximationSequence (q.restrict f hf)) :
     IsFreeFrom f hf q := by
   classical
@@ -91,7 +91,7 @@ and uses the tied `General.IsTiedFreeMixed` for free lifts. -/
 theorem isFreeLift_iff_sameGaloisType_restrict {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
     {A : W.Object μ hμ} {B : W.Object ν hν}
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
+    (p : GaloisTypeRep K S W hμ A) (q : GaloisTypeRep K S W hν B)
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
     (hf : W.permitted (X := A) (Y := B) f) (e : p.idx ≃ q.idx) :
     IsFreeLift p q f hf e ↔ SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) := by

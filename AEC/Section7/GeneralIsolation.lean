@@ -97,7 +97,7 @@ private theorem compress {ρ : Cardinal.{u}} {hρ : ρ ∈ W.eligible}
       SystemArrow.ext (fun v => (hv ⟨v⟩).elim)⟩
 
 private theorem levelWitness (hW : IsWorkingPackage W) {A : W.Object μ hμ}
-    {p q : TupleOver K S W hμ A} {α : Type u} {e : p.idx ≃ α} {d : q.idx ≃ α}
+    {p q : GaloisTypeRep K S W hμ A} {α : Type u} {e : p.idx ≃ α} {d : q.idx ≃ α}
     (hp : p.ν = μ) (hq : q.ν = μ) (h : SameGaloisType p q e d) :
     ∃ (D : W.Object μ hμ) (f : Arr p.host D) (g : Arr q.host D),
       W.permitted p.host D f ∧ W.permitted q.host D g ∧ p.incl.comp f = q.incl.comp g ∧
@@ -117,7 +117,7 @@ private theorem levelWitness (hW : IsWorkingPackage W) {A : W.Object μ hμ}
 /-- Galois witnesses compose at an amalgamation level even if their original tops are
 at different levels. -/
 theorem isolation_trans (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ)
-    {A : W.Object μ hμ} {p q r : TupleOver K S W hμ A} {α : Type u}
+    {A : W.Object μ hμ} {p q r : GaloisTypeRep K S W hμ A} {α : Type u}
     {a : p.idx ≃ α} {b : q.idx ≃ α} {c : r.idx ≃ α}
     (hp : p.ν = μ) (hq : q.ν = μ) (hr : r.ν = μ)
     (h₁ : SameGaloisType p q a b) (h₂ : SameGaloisType q r b c) :
@@ -138,7 +138,7 @@ theorem isolation_trans (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ)
 
 /-- Bounded joint queries of Galois-equal tuples have equal diagrams. -/
 theorem isolation_diagram (hW : IsWorkingPackage W) {A : W.Object μ hμ}
-    {p q : TupleOver K S W hμ A} {α β : Type u} {a : p.idx ≃ α} {b : q.idx ≃ α}
+    {p q : GaloisTypeRep K S W hμ A} {α β : Type u} {a : p.idx ≃ α} {b : q.idx ≃ α}
     (hp : p.ν = μ) (hq : q.ν = μ) (h : SameGaloisType p q a b)
     (Z : β → Occurrence K S (W.asSystem hμ A)) (hlen : #(α ⊕ β) < μ) :
     W.DiagramEq (X := p.host) (Y := q.host)
@@ -156,7 +156,7 @@ theorem isolation_diagram (hW : IsWorkingPackage W) {A : W.Object μ hμ}
 
 /-- The isomorphism matching the projected fragment transports the omitted coordinates
 to the competitor's host. Isolation of the full tuple then identifies its projection. -/
-theorem isolation_project {A : W.Object μ hμ} (q : TupleOver K S W hμ A)
+theorem isolation_project {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A)
     {uIdx c₀ c₁ β : Type u} (e : q.idx ≃ uIdx ⊕ (c₀ ⊕ c₁))
     (Z : β → Occurrence K S (W.asSystem hμ A)) (h : IsIsolatingFragment q e Z)
     (hq : q.ν = μ) (hlen : #q.idx < μ) :
@@ -237,7 +237,7 @@ theorem retractionSequence {A H : W.Object μ hμ}
   · change σ + ℵ₀ < #κ
     rw [add_eq_left hσ hσ, hκ]; exact Order.lt_succ _
 
-private theorem alignExtension {A : W.Object μ hμ} {p q : TupleOver K S W hμ A}
+private theorem alignExtension {A : W.Object μ hμ} {p q : GaloisTypeRep K S W hμ A}
     {α : Type u} (a : p.idx ≃ α) (e : p.idx ≃ q.idx)
     (h : SameGaloisType p q e (Equiv.refl _)) :
     SameGaloisType p q a (e.symm.trans a) := by
@@ -251,7 +251,7 @@ private theorem alignExtension {A : W.Object μ hμ} {p q : TupleOver K S W hμ 
 agreeing with `f` on the entire sequence, then evaluate the extension on the pushed query. -/
 theorem isolation_free (hW : IsWorkingPackage W)
     {A B : W.Object μ hμ} (f : Arr A B) (hf : W.permitted A B f)
-    {p : TupleOver K S W hμ A} {q : TupleOver K S W hμ B} (e : p.idx ≃ q.idx)
+    {p : GaloisTypeRep K S W hμ A} {q : GaloisTypeRep K S W hμ B} (e : p.idx ≃ q.idx)
     (hp : p.ν = μ) (hq : q.ν = μ) (he : SameGaloisType p (q.restrict f hf) e (Equiv.refl _))
     (hret : ∀ (H : W.Object μ hμ) (i : Arr A H), W.permitted A H i →
       Nonempty (ApproximateRetraction K S W hμ A H i))
@@ -289,7 +289,7 @@ theorem isolation_free (hW : IsWorkingPackage W)
 original fragment. Both restrictions are then identified with `p` over `A`. -/
 theorem isolation_restrict (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ)
     {A B : W.Object μ hμ} (f : Arr A B) (hf : W.permitted A B f)
-    {p : TupleOver K S W hμ A} {q : TupleOver K S W hμ B}
+    {p : GaloisTypeRep K S W hμ A} {q : GaloisTypeRep K S W hμ B}
     {uIdx cIdx β : Type u} (a : p.idx ≃ uIdx ⊕ cIdx) (e : p.idx ≃ q.idx)
     (hp : p.ν = μ) (hq : q.ν = μ) (hlen : #p.idx < μ)
     (Z : β → Occurrence K S (W.asSystem hμ A)) (hiso : IsIsolatingFragment p a Z)
@@ -311,7 +311,7 @@ theorem isolation_restrict (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ
     rw [mk_sum, lift_id, lift_id]
     exact add_lt_of_lt (W.eligible_infinite _ hμ) ((mk_congr a).symm.trans_lt hlen) hiso.1
   have hd₁ := isolation_diagram hW (q := q.restrict f hf) hp hq hpe Z hsize
-  have pushed (s : TupleOver K S W hμ B) :
+  have pushed (s : GaloisTypeRep K S W hμ B) :
       typeJoint (p := s.restrict f hf) Z = typeJoint (p := s) (pushParams f Z) := by
     funext t; cases t <;> rfl
   rw [pushed] at hd₁
@@ -325,7 +325,7 @@ Amalgamate a competitor with the given lift along the shared marginal, so its im
 a competitor over `B` with the correct marginal and the correct pushed diagram. -/
 theorem isolation_descend (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ)
     {A B : W.Object μ hμ} (f : Arr A B) (hf : W.permitted A B f)
-    {p : TupleOver K S W hμ A} {q : TupleOver K S W hμ B}
+    {p : GaloisTypeRep K S W hμ A} {q : GaloisTypeRep K S W hμ B}
     {uIdx cIdx β : Type u} (a : p.idx ≃ uIdx ⊕ cIdx) (e : p.idx ≃ q.idx)
     (hp : p.ν = μ) (hq : q.ν = μ) (hlen : #p.idx < μ)
     (he : SameGaloisType p (q.restrict f hf) e (Equiv.refl _))
@@ -350,7 +350,7 @@ theorem isolation_descend (hW : IsWorkingPackage W) (hap : AmalgamationAt W hμ)
     refine ⟨μ, hμ, D, j, SystemArrow.refl _, hj, hid, fun v => ?_, fun _ => rfl⟩
     exact congrArg (fun z => z.onVertex v) hc.symm
   -- Restricting to `A` reads exactly the pushed parameters in each host over `B`.
-  have pushed (t : TupleOver K S W hμ B) :
+  have pushed (t : GaloisTypeRep K S W hμ B) :
       typeJoint (p := t.restrict f hf) Z = typeJoint (p := t) (pushParams f Z) := by
     funext k; cases k <;> rfl
   have hsize : #((uIdx ⊕ cIdx) ⊕ β) < μ := by

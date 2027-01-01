@@ -16,7 +16,7 @@ namespace AEC
 universe u
 open Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {T : PointedOrderTemplate D} {n : ℕ} {L : Set (Finset (Fin n))}
   {σ : ActiveLabel L ↪ ℕ} {d : TiledOrders T.J₀ σ}
   {X : GeometricSystem K n L} {PX : X.IsPointed D} {ι : Type u}

@@ -303,7 +303,7 @@ theorem level_occ (k : ℕ) :
     intro v ρ
     have := F1 v _ _ (SL.fs.realize_surjective v ρ).choose.increasing
     rw [show (⟨(SL.fs.realize_surjective v ρ).choose.label, (SL.fs.realize_surjective v ρ).choose.pos,
-      (SL.fs.realize_surjective v ρ).choose.increasing⟩ : SupportTerm _ _ _) =
+      (SL.fs.realize_surjective v ρ).choose.increasing⟩ : EMTerm _ _ _) =
       (SL.fs.realize_surjective v ρ).choose from rfl, (SL.fs.realize_surjective v ρ).choose_spec] at this
     exact this
   refine ⟨oc, fun v l' g' hg' => Hull83.hullVal_injective (wit Hc k).v ((hval _ _).trans
@@ -543,7 +543,7 @@ theorem infra_83_eval_small_general {K : AbstractElementaryClass.{u}} {S : Syste
     exact (mul_le_mul' Cardinal.mk_le_aleph0 le_rfl).trans (Cardinal.aleph0_mul_eq hκ0).le
   -- a value is a label applied to a finite increasing list of positions in `Z_s`
   have hinj : Function.Injective
-      (fun t : SupportTerm (SL.fs.Lab v) (SL.fs.arity v) C => (t.label, List.ofFn t.pos)) := by
+      (fun t : EMTerm (SL.fs.Lab v) (SL.fs.arity v) C => (t.label, List.ofFn t.pos)) := by
     rintro ⟨l, p, hp⟩ ⟨l', p', hp'⟩ h
     simp only [Prod.mk.injEq] at h
     obtain ⟨rfl, h2⟩ := h
@@ -551,7 +551,7 @@ theorem infra_83_eval_small_general {K : AbstractElementaryClass.{u}} {S : Syste
     subst this
     rfl
   have hY : #((W.template.present C).obj v).carrier ≤
-      #(SupportTerm (SL.fs.Lab v) (SL.fs.arity v) C) :=
+      #(EMTerm (SL.fs.Lab v) (SL.fs.arity v) C) :=
     Cardinal.mk_le_of_surjective (SL.fs.realize_surjective (I := C) v)
   show #((W.template.present C).obj v).carrier ≤ max κL κ
   refine hY.trans ((Cardinal.mk_le_of_injective hinj).trans ?_)
@@ -1063,7 +1063,7 @@ theorem supp_of_cover (t : Fin 3) (I : Type u) [LinearOrder I] [Nonempty I] (s :
     (SL.fs.realize v ⟨l, hG Hc t e' ∘ g, (hG Hc t e').strictMono.comp hg⟩), ?_⟩
   rw [chMap_chι, SL.fs.realize_map]
   congr 2
-  exact SupportTerm.ext rfl (heq_of_eq (funext fun a => hinv (g a)))
+  exact EMTerm.ext rfl (heq_of_eq (funext fun a => hinv (g a)))
 
 variable (A : EvalCol83G SL Hc)
 variable {fs : W.template.FiniteSupport} (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))

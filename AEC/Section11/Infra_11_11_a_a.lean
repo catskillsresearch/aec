@@ -28,8 +28,8 @@ open FirstOrder Cardinal
 /-- Diagram equality of bounded lists in two objects of one level gives a structural isomorphism
 (`W.diagram_iso`), which is permitted, hence an arrow of Definition 11.1 of the faces, bijective at
 every vertex (aec.tex 4456). -/
-theorem infra_11_11_fl_iso_of_diag {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {S : SystemShape.{u}} {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ}
+theorem infra_11_11_fl_iso_of_diag {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} (Gd : GLSchemeData W D n L) {μ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} (Y V : W.Object μ hμ) {α : Type u}
     (xs : α → Occurrence K S (W.asSystem hμ Y)) (ys : α → Occurrence K S (W.asSystem hμ V))
@@ -86,8 +86,8 @@ open FirstOrder Cardinal
 theorem infra_11_11_fl_majority {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {X V : W.Object μ hμ} (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ V))
-    (hf : W.permitted (X := X) (Y := V) f) (p : TupleOver K S W hμ X)
-    (q : TupleOver K S W hμ V) (e : p.idx ≃ q.idx) (htf : General.IsTiedFree f p q e)
+    (hf : W.permitted (X := X) (Y := V) f) (p : GaloisTypeRep K S W hμ X)
+    (q : GaloisTypeRep K S W hμ V) (e : p.idx ≃ q.idx) (htf : General.IsTiedFree f p q e)
     (seq : ApproximationSequence p) (hlen : seq.τ + ℵ₀ < #seq.κIndex) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ V)) (hι : #ι ≤ seq.τ) (hιμ : #ι < μ) :
     #{i : seq.κIndex // ¬ W.DiagramEq (X := q.host) (Y := V)
@@ -132,8 +132,8 @@ type (aec.tex 4454). -/
 theorem infra_11_11_fl_value_diag {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {X V : W.Object μ hμ} (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ V))
-    (hf : W.permitted (X := X) (Y := V) f) (p : TupleOver K S W hμ X)
-    (q : TupleOver K S W hμ V) (e : p.idx ≃ q.idx) (htf : General.IsTiedFree f p q e)
+    (hf : W.permitted (X := X) (Y := V) f) (p : GaloisTypeRep K S W hμ X)
+    (q : GaloisTypeRep K S W hμ V) (e : p.idx ≃ q.idx) (htf : General.IsTiedFree f p q e)
     (seq : ApproximationSequence p) (hlen : seq.τ + ℵ₀ < #seq.κIndex) (hidx : #p.idx < μ) :
     W.DiagramEq (X := p.host) (Y := q.host) p.val (fun j => q.val (e j)) := by
   classical
@@ -202,8 +202,8 @@ open FirstOrder Cardinal
 
 /-- A jointly fresh list is product-independent (Definition 7.10, tied) over the base. -/
 theorem infra_11_11_fresh_pi (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (hprod : FiniteFreshProduct K S W Gd T hT)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
@@ -248,8 +248,8 @@ open FirstOrder Cardinal
 
 /-- The chain invariant of Claim 11.11's product clause. -/
 def infra_11_11_ppChain (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X Y : W.Object μ hμ)
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
     (hsf : W.permitted (X := X) (Y := Y) sf)
@@ -295,14 +295,14 @@ def TiedLiftLevels {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : 
     (T : Set Cardinal.{u}) : Prop :=
   ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hμ A),
+    (hf : W.permitted (X := A) (Y := B) f) (p : GaloisTypeRep K S W hμ A),
     p.ν = μ → #p.idx < μ →
-    ∃ (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧ General.IsTiedFree f p qB eB
+    ∃ (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧ General.IsTiedFree f p qB eB
 
 
 /-- Every eligible subclass refines to one carrying same-level tied free lifts. -/
 theorem infra_11_11_pp_levels {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T) :
     ∃ T', EligibleSubclass T T' ∧ TiedLiftLevels W T' := by
   obtain ⟨T', h, H, -⟩ := general_theorem_6_10_scheme W hW T hT
@@ -338,7 +338,7 @@ open FirstOrder Cardinal
 theorem infra_11_11_pp_push {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
     {f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B)}
-    {p : TupleOver K S W hμ A} {q : TupleOver K S W hμ B} {e : p.idx ≃ q.idx}
+    {p : GaloisTypeRep K S W hμ A} {q : GaloisTypeRep K S W hμ B} {e : p.idx ≃ q.idx}
     (H : W.Object q.ν q.hν) (k : SystemArrow K S (W.asSystem q.hν q.host) (W.asSystem q.hν H))
     (hk : W.permitted (X := q.host) (Y := H) k) (hlev : μ ≤ q.ν) (hidx : #q.idx < μ)
     (h : General.IsTiedFree f p q e) :
@@ -386,8 +386,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_11_product_zero (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
@@ -398,7 +398,7 @@ theorem infra_11_11_product_zero (K : AbstractElementaryClass.{u}) (S : SystemSh
     (hpt : geo.IsPointed (Gd.P X) (Gd.P Y))
     (hface : SchemeFacesAgree geo sf (Gd.F X) (Gd.F Y))
     (hfr : JointlyFreshIndexed geo labs hlabs b) :
-    ∃ (joint : TupleOver K S W (Tail.mem hT hμ) X)
+    ∃ (joint : GaloisTypeRep K S W (Tail.mem hT hμ) X)
       (E : (Σ i : Fin k, ((freshList sf hsf (Gd.F Y) (fun j : ULift.{u} (Fin k) => labs j.down)
           (fun j => hlabs j.down) (fun j => b j.down)).one (ULift.up i)).idx) ≃ joint.idx),
       General.IsFiniteProductTied k (fun i => (freshList sf hsf (Gd.F Y)

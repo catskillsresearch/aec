@@ -43,7 +43,7 @@ def infra_711_succ_product_statement (P : SingleModelData K) : Prop :=
       [WellFoundedLT L.δ] (C : TiedListWitnessingChain L), C.AllDominatedIncrement →
       ∀ (i0 : L.δ) (j : WithTop L.δ) (h : (i0 : WithTop L.δ) ⋖ j),
         C.Claim (i0 : WithTop L.δ) →
-        ∀ x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤), Finite x.idx → x.ν = μ →
+        ∀ x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤), Finite x.idx → x.ν = μ →
           C.prodBelow x j →
           IsProductTied
             ((x.restrict (C.step (le_top : j ≤ ⊤)) (C.step_arrow _)).restrict
@@ -96,8 +96,8 @@ theorem infra_711_finite_sigma1 {I : Type u} (h : Finite I) : Finite (Σ _s : Fi
 /-- The pair `(x, bᵢ)` as a tuple over `M_δ` hosted with `x`. -/
 def infra_711_pairUp {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ} {L : TupleList P.scheme hμ A} [LinearOrder L.δ] [L.FiniteEach]
-    (C : TiedListWitnessingChain L) (x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤))
-    (i0 : L.δ) : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤) where
+    (C : TiedListWitnessingChain L) (x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤))
+    (i0 : L.δ) : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤) where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -117,7 +117,7 @@ def infra_711_succ_pair_statement (P : SingleModelData K) : Prop :=
     ∀ (A : P.scheme.Object μ hμ) (L : TupleList P.scheme hμ A) [LinearOrder L.δ] [L.FiniteEach]
       [WellFoundedLT L.δ] (C : TiedListWitnessingChain L), C.AllDominatedIncrement →
       ∀ (i0 : L.δ) (j : WithTop L.δ), (i0 : WithTop L.δ) ⋖ j →
-        ∀ x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤), Finite x.idx → x.ν = μ →
+        ∀ x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤), Finite x.idx → x.ν = μ →
           C.prodBelow x j → C.prodBelow (infra_711_pairUp C x i0) (i0 : WithTop L.δ)
 
 /-- **7.11 successor, free base change (statement; proved cycle 83 as `infra_711_succ_base_change`).**
@@ -130,7 +130,7 @@ def infra_711_succ_base_change_statement (P : SingleModelData K) : Prop :=
     ∀ (A : P.scheme.Object μ hμ) (L : TupleList P.scheme hμ A) [LinearOrder L.δ] [L.FiniteEach]
       [WellFoundedLT L.δ] (C : TiedListWitnessingChain L), C.AllDominatedIncrement →
       ∀ (i0 : L.δ) (j : WithTop L.δ) (h : (i0 : WithTop L.δ) ⋖ j),
-        ∀ x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤), Finite x.idx → x.ν = μ →
+        ∀ x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤), Finite x.idx → x.ν = μ →
           C.prodBelow x j → C.freeAt x (i0 : WithTop L.δ) →
           C.freeAt (infra_711_pairUp C x i0) (i0 : WithTop L.δ) →
           IsProductTied
@@ -163,8 +163,8 @@ theorem infra_711_tiedFree_base_equiv {P : SingleModelData K} {ν μ : Cardinal.
     {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    (p p' : TupleOver K oneVertexShape P.scheme hν A) (φ : p'.idx ≃ p.idx)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx)
+    (p p' : GaloisTypeRep K oneVertexShape P.scheme hν A) (φ : p'.idx ≃ p.idx)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx)
     (hD : ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A)),
       #ι < ν → P.scheme.DiagramEq (X := p'.host) (Y := p.host)
         (typeJoint (p := p') Z) (fun t => typeJoint (p := p) Z (Sum.map φ id t)))
@@ -214,13 +214,13 @@ theorem infra_711_isProductTied_incl_congr {P : SingleModelData K} {μ : Cardina
     {hi : P.scheme.permitted (X := A) (Y := H) incl}
     {hi' : P.scheme.permitted (X := A) (Y := H) incl'} {idx : Type u}
     {val : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν H)}
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     {val2 : idx ⊕ q.idx → Occurrence K oneVertexShape (P.scheme.asSystem hν H)}
     (h1 : incl = incl')
-    (h : IsProductTied (⟨ν, hν, H, incl, hi, idx, val⟩ : TupleOver K oneVertexShape P.scheme hμ A)
-      q (⟨ν, hν, H, incl, hi, idx ⊕ q.idx, val2⟩ : TupleOver K oneVertexShape P.scheme hμ A) (Equiv.refl _))
-    : IsProductTied (⟨ν, hν, H, incl', hi', idx, val⟩ : TupleOver K oneVertexShape P.scheme hμ A)
-      q (⟨ν, hν, H, incl', hi', idx ⊕ q.idx, val2⟩ : TupleOver K oneVertexShape P.scheme hμ A)
+    (h : IsProductTied (⟨ν, hν, H, incl, hi, idx, val⟩ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+      q (⟨ν, hν, H, incl, hi, idx ⊕ q.idx, val2⟩ : GaloisTypeRep K oneVertexShape P.scheme hμ A) (Equiv.refl _))
+    : IsProductTied (⟨ν, hν, H, incl', hi', idx, val⟩ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+      q (⟨ν, hν, H, incl', hi', idx ⊕ q.idx, val2⟩ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
       (Equiv.refl _) := by
   subst h1; exact h
 
@@ -235,7 +235,7 @@ theorem infra_711_succ_base_change (P : SingleModelData K) :
   simp only at hxν
   subst hxν
   have hfinx : Finite idx := hfin
-  set x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩
+  set x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩
     with hxdef
   let ix1 : Fin 1 → L.δ := fun _ => i0
   have hinj : Function.Injective ix1 := fun a b _ => Subsingleton.elim a b
@@ -261,7 +261,7 @@ theorem infra_711_succ_base_change (P : SingleModelData K) :
   have hIμ : #(L.indexAt i0) < ν := Cardinal.mk_le_aleph0.trans_lt hσμ
   have hpush := infra_75_tiedFree_target_push (C.into (i0 : WithTop L.δ))
     (bT.restrict (C.into i0) (C.into_arrow _)) hIμ bT (Equiv.refl _) rfl xi hxi hfree
-  let qB0 : TupleOver K oneVertexShape P.scheme hμ (C.stage (i0 : WithTop L.δ)) :=
+  let qB0 : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage (i0 : WithTop L.δ)) :=
     ⟨ν, hμ, H, SystemArrow.comp s0 xi, P.scheme.comp s0 xi (C.step_arrow _) hxi,
       L.indexAt i0, fun k => xi.mapOcc (C.mark i0 ⊤ (WithTop.coe_lt_top i0) k)⟩
   have hpush' : IsTiedFreeMixed (C.into (i0 : WithTop L.δ))
@@ -380,16 +380,16 @@ theorem infra_711_succ_base_change (P : SingleModelData K) :
 /-- A tied product with a level-`μ` joint exists for a base-level first factor. -/
 theorem infra_711_product_exists_level (P : SingleModelData K) {μ : Cardinal.{u}}
     (hμ : μ ∈ P.eligible) (h0 : μ ∈ recursionClosedLevels P ℵ₀) (h1 : Order.succ ℵ₀ ≤ μ)
-    {A : P.scheme.Object μ hμ} (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    {A : P.scheme.Object μ hμ} (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hp : p.ν = μ) (hq : q.ν = μ) (hqσ : #q.idx ≤ ℵ₀) :
-    ∃ (jt : TupleOver K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ jt.idx),
+    ∃ (jt : GaloisTypeRep K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ jt.idx),
       jt.ν = μ ∧ IsProductTied p q jt e := by
   rcases p with ⟨ν, hν, H, incl, hi, idx, val⟩
   simp only at hp
   subst hp
   obtain ⟨y, ey, hyν, _, hyT⟩ :=
     infra_610_tied_free_lift P ℵ₀ le_rfl hμ h0 h1 (B := H) incl hi q hq hqσ
-  let p : TupleOver K oneVertexShape P.scheme hμ A := ⟨ν, hν, H, incl, hi, idx, val⟩
+  let p : GaloisTypeRep K oneVertexShape P.scheme hμ A := ⟨ν, hν, H, incl, hi, idx, val⟩
   refine ⟨p.join y, Equiv.sumCongr (Equiv.refl _) ey, hyν, p, Equiv.refl _,
     SameGaloisType.refl p, y, ey, hyT, ?_⟩
   have hh : (Equiv.sumCongr (Equiv.refl p.idx) ey).symm.trans
@@ -400,7 +400,7 @@ theorem infra_711_product_exists_level (P : SingleModelData K) {μ : Cardinal.{u
 /-- Normalize a Galois identification so that the first side carries the identity. -/
 theorem infra_711_sameGalois_normalize {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) :
     SameGaloisType t2 t1 (Equiv.refl _) (e1.trans e2.symm) := by
   have h' := infra_612_sameGalois_trans_equiv (SameGaloisType.symm h) e2.symm
@@ -424,7 +424,7 @@ theorem infra_711_equiv_aux2 {X Y Z J S : Type u} (e1 : (X ⊕ Y) ⊕ Z ≃ J) (
 /-- A product's joint may be replaced by any base-level tuple of the same Galois type. -/
 theorem infra_711_product_joint_transfer (P : SingleModelData K) {μ : Cardinal.{u}}
     (hμ : μ ∈ P.eligible) (h0 : μ ∈ recursionClosedLevels P ℵ₀) (h1 : Order.succ ℵ₀ ≤ μ)
-    {A : P.scheme.Object μ hμ} {p q jt jt' : TupleOver K oneVertexShape P.scheme hμ A}
+    {A : P.scheme.Object μ hμ} {p q jt jt' : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e : p.idx ⊕ q.idx ≃ jt.idx} (h : IsProductTied p q jt e)
     (e' : p.idx ⊕ q.idx ≃ jt'.idx) (g : jt'.idx ≃ jt.idx)
     (hS : SameGaloisType jt' jt g (Equiv.refl jt.idx)) (hg : ∀ s, g (e' s) = e s)
@@ -475,7 +475,7 @@ theorem infra_711_succ_pair (P : SingleModelData K) : infra_711_succ_pair_statem
   simp only at hxν
   subst hxν
   have hfinx : Finite idx := hfin
-  set x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩
+  set x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩
     with hxdef
   let ix1 : Fin 1 → L.δ := fun _ => i0
   let ixc : Fin (n + 1) → L.δ := Fin.cons i0 ix
@@ -506,7 +506,7 @@ theorem infra_711_succ_pair (P : SingleModelData K) : infra_711_succ_pair_statem
   have hIμ : #(L.indexAt i0) < ν := Cardinal.mk_le_aleph0.trans_lt hσμ
   have hpush := infra_75_tiedFree_target_push (C.into (i0 : WithTop L.δ))
     (bT.restrict (C.into i0) (C.into_arrow _)) hIμ bT (Equiv.refl _) rfl xi hxi hfree
-  let qB0 : TupleOver K oneVertexShape P.scheme hμ (C.stage (i0 : WithTop L.δ)) :=
+  let qB0 : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage (i0 : WithTop L.δ)) :=
     ⟨ν, hμ, H, SystemArrow.comp s0 xi, P.scheme.comp s0 xi (C.step_arrow _) hxi,
       L.indexAt i0, fun k => xi.mapOcc (C.mark i0 ⊤ (WithTop.coe_lt_top i0) k)⟩
   have hpush' : IsTiedFreeMixed (C.into (i0 : WithTop L.δ))
@@ -541,7 +541,7 @@ theorem infra_711_succ_pair (P : SingleModelData K) : infra_711_succ_pair_statem
         ⟨(Z z).1, xi.onVertex (Z z).1 ((C.into ⊤).onVertex (Z z).1 (Z z).2)⟩
       rw [hcomm0]
   -- `b̄` realized in `M_{i₀}`: `b̄ ⊗ b_{i₀}`
-  let xb : TupleOver K oneVertexShape P.scheme hμ A :=
+  let xb : GaloisTypeRep K oneVertexShape P.scheme hμ A :=
     ⟨ν, hμ, C.stage (i0 : WithTop L.δ), C.into i0, C.into_arrow _, Bb.idx,
       fun p => C.mark (ix p.1) i0 (hlt p.1) p.2⟩
   have hSxb : SameGaloisType Bb xb (Equiv.refl _) (Equiv.refl _) := by

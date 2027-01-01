@@ -40,7 +40,7 @@ English steps:
 
 Step 4 uses `english_orderPattern_realized_over_old` (cut filling ⇒ pattern realization;
 embedding construction in `order_pattern_realized_over_old` may still be pinned). The constant-family
-helpers `TupleOver.InBase` / `ApproximationSequence.ofConstFamily` are
+helpers `GaloisTypeRep.InBase` / `ApproximationSequence.ofConstFamily` are
 **NOT a Lemma 6.9 proof** (they do not discharge English support-copy). See the section
 header below.
 -/
@@ -72,7 +72,7 @@ theorem exists_richPaddedOrder (η : Cardinal.{u}) (hη : aleph0 ≤ η)
 
 /-! ## NOT a Lemma 6.9 proof
 
-`TupleOver.InBase` and `ApproximationSequence.ofConstFamily` are constant-family helpers
+`GaloisTypeRep.InBase` and `ApproximationSequence.ofConstFamily` are constant-family helpers
 retained for tests. They are **not** the proof of Lemma 6.9 (which is
 `SingleModelData.exists_approximationSequence`). -/
 
@@ -180,12 +180,12 @@ supremum of `β ↦ 2^β + σ + b` lies strictly below `μ`. That hypothesis is 
 `{D.t, g}`-closure point (`iSup_profileTower_eq_of_ge`). `infra_69_pad_exists_closed` shows
 strong limits of cofinality `ℵ₀` satisfying it are unbounded.
 
-`TupleOver.InBase` and `ApproximationSequence.ofConstFamily` are not a substitute. -/
+`GaloisTypeRep.InBase` and `ApproximationSequence.ofConstFamily` are not a substitute. -/
 theorem infra_69_place_on_fills
     (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (base : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ base)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ)
     {σ τ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) (hidx : #p.idx ≤ σ)
     (hτ : ℵ₀ ≤ τ) (hτμ : τ < μ)
@@ -196,20 +196,20 @@ theorem infra_69_place_on_fills
     (hstrong : K.Strong incl)
     (hincl : ∀ a, incl a = (p.incl.onVertex PUnit.unit) (e a))
     (hd : ∀ a, d a = p.host.val (p.val a))
-    (hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ) :
+    (hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ) :
     ∃ Q : Placement P.E.lab P.E.arity I p.idx,
       ∀ {β : Type u} (ρ : Cardinal.{u}), ℵ₀ ≤ ρ → ρ ≤ max σ τ →
         ∀ (q : β → (P.E.obj I).carrier) (hj : #(p.idx ⊕ β) ≤ ρ),
           Q.Lifts P.E P.D p.host.mem incl d ρ hj q := by
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let β₀ : Cardinal.{u} := max (max σ τ) b
   have hb : ℵ₀ ≤ b := le_max_right _ _
   have hσβ : σ ≤ β₀ := (le_max_left σ τ).trans (le_max_left _ _)
   have hbβ : b ≤ β₀ := le_max_right _ _
   have hlab : #P.E.lab ≤ b := by
-    have hℓ : #P.E.lab ≤ ls K := by simpa [P.E.ell_eq] using P.E.lab_small
+    have hℓ : #P.E.lab ≤ lsNumber K := by simpa [P.E.ell_eq] using P.E.lab_small
     exact hℓ.trans (le_max_left _ _)
   let γ : Cardinal.{u} := infra_69_pad_recursion σ b β₀ (Order.succ σ).ord
   have hγ : γ < μ := hclosed
@@ -278,8 +278,8 @@ theorem infra_69_place_on_fills
       _ ≤ β₀ := le_max_left _ _
       _ ≤ σ + β₀ := by rw [add_comm]; exact le_self_add
       _ ≤ σ + γ := add_le_add_right (infra_69_pad_recursion_ge_start σ b β₀ _) σ
-  have hls : ls K ≤ σ + γ := by
-    calc ls K ≤ b := le_max_left _ _
+  have hls : lsNumber K ≤ σ + γ := by
+    calc lsNumber K ≤ b := le_max_left _ _
       _ ≤ β₀ := hbβ
       _ ≤ γ := infra_69_pad_recursion_ge_start σ b β₀ _
       _ ≤ σ + γ := by rw [add_comm]; exact le_self_add
@@ -1448,13 +1448,13 @@ across a whole block of parameter positions, the blocks of distinct slots are di
 the natural diagram is unchanged. The scheme identification `OffHitCopyDiagramEq` is
 `infra_69_off_hit_diagramEq`: `lemma_6_1` only counts orbits. -/
 theorem infra_69_lem61_off_hits
-    [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K)
+    [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I J : Type u} [LinearOrder I] [LinearOrder J]
     (H : ChartOffHit I J)
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : ℵ₀ ≤ σ)
-    (t : α → SupportTerm E.lab E.arity (CopyInterchange.Src H.interchange))
-    (s : β → SupportTerm E.lab E.arity (CopyInterchange.Src H.interchange))
+    (t : α → EMTerm E.lab E.arity (CopyInterchange.Src H.interchange))
+    (s : β → EMTerm E.lab E.arity (CopyInterchange.Src H.interchange))
     (ht : ∀ a k, (t a).pos k ∉ H.interchange.regions.second)
     (hs : ∀ b k, (s b).pos k ∉ H.interchange.regions.first) :
     SameNaturalDiagram K E D σ hjoint (Sum.elim t s)
@@ -1471,7 +1471,7 @@ theorem infra_69_lem61_off_hits
 `infra_69_off_hit_diagramEq` transports `SameNaturalDiagram` to `DiagramEq`. -/
 def OffHitCopyDiagramEq
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    (p : TupleOver K S W hμ base)
+    (p : GaloisTypeRep K S W hμ base)
     {κIndex ι : Type u}
     (family : κIndex → p.idx → Occurrence K S (W.asSystem hμ base))
     (Z : ι → Occurrence K S (W.asSystem hμ base)) (i : κIndex) : Prop :=
@@ -1484,8 +1484,8 @@ theorem ChartOffHit.dstAlong_support_subset_old
     {I J : Type u} [LinearOrder I] [LinearOrder J]
     {lab : Type u} {arity : lab → ℕ}
     (H : ChartOffHit I J)
-    (u : SupportTerm lab arity (CopyInterchange.Dst H.interchange)) :
-    termSupport (SupportTerm.along H.interchange.dstEmb u) ⊆ Set.range (⇑H.C.old) := by
+    (u : EMTerm lab arity (CopyInterchange.Dst H.interchange)) :
+    termSupport (EMTerm.along H.interchange.dstEmb u) ⊆ Set.range (⇑H.C.old) := by
   intro x hx
   obtain ⟨k, rfl⟩ := hx
   change H.interchange.dstEmb (u.pos k) ∈ Set.range (⇑H.C.old)
@@ -1502,19 +1502,19 @@ noncomputable def ChartOffHit.readCopy
     {I J : Type u} [LinearOrder I] [LinearOrder J]
     {lab : Type u} {arity : lab → ℕ}
     (H : ChartOffHit I J)
-    (u : SupportTerm lab arity (CopyInterchange.Dst H.interchange)) :
-    SupportTerm lab arity I :=
-  (SupportTerm.along H.interchange.dstEmb u).pullback H.C.old
+    (u : EMTerm lab arity (CopyInterchange.Dst H.interchange)) :
+    EMTerm lab arity I :=
+  (EMTerm.along H.interchange.dstEmb u).pullback H.C.old
     (H.dstAlong_support_subset_old u)
 
 theorem ChartOffHit.along_old_readCopy
     {I J : Type u} [LinearOrder I] [LinearOrder J]
     {lab : Type u} {arity : lab → ℕ}
     (H : ChartOffHit I J)
-    (u : SupportTerm lab arity (CopyInterchange.Dst H.interchange)) :
-    SupportTerm.along H.C.old (H.readCopy u) =
-      SupportTerm.along H.interchange.dstEmb u :=
-  SupportTerm.along_pullback H.C.old _
+    (u : EMTerm lab arity (CopyInterchange.Dst H.interchange)) :
+    EMTerm.along H.C.old (H.readCopy u) =
+      EMTerm.along H.interchange.dstEmb u :=
+  EMTerm.along_pullback H.C.old _
     (H.dstAlong_support_subset_old u)
 
 /-- **Infra `infra_69_off_hit_diagramEq`:** On `SingleModelData`, an off-hit chart copy
@@ -1529,7 +1529,7 @@ theorem infra_69_off_hit_diagramEq
     (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (base : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ base)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ)
     {κIndex ι : Type u} (i : κIndex)
     (family : κIndex → p.idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ base))
@@ -1541,12 +1541,12 @@ theorem infra_69_off_hit_diagramEq
     {ρ : Cardinal.{u}} (hρ : ℵ₀ ≤ ρ) (hρμ : ρ < μ)
     (hjoint : #(p.idx ⊕ ι) ≤ ρ)
     (q : ι → (P.E.obj I).carrier)
-    (t : p.idx → SupportTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange))
-    (s : ι → SupportTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange))
+    (t : p.idx → EMTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange))
+    (s : ι → EMTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange))
     (ht : ∀ a k, (t a).pos k ∉ H.interchange.regions.second)
     (hs : ∀ b k, (s b).pos k ∉ H.interchange.regions.first)
     (hplaced : ∀ c,
-      SupportTerm.along H.interchange.srcEmb ((Sum.elim t s) c) =
+      EMTerm.along H.interchange.srcEmb ((Sum.elim t s) c) =
         Q.joint (fun b => supportTermOf P.E (q b)) c)
     (hread : ∀ c, seqJoint (family i) Z c =
       base.occ (e (P.E.realize
@@ -1558,7 +1558,7 @@ theorem infra_69_off_hit_diagramEq
     (hd : ∀ a, d a = p.host.val (p.val a))
     (hlifts : Q.Lifts P.E P.D p.host.mem incl d ρ hjoint q) :
     OffHitCopyDiagramEq (S := oneVertexShape) (W := P.scheme) p family Z i := by
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   let moved := H.interchange.movedJoint t s ht hs
   let xs : (p.idx ⊕ ι) → p.host.model.carrier :=
     fun c => p.host.val (typeJoint (p := p) Z c)
@@ -1569,7 +1569,7 @@ theorem infra_69_off_hit_diagramEq
   let realizedJoint : (p.idx ⊕ ι) → (P.E.obj Q.J).carrier :=
     fun c => P.E.realize (Q.joint (fun b => supportTermOf P.E (q b)) c)
   let realizedMoved : (p.idx ⊕ ι) → (P.E.obj Q.J).carrier :=
-    fun c => P.E.realize (SupportTerm.along H.interchange.dstEmb (moved c))
+    fun c => P.E.realize (EMTerm.along H.interchange.dstEmb (moved c))
   have hcardI : Model.card (P.E.obj I) = μ := P.card_obj_eq hμ I hI
   have hcardHost : Model.card p.host.model = μ := by simpa [hνμ] using p.host.card
   have hcardBase : Model.card base.model = μ := base.card
@@ -1605,7 +1605,7 @@ theorem infra_69_off_hit_diagramEq
   have h1 := hlifts hBc hJc
   rw [← hxs] at h1
   have hplacedFun :
-      (fun c => SupportTerm.along H.interchange.srcEmb ((Sum.elim t s) c)) =
+      (fun c => EMTerm.along H.interchange.srcEmb ((Sum.elim t s) c)) =
         Q.joint (fun b => supportTermOf P.E (q b)) :=
     funext hplaced
   have hnat :=
@@ -1613,7 +1613,7 @@ theorem infra_69_off_hit_diagramEq
       hρ H.interchange.srcEmb H.interchange.dstEmb
   have hnat' : SameNaturalDiagram K P.E P.D ρ hjoint
       (Q.joint (fun b => supportTermOf P.E (q b)))
-      (fun c => SupportTerm.along H.interchange.dstEmb (moved c)) := by
+      (fun c => EMTerm.along H.interchange.dstEmb (moved c)) := by
     simpa [hplacedFun, moved, CopyInterchange.movedJoint] using hnat
   have h2 := SameNaturalDiagram.same hρ hnat' hJc hJc hMJ hMJ
   have hmap : ∀ c, P.E.map H.C.old (realizedCopy c) = realizedMoved c := by
@@ -1631,7 +1631,7 @@ theorem infra_69_off_hit_diagramEq
   have hfin := P.D.trans hjoint p.host.mem hMI base.mem hBc hIc hBasec xs realizedCopy ys
     h123 h4
   let τ0 : Cardinal.{u} := max #(p.idx ⊕ ι) ℵ₀
-  let σ' : Cardinal.{u} := max ρ (ls K)
+  let σ' : Cardinal.{u} := max ρ (lsNumber K)
   have hτ0inf : ℵ₀ ≤ τ0 := le_max_right _ _
   have hτ0ρ : τ0 ≤ ρ := max_le hjoint hρ
   have hσ'inf : ℵ₀ ≤ σ' := hρ.trans (le_max_left _ _)
@@ -1641,8 +1641,8 @@ theorem infra_69_off_hit_diagramEq
   have hBase' : P.D.t σ' ≤ Model.card base.model := htσ'.trans hcardBase.ge
   have hBcτ : P.D.t τ0 ≤ Model.card p.host.model := (P.D.mono _ _ hτ0ρ).trans hBc
   have hBaseτ : P.D.t τ0 ≤ Model.card base.model := (P.D.mono _ _ hτ0ρ).trans hBasec
-  have hsameτ := P.D.same_relevel hjoint hρ hτ0inf (le_max_left ρ (ls K))
-    (hτ0ρ.trans (le_max_left ρ (ls K))) (le_max_right ρ (ls K)) p.host.mem base.mem
+  have hsameτ := P.D.same_relevel hjoint hρ hτ0inf (le_max_left ρ (lsNumber K))
+    (hτ0ρ.trans (le_max_left ρ (lsNumber K))) (le_max_right ρ (lsNumber K)) p.host.mem base.mem
     hBc hBasec hBc' hBase' hBcτ hBaseτ xs ys hfin (le_max_left _ _)
     (id : (p.idx ⊕ ι) → p.idx ⊕ ι)
   simp only [id] at hsameτ
@@ -1745,7 +1745,7 @@ regions. `infra_69_hit_bound` makes each position exclude at most one index, and
 `infra_69_finitary_exceptions` bounds the union by `|Z| + ℵ₀`. -/
 theorem infra_69_sequence_of_hits
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    (p : TupleOver K S W hμ base) (τ κ : Cardinal.{u})
+    (p : GaloisTypeRep K S W hμ base) (τ κ : Cardinal.{u})
     (κIndex : Type u) (hκ : #κIndex = κ)
     (family : κIndex → p.idx → Occurrence K S (W.asSystem hμ base))
     (hconcat : #(κIndex × p.idx) < μ)
@@ -1785,7 +1785,7 @@ theorem infra_69_shared_diagramEq
     (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (base : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ base)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ)
     {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
     (e : (P.E.obj I).carrier ≃[K.τ] base.model.carrier)
@@ -1856,10 +1856,10 @@ theorem infra_69_shared_diagramEq
     | inl a =>
       change P.E.map Q.f (P.E.realize ((Q.z a).pullback Q.f (hshared a))) =
         P.E.realize (Q.z a)
-      rw [P.E.realize_along, SupportTerm.along_pullback]
+      rw [P.E.realize_along, EMTerm.along_pullback]
     | inr b =>
       change P.E.map Q.f (q b) =
-        P.E.realize (SupportTerm.along Q.f (supportTermOf P.E (q b)))
+        P.E.realize (EMTerm.along Q.f (supportTermOf P.E (q b)))
       conv_lhs => rw [← realize_supportTermOf P.E (q b)]
       rw [P.E.realize_along]
   have hMJ : K.Mem (P.E.obj Q.J) := orderPresentation_obj_mem P.E Q.J
@@ -1875,7 +1875,7 @@ theorem infra_69_shared_diagramEq
   have hfin := P.D.trans hjoint p.host.mem hMI base.mem hBc hIc hBasec xs realizedPull ys
     h13 h4
   let τ0 : Cardinal.{u} := max #(p.idx ⊕ ι) ℵ₀
-  let σ' : Cardinal.{u} := max ρ (ls K)
+  let σ' : Cardinal.{u} := max ρ (lsNumber K)
   have hτ0inf : ℵ₀ ≤ τ0 := le_max_right _ _
   have hτ0ρ : τ0 ≤ ρ := max_le hjoint hρ
   have hσ'inf : ℵ₀ ≤ σ' := hρ.trans (le_max_left _ _)
@@ -1885,8 +1885,8 @@ theorem infra_69_shared_diagramEq
   have hBase' : P.D.t σ' ≤ Model.card base.model := htσ'.trans hcardBase.ge
   have hBcτ : P.D.t τ0 ≤ Model.card p.host.model := (P.D.mono _ _ hτ0ρ).trans hBc
   have hBaseτ : P.D.t τ0 ≤ Model.card base.model := (P.D.mono _ _ hτ0ρ).trans hBasec
-  have hsameτ := P.D.same_relevel hjoint hρ hτ0inf (le_max_left ρ (ls K))
-    (hτ0ρ.trans (le_max_left ρ (ls K))) (le_max_right ρ (ls K)) p.host.mem base.mem
+  have hsameτ := P.D.same_relevel hjoint hρ hτ0inf (le_max_left ρ (lsNumber K))
+    (hτ0ρ.trans (le_max_left ρ (lsNumber K))) (le_max_right ρ (lsNumber K)) p.host.mem base.mem
     hBc hBasec hBc' hBase' hBcτ hBaseτ xs ys hfin (le_max_left _ _)
     (id : (p.idx ⊕ ι) → p.idx ⊕ ι)
   simp only [id] at hsameτ
@@ -1910,7 +1910,7 @@ theorem infra_69_support_copy_sequence
     (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (base : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ base)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ)
     (σ τ κ : Cardinal.{u})
     (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) (hidx : #p.idx ≤ σ)
@@ -2108,7 +2108,7 @@ theorem infra_69_support_copy_sequence
           simpa [locPos, dite_eq_right h, dite_eq_left h', a] using hcmp
         · have hpts : toU j hj h < toU j' hj' h' := Subtype.coe_lt_coe.mp hlt
           simpa [locPos, dite_eq_right h, dite_eq_right h'] using hglueMono i hpts
-    let copyTerm (i : κIndex) (a : p.idx) : SupportTerm P.E.lab P.E.arity I :=
+    let copyTerm (i : κIndex) (a : p.idx) : EMTerm P.E.lab P.E.arity I :=
       { label := (Q.z a).label
         pos := fun k => locPos i ((Q.z a).pos k)
           (termSupport_subset_tupleSupport Q.z a (Set.mem_range_self k))
@@ -2185,7 +2185,7 @@ theorem infra_69_support_copy_sequence
             rw [dite_eq_right h]
             rfl
         let t (a : p.idx) :
-            SupportTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange) :=
+            EMTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange) :=
           { label := (Q.z a).label
             pos := fun k => posSrc ((Q.z a).pos k) (hposMem a k)
             increasing := fun k k' hk => by
@@ -2193,7 +2193,7 @@ theorem infra_69_support_copy_sequence
               rw [hsrcEmb _ (hposMem a k), hsrcEmb _ (hposMem a k')]
               exact (Q.z a).increasing hk }
         let s (b : ι) :
-            SupportTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange) :=
+            EMTerm P.E.lab P.E.arity (CopyInterchange.Src H.interchange) :=
           { label := (supportTermOf P.E (qv b)).label
             pos := fun k =>
               ⟨Sum.inr ⟨(supportTermOf P.E (qv b)).pos k,
@@ -2228,17 +2228,17 @@ theorem infra_69_support_copy_sequence
             exact hcross (propext hiff)
           · simp [t, posSrc, dite_eq_right hex] at hpval
         have hplaced : ∀ c,
-            SupportTerm.along H.interchange.srcEmb ((Sum.elim t s) c) =
+            EMTerm.along H.interchange.srcEmb ((Sum.elim t s) c) =
               Q.joint (fun b => supportTermOf P.E (qv b)) c := by
           intro c
           cases c with
           | inl a =>
-            refine SupportTerm.ext_of_label_eq rfl fun k => ?_
-            simp only [SupportTerm.along, Sum.elim_inl, t, Placement.joint]
+            refine EMTerm.ext_of_label_eq rfl fun k => ?_
+            simp only [EMTerm.along, Sum.elim_inl, t, Placement.joint]
             exact hsrcEmb _ (hposMem a k)
           | inr b =>
-            refine SupportTerm.ext_of_label_eq rfl fun k => ?_
-            simp only [SupportTerm.along, Sum.elim_inr, s, Placement.joint,
+            refine EMTerm.ext_of_label_eq rfl fun k => ?_
+            simp only [EMTerm.along, Sum.elim_inr, s, Placement.joint,
               CopyInterchange.srcEmb_apply, CopyInterchange.sumOrig_inr,
               ChartOffHit.embParm_apply]
             rfl
@@ -2250,7 +2250,7 @@ theorem infra_69_support_copy_sequence
           | inl a =>
             have hterm : copyTerm i a =
                 H.readCopy (H.interchange.movedJoint t s ht hs (Sum.inl a)) := by
-              refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+              refine EMTerm.ext_of_label_eq rfl fun k => ?_
               apply C.old.injective
               let u := H.interchange.movedJoint t s ht hs (Sum.inl a)
               have hEq : C.old ((H.readCopy u).pos k) =
@@ -2274,7 +2274,7 @@ theorem infra_69_support_copy_sequence
           | inr b =>
             have hterm : H.readCopy (H.interchange.movedJoint t s ht hs (Sum.inr b)) =
                 supportTermOf P.E (qv b) := by
-              refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+              refine EMTerm.ext_of_label_eq rfl fun k => ?_
               apply C.old.injective
               let u := H.interchange.movedJoint t s ht hs (Sum.inr b)
               have hEq : C.old ((H.readCopy u).pos k) =
@@ -2333,22 +2333,22 @@ at `σ + κ`). Read `p` across the chart equivalence. Place it by the padded cla
 `infra_69_support_copy_sequence` is the `κ`-family (`concat_bounded`, `few_exceptions`).
 
 A general `WorkingScheme` has no order presentation and no `Placement`. This statement is
-the single-model chain. `TupleOver.InBase` and `ApproximationSequence.ofConstFamily` are
+the single-model chain. `GaloisTypeRep.InBase` and `ApproximationSequence.ofConstFamily` are
 not used. The level must be closed under the `σ⁺` profile recursion; a `{D.t, g}`-closure
 point need not be. -/
 theorem infra_69_assemble
     (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (base : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ base)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ)
     (σ τ κ : Cardinal.{u})
     (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) (hidx : #p.idx ≤ σ)
     (hτ : ℵ₀ ≤ τ) (hτμ : τ < μ)
     (hκ : ℵ₀ ≤ κ) (hκμ : κ < μ)
     (hprod : κ * #p.idx < μ)
-    (hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ) :
+    (hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ) :
     ∃ seq : ApproximationSequence p, seq.τ = τ ∧ #(seq.κIndex) = κ := by
   have hμSL : μ.IsStrongLimit := hμ.1.working.strongLimit
   have hη : ℵ₀ ≤ σ + κ := hσ.trans (self_le_add_right σ κ)
@@ -2405,7 +2405,7 @@ theorem recursionTailTower_le_iSup (t g : Cardinal.{u} → Cardinal.{u})
 /-- Eligible levels on which every smaller test size is profile-recursion closed. -/
 def recursionClosedLevels (P : SingleModelData K) (σ : Cardinal.{u}) : Set Cardinal.{u} :=
   {μ | μ ∈ P.eligible ∧ ∀ β₀, β₀ < μ →
-    infra_69_pad_recursion_closed σ (max (ls K) ℵ₀) β₀ μ}
+    infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀) β₀ μ}
 
 /-- **Infra `infra_69_recursion_tail`.** Above any start there is an eligible level closed
 under the `σ⁺` profile recursion at every smaller test size. The tail used by Lemma 6.9
@@ -2414,12 +2414,12 @@ theorem infra_69_recursion_tail (P : SingleModelData K) {σ : Cardinal.{u}} (hσ
     recursionClosedLevels P σ ⊆ P.eligible ∧
       ∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ recursionClosedLevels P σ := by
   refine ⟨fun μ hμ => hμ.1, fun κ => ?_⟩
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let t := P.D.t
   let g := P.g
-  let tower := recursionTailTower t g σ b (max κ (Order.succ (ls K)))
+  let tower := recursionTailTower t g σ b (max κ (Order.succ (lsNumber K)))
   let μ : Cardinal.{u} := ⨆ n, tower n
-  have hμge : max κ (Order.succ (ls K)) ≤ μ :=
+  have hμge : max κ (Order.succ (lsNumber K)) ≤ μ :=
     (le_max_left _ _).trans (recursionTailTower_le_iSup t g σ b _ 0)
   have hinf : ℵ₀ ≤ μ :=
     (le_max_right _ _).trans ((le_max_right _ _).trans
@@ -2434,7 +2434,7 @@ theorem infra_69_recursion_tail (P : SingleModelData K) {σ : Cardinal.{u}} (hσ
     rw [Ordinal.iSup_ord]
     exact cof_iSup_nat_of_strictMono (fun n => (tower n).ord)
       fun i j hij => ord_lt_ord.mpr
-        (recursionTailTower_strictMono t g σ b (max κ (Order.succ (ls K))) hij)
+        (recursionTailTower_strictMono t g σ b (max κ (Order.succ (lsNumber K))) hij)
   have hworking : IsWorkingLevel μ := ⟨hinf, hSL, hcof⟩
   have hclosed : IsClosurePoint {t, g} μ := by
     refine ⟨hworking, fun u hu => ⟨fun θ hθinf hθμ => ?_⟩⟩
@@ -2451,8 +2451,8 @@ theorem infra_69_recursion_tail (P : SingleModelData K) {σ : Cardinal.{u}} (hσ
       subst hu
       exact (le_sup_right.trans hbound).trans_lt (hstep.trans_le
         (recursionTailTower_le_iSup t g σ b _ (n + 1)))
-  have hls : ls K < μ :=
-    (Order.lt_succ (ls K)).trans_le ((le_max_right κ _).trans hμge)
+  have hls : lsNumber K < μ :=
+    (Order.lt_succ (lsNumber K)).trans_le ((le_max_right κ _).trans hμge)
   have hrec : ∀ β₀, β₀ < μ → infra_69_pad_recursion_closed σ b β₀ μ := by
     intro β₀ hβ
     obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := tower) bddAbove_of_small).mp hβ
@@ -2467,15 +2467,15 @@ theorem SingleModelData.exists_approximationSequence
     (P : SingleModelData K)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (base : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ base)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ)
     (σ τ κ : Cardinal.{u})
     (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) (hidx : #p.idx ≤ σ)
     (hτ : ℵ₀ ≤ τ) (hτμ : τ < μ)
     (hκ : ℵ₀ ≤ κ) (hκμ : κ < μ)
     (hprod : κ * #p.idx < μ)
-    (hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ) :
+    (hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ) :
     ∃ seq : ApproximationSequence p, seq.τ = τ ∧ #(seq.κIndex) = κ :=
   infra_69_assemble P hμ base p hνμ σ τ κ hσ hσμ hidx hτ hτμ hκ hκμ hprod hclosed
 

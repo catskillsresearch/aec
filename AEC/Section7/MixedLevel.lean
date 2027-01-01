@@ -31,7 +31,7 @@ def infra_78_isMoveMixed
     {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    {q : TupleOver K S W hν A}
+    {q : GaloisTypeRep K S W hν A}
     (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B))
     (Z0 : ι → Occurrence K S (W.asSystem hν A)) : Prop :=
@@ -49,8 +49,8 @@ def IsTiedFreeMixed
     {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    (q : TupleOver K S W hν A)
-    (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hν A)
+    (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) : Prop :=
   ∀ (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B))
@@ -136,8 +136,8 @@ host (downward Löwenheim-Skolem, `exists_strong_hull_exact_card`), coded as an 
 theorem infra_78_same_level_realization
     {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
     {A : P.scheme.Object ν hν}
-    (q : TupleOver K oneVertexShape P.scheme hν A) (hidx : #q.idx < ν) :
-    ∃ q' : TupleOver K oneVertexShape P.scheme hν A, ∃ e' : q'.idx ≃ q.idx,
+    (q : GaloisTypeRep K oneVertexShape P.scheme hν A) (hidx : #q.idx < ν) :
+    ∃ q' : GaloisTypeRep K oneVertexShape P.scheme hν A, ∃ e' : q'.idx ≃ q.idx,
       q'.ν = ν ∧ SameGaloisType q q' (Equiv.refl q.idx) e' := by
   classical
   have hνinf : ℵ₀ ≤ ν := P.aleph0_le hν
@@ -172,7 +172,7 @@ theorem infra_78_same_level_realization
   have hinclB : K.Strong inclB := K.strong_trans i' eB.toEmbedding hi' heB
   let back : Language.Embedding K.τ B.model.carrier N.carrier := j.comp eB.symm.toEmbedding
   have hback : K.Strong back := K.strong_trans eB.symm.toEmbedding j heBs hj
-  let q' : TupleOver K oneVertexShape P.scheme hν A :=
+  let q' : GaloisTypeRep K oneVertexShape P.scheme hν A :=
     ⟨ν, hν, B, oneVertexArrow inclB hinclB, trivial, q.idx, fun k => B.occ (eB (y k))⟩
   refine ⟨q', Equiv.refl _, rfl, ?_⟩
   refine ⟨q.ν, q.hν, q.host, SystemArrow.refl _, oneVertexArrow back hback, trivial, trivial,
@@ -196,7 +196,7 @@ level-`κ` amalgam identifying them: the `SameGaloisType` witness `top` may sit 
 theorem infra_78_same_level_type_amalgam
     {P : SingleModelData K} {κ : Cardinal.{u}} {hκ : κ ∈ P.eligible}
     {A : P.scheme.Object κ hκ} {idx : Type u}
-    (t1 t2 : TupleOver K oneVertexShape P.scheme hκ A) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx)
+    (t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hκ A) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx)
     (h1 : t1.ν = κ) (h2 : t2.ν = κ) (hS : SameGaloisType t1 t2 e1 e2) :
     ∃ (top : P.scheme.Object κ hκ)
       (f1 : SystemArrow K oneVertexShape (P.scheme.asSystem t1.hν t1.host) (P.scheme.asSystem hκ top))
@@ -344,7 +344,7 @@ with no level restriction on the two hosts (only boundedness at both host levels
 theorem infra_78_diagramEq_of_sameGalois
     {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
     {A : P.scheme.Object ν hν}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hν A} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hν A} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2)
     {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A))
@@ -394,11 +394,11 @@ theorem infra_78_sequence_mixed
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {ν : Cardinal.{u}} (hν : ν ∈ P.eligible) (hνT : ν ∈ infra_73_tailSet P σ)
     {A : P.scheme.Object ν hν}
-    (q : TupleOver K oneVertexShape P.scheme hν A) (hidx : #q.idx ≤ σ) :
+    (q : GaloisTypeRep K oneVertexShape P.scheme hν A) (hidx : #q.idx ≤ σ) :
     ∃ seq : ApproximationSequence q,
       seq.τ = max σ (infra_73_chi P σ) ∧
       #(seq.κIndex) = infra_73_h P σ ∧
-      P.g σ + ls K ≤ seq.τ ∧
+      P.g σ + lsNumber K ≤ seq.τ ∧
       seq.τ + ℵ₀ < #(seq.κIndex) := by
   classical
   have hσlt : σ < ν := (Order.lt_succ σ).trans_le (infra_73_tail_succ hνT)
@@ -448,7 +448,7 @@ theorem infra_78_moves_agree_mixed
     {P : SingleModelData K} {ν μ : Cardinal.{u}} {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    {q : TupleOver K oneVertexShape P.scheme hν A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hν A}
     (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
     (Z0 Z1 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A))
@@ -497,7 +497,7 @@ def infra_78_listTupleMixed
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
     {β : Type u} (Y : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) :
-    TupleOver K oneVertexShape P.scheme hν A where
+    GaloisTypeRep K oneVertexShape P.scheme hν A where
   ν := μ
   hν := hμ
   host := B
@@ -519,8 +519,8 @@ theorem infra_78_tied_majority_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (qA : TupleOver K oneVertexShape P.scheme hν A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (qA : GaloisTypeRep K oneVertexShape P.scheme hν A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : qA.idx ≃ qB.idx) (hqAν : qA.ν = ν) (hidx : #qA.idx ≤ σ)
     (hT : IsTiedFreeMixed f qA qB eB)
     {β : Type u} (Y : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
@@ -592,10 +592,10 @@ theorem infra_78_sameGalois_of_diagramEq
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : σ < μ)
     {A : P.scheme.Object μ hμ}
-    (t1 t2 : TupleOver K oneVertexShape P.scheme hμ A) (e : t1.idx ≃ t2.idx)
+    (t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A) (e : t1.idx ≃ t2.idx)
     (hidx : #t1.idx ≤ σ) (hν1 : t1.ν = μ) (hν2 : t2.ν = μ)
     (hD : ∀ {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
-      #β ≤ P.g σ + ls K →
+      #β ≤ P.g σ + lsNumber K →
       P.scheme.DiagramEq (X := t1.host) (Y := t2.host)
         (alignJoint e (typeJoint (p := t1) Z)) (typeJoint (p := t2) Z)) :
     SameGaloisType t1 t2 e (Equiv.refl t2.idx) := by

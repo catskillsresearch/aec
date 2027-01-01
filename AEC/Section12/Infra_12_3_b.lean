@@ -310,7 +310,7 @@ theorem GeometricArrow.ext_onVertex' {K : AbstractElementaryClass.{u}} {n : ℕ}
   rfl
 
 /-- A composite of pointed arrows is pointed. -/
-theorem GeometricArrow.IsPointed.compArrow' {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem GeometricArrow.IsPointed.compArrow' {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} {X Y Z : GeometricSystem K n L} {PX : X.IsPointed D}
     {PY : Y.IsPointed D} {PZ : Z.IsPointed D} {g : GeometricArrow K X Y} {h : GeometricArrow K Y Z}
     (hg : g.IsPointed PX PY) (hh : h.IsPointed PY PZ) : (g.compArrow h).IsPointed PX PZ := by
@@ -391,8 +391,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_vertex_card (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+theorem infra_12_3_vertex_card (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, ∀ {n : ℕ} {L : Set (Finset (Fin n))} (μ : Cardinal.{u}), lam < μ →
       ∀ (Y : GeometricSystem K n L), Y.IsPointed D → Y.UniformAt μ →
         ∀ t, Model.card (Y.vertex t) = μ := by
@@ -515,17 +515,17 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_up_return (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L)
+theorem infra_12_3_up_return (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L)
     (hQ : Q ⊆ L) (hup : UpwardClosed L Q)
     (W : WorkingScheme K (glShape m)) (hpack : IsWorkingPackage W) (Gb : GLSchemeBase W D m L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T, μ ∈ W.eligible →
       ∀ {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D), X.UniformAt μ →
         ∀ (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f),
           #α < μ → ReturnTransport D SD Q μ PX f ch0 := by
-  have infra_12_3_ret_iso {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
+  have infra_12_3_ret_iso {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+      {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {m : ℕ}
       {L : Set (Finset (Fin m))} (W : WorkingScheme K (glShape m)) (Gb : GLSchemeBase W D m L)
       {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) {α : Type u} {X C : GeometricSystem K m L}
       (PX : X.IsPointed D) (PC : C.IsPointed D) (hX : X.UniformAt μ) (hC : C.UniformAt μ)
@@ -642,8 +642,8 @@ theorem infra_12_3_up_return (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       show φC.onVertex _ (g.onVertex _ (ψX.onVertex _ (φX.onVertex _ (f a)))) = _
       rw [hψφ]
     rw [← hm, hret, hψφ]
-  have infra_12_3_ret_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K)
+  have infra_12_3_ret_transport (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (SD : StabilizedTypeDiagram K)
       {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) {α β : Type u}
       {X C : GeometricSystem K m L} {PX : X.IsPointed D} {PC : C.IsPointed D} (hC : C.UniformAt μ)
       (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
@@ -767,8 +767,8 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
     {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
     (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
     (hret : ReturnTransport D SD Q μ PX f ch0)
@@ -777,8 +777,8 @@ theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData 
       ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
     (hlim : ChainUnionAt D m L μ) (ϵ : Ordinal.{u}) (hϵ : ϵ.card < μ) :
     Nonempty (StrictTree K D SD L Q μ (Order.succ ϵ) β X PX f) := by
-  have infra_12_3_tree_limit (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-      (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+  have infra_12_3_tree_limit (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+      (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
       {α β : Type u} {X : GeometricSystem K m L} {PX : X.IsPointed D}
       {f : α → (X.vertex Finset.univ).carrier} (hlim : ChainUnionAt D m L μ)
       {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) (hℓ : Order.IsSuccLimit ℓ)
@@ -897,8 +897,8 @@ theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData 
         ((hBg η (κ hi) s hs _).trans ((congrArg ((gR (κ hi)).onVertex s)
           (T.b_comm (hκ hi) (limIdx_lt (κ hi)) (branchRestrict (limIdx_lt (κ hi)).le η) s hs x)).trans
           (hincR hi (κ hi) (hκ hi) s _).symm))
-  have infra_12_3_tree_root (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-      (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+  have infra_12_3_tree_root (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+      (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
       {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
       (f : α → (X.vertex Finset.univ).carrier) :
       Nonempty (StrictTree K D SD L Q μ 1 β X PX f) := by
@@ -934,8 +934,8 @@ theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData 
              PR_root := fun _ => HEq.rfl
              copyF_root := fun _ _ _ => HEq.rfl
              b_root := fun _ _ _ _ _ => HEq.rfl }⟩
-  have infra_12_3_tree_succ (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-      (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+  have infra_12_3_tree_succ (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+      (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
       {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
       (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
       (hret : ReturnTransport D SD Q μ PX f ch0)
@@ -1119,9 +1119,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L)
+theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L)
     (hQ : Q ⊆ L) (hup : UpwardClosed L Q) (htop : Finset.univ ∈ extendFamily m L Q) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
       ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
@@ -1134,8 +1134,8 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
             (αf β : Type u) (f : αf → ((X.lowerLayer hL).vertex Finset.univ).carrier)
             (σ : Cardinal.{u}), ℵ₀ ≤ σ ∧ σ < μ ∧ #αf ≤ σ ∧ #β ≤ σ ∧
             Nonempty (BranchChildren D SD Q μ β PXm f) := by
-  have infra_12_3_fail_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
+  have infra_12_3_fail_plus (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {m : ℕ}
       {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
       ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
         ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
@@ -1150,8 +1150,8 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
               ∃ g : GeometricArrow K (X.lowerLayer hL) ((Y.upperLayer hL hQ).repiece P),
                 (∀ s x, g.onVertex s x = Y.layerMap hL hQ s (h.splitLower hL s x)) ∧
                 g.IsPointed PXm PYp ∧ g.IsStepOfShape Q μ := by
-    have infra_12_3_fail_image_witness (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-        {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    have infra_12_3_fail_image_witness (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+        {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
         {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
         (PY : Y.IsPointed D) (e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier)
         (he_strong : ∀ t, K.Strong (e t).toEmbedding)
@@ -1237,8 +1237,8 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       exact hQc s hs hq
     · rw [GeometricArrow.complementaryRank, hcp s hs, hnQ s hs hq]
       simp
-  have infra_12_3_fail_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
+  have infra_12_3_fail_minus (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {m : ℕ}
       {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
       ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
         ∀ (X : GeometricSystem K (m + 1) (extendFamily m L Q)) (PX : X.IsPointed D), X.UniformAt μ →
@@ -1268,14 +1268,14 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   obtain ⟨lam, hlam⟩ := infra_12_3_vertex_card K D hD hD0 hls0
   have hUniv : EligibleSubclass (Set.univ : Set Cardinal.{u}) Set.univ :=
     ⟨subset_rfl, fun κ => ⟨κ, le_rfl, trivial⟩, ⟨fun _ _ _ => trivial⟩⟩
-  refine ⟨eligibleTail Set.univ (Order.succ (max (max θ1 θ2) (max lam (SD.t (ls K))))),
+  refine ⟨eligibleTail Set.univ (Order.succ (max (max θ1 θ2) (max lam (SD.t (lsNumber K))))),
     hUniv.tail _, ?_⟩
   rintro μ ⟨-, hμ⟩ X Y PX PY hX hY h hh α occ hα hu hfail
-  have hb : max (max θ1 θ2) (max lam (SD.t (ls K))) < μ := Order.succ_le_iff.mp hμ
+  have hb : max (max θ1 θ2) (max lam (SD.t (lsNumber K))) < μ := Order.succ_le_iff.mp hμ
   have h1 : θ1 ≤ μ := ((le_max_left _ _).trans (le_max_left _ _)).trans hb.le
   have h2 : θ2 ≤ μ := ((le_max_right _ _).trans (le_max_left _ _)).trans hb.le
   have hl : lam < μ := ((le_max_left _ _).trans (le_max_right _ _)).trans_lt hb
-  have ht : SD.t (ls K) ≤ μ := ((le_max_right _ _).trans (le_max_right _ _)).trans hb.le
+  have ht : SD.t (lsNumber K) ≤ μ := ((le_max_right _ _).trans (le_max_right _ _)).trans hb.le
   obtain ⟨PXm, PXp, hcm, hcp, hXm, hXp, gm, hgm, hgmp, hgms, -⟩ := hθ1 μ h1 X PX hX
   obtain ⟨P, PYp, hcy, hYp, gp, hgp, hgpp, hgps⟩ := hθ2 μ h2 X Y PX PY hX hY h hh PXm hcm hXm
   obtain ⟨αf, β, f, tf, d, σ, hσ, hσμ, hαf, hβ, hdiff⟩ := infra_12_3_fail_lists K SD hL hQ X Y h
@@ -1338,9 +1338,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_up_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L)
+theorem infra_12_3_up_plus (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L)
     (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
       (∀ m' < m + 1, ∀ L' : Set (Finset (Fin m')), Admissible m' L' →
@@ -1349,8 +1349,8 @@ theorem infra_12_3_up_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbound
         {f : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
         ∀ (ch : BranchChildren D SD Q μ β PC f),
         PlusBoundaryExt ch := by
-  have infra_12_3_plus_face (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+  have infra_12_3_plus_face (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
       {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L)
       (hup : UpwardClosed L Q) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
@@ -1459,8 +1459,8 @@ theorem infra_12_3_up_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbound
       rw [show βt (Y.le (Finset.map_subset_map.2 (Finset.subset_univ t')) y) =
         R'.le (Finset.map_subset_map.2 (Finset.subset_univ t')) (β _ ht y) from hβtc t' ht' y]
       exact infra_11_5_le_le R' _ _ _ _
-  have infra_12_3_plus_family (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+  have infra_12_3_plus_family (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
       {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L)
       (hup : UpwardClosed L Q) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
@@ -1624,9 +1624,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) {m : ℕ}
+theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
+    (SD : StabilizedTypeDiagram K) {m : ℕ}
     {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q)
     (htop : Finset.univ ∈ extendFamily m L Q) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
@@ -1638,8 +1638,8 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
             (X.vertex s.1).carrier),
           #α < μ → (∃ i, Fin.last m ∈ (occ i).1.1) → h.JointDiagramAt SD occ := by
-  have infra_12_3_up_limit (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+  have infra_12_3_up_limit (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
       {m : ℕ} {L : Set (Finset (Fin m))} (hL : Admissible m L) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T, ChainUnionAt D m L μ := by
     classical
@@ -1671,8 +1671,8 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         exact Set.mem_iUnion.2 ⟨i, x, hx, rfl⟩)
     refine ⟨U, PU, hU, G, fun i => (g0 i).pointed, fun i j h t x => ?_, fun t y => hcov0 t y⟩
     exact DFunLike.congr_fun (hg0 h t) x
-  have infra_12_3_up_scale (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+  have infra_12_3_up_scale (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
       {m : ℕ} {L : Set (Finset (Fin m))} (hL : Admissible m L) :
       ∃ (W : WorkingScheme K (glShape m)) (_ : IsWorkingPackage W) (Gb : GLSchemeBase W D m L)
         (Pd : TermPresentationData W) (T : Set Cardinal.{u}),
@@ -1695,8 +1695,8 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     have hlabμ : #(Σ v, Pd.fs.Lab v) < μ := Order.succ_le_iff.mp hμ.1.2
     exact exists_treeScale_of_strongLimit hμ.2 σ hσ hσμ _
       (add_lt_of_lt (hσ.trans hσμ.le) hlabμ hσμ)
-  have infra_12_3_up_tree (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-      (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+  have infra_12_3_up_tree (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+      (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
       {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
       (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
       (hret : ReturnTransport D SD Q μ PX f ch0)
@@ -1810,8 +1810,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal Set
 
-theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (SD : StabilizedTypeDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
@@ -1828,8 +1828,8 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
-  have infra_12_3_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+  have infra_12_3_inactive (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (SD : StabilizedTypeDiagram K) {n : ℕ}
       {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : Finset.univ ∉ L) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
@@ -1864,8 +1864,8 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       show e Finset.univ (X.le _ (occ i).2) = _
       rw [hsq (occ i).1.1 Finset.univ (Finset.subset_univ _) (occ i).2,
         hagree (occ i).1.1 (occ i).1.2 (occ i).2]
-  have infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+  have infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (SD : StabilizedTypeDiagram K) {n : ℕ}
       {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : Finset.univ ∈ L) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
@@ -1882,9 +1882,9 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
               SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
                 (fun i => X.le (Finset.subset_univ _) (occ i).2)
                 (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
-    have infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-        (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-        (SD : StableDiagram K) :
+    have infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+        (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
+        (SD : StabilizedTypeDiagram K) :
         ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
           ∀ μ ∈ T, ∀ (X Y : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0))))
             (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
@@ -1899,9 +1899,9 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       have huniv : ∀ s : Finset (Fin 0), s = Finset.univ := fun s => Subsingleton.elim _ _
       exact SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf (he _)
         (fun i => absurd (huniv _) (occ i).1.2)
-    have infra_12_3_act_lower (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-        (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-        (SD : StableDiagram K) {m : ℕ}
+    have infra_12_3_act_lower (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+        (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
+        (SD : StabilizedTypeDiagram K) {m : ℕ}
         {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
         ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
           ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
@@ -1956,8 +1956,8 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       · by_cases hu : ∃ i, Fin.last _ ∈ (occ i).1.1
         · exact hTμ μ hμ.1 hlift X Y PX PY hX hY h hh occ hα hu σ hσ hσinf hXc hYc
         · exact hθ μ hμ.2 X Y PX PY hX hY h hh occ (fun i hi => hu ⟨i, hi⟩) σ hσ hσinf hXc hYc
-  have infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+  have infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (SD : StabilizedTypeDiagram K) {n : ℕ}
       {L : Set (Finset (Fin n))} (hL : Admissible n L) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →

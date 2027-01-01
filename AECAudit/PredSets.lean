@@ -26,7 +26,7 @@ open FirstOrder Cardinal
 
 set_option linter.deprecated false
 
-variable {τ : Tau.{u}}
+variable {τ : Vocabulary.{u}}
 
 section chain
 
@@ -190,7 +190,7 @@ noncomputable def chainUnionOf (C : OrdinalChain τ)
 def ePRel (n : ℕ) : Type u := {_x : PUnit.{u + 1} // n = 1}
 
 /-- The language with one unary predicate. -/
-def eP : Tau.{u} := ⟨fun _ => PEmpty, ePRel⟩
+def eP : Vocabulary.{u} := ⟨fun _ => PEmpty, ePRel⟩
 
 instance (n : ℕ) : IsEmpty (eP.{u}.Functions n) := inferInstanceAs (IsEmpty PEmpty)
 
@@ -304,7 +304,7 @@ theorem card_optionP {A : Type u} (h : #A = ℵ₀) : #(Option A) = ℵ₀ := by
   exact Cardinal.add_one_of_aleph0_le le_rfl
 
 /-- Minimal data on `predAEC`: the new points outside `P`. -/
-noncomputable abbrev predMinimal : MinimalData predAEC.{u} where
+noncomputable abbrev predMinimal : MinimalTypeData predAEC.{u} where
   lam0 := ℵ₀
   M0 := natP
   inM0 := trivial
@@ -395,7 +395,7 @@ theorem card_ptdP {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (S : Set κ.out) :
 /-- **Corollary 14.4 without the standing hypothesis is false.** In `predAEC` two pointed
 models of the same size (predicate on every new point vs. empty predicate) are not isomorphic. -/
 theorem corollary_14_4_unconditional_false :
-    ¬ ∀ (K : AbstractElementaryClass.{u}) (D : MinimalData K),
+    ¬ ∀ (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K),
       ∃ γ : Cardinal.{u}, ∀ κ, γ ≤ κ →
         ∀ M N : PointedModel K D, Model.card M.M = κ → Model.card N.M = κ →
           ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,

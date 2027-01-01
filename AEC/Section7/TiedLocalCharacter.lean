@@ -33,7 +33,7 @@ variable {K : AbstractElementaryClass.{u}}
 /-- The tuple coordinates of an approximation sequence are below the level. -/
 theorem infra_78_idx_lt_of_seq
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ} {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {A : P.scheme.Object μ hμ} {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (seq : ApproximationSequence q) (hκ : seq.τ + ℵ₀ < #seq.κIndex) :
     #q.idx < μ := by
   have hne : Nonempty seq.κIndex := by
@@ -57,7 +57,7 @@ theorem infra_78_tiedFree_restrict
     (hg : P.scheme.permitted (X := X) (Y := A) g)
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (h : IsTiedFree (SystemArrow.comp g f)
       (q.restrict (SystemArrow.comp g f) (P.scheme.comp g f hg hf)) q (Equiv.refl _)) :
     IsTiedFree g ((q.restrict f hf).restrict g hg) (q.restrict f hf) (Equiv.refl _) := by
@@ -90,7 +90,7 @@ theorem infra_78_tiedFree_restrict
 /-- The anchored joint along the identity is the type joint. -/
 theorem infra_78_anchored_refl
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {base : P.scheme.Object μ hμ} (p : TupleOver K oneVertexShape P.scheme hμ base)
+    {base : P.scheme.Object μ hμ} (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ base)) :
     infra_612_anchored (Equiv.refl p.idx) p.incl p.val Z = typeJoint (p := p) Z := by
   funext t
@@ -119,7 +119,7 @@ theorem infra_78_exists_seq_ge
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    {base : P.scheme.Object μ hμ} (p : TupleOver K oneVertexShape P.scheme hμ base)
+    {base : P.scheme.Object μ hμ} (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) {t : Cardinal.{u}} (ht : t < μ) :
     ∃ seq : ApproximationSequence p, t ≤ seq.τ ∧ seq.τ < μ ∧ seq.τ + ℵ₀ < #seq.κIndex := by
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
@@ -127,8 +127,8 @@ theorem infra_78_exists_seq_ge
   let τ : Cardinal.{u} := max t ℵ₀
   have hτ : ℵ₀ ≤ τ := le_max_right _ _
   have hτμ : τ < μ := max_lt ht (P.aleph0_lt hμ)
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ := by
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ := by
     apply hrec.2
     exact max_lt (max_lt hσlt hτμ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
   let ρ : Cardinal.{u} := max τ #p.idx
@@ -179,7 +179,7 @@ theorem infra_78_tiedFree_base_mono
     (hg : P.scheme.permitted (X := X) (Y := A) g)
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hνμ : q.ν = μ) (hidx : #q.idx ≤ σ)
     (h : IsTiedFree (SystemArrow.comp g f)
       (q.restrict (SystemArrow.comp g f) (P.scheme.comp g f hg hf)) q (Equiv.refl _)) :
@@ -254,8 +254,8 @@ def IsTiedFreeUpTo
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : q.idx ≃ qB.idx) (τ₀ : Cardinal.{u}) : Prop :=
   ∀ (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
@@ -274,8 +274,8 @@ theorem infra_78_exists_trappable_seq
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P.scheme hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
+    (C : LevelKChain P.scheme hμ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ)
     {τ₀ : Cardinal.{u}} (hτ₀ : ℵ₀ ≤ τ₀) (hτ₀μ : τ₀ < μ) :
     ∃ seq : ApproximationSequence p, seq.τ = τ₀ ∧
@@ -284,8 +284,8 @@ theorem infra_78_exists_trappable_seq
       (#seq.κIndex < C.δ.cof ∨ C.δ.cof < #seq.κIndex) := by
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
   have hidxμ : #p.idx < μ := hidx.trans_lt hσlt
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) aleph0)
-      (max (max σ τ₀) (max (ls K) aleph0)) μ := by
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) aleph0)
+      (max (max σ τ₀) (max (lsNumber K) aleph0)) μ := by
     apply hrec.2
     exact max_lt (max_lt hσlt hτ₀μ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
   have hκex : ∃ κ : Cardinal.{u}, aleph0 ≤ κ ∧ κ < μ ∧ κ.IsRegular ∧
@@ -351,8 +351,8 @@ theorem infra_78_tied_local_bounded
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P.scheme hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
+    (C : LevelKChain P.scheme hμ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof)
     {τ₀ : Cardinal.{u}} (hτ₀ : ℵ₀ ≤ τ₀) (hτ₀μ : τ₀ < μ) :
     ∃ i : Ordinal.{u}, ∃ hi : i < C.δ,
@@ -433,9 +433,9 @@ theorem infra_78_tiedFree_of_upTo
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
-    (hup : IsTiedFreeUpTo f (q.restrict f hf) q (Equiv.refl _) (P.g σ + ls K)) :
+    (hup : IsTiedFreeUpTo f (q.restrict f hf) q (Equiv.refl _) (P.g σ + lsNumber K)) :
     IsTiedFree f (q.restrict f hf) q (Equiv.refl _) := by
   classical
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσμ
@@ -475,8 +475,8 @@ theorem infra_78_tied_local
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P.scheme hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
+    (C : LevelKChain P.scheme hμ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof) :
     ∃ i : Ordinal.{u}, ∃ hi : i < C.δ,
       IsTiedFree (C.toUnion i hi)
@@ -484,8 +484,8 @@ theorem infra_78_tied_local
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
   have hg : P.g σ < μ :=
     (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
-  have hτ₀μ : P.g σ + ls K < μ := add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ)
-  have hτ₀ : ℵ₀ ≤ P.g σ + ls K := (isLSBound_ls K).1.trans le_add_self
+  have hτ₀μ : P.g σ + lsNumber K < μ := add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ)
+  have hτ₀ : ℵ₀ ≤ P.g σ + lsNumber K := (hasLSTBound_lsNumber K).1.trans le_add_self
   obtain ⟨i, hi, hup⟩ :=
     infra_78_tied_local_bounded P σ hσ hμ hrec hσSucc C p hνμ hidx hcof hτ₀ hτ₀μ
   exact ⟨i, hi, infra_78_tiedFree_of_upTo P σ hσ hμ hrec hσSucc (C.toUnion i hi)
@@ -505,7 +505,7 @@ theorem infra_78_tiedFree_trans
     (hg : P.scheme.permitted (X := X) (Y := A) g)
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hXA : IsTiedFree g ((q.restrict f hf).restrict g hg) (q.restrict f hf) (Equiv.refl _))
     (hAB : IsTiedFree f (q.restrict f hf) q (Equiv.refl _)) :
     IsTiedFree (SystemArrow.comp g f)
@@ -558,7 +558,7 @@ theorem infra_78_tiedFree_congr_arrow
     {f f' : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B)}
     (hf : P.scheme.permitted (X := A) (Y := B) f)
     (hf' : P.scheme.permitted (X := A) (Y := B) f')
-    (q : TupleOver K oneVertexShape P.scheme hμ B) (heq : f = f')
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B) (heq : f = f')
     (h : IsTiedFree f (q.restrict f hf) q (Equiv.refl _)) :
     IsTiedFree f' (q.restrict f' hf') q (Equiv.refl _) := by
   subst heq
@@ -572,8 +572,8 @@ theorem infra_78_tied_continuity
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P.scheme hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
+    (C : LevelKChain P.scheme hμ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof)
     (X : P.scheme.Object μ hμ)
     (g : SystemArrow K oneVertexShape
@@ -600,12 +600,12 @@ theorem infra_78_tied_continuity
 
 /-- The testing arity `g(σ) + LS(K)` is below `c(σ)`. -/
 theorem infra_611_test_le_testCardinal (P : SingleModelData K) (σ : Cardinal.{u}) :
-    P.g σ + ls K ≤ testCardinal (max (ls K) ℵ₀) P.g σ := by
-  change P.g σ + ls K ≤ (2 : Cardinal.{u}) ^ (P.g σ + max (ls K) ℵ₀ + σ + aleph0)
+    P.g σ + lsNumber K ≤ testCardinal (max (lsNumber K) ℵ₀) P.g σ := by
+  change P.g σ + lsNumber K ≤ (2 : Cardinal.{u}) ^ (P.g σ + max (lsNumber K) ℵ₀ + σ + aleph0)
   refine le_trans ?_ (cantor _).le
-  calc P.g σ + ls K ≤ P.g σ + max (ls K) ℵ₀ := add_le_add le_rfl (le_max_left _ _)
-    _ ≤ P.g σ + max (ls K) ℵ₀ + σ := le_self_add
-    _ ≤ P.g σ + max (ls K) ℵ₀ + σ + aleph0 := le_self_add
+  calc P.g σ + lsNumber K ≤ P.g σ + max (lsNumber K) ℵ₀ := add_le_add le_rfl (le_max_left _ _)
+    _ ≤ P.g σ + max (lsNumber K) ℵ₀ + σ := le_self_add
+    _ ≤ P.g σ + max (lsNumber K) ℵ₀ + σ + aleph0 := le_self_add
 
 /-- **Average criterion, same level (`infra_611_tied`, English Lemma 6.11 for `ν = μ`).** At a
 recursion-closed level, let `f : A → B`, `q` over `B` with `|q| ≤ σ`, and `I = (d_i : i ∈ κ)` a
@@ -624,10 +624,10 @@ theorem infra_611_tied
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
     {κI : Type u} (I : κI → q.idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
-    (χ : Cardinal.{u}) (hχ : P.g σ + ls K ≤ χ) (hχμ : χ < μ)
+    (χ : Cardinal.{u}) (hχ : P.g σ + lsNumber K ≤ χ) (hχμ : χ < μ)
     (hκ : χ + ℵ₀ < #κI) (hκμ : #κI < μ)
     (hmaj : ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
       #ι ≤ χ →
@@ -715,14 +715,14 @@ theorem infra_78_code_copies_bounded
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    {base : P.scheme.Object μ hμ} (p : TupleOver K oneVertexShape P.scheme hμ base)
+    {base : P.scheme.Object μ hμ} (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) {ℓ : Cardinal.{u}} (hℓ : aleph0 ≤ ℓ) (hℓμ : ℓ < μ)
     (hidxℓ : #p.idx ≤ ℓ) :
     ∃ seq : ApproximationSequence p, seq.τ = ℓ ∧ #seq.κIndex = Order.succ ℓ ∧
       #(seq.κIndex × p.idx) ≤ Order.succ ℓ := by
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ ℓ) (max (ls K) ℵ₀)) μ := by
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ ℓ) (max (lsNumber K) ℵ₀)) μ := by
     apply hrec.2
     exact max_lt (max_lt hσlt hℓμ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
   have hκinf : ℵ₀ ≤ Order.succ ℓ := hℓ.trans (Order.le_succ _)
@@ -752,8 +752,8 @@ theorem infra_78_fixed_list_eventually_free
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P.scheme hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
+    (C : LevelKChain P.scheme hμ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof) :
     ∃ j : Ordinal.{u}, ∃ _hj : j < C.δ, ∀ (i k : Ordinal.{u}) (hi : i < C.δ) (hk : k < C.δ),
       j ≤ i → ∀ hik : i ≤ k,

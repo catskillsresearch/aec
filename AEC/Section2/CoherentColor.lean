@@ -72,13 +72,13 @@ structure Tower (K : AbstractElementaryClass.{u}) (n : ℕ) where
   color : (m : ℕ) → m ≤ n → 0 < m → FamilyCode K m
   joint : ∀ κ : Cardinal.{u}, aleph0 ≤ κ → JointSample n color κ
 
-variable [ArbitrarilyLarge K]
+variable [HasArbitrarilyLargeModels K]
 
 /-- There is no positive arity at most `0`, so the empty tower asks only for large samples. -/
 noncomputable def towerZero : Tower K 0 where
   color m hm hm0 := False.elim (Nat.lt_irrefl 0 (lt_of_lt_of_le hm0 hm))
   joint κ hκ := by
-    obtain ⟨M, hM, hbig⟩ := ArbitrarilyLarge.large (K := K) κ
+    obtain ⟨M, hM, hbig⟩ := HasArbitrarilyLargeModels.large (K := K) κ
     let α := κ.ord.ToType
     have hα : #α = κ := Cardinal.mk_ord_toType _
     obtain ⟨emb⟩ := (le_def α M.carrier).mp (hα ▸ hbig)
@@ -110,7 +110,7 @@ theorem exists_extend {n : ℕ} (T : Tower K n) :
     ((hκc default).1.trans (le_sum_apply κc default)).trans (Order.le_succ _)
   let ξ : Cardinal.{u} := #(FamilyCode K (n + 1) ⊕ Enum K)
   have hξ : aleph0 ≤ ξ := by
-    refine (isLSBound_ls K).1.trans ?_
+    refine (hasLSTBound_lsNumber K).1.trans ?_
     rw [← enum_card]
     exact mk_le_of_injective (f := fun e : Enum K => Sum.inr e) Sum.inr_injective
   let N : ℕ := n + 1

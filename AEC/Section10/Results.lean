@@ -41,7 +41,7 @@ theorem infra_10_1_assemble {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    (p : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (e : p.idx ≃ qB.idx)
+    (p : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B) (e : p.idx ≃ qB.idx)
     (hsingle : Nonempty (p.idx ≃ PUnit.{u + 1}))
     (hp : ∀ i (x : ((W.asSystem hν A).obj (p.val i).1).carrier),
       p.incl.onVertex (p.val i).1 x ≠ (p.val i).2)
@@ -72,7 +72,7 @@ theorem lemma_10_1 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    (p : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (e : p.idx ≃ qB.idx)
+    (p : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B) (e : p.idx ≃ qB.idx)
     (hsingle : Nonempty (p.idx ≃ PUnit.{u + 1}))
     (hp : ∀ i (x : ((W.asSystem hν A).obj (p.val i).1).carrier),
       p.incl.onVertex (p.val i).1 x ≠ (p.val i).2)
@@ -81,9 +81,9 @@ theorem lemma_10_1 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     ∀ j (y : ((W.asSystem hμ B).obj (qB.val j).1).carrier),
       qB.incl.onVertex (qB.val j).1 y ≠ (qB.val j).2 :=
   infra_10_1_assemble W hW f hf hνμ p qB e hsingle hp seq hlong hτ hfree
-theorem infra_10_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+theorem infra_10_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ lsNumber K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
@@ -98,19 +98,19 @@ point set.
 (`∀ y, y ∈ P(B) ↔ ∃ x ∈ P(A), f x = y`). The original `∀ x, x ∈ P(A) ↔ f x ∈ P(B)` does not
 say that the points are unchanged and is refuted in the AEC of all sets
 (`AEC.Audit.theorem_10_9_original_false`, `AEC.Audit.corollary_10_10_original_false`).
-**Standing hypotheses (grokbot_01):** `[CategoricalUnbounded K]` and the product clauses
+**Standing hypotheses (grokbot_01):** `[CategoricalInUnboundedlyMany K]` and the product clauses
 `D.ProductAxioms` of Definition 10.3 are now explicit, as in the paper's Section 10 setting. -/
-theorem theorem_10_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+theorem theorem_10_9 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ lsNumber K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         Function.Surjective f :=
   infra_10_9_assemble K D hD hD0
-theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+theorem infra_10_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
@@ -133,12 +133,12 @@ larger than the threshold has point-set cardinality equal to its own cardinality
 (`∀ y, y ∈ P(B) ↔ ∃ x ∈ P(A), f x = y`). The original `∀ x, x ∈ P(A) ↔ f x ∈ P(B)` does not
 say that the points are unchanged and is refuted in the AEC of all sets
 (`AEC.Audit.theorem_10_9_original_false`, `AEC.Audit.corollary_10_10_original_false`).
-**Standing hypotheses (grokbot_01):** `[CategoricalUnbounded K]` and the product clauses
+**Standing hypotheses (grokbot_01):** `[CategoricalInUnboundedlyMany K]` and the product clauses
 `D.ProductAxioms` of Definition 10.3 are now explicit, as in the paper's Section 10 setting.
 The level `λ₀` is at least `LS(K)`, so a point in the image of a strong map has a section of
 size `λ₀` inside the domain. -/
-theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+theorem corollary_10_10 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →

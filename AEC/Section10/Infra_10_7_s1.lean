@@ -30,7 +30,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-private theorem realizes_map {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem realizes_map {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (M N : Model K.τ)
     (f : Language.Embedding K.τ D.M0.carrier M.carrier)
     (g : Language.Embedding K.τ M.carrier N.carrier)
@@ -41,8 +41,8 @@ private theorem realizes_map {K : AbstractElementaryClass.{u}} (D : MinimalData 
 
 /-- Successive nonalgebraic free realizations over an actual pointed model. The construction
 of `p^B` works at the specified closed level without choosing a fixed-diagram scheme. -/
-theorem infra_10_7_known_product_at (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
+theorem infra_10_7_known_product_at (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
     (μ : Cardinal.{u}) (hμ : LamClosedLevel K μ) (hlμ : D.lam0 < μ) :
     ∀ (n : ℕ) (B : PointedModel K D), K.Mem B.M → Model.card B.M = μ →
       ∃ (N₀ : Model K.τ)
@@ -102,8 +102,8 @@ theorem infra_10_7_known_product_at (K : AbstractElementaryClass.{u}) [Categoric
         · intro y hy
           exact hout y (by simpa using hy)
 
-theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_known_product (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
     (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
     (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
@@ -160,7 +160,7 @@ private theorem stc_list_map_eq {α β : Type u} (f : α → β) :
     exact ⟨b :: l, by simp [hb, hl]⟩
 
 /-- Finite independence is invariant under permutation (products are permutation invariant). -/
-private theorem stc_fi_perm {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem stc_fi_perm {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     {xs ys : List M.carrier} (hp : xs.Perm ys) (h : FiniteIndependent D M incl xs) :
     FiniteIndependent D M incl ys := by
@@ -177,7 +177,7 @@ private theorem stc_fi_perm {K : AbstractElementaryClass.{u}} (D : MinimalData K
   exact hD.perm N f0 vs ws hvw hP
 
 /-- Strong maps over `M₀` reflect finite independence of lists of points. -/
-private theorem stc_fi_reflect {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem stc_fi_reflect {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M M' : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (f : Language.Embedding K.τ M.carrier M'.carrier) (hf : K.Strong f)
     (F : List M.carrier) (hpts : ∀ a ∈ F, InPointSet D M incl a)
@@ -196,8 +196,8 @@ private theorem stc_fi_reflect {K : AbstractElementaryClass.{u}} (D : MinimalDat
 /-- Copies of `x` inside `B` by saturation: `θ` lists in `B` with the joint diagram of `x` with
 `Z`, all together independent over `M₀`. Only the closed level of the underlying model is
 used; its copy need not belong to a previously chosen fixed-diagram scheme. -/
-theorem infra_10_7_st_copies (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_st_copies (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (μ : Cardinal.{u})
     (hcl : ClosedLevel K (singleModelData_of_categorical K).E
       (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ)
@@ -218,7 +218,7 @@ theorem infra_10_7_st_copies (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   intro B N g hcB hBm hN hg xs hxs hind β Z θ hθ hβ hθl
   set P := singleModelData_of_categorical K
   have hμ : μ ∈ P.eligible := ⟨hcl.closure, hcl.ls_lt⟩
-  have hinf0 : ℵ₀ ≤ D.lam0 := (isLSBound_ls K).1.trans hls0
+  have hinf0 : ℵ₀ ≤ D.lam0 := (hasLSTBound_lsNumber K).1.trans hls0
   have hθ0 : ℵ₀ ≤ θ := hθ.aleph0_le
   -- one successor choice for every bounded parameter set (aec.tex 4080, saturation)
   have S' : ∀ Par : Set B.M.carrier, ∃ y : List B.M.carrier, #Par < μ →
@@ -365,8 +365,8 @@ open FirstOrder Cardinal
 
 /-- The base-change comparison at a specified closed level. The proof uses the underlying
 models and their actual common copy, not membership in one fixed-diagram scheme. -/
-theorem infra_10_7_same_type_at (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_same_type_at (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (μ : Cardinal.{u})
     (hcl : ClosedLevel K (singleModelData_of_categorical K).E
       (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ)
@@ -400,19 +400,19 @@ theorem infra_10_7_same_type_at (K : AbstractElementaryClass.{u}) [CategoricalUn
       (singleModelData_of_categorical K).D.t ρ ≤ Model.card B.M :=
     fun ρ h0 hρ => (hD0.closedLevel.t_lt h0 hρ).le.trans hcardB.le
   -- the uniform comparison size fits below λ₀ (aec.tex 4078)
-  have hls : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hsz : (singleModelData_of_categorical K).g aleph0 + ls K < D.lam0 :=
+  have hls : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have hsz : (singleModelData_of_categorical K).g aleph0 + lsNumber K < D.lam0 :=
     Cardinal.add_lt_of_lt (hD0.1.le) (hD0.closedLevel.g_lt le_rfl hD0.1) hD0.closedLevel.ls_lt
-  have hθl : Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) < D.lam0 := by
+  have hθl : Order.succ ((singleModelData_of_categorical K).g aleph0 + lsNumber K) < D.lam0 := by
     obtain ⟨ℓ, -, h1, h2⟩ := hD0.2.2.2 _ hsz
     exact (Order.succ_le_of_lt h1).trans_lt h2
-  have hθreg : (Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K)).IsRegular :=
+  have hθreg : (Order.succ ((singleModelData_of_categorical K).g aleph0 + lsNumber K)).IsRegular :=
     Cardinal.isRegular_succ (hls.trans le_add_self)
-  have htest : ∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K →
+  have htest : ∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + lsNumber K →
       ∀ Z : β → B.M.carrier, JointAgree (singleModelData_of_categorical K).D D.lam0 xs.get
         (ys.get ∘ Fin.cast hlen.symm) (g ∘ Z) (g₀ ∘ Z) := by
     intro β hβ Z
-    have hβθ : #β < Order.succ ((singleModelData_of_categorical K).g aleph0 + ls K) :=
+    have hβθ : #β < Order.succ ((singleModelData_of_categorical K).g aleph0 + lsNumber K) :=
       hβ.trans_lt (Order.lt_succ _)
     obtain ⟨x, hx, hagree, hindx⟩ := infra_10_7_st_copies K D hD hD0 hls0 μ hcl hlt
       B N g hμ hB hN hg xs hpts hindep β Z _ hθreg hβθ hθl

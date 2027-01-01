@@ -32,7 +32,7 @@ open FirstOrder Cardinal
 
 /-- The subsystems `(U⁻, U⁺)` of a stage of the Theorem 14.3 construction, without the top map
 (aec.tex 5256–5258; the output of Lemma 14.2 at a stage). -/
-structure LiftCube {K : AbstractElementaryClass.{u}} (D : MinimalData K) {n : ℕ}
+structure LiftCube {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     (PX : X.IsPointed D) (PY : Y.IsPointed D) (h : PrescribedBoundaryIso K X Y)
     (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier) (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier)
@@ -64,7 +64,7 @@ structure LiftCube {K : AbstractElementaryClass.{u}} (D : MinimalData K) {n : �
   smallY : ∀ t, Model.card (UY.vertex t) < κ
 
 /-- A stage `(U⁻, U⁺, f)` of the Theorem 14.3 construction (aec.tex 5256–5258). -/
-structure LiftStage {K : AbstractElementaryClass.{u}} (D : MinimalData K) {n : ℕ}
+structure LiftStage {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     (PX : X.IsPointed D) (PY : Y.IsPointed D) (h : PrescribedBoundaryIso K X Y)
     (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier) (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier)
@@ -78,7 +78,7 @@ structure LiftStage {K : AbstractElementaryClass.{u}} (D : MinimalData K) {n : �
 
 namespace LiftStage
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
     {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier} {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}
@@ -96,7 +96,7 @@ end LiftStage
 
 namespace LiftCube
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
     {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier} {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}

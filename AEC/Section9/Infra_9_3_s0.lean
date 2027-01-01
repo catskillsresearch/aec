@@ -43,7 +43,7 @@ open CubeScheme in
 /-- **Theorem 9.3, deleting an old axis.** If every axis of `C₁ = C₀^b` has an elementary
 deletion onto `C₀`, then at sufficiently closed levels every old axis of the next increment
 `C₂ = C₁^b` has an elementary deletion onto `C₁`. -/
-theorem infra_9_3_deletion_succ [CategoricalUnbounded K] {W : WorkingScheme K oneVertexShape}
+theorem infra_9_3_deletion_succ [CategoricalInUnboundedlyMany K] {W : WorkingScheme K oneVertexShape}
     {r : StationaryPrescription K _ W} {n : ℕ} {L : Type u}
     {C₀ : CubeScheme K n} {C₁ : CubeScheme K (n + 1)}
     {p₀ : StationaryPrescription K _ C₀.W} {p₁ : StationaryPrescription K _ C₁.W}
@@ -106,7 +106,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- One marked increment of a marked cube of the iteration. -/
-theorem infra_9_3_succ_increment (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_9_3_succ_increment (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {n : ℕ} (C : CubeScheme K n) (p : StationaryPrescription K _ C.W) (working : C.IsMarked)
     (hp : p.CommutesWithIso ∧ p.TiedAlongGeneral) :
     ∃ D : CubeScheme K (n + 1), D.IsMarked ∧ Nonempty (CubeScheme.Increment C D p) := by
@@ -162,7 +162,7 @@ structure SuccStep {K : AbstractElementaryClass.{u}} (W : WorkingScheme K oneVer
 /-- **The successor step of Theorem 9.3 at sufficiently closed levels** (text.md:58: "at
 sufficiently closed levels"; text.md:4: closure requirements "imposed for each fixed finite
 iteration depth"). The levels of `C_{n+1}` may be refined into any given eligible subclass. -/
-theorem infra_9_3_succ_step_at (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_9_3_succ_step_at (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {n : ℕ} {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     (C : CubeScheme K n) (p : StationaryPrescription K _ C.W) (working : C.IsMarked)
     (prev : CubeScheme.IteratedIncrement W r n C p) (T₀ : Set Cardinal.{u})
@@ -183,7 +183,7 @@ theorem infra_9_3_succ_step_at (K : AbstractElementaryClass.{u}) [CategoricalUnb
 `C_n` of the iteration over `W` is a marked `C_{n+1}` of the same iteration, and the increment
 presenting it over `C_n` is kept (it is the link `C_n → C_{n+1}` used by the coherent systems of
 Theorem 10.9). -/
-theorem infra_9_3_succ_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] {n : ℕ}
+theorem infra_9_3_succ_step (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] {n : ℕ}
     {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     (C : CubeScheme K n) (p : StationaryPrescription K _ C.W) (working : C.IsMarked)
     (prev : CubeScheme.IteratedIncrement W r n C p) :
@@ -306,9 +306,9 @@ theorem pattern_edge_refl (B : SingleModelData K) {I : Type u} [LinearOrder I] [
       (q y < p x ↔ q' y < p' x)) :
     (B.E.realize ⟨a, p, hp⟩ = B.E.realize ⟨b, q, hq⟩ ↔
       B.E.realize ⟨a, p', hp'⟩ = B.E.realize ⟨b, q', hq'⟩) := by
-  let t : Fin 2 → SupportTerm B.E.lab B.E.arity I :=
+  let t : Fin 2 → EMTerm B.E.lab B.E.arity I :=
     fun i => if i = 0 then ⟨a, p, hp⟩ else ⟨b, q, hq⟩
-  let s : Fin 2 → SupportTerm B.E.lab B.E.arity I :=
+  let s : Fin 2 → EMTerm B.E.lab B.E.arity I :=
     fun i => if i = 0 then ⟨a, p', hp'⟩ else ⟨b, q', hq'⟩
   have hlabel : ∀ i, (t i).label = (s i).label := by
     intro i
@@ -436,7 +436,7 @@ theorem eligible_subclass (B : SingleModelData K) :
     refine ⟨fun θ hθinf hθ => ?_⟩
     obtain ⟨n, hn⟩ := (lt_ciSup_iff' (f := f) bddAbove_of_small).mp hθ
     exact (((hpoint n).closed u hu).below θ hθinf hn).trans_le (hμn n)
-  have hls : ls K < μ := (hf 0).2 |>.trans_le (hμn 0)
+  have hls : lsNumber K < μ := (hf 0).2 |>.trans_le (hμn 0)
   have hmem : μ ∈ B.eligible := ⟨hclosed, hls⟩
   have hsSup : sSup (Set.range f) = μ := by rfl
   rw [hsSup]
@@ -571,8 +571,8 @@ noncomputable def zeroCube (B : SingleModelData K) : CubeScheme K 0 where
 
 def liftTuple {B : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ B.eligible}
     {X : (zeroScheme B).Object μ hμ}
-    (t : TupleOver K oneVertexShape B.scheme hμ X) :
-    TupleOver K (cubeShape 0) (zeroScheme B) hμ X where
+    (t : GaloisTypeRep K oneVertexShape B.scheme hμ X) :
+    GaloisTypeRep K (cubeShape 0) (zeroScheme B) hμ X where
   ν := t.ν
   hν := t.hν
   host := t.host
@@ -584,16 +584,16 @@ def liftTuple {B : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ B.eligib
 theorem lift_restrict {B : SingleModelData K} {μ ν : Cardinal.{u}} {hμ : μ ∈ B.eligible}
     {hν : ν ∈ B.eligible} {A : B.scheme.Object μ hμ} {X : B.scheme.Object ν hν}
     (f : SystemArrow K oneVertexShape (B.scheme.asSystem hμ A) (B.scheme.asSystem hν X))
-    (q : TupleOver K oneVertexShape B.scheme hν X) :
+    (q : GaloisTypeRep K oneVertexShape B.scheme hν X) :
     liftTuple (q.restrict f trivial) = (liftTuple q).restrict (liftArr f) trivial := by
   cases q with
   | mk ν' hν' host incl incl_arrow idx val =>
-    unfold TupleOver.restrict liftTuple
+    unfold GaloisTypeRep.restrict liftTuple
     congr 1
 
 theorem lift_same {B : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ B.eligible}
     {base : B.scheme.Object μ hμ} {idx : Type u}
-    {t1 t2 : TupleOver K oneVertexShape B.scheme hμ base}
+    {t1 t2 : GaloisTypeRep K oneVertexShape B.scheme hμ base}
     {e1 : t1.idx ≃ idx} {e2 : t2.idx ≃ idx}
     (h : SameGaloisType t1 t2 e1 e2) :
     SameGaloisType (liftTuple t1) (liftTuple t2) e1 e2 := by
@@ -610,8 +610,8 @@ theorem lift_tiedFreeMixed {B : SingleModelData K} {μ ν : Cardinal.{u}}
     {hμ : μ ∈ B.eligible} {hν : ν ∈ B.eligible}
     {A : B.scheme.Object μ hμ} {X : B.scheme.Object ν hν}
     (f : SystemArrow K oneVertexShape (B.scheme.asSystem hμ A) (B.scheme.asSystem hν X))
-    (p : TupleOver K oneVertexShape B.scheme hμ A)
-    (q : TupleOver K oneVertexShape B.scheme hν X)
+    (p : GaloisTypeRep K oneVertexShape B.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape B.scheme hν X)
     (e : p.idx ≃ q.idx)
     (h : General.IsTiedFreeMixed f p q e) :
     General.IsTiedFreeMixed (liftArr f) (liftTuple p) (liftTuple q) e := by
@@ -697,8 +697,8 @@ theorem lift_tiedFreeMixed {B : SingleModelData K} {μ ν : Cardinal.{u}}
 theorem lift_free {B : SingleModelData K} {μ ν : Cardinal.{u}} {hμ : μ ∈ B.eligible}
     {hν : ν ∈ B.eligible} {A : B.scheme.Object μ hμ} {X : B.scheme.Object ν hν}
     (f : SystemArrow K oneVertexShape (B.scheme.asSystem hμ A) (B.scheme.asSystem hν X))
-    (p : TupleOver K oneVertexShape B.scheme hμ A)
-    (q : TupleOver K oneVertexShape B.scheme hν X)
+    (p : GaloisTypeRep K oneVertexShape B.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape B.scheme hν X)
     (e : p.idx ≃ q.idx)
     (h : IsFreeLift p q f trivial e) :
     IsFreeLift (liftTuple p) (liftTuple q) (liftArr f) trivial e := by
@@ -709,7 +709,7 @@ theorem lift_free {B : SingleModelData K} {μ ν : Cardinal.{u}} {hμ : μ ∈ B
     have hs : SameGaloisType (liftTuple p) t0 e (Equiv.refl q.idx) := lift_same hSG
     exact Eq.rec (motive := fun t ht =>
       SameGaloisType (liftTuple p) t e
-        (cast (congrArg (fun α => α ≃ q.idx) (hidx.symm.trans (congrArg TupleOver.idx ht)))
+        (cast (congrArg (fun α => α ≃ q.idx) (hidx.symm.trans (congrArg GaloisTypeRep.idx ht)))
           (Equiv.refl q.idx)))
       hs (lift_restrict f q)
   · refine ⟨⟨I.τ, I.κIndex, fun i j => liftOcc (I.family i j), I.concat_bounded, ?_⟩, ?_⟩
@@ -808,7 +808,7 @@ theorem zero_tiedAlongGeneral {B : SingleModelData K}
       Eq.rec (motive := fun t ht =>
         SameGaloisType p0 t ((r.arity hν0 X).trans (r.arity hμ0 Y).symm)
           (cast (congrArg (fun α => α ≃ (q0.restrict f hf).idx)
-            (hidx.symm.trans (congrArg TupleOver.idx ht)))
+            (hidx.symm.trans (congrArg GaloisTypeRep.idx ht)))
             (Equiv.refl (q0.restrict f hf).idx)))
         htype hrest
     simpa [p0, q0, zeroPrescription, liftTuple] using htype'
@@ -836,7 +836,7 @@ theorem zero_commutes {B : SingleModelData K} (r : StationaryPrescription K _ B.
       SameGaloisType ((zeroPrescription r).assign hμ X) t
         (((zeroPrescription r).arity hμ X).trans ((zeroPrescription r).arity hμ X').symm)
         (cast (congrArg (fun α => α ≃ (r.assign hμ0 X').idx)
-          (hidx.symm.trans (congrArg TupleOver.idx ht)))
+          (hidx.symm.trans (congrArg GaloisTypeRep.idx ht)))
           (Equiv.refl (r.assign hμ0 X').idx)))
     hs hrw
 
@@ -869,7 +869,7 @@ theorem zero_lifts {B : SingleModelData K} (r : StationaryPrescription K _ B.sch
   · unfold SchemeProjection.RetainedOver.toFull SchemeProjection.full zeroPrescription liftTuple
     rw [Equiv.self_trans_symm]
     exact SameGaloisType.refl _
-  · let raw : TupleOver K oneVertexShape B.scheme hμ X :=
+  · let raw : GaloisTypeRep K oneVertexShape B.scheme hμ X :=
       ⟨t0.ν, t0.hν, t0.host, dropArr (liftArr t0.incl), trivial, t0.idx,
         fun i => ⟨u0, (Language.Equiv.refl K.τ t0.host.model.carrier) (t0.val i).2⟩⟩
     have hraw : retained.toProj = raw := by
@@ -878,14 +878,14 @@ theorem zero_lifts {B : SingleModelData K} (r : StationaryPrescription K _ B.sch
     have hstep : raw =
         (⟨t0.ν, t0.hν, t0.host, t0.incl, trivial, t0.idx,
           fun i => ⟨u0, (Language.Equiv.refl K.τ t0.host.model.carrier) (t0.val i).2⟩⟩ :
-          TupleOver K oneVertexShape B.scheme hμ X) :=
+          GaloisTypeRep K oneVertexShape B.scheme hμ X) :=
       Eq.rec (motive := fun arr _ => raw =
         ⟨t0.ν, t0.hν, t0.host, arr, trivial, t0.idx,
           fun i => ⟨u0, (Language.Equiv.refl K.τ t0.host.model.carrier) (t0.val i).2⟩⟩)
         rfl (drop_lift t0.incl)
     have hval : (⟨t0.ν, t0.hν, t0.host, t0.incl, trivial, t0.idx,
         fun i => ⟨u0, (Language.Equiv.refl K.τ t0.host.model.carrier) (t0.val i).2⟩⟩ :
-        TupleOver K oneVertexShape B.scheme hμ X) = t0 := by
+        GaloisTypeRep K oneVertexShape B.scheme hμ X) = t0 := by
       cases t0 with
       | mk ν' hν' host incl incl_arrow idx val =>
         congr
@@ -914,7 +914,7 @@ theorem zero_lifts {B : SingleModelData K} (r : StationaryPrescription K _ B.sch
     exact Eq.rec (motive := fun t ht =>
         SameGaloisType t (r.assign hμ0 X)
           (cast (congrArg (fun α => α ≃ (r.assign hμ0 X).idx)
-              (hidx.symm.trans (congrArg TupleOver.idx ht)))
+              (hidx.symm.trans (congrArg GaloisTypeRep.idx ht)))
             (((r.arity hμ0 X).trans (finCongr (rfl : (zeroPrescription r).n = r.n))).trans
               (r.arity hμ0 X).symm))
           (Equiv.refl (r.assign hμ0 X).idx))
@@ -922,7 +922,7 @@ theorem zero_lifts {B : SingleModelData K} (r : StationaryPrescription K _ B.sch
 
 end ZeroCube
 
-theorem infra_9_3_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_9_3_zero (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     (B : SingleModelData K) (r : StationaryPrescription K _ B.scheme) (hr : r.CommutesWithIso)
     (hrTA : r.TiedAlongGeneral) :
     ∃ (C : CubeScheme K 0) (p : StationaryPrescription K _ C.W),

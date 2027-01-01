@@ -20,7 +20,7 @@ open FirstOrder Cardinal
 
 namespace LiftStage
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
     {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier} {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}

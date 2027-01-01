@@ -229,8 +229,8 @@ theorem level_emb2 (k : ℕ) :
        show Sm.eZ v ((F.onOrder e1).onVertex v _) = _
        rw [SL.fs.realize_map]
        have : (⟨t.label, e1 ∘ c, e1.strictMono.comp hc⟩ :
-           SupportTerm (SL.fs.Lab v) (SL.fs.arity v) Sm.Z.α) = t :=
-         SupportTerm.ext rfl (heq_of_eq (funext hec))
+           EMTerm (SL.fs.Lab v) (SL.fs.arity v) Sm.Z.α) = t :=
+         EMTerm.ext rfl (heq_of_eq (funext hec))
        rw [this, hreal]
        exact (Sm.eZ v).apply_symm_apply _
      obtain ⟨θ, hθ⟩ := OCol83.emb_factor φ ψ fun ρ => by
@@ -253,8 +253,8 @@ theorem level_emb2 (k : ℕ) :
        show Sm.eL v ((F.onOrder e02).onVertex v _) = Sm.toL.onVertex v (ψ _)
        rw [SL.fs.realize_map]
        have : (⟨t.label, e02 ∘ q, e02.strictMono.comp hq⟩ :
-           SupportTerm (SL.fs.Lab v) (SL.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α)) = t :=
-         SupportTerm.ext rfl (heq_of_eq (funext hq'))
+           EMTerm (SL.fs.Lab v) (SL.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α)) = t :=
+         EMTerm.ext rfl (heq_of_eq (funext hq'))
        rw [this, hreal]
        exact (Sm.eL v).apply_symm_apply _
      have hex : ∀ ρ, ∃ σ, RZLk Hc k v ρ σ := by
@@ -790,7 +790,7 @@ theorem infra_83_bm_elem_arrow_general {K : AbstractElementaryClass.{u}} {S : Sy
       E.Sm.eL v ((W.template.onOrder (Charts83G.lexSumEmb83 φJ φW)).onVertex v x))
     (y : Occurrence K S (W.asSystem (D.hT.1 hI) (D.Y I hI)))
     (ys : ((W.asSystem E.Sm.M.hμ E.Sm.M.Y).obj y.1).carrier)
-    (u : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
+    (u : EMTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
     (hH : SL.fs.realize y.1 u =
       (D.genL I hI y.1).symm ((D.toLH I hI).onVertex y.1 y.2))
     (hS : SL.fs.realize y.1 ⟨u.label, (Charts83G.lexSumEmb83 φJ φW) ∘ u.pos,
@@ -828,7 +828,7 @@ host-order embedding identifies u with u_*." Each coordinate of the entry is a c
 `BMChartMatch83` sends it to the sample chart, and `ExpWit83.repL` reads that value back as the
 position of the sample representation.
 The equality is stated after `hlab : u.label = t'.label`, with `Fin.cast` along `hlab.symm`, so
-`SupportTerm.ext_of_label_eq` applies to `t'` and the term pushed by `lexSumEmb83 φJ φW`.
+`EMTerm.ext_of_label_eq` applies to `t'` and the term pushed by `lexSumEmb83 φJ φW`.
 Piece of `infra_83_bm_elem_rep_image_general`. -/
 theorem infra_83_bm_elem_rep_coord_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} {R : Set Cardinal.{u}}
@@ -844,11 +844,11 @@ theorem infra_83_bm_elem_rep_coord_general {K : AbstractElementaryClass.{u}} {S 
     (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)) (ht : D.occH I hI y = D.tH I hI s t)
     (hys : ∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
       D.occH I hI y = D.tH I hI s t → E.occ ⟨y.1, ys⟩ = B.tv s t)
-    (u : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
+    (u : EMTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
     (hco : ∀ k : Fin (SL.fs.arity y.1 u.label),
       @Language.Structure.funMap SL.L _ (D.lstr I hI) 1 (SL.coord 2 k) ![D.occH I hI ⟨y.1, y.2⟩] =
         Sum.elim (D.cJH I hI) (D.cWH I hI) (ofLex (u.pos k)))
-    (t' : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) (E.Sm.J.α ⊕ₗ E.Sm.Wo.α))
+    (t' : EMTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) (E.Sm.J.α ⊕ₗ E.Sm.Wo.α))
     (hlab : u.label = t'.label)
     (hco' : ∀ k : Fin (SL.fs.arity y.1 t'.label),
       Language.Structure.funMap (SL.coord 2 k) ![E.occ ⟨y.1, ys⟩] = E.cL (t'.pos k)) :
@@ -941,7 +941,7 @@ theorem infra_83_bm_elem_rep_host_general {K : AbstractElementaryClass.{u}} {S :
     {DD : DistinguishedData W} {SL : SampleLang83G W P R} {Hc : Hulls83G SL}
     (D : Template83G W P R DD SL Hc) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (hI : #I ∈ D.T) (y : Occurrence K S (W.asSystem (D.hT.1 hI) (D.Y I hI))) :
-    ∃ u : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α),
+    ∃ u : EMTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α),
       @Language.Structure.RelMap SL.L _ (D.lstr I hI) 1 (SL.repTag 2 y.1 u.label)
           ![D.occH I hI ⟨y.1, y.2⟩] ∧
         (∀ k : Fin (SL.fs.arity y.1 u.label),
@@ -1440,7 +1440,7 @@ theorem infra_83_bm_tr_dd_general {K : AbstractElementaryClass.{u}} {S : SystemS
     have hsub : (⟨(SL.ft.term (σX i)).label,
         φ ∘ (SL.ft.term (σX i)).pos,
         φ.strictMono.comp (SL.ft.term (σX i)).increasing⟩ :
-        SupportTerm (SL.fs.Lab (SL.ft.vtx (σX i))) (SL.fs.arity (SL.ft.vtx (σX i))) β) =
+        EMTerm (SL.fs.Lab (SL.ft.vtx (σX i))) (SL.fs.arity (SL.ft.vtx (σX i))) β) =
         SL.ft.term (σX i) :=
       SL.ft.eq_term (σX i) _ rfl
     rw [hsub] at hmap
@@ -2054,10 +2054,10 @@ theorem infra_83_bm_elem_rep_label_general {K : AbstractElementaryClass.{u}} {S 
     (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)) (ht : D.occH I hI y = D.tH I hI s t)
     (hys : ∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
       D.occH I hI y = D.tH I hI s t → E.occ ⟨y.1, ys⟩ = B.tv s t)
-    (u : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
+    (u : EMTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
     (htag : @Language.Structure.RelMap SL.L _ (D.lstr I hI) 1 (SL.repTag 2 y.1 u.label)
         ![D.occH I hI ⟨y.1, y.2⟩])
-    (t' : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) (E.Sm.J.α ⊕ₗ E.Sm.Wo.α))
+    (t' : EMTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) (E.Sm.J.α ⊕ₗ E.Sm.Wo.α))
     (huniq : ∀ l, Language.Structure.RelMap (SL.repTag 2 y.1 l) ![E.occ ⟨y.1, ys⟩] → l = t'.label) :
     u.label = t'.label := by
   have htr := infra_83_bm_elem_term_transfer_general D I hI N κ B s hs0 hs
@@ -2404,7 +2404,7 @@ theorem infra_83_bm_elem_rep_image_general {K : AbstractElementaryClass.{u}} {S 
     (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)) (ht : D.occH I hI y = D.tH I hI s t)
     (hys : ∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
       D.occH I hI y = D.tH I hI s t → E.occ ⟨y.1, ys⟩ = B.tv s t)
-    (u : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
+    (u : EMTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α))
     (htag : @Language.Structure.RelMap SL.L _ (D.lstr I hI) 1 (SL.repTag 2 y.1 u.label)
         ![D.occH I hI ⟨y.1, y.2⟩])
     (hco : ∀ k : Fin (SL.fs.arity y.1 u.label),
@@ -2421,7 +2421,7 @@ theorem infra_83_bm_elem_rep_image_general {K : AbstractElementaryClass.{u}} {S 
     hco t' hlab hco'
   have htEq : t' = ⟨u.label, (Charts83G.lexSumEmb83 φJ φW) ∘ u.pos,
       (Charts83G.lexSumEmb83 φJ φW).strictMono.comp u.increasing⟩ :=
-    SupportTerm.ext_of_label_eq hlab.symm hpos
+    EMTerm.ext_of_label_eq hlab.symm hpos
   rw [← htEq]
   exact hreal'
 
@@ -2513,7 +2513,7 @@ theorem infra_83_bm_elem_rep_general {K : AbstractElementaryClass.{u}} {S : Syst
     (t : SL.L.Term ({a // a ∈ s} × Fin SL.r)) (ht : D.occH I hI y = D.tH I hI s t)
     (hys : ∀ t : SL.L.Term ({a // a ∈ s} × Fin SL.r),
       D.occH I hI y = D.tH I hI s t → E.occ ⟨y.1, ys⟩ = B.tv s t) :
-    ∃ u : SupportTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α),
+    ∃ u : EMTerm (SL.fs.Lab y.1) (SL.fs.arity y.1) ((D.JH I hI).α ⊕ₗ (D.WH I hI).α),
       SL.fs.realize y.1 u =
         (D.genL I hI y.1).symm ((D.toLH I hI).onVertex y.1 y.2) ∧
       SL.fs.realize y.1 ⟨u.label, (Charts83G.lexSumEmb83 φJ φW) ∘ u.pos,
@@ -2771,7 +2771,7 @@ theorem infra_83_ba_mark_transport_general {K : AbstractElementaryClass.{u}} {S 
   · ext x
     simp only [SystemArrow.comp, Language.Embedding.comp_apply]
     exact hcomm v x
-  · simp only [asTuple, TupleOver.restrict, Equiv.refl_symm, SystemArrow.comp,
+  · simp only [asTuple, GaloisTypeRep.restrict, Equiv.refl_symm, SystemArrow.comp,
       Language.Embedding.comp_apply]
     exact hloc i
 
@@ -2822,7 +2822,7 @@ sample mark). The identification `hExt` is the common target `L` of `G ∘ (Y_H 
 (3385 "The actual sample pair is all-dominated"), reindexed along the mark matching
 (`infra_82_isolated_reindex_mark_general`). -/
 theorem infra_83_ba_match_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -3023,7 +3023,7 @@ theorem infra_83_ba_mark_join_general {K : AbstractElementaryClass.{u}} {S : Sys
       simp only [g, eTie, realEq, Equiv.symm_trans, Equiv.symm_symm, Equiv.trans_assoc]
     exact ⟨realEq, hidx ▸ hfold⟩
   · have hS : SameGaloisType tH tX realEq (Equiv.refl _) := by
-      suffices ∀ (q : TupleOver K S W (D.hT.1 hI) (D.X I hI)) (hνe : q.ν = #I)
+      suffices ∀ (q : GaloisTypeRep K S W (D.hT.1 hI) (D.X I hI)) (hνe : q.ν = #I)
           (hidx : q.idx = tX.idx),
           SameGaloisType tH q (realEq.trans (Equiv.cast hidx.symm)) (Equiv.refl q.idx) by
         simpa using this tX (P.assign_level (D.hT.1 hI) (D.X I hI)) rfl
@@ -3087,7 +3087,7 @@ interpretation (not a repair of the English proof): 3379 "The host-order embeddi
 with u_*" is `G : L_H → L` from `infra_83_bm_toA_general` (3378 "Extend the partial matches to
 embeddings of the entire orders J_H, W_H"). -/
 theorem infra_83_ba_mark_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -3155,7 +3155,7 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): `hamR` is amalgamation a
 (aec.tex 2643 "At sufficiently closed levels, C has amalgamation"; aec.tex 3339 "on a further class
 of sufficiently closed eligible levels"). -/
 theorem infra_83_bounded_arity_isolation_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)

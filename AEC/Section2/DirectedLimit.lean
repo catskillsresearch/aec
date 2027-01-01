@@ -20,20 +20,20 @@ open FirstOrder Cardinal
 attribute [local instance] Classical.propDecidable
 
 /-- The index of a directed system, ordered by the system's relation. -/
-abbrev Index {τ : Tau.{u}} (S : DirectedSystem τ) := S.ι
+abbrev Index {τ : Vocabulary.{u}} (S : DirectedSystem τ) := S.ι
 
-instance indexPreorder {τ : Tau.{u}} (S : DirectedSystem τ) : Preorder (Index S) where
+instance indexPreorder {τ : Vocabulary.{u}} (S : DirectedSystem τ) : Preorder (Index S) where
   le := S.rel
   le_refl := S.refl
   le_trans _ _ _ := S.trans
 
-instance indexDirected {τ : Tau.{u}} (S : DirectedSystem τ) : IsDirectedOrder (Index S) where
+instance indexDirected {τ : Vocabulary.{u}} (S : DirectedSystem τ) : IsDirectedOrder (Index S) where
   directed := S.directed
 
-instance indexNonempty {τ : Tau.{u}} (S : DirectedSystem τ) : Nonempty (Index S) :=
+instance indexNonempty {τ : Vocabulary.{u}} (S : DirectedSystem τ) : Nonempty (Index S) :=
   S.nonempty
 
-instance indexSystem {τ : Tau.{u}} (S : DirectedSystem τ) :
+instance indexSystem {τ : Vocabulary.{u}} (S : DirectedSystem τ) :
     _root_.DirectedSystem (fun i : Index S => (S.obj i).carrier)
       (fun i j (h : i ≤ j) => S.map h) where
   map_self i x := by
@@ -46,18 +46,18 @@ instance indexSystem {τ : Tau.{u}} (S : DirectedSystem τ) :
     rfl
 
 /-- The mathlib direct limit, packaged as a `τ`-structure. -/
-noncomputable def limitModel {τ : Tau.{u}} (S : DirectedSystem τ) : Model τ where
+noncomputable def limitModel {τ : Vocabulary.{u}} (S : DirectedSystem τ) : Model τ where
   carrier := Language.DirectLimit (fun i : Index S => (S.obj i).carrier)
     (fun i j (h : i ≤ j) => S.map h)
   str := inferInstance
 
 /-- The canonical embedding of a component into the direct limit. -/
-noncomputable def limitCanon {τ : Tau.{u}} (S : DirectedSystem τ) (i : Index S) :
+noncomputable def limitCanon {τ : Vocabulary.{u}} (S : DirectedSystem τ) (i : Index S) :
     Language.Embedding τ (S.obj i).carrier (limitModel S).carrier :=
   Language.DirectLimit.of τ (Index S) (fun i : Index S => (S.obj i).carrier)
     (fun i j (h : i ≤ j) => S.map h) i
 
-lemma limitCanon_compat {τ : Tau.{u}} (S : DirectedSystem τ) {i j : Index S} (hij : i ≤ j) :
+lemma limitCanon_compat {τ : Vocabulary.{u}} (S : DirectedSystem τ) {i j : Index S} (hij : i ≤ j) :
     (limitCanon S j).comp (S.map hij) = limitCanon S i := by
   ext x
   simp only [limitCanon, Language.Embedding.comp_apply]
@@ -65,14 +65,14 @@ lemma limitCanon_compat {τ : Tau.{u}} (S : DirectedSystem τ) {i j : Index S} (
     (G := fun i : Index S => (S.obj i).carrier)
     (f := fun i j (h : i ≤ j) => S.map h) (hij := hij) (x := x)
 
-lemma limitCanon_joint {τ : Tau.{u}} (S : DirectedSystem τ) (x : (limitModel S).carrier) :
+lemma limitCanon_joint {τ : Vocabulary.{u}} (S : DirectedSystem τ) (x : (limitModel S).carrier) :
     ∃ i : Index S, ∃ y : (S.obj i).carrier, limitCanon S i y = x :=
   Language.DirectLimit.exists_of (L := τ) (ι := Index S)
     (G := fun i : Index S => (S.obj i).carrier)
     (f := fun i j (h : i ≤ j) => S.map h) x
 
 /-- The direct limit packaged with its canonical maps. -/
-noncomputable def algebraicLimit {τ : Tau.{u}} (S : DirectedSystem τ) : DirectLimit S where
+noncomputable def algebraicLimit {τ : Vocabulary.{u}} (S : DirectedSystem τ) : DirectLimit S where
   obj := limitModel S
   canon := limitCanon S
   compat := limitCanon_compat S
@@ -85,7 +85,7 @@ lemma strong_of_equiv (K : AbstractElementaryClass.{u}) {M N : Model K.τ}
   simpa [Language.Embedding.comp_refl] using h
 
 /-- A bijective embedding is a structure equivalence. -/
-noncomputable def embeddingEquivOfSurjective {L : Tau.{u}} {M N : Type u}
+noncomputable def embeddingEquivOfSurjective {L : Vocabulary.{u}} {M N : Type u}
     [L.Structure M] [L.Structure N] (f : M ↪[L] N) (hf : Function.Surjective f) :
     M ≃[L] N where
   toFun := f
@@ -110,23 +110,23 @@ def IsLimitInClass (K : AbstractElementaryClass.{u}) {S : DirectedSystem K.τ}
 
 
 /-- A proof that two models are equal induces a structure equivalence. -/
-def equivOfEq {τ : Tau.{u}} {M N : Model τ} (h : M = N) :
+def equivOfEq {τ : Vocabulary.{u}} {M N : Model τ} (h : M = N) :
     M.carrier ≃[τ] N.carrier :=
   match h with
   | rfl => Language.Equiv.refl τ M.carrier
 
 /-- A proof that two models are equal induces a structure embedding. -/
-def embeddingOfEq {τ : Tau.{u}} {M N : Model τ} (h : M = N) :
+def embeddingOfEq {τ : Vocabulary.{u}} {M N : Model τ} (h : M = N) :
     Language.Embedding τ M.carrier N.carrier :=
   (equivOfEq h).toEmbedding
 
-lemma embeddingOfEq_rfl {τ : Tau.{u}} (M : Model τ) :
+lemma embeddingOfEq_rfl {τ : Vocabulary.{u}} (M : Model τ) :
     embeddingOfEq (rfl : M = M) = Language.Embedding.refl τ M.carrier := by
   ext x
   simp [embeddingOfEq, equivOfEq, Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding,
     Language.Embedding.refl_apply]
 
-lemma embeddingOfEq_symm_comp {τ : Tau.{u}} {M N : Model τ} (h : M = N) :
+lemma embeddingOfEq_symm_comp {τ : Vocabulary.{u}} {M N : Model τ} (h : M = N) :
     (embeddingOfEq h.symm).comp (embeddingOfEq h) =
       Language.Embedding.refl τ M.carrier := by
   cases h
@@ -134,7 +134,7 @@ lemma embeddingOfEq_symm_comp {τ : Tau.{u}} {M N : Model τ} (h : M = N) :
   simp [embeddingOfEq, equivOfEq, Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding,
     Language.Embedding.refl_apply]
 
-lemma embeddingOfEq_comp_symm {τ : Tau.{u}} {M N : Model τ} (h : M = N) :
+lemma embeddingOfEq_comp_symm {τ : Vocabulary.{u}} {M N : Model τ} (h : M = N) :
     (embeddingOfEq h).comp (embeddingOfEq h.symm) =
       Language.Embedding.refl τ N.carrier := by
   cases h
@@ -142,41 +142,41 @@ lemma embeddingOfEq_comp_symm {τ : Tau.{u}} {M N : Model τ} (h : M = N) :
   simp [embeddingOfEq, equivOfEq, Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding,
     Language.Embedding.refl_apply]
 
-lemma map_proof_irrel {τ : Tau.{u}} (S : DirectedSystem τ) {i j : Index S}
+lemma map_proof_irrel {τ : Vocabulary.{u}} (S : DirectedSystem τ) {i j : Index S}
     (h₁ h₂ : i ≤ j) : S.map h₁ = S.map h₂ := by
   have h := Subsingleton.elim h₁ h₂
   rw [h]
 
 /-- Enumerate the index and close upward one step at a time. -/
-noncomputable def cofinalSeq {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) :
+noncomputable def cofinalSeq {τ : Vocabulary.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) :
     ℕ → Index S :=
   fun n =>
     Nat.rec (motive := fun _ => Index S) (enum 0)
       (fun k prev => Classical.choose (S.directed prev (enum (k + 1)))) n
 
 
-lemma cofinalSeq_succ {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) (n : ℕ) :
+lemma cofinalSeq_succ {τ : Vocabulary.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) (n : ℕ) :
     cofinalSeq S enum (n + 1) =
       Classical.choose (S.directed (cofinalSeq S enum n) (enum (n + 1))) := rfl
 
-lemma cofinalSeq_step {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) (n : ℕ) :
+lemma cofinalSeq_step {τ : Vocabulary.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) (n : ℕ) :
     cofinalSeq S enum n ≤ cofinalSeq S enum (n + 1) ∧
       enum (n + 1) ≤ cofinalSeq S enum (n + 1) := by
   rw [cofinalSeq_succ]
   exact Classical.choose_spec (S.directed (cofinalSeq S enum n) (enum (n + 1)))
 
-lemma cofinalSeq_mono_add {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S)
+lemma cofinalSeq_mono_add {τ : Vocabulary.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S)
     (n k : ℕ) : cofinalSeq S enum n ≤ cofinalSeq S enum (n + k) := by
   induction k with
   | zero => exact S.refl _
   | succ k ih => exact S.trans ih (cofinalSeq_step S enum (n + k)).1
 
-lemma cofinalSeq_mono {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S)
+lemma cofinalSeq_mono {τ : Vocabulary.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S)
     {n m : ℕ} (hnm : n ≤ m) : cofinalSeq S enum n ≤ cofinalSeq S enum m := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hnm
   exact cofinalSeq_mono_add S enum n k
 
-lemma cofinalSeq_enum_le {τ : Tau.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) (n : ℕ) :
+lemma cofinalSeq_enum_le {τ : Vocabulary.{u}} (S : DirectedSystem τ) (enum : ℕ → Index S) (n : ℕ) :
     enum n ≤ cofinalSeq S enum n := by
   cases n with
   | zero => exact S.refl _
@@ -204,32 +204,32 @@ theorem natLtOfOrdinalLt {i j : _root_.Ordinal.{u}} (hi : i < _root_.Ordinal.ome
     exact hij
 
 /-- The ordinal chain along a monotone `ω`-sequence of indices. -/
-noncomputable def omegaChain {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
+noncomputable def omegaChain {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
     (hmono : ∀ {n m : ℕ}, n ≤ m → seq n ≤ seq m) : OrdinalChain τ where
   δ := _root_.Ordinal.omega0
   nonzero := _root_.Ordinal.omega0_ne_zero
   obj := fun i hi => S.obj (seq (natOfOmega i hi))
   map := fun i j hi hj hij => S.map (hmono (natLtOfOrdinalLt hi hj hij).le)
 
-lemma omegaChain_obj {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
+lemma omegaChain_obj {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
     (hmono : ∀ {n m : ℕ}, n ≤ m → seq n ≤ seq m)
     (i : _root_.Ordinal.{u}) (hi : i < _root_.Ordinal.omega0) :
     (omegaChain S seq hmono).obj i hi = S.obj (seq (natOfOmega i hi)) := rfl
 
-lemma omegaChain_map {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
+lemma omegaChain_map {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
     (hmono : ∀ {n m : ℕ}, n ≤ m → seq n ≤ seq m)
     (i j : _root_.Ordinal.{u}) (hi : i < _root_.Ordinal.omega0) (hj : j < _root_.Ordinal.omega0)
     (hij : i < j) :
     (omegaChain S seq hmono).map i j hi hj hij =
       S.map (hmono (natLtOfOrdinalLt hi hj hij).le) := rfl
 
-lemma omegaChain_obj_nat {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
+lemma omegaChain_obj_nat {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
     (hmono : ∀ {n m : ℕ}, n ≤ m → seq n ≤ seq m) (n : ℕ) :
     (omegaChain S seq hmono).obj n (_root_.Ordinal.natCast_lt_omega0 n) = S.obj (seq n) := by
   rw [omegaChain_obj]
   exact congrArg (fun k => S.obj (seq k)) (natOfOmega_nat n)
 
-lemma omegaChain_map_comp {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
+lemma omegaChain_map_comp {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
     (hmono : ∀ {n m : ℕ}, n ≤ m → seq n ≤ seq m) :
     OrdinalChain.map_comp_prop τ (omegaChain S seq hmono) := by
   intro i j k hi hj hk hij hjk
@@ -242,7 +242,7 @@ lemma omegaChain_map_comp {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ → 
   exact hcomp.symm.trans (map_proof_irrel S (S.trans p q) r)
 
 /-- Transporting the endpoints of a transition along equal indices is the transported transition. -/
-lemma embedding_cast_natural {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
+lemma embedding_cast_natural {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
     (hmono : ∀ {n m : ℕ}, n ≤ m → seq n ≤ seq m)
     {a b a' b' : ℕ} (ha : a = a') (hb : b = b') (hab : seq a ≤ seq b) :
     (embeddingOfEq (congrArg (fun k : ℕ => S.obj (seq k)) hb)).comp (S.map hab) =
@@ -256,7 +256,7 @@ lemma embedding_cast_natural {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ �
     Language.Embedding.refl_apply]
 
 /-- Moving across `natOfOmega ↑n = n` commutes with a transition of the cofinal sequence. -/
-lemma cofinal_cast_natural {τ : Tau.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
+lemma cofinal_cast_natural {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seq : ℕ → Index S)
     (hmono : ∀ {n m : ℕ}, n ≤ m → seq n ≤ seq m) {n m : ℕ} (hnm : n < m) :
     (embeddingOfEq (congrArg (fun k : ℕ => S.obj (seq k)) (natOfOmega_nat m))).comp
         (S.map (hmono (natLtOfOrdinalLt
@@ -507,61 +507,61 @@ lemma directLimit_of_countable (K : AbstractElementaryClass.{u}) (S : DirectedSy
     rw [hlim, hthrough]
 
 /-- A chosen common upper bound of two indices. -/
-noncomputable def upperBound {τ : Tau.{u}} (S : DirectedSystem τ) (i j : Index S) : Index S :=
+noncomputable def upperBound {τ : Vocabulary.{u}} (S : DirectedSystem τ) (i j : Index S) : Index S :=
   Classical.choose (S.directed i j)
 
-lemma upperBound_spec {τ : Tau.{u}} (S : DirectedSystem τ) (i j : Index S) :
+lemma upperBound_spec {τ : Vocabulary.{u}} (S : DirectedSystem τ) (i j : Index S) :
     i ≤ upperBound S i j ∧ j ≤ upperBound S i j :=
   Classical.choose_spec (S.directed i j)
 
 /-- One step of closing a set of indices under chosen upper bounds. -/
-def closeStep {τ : Tau.{u}} (S : DirectedSystem τ) (t : Set (Index S)) : Set (Index S) :=
+def closeStep {τ : Vocabulary.{u}} (S : DirectedSystem τ) (t : Set (Index S)) : Set (Index S) :=
   t ∪ {z | ∃ i ∈ t, ∃ j ∈ t, z = upperBound S i j}
 
-lemma closeStep_mono {τ : Tau.{u}} (S : DirectedSystem τ) {t₁ t₂ : Set (Index S)}
+lemma closeStep_mono {τ : Vocabulary.{u}} (S : DirectedSystem τ) {t₁ t₂ : Set (Index S)}
     (h : t₁ ⊆ t₂) : closeStep S t₁ ⊆ closeStep S t₂ := by
   intro z hz
   rcases hz with hz | ⟨i, hi, j, hj, rfl⟩
   · exact Or.inl (h hz)
   · exact Or.inr ⟨i, h hi, j, h hj, rfl⟩
 
-lemma subset_closeStep {τ : Tau.{u}} (S : DirectedSystem τ) (t : Set (Index S)) :
+lemma subset_closeStep {τ : Vocabulary.{u}} (S : DirectedSystem τ) (t : Set (Index S)) :
     t ⊆ closeStep S t :=
   Set.subset_union_left
 
 /-- Iterate the closure. Stage `0` is the seed. -/
-noncomputable def closeIter {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) :
+noncomputable def closeIter {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) :
     ℕ → Set (Index S)
   | 0 => seed
   | n + 1 => closeStep S (closeIter S seed n)
 
-lemma closeIter_mono_succ {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) (n : ℕ) :
+lemma closeIter_mono_succ {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) (n : ℕ) :
     closeIter S seed n ⊆ closeIter S seed (n + 1) := by
   cases n with
   | zero => exact subset_closeStep S seed
   | succ n =>
     exact closeStep_mono S (closeIter_mono_succ S seed n)
 
-lemma closeIter_mono_add {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S))
+lemma closeIter_mono_add {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S))
     (n k : ℕ) : closeIter S seed n ⊆ closeIter S seed (n + k) := by
   induction k with
   | zero => exact Set.Subset.rfl
   | succ k ih => exact ih.trans (closeIter_mono_succ S seed (n + k))
 
-lemma closeIter_mono {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S))
+lemma closeIter_mono {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S))
     {n m : ℕ} (hnm : n ≤ m) : closeIter S seed n ⊆ closeIter S seed m := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hnm
   exact closeIter_mono_add S seed n k
 
 /-- The indices reachable from `seed` by finitely many chosen upper bounds. -/
-noncomputable def closeOf {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) : Set (Index S) :=
+noncomputable def closeOf {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) : Set (Index S) :=
   ⋃ n, closeIter S seed n
 
-lemma closeIter_subset_close {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) (n : ℕ) :
+lemma closeIter_subset_close {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) (n : ℕ) :
     closeIter S seed n ⊆ closeOf S seed :=
   Set.subset_iUnion _ n
 
-lemma closeOf_directed {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S))
+lemma closeOf_directed {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S))
     {i j : Index S} (hi : i ∈ closeOf S seed) (hj : j ∈ closeOf S seed) :
     upperBound S i j ∈ closeOf S seed := by
   obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hi
@@ -573,7 +573,7 @@ lemma closeOf_directed {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index
   exact Or.inr ⟨i, hik, j, hjk, rfl⟩
 
 /-- The directed system of members indexed by a nonempty set closed under chosen upper bounds. -/
-noncomputable def subsystem {τ : Tau.{u}} (S : DirectedSystem τ) (s : Set (Index S))
+noncomputable def subsystem {τ : Vocabulary.{u}} (S : DirectedSystem τ) (s : Set (Index S))
     (hne : s.Nonempty) (hdir : ∀ i ∈ s, ∀ j ∈ s, ∃ k ∈ s, i ≤ k ∧ j ≤ k) : DirectedSystem τ where
   ι := ↥s
   nonempty := ⟨⟨Classical.choose hne, Classical.choose_spec hne⟩⟩
@@ -588,11 +588,11 @@ noncomputable def subsystem {τ : Tau.{u}} (S : DirectedSystem τ) (s : Set (Ind
   map_refl := fun a => S.map_refl a.1
   map_trans := fun hab hbc => S.map_trans hab hbc
 
-lemma subsystem_card_le {τ : Tau.{u}} (S : DirectedSystem τ) (s : Set (Index S))
+lemma subsystem_card_le {τ : Vocabulary.{u}} (S : DirectedSystem τ) (s : Set (Index S))
     (hne : s.Nonempty) (hdir : ∀ i ∈ s, ∀ j ∈ s, ∃ k ∈ s, i ≤ k ∧ j ≤ k) :
     Cardinal.mk (Index (subsystem S s hne hdir)) = Cardinal.mk s := rfl
 
-lemma closeStep_card {τ : Tau.{u}} (S : DirectedSystem τ) (t : Set (Index S))
+lemma closeStep_card {τ : Vocabulary.{u}} (S : DirectedSystem τ) (t : Set (Index S))
     {μ : Cardinal.{u}} (hμ : aleph0 ≤ μ) (ht : Cardinal.mk t ≤ μ) :
     Cardinal.mk (closeStep S t) ≤ μ := by
   let img : Set (Index S) := {z | ∃ i ∈ t, ∃ j ∈ t, z = upperBound S i j}
@@ -625,14 +625,14 @@ lemma closeStep_card {τ : Tau.{u}} (S : DirectedSystem τ) (t : Set (Index S))
   rw [hstep]
   exact hunion.trans hadd
 
-lemma closeIter_card {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) (n : ℕ) :
+lemma closeIter_card {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) (n : ℕ) :
     Cardinal.mk (closeIter S seed n) ≤ max (Cardinal.mk seed) aleph0 := by
   induction n with
   | zero => exact le_max_left _ _
   | succ n ih =>
     exact closeStep_card S (closeIter S seed n) (le_max_right _ _) ih
 
-lemma closeOf_card {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) :
+lemma closeOf_card {τ : Vocabulary.{u}} (S : DirectedSystem τ) (seed : Set (Index S)) :
     Cardinal.mk (closeOf S seed) ≤ max (Cardinal.mk seed) aleph0 := by
   let μ := max (Cardinal.mk seed) aleph0
   have hμ : aleph0 ≤ μ := le_max_right _ _
@@ -662,19 +662,19 @@ lemma closeOf_card {τ : Tau.{u}} (S : DirectedSystem τ) (seed : Set (Index S))
     _ = aleph0 * μ := by rw [hindex]
     _ = μ := by rw [mul_comm, Cardinal.mul_aleph0_eq hμ]
 
-lemma closeIter_seed_mono {τ : Tau.{u}} (S : DirectedSystem τ) {seed₁ seed₂ : Set (Index S)}
+lemma closeIter_seed_mono {τ : Vocabulary.{u}} (S : DirectedSystem τ) {seed₁ seed₂ : Set (Index S)}
     (h : seed₁ ⊆ seed₂) (n : ℕ) : closeIter S seed₁ n ⊆ closeIter S seed₂ n := by
   induction n with
   | zero => exact h
   | succ n ih => exact closeStep_mono S ih
 
-lemma closeOf_mono {τ : Tau.{u}} (S : DirectedSystem τ) {seed₁ seed₂ : Set (Index S)}
+lemma closeOf_mono {τ : Vocabulary.{u}} (S : DirectedSystem τ) {seed₁ seed₂ : Set (Index S)}
     (h : seed₁ ⊆ seed₂) : closeOf S seed₁ ⊆ closeOf S seed₂ := by
   intro z hz
   obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hz
   exact Set.mem_iUnion.mpr ⟨n, closeIter_seed_mono S h n hn⟩
 
-lemma limit_ext {τ : Tau.{u}} {S : DirectedSystem τ} (L : DirectLimit S)
+lemma limit_ext {τ : Vocabulary.{u}} {S : DirectedSystem τ} (L : DirectLimit S)
     {N : Type u} [τ.Structure N] (f g : L.obj.carrier ↪[τ] N)
     (h : ∀ i, f.comp (L.canon i) = g.comp (L.canon i)) : f = g := by
   ext z
@@ -693,7 +693,7 @@ lemma addOne_lt_of_infinite {μ κ : Cardinal.{u}} (hκ : aleph0 ≤ κ) (hμ : 
       exact Cardinal.natCast_lt_aleph0
     exact h1.trans_le hκ
 
-lemma canon_transport {τ : Tau.{u}} {S : DirectedSystem τ} (L : DirectLimit S)
+lemma canon_transport {τ : Vocabulary.{u}} {S : DirectedSystem τ} (L : DirectLimit S)
     {i j : Index S} (h : i = j) (x : (S.obj i).carrier) :
     L.canon j (Eq.mp (congrArg (fun k => (S.obj k).carrier) h) x) = L.canon i x := by
   subst h
@@ -1062,7 +1062,7 @@ lemma directLimit_in_class (K : AbstractElementaryClass.{u}) (S : DirectedSystem
         rw [hlim, hthrough, hincl, hpsi']
 
 /-- Any direct limit of a directed system is isomorphic to the algebraic direct limit. -/
-noncomputable def directLimitEquivAlgebraic {τ : Tau.{u}} (S : DirectedSystem τ)
+noncomputable def directLimitEquivAlgebraic {τ : Vocabulary.{u}} (S : DirectedSystem τ)
     (U : DirectLimit S) : (algebraicLimit S).obj.carrier ≃[τ] U.obj.carrier := by
   have Hg : ∀ i j (hij : S.rel i j) (x : (S.obj i).carrier),
       U.canon j (S.map hij x) = U.canon i x :=
@@ -1078,12 +1078,12 @@ noncomputable def directLimitEquivAlgebraic {τ : Tau.{u}} (S : DirectedSystem �
       (f := fun i j (h : i ≤ j) => S.map h) U.canon Hg (i := i) y
   exact embeddingEquivOfSurjective induced hsurj
 
-lemma directLimitHg {τ : Tau.{u}} (S : DirectedSystem τ) (U : DirectLimit S)
+lemma directLimitHg {τ : Vocabulary.{u}} (S : DirectedSystem τ) (U : DirectLimit S)
     (i j : S.ι) (hij : S.rel i j) (x : (S.obj i).carrier) :
     U.canon j (S.map hij x) = U.canon i x :=
   congrFun (congrArg DFunLike.coe (U.compat hij)) x
 
-theorem directLimitEquivAlgebraic_canon {τ : Tau.{u}} (S : DirectedSystem τ)
+theorem directLimitEquivAlgebraic_canon {τ : Vocabulary.{u}} (S : DirectedSystem τ)
     (U : DirectLimit S) (i : S.ι) (x : (S.obj i).carrier) :
     directLimitEquivAlgebraic S U ((algebraicLimit S).canon i x) = U.canon i x := by
   dsimp [directLimitEquivAlgebraic, embeddingEquivOfSurjective]

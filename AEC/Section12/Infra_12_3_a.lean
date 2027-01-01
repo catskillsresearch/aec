@@ -11,7 +11,7 @@ public import AEC.Section11.JointFreshness
 public import AEC.Section11.Claim1110
 public import AEC.Section12.BranchTree
 public import AEC.Section12.UpperTree
-public import AEC.Section4.StableDiagram
+public import AEC.Section4.StabilizedTypeDiagram
 public import AEC.Section12.StrictTree
 public import AEC.Section11.Claim1112Bounded
 public import AEC.Section11.Infra_11_10_s0_a
@@ -25,7 +25,7 @@ section
 - source: source/openai-tex/build/sections/12-geometric-boundaries.tex:90-94
 - step: (b4) reindexing: a difference of bounded diagrams persists under a bijective reindexing of the lists (used to read the failing occurrence list as f followed by the upper test).
 - excerpt: aec.tex 4690 "choose bounded lists f from X⁻ and d⁻ from the proper vertices of Y⁻ witnessing failure ... All occurrences from the lower layer may be included in f; all the remaining occurrences lie in these upper proper vertices."
-- note: proved (Dec 15) from `StableDiagram.same_relevel` along the inverse reindexing. Split (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_up_failing` (split into minus child, image witness, plus child, reindexing, failing lists and assembly); no hypothesis beyond `infra_12_3_up_failing`'s own.
+- note: proved (Dec 15) from `StabilizedTypeDiagram.same_relevel` along the inverse reindexing. Split (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_3_up_failing` (split into minus child, image witness, plus child, reindexing, failing lists and assembly); no hypothesis beyond `infra_12_3_up_failing`'s own.
 -/
 
 namespace AEC
@@ -37,19 +37,19 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_fail_reindex {K : AbstractElementaryClass.{u}} (SD : StableDiagram K)
+theorem infra_12_3_fail_reindex {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K)
     {σ : Cardinal.{u}} {α γ : Type u} {M N : Model K.τ} (hα : #α ≤ σ) (hγ : #γ ≤ σ)
     (hσ : aleph0 ≤ σ) (hM : K.Mem M) (hN : K.Mem N)
     (hMc : SD.t σ ≤ Model.card M) (hNc : SD.t σ ≤ Model.card N)
-    (hMl : SD.t (ls K) ≤ Model.card M) (hNl : SD.t (ls K) ≤ Model.card N)
+    (hMl : SD.t (lsNumber K) ≤ Model.card M) (hNl : SD.t (lsNumber K) ≤ Model.card N)
     (xs : α → M.carrier) (ys : α → N.carrier) (e : γ ≃ α)
     (hns : ¬ SD.same hα hM hN hMc hNc xs ys) :
     ¬ SD.same hγ hM hN hMc hNc (fun c => xs (e c)) (fun c => ys (e c)) := by
   intro hs
   apply hns
-  have hc : ∀ {P : Model K.τ}, SD.t σ ≤ Model.card P → SD.t (ls K) ≤ Model.card P →
-      SD.t (max σ (ls K)) ≤ Model.card P := fun h1 h2 => by
-    rcases le_total σ (ls K) with h | h
+  have hc : ∀ {P : Model K.τ}, SD.t σ ≤ Model.card P → SD.t (lsNumber K) ≤ Model.card P →
+      SD.t (max σ (lsNumber K)) ≤ Model.card P := fun h1 h2 => by
+    rcases le_total σ (lsNumber K) with h | h
     · rw [max_eq_right h]; exact h2
     · rw [max_eq_left h]; exact h1
   have := SD.same_relevel hγ hσ hσ (le_max_left _ _) (le_max_left _ _) (le_max_right _ _) hM hN
@@ -108,8 +108,8 @@ theorem toOld_ne_univ_of_last {k : ℕ} {u : Finset (Fin (k + 1))} (hl : Fin.las
     (hu : u ≠ Finset.univ) : toOld k u ≠ Finset.univ := fun h =>
   hu (by rw [← withLast_toOld_eq hl, h, withLast_univ_eq])
 
-theorem infra_12_3_pf_boundary (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) {k : ℕ} {L Q : Set (Finset (Fin k))}
+theorem infra_12_3_pf_boundary (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) {k : ℕ} {L Q : Set (Finset (Fin k))}
     {X1 Y1 X2 Y2 : GeometricSystem K k L} (PX1 : X1.IsPointed D) (PY1 : Y1.IsPointed D)
     (PX2 : X2.IsPointed D) (PY2 : Y2.IsPointed D)
     (f1 : GeometricArrow K X1 Y1) (f2 : GeometricArrow K X2 Y2)
@@ -237,8 +237,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_pf_glue (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem infra_12_3_pf_glue (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {k : ℕ} {L Q : Set (Finset (Fin k))} (hL : Admissible k L) (hQ : Q ⊆ L)
     (hup : UpwardClosed L Q) {μ : Cardinal.{u}}
     {X Y : GeometricSystem K k L} (PX : X.IsPointed D) (PY : Y.IsPointed D)
@@ -300,8 +300,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_pf_readoff (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) {k : ℕ} {L Q : Set (Finset (Fin k))}
+theorem infra_12_3_pf_readoff (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) {k : ℕ} {L Q : Set (Finset (Fin k))}
     {X1 Y1 X2 Y2 : GeometricSystem K k L} (PX1 : X1.IsPointed D) (PY1 : Y1.IsPointed D)
     (PX2 : X2.IsPointed D) (PY2 : Y2.IsPointed D)
     (f1 : GeometricArrow K X1 Y1) (f2 : GeometricArrow K X2 Y2)
@@ -379,8 +379,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_pf_restrict (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem infra_12_3_pf_restrict (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}} (hμ : D.lam0 ≤ μ)
     {C Y : GeometricSystem K m L} (PC : C.IsPointed D) (PY : Y.IsPointed D)
     (hC : C.UniformAt μ) (hY : Y.UniformAt μ)
@@ -425,7 +425,7 @@ open FirstOrder Cardinal
 
 /-- The scheme occurrence of an element of the top vertex of the presentation of an object. -/
 def GLSchemeBase.topOcc {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+    {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
     (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (U : W.Object μ hμ)
     (z : ((Gb.G U).vertex Finset.univ).carrier) : Occurrence K S (W.asSystem hμ U) :=
   ⟨(Gb.F U).vertex.symm Finset.univ, ((Gb.F U).carrier _).symm
@@ -438,7 +438,7 @@ theorem castCarrier_injective {K : AbstractElementaryClass.{u}} {n : ℕ}
   exact fun _ _ e => e
 
 theorem GLSchemeBase.topOcc_injective {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+    {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
     (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (U : W.Object μ hμ) :
     Function.Injective (Gb.topOcc U) := by
   intro z z' h
@@ -446,7 +446,7 @@ theorem GLSchemeBase.topOcc_injective {K : AbstractElementaryClass.{u}} {S : Sys
   exact castCarrier_injective _ (((Gb.F U).carrier _).symm.injective h2)
 
 theorem infra_12_3_sep_bridge {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+    (W : WorkingScheme K S) {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
     (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (U : W.Object μ hμ)
     {γ : Type u} (hγ : #γ < μ) (u v : γ → ((Gb.G U).vertex Finset.univ).carrier)
     (h : W.DiagramEq (X := U) (Y := U) (fun k => Gb.topOcc U (u k)) (fun k => Gb.topOcc U (v k))) :
@@ -572,7 +572,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_sep_node_arrow {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem infra_12_3_sep_node_arrow {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L Q : Set (Finset (Fin n))} {μ : Cardinal.{u}} {ϵ : Ordinal.{u}} {α β : Type u}
     {X : GeometricSystem K n L} {f : α → (X.vertex Finset.univ).carrier}
     (Tr : BranchTree K D L Q μ ϵ β X f) (i : Ordinal.{u}) (hi : Order.succ i ≤ ϵ)
@@ -678,7 +678,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_sep_transfer (K : AbstractElementaryClass.{u}) (SD : StableDiagram K)
+theorem infra_12_3_sep_transfer (K : AbstractElementaryClass.{u}) (SD : StabilizedTypeDiagram K)
     {M0 M1 N : Model K.τ} (h0 : K.Mem M0) (h1 : K.Mem M1) (hN : K.Mem N)
     {γ : Type u} {σ : Cardinal.{u}} (hγ : #γ ≤ σ) (hσ : ℵ₀ ≤ σ)
     (c0 : SD.t σ ≤ Model.card M0) (c1 : SD.t σ ≤ Model.card M1)
@@ -719,7 +719,7 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {SD : StableDiagram K} {n : ℕ}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {SD : StabilizedTypeDiagram K} {n : ℕ}
   {L Q : Set (Finset (Fin n))} {μ : Cardinal.{u}} {α β : Type u} {X : GeometricSystem K n L}
   {PX : X.IsPointed D} {f : α → (X.vertex Finset.univ).carrier} {ℓ : Ordinal.{u}}
 
@@ -811,8 +811,8 @@ def extTest (T : StrictTree K D SD L Q μ ℓ β X PX f) (top : T.TopData) (i : 
   | .inl h => T.test i h η cc j
   | .inr h => top.test i h η cc j
 
-theorem infra_12_3_tree_extend {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {SD : StableDiagram K} {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+theorem infra_12_3_tree_extend {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    {SD : StabilizedTypeDiagram K} {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
     {α β : Type u} {X : GeometricSystem K m L} {PX : X.IsPointed D}
     {f : α → (X.vertex Finset.univ).carrier} {ℓ : Ordinal.{u}}
     (T : StrictTree K D SD L Q μ ℓ β X PX f) (hℓ : 0 < ℓ) (top : T.TopData) :
@@ -1099,7 +1099,7 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_limit_face {τ : Tau.{u}} {I : Type u} [LinearOrder I] [Nonempty I]
+theorem infra_12_3_tree_limit_face {τ : Vocabulary.{u}} {I : Type u} [LinearOrder I] [Nonempty I]
     {A B : I → Model τ} {U V : Model τ}
     (incA : ∀ i j : I, i ≤ j → (A i).carrier ↪[τ] (A j).carrier)
     (incB : ∀ i j : I, i ≤ j → (B i).carrier ↪[τ] (B j).carrier)
@@ -1188,8 +1188,8 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_out {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {SD : StableDiagram K} {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+theorem infra_12_3_tree_out {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    {SD : StabilizedTypeDiagram K} {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
     {α β : Type u} {X : GeometricSystem K m L} {PX : X.IsPointed D}
     {f : α → (X.vertex Finset.univ).carrier} {ϵ : Ordinal.{u}}
     (T : StrictTree K D SD L Q μ (Order.succ ϵ) β X PX f) :
@@ -1244,8 +1244,8 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_succ_children (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+theorem infra_12_3_tree_succ_children (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
     {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
     (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
     (hret : ReturnTransport D SD Q μ PX f ch0)
@@ -1293,8 +1293,8 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_succ_ref (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+theorem infra_12_3_tree_succ_ref (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
     {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
     (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
     (hret : ReturnTransport D SD Q μ PX f ch0)
@@ -1337,8 +1337,8 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_union {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    {SD : StableDiagram K} {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+theorem infra_12_3_tree_union {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    {SD : StabilizedTypeDiagram K} {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
     {α β : Type u} {X : GeometricSystem K m L} {PX : X.IsPointed D}
     {f : α → (X.vertex Finset.univ).carrier}
     (S : Set (Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f))
@@ -1626,7 +1626,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_up_leaf (K : AbstractElementaryClass.{u}) (D : MinimalData K) {m : ℕ}
+theorem infra_12_3_up_leaf (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) {m : ℕ}
     {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}} {ϵ : Ordinal.{u}} {α β : Type u}
     {X : GeometricSystem K m L} {f : α → (X.vertex Finset.univ).carrier}
     (hlift : ExactBoundaryLiftingAt D m L μ) (Tr : BranchTree K D L Q μ ϵ β X f)
@@ -1658,11 +1658,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_fail_lists (K : AbstractElementaryClass.{u}) (SD : StableDiagram K) {m : ℕ}
+theorem infra_12_3_fail_lists (K : AbstractElementaryClass.{u}) (SD : StabilizedTypeDiagram K) {m : ℕ}
     {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L)
     (X Y : GeometricSystem K (m + 1) (extendFamily m L Q)) (h : PrescribedBoundaryIso K X Y)
     {μ : Cardinal.{u}} (hXc : Model.card (X.vertex Finset.univ) = μ)
-    (hYc : Model.card (Y.vertex Finset.univ) = μ) (hls : SD.t (ls K) ≤ μ)
+    (hYc : Model.card (Y.vertex Finset.univ) = μ) (hls : SD.t (lsNumber K) ≤ μ)
     {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
       (X.vertex s.1).carrier) (hfail : ¬ h.JointDiagramAt SD occ) :
     ∃ (αf β : Type u) (f : αf → ((X.lowerLayer hL).vertex Finset.univ).carrier)
@@ -1776,9 +1776,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_up_separate (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L)
+theorem infra_12_3_up_separate (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L)
     (W : WorkingScheme K (glShape m)) (hpack : IsWorkingPackage W) (Gb : GLSchemeBase W D m L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
       ∀ (hμ : μ ∈ W.eligible) (sc : TreeScale μ) {α β : Type u}, #α ≤ sc.σ → #β ≤ sc.σ →
@@ -1986,8 +1986,8 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_limit_branch (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+theorem infra_12_3_tree_limit_branch (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
     {α β : Type u} {X : GeometricSystem K m L} {PX : X.IsPointed D}
     {f : α → (X.vertex Finset.univ).carrier} (hlim : ChainUnionAt D m L μ)
     {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) (hℓ : Order.IsSuccLimit ℓ)
@@ -2030,8 +2030,8 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_limit_ref (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+theorem infra_12_3_tree_limit_ref (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
+    (SD : StabilizedTypeDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
     {α β : Type u} {X : GeometricSystem K m L} {PX : X.IsPointed D}
     {f : α → (X.vertex Finset.univ).carrier} (hlim : ChainUnionAt D m L μ)
     {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) (hℓ : Order.IsSuccLimit ℓ)

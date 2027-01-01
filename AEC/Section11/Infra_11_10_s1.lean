@@ -41,10 +41,10 @@ open FirstOrder Cardinal
 complementary pieces `extra'` over `V`, a fresh tuple `m'` in them, and the diagram of `m'`
 with the image of `f` equal to that of `b^c` with `f`. -/
 theorem infra_11_10_tb_transport {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
-    {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} [CategoricalUnbounded K]
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} [CategoricalInUnboundedlyMany K]
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (w : TbWitness Gb hμ X labs hlabs) {β : Type u} (f : β → Occurrence K S (W.asSystem hμ X))
     (hβ : #β < μ) {V : W.Object μ hμ} (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ V))
     (hsf : W.permitted (X := X) (Y := V) sf) (c : Bool) :
@@ -259,8 +259,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- At sufficiently large levels where `G_L` is categorical, every system has a rich extension. -/
-theorem infra_11_10_tbc_rich (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_10_tbc_rich (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ → GLCategoricalAt D n L μ →
       RichExtensionsAt D n L μ := by
@@ -327,8 +327,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_10_zero_card (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+theorem infra_11_10_zero_card (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ {n : ℕ} {L : Set (Finset (Fin n))} (μ : Cardinal.{u}), lam < μ →
         ∀ (Y : GeometricSystem K n L) (PY : Y.IsPointed D), Y.UniformAt μ → n = 0 →
@@ -399,7 +399,7 @@ section
   (aec.tex 4031), so the image of an independent list from `X_∅` lies in the closure of that
   image; skew transfer then keeps it independent together with the fresh entries. Products are
   permutation invariant (aec.tex 4012), so the order of the list does not matter. The standing
-  hypothesis `ls K ≤ λ₀` of Claim 11.10 (`claim_11_10`, `infra_11_10_zero_ktype`) is passed in;
+  hypothesis `lsNumber K ≤ λ₀` of Claim 11.10 (`claim_11_10`, `infra_11_10_zero_ktype`) is passed in;
   it is the hypothesis of Theorem 10.5's pregeometry. INTERPRETATION, not a repair.
 -/
 
@@ -430,7 +430,7 @@ private theorem zkfPull_map {α β : Type u} (g : α → β) (l : List β)
 /-- Finite independence is a property of the finite set (aec.tex 4012 "Products are permutation
 invariant, so independence is a property of the finite set"): any duplicate-free list with the
 same entries as an independent list is independent. -/
-theorem zkf_finiteIndependent_of_mem {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem zkf_finiteIndependent_of_mem {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) {M : Model K.τ} {incl : Language.Embedding K.τ D.M0.carrier M.carrier}
     {zs xs : List M.carrier} (hzs : FiniteIndependent D M incl zs) (hxs : xs.Nodup)
     (hmem : ∀ z, z ∈ zs ↔ z ∈ xs) : FiniteIndependent D M incl xs := by
@@ -462,7 +462,7 @@ theorem zkf_finiteIndependent_of_mem {K : AbstractElementaryClass.{u}} (D : Mini
     exact g.injective hca ▸ hc
 
 /-- A pointed vertex contains a copy of `M₀`, so it has at least `λ₀` elements. -/
-theorem zkf_card_le {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem zkf_card_le {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {Z : GeometricSystem K n L} (PZ : Z.IsPointed D)
     (t : Finset (Fin n)) : D.lam0 ≤ Model.card (Z.vertex t) := by
   rw [← D.card_eq]
@@ -471,8 +471,8 @@ theorem zkf_card_le {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : �
 /-- On zero axes, finite subsets of the root piece are independent in the root (Definition 11.1:
 the pieces form a basis partition of the top; aec.tex 4012, independence is reflected along the
 inclusion of the root into the top). -/
-theorem zkf_piece_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem zkf_piece_indep (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {L : Set (Finset (Fin 0))} {Z : GeometricSystem K 0 L} (PZ : Z.IsPointed D)
     (hL : (∅ : Finset (Fin 0)) ∈ L) (G : Set (Z.vertex ∅).carrier) (hG : G ⊆ Z.piece ∅ hL)
     (hGf : G.Finite) : pointIndep D (Z.vertex ∅) (PZ.copy ∅) G := by
@@ -484,8 +484,8 @@ theorem zkf_piece_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
   rintro _ ⟨z, hz, rfl⟩
   exact ⟨∅, hL, z, hG hz, rfl⟩
 
-theorem infra_11_10_zk_fresh_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {L : Set (Finset (Fin 0))}
+theorem infra_11_10_zk_fresh_indep (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {L : Set (Finset (Fin 0))}
     (X Y : GeometricSystem K 0 L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (f : GeometricArrow K X Y) (hf : f.IsPointed PX PY)
     (k : ℕ) (labs : Fin k → Finset (Fin 0)) (hlabs : ∀ i, labs i ∈ L)
@@ -621,8 +621,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_10_zk_glue (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (μ : Cardinal.{u}) (hμ : LamClosedLevel K μ) (hls : ls K ≤ μ)
+theorem infra_11_10_zk_glue (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (μ : Cardinal.{u}) (hμ : LamClosedLevel K μ) (hls : lsNumber K ≤ μ)
     (N₀ Y0 Y1 N0' N1' : Model K.τ)
     (h0 : Language.Embedding K.τ Y0.carrier N0'.carrier)
     (k0 : Language.Embedding K.τ N₀.carrier N0'.carrier)
@@ -701,11 +701,11 @@ open FirstOrder Cardinal
 
 /-- Successor step (aec.tex 4494): every stage has an arrow to a stage that has passed `η`. -/
 theorem infra_11_10_tb_succ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β → Occurrence K S (W.asSystem hμ X)}
-    {J : Type u} {b : J → Bool} [CategoricalUnbounded K]
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hβ : #β < μ) (a : TbStage w f b) (η : J) :
+    {J : Type u} {b : J → Bool} [CategoricalInUnboundedlyMany K]
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hβ : #β < μ) (a : TbStage w f b) (η : J) :
     ∃ (a' : TbStage w f b) (kg : GeometricArrow K (Gb.G a.V) (Gb.G a'.V)),
       TbLe a a' kg ∧ η ∈ a'.done := by
   -- aec.tex 4494: the children of the node are the transported witness extensions; the
@@ -897,7 +897,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-  {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+  {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
   {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
   {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs}
   {β : Type u} {f : β → Occurrence K S (W.asSystem hμ X)} {J : Type u} {b : J → Bool}
@@ -935,11 +935,11 @@ noncomputable def TbTagged.toArr (s t : TbStage w f b) :
 /-- The branch `b` (aec.tex 4494): a stage that has passed every level, for a well-ordered set
 of fewer than `μ` levels. -/
 theorem infra_11_10_tb_branch {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β → Occurrence K S (W.asSystem hμ X)}
-    {J : Type u} {b : J → Bool} [CategoricalUnbounded K]
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hβ : #β < μ)
+    {J : Type u} {b : J → Bool} [CategoricalInUnboundedlyMany K]
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hβ : #β < μ)
     [LinearOrder J] [WellFoundedLT J] (hJ : #J < μ) :
     ∃ a : TbStage w f b, a.done = Set.univ := by
   -- aec.tex 4494: "Build a tree of extensions of X at level µ. ... At limit nodes take unions
@@ -1160,14 +1160,14 @@ open FirstOrder Cardinal
 /-- Zero axes. The levels are the sufficiently closed levels of Proposition 10.7 (aec.tex 4074),
 which contain strong limits cofinally; `D` is the minimal data of Proposition 10.2 (λ₀
 sufficiently closed, `LS(K) ≤ λ₀`), as the base change of 10.7 requires. -/
-theorem infra_11_10_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_11_10_zero (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
       ∀ μ ∈ T, GLCategoricalAt D n L μ →
         n = 0 → FreshUniqueness K D (n := n) (L := L) μ := by
-  have infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+  have infra_11_10_zero_ktype (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
       {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
         (∀ μ ∈ T, D.lam0 < μ) ∧
@@ -1293,9 +1293,9 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Tree of extensions and its rich leaves (aec.tex 4494-4496). -/
-theorem infra_11_10_tb_build (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tb_build (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))}
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
     (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
@@ -1410,9 +1410,9 @@ open FirstOrder Cardinal
 /-- The tree of extensions and its leaves read in the common system `U` (aec.tex 4494-4502). For
 each branch `b` (a choice of child at every level) and level `η`, the reserved tuple `c η` with the
 image `fB b` of `f` has the diagram of `(b^{b η}, f)`. -/
-theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tree_leaves (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
@@ -1513,9 +1513,9 @@ open FirstOrder Cardinal
 /-- The tree of extensions (aec.tex 4494–4502): from two fresh tuples whose diagrams with a
 bounded `f` differ, a common object `U` of `G_L`, at most `χ` reserved coordinates, and `2^ε`
 images of `f` in `U` with pairwise different diagrams over them. -/
-theorem infra_11_10_tree (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tree (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
@@ -1617,8 +1617,8 @@ uniform levels µ"), with the first assertion of Theorem 11.9 for the present sh
 (4553 "a fixed shape L whose first assertion has now been established"; 4500 "The first assertion
 for the present shape extends these maps"). Zero axes are the base change of Proposition 10.7 at
 its levels. -/
-theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_11_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     (∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
       ∀ μ ∈ T, GLCategoricalAt D n L μ → n = 0 → FreshUniqueness K D (n := n) (L := L) μ) ∧

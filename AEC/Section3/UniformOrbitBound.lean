@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section2.SmallModel
 public import AEC.Section2.DirectedLimit
 public import AEC.Section3.OrbitRecord
@@ -392,7 +392,7 @@ theorem mk_canonicalRecord_le_orbitRecordBound {lab : Type u} {arity : lab → �
 
 /-- An order isomorphism induces an isomorphism of models in an order presentation. -/
 noncomputable def orderPresentationMapEquiv {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
+    (E : EMBlueprint K)
     {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (e : I ≃o J) : (E.obj I).carrier ≃[K.τ] (E.obj J).carrier where
   toFun := E.map e.toOrderEmbedding
@@ -417,20 +417,20 @@ noncomputable def orderPresentationMapEquiv {K : AbstractElementaryClass.{u}}
   map_rel' {_} R xs := (E.map e.toOrderEmbedding).map_rel' R xs
 
 theorem orderPresentationMapEquiv_strong {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
+    (E : EMBlueprint K)
     {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (e : I ≃o J) : K.Strong (orderPresentationMapEquiv E e).toEmbedding :=
   E.map_strong e.toOrderEmbedding
 
-theorem orderPresentation_obj_mem {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem orderPresentation_obj_mem {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     (I : Type u) [LinearOrder I] [Nonempty I] : K.Mem (E.obj I) := by
   inhabit I
   exact K.strong_mem_cod (E.sub_incl {default} (Finset.singleton_nonempty _))
     (E.sub_strong {default} (Finset.singleton_nonempty _))
 
-theorem orderPresentation_obj_card {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem orderPresentation_obj_card {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] {κ : Cardinal.{u}}
-    (hI : #I = κ) (hle : ls K ≤ κ) (hκ : aleph0 ≤ κ) :
+    (hI : #I = κ) (hle : lsNumber K ≤ κ) (hκ : aleph0 ≤ κ) :
     Model.card (E.obj I) = κ := by
   apply le_antisymm
   · have hupper := E.card_upper (I := I)
@@ -519,7 +519,7 @@ theorem occupied_orderIso {α : Type u} {β : Type v} [LinearOrder α] [LinearOr
 conjugacy of tuples. -/
 theorem sameAutOrbit_iff_equiv (K : AbstractElementaryClass.{u}) {M : Model K.τ}
     (hM : K.Mem M) {ι : Type u} (xs ys : ι → M.carrier) :
-    SameAutOrbit K M xs ys ↔
+    SameAutomorphismOrbit K M xs ys ↔
       ∃ e : M.carrier ≃[K.τ] M.carrier, ∀ i, e (xs i) = ys i := by
   constructor
   · rintro ⟨e, _, he⟩; exact ⟨e, he⟩
@@ -551,7 +551,7 @@ noncomputable def conjAut {L : FirstOrder.Language} {M N : Type u}
 theorem sameAutOrbit_congr (K : AbstractElementaryClass.{u}) {M N : Model K.τ}
     (hM : K.Mem M) (φ : M.carrier ≃[K.τ] N.carrier) {ι : Type u}
     (xs ys : ι → M.carrier) :
-    SameAutOrbit K M xs ys ↔ SameAutOrbit K N (φ ∘ xs) (φ ∘ ys) := by
+    SameAutomorphismOrbit K M xs ys ↔ SameAutomorphismOrbit K N (φ ∘ xs) (φ ∘ ys) := by
   have hN : K.Mem N := K.iso_closed ⟨φ⟩ hM
   rw [sameAutOrbit_iff_equiv K hM, sameAutOrbit_iff_equiv K hN]
   constructor
@@ -565,24 +565,24 @@ theorem sameAutOrbit_congr (K : AbstractElementaryClass.{u}) {M N : Model K.τ}
     exact φ.symm_apply_eq.mpr (he i)
 
 /-- A choice of realizing support term for each element of an EM model. -/
-noncomputable def supportTermOf {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def supportTermOf {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] (x : (E.obj I).carrier) :
-    SupportTerm E.lab E.arity I :=
+    EMTerm E.lab E.arity I :=
   Classical.choose (E.realize_surjective (I := I) x)
 
-theorem realize_supportTermOf {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem realize_supportTermOf {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] (x : (E.obj I).carrier) :
     E.realize (supportTermOf E x) = x :=
   Classical.choose_spec (E.realize_surjective (I := I) x)
 
 /-- Positions appearing in the realizing terms of a tuple. -/
-noncomputable def tuplePositions {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def tuplePositions {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] {ι : Type u}
     (xs : ι → (E.obj I).carrier) : Set I :=
   ⋃ i, Set.range (supportTermOf E (xs i)).pos
 
 /-- Flatten the finitely many argument positions of a tuple of realizing terms. -/
-noncomputable def orbitRecordOfTuple {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def orbitRecordOfTuple {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] {ι : Type u}
     (xs : ι → (E.obj I).carrier) : OrbitRecord E.lab E.arity where
   index := ι
@@ -599,7 +599,7 @@ noncomputable def orbitRecordOfTuple {K : AbstractElementaryClass.{u}} (E : Orde
     exact ⟨i, a, Subtype.ext ha⟩
   occupied := fun L U => Occupied (Subtype.val '' L) (Subtype.val '' U)
 
-theorem orbitRecordOfTuple_slot_card {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem orbitRecordOfTuple_slot_card {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] {ι : Type u} {θ : Cardinal.{u}}
     (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ) (xs : ι → (E.obj I).carrier) :
     #(orbitRecordOfTuple E xs).slot ≤ θ := by
@@ -618,7 +618,7 @@ theorem orbitRecordOfTuple_slot_card {K : AbstractElementaryClass.{u}} (E : Orde
       le_of_eq (Cardinal.mul_eq_left hθ hθ aleph0_ne_zero)
   exact hunion.trans hmul
 
-theorem realizes_orbitRecordOfTuple {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem realizes_orbitRecordOfTuple {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] {ι : Type u}
     (xs : ι → (E.obj I).carrier) :
     RealizesOrbitRecord (I := I) E (orbitRecordOfTuple E xs)
@@ -630,7 +630,7 @@ theorem realizes_orbitRecordOfTuple {K : AbstractElementaryClass.{u}} (E : Order
 
 /-- Canonical record assigned to a tuple via its realizing presentation, using the
 fixed `embedBelow` so index equivalences are unique for fixed `ι` and `θ`. -/
-noncomputable def canonicalOfTuple {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def canonicalOfTuple {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] {ι : Type u} {θ : Cardinal.{u}}
     (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ) (xs : ι → (E.obj I).carrier) :
     CanonicalRecord E.lab E.arity θ :=
@@ -639,7 +639,7 @@ noncomputable def canonicalOfTuple {K : AbstractElementaryClass.{u}} (E : OrderP
 
 /-- Index equivalence for `canonicalOfTuple`; depends only on `ι` and `θ`, not the tuple. -/
 noncomputable def canonicalOfTupleIndexEquiv {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) :
     ι ≃ ↥(canonicalOfTuple E hθ hι xs).idx :=
@@ -648,7 +648,7 @@ noncomputable def canonicalOfTupleIndexEquiv {K : AbstractElementaryClass.{u}}
 
 /-- Slot equivalence for `canonicalOfTuple`. -/
 noncomputable def canonicalOfTupleSlotEquiv {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) :
     (orbitRecordOfTuple E xs).slot ≃ ↥(canonicalOfTuple E hθ hι xs).slt :=
@@ -657,7 +657,7 @@ noncomputable def canonicalOfTupleSlotEquiv {K : AbstractElementaryClass.{u}}
 
 /-- Placement of the canonical slot into `I` for a realizing tuple. -/
 noncomputable def canonicalPlaceOfTuple {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) :
     (canonicalOfTuple E hθ hι xs).slt → I :=
@@ -665,14 +665,14 @@ noncomputable def canonicalPlaceOfTuple {K : AbstractElementaryClass.{u}}
 
 /-- Reindexed tuple realizing the canonical record. -/
 noncomputable def canonicalTupleReindex {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) :
     (canonicalOfTuple E hθ hι xs).idx → (E.obj I).carrier :=
   fun j => xs ((canonicalOfTupleIndexEquiv E hθ hι xs).symm j)
 
 theorem realizes_canonicalOfTuple {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) :
     RealizesOrbitRecord (I := I) E
@@ -703,7 +703,7 @@ theorem realizes_canonicalOfTuple {K : AbstractElementaryClass.{u}}
       exact hpos a
     · dsimp [canonicalTupleReindex]
       convert hxs
-      refine SupportTerm.ext_of_label_eq ?_ fun _ => rfl
+      refine EMTerm.ext_of_label_eq ?_ fun _ => rfl
       dsimp [CanonicalRecord.toOrbitRecord, canonicalOfTuple, OrbitRecord.toCanonical,
         OrbitRecord.toCanonicalIndexEquiv]
       rfl
@@ -727,7 +727,7 @@ theorem realizes_canonicalOfTuple {K : AbstractElementaryClass.{u}}
 /-- The setoid of automorphism orbits of `ι`-tuples. -/
 def autOrbitSetoid (K : AbstractElementaryClass.{u}) (M : Model K.τ) (hM : K.Mem M)
     (ι : Type u) : Setoid (ι → M.carrier) where
-  r := SameAutOrbit K M
+  r := SameAutomorphismOrbit K M
   iseqv := by
     refine ⟨?_, ?_, ?_⟩
     · intro xs
@@ -756,7 +756,7 @@ def autOrbitSetoid (K : AbstractElementaryClass.{u}) (M : Model K.τ) (hM : K.Me
         change f (e (xs i)) = zs i; rw [he i, hf i]⟩
 
 /-- Equal realized records determine a single model automorphism orbit, via Theorem 3.5. -/
-theorem same_record_sameAutOrbit {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem same_record_sameAutOrbit {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     (δ : _root_.Ordinal.{u}) (θ : Cardinal.{u})
     (hδ : Order.IsSuccLimit δ) (hθ : aleph0 ≤ θ)
     (hcf : θ < Ordinal.cof δ)
@@ -765,7 +765,7 @@ theorem same_record_sameAutOrbit {K : AbstractElementaryClass.{u}} (E : OrderPre
     (place₁ place₂ : rec.slot → I) (xs ys : rec.index → (E.obj I).carrier)
     (h₁ : RealizesOrbitRecord (I := I) E rec place₁ xs)
     (h₂ : RealizesOrbitRecord (I := I) E rec place₂ ys) :
-    SameAutOrbit K (E.obj I) xs ys := by
+    SameAutomorphismOrbit K (E.obj I) xs ys := by
   classical
   -- Work with order diagrams on `I` (universe `u`), then transport to `H(δ)`.
   have hdiagI : SameOrderDiagram place₁ place₂ := by
@@ -862,7 +862,7 @@ theorem same_record_sameAutOrbit {K : AbstractElementaryClass.{u}} (E : OrderPre
   rw [hxs']
   convert hys.symm using 1
   congr 1
-  exact SupportTerm.ext_of_label_eq rfl fun a => by
+  exact EMTerm.ext_of_label_eq rfl fun a => by
     change (ψ ∘ pos₁) a = pos₂ (Fin.cast (congrArg E.arity rfl) a)
     simpa using hposψ a
 
@@ -872,7 +872,7 @@ private theorem setElem_congr {α : Type u} {s t : Set α} (h : s = t) :
 
 /-- Placement of `xs` into a canon `r` equal to `canonicalOfTuple xs`. -/
 noncomputable def canonicalPlaceEq {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) (r : CanonicalRecord E.lab E.arity θ)
     (hr : canonicalOfTuple E hθ hι xs = r) : ↥r.slt → I :=
@@ -881,7 +881,7 @@ noncomputable def canonicalPlaceEq {K : AbstractElementaryClass.{u}}
 
 /-- Reindexed `xs` at a canon `r` equal to `canonicalOfTuple xs`. -/
 noncomputable def canonicalTupleEq {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) (r : CanonicalRecord E.lab E.arity θ)
     (hr : canonicalOfTuple E hθ hι xs = r) : ↥r.idx → (E.obj I).carrier :=
@@ -889,7 +889,7 @@ noncomputable def canonicalTupleEq {K : AbstractElementaryClass.{u}}
     (cast (setElem_congr (congrArg CanonicalRecord.idx hr.symm)) j)
 
 theorem realizes_canonical_eq {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) (r : CanonicalRecord E.lab E.arity θ)
     (hr : canonicalOfTuple E hθ hι xs = r) :
@@ -906,7 +906,7 @@ theorem realizes_canonical_eq {K : AbstractElementaryClass.{u}}
   exact realizes_canonicalOfTuple E hθ hι xs
 
 theorem canonicalTupleEq_apply {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs : ι → (E.obj I).carrier) (r : CanonicalRecord E.lab E.arity θ)
     (hr : canonicalOfTuple E hθ hι xs = r) (i : ι) :
@@ -917,7 +917,7 @@ theorem canonicalTupleEq_apply {K : AbstractElementaryClass.{u}}
   simp [canonicalTupleEq, canonicalTupleReindex, Equiv.symm_apply_apply]
 
 theorem indexCast_eq {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I : Type u} [LinearOrder I] [Nonempty I]
+    (E : EMBlueprint K) {I : Type u} [LinearOrder I] [Nonempty I]
     {ι : Type u} {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (hι : #ι ≤ θ)
     (xs ys : ι → (E.obj I).carrier)
     (hcan : canonicalOfTuple E hθ hι xs = canonicalOfTuple E hθ hι ys) (i : ι) :
@@ -929,12 +929,12 @@ theorem indexCast_eq {K : AbstractElementaryClass.{u}}
 
 /-- Equal canonical records for two `ι`-tuples yield the same automorphism orbit. -/
 theorem same_canonical_sameAutOrbit {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (δ : _root_.Ordinal.{u}) (θ : Cardinal.{u})
+    (E : EMBlueprint K) (δ : _root_.Ordinal.{u}) (θ : Cardinal.{u})
     (hδ : Order.IsSuccLimit δ) (hθ : aleph0 ≤ θ) (hcf : θ < Ordinal.cof δ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
     {ι : Type u} (hι : #ι ≤ θ) (xs ys : ι → (E.obj I).carrier)
     (hcan : canonicalOfTuple E hθ hι xs = canonicalOfTuple E hθ hι ys) :
-    SameAutOrbit K (E.obj I) xs ys := by
+    SameAutomorphismOrbit K (E.obj I) xs ys := by
   classical
   let r := canonicalOfTuple E hθ hι ys
   have hslt : #(CanonicalRecord.toOrbitRecord r).slot ≤ θ := canonical_record_card_slot r

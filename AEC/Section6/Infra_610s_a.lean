@@ -146,7 +146,7 @@ theorem infra_610s_ta_answer {K : AbstractElementaryClass.{u}} {S : SystemShape.
     {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    {p : TupleOver K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
+    {p : GaloisTypeRep K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B)) (Z0 : ι → Occurrence K S (W.asSystem hν A))
     (h : General.infra_78_isMoveMixed f seq Z Z0) (i k : seq.κIndex)
     (hi : W.DiagramEq (X := p.host) (Y := A) (typeJoint (p := p) Z0) (seqJoint (seq.family i) Z0))
@@ -185,7 +185,7 @@ open FirstOrder Cardinal
 some row of a long approximation sequence answers both as `p`. -/
 theorem infra_610s_ta_good {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {ν : Cardinal.{u}} {hν : ν ∈ W.eligible} {A : W.Object ν hν}
-    {p : TupleOver K S W hν A} (seq : ApproximationSequence p)
+    {p : GaloisTypeRep K S W hν A} (seq : ApproximationSequence p)
     (hlong : seq.τ + ℵ₀ < #seq.κIndex) {ι ι' : Type u}
     (Z0 : ι → Occurrence K S (W.asSystem hν A)) (Z0' : ι' → Occurrence K S (W.asSystem hν A))
     (hι : #ι ≤ seq.τ) (hι' : #ι' ≤ seq.τ) :

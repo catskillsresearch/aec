@@ -24,7 +24,7 @@ variable {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
   {A : P.scheme.Object μ hμ}
 
 /-- Galois identifications pull back along a host relation (one amalgam, no transitivity). -/
-theorem infra_712_sameGalois_pull {t' t s : TupleOver K oneVertexShape P.scheme hμ A}
+theorem infra_712_sameGalois_pull {t' t s : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {r : SystemArrow K oneVertexShape (P.scheme.asSystem t'.hν t'.host)
       (P.scheme.asSystem t.hν t.host)} (hr : P.scheme.permitted (X := t'.host) (Y := t.host) r)
     {e : t'.idx ≃ t.idx} (hR : infra_78_HostRel t' t r e) {ι : Type u}
@@ -45,8 +45,8 @@ theorem infra_712_sameGalois_pull {t' t s : TupleOver K oneVertexShape P.scheme 
     rw [hk]
 
 /-- A level-`μ` copy with its host relation. -/
-theorem infra_712_level_copy (t : TupleOver K oneVertexShape P.scheme hμ A) (hidx : #t.idx ≤ μ) :
-    ∃ (t' : TupleOver K oneVertexShape P.scheme hμ A) (e : t'.idx ≃ t.idx)
+theorem infra_712_level_copy (t : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hidx : #t.idx ≤ μ) :
+    ∃ (t' : GaloisTypeRep K oneVertexShape P.scheme hμ A) (e : t'.idx ≃ t.idx)
       (r : SystemArrow K oneVertexShape (P.scheme.asSystem t'.hν t'.host)
         (P.scheme.asSystem t.hν t.host)),
       t'.ν = μ ∧ P.scheme.permitted (X := t'.host) (Y := t.host) r ∧ infra_78_HostRel t' t r e := by
@@ -57,7 +57,7 @@ theorem infra_712_level_copy (t : TupleOver K oneVertexShape P.scheme hμ A) (hi
   · exact Sigma.ext (Subsingleton.elim _ _) (heq_of_eq (hval _ k).symm)
 
 /-- Tied products pull back along a host relation of the joint. -/
-theorem infra_712_productTied_pull_joint {p q j j' : TupleOver K oneVertexShape P.scheme hμ A}
+theorem infra_712_productTied_pull_joint {p q j j' : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e : p.idx ⊕ q.idx ≃ j.idx}
     {r : SystemArrow K oneVertexShape (P.scheme.asSystem j'.hν j'.host)
       (P.scheme.asSystem j.hν j.host)} (hr : P.scheme.permitted (X := j'.host) (Y := j.host) r)
@@ -68,7 +68,7 @@ theorem infra_712_productTied_pull_joint {p q j j' : TupleOver K oneVertexShape 
   exact infra_712_sameGalois_pull hr hR hJ
 
 /-- Tied products pull back along a host relation of the first factor. -/
-theorem infra_712_productTied_pull_left {p p' q j : TupleOver K oneVertexShape P.scheme hμ A}
+theorem infra_712_productTied_pull_left {p p' q j : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e : p.idx ⊕ q.idx ≃ j.idx}
     {r : SystemArrow K oneVertexShape (P.scheme.asSystem p'.hν p'.host)
       (P.scheme.asSystem p.hν p.host)} (hr : P.scheme.permitted (X := p'.host) (Y := p.host) r)
@@ -88,11 +88,11 @@ Every partial product (and the joint) is replaced by its level-`μ` copy
 (`infra_612_exists_level_copy_arrow`); Galois identifications pull back along the copy's host
 arrow inside the same amalgam, so no cross-level transitivity is used. -/
 theorem infra_712_finiteProduct_toLevel :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A),
+    ∀ (n : ℕ) (b : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ A),
       (∀ i, Finite (b i).idx) →
-      ∀ (j : TupleOver K oneVertexShape P.scheme hμ A) (E : (Σ i, (b i).idx) ≃ j.idx),
+      ∀ (j : GaloisTypeRep K oneVertexShape P.scheme hμ A) (E : (Σ i, (b i).idx) ≃ j.idx),
       IsFiniteProductTied n b j E →
-      ∀ (j' : TupleOver K oneVertexShape P.scheme hμ A) (eJ : j'.idx ≃ j.idx)
+      ∀ (j' : GaloisTypeRep K oneVertexShape P.scheme hμ A) (eJ : j'.idx ≃ j.idx)
         (r : SystemArrow K oneVertexShape (P.scheme.asSystem j'.hν j'.host)
           (P.scheme.asSystem j.hν j.host)),
         P.scheme.permitted (X := j'.host) (Y := j.host) r → infra_78_HostRel j' j r eJ →
@@ -131,7 +131,7 @@ the level of `A` (proved).** Transitivity only through middles at the level
 `infra_78_tiedFreeMixed_left_congr`. -/
 theorem infra_712_productTied_transfer (P : SingleModelData K) {μ : Cardinal.{u}}
     (hμ : μ ∈ P.eligible) (h0 : μ ∈ recursionClosedLevels P ℵ₀) (h1 : Order.succ ℵ₀ ≤ μ)
-    {A : P.scheme.Object μ hμ} {p q J p' q' J' : TupleOver K oneVertexShape P.scheme hμ A}
+    {A : P.scheme.Object μ hμ} {p q J p' q' J' : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e : p.idx ⊕ q.idx ≃ J.idx} (e' : p'.idx ⊕ q'.idx ≃ J'.idx)
     (ep : p'.idx ≃ p.idx) (eq : q'.idx ≃ q.idx) (g : J'.idx ≃ J.idx)
     (hg : ∀ s, g (e' s) = e (Sum.map ep eq s))
@@ -175,7 +175,7 @@ theorem infra_712_productTied_transfer (P : SingleModelData K) {μ : Cardinal.{u
 /-- The joint `bᵢ ⌢ (b_{ix 0}, …)` of a list entry and a selection, in the list's ambient. -/
 def TupleList.consJoint {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ} (L : TupleList P.scheme hμ A) (i : L.δ) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K oneVertexShape P.scheme hμ A where
+    (ix : Fin n → L.δ) : GaloisTypeRep K oneVertexShape P.scheme hμ A where
   ν := μ
   hν := hμ
   host := L.host
@@ -221,7 +221,7 @@ theorem infra_712_products_of_L (P : SingleModelData K) (hL : infra_712_products
     exact C.mark_spec _ a
   refine infra_712_productTied_transfer P hμ h0 h1 (p := L.one i)
     (q := L.subConcat n (fun s => (ix s).1)) (J := L.consJoint i n (fun s => (ix s).1))
-    (p' := TupleOver.restrict ((C.truncate i hfree).into ⊤) _ (C.markTuple i))
+    (p' := GaloisTypeRep.restrict ((C.truncate i hfree).into ⊤) _ (C.markTuple i))
     (q' := (C.truncate i hfree).selectionOver (C.markTuple i) n ix)
     (J' := (C.truncate i hfree).jointWith (C.markTuple i) n ix)
     (e := Equiv.refl _) (Equiv.refl _) (Equiv.refl _) (Equiv.refl _)
@@ -243,7 +243,7 @@ theorem infra_712_products_of_L (P : SingleModelData K) (hL : infra_712_products
 
 /-- Two Galois identifications through a level-`μ` middle compose (finite first tuple). -/
 theorem infra_712_gtrans (h0 : μ ∈ recursionClosedLevels P ℵ₀) (h1 : Order.succ ℵ₀ ≤ μ)
-    {t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A} {ι ι' : Type u}
+    {t1 t2 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι ι' : Type u}
     (a : t1.idx ≃ ι) (b : t2.idx ≃ ι) (c : t2.idx ≃ ι') (d : t3.idx ≃ ι')
     (h2 : t2.ν = μ) (hend : t1.ν = μ ∨ t3.ν = μ) (hf : Finite t1.idx)
     (h12 : SameGaloisType t1 t2 a b) (h23 : SameGaloisType t2 t3 c d) :
@@ -257,7 +257,7 @@ theorem infra_712_gtrans (h0 : μ ∈ recursionClosedLevels P ℵ₀) (h1 : Orde
     h23'.swap_refl
   rwa [Equiv.symm_symm] at this
 
-theorem infra_712_sg_congr_left {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+theorem infra_712_sg_congr_left {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
     {f f' : t1.idx ≃ ι} {g : t2.idx ≃ ι} (h : SameGaloisType t1 t2 f g)
     (hf : ∀ x, f x = f' x) : SameGaloisType t1 t2 f' g := Equiv.ext hf ▸ h
 

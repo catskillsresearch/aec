@@ -74,7 +74,7 @@ structure PresentationData (W : WorkingScheme K S) (fs : W.template.FiniteSuppor
       ∀ v x, arr.onVertex v (e I hI v x) = e J hJ v ((W.template.onOrder f).onVertex v x)
   natural : ∀ (J J' : Type u) [LinearOrder J] [LinearOrder J'] [Nonempty J] [Nonempty J']
     [Fact (Adm J)] [Fact (Adm J')] (hJ : #J = μ) (hJ' : #J' = μ) {α : Type u} (_hα : #α < μ) (v : α → S.Vertex)
-    (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) J) (U : Set J)
+    (t : ∀ i, EMTerm (fs.Lab (v i)) (fs.arity (v i)) J) (U : Set J)
     (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J'),
     W.DiagramEq (X := pres J hJ) (Y := pres J' hJ')
       (fun i => ⟨v i, e J hJ (v i) (fs.realize (v i) (t i))⟩)
@@ -121,7 +121,7 @@ structure NaturalPresentationT (W : WorkingScheme K S) (Tm : TermTemplate K S)
     (J J' : Type u) [LinearOrder J] [LinearOrder J'] [Nonempty J] [Nonempty J']
     [Fact (Adm J)] [Fact (Adm J')] (hJ : #J = μ) (hJ' : #J' = ν) {α : Type u} (_hαμ : #α < μ)
     (_hαν : #α < ν) (v : α → S.Vertex)
-    (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) J) (U : Set J)
+    (t : ∀ i, EMTerm (fs.Lab (v i)) (fs.arity (v i)) J) (U : Set J)
     (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J'),
     W.DiagramEq (X := pres hμ J hJ) (Y := pres hν J' hJ')
       (fun i => ⟨v i, e hμ J hJ (v i) (fs.realize (v i) (t i))⟩)
@@ -164,8 +164,8 @@ abbrev SigLab (fs : W.template.FiniteSupport) : Type u := Σ v : S.Vertex, fs.La
 abbrev sigArity (fs : W.template.FiniteSupport) : SigLab fs → ℕ := fun l => fs.arity l.1 l.2
 
 /-- A term over the vertex-tagged labels, read at its vertex. -/
-def sigTerm {I : Type u} [LinearOrder I] (t : SupportTerm (SigLab fs) (sigArity fs) I) :
-    SupportTerm (fs.Lab t.label.1) (fs.arity t.label.1) I :=
+def sigTerm {I : Type u} [LinearOrder I] (t : EMTerm (SigLab fs) (sigArity fs) I) :
+    EMTerm (fs.Lab t.label.1) (fs.arity t.label.1) I :=
   ⟨t.label.2, t.pos, t.increasing⟩
 
 /-- A bound on the label sets of `fs` (finitely many vertices). -/
@@ -177,7 +177,7 @@ variable (N : NaturalPresentation W fs Adm)
 
 /-- The occurrence of `N(M)` named by a vertex-tagged term over `M`. -/
 def occ {κ : Cardinal.{u}} (hκ : κ ∈ W.eligible) (M : Type u) [LinearOrder M] [Nonempty M]
-    [Fact (Adm M)] (hM : #M = κ) (t : SupportTerm (SigLab fs) (sigArity fs) M) :
+    [Fact (Adm M)] (hM : #M = κ) (t : EMTerm (SigLab fs) (sigArity fs) M) :
     Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) :=
   ⟨t.label.1, N.e hκ M hM t.label.1 (fs.realize t.label.1 (sigTerm t))⟩
 
@@ -185,14 +185,14 @@ def occ {κ : Cardinal.{u}} (hκ : κ ∈ W.eligible) (M : Type u) [LinearOrder 
 admissible presentations `N(M)`, `N(M')` of eligible sizes above the length of the lists, into which the
 orders embed, the two realized lists have the same diagram (aec.tex 4814, Definition 4.4). -/
 def NatDiag {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
-    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
-    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I') : Prop :=
+    (t : γ → EMTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → EMTerm (SigLab fs) (sigArity fs) I') : Prop :=
   ∀ {κ κ' : Cardinal.{u}} (hκ : κ ∈ W.eligible) (hκ' : κ' ∈ W.eligible) (M M' : Type u)
     [LinearOrder M] [LinearOrder M'] [Nonempty M] [Nonempty M'] [Fact (Adm M)] [Fact (Adm M')]
     (hM : #M = κ) (hM' : #M' = κ'), #γ < κ → #γ < κ' → ∀ (e : I ↪o M) (e' : I' ↪o M'),
       W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ' M' hM')
-        (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
-        (fun a => N.occ hκ' M' hM' (SupportTerm.along e' (s a)))
+        (fun a => N.occ hκ M hM (EMTerm.along e (t a)))
+        (fun a => N.occ hκ' M' hM' (EMTerm.along e' (s a)))
 
 include N in
 /-- **Admissible extensions exist** (`adm_padded`; Lemma 5.4 proof, aec.tex 2164: "Append a well-order of
@@ -225,13 +225,13 @@ theorem exists_ext (I : Type u) [LinearOrder I] (κ₀ : Cardinal.{u}) :
 /-- **Independence of the presentation used** (Definition 4.4, from `N.natural`): a list of terms over `I`
 has the same diagram in any two admissible presentations into which `I` embeds. -/
 theorem natDiag_transfer {I : Type u} [LinearOrder I] {γ : Type u}
-    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I) {κ κ₂ : Cardinal.{u}} (hκ : κ ∈ W.eligible)
+    (t : γ → EMTerm (SigLab fs) (sigArity fs) I) {κ κ₂ : Cardinal.{u}} (hκ : κ ∈ W.eligible)
     (hκ₂ : κ₂ ∈ W.eligible) (M M₂ : Type u) [LinearOrder M] [LinearOrder M₂] [Nonempty M]
     [Nonempty M₂] [Fact (Adm M)] [Fact (Adm M₂)] (hM : #M = κ) (hM₂ : #M₂ = κ₂)
     (hγ : #γ < κ) (hγ₂ : #γ < κ₂) (e : I ↪o M) (e₂ : I ↪o M₂) :
     W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ₂ M₂ hM₂)
-      (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
-      (fun a => N.occ hκ₂ M₂ hM₂ (SupportTerm.along e₂ (t a))) := by
+      (fun a => N.occ hκ M hM (EMTerm.along e (t a)))
+      (fun a => N.occ hκ₂ M₂ hM₂ (EMTerm.along e₂ (t a))) := by
   classical
   let ρ : ↥(Set.range e) ↪o M₂ :=
     (OrderEmbedding.orderIso (f := e)).symm.toOrderEmbedding.trans e₂
@@ -241,29 +241,29 @@ theorem natDiag_transfer {I : Type u} [LinearOrder I] {γ : Type u}
     congr 1
     rw [OrderIso.symm_apply_eq, OrderEmbedding.orderIso_apply]
   have h := N.natural hκ hκ₂ M M₂ hM hM₂ hγ hγ₂ (fun a => (t a).label.1)
-    (fun a => sigTerm (SupportTerm.along e (t a))) (Set.range e)
+    (fun a => sigTerm (EMTerm.along e (t a))) (Set.range e)
     (fun a k => Set.mem_range_self _) ρ
-  have heq : ∀ a, (⟨(sigTerm (SupportTerm.along e (t a))).label,
-      fun k => ρ ⟨(sigTerm (SupportTerm.along e (t a))).pos k, Set.mem_range_self _⟩,
-      ρ.strictMono.comp ((sigTerm (SupportTerm.along e (t a))).increasing.codRestrict
-        (fun k => Set.mem_range_self _))⟩ : SupportTerm (fs.Lab (t a).label.1)
-          (fs.arity (t a).label.1) M₂) = sigTerm (SupportTerm.along e₂ (t a)) :=
-    fun a => SupportTerm.ext_of_label_eq rfl fun k => hρ _
+  have heq : ∀ a, (⟨(sigTerm (EMTerm.along e (t a))).label,
+      fun k => ρ ⟨(sigTerm (EMTerm.along e (t a))).pos k, Set.mem_range_self _⟩,
+      ρ.strictMono.comp ((sigTerm (EMTerm.along e (t a))).increasing.codRestrict
+        (fun k => Set.mem_range_self _))⟩ : EMTerm (fs.Lab (t a).label.1)
+          (fs.arity (t a).label.1) M₂) = sigTerm (EMTerm.along e₂ (t a)) :=
+    fun a => EMTerm.ext_of_label_eq rfl fun k => hρ _
   simp only [heq] at h
   exact h
 
 theorem natDiag_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
-    [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) X)
-    (s : γ → SupportTerm (SigLab fs) (sigArity fs) X') (e : X ↪o I) (e' : X' ↪o I')
+    [LinearOrder I'] {γ : Type u} (t : γ → EMTerm (SigLab fs) (sigArity fs) X)
+    (s : γ → EMTerm (SigLab fs) (sigArity fs) X') (e : X ↪o I) (e' : X' ↪o I')
     (h : N.NatDiag t s) :
-    N.NatDiag (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a)) := by
+    N.NatDiag (fun a => EMTerm.along e (t a)) (fun a => EMTerm.along e' (s a)) := by
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
   exact h hκ hκ' M M' hM hM' h1 h2 (e.trans f) (e'.trans f')
 
 theorem natDiag_of_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
-    [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) X)
-    (s : γ → SupportTerm (SigLab fs) (sigArity fs) X') (e : X ↪o I) (e' : X' ↪o I')
-    (h : N.NatDiag (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a))) :
+    [LinearOrder I'] {γ : Type u} (t : γ → EMTerm (SigLab fs) (sigArity fs) X)
+    (s : γ → EMTerm (SigLab fs) (sigArity fs) X') (e : X ↪o I) (e' : X' ↪o I')
+    (h : N.NatDiag (fun a => EMTerm.along e (t a)) (fun a => EMTerm.along e' (s a))) :
     N.NatDiag t s := by
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
   obtain ⟨κ₂, hκ₂, M₂, _, _, _, hM₂, g, hlt⟩ := N.exists_ext I #γ
@@ -274,8 +274,8 @@ theorem natDiag_of_along {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [
   exact W.diagram_trans _ _ _ _ _ _ T1 (W.diagram_trans _ _ _ _ _ _ H T2)
 
 theorem natDiag_reindex {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ γ' : Type u}
-    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
-    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I') (ι : γ' → γ) (h : N.NatDiag t s) :
+    (t : γ → EMTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → EMTerm (SigLab fs) (sigArity fs) I') (ι : γ' → γ) (h : N.NatDiag t s) :
     N.NatDiag (fun c => t (ι c)) (fun c => s (ι c)) := by
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
   obtain ⟨ρ, hρ, M₂, _, _, _, hM₂, g, hlt⟩ := N.exists_ext (I ⊕ₗ I') (max #γ #γ')
@@ -288,8 +288,8 @@ theorem natDiag_reindex {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ γ'
   have H := h hρ hρ M₂ M₂ hM₂ hM₂ hγ hγ (inl.trans g) (inr.trans g)
   obtain ⟨φ, hφ, hy⟩ := (W.diagram_iso _ _ _ _ hγ).1 H
   have H' := (W.diagram_iso (N.pres hρ M₂ hM₂) (N.pres hρ M₂ hM₂)
-    (fun c => N.occ hρ M₂ hM₂ (SupportTerm.along (inl.trans g) (t (ι c))))
-    (fun c => N.occ hρ M₂ hM₂ (SupportTerm.along (inr.trans g) (s (ι c)))) hγ').2
+    (fun c => N.occ hρ M₂ hM₂ (EMTerm.along (inl.trans g) (t (ι c))))
+    (fun c => N.occ hρ M₂ hM₂ (EMTerm.along (inr.trans g) (s (ι c)))) hγ').2
     ⟨φ, hφ, fun c => hy (ι c)⟩
   have T1 := N.natDiag_transfer (fun c => t (ι c)) hκ hρ M M₂ hM hM₂ h1 hγ' f (inl.trans g)
   have T2 := N.natDiag_transfer (fun c => s (ι c)) hρ hκ' M₂ M' hM₂ hM' hγ' h2 (inr.trans g) f'
@@ -304,20 +304,20 @@ def natRel : NatRel (SigLab fs) (sigArity fs) where
 
 
 theorem natDiag_refl {I : Type u} [LinearOrder I] {γ : Type u}
-    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I) : N.NatDiag t t := by
+    (t : γ → EMTerm (SigLab fs) (sigArity fs) I) : N.NatDiag t t := by
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
   exact N.natDiag_transfer t hκ hκ' M M' hM hM' h1 h2 f f'
 
 theorem natDiag_symm {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
-    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
-    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I') (h : N.NatDiag t s) : N.NatDiag s t := by
+    (t : γ → EMTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → EMTerm (SigLab fs) (sigArity fs) I') (h : N.NatDiag t s) : N.NatDiag s t := by
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
   exact W.diagram_symm _ _ _ _ (h hκ' hκ M' M hM' hM h2 h1 f' f)
 
 theorem natDiag_trans {I I' I'' : Type u} [LinearOrder I] [LinearOrder I'] [LinearOrder I'']
-    {γ : Type u} (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
-    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I')
-    (r : γ → SupportTerm (SigLab fs) (sigArity fs) I'') (h₁ : N.NatDiag t s)
+    {γ : Type u} (t : γ → EMTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → EMTerm (SigLab fs) (sigArity fs) I')
+    (r : γ → EMTerm (SigLab fs) (sigArity fs) I'') (h₁ : N.NatDiag t s)
     (h₂ : N.NatDiag s r) : N.NatDiag t r := by
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
   obtain ⟨κ₂, hκ₂, M₂, _, _, _, hM₂, g, hlt⟩ := N.exists_ext I' #γ
@@ -327,8 +327,8 @@ theorem natDiag_trans {I I' I'' : Type u} [LinearOrder I] [LinearOrder I'] [Line
 /-- Natural diagrams depend only on the labels and the order pattern of all positions used
 (Definition 5.2(3), aec.tex 2387). -/
 theorem natDiag_pattern {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I₂] {γ : Type u}
-    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I₁)
-    (t' : γ → SupportTerm (SigLab fs) (sigArity fs) I₂)
+    (t : γ → EMTerm (SigLab fs) (sigArity fs) I₁)
+    (t' : γ → EMTerm (SigLab fs) (sigArity fs) I₂)
     (hlab : ∀ c, (t c).label = (t' c).label)
     (hpat : ∀ c d k l (hk : k < sigArity fs (t c).label) (hl : l < sigArity fs (t d).label)
       (hk' : k < sigArity fs (t' c).label) (hl' : l < sigArity fs (t' d).label),
@@ -365,14 +365,14 @@ theorem natDiag_pattern {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I�
     · exact absurd (h1.mpr hlt) (by rw [h]; exact lt_irrefl _)
   obtain ⟨L₀, linL₀, F, H, hFH⟩ := exists_linearOrder_amalgam
     (OrderEmbedding.subtype (· ∈ tupleSupport t)) (OrderEmbedding.ofStrictMono g₀ hg₀)
-  have key : ∀ c, SupportTerm.along F (t c) = SupportTerm.along H (t' c) := by
+  have key : ∀ c, EMTerm.along F (t c) = EMTerm.along H (t' c) := by
     intro c
-    refine SupportTerm.ext_of_label_eq (hlab c) fun k => ?_
+    refine EMTerm.ext_of_label_eq (hlab c) fun k => ?_
     have h := hFH ⟨(t c).pos k, termSupport_subset_tupleSupport t c (Set.mem_range_self k)⟩
     simp only [OrderEmbedding.coe_ofStrictMono] at h
     rw [hg₀val c k] at h
     exact h
-  have H0 : N.NatDiag (fun c => SupportTerm.along F (t c)) (fun c => SupportTerm.along H (t' c)) := by
+  have H0 : N.NatDiag (fun c => EMTerm.along F (t c)) (fun c => EMTerm.along H (t' c)) := by
     simp only [key]
     exact N.natDiag_refl _
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 f f'
@@ -449,8 +449,8 @@ order and equality pattern of all positions used"). -/
 theorem natDiag_param_count_wo {W' : Type u} [LinearOrder W'] [WellFoundedLT W']
     {χ σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσχ : σ ≤ χ) (hpow : χ ^ σ = χ)
     (hlab : #(SigLab fs) ≤ χ) {α ι Jx : Type u} (hα : #α ≤ σ) (hι : #ι ≤ χ)
-    (P : ι → SupportTerm (SigLab fs) (sigArity fs) W')
-    (x : Jx → α → SupportTerm (SigLab fs) (sigArity fs) W') (hJx : χ < #Jx) :
+    (P : ι → EMTerm (SigLab fs) (sigArity fs) W')
+    (x : Jx → α → EMTerm (SigLab fs) (sigArity fs) W') (hJx : χ < #Jx) :
     ∃ j j', j ≠ j' ∧ N.NatDiag (Sum.elim (x j) P) (Sum.elim (x j') P) := by
   classical
   have hχinf : ℵ₀ ≤ χ := hσ.trans hσχ
@@ -487,7 +487,7 @@ theorem natDiag_param_count_wo {W' : Type u} [LinearOrder W'] [WellFoundedLT W']
       _ = χ := hpow
   -- the pattern code of a list over the parameters
   let C : Type u := (α → SigLab fs) × (α × ℕ → Option (↥S ⊕ ↥S)) × Set ((α × ℕ) × (α × ℕ))
-  let code : (α → SupportTerm (SigLab fs) (sigArity fs) W') → C := fun y =>
+  let code : (α → EMTerm (SigLab fs) (sigArity fs) W') → C := fun y =>
     (fun a => (y a).label,
      fun q => if h : q.2 < sigArity fs (y q.1).label then wellOrderCut S ((y q.1).pos ⟨q.2, h⟩)
        else none,
@@ -561,7 +561,7 @@ theorem param_count {κ : Cardinal.{u}} (hκ : κ ∈ W.eligible) (M : Type u) [
   choose T hT using fun o : Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) =>
     fs.realize_surjective (I := W0) o.1 ((N.e hκ W0 hW0 o.1).symm (θ.onVertex o.1 o.2))
   let rep : Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) →
-      SupportTerm (SigLab fs) (sigArity fs) W0 :=
+      EMTerm (SigLab fs) (sigArity fs) W0 :=
     fun o => ⟨⟨o.1, (T o).label⟩, (T o).pos, (T o).increasing⟩
   have hrep : ∀ o, N.occ hκ W0 hW0 (rep o) = ⟨o.1, θ.onVertex o.1 o.2⟩ := by
     intro o
@@ -576,12 +576,12 @@ theorem param_count {κ : Cardinal.{u}} (hκ : κ ∈ W.eligible) (M : Type u) [
     exact (add_le_add (hα.trans hσχ) hι).trans_lt ((add_eq_self hχinf).le.trans_lt hχκ)
   have H := hD hκ hκ W0 W0 hW0 hW0 hlen hlen (OrderIso.refl W0).toOrderEmbedding
     (OrderIso.refl W0).toOrderEmbedding
-  have himg : ∀ j, (fun c => N.occ hκ W0 hW0 (SupportTerm.along (OrderIso.refl W0).toOrderEmbedding
+  have himg : ∀ j, (fun c => N.occ hκ W0 hW0 (EMTerm.along (OrderIso.refl W0).toOrderEmbedding
       (Sum.elim (fun a => rep (x j a)) (fun i => rep (P i)) c))) =
       fun c => ⟨(Sum.elim (x j) P c).1, θ.onVertex (Sum.elim (x j) P c).1 (Sum.elim (x j) P c).2⟩ := by
     intro j
     funext c
-    rw [SupportTerm.along_refl]
+    rw [EMTerm.along_refl]
     rcases c with a | i
     · exact hrep (x j a)
     · exact hrep (P i)
@@ -599,9 +599,9 @@ have the same natural diagram. The divider tuples are at most `χ` parameters; b
 two branch tuples have the same diagram over them, and a divider between the two branches identifies the
 original and the modified diagrams. -/
 theorem natDiag_of_repeatsAlong {I I' : Type u} [LinearOrder I] [LinearOrder I'] {α β : Type u}
-    (t : α → SupportTerm (SigLab fs) (sigArity fs) I) (s : β → SupportTerm (SigLab fs) (sigArity fs) I)
-    (t' : α → SupportTerm (SigLab fs) (sigArity fs) I')
-    (s' : β → SupportTerm (SigLab fs) (sigArity fs) I')
+    (t : α → EMTerm (SigLab fs) (sigArity fs) I) (s : β → EMTerm (SigLab fs) (sigArity fs) I)
+    (t' : α → EMTerm (SigLab fs) (sigArity fs) I')
+    (s' : β → EMTerm (SigLab fs) (sigArity fs) I')
     (hrep : RepeatsAlong t s t' s'
       (LexTree.Point (LexTree.chi #(SigLab fs) (#(α ⊕ β) ⊔ ℵ₀)))) :
     N.NatDiag (Sum.elim t s) (Sum.elim t' s') := by
@@ -618,9 +618,9 @@ theorem natDiag_of_repeatsAlong {I I' : Type u} [LinearOrder I] [LinearOrder I']
   have hβ : #β ≤ σ := (mk_le_of_injective Sum.inr_injective).trans hαβ
   obtain ⟨J, linJ, d, e, hlt, hgt⟩ := hrep
   obtain ⟨κ, hκ, M, _, _, _, hM, pad, hχκ⟩ := N.exists_ext J χ
-  let occM : SupportTerm (SigLab fs) (sigArity fs) J →
+  let occM : EMTerm (SigLab fs) (sigArity fs) J →
       Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) :=
-    fun r => N.occ hκ M hM (SupportTerm.along pad r)
+    fun r => N.occ hκ M hM (EMTerm.along pad r)
   let par : LexTree.Node χ × β → Occurrence K S (W.asSystem hκ (N.pres hκ M hM)) :=
     fun q => occM (e (LexTree.divider q.1) q.2)
   have hι : #(LexTree.Node χ × β) ≤ χ := by
@@ -646,24 +646,24 @@ theorem natDiag_of_repeatsAlong {I I' : Type u} [LinearOrder I] [LinearOrder I']
       (fun c => Sum.elim (fun a => occM (d i' a)) par (ι c)) hlenαβ).2
       ⟨f, hf, fun c => hy (ι c)⟩
     have e1 : (fun c => Sum.elim (fun a => occM (d i a)) par (ι c)) =
-        fun c => N.occ hκ M hM (SupportTerm.along (φ.trans pad) (Sum.elim t s c)) := by
+        fun c => N.occ hκ M hM (EMTerm.along (φ.trans pad) (Sum.elim t s c)) := by
       funext c
       rcases c with a | b
-      · show N.occ hκ M hM (SupportTerm.along pad (d i a)) =
-          N.occ hκ M hM (SupportTerm.along pad (SupportTerm.along φ (t a)))
+      · show N.occ hκ M hM (EMTerm.along pad (d i a)) =
+          N.occ hκ M hM (EMTerm.along pad (EMTerm.along φ (t a)))
         rw [hφt a]
-      · show N.occ hκ M hM (SupportTerm.along pad (e (LexTree.divider n) b)) =
-          N.occ hκ M hM (SupportTerm.along pad (SupportTerm.along φ (s b)))
+      · show N.occ hκ M hM (EMTerm.along pad (e (LexTree.divider n) b)) =
+          N.occ hκ M hM (EMTerm.along pad (EMTerm.along φ (s b)))
         rw [hφs b]
     have e2 : (fun c => Sum.elim (fun a => occM (d i' a)) par (ι c)) =
-        fun c => N.occ hκ M hM (SupportTerm.along (φ'.trans pad) (Sum.elim t' s' c)) := by
+        fun c => N.occ hκ M hM (EMTerm.along (φ'.trans pad) (Sum.elim t' s' c)) := by
       funext c
       rcases c with a | b
-      · show N.occ hκ M hM (SupportTerm.along pad (d i' a)) =
-          N.occ hκ M hM (SupportTerm.along pad (SupportTerm.along φ' (t' a)))
+      · show N.occ hκ M hM (EMTerm.along pad (d i' a)) =
+          N.occ hκ M hM (EMTerm.along pad (EMTerm.along φ' (t' a)))
         rw [hφ't a]
-      · show N.occ hκ M hM (SupportTerm.along pad (e (LexTree.divider n) b)) =
-          N.occ hκ M hM (SupportTerm.along pad (SupportTerm.along φ' (s' b)))
+      · show N.occ hκ M hM (EMTerm.along pad (e (LexTree.divider n) b)) =
+          N.occ hκ M hM (EMTerm.along pad (EMTerm.along φ' (s' b)))
         rw [hφ's b]
     rw [e1, e2] at H'
     intro κ₁ κ₁' hκ₁ hκ₁' M₁ M₁' _ _ _ _ _ _ hM₁ hM₁' h₁ h₂ f₁ f₁'
@@ -684,8 +684,8 @@ theorem natDiag_of_repeatsAlong {I I' : Type u} [LinearOrder I] [LinearOrder I']
 diagrams of `N`; the proof of Lemma 4.6 uses the diagram counting bound
 (`WorkingScheme.diagram_count_bound`, Definition 5.2(3)) in place of the stability of `K`. -/
 theorem natDiag_block {I : Type u} [LinearOrder I] {α β : Type u}
-    (t : α → SupportTerm (SigLab fs) (sigArity fs) I)
-    (s : β → SupportTerm (SigLab fs) (sigArity fs) I) (Rg : BlockRegions I)
+    (t : α → EMTerm (SigLab fs) (sigArity fs) I)
+    (s : β → EMTerm (SigLab fs) (sigArity fs) I) (Rg : BlockRegions I)
     (ht : ∀ a k, (t a).pos k ∉ Rg.second) (hs : ∀ b k, (s b).pos k ∉ Rg.first) :
     N.NatDiag (Sum.elim t s)
       (Sum.elim (fun a => Rg.interchange.move (t a) (Or.inl (ht a)))
@@ -735,7 +735,7 @@ The paper states Section 6 for a general scheme: "Throughout this Section, C is 
 the working package of Definition 5.2. Its fixed presentation is denoted by F, and b is an infinite
 cardinal bounding the set of labels and the finite amount of structural data in the scheme ... A level
 is an eligible strong limit cardinal of countable cofinality." In Lean Propositions 6.3, Lemmas 6.4, 6.5
-and Theorem 6.6 exist only for `OrderPresentation K` / `ClosedLevel` (the docstrings of
+and Theorem 6.6 exist only for `EMBlueprint K` / `ClosedLevel` (the docstrings of
 `AEC/Section6/Results.lean` say "The scheme-level form is deferred"); Lemma 6.14 is pure order theory
 (`lemma_6_14`). The `general_*` statements below are the scheme-level forms, for the presentation
 `G = W.template` and arrows of `W`. -/
@@ -892,7 +892,7 @@ theorem diagEq_comp_map {X Y : W.Object μ hμ} {α β : Type u}
 theorem PresentationData.pushOcc_term (G : PresentationData W fs μ hμ Adm) {I Jt : Type u}
     [LinearOrder I] [Nonempty I] [Fact (Adm I)] [LinearOrder Jt] [Nonempty Jt] [Fact (Adm Jt)] (slot : I ↪o Jt)
     (hI : #I = μ) (hJt : #Jt = μ) (v : S.Vertex)
-    (t : SupportTerm (fs.Lab v) (fs.arity v) I) :
+    (t : EMTerm (fs.Lab v) (fs.arity v) I) :
     G.pushOcc slot hI hJt ⟨v, G.e I hI v (fs.realize v t)⟩ =
       ⟨v, G.e Jt hJt v (fs.realize v ⟨t.label, fun a => slot (t.pos a),
         slot.strictMono.comp t.increasing⟩)⟩ := by
@@ -905,14 +905,14 @@ diagram equality of two realized term lists in admissible presentations of eligi
 gives the natural diagram equality. -/
 theorem NaturalPresentation.natDiag_of_diagramEq (N : NaturalPresentation W fs Adm)
     {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
-    (t : γ → SupportTerm (SigLab fs) (sigArity fs) I)
-    (s : γ → SupportTerm (SigLab fs) (sigArity fs) I')
+    (t : γ → EMTerm (SigLab fs) (sigArity fs) I)
+    (s : γ → EMTerm (SigLab fs) (sigArity fs) I')
     {κ κ' : Cardinal.{u}} (hκ : κ ∈ W.eligible) (hκ' : κ' ∈ W.eligible) (M M' : Type u)
     [LinearOrder M] [LinearOrder M'] [Nonempty M] [Nonempty M'] [Fact (Adm M)] [Fact (Adm M')]
     (hM : #M = κ) (hM' : #M' = κ') (h1 : #γ < κ) (h2 : #γ < κ') (e : I ↪o M) (e' : I' ↪o M')
     (h : W.DiagramEq (X := N.pres hκ M hM) (Y := N.pres hκ' M' hM')
-        (fun a => N.occ hκ M hM (SupportTerm.along e (t a)))
-        (fun a => N.occ hκ' M' hM' (SupportTerm.along e' (s a)))) :
+        (fun a => N.occ hκ M hM (EMTerm.along e (t a)))
+        (fun a => N.occ hκ' M' hM' (EMTerm.along e' (s a)))) :
     N.NatDiag t s := by
   intro κ₁ κ₁' hκ₁ hκ₁' M₁ M₁' _ _ _ _ _ _ hM₁ hM₁' g₁ g₂ f₁ f₁'
   have T1 := N.natDiag_transfer t hκ₁ hκ M₁ M hM₁ hM g₁ h1 f₁ e
@@ -924,7 +924,7 @@ represented by labels applied to finite increasing lists from I"; `fs.realize_su
 theorem NaturalPresentation.exists_termRep (N : NaturalPresentation W fs Adm) {κ : Cardinal.{u}}
     (hκ : κ ∈ W.eligible) (M : Type u) [LinearOrder M] [Nonempty M] [Fact (Adm M)] (hM : #M = κ)
     (o : Occurrence K S (W.asSystem hκ (N.pres hκ M hM))) :
-    ∃ t : SupportTerm (SigLab fs) (sigArity fs) M, N.occ hκ M hM t = o := by
+    ∃ t : EMTerm (SigLab fs) (sigArity fs) M, N.occ hκ M hM t = o := by
   obtain ⟨t, ht⟩ := fs.realize_surjective (I := M) o.1 ((N.e hκ M hM o.1).symm o.2)
   refine ⟨⟨⟨o.1, t.label⟩, t.pos, t.increasing⟩, Sigma.ext rfl (heq_of_eq ?_)⟩
   show N.e hκ M hM o.1 (fs.realize o.1 t) = o.2
@@ -937,10 +937,10 @@ the supports of a bounded list of terms form an order of size `μ` containing `I
 theorem NaturalPresentation.exists_adm_hull (N : NaturalPresentation W fs Adm) {I : Type u}
     [LinearOrder I] [Nonempty I] [Fact (Adm I)] (hI : #I = μ) (hμ0 : ℵ₀ < μ) {Jp : Type u}
     [LinearOrder Jp] (fP : I ↪o Jp) {α : Type u} (hα : #α < μ)
-    (z : α → SupportTerm (SigLab fs) (sigArity fs) Jp) :
+    (z : α → EMTerm (SigLab fs) (sigArity fs) Jp) :
     ∃ (J' : Type u) (_ : LinearOrder J') (_ : Nonempty J') (_ : Fact (Adm J')) (_ : #J' = μ)
-      (slot : I ↪o J') (incl : J' ↪o Jp) (z' : α → SupportTerm (SigLab fs) (sigArity fs) J'),
-      (∀ i, incl (slot i) = fP i) ∧ ∀ a, SupportTerm.along incl (z' a) = z a := by
+      (slot : I ↪o J') (incl : J' ↪o Jp) (z' : α → EMTerm (SigLab fs) (sigArity fs) J'),
+      (∀ i, incl (slot i) = fP i) ∧ ∀ a, EMTerm.along incl (z' a) = z a := by
   classical
   have hμinf : ℵ₀ ≤ μ := hμ0.le
   let U : Set Jp := Set.range fP ∪ tupleSupport z
@@ -963,7 +963,7 @@ theorem NaturalPresentation.exists_adm_hull (N : NaturalPresentation W fs Adm) {
   haveI : Fact (Adm ↥U) := ⟨N.adm_mono I ↥U Fact.out slot (hcard.trans hI.symm)⟩
   refine ⟨↥U, inferInstance, inferInstance, inferInstance, hcard, slot, incl,
     fun a => ⟨(z a).label, fun k => ⟨(z a).pos k, hzU a k⟩, fun _ _ h => (z a).increasing h⟩,
-    fun i => rfl, fun a => SupportTerm.ext_of_label_eq rfl fun k => rfl⟩
+    fun i => rfl, fun a => EMTerm.ext_of_label_eq rfl fun k => rfl⟩
 
 /-- **Local placements by saturation (`general_64_local`)**: a bounded prescription `d` over `f p`, witnessed
 in an object `B` reached by an arrow from `X`, is realized over `p` in `X` itself (Definition 5.2(3)
@@ -1047,7 +1047,7 @@ theorem general_64_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
       α ⊕ β → Occurrence K S (W.asSystem hμ (host hβ p)) :=
     fun hβ p => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b))
   let q : ∀ {β : Type u}, #β ≤ χ → (β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))) →
-      α ⊕ β → SupportTerm (SigLab fs) (sigArity fs) I :=
+      α ⊕ β → EMTerm (SigLab fs) (sigArity fs) I :=
     fun hβ p c => rep (occMap (θ (host hβ p)) (Lp hβ p c))
   have hθL : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))),
       W.DiagramEq (X := host hβ p) (Y := N.pres hμ I hI) (Lp hβ p)
@@ -1061,7 +1061,7 @@ theorem general_64_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
     intro β β' hβ hβ' p ι
     show N.NatDiag _ _
     refine N.natDiag_of_diagramEq _ _ hμ hμ I I hI hI (hlen hβ') (hlen hβ') refl refl ?_
-    simp only [refl, SupportTerm.along_refl]
+    simp only [refl, EMTerm.along_refl]
     have h1 := diagEq_comp_map (Sum.map id ι) _ _ (hlen hβ) (hlen hβ') (hθL hβ p)
     exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ h1)
       (W.diagram_trans _ _ _ _ _ _ (hcoh hβ hβ' p ι) (hθL hβ' (fun b => p (ι b))))
@@ -1075,17 +1075,17 @@ theorem general_64_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
     refine ⟨{ J := I, f := refl, z := fun a => rep (z0 a) }, ?_⟩
     show N.NatDiag _ _
     refine N.natDiag_of_diagramEq _ _ hμ hμ I I hI hI (hlen hβ) (hlen hβ) refl refl ?_
-    have hj : (fun c => N.occ hμ I hI (SupportTerm.along refl
+    have hj : (fun c => N.occ hμ I hI (EMTerm.along refl
         (Placement.joint { J := I, f := refl, z := fun a => rep (z0 a) }
           (fun b => rep (p b)) c))) = Sum.elim z0 p := by
       funext c
       rcases c with a | b
-      · show N.occ hμ I hI (SupportTerm.along refl (rep (z0 a))) = z0 a
-        rw [SupportTerm.along_refl]; exact hrep _
-      · show N.occ hμ I hI (SupportTerm.along refl (SupportTerm.along refl (rep (p b)))) = p b
-        rw [SupportTerm.along_refl, SupportTerm.along_refl]; exact hrep _
+      · show N.occ hμ I hI (EMTerm.along refl (rep (z0 a))) = z0 a
+        rw [EMTerm.along_refl]; exact hrep _
+      · show N.occ hμ I hI (EMTerm.along refl (EMTerm.along refl (rep (p b)))) = p b
+        rw [EMTerm.along_refl, EMTerm.along_refl]; exact hrep _
     rw [hj]
-    simp only [refl, SupportTerm.along_refl]
+    simp only [refl, EMTerm.along_refl]
     exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hz0) (hθL hβ p)
   -- compact placement (Proposition 4.9 / Lemma 6.4 for `N`)
   obtain ⟨P, hP⟩ := N.placementRel.compact_placement rep σ χ hσ hα hσχ hlab' hpow q hcoh' hloc
@@ -1094,19 +1094,19 @@ theorem general_64_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
   refine ⟨J', inferInstance, inferInstance, inferInstance, hJ', slot,
     fun a => N.occ hμ J' hJ' (z' a), fun {β} hβ p => ?_⟩
   have hPβ : N.NatDiag (P.joint (fun b => rep (p b))) (q hβ p) := hP hβ p
-  let jt : α ⊕ β → SupportTerm (SigLab fs) (sigArity fs) J' :=
-    Sum.elim z' (fun b => SupportTerm.along slot (rep (p b)))
-  have hjt : P.joint (fun b => rep (p b)) = fun c => SupportTerm.along incl (jt c) := by
+  let jt : α ⊕ β → EMTerm (SigLab fs) (sigArity fs) J' :=
+    Sum.elim z' (fun b => EMTerm.along slot (rep (p b)))
+  have hjt : P.joint (fun b => rep (p b)) = fun c => EMTerm.along incl (jt c) := by
     funext c
     rcases c with a | b
     · exact (hz' a).symm
-    · exact SupportTerm.ext_of_label_eq rfl fun k => (hslot _).symm
-  have hq : q hβ p = fun c => SupportTerm.along refl (q hβ p c) := by
-    funext c; exact (SupportTerm.along_refl _).symm
+    · exact EMTerm.ext_of_label_eq rfl fun k => (hslot _).symm
+  have hq : q hβ p = fun c => EMTerm.along refl (q hβ p c) := by
+    funext c; exact (EMTerm.along_refl _).symm
   rw [hjt, hq] at hPβ
   have H := N.natDiag_of_along jt (q hβ p) incl refl hPβ hμ hμ J' I hJ' hI (hlen hβ) (hlen hβ)
     (OrderIso.refl J').toOrderEmbedding refl
-  simp only [refl, SupportTerm.along_refl] at H
+  simp only [refl, EMTerm.along_refl] at H
   have hjtocc : (fun c => (N.occ hμ J' hJ' (jt c) :
         Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ')))) =
       Sum.elim (fun a => (N.occ hμ J' hJ' (z' a) :
@@ -1125,14 +1125,14 @@ theorem general_64_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
 bounds below with that cardinal included in their fixed input data"; Convention 5.3's refined subclass is
 `C.tail` (`closureTail`), whose members lie in `infra_73_tailSet C.P σ ⊆ recursionClosedLevels C.P σ` for
 every infinite `σ < µ`: the `σ⁺` profile recursion (aec.tex 2630: "closure under the profile-count growth
-used in the proof") from every test size below `µ` stays below `µ`, with `b = max (ls K) ℵ₀`. -/
+used in the proof") from every test size below `µ` stays below `µ`, with `b = max (lsNumber K) ℵ₀`. -/
 theorem general_tail_pad_closed {T5 : Set Cardinal.{u}} (C : LevelClosure W T5) (hμC : μ ∈ C.tail)
     {σ κ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hσμ : σ < μ) (hκμ : κ < μ) :
-    max (ls K) ℵ₀ < μ ∧ infra_69_pad_recursion_closed σ (max (ls K) ℵ₀) κ μ := by
+    max (lsNumber K) ℵ₀ < μ ∧ infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀) κ μ := by
   have ht : μ ∈ infra_73_tailSet C.P σ := hμC.2.1 σ hσ hσμ
   refine ⟨?_, ht.1.2 κ hκμ⟩
-  have h1 : max (ls K) ℵ₀ ≤ infra_73_chi C.P σ :=
-    (le_add_self : max (ls K) ℵ₀ ≤ C.P.g σ + max (ls K) ℵ₀).trans (le_max_right _ _)
+  have h1 : max (lsNumber K) ℵ₀ ≤ infra_73_chi C.P σ :=
+    (le_add_self : max (lsNumber K) ℵ₀ ≤ C.P.g σ + max (lsNumber K) ℵ₀).trans (le_max_right _ _)
   have h2 : infra_73_chi C.P σ ≤ infra_73_h C.P σ :=
     (le_max_right σ _).trans (Order.le_succ _)
   exact (h1.trans h2).trans_lt (infra_73_h_lt ht.1.1 ht)
@@ -1205,7 +1205,7 @@ theorem general_64_padded (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
       α ⊕ β → Occurrence K S (W.asSystem hμ (host hβ p)) :=
     fun hβ p => Sum.elim (d hβ p) (fun b => occMap (f hβ p) (p b))
   let q : ∀ {β : Type u}, #β ≤ (infra_69_pad_recursion σ b κ (Order.succ σ).ord) → (β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))) →
-      α ⊕ β → SupportTerm (SigLab fs) (sigArity fs) I :=
+      α ⊕ β → EMTerm (SigLab fs) (sigArity fs) I :=
     fun hβ p c => rep (occMap (θ (host (hG hβ) p)) (Lp (hG hβ) p c))
   have hθL : ∀ {β : Type u} (hβ : #β ≤ (infra_69_pad_recursion σ b κ (Order.succ σ).ord)) (p : β → Occurrence K S (W.asSystem hμ (N.pres hμ I hI))),
       W.DiagramEq (X := host (hG hβ) p) (Y := N.pres hμ I hI) (Lp (hG hβ) p)
@@ -1219,7 +1219,7 @@ theorem general_64_padded (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     intro β β' hβ hβ' p ι
     show N.NatDiag _ _
     refine N.natDiag_of_diagramEq _ _ hμ hμ I I hI hI (hlen (hG hβ')) (hlen (hG hβ')) refl refl ?_
-    simp only [refl, SupportTerm.along_refl]
+    simp only [refl, EMTerm.along_refl]
     have h1 := diagEq_comp_map (Sum.map id ι) _ _ (hlen (hG hβ)) (hlen (hG hβ')) (hθL hβ p)
     exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ h1)
       (W.diagram_trans _ _ _ _ _ _ (hcoh (hG hβ) (hG hβ') p ι) (hθL hβ' (fun b => p (ι b))))
@@ -1233,17 +1233,17 @@ theorem general_64_padded (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     refine ⟨{ J := I, f := refl, z := fun a => rep (z0 a) }, ?_⟩
     show N.NatDiag _ _
     refine N.natDiag_of_diagramEq _ _ hμ hμ I I hI hI (hlen (hG hβ)) (hlen (hG hβ)) refl refl ?_
-    have hj : (fun c => N.occ hμ I hI (SupportTerm.along refl
+    have hj : (fun c => N.occ hμ I hI (EMTerm.along refl
         (Placement.joint { J := I, f := refl, z := fun a => rep (z0 a) }
           (fun b => rep (p b)) c))) = Sum.elim z0 p := by
       funext c
       rcases c with a | b
-      · show N.occ hμ I hI (SupportTerm.along refl (rep (z0 a))) = z0 a
-        rw [SupportTerm.along_refl]; exact hrep _
-      · show N.occ hμ I hI (SupportTerm.along refl (SupportTerm.along refl (rep (p b)))) = p b
-        rw [SupportTerm.along_refl, SupportTerm.along_refl]; exact hrep _
+      · show N.occ hμ I hI (EMTerm.along refl (rep (z0 a))) = z0 a
+        rw [EMTerm.along_refl]; exact hrep _
+      · show N.occ hμ I hI (EMTerm.along refl (EMTerm.along refl (rep (p b)))) = p b
+        rw [EMTerm.along_refl, EMTerm.along_refl]; exact hrep _
     rw [hj]
-    simp only [refl, SupportTerm.along_refl]
+    simp only [refl, EMTerm.along_refl]
     exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hz0) (hθL hβ p)
   -- compact placement (Proposition 4.9 / Lemma 6.4 for `N`)
   obtain ⟨P, hP⟩ := N.placementRel.padded_compact_placement rep σ b κ hσ hα hb hσκ hbκ hlab' q hcoh' hloc
@@ -1253,19 +1253,19 @@ theorem general_64_padded (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     fun a => N.occ hμ J' hJ' (z' a), fun {β} hβμ hβκ p => ?_⟩
   have hβ : #β ≤ (infra_69_pad_recursion σ b κ (Order.succ σ).ord) := hβκ.trans hγκ
   have hPβ : N.NatDiag (P.joint (fun b => rep (p b))) (q hβ p) := hP hβκ p
-  let jt : α ⊕ β → SupportTerm (SigLab fs) (sigArity fs) J' :=
-    Sum.elim z' (fun b => SupportTerm.along slot (rep (p b)))
-  have hjt : P.joint (fun b => rep (p b)) = fun c => SupportTerm.along incl (jt c) := by
+  let jt : α ⊕ β → EMTerm (SigLab fs) (sigArity fs) J' :=
+    Sum.elim z' (fun b => EMTerm.along slot (rep (p b)))
+  have hjt : P.joint (fun b => rep (p b)) = fun c => EMTerm.along incl (jt c) := by
     funext c
     rcases c with a | b
     · exact (hz' a).symm
-    · exact SupportTerm.ext_of_label_eq rfl fun k => (hslot _).symm
-  have hq : q hβ p = fun c => SupportTerm.along refl (q hβ p c) := by
-    funext c; exact (SupportTerm.along_refl _).symm
+    · exact EMTerm.ext_of_label_eq rfl fun k => (hslot _).symm
+  have hq : q hβ p = fun c => EMTerm.along refl (q hβ p c) := by
+    funext c; exact (EMTerm.along_refl _).symm
   rw [hjt, hq] at hPβ
   have H := N.natDiag_of_along jt (q hβ p) incl refl hPβ hμ hμ J' I hJ' hI (hlen hβμ) (hlen hβμ)
     (OrderIso.refl J').toOrderEmbedding refl
-  simp only [refl, SupportTerm.along_refl] at H
+  simp only [refl, EMTerm.along_refl] at H
   have hjtocc : (fun c => (N.occ hμ J' hJ' (jt c) :
         Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J' hJ')))) =
       Sum.elim (fun a => (N.occ hμ J' hJ' (z' a) :
@@ -1369,35 +1369,35 @@ theorem general_65_testing_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set C
   choose repI hrepI using N.exists_termRep hμ I hI
   let P₀ : Placement (SigLab fs) (sigArity fs) I α := { J := J₀, f := slot₀, z := fun a => rep₀ (z₀ a) }
   let P₁ : Placement (SigLab fs) (sigArity fs) I α := { J := J₁, f := slot₁, z := fun a => rep₁ (z₁ a) }
-  have ev₀ : ∀ {γ : Type u} (par : γ → SupportTerm (SigLab fs) (sigArity fs) I),
-      (fun c => (N.occ hμ J₀ hJ₀ (SupportTerm.along (OrderIso.refl J₀).toOrderEmbedding (P₀.joint par c)) :
+  have ev₀ : ∀ {γ : Type u} (par : γ → EMTerm (SigLab fs) (sigArity fs) I),
+      (fun c => (N.occ hμ J₀ hJ₀ (EMTerm.along (OrderIso.refl J₀).toOrderEmbedding (P₀.joint par c)) :
         Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J₀ hJ₀)))) =
       Sum.elim z₀ (fun b => (N.atLevel hμ).pushOcc slot₀ hI hJ₀ (N.occ hμ I hI (par b))) := by
     intro γ par
     funext c
-    rw [SupportTerm.along_refl]
+    rw [EMTerm.along_refl]
     rcases c with a | b
     · exact hrep₀ (z₀ a)
-    · show N.occ hμ J₀ hJ₀ (SupportTerm.along slot₀ (par b)) =
+    · show N.occ hμ J₀ hJ₀ (EMTerm.along slot₀ (par b)) =
         (N.atLevel hμ).pushOcc slot₀ hI hJ₀ (N.occ hμ I hI (par b))
       exact ((N.atLevel hμ).pushOcc_term slot₀ hI hJ₀ (par b).label.1 (sigTerm (par b))).symm
-  have ev₁ : ∀ {γ : Type u} (par : γ → SupportTerm (SigLab fs) (sigArity fs) I),
-      (fun c => (N.occ hμ J₁ hJ₁ (SupportTerm.along (OrderIso.refl J₁).toOrderEmbedding (P₁.joint par c)) :
+  have ev₁ : ∀ {γ : Type u} (par : γ → EMTerm (SigLab fs) (sigArity fs) I),
+      (fun c => (N.occ hμ J₁ hJ₁ (EMTerm.along (OrderIso.refl J₁).toOrderEmbedding (P₁.joint par c)) :
         Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J₁ hJ₁)))) =
       Sum.elim z₁ (fun b => (N.atLevel hμ).pushOcc slot₁ hI hJ₁ (N.occ hμ I hI (par b))) := by
     intro γ par
     funext c
-    rw [SupportTerm.along_refl]
+    rw [EMTerm.along_refl]
     rcases c with a | b
     · exact hrep₁ (z₁ a)
-    · show N.occ hμ J₁ hJ₁ (SupportTerm.along slot₁ (par b)) =
+    · show N.occ hμ J₁ hJ₁ (EMTerm.along slot₁ (par b)) =
         (N.atLevel hμ).pushOcc slot₁ hI hJ₁ (N.occ hμ I hI (par b))
       exact ((N.atLevel hμ).pushOcc_term slot₁ hI hJ₁ (par b).label.1 (sigTerm (par b))).symm
   -- the outputs of Lemma 6.4 agree over every set of at most `g σ` positions
   have hagree : ∀ X : Set I, #X ≤ g σ → N.natRel.AgreeOn P₀ P₁ X := by
     intro X hX
     let T : Type u := Σ l : SigLab fs, {pos : Fin (sigArity fs l) → ↥X // StrictMono pos}
-    let tm : T → SupportTerm (SigLab fs) (sigArity fs) I := fun t =>
+    let tm : T → EMTerm (SigLab fs) (sigArity fs) I := fun t =>
       ⟨t.1, fun k => (t.2.1 k).1, fun _ _ h => t.2.2 h⟩
     have hT : #T ≤ Gσ := by
       rw [mk_sigma]
@@ -1425,7 +1425,7 @@ theorem general_65_testing_wellOrdered (hW : IsWorkingPackageCore W) {T5 : Set C
       funext x
       rcases x with a | b
       · rfl
-      · exact congrArg (SupportTerm.along P.f) (SupportTerm.ext_of_label_eq rfl fun k => rfl)
+      · exact congrArg (EMTerm.along P.f) (EMTerm.ext_of_label_eq rfl fun k => rfl)
     show N.NatDiag _ _
     rw [hι P₀, hι P₁]
     exact N.natDiag_reindex _ _ (Sum.map id ι) hND
@@ -1650,7 +1650,7 @@ theorem general_64_frozen (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
   have hσ : ℵ₀ ≤ σ := le_max_right _ _
   have hσμ : σ < μ := max_lt hβ' hμ0
   have hβ'σ : #β' ≤ σ := le_max_left _ _
-  let bK : Cardinal.{u} := max (ls K) ℵ₀
+  let bK : Cardinal.{u} := max (lsNumber K) ℵ₀
   obtain ⟨hbK, -⟩ := general_tail_pad_closed C hμC hσ hσμ hσμ
   let κ : Cardinal.{u} := g σ + σ + b + bK
   have hgσ : g σ < μ := hclosed σ hσ hσμ
@@ -1685,14 +1685,14 @@ theorem general_64_frozen (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
       W.DiagramEq (X := B) (Y := G.pres Kp hK) (fun i => hv (p i)) (fun i => val (p i)) :=
     fun hγ p => general_64_frozen_local G s hI hK f hβ jl prev hlift hμ0 hγ p
   choose rep hrep using N.exists_termRep hμ Kp hK
-  let repA : A → SupportTerm (SigLab fs) (sigArity fs) Kp := fun a => rep (val a)
+  let repA : A → EMTerm (SigLab fs) (sigArity fs) Kp := fun a => rep (val a)
   have h0 : #PEmpty.{u + 1} < μ := by rw [mk_eq_zero]; exact aleph0_pos.trans hμ0
   obtain ⟨θ, hθ, -⟩ := (W.diagram_iso B (N.pres hμ Kp hK) _ _ h0).1
     (W.diagram_empty B (N.pres hμ Kp hK))
   let Lp : ∀ {γ : Type u}, (γ → A) → β' ⊕ γ → Occurrence K S (W.asSystem hμ B) :=
     fun p => Sum.elim jl' (fun i => hv (p i))
   let q : ∀ {γ : Type u}, #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord → (γ → A) →
-      β' ⊕ γ → SupportTerm (SigLab fs) (sigArity fs) Kp :=
+      β' ⊕ γ → EMTerm (SigLab fs) (sigArity fs) Kp :=
     fun _ p c => rep (occMap θ (Lp p c))
   have hθL : ∀ {γ : Type u} (hγ : #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord) (p : γ → A),
       W.DiagramEq (X := B) (Y := N.pres hμ Kp hK) (Lp p) (fun c => N.occ hμ Kp hK (q hγ p c)) :=
@@ -1704,7 +1704,7 @@ theorem general_64_frozen (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     intro γ γ' hγ hγ' p ι'
     show N.NatDiag _ _
     refine N.natDiag_of_diagramEq _ _ hμ hμ Kp Kp hK hK (hlen (hG hγ')) (hlen (hG hγ')) refl refl ?_
-    simp only [refl, SupportTerm.along_refl]
+    simp only [refl, EMTerm.along_refl]
     have h1 := diagEq_comp_map (Sum.map id ι') _ _ (hlen (hG hγ)) (hlen (hG hγ')) (hθL hγ p)
     have e : (fun i => Lp p (Sum.map id ι' i)) = Lp (fun b => p (ι' b)) := by
       funext i; cases i <;> rfl
@@ -1728,17 +1728,17 @@ theorem general_64_frozen (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     refine ⟨{ J := Kp, f := refl, z := fun a => rep (z0 a) }, ?_⟩
     show N.NatDiag _ _
     refine N.natDiag_of_diagramEq _ _ hμ hμ Kp Kp hK hK (hlen (hG hγ)) (hlen (hG hγ)) refl refl ?_
-    have hj : (fun c => N.occ hμ Kp hK (SupportTerm.along refl
+    have hj : (fun c => N.occ hμ Kp hK (EMTerm.along refl
         (Placement.joint { J := Kp, f := refl, z := fun a => rep (z0 a) }
           (fun b => repA (p b)) c))) = Sum.elim z0 (fun i => val (p i)) := by
       funext c
       rcases c with a | i
-      · show N.occ hμ Kp hK (SupportTerm.along refl (rep (z0 a))) = z0 a
-        rw [SupportTerm.along_refl]; exact hrep _
-      · show N.occ hμ Kp hK (SupportTerm.along refl (SupportTerm.along refl (rep (val (p i))))) = val (p i)
-        rw [SupportTerm.along_refl, SupportTerm.along_refl]; exact hrep _
+      · show N.occ hμ Kp hK (EMTerm.along refl (rep (z0 a))) = z0 a
+        rw [EMTerm.along_refl]; exact hrep _
+      · show N.occ hμ Kp hK (EMTerm.along refl (EMTerm.along refl (rep (val (p i))))) = val (p i)
+        rw [EMTerm.along_refl, EMTerm.along_refl]; exact hrep _
     rw [hj]
-    simp only [refl, SupportTerm.along_refl]
+    simp only [refl, EMTerm.along_refl]
     exact W.diagram_trans _ _ _ _ _ _ hz0 (hθL hγ p)
   obtain ⟨P, hP⟩ := N.placementRel.padded_compact_placement repA σ bK κ hσ hβ'σ (le_max_right _ _)
     hσκ hbKκ hlab' q hcoh' hloc
@@ -1750,19 +1750,19 @@ theorem general_64_frozen (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
     intro γ hγk p
     have hγ : #γ ≤ infra_69_pad_recursion σ bK κ (Order.succ σ).ord := hγk.trans hγκ
     have hPβ : N.NatDiag (P.joint (fun b => repA (p b))) (q hγ p) := hP hγk p
-    let jt : β' ⊕ γ → SupportTerm (SigLab fs) (sigArity fs) J' :=
-      Sum.elim z' (fun b => SupportTerm.along slot (repA (p b)))
-    have hjt : P.joint (fun b => repA (p b)) = fun c => SupportTerm.along incl (jt c) := by
+    let jt : β' ⊕ γ → EMTerm (SigLab fs) (sigArity fs) J' :=
+      Sum.elim z' (fun b => EMTerm.along slot (repA (p b)))
+    have hjt : P.joint (fun b => repA (p b)) = fun c => EMTerm.along incl (jt c) := by
       funext c
       rcases c with a | b
       · exact (hz' a).symm
-      · exact SupportTerm.ext_of_label_eq rfl fun k => (hslot _).symm
-    have hq : q hγ p = fun c => SupportTerm.along refl (q hγ p c) := by
-      funext c; exact (SupportTerm.along_refl _).symm
+      · exact EMTerm.ext_of_label_eq rfl fun k => (hslot _).symm
+    have hq : q hγ p = fun c => EMTerm.along refl (q hγ p c) := by
+      funext c; exact (EMTerm.along_refl _).symm
     rw [hjt, hq] at hPβ
     have H := N.natDiag_of_along jt (q hγ p) incl refl hPβ hμ hμ J' Kp hJ' hK (hlen (hG hγ))
       (hlen (hG hγ)) (OrderIso.refl J').toOrderEmbedding refl
-    simp only [refl, SupportTerm.along_refl] at H
+    simp only [refl, EMTerm.along_refl] at H
     have hjtocc : (fun c => (N.occ hμ J' hJ' (jt c) :
           Occurrence K S (W.asSystem hμ (G.pres J' hJ')))) =
         Sum.elim (fun a => (N.occ hμ J' hJ' (z' a) : Occurrence K S (W.asSystem hμ (G.pres J' hJ'))))
@@ -1857,13 +1857,13 @@ theorem general_lemma_6_5 (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.{u}}
           rw [heq]
           exact W.diagram_refl B _)
       exact ⟨J', i1, i2, i3, hJ', slot, z, fun hβ c => hz (hβ.trans (hglam.trans hlamχ.le)) c⟩
-    · let κ : Cardinal.{u} := lam + max (ls K) ℵ₀
+    · let κ : Cardinal.{u} := lam + max (lsNumber K) ℵ₀
       obtain ⟨hbK, -⟩ := general_tail_pad_closed C hμC hσ hσμ hlamμ
       have hκμ : κ < μ := add_lt_of_lt hμ0.le hlamμ hbK
       have hcl := (general_tail_pad_closed C hμC hσ hσμ hκμ).2
       have hlamκ : lam ≤ κ := le_self_add
       obtain ⟨J', i1, i2, i3, hJ', slot, z, hz⟩ := general_64_padded hW C hμC hμ0 hlab N hI σ
-        (max (ls K) ℵ₀) κ hσ (le_max_right _ _) (hσlam.trans hlamκ) (le_add_self)
+        (max (lsNumber K) ℵ₀) κ hσ (le_max_right _ _) (hσlam.trans hlamκ) (le_add_self)
         (fun v => (hb v).trans (hblam.trans hlamκ)) hcl hα
         (fun _ _ => B) (fun _ _ => f) (fun _ _ => hf) (fun _ _ => d)
         (fun {β β'} hβ hβ' p ι => by
@@ -1939,7 +1939,7 @@ positions of z* in J*." "Assume also that these labels represent every element o
 theorem general_615_supports (G : PresentationData W fs μ hμ Adm) {J' : Type u} [LinearOrder J']
     [Nonempty J'] [Fact (Adm J')] (hJ' : #J' = μ) {α : Type u}
     (z : α → Occurrence K S (W.asSystem hμ (G.pres J' hJ'))) :
-    ∃ (T : Set J') (t : ∀ i, SupportTerm (fs.Lab (z i).1) (fs.arity (z i).1) J'),
+    ∃ (T : Set J') (t : ∀ i, EMTerm (fs.Lab (z i).1) (fs.arity (z i).1) J'),
       #T ≤ max #α ℵ₀ ∧ (∀ i a, (t i).pos a ∈ T) ∧
       ∀ i, G.e J' hJ' (z i).1 (fs.realize (z i).1 (t i)) = (z i).2 := by
   classical
@@ -2056,11 +2056,11 @@ theorem general_615_realize_over_S (hW : IsWorkingPackageCore W) {T5 : Set Cardi
     (SU : Set Jt) (hSU : #SU = μ) [Fact (Adm ↥SU)] (Sc : Set Jt) (hS : #Sc < μ) (hSsub : Sc ⊆ SU)
     {α : Type u} (hα : #α < μ) (zs : α → Occurrence K S (W.asSystem hμ (G.pres Js hJs))) :
     ∃ z : α → Occurrence K S (W.asSystem hμ (G.pres Jt hJt)),
-      (∃ (T : Set Jt) (tz : ∀ i, SupportTerm (fs.Lab (z i).1) (fs.arity (z i).1) Jt),
+      (∃ (T : Set Jt) (tz : ∀ i, EMTerm (fs.Lab (z i).1) (fs.arity (z i).1) Jt),
         #T ≤ max #α ℵ₀ ∧ T ⊆ SU ∧ (∀ i a, (tz i).pos a ∈ T) ∧
         ∀ i, G.e Jt hJt (z i).1 (fs.realize (z i).1 (tz i)) = (z i).2) ∧
       ∀ {Λ : Type u}, #Λ < μ → ∀ (v : Λ → S.Vertex)
-        (t : ∀ l, SupportTerm (fs.Lab (v l)) (fs.arity (v l)) Jt), (∀ l a, (t l).pos a ∈ Sc) →
+        (t : ∀ l, EMTerm (fs.Lab (v l)) (fs.arity (v l)) Jt), (∀ l a, (t l).pos a ∈ Sc) →
         W.DiagramEq (X := G.pres Jt hJt) (Y := G.pres Js hJs)
           (Sum.elim (fun l => ⟨v l, G.e Jt hJt (v l) (fs.realize (v l) (t l))⟩) z)
           (Sum.elim (fun l => G.pushOcc ι hJt hJs
@@ -2082,11 +2082,11 @@ theorem general_615_realize_over_S (hW : IsWorkingPackageCore W) {T5 : Set Cardi
     · haveI := S.vertexFinite
       obtain ⟨v0, hv0⟩ := exists_eq_ciSup_of_finite (f := fun v => #(fs.Lab v))
       exact ⟨_, hlab v0, fun v => hv0 ▸ le_ciSup (f := fun v => #(fs.Lab v)) (Set.finite_range _).bddAbove v⟩
-  let Λ0 : Type u := Σ v : S.Vertex, SupportTerm (fs.Lab v) (fs.arity v) ↥Sc
-  have hterm : ∀ v, #(SupportTerm (fs.Lab v) (fs.arity v) ↥Sc) ≤ b * max ℵ₀ #↥Sc := by
+  let Λ0 : Type u := Σ v : S.Vertex, EMTerm (fs.Lab v) (fs.arity v) ↥Sc
+  have hterm : ∀ v, #(EMTerm (fs.Lab v) (fs.arity v) ↥Sc) ≤ b * max ℵ₀ #↥Sc := by
     intro v
     have hinj : Function.Injective
-        (fun t : SupportTerm (fs.Lab v) (fs.arity v) ↥Sc =>
+        (fun t : EMTerm (fs.Lab v) (fs.arity v) ↥Sc =>
           ((t.label, List.ofFn t.pos) : fs.Lab v × List ↥Sc)) := by
       rintro ⟨l1, p1, m1⟩ ⟨l2, p2, m2⟩ h
       simp only [Prod.mk.injEq] at h
@@ -2180,8 +2180,8 @@ positions used, with the target terms given by their labels and positions. -/
 theorem PresentationData.natural_swap (G : PresentationData W fs μ hμ Adm) {J J' : Type u}
     [LinearOrder J] [LinearOrder J'] [Nonempty J] [Fact (Adm J)] [Nonempty J'] [Fact (Adm J')] (hJ : #J = μ) (hJ' : #J' = μ)
     {Γ : Type u} (hΓ : #Γ < μ) (v : Γ → S.Vertex)
-    (t : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) J)
-    (t' : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) J') (U : Set J)
+    (t : ∀ k, EMTerm (fs.Lab (v k)) (fs.arity (v k)) J)
+    (t' : ∀ k, EMTerm (fs.Lab (v k)) (fs.arity (v k)) J') (U : Set J)
     (hU : ∀ k a, (t k).pos a ∈ U) (ρ : ↥U ↪o J')
     (hl : ∀ k, (t k).label = (t' k).label)
     (hρ : ∀ k (a : Fin (fs.arity (v k) (t k).label)),
@@ -2192,8 +2192,8 @@ theorem PresentationData.natural_swap (G : PresentationData W fs μ hμ Adm) {J 
   have h := G.natural J J' hJ hJ' hΓ v t U hU ρ
   have ht : ∀ k, (⟨(t k).label, fun a => ρ ⟨(t k).pos a, hU k a⟩,
       ρ.strictMono.comp ((t k).increasing.codRestrict (fun a => hU k a))⟩ :
-        SupportTerm (fs.Lab (v k)) (fs.arity (v k)) J') = t' k :=
-    fun k => SupportTerm.ext_of_label_eq (hl k) (fun a => hρ k a)
+        EMTerm (fs.Lab (v k)) (fs.arity (v k)) J') = t' k :=
+    fun k => EMTerm.ext_of_label_eq (hl k) (fun a => hρ k a)
   simp only [ht] at h
   exact h
 
@@ -2292,7 +2292,7 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
   have hmono : ∀ i (a b : Fin (fs.arity (c i).1 (tc i).label)), a < b →
       q' ⟨(tc i).pos a, hQpos i a⟩ < q' ⟨(tc i).pos b, hQpos i b⟩ := fun i a b hab =>
     (hQQ _ _).2.mp (slot.strictMono ((tc i).increasing hab))
-  let tc' : ∀ i, SupportTerm (fs.Lab (c i).1) (fs.arity (c i).1) Jt := fun i =>
+  let tc' : ∀ i, EMTerm (fs.Lab (c i).1) (fs.arity (c i).1) Jt := fun i =>
     ⟨(tc i).label, fun a => q' ⟨(tc i).pos a, hQpos i a⟩, fun a b hab => hmono i a b hab⟩
   have hc : ∀ i, c i = ⟨(c i).1, G.e I hI (c i).1 (fs.realize (c i).1 (tc i))⟩ := fun i =>
     Sigma.ext rfl (heq_of_eq (hQreal i).symm)
@@ -2306,12 +2306,12 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
       (Sum.elim (fun i => (⟨(c i).1, G.e Jt hJt (c i).1 (fs.realize (c i).1 (tc' i))⟩ :
           Occurrence K S (W.asSystem hμ (G.pres Jt hJt)))) z) := by
     let v : β ⊕ α → S.Vertex := Sum.elim (fun i => (c i).1) (fun i => (z i).1)
-    let t : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Jt := fun k =>
-      Sum.rec (motive := fun k => SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Jt)
+    let t : ∀ k, EMTerm (fs.Lab (v k)) (fs.arity (v k)) Jt := fun k =>
+      Sum.rec (motive := fun k => EMTerm (fs.Lab (v k)) (fs.arity (v k)) Jt)
         (fun i => ⟨(tc i).label, fun a => slot ((tc i).pos a),
           slot.strictMono.comp (tc i).increasing⟩) (fun i => tz i) k
-    let t' : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Jt := fun k =>
-      Sum.rec (motive := fun k => SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Jt)
+    let t' : ∀ k, EMTerm (fs.Lab (v k)) (fs.arity (v k)) Jt := fun k =>
+      Sum.rec (motive := fun k => EMTerm (fs.Lab (v k)) (fs.arity (v k)) Jt)
         (fun i => tc' i) (fun i => tz i) k
     let A : ↥T ⊕ ↥Q → Jt := Sum.elim (fun x => x.1) q
     let B : ↥T ⊕ ↥Q → Jt := Sum.elim (fun x => x.1) q'
@@ -2366,12 +2366,12 @@ theorem general_615_shift_to_star (hW : IsWorkingPackageCore W) {T5 : Set Cardin
         ⟨(c l).1, G.e Jt hJt (c l).1 (fs.realize (c l).1 (tc' l))⟩) zs)
       (Sum.elim (fun i => G.pushOcc (slot.trans ι) hI hJs (c i)) zs) := by
     let v : β ⊕ α → S.Vertex := Sum.elim (fun i => (c i).1) (fun i => (zs i).1)
-    let t : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Js := fun k =>
-      Sum.rec (motive := fun k => SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Js)
+    let t : ∀ k, EMTerm (fs.Lab (v k)) (fs.arity (v k)) Js := fun k =>
+      Sum.rec (motive := fun k => EMTerm (fs.Lab (v k)) (fs.arity (v k)) Js)
         (fun i => ⟨(tc i).label, fun a => ι (slot ((tc i).pos a)),
           ι.strictMono.comp (slot.strictMono.comp (tc i).increasing)⟩) (fun i => tst i) k
-    let t' : ∀ k, SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Js := fun k =>
-      Sum.rec (motive := fun k => SupportTerm (fs.Lab (v k)) (fs.arity (v k)) Js)
+    let t' : ∀ k, EMTerm (fs.Lab (v k)) (fs.arity (v k)) Js := fun k =>
+      Sum.rec (motive := fun k => EMTerm (fs.Lab (v k)) (fs.arity (v k)) Js)
         (fun i => ⟨(tc i).label, fun a => ι (q' ⟨(tc i).pos a, hQpos i a⟩),
           ι.strictMono.comp (fun a b hab => hmono i a b hab)⟩) (fun i => tst i) k
     let A : ↥Tst ⊕ ↥Q → Js := Sum.elim (fun x => x.1) (fun x => ι (slot x.1))
@@ -2587,7 +2587,7 @@ theorem general_615_tower_step (hW : IsWorkingPackageCore W) {T5 : Set Cardinal.
 increasing `ℕ`-chain of occurrence lists of size `< μ` that exhaust every occurrence of `B`.
 
 At a closure-tail level `μ ∈ C.tail` (so `μ` is a working level of `C.P`: countable cofinality,
-`ls K < μ`), apply `exists_strong_tower` at each vertex of the finite shape `S`, then take the
+`lsNumber K < μ`), apply `exists_strong_tower` at each vertex of the finite shape `S`, then take the
 sigma of stage carriers. Supplies the covering lists for `infra_615_scheme_stage_lifts` /
 `SatisfiesExhaustion`. Exposes the underlying towers `(M, j)` for vertexwise gluing. -/
 theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
@@ -2606,7 +2606,7 @@ theorem infra_615_scheme_vertex_tower {T5 : Set Cardinal.{u}}
   have hel : μ ∈ C.P.eligible := (hμC.2.1 ℵ₀ le_rfl hμ0).1.1
   have hμinf : ℵ₀ ≤ μ := C.P.aleph0_le hel
   have hcof : Ordinal.cof μ.ord = ℵ₀ := hel.1.working.countableCof
-  have hls : ls K < μ := C.P.ls_lt hel
+  have hls : lsNumber K < μ := C.P.ls_lt hel
   haveI := S.vertexFinite
   -- Start each vertex tower with precisely the part of the prescribed tuple at that vertex.
   let atV (v : S.Vertex) (i : {i : δ // (d i).1 = v}) :

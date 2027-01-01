@@ -77,7 +77,7 @@ theorem orbitFamily_overflow {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : 
     exact hbr.trans hreps
   exact not_lt_of_ge hle sc.tall
 
-variable {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The levels `η < ϵ` of the binary tree (aec.tex 4490 "the binary tree of height ϵ"). -/
 abbrev treeLevels {μ : Cardinal.{u}} (sc : TreeScale μ) : Type u := sc.ε.out

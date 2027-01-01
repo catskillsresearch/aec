@@ -168,7 +168,7 @@ theorem infra_615_tower_step
       LiftsTuple P.E P.D hB f μ (T.bse (n + 2)) (fun x => j' x) step ∧
       ∀ x, step (ι x) = P.E.map (T.inc (n + 1)) (prev x) := by
   have hμel : μ ∈ P.eligible := hμ.1
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hμinf : ℵ₀ ≤ μ := P.aleph0_le hμel
   let σ : Cardinal.{u} := max (Model.card M) ℵ₀
   have hσ : ℵ₀ ≤ σ := le_max_right _ _
@@ -231,7 +231,7 @@ theorem infra_615_tower_exhaust
       K.Strong g ∧ ∀ a, g (f a) = P.E.map T.emb a := by
   classical
   have hμel : μ ∈ P.eligible := hμ.1
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hμinf : ℵ₀ ≤ μ := P.aleph0_le hμel
   have hL : ClosedLevel K P.E P.D P.g μ :=
     ClosedLevel.of_closurePoint P.tester hμel.1 hμel.2

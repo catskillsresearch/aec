@@ -7,10 +7,10 @@ import Mathlib.Tactic.TypeStar
 @[expose] public section
 
 /-!
-# A `MinimalData` with no independent pairs (statement audit)
+# A minimal Galois type package (`MinimalTypeData`) with no independent pairs (statement audit)
 
 `noPairs` is `setsMinimal` with `productCopies` restricted to `[]` and realized singletons.
-All `MinimalData` axioms still hold, but no two points are independent, so the closure of one
+All `MinimalTypeData` axioms still hold, but no two points are independent, so the closure of one
 point is the whole point set. This refutes Theorem 10.5 (closure cardinality bound) as stated.
 -/
 
@@ -25,7 +25,7 @@ set_option linter.deprecated false
 set_option linter.unusedVariables false
 
 /-- `setsMinimal` without independent pairs. -/
-noncomputable abbrev noPairs : MinimalData allSetsAEC.{u} :=
+noncomputable abbrev noPairs : MinimalTypeData allSetsAEC.{u} :=
   { setsMinimal.{u} with
     productCopies := fun M f l => l = [] ∨ ∃ a, l = [a] ∧ a ∉ Set.range f
     singleton := fun M f a => by
@@ -127,7 +127,7 @@ theorem noPairs_mem_closure (M : Model allSetsAEC.{u}.τ)
 /-- Theorem 10.5 as stated is false: with `noPairs`, the closure of one point in a model of
 size `ℵ₁` is uncountable. -/
 theorem theorem_10_5_false :
-    ¬ ∀ (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+    ¬ ∀ (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
       (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
       (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M),
       (∀ (F : Set M.carrier), F.Finite →
@@ -166,7 +166,7 @@ theorem theorem_10_5_false :
   rw [hT] at this
   exact absurd this (not_le.mpr (Order.lt_succ _))
 
-/-- A point outside `{p}` and the copy of `ℕ` is not forced by `{p}` (any `MinimalData` on the
+/-- A point outside `{p}` and the copy of `ℕ` is not forced by `{p}` (any `MinimalTypeData` on the
 AEC of all sets with `M₀ = ℕ`, `λ₀ = ℵ₀`; here `noPairs`). -/
 theorem noPairs_not_forces (M : Model allSetsAEC.{u}.τ)
     (incl : Language.Embedding allSetsAEC.{u}.τ natModel.{u}.carrier M.carrier)
@@ -210,7 +210,7 @@ theorem noPairs_not_forces (M : Model allSetsAEC.{u}.τ)
 /-- Lemma 10.4 as stated is false (`noPairs`): `{p}` does not force a second point `q`, but
 `q` does not independently extend `{p}`. -/
 theorem lemma_10_4_false :
-    ¬ ∀ (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+    ¬ ∀ (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
       (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
       (xs : List M.carrier) (x : M.carrier) (hI : FiniteIndependent D M incl xs),
       ¬ Forces D M incl {y | y ∈ xs} x ↔

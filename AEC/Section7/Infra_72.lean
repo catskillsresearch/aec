@@ -51,7 +51,7 @@ open FirstOrder Cardinal
 
 theorem infra_72_majority_eq_type {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ} {p : TupleOver K S W hμ A}
+    {A : W.Object μ hμ} {p : GaloisTypeRep K S W hμ A}
     (seq : ApproximationSequence p) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ A)) (hι : #ι ≤ seq.τ) :
     IsMajorityValue seq Z p.hν p.host (typeJoint (p := p) Z) := by
@@ -74,7 +74,7 @@ theorem infra_72_majority_eq_type {K : AbstractElementaryClass.{u}} {S : SystemS
 
 theorem infra_72_majority_unique {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ} {p : TupleOver K S W hμ A}
+    {A : W.Object μ hμ} {p : GaloisTypeRep K S W hμ A}
     (seq : ApproximationSequence p) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ A))
     {ν₁ ν₂ : Cardinal.{u}} {hν₁ : ν₁ ∈ W.eligible} {hν₂ : ν₂ ∈ W.eligible}
@@ -123,7 +123,7 @@ theorem infra_72_moves_agree_scheme {K : AbstractElementaryClass.{u}} {S : Syste
     {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    {q : TupleOver K S W hν A} (seq : ApproximationSequence q) {ι : Type u}
+    {q : GaloisTypeRep K S W hν A} (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B))
     (Z0 Z1 : ι → Occurrence K S (W.asSystem hν A))
     (hmove0 : General.infra_78_isMoveMixed f seq Z Z0)
@@ -216,7 +216,7 @@ structure Infra72TestingTail {K : AbstractElementaryClass.{u}} {S : SystemShape.
     Nonempty (ApproximateRetraction K S W hμ A B incl)
 
 theorem infra_72_testing_tail_of {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackageCore W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackageCore W) [CategoricalInUnboundedlyMany K]
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R)
     (fs : W.template.FiniteSupport) (N : General.NaturalPresentation W fs (fun J _ => IsPadded J))
     (Q : ∀ fs' : W.template.FiniteSupport, General.NaturalPresentation W fs' (fun J _ => IsPadded J) → Prop)
@@ -288,7 +288,7 @@ theorem infra_72_testing_tail_of {K : AbstractElementaryClass.{u}} {S : SystemSh
       have hcomm' := hcomm v x
       rwa [hTw] at hcomm'
     obtain ⟨ψ, hψ, -⟩ := (W.diagram_iso P A _ _ h0).1 (W.diagram_empty P A)
-    let val (v : S.Vertex) (t : SupportTerm (fs.Lab v) (fs.arity v) (RetWell μ)) :=
+    let val (v : S.Vertex) (t : EMTerm (fs.Lab v) (fs.arity v) (RetWell μ)) :=
       ψ.onVertex v (N.e hμ (RetWell μ) hRcard v (fs.realize v t))
     have one (i : lvlOrder μ) : ∃ r : SystemArrow K S (W.asSystem hμ B) (W.asSystem hμ A),
         W.permitted (X := B) (Y := A) r ∧
@@ -349,7 +349,7 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): split so that Section 8 
 presentation (Definition 5.2(2), aec.tex 2103 "Fixed distinguished data are included in this
 request"; `DDFixedPres`). -/
 theorem infra_72_testing_tail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     Nonempty (Infra72TestingTail W R) := by
   obtain ⟨fs, ⟨N⟩⟩ := General.general_presentationData_F W hW
@@ -419,7 +419,7 @@ theorem infra_72_fragment_diagram_scheme {K : AbstractElementaryClass.{u}} {S : 
     (hf : W.permitted (X := A) (Y := B) f)
     (ψ : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hψ : W.permitted (X := A) (Y := B) ψ)
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) {uIdx cIdx wι : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (Wfrag : wι → Occurrence K S (W.asSystem hν A))
     (hagree : ∀ w, ψ.mapOcc (Wfrag w) = f.mapOcc (Wfrag w))
@@ -501,7 +501,7 @@ theorem infra_72_pulled_is_move {K : AbstractElementaryClass.{u}} {S : SystemSha
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (ψ : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hψ : W.permitted (X := A) (Y := B) ψ)
-    {q : TupleOver K S W hν A} (seq : ApproximationSequence q) {ι : Type u}
+    {q : GaloisTypeRep K S W hν A} (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B))
     (Z' : ι → Occurrence K S (W.asSystem hν A))
     (hfamily : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j))
@@ -528,7 +528,7 @@ theorem infra_72_anchored_of_same {K : AbstractElementaryClass.{u}} {S : SystemS
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (ψ : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hψ : W.permitted (X := A) (Y := B) ψ)
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) {uIdx cIdx ι : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (Z' : ι → Occurrence K S (W.asSystem hν A))
     (Z : ι → Occurrence K S (W.asSystem hμ B))
@@ -540,7 +540,7 @@ theorem infra_72_anchored_of_same {K : AbstractElementaryClass.{u}} {S : SystemS
       (typeJoint (p := q) Z')
       (infra_612_anchored eB qB.incl qB.val Z) := by
   let e' : qB.idx ≃ uIdx ⊕ cIdx := eB.symm.trans e
-  let q' : TupleOver K S W hν A := qB.restrict ψ hψ
+  let q' : GaloisTypeRep K S W hν A := qB.restrict ψ hψ
   have hsum : #((uIdx ⊕ cIdx) ⊕ ι) < ν := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
     exact Cardinal.add_lt_of_lt (W.eligible_infinite ν hν) hidx hι
@@ -600,7 +600,7 @@ theorem infra_72_marginal_test_agrees {K : AbstractElementaryClass.{u}} {S : Sys
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (ψ : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hψ : W.permitted (X := A) (Y := B) ψ)
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hMarg : General.IsTiedFreeMixed f (q.marginal e)
       (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx))
@@ -655,7 +655,7 @@ theorem infra_72_tied_step_of_marginal {K : AbstractElementaryClass.{u}} {S : Sy
     (hf : W.permitted (X := A) (Y := B) f)
     (ψ : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hψ : W.permitted (X := A) (Y := B) ψ)
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     {wι : Type u} (Wfrag : wι → Occurrence K S (W.asSystem hν A))
     (hfrag : IsIsolatingFragment q e Wfrag)
@@ -677,7 +677,7 @@ theorem infra_72_tied_step_of_marginal {K : AbstractElementaryClass.{u}} {S : Sy
       (typeJoint (p := q) Z0)
       (infra_612_anchored eB qB.incl qB.val Z) := by
   let e' : qB.idx ≃ uIdx ⊕ cIdx := eB.symm.trans e
-  let q' : TupleOver K S W hν A := qB.restrict ψ hψ
+  let q' : GaloisTypeRep K S W hν A := qB.restrict ψ hψ
   have hFrag := infra_72_fragment_diagram_scheme W hW f hf ψ hψ q qB eB e Wfrag hψW
     hq hB hidx hfrag.1 hExt
   have hSame := hfrag.2 q' e' hB hMarg hFrag
@@ -717,7 +717,7 @@ theorem infra_72_marginal_sequence_long {K : AbstractElementaryClass.{u}} {S : S
     {W : WorkingScheme K S} {R : Set Cardinal.{u}}
     (tail : Infra72TestingTail W R)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
-    {base : W.Object μ hμ} (q : TupleOver K S W hμ base)
+    {base : W.Object μ hμ} (q : GaloisTypeRep K S W hμ base)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hq : q.ν = μ) (hidx : #q.idx < μ) :
     ∃ seq : ApproximationSequence (q.marginal e),
@@ -726,7 +726,7 @@ theorem infra_72_marginal_sequence_long {K : AbstractElementaryClass.{u}} {S : S
       {W : WorkingScheme K S} {R : Set Cardinal.{u}}
       (tail : Infra72TestingTail W R)
       {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
-      {base : W.Object μ hμ} (q : TupleOver K S W hμ base)
+      {base : W.Object μ hμ} (q : GaloisTypeRep K S W hμ base)
       (hq : q.ν = μ) (hidx : #q.idx < μ) :
       ∃ seq : ApproximationSequence q,
         tail.g (max (#q.idx) ℵ₀) ≤ seq.τ ∧ seq.τ + ℵ₀ < #seq.κIndex := by
@@ -775,7 +775,7 @@ theorem infra_72_differing_test {K : AbstractElementaryClass.{u}} {S : SystemSha
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
     (tail : Infra72TestingTail W R)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
-    {base : W.Object μ hμ} (q q' : TupleOver K S W hμ base)
+    {base : W.Object μ hμ} (q q' : GaloisTypeRep K S W hμ base)
     {ι : Type u} (e : q.idx ≃ ι) (e' : q'.idx ≃ ι)
     (hq : q.ν = μ) (hq' : q'.ν = μ) (hι : #ι < μ)
     (hne : ¬ SameGaloisType q q' e e') :
@@ -828,8 +828,8 @@ theorem infra_72_differing_test {K : AbstractElementaryClass.{u}} {S : SystemSha
     intro β c hc
     let Z : β → Occurrence K S (W.asSystem hlevel base) := fun j => General.occMap φ (c j)
     have hDE := hagree β Z hc
-    let p : TupleOver K S W hlevel base := ⟨μ, hlevel, host, incl, hincl, idx, val⟩
-    let p' : TupleOver K S W hlevel base := ⟨μ, hlevel, host', incl', hincl', idx', val'⟩
+    let p : GaloisTypeRep K S W hlevel base := ⟨μ, hlevel, host, incl, hincl, idx, val⟩
+    let p' : GaloisTypeRep K S W hlevel base := ⟨μ, hlevel, host', incl', hincl', idx', val'⟩
     have hL : alignJoint e (typeJoint (p := p) Z) =
         Sum.elim d0 (fun j => General.occMap f0 (c j)) := by
       funext t
@@ -951,7 +951,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
@@ -959,7 +959,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         (A : W.Object ν hν) (B : W.Object μ hμ)
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+        (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
         (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
         ν = μ → ν ∈ T →
         #q.idx < ν → q.ν = ν → qB.ν = ν →
@@ -973,7 +973,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
       {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
       {A : W.Object ν hν} {B : W.Object μ hμ}
       (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-      {q : TupleOver K S W hν A} {qB : TupleOver K S W hμ B}
+      {q : GaloisTypeRep K S W hν A} {qB : GaloisTypeRep K S W hμ B}
       (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} [IsEmpty cIdx]
       (e : q.idx ≃ uIdx ⊕ cIdx) :
       AEC.General.IsTiedFreeMixed f (q.marginal e)
@@ -981,15 +981,15 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         AEC.General.IsTiedFreeMixed f q qB eB := by
     classical
     intro hMarg
-    unfold TupleOver.marginal at hMarg
+    unfold GaloisTypeRep.marginal at hMarg
     let φ : q.idx ≃ uIdx := e.trans (Equiv.sumEmpty uIdx cIdx)
     have hφ (k : uIdx) : φ.symm k = e.symm (Sum.inl k) := by
       simp [φ, Equiv.symm_trans_apply, Equiv.sumEmpty]
     intro seq ι Z Z0 hlong hιτ hιν hmove
-    let qu : TupleOver K S W hν A :=
+    let qu : GaloisTypeRep K S W hν A :=
       { ν := q.ν, hν := q.hν, host := q.host, incl := q.incl, incl_arrow := q.incl_arrow,
         idx := uIdx, val := fun k => q.val (e.symm (Sum.inl k)) }
-    let quB : TupleOver K S W hμ B :=
+    let quB : GaloisTypeRep K S W hμ B :=
       { ν := qB.ν, hν := qB.hν, host := qB.host, incl := qB.incl, incl_arrow := qB.incl_arrow,
         idx := uIdx, val := fun k => qB.val ((eB.symm.trans e).symm (Sum.inl k)) }
     have hMarg' : AEC.General.IsTiedFreeMixed f qu quB (Equiv.refl uIdx) := by
@@ -1118,7 +1118,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
       {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T) {A B : W.Object μ hμ}
       (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
       (hf : W.permitted (X := A) (Y := B) f)
-      (q : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B)
+      (q : GaloisTypeRep K S W hμ A) (qB : GaloisTypeRep K S W hμ B)
       (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
       {wι : Type u} (Wfrag : wι → Occurrence K S (W.asSystem hμ A))
       (hfrag : IsIsolatingFragment q e Wfrag)
@@ -1183,7 +1183,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
         (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
         (hψ : W.permitted (X := A) (Y := B) ψ)
-        (q : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B)
+        (q : GaloisTypeRep K S W hμ A) (qB : GaloisTypeRep K S W hμ B)
         (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
         (hTied : General.IsTiedFreeMixed f (q.marginal e)
           (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx))
@@ -1240,7 +1240,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
     exact infra_72_tied_step_of_marginal W hW f hf ψ hψ q qB eB e Wfrag hfrag hExt
       hq hB hidx le_rfl hψW seq hψF Z Z' hZ Z0 hmove hlong hιτ hι hMarg
   have infra_72_tied_of_isolated_scheme_pos {K : AbstractElementaryClass.{u}}
-      {S : SystemShape.{u}} [CategoricalUnbounded K]
+      {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
       (W : WorkingScheme K S) (hW : IsWorkingPackage W)
       (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
       ∃ T, ∃ _hT : EligibleSubclass R T,
@@ -1248,7 +1248,7 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
           (A : W.Object ν hν) (B : W.Object μ hμ)
           (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
           (hf : W.permitted (X := A) (Y := B) f)
-          (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+          (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
           (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
           ν = μ → ν ∈ T →
           #q.idx < ν → q.ν = ν → qB.ν = ν → Nonempty cIdx →

@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section10.MinimalData
+public import AEC.Section10.MinimalTypeData
 
 @[expose] public section
 
@@ -13,7 +13,7 @@ open FirstOrder Cardinal
 
 /-- **Definition 10.3.** `a ∈ P(M)` when some strong section of size `λ₀`, containing `M₀` and
 `a`, computes `tp(a/M₀) = p₀`. -/
-def InPointSet {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
+def InPointSet {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (a : M.carrier) : Prop :=
   ∃ (N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier N.carrier)
     (g : Language.Embedding K.τ N.carrier M.carrier) (b : N.carrier),
@@ -21,7 +21,7 @@ def InPointSet {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model 
     g.comp f = incl ∧ g b = a ∧ D.realizes N f b
 
 /-- Strong maps carry P-points along a map of copies of `M₀`. -/
-theorem inPointSet_map {K : AbstractElementaryClass.{u}} (D : MinimalData K) {M N : Model K.τ}
+theorem inPointSet_map {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) {M N : Model K.τ}
     (g : Language.Embedding K.τ M.carrier N.carrier) (hg : K.Strong g)
     {c : Language.Embedding K.τ D.M0.carrier M.carrier}
     {c' : Language.Embedding K.τ D.M0.carrier N.carrier} (hc : g.comp c = c')
@@ -33,7 +33,7 @@ theorem inPointSet_map {K : AbstractElementaryClass.{u}} (D : MinimalData K) {M 
 
 /-- A finite ordered list of distinct points of `P(M)` is independent when, in a section of size
 `λ₀`, its type over `M₀` is the product of the corresponding copies of `p₀`. -/
-structure FiniteIndependent {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+structure FiniteIndependent {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (xs : List M.carrier) : Prop where
   nodup : xs.Nodup

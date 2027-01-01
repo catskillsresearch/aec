@@ -48,16 +48,16 @@ private theorem pullList_map {α β : Type u} (g : α → β) (l : List β)
   | cons a as ih =>
     simp [pullList, ih, Classical.choose_spec (h a (List.mem_cons.mpr (Or.inl rfl)))]
 
-theorem infra_10_7_image (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_7_image (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (B N : Model K.τ) (copy : Language.Embedding K.τ D.M0.carrier B.carrier)
     (g : Language.Embedding K.τ B.carrier N.carrier)
     (hB : K.Mem B) (hN : K.Mem N) (hcopy : K.Strong copy) (hg : K.Strong g)
-    (hBcard : D.lam0 ≤ Model.card B) (hls0 : ls K ≤ D.lam0)
+    (hBcard : D.lam0 ≤ Model.card B) (hls0 : lsNumber K ≤ D.lam0)
     (F : List B.carrier) (hF : FiniteIndependent D B copy F) :
     FiniteIndependent D N (g.comp copy) (F.map g) := by
   classical
-  have hinf : ℵ₀ ≤ D.lam0 := (isLSBound_ls K).1.trans hls0
+  have hinf : ℵ₀ ≤ D.lam0 := (hasLSTBound_lsNumber K).1.trans hls0
   refine ⟨(List.nodup_map_iff g.injective).mpr hF.nodup, ?_, ?_⟩
   · intro a ha
     obtain ⟨b, hb, rfl⟩ := List.mem_map.mp ha
@@ -140,19 +140,19 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Finite lists of points of `H`, read as tuples over `X` through `incl`. -/
-noncomputable def pointsOver (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) {X H : SMObject K D.lam0}
+noncomputable def pointsOver (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) {X H : SMObject K D.lam0}
     (incl : SystemArrow K oneVertexShape
       ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 X)
       ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 H))
     (hincl : (singleModelData_of_categorical K).scheme.permitted (X := X) (Y := H) incl)
     {idx : Type u} (v : idx → H.model.carrier) :
-    TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 X :=
+    GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 X :=
   asTuple (W := (singleModelData_of_categorical K).scheme) (idx := idx) incl hincl
     (fun i => H.occ (v i))
 
-theorem lamClosed_wide_lt (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) :
+theorem lamClosed_wide_lt (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) :
     infra_75_wide (singleModelData_of_categorical K) ℵ₀ < D.lam0 := by
   let P := singleModelData_of_categorical K
   have hμ : D.lam0 ∈ P.eligible := hD0.2.1
@@ -198,7 +198,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Joint diagrams `D^K(u, Z) = D^K(v, Z')` at every test size `ρ` with `ℵ₀ ≤ ρ < μ`. -/
-def JointAgree {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) (μ : Cardinal.{u})
+def JointAgree {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K) (μ : Cardinal.{u})
     {n : ℕ} {β : Type u} {M N : Model K.τ} (u : Fin n → M.carrier) (v : Fin n → N.carrier)
     (Zm : β → M.carrier) (Zn : β → N.carrier) : Prop :=
   ∀ ρ : Cardinal.{u}, aleph0 ≤ ρ → ρ < μ →
@@ -206,14 +206,14 @@ def JointAgree {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) (μ : Ca
       (h1 : SD.t ρ ≤ Model.card M) (h2 : SD.t ρ ≤ Model.card N),
       SD.same hj hM hN h1 h2 (Sum.elim u Zm) (Sum.elim v Zn)
 
-theorem JointAgree.symm {K : AbstractElementaryClass.{u}} {SD : StableDiagram K}
+theorem JointAgree.symm {K : AbstractElementaryClass.{u}} {SD : StabilizedTypeDiagram K}
     {μ : Cardinal.{u}} {n : ℕ} {β : Type u} {M N : Model K.τ} {u : Fin n → M.carrier}
     {v : Fin n → N.carrier} {Zm : β → M.carrier} {Zn : β → N.carrier}
     (h : JointAgree SD μ u v Zm Zn) : JointAgree SD μ v u Zn Zm := by
   intro ρ h0 hρ hj hN hM h2 h1
   exact SD.symm hj hM hN h1 h2 _ _ (h ρ h0 hρ hj hM hN h1 h2)
 
-theorem JointAgree.trans {K : AbstractElementaryClass.{u}} {SD : StableDiagram K}
+theorem JointAgree.trans {K : AbstractElementaryClass.{u}} {SD : StabilizedTypeDiagram K}
     {μ : Cardinal.{u}} {n : ℕ} {β : Type u} {M N Q : Model K.τ} {u : Fin n → M.carrier}
     {v : Fin n → N.carrier} {w : Fin n → Q.carrier} {Zm : β → M.carrier} {Zn : β → N.carrier}
     {Zq : β → Q.carrier} (hNm : K.Mem N)
@@ -228,7 +228,7 @@ theorem JointAgree.trans {K : AbstractElementaryClass.{u}} {SD : StableDiagram K
 `a`, with its copy `fa` of `M₀`): its entries realize `p₀`, and each entry lies outside a
 λ₀-model strong in `N` containing `A` and all preceding entries (aec.tex 4076: "A product can be
 witnessed by successive free realizations in models containing all preceding entries"). -/
-def IsProductOverModel {K : AbstractElementaryClass.{u}} (D : MinimalData K) {A N : Model K.τ}
+def IsProductOverModel {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) {A N : Model K.τ}
     (fa : Language.Embedding K.τ D.M0.carrier A.carrier)
     (a : Language.Embedding K.τ A.carrier N.carrier) (u : List N.carrier) : Prop :=
   (∀ x ∈ u, D.realizes N (a.comp fa) x) ∧
@@ -243,7 +243,7 @@ def IsProductOverModel {K : AbstractElementaryClass.{u}} (D : MinimalData K) {A 
 /-- "`u` has product with `Z` over `M₀`" for a list of copies of `p₀` (aec.tex 4084): in a strong
 extension `N'` of the host `N ⊇ B`, `u` is a product of copies of `p₀` over a λ₀-model `A`
 containing the copy of `M₀` and the test `Z ⊆ B`. -/
-def HasProductWithOverM0 {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+def HasProductWithOverM0 {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (B : PointedModel K D) {N : Model K.τ} (g : Language.Embedding K.τ B.M.carrier N.carrier)
     (u : List N.carrier) {β : Type u} (Z : β → B.M.carrier) : Prop :=
   ∃ (N' : Model K.τ) (h : Language.Embedding K.τ N.carrier N'.carrier) (A : Model K.τ)
@@ -254,7 +254,7 @@ def HasProductWithOverM0 {K : AbstractElementaryClass.{u}} (D : MinimalData K)
     IsProductOverModel D fa a (u.map h)
 
 /-- A closure-tail level above `ℵ₀` of the single-model data is a closed level. -/
-theorem closedLevel_of_closureTail {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem closedLevel_of_closureTail {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {T : Set Cardinal.{u}} {μ : Cardinal.{u}}
     (hμ : μ ∈ General.closureTail (singleModelData_of_categorical K) T) (h0 : ℵ₀ < μ) :
     ClosedLevel K (singleModelData_of_categorical K).E (singleModelData_of_categorical K).D
@@ -299,7 +299,7 @@ theorem infra_10_7_product_unique
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (l l' q j j' : TupleOver K oneVertexShape P.scheme hμ A)
+    (l l' q j j' : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (el : l.idx ≃ l'.idx) (e : l.idx ⊕ q.idx ≃ j.idx) (e' : l'.idx ⊕ q.idx ≃ j'.idx)
     (hl' : l'.ν = μ) (hlν : l.ν = μ) (hq : q.ν = μ) (hj : j.ν = μ) (hj' : j'.ν = μ)
     (hlσ : #l.idx ≤ σ) (hqσ : #q.idx ≤ σ)
@@ -330,7 +330,7 @@ theorem infra_10_7_product_exchange
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     (h0 : μ ∈ recursionClosedLevels P ℵ₀)
     {A : P.scheme.Object μ hμ}
-    (a p z ap az J : TupleOver K oneVertexShape P.scheme hμ A)
+    (a p z ap az J : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e1 : a.idx ⊕ p.idx ≃ ap.idx) (e2 : ap.idx ⊕ z.idx ≃ J.idx) (e3 : a.idx ⊕ z.idx ≃ az.idx)
     (e4 : az.idx ⊕ p.idx ≃ J.idx)
     (ha : a.ν = μ) (hp : p.ν = μ) (hz : z.ν = μ) (hap : ap.ν = μ) (haz : az.ν = μ)
@@ -456,7 +456,7 @@ private theorem exists_list_map_eq {α β : Type u} (f : α → β) :
 /-- One successor choice by saturation (aec.tex 4080): inside `M` (of size `μ`, a level of the
 single-model scheme) a copy `y` of the list `xs` of `N` over a parameter set `Par` of size `< μ`,
 witnessed by a strong `k : M → N` agreeing with `g` on `Par` and carrying `y` onto `xs`. -/
-theorem infra_10_7_st_copies_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_7_st_copies_step (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {μ : Cardinal.{u}} (hμ : μ ∈ (singleModelData_of_categorical K).eligible)
     (M N : Model K.τ) (hM : K.Mem M) (hN : K.Mem N) (hcM : Model.card M = μ)
     (g : Language.Embedding K.τ M.carrier N.carrier) (hg : K.Strong g)
@@ -522,8 +522,8 @@ open FirstOrder Cardinal
 /-- A known product of the `p^B` (successive free realizations over models containing `B` and the
 preceding entries) has product with any test `Z ⊆ B` of size at most `λ₀` over `M₀`: restrict to
 a λ₀-section of `B` containing `M₀` and `Z`. -/
-theorem infra_10_7_st_known (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_st_known (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (B : PointedModel K D) (hB : K.Mem B.M) (N₀ : Model K.τ)
     (g₀ : Language.Embedding K.τ B.M.carrier N₀.carrier) (ys : List N₀.carrier)
     (hN₀ : K.Mem N₀) (hg₀ : K.Strong g₀)
@@ -603,7 +603,7 @@ section
 - note: the level-µ case of `infra_10_7_st_testing`: when both hosts have the size µ of the base,
   agreement of the joint diagrams with every test of the uniform comparison size g(ℵ₀)+LS(K) (read
   below λ₀) gives an amalgam over B identifying the lists. Diagram equality is moved to every
-  test size below µ by `StableDiagram.same_relevel` (Prop 4.2), then Theorem 4.11(2)
+  test size below µ by `StabilizedTypeDiagram.same_relevel` (Prop 4.2), then Theorem 4.11(2)
   (`ClosedLevel.exists_tuple_amalgam`) applies.
 - excerpt: Since $ D^{K}$ (x, Z) \(= D^{K} (x_{j},\) Z), the two candidate types over B agree on every test of the uniform comparison size. Bounded testing makes their full types equal. This proves the converse.
 -/
@@ -618,15 +618,15 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_7_st_testing_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) :
+theorem infra_10_7_st_testing_level (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) :
     ∀ (μ : Cardinal.{u}), ClosedLevel K (singleModelData_of_categorical K).E (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ →
     ∀ (B N N₀ : Model K.τ), Model.card B = μ → Model.card N = μ → Model.card N₀ = μ →
     K.Mem B → ∀ (g : Language.Embedding K.τ B.carrier N.carrier)
       (g₀ : Language.Embedding K.τ B.carrier N₀.carrier),
       K.Mem N → K.Mem N₀ → K.Strong g → K.Strong g₀ →
       ∀ (n : ℕ) (xs : Fin n → N.carrier) (ys : Fin n → N₀.carrier),
-        (∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K → ∀ Z : β → B.carrier,
+        (∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + lsNumber K → ∀ Z : β → B.carrier,
           JointAgree (singleModelData_of_categorical K).D D.lam0 xs ys (g ∘ Z) (g₀ ∘ Z)) →
         ∃ (N' : Model K.τ) (h : Language.Embedding K.τ N.carrier N'.carrier)
           (h₀ : Language.Embedding K.τ N₀.carrier N'.carrier),
@@ -635,8 +635,8 @@ theorem infra_10_7_st_testing_level (K : AbstractElementaryClass.{u}) [Categoric
   classical
   intro μ hμ B N N₀ hBc hNc hN₀c hB g g₀ hN hN₀ hg hg₀ n xs ys htest
   set SM := singleModelData_of_categorical K
-  set σ₀ := SM.g aleph0 + ls K
-  have hls : aleph0 ≤ ls K := (isLSBound_ls K).1
+  set σ₀ := SM.g aleph0 + lsNumber K
+  have hls : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
   have hσ₀inf : aleph0 ≤ σ₀ := hls.trans le_add_self
   have hσ₀l : σ₀ < D.lam0 :=
     Cardinal.add_lt_of_lt (hD0.1.le) (hD0.closedLevel.g_lt le_rfl hD0.1) hD0.closedLevel.ls_lt
@@ -674,10 +674,10 @@ section
 # Support for `infra_10_7_st_uniq` (aec.tex 4084)
 
 Small facts used to compare products of copies of `p₀` through λ₀-sections:
-* `MinimalData.realizes_strong`: strong maps over `M₀` preserve and reflect realizing `p₀`
+* `MinimalTypeData.realizes_strong`: strong maps over `M₀` preserve and reflect realizing `p₀`
   (Definition 10.3: "Strong embeddings over M₀ preserve and reflect both membership in P").
 * `JointAgree.of_strong_list`: a strong embedding carrying one list and test onto another
-  identifies their joint diagrams (Prop 4.2, `StableDiagram.of_strong`).
+  identifies their joint diagrams (Prop 4.2, `StabilizedTypeDiagram.of_strong`).
 * `IsProductOverModel.restrict`: a product over a λ₀-model is a product over any λ₀-model strong
   in it (restriction of parameters).
 * `exists_section_two`: two κ-models strong in `W` lie in one κ-section of `W` (Löwenheim–Skolem
@@ -694,7 +694,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem MinimalData.realizes_strong {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem MinimalTypeData.realizes_strong {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) {M N : Model K.τ} (f : Language.Embedding K.τ D.M0.carrier M.carrier)
     (g : Language.Embedding K.τ M.carrier N.carrier) (hM : K.Mem M) (hN : K.Mem N)
     (hf : K.Strong f) (hg : K.Strong g) (x : M.carrier) :
@@ -704,7 +704,7 @@ theorem MinimalData.realizes_strong {K : AbstractElementaryClass.{u}} (D : Minim
   rw [← D.singleton N, ← D.singleton M]
   exact h.symm
 
-theorem JointAgree.of_strong {K : AbstractElementaryClass.{u}} {SD : StableDiagram K}
+theorem JointAgree.of_strong {K : AbstractElementaryClass.{u}} {SD : StabilizedTypeDiagram K}
     (lam : Cardinal.{u}) {n : ℕ} {β : Type u} {M N : Model K.τ}
     (f : Language.Embedding K.τ M.carrier N.carrier) (hf : K.Strong f)
     (x : Fin n → M.carrier) (y : Fin n → N.carrier) (hxy : ∀ i, f (x i) = y i)
@@ -717,7 +717,7 @@ theorem JointAgree.of_strong {K : AbstractElementaryClass.{u}} {SD : StableDiagr
   | inl i => simp [hxy]
   | inr b => simp [hZ]
 
-theorem JointAgree.of_strong_list {K : AbstractElementaryClass.{u}} {SD : StableDiagram K}
+theorem JointAgree.of_strong_list {K : AbstractElementaryClass.{u}} {SD : StabilizedTypeDiagram K}
     (lam : Cardinal.{u}) {n : ℕ} {β : Type u} {M N : Model K.τ}
     (f : Language.Embedding K.τ M.carrier N.carrier) (hf : K.Strong f)
     (l1 : List M.carrier) (l2 : List N.carrier) (h1 : l1.length = n) (h2 : l2.length = n)
@@ -732,7 +732,7 @@ theorem JointAgree.of_strong_list {K : AbstractElementaryClass.{u}} {SD : Stable
   | inl i => simp
   | inr b => simp [hZ]
 
-theorem IsProductOverModel.restrict {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem IsProductOverModel.restrict {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {A P Q : Model K.τ} {fP : Language.Embedding K.τ D.M0.carrier P.carrier}
     {e : Language.Embedding K.τ P.carrier Q.carrier} {w : List Q.carrier}
     (hw : IsProductOverModel D fP e w) {fa : Language.Embedding K.τ D.M0.carrier A.carrier}
@@ -746,7 +746,7 @@ theorem IsProductOverModel.restrict {K : AbstractElementaryClass.{u}} {D : Minim
     hprev, hout⟩
 
 theorem exists_section_two (K : AbstractElementaryClass.{u}) (κ : Cardinal.{u})
-    (hls : ls K ≤ κ) (hinf : aleph0 ≤ κ) {W M1 M2 : Model K.τ} (hW : K.Mem W)
+    (hls : lsNumber K ≤ κ) (hinf : aleph0 ≤ κ) {W M1 M2 : Model K.τ} (hW : K.Mem W)
     (f1 : Language.Embedding K.τ M1.carrier W.carrier)
     (f2 : Language.Embedding K.τ M2.carrier W.carrier) (hf1 : K.Strong f1) (hf2 : K.Strong f2)
     (h1 : Model.card M1 = κ) (h2 : Model.card M2 = κ) :
@@ -785,7 +785,7 @@ section
   the copy of `M₀`, `a` a realization of `p₀` outside `X` and `b` a realization of `p₀` outside
   `Y`. The tied free lift of `tp(a/X)` to `Y` exists (Theorem 6.10); its restriction to `X` is
   `tp(a/X)`, so it realizes `p₀` (strong maps preserve and reflect realizing `p₀`), and it is
-  outside `Y` (Lemma 10.1). Proposition 10.2 (`MinimalData.unique_ext`) identifies it with `b`
+  outside `Y` (Lemma 10.1). Proposition 10.2 (`MinimalTypeData.unique_ext`) identifies it with `b`
   over `Y`. No hypothesis is added: this is the paper's identification of "the unique
   nonalgebraic extension" with the free extension.
 -/
@@ -801,32 +801,32 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- `λ₀` is closed for the `ℵ₀`-recursion of the single-model data. -/
-theorem lamClosed_rec0 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) :
+theorem lamClosed_rec0 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) :
     D.lam0 ∈ recursionClosedLevels (singleModelData_of_categorical K) ℵ₀ :=
   (hD0.2.2.1 ℵ₀ le_rfl hD0.1).1
 
 /-- `λ₀` is closed for the recursion at every infinite size below it. -/
-theorem lamClosed_rec (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ)
+theorem lamClosed_rec (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ)
     (hσl : σ < D.lam0) :
     D.lam0 ∈ recursionClosedLevels (singleModelData_of_categorical K) σ :=
   (hD0.2.2.1 σ hσ hσl).1
 
 /-- The singleton tuple of a point of `H`, over `X` along `incl`. -/
-noncomputable def pointOver (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) {X H : SMObject K D.lam0}
+noncomputable def pointOver (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) {X H : SMObject K D.lam0}
     (incl : SystemArrow K oneVertexShape
       ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 X)
       ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 H))
     (a : H.model.carrier) :
-    TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 X :=
+    GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 X :=
   ⟨D.lam0, hD0.2.1, H, incl, trivial, PUnit.{u + 1}, fun _ => H.occ a⟩
 
 /-- **A nonalgebraic realization of `p₀` is the free lift (Proposition 10.2 with Theorem 6.10
 and Lemma 10.1).** -/
-theorem infra_10_7_free_point (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
+theorem infra_10_7_free_point (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
     (X Y : SMObject K D.lam0)
     (f : SystemArrow K oneVertexShape
       ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 X)
@@ -853,8 +853,8 @@ theorem infra_10_7_free_point (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   have hμ : D.lam0 ∈ P.eligible := hD0.2.1
   have h0 : ℵ₀ < D.lam0 := hD0.1
   have hrec : D.lam0 ∈ recursionClosedLevels P ℵ₀ := lamClosed_rec0 K D hD0
-  have hls : ls K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
-  let p : TupleOver K oneVertexShape P.scheme hμ X := pointOver K D hD0 ip a
+  have hls : lsNumber K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
+  let p : GaloisTypeRep K oneVertexShape P.scheme hμ X := pointOver K D hD0 ip a
   have hpidx : #p.idx ≤ ℵ₀ := by
     show #(PUnit.{u + 1}) ≤ ℵ₀
     exact Cardinal.mk_le_aleph0
@@ -863,7 +863,7 @@ theorem infra_10_7_free_point (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   rcases y with ⟨ν', hν', Hy, iy, hiy, idx, val⟩
   dsimp only at hyν
   subst hyν
-  let y : TupleOver K oneVertexShape P.scheme hμ Y := ⟨D.lam0, hν', Hy, iy, hiy, idx, val⟩
+  let y : GaloisTypeRep K oneVertexShape P.scheme hμ Y := ⟨D.lam0, hν', Hy, iy, hiy, idx, val⟩
   let c : Hy.model.carrier := (val (ey PUnit.unit)).2
   have hval : ∀ i : idx, val i = Hy.occ c := by
     intro i
@@ -991,8 +991,8 @@ open FirstOrder Cardinal
 
 /-- Two equally long products of copies of `p₀` over the same λ₀-model `A`, in λ₀-models `X`
 and `Y`, amalgamate over `A` with one list sent to the other. -/
-theorem infra_10_7_st_uniq_amalg (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_st_uniq_amalg (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (A X Y : Model K.τ) (fa : Language.Embedding K.τ D.M0.carrier A.carrier)
     (a : Language.Embedding K.τ A.carrier X.carrier) (b : Language.Embedding K.τ A.carrier Y.carrier)
     (hA : K.Mem A) (hX : K.Mem X) (hY : K.Mem Y) (hfa : K.Strong fa) (ha : K.Strong a)
@@ -1113,7 +1113,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:316-317
 - step: In particular D^K(x_j, Z) is determined by p₀ and tp(Z/M₀).
 - note: over any λ₀-model containing a copy of M₀ there is a product of n copies of p₀, built by
-  n successive nonalgebraic extensions (Proposition 10.2 / `MinimalData.exists_ext`).
+  n successive nonalgebraic extensions (Proposition 10.2 / `MinimalTypeData.exists_ext`).
 - excerpt: A product can be witnessed by successive free realizations in models containing all preceding entries.
 -/
 
@@ -1129,8 +1129,8 @@ open FirstOrder Cardinal
 
 /-- Over a λ₀-model `P` with a copy of `M₀`, a product of `n` copies of `p₀` exists in a
 λ₀-extension. -/
-theorem infra_10_7_st_uniq_fresh (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_st_uniq_fresh (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (P : Model K.τ) (fP : Language.Embedding K.τ D.M0.carrier P.carrier) (hP : K.Mem P)
     (hfP : K.Strong fP) (hPc : Model.card P = D.lam0) (n : ℕ) :
     ∃ (Q : Model K.τ) (e : Language.Embedding K.τ P.carrier Q.carrier) (w : List Q.carrier),
@@ -1211,8 +1211,8 @@ open FirstOrder Cardinal
 
 /-- A product `u` over the λ₀-model `A` in `X` is a product inside a λ₀-section of `X`
 containing `A`, `u`, and any further set `Ext` of size at most λ₀. -/
-theorem infra_10_7_st_uniq_section (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_st_uniq_section (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (A X : Model K.τ) (fa : Language.Embedding K.τ D.M0.carrier A.carrier)
     (a : Language.Embedding K.τ A.carrier X.carrier) (hA : K.Mem A) (hX : K.Mem X)
     (hfa : K.Strong fa) (ha : K.Strong a) (hAc : Model.card A = D.lam0)
@@ -1319,7 +1319,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- A realization of `p₀` is not a point of `M₀` (`p₀` is nonalgebraic). -/
-theorem MinimalData.realizes_not_base {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem MinimalTypeData.realizes_not_base {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) {N : Model K.τ} (f : Language.Embedding K.τ D.M0.carrier N.carrier)
     (hN : K.Mem N) (hf : K.Strong f) {v : N.carrier} (hv : D.realizes N f v) :
     ∀ m, f m ≠ v := by
@@ -1333,22 +1333,22 @@ theorem MinimalData.realizes_not_base {K : AbstractElementaryClass.{u}} (D : Min
   exact D.nonalgebraic m h
 
 /-- `M₀` as an object of the single-model scheme at `λ₀`. -/
-noncomputable def M0obj (K : AbstractElementaryClass.{u}) (D : MinimalData K) :
+noncomputable def M0obj (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) :
     SMObject K D.lam0 :=
   SMObject.ofModel D.M0 D.inM0 D.card_eq
 
 /-- The coding isomorphism of `M₀`. -/
-noncomputable def M0equiv (K : AbstractElementaryClass.{u}) (D : MinimalData K) :
+noncomputable def M0equiv (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) :
     D.M0.carrier ≃[K.τ] (M0obj K D).model.carrier :=
   SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq
 
-theorem M0equiv_strong (K : AbstractElementaryClass.{u}) (D : MinimalData K) :
+theorem M0equiv_strong (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) :
     K.Strong (M0equiv K D).toEmbedding :=
   strong_of_equiv K (M0equiv K D) D.inM0
 
 
 /-- A strong map between λ₀-models as an arrow between their coding objects. -/
-noncomputable def codedArrow (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+noncomputable def codedArrow (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam : Cardinal.{u}} (hl : lam ∈ (singleModelData_of_categorical K).eligible)
     {M N : Model K.τ} (hM : K.Mem M) (hN : K.Mem N) (hMc : Model.card M = lam)
     (hNc : Model.card N = lam) (g : Language.Embedding K.τ M.carrier N.carrier)
@@ -1363,7 +1363,7 @@ noncomputable def codedArrow (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       (strong_of_equiv K (SMObject.ofModelEquiv M hM hMc).symm (SMObject.ofModel M hM hMc).mem)
       (K.strong_trans _ _ hg (strong_of_equiv K (SMObject.ofModelEquiv N hN hNc) hN)))
 
-theorem codedArrow_apply (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem codedArrow_apply (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam : Cardinal.{u}} (hl : lam ∈ (singleModelData_of_categorical K).eligible)
     {M N : Model K.τ} (hM : K.Mem M) (hN : K.Mem N) (hMc : Model.card M = lam)
     (hNc : Model.card N = lam) (g : Language.Embedding K.τ M.carrier N.carrier)
@@ -1375,8 +1375,8 @@ theorem codedArrow_apply (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   rw [FirstOrder.Language.Equiv.symm_apply_apply]
 
 /-- The list of singletons `(pt i)_{i ∈ δ}` of a λ₀-section `Ns ⊇ M₀`, over `M₀`. -/
-noncomputable def ptList (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (Ns : Model K.τ) (hNs : K.Mem Ns)
+noncomputable def ptList (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (Ns : Model K.τ) (hNs : K.Mem Ns)
     (hNsc : Model.card Ns = D.lam0) (fs : Language.Embedding K.τ D.M0.carrier Ns.carrier)
     (hfs : K.Strong fs) (δ : Type u) (pt : δ → Ns.carrier) :
     TupleList (singleModelData_of_categorical K).scheme hD0.2.1 (M0obj K D) where
@@ -1387,8 +1387,8 @@ noncomputable def ptList (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   indexAt := fun _ => PUnit.{u + 1}
   val := fun i _ => (SMObject.ofModel Ns hNs hNsc).occ (SMObject.ofModelEquiv Ns hNs hNsc (pt i))
 
-instance ptList_finiteEach (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (Ns : Model K.τ) (hNs : K.Mem Ns)
+instance ptList_finiteEach (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (Ns : Model K.τ) (hNs : K.Mem Ns)
     (hNsc : Model.card Ns = D.lam0) (fs : Language.Embedding K.τ D.M0.carrier Ns.carrier)
     (hfs : K.Strong fs) (δ : Type u) (pt : δ → Ns.carrier) :
     (ptList K D hD0 Ns hNs hNsc fs hfs δ pt).FiniteEach :=
@@ -1396,8 +1396,8 @@ instance ptList_finiteEach (K : AbstractElementaryClass.{u}) [CategoricalUnbound
 
 set_option maxHeartbeats 1600000 in
 /-- **Finite sublists have product type over `M₀`** (Definition 10.3 read in Definition 7.10). -/
-theorem infra_10_7_list_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (Ns : Model K.τ)
+theorem infra_10_7_list_indep (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (Ns : Model K.τ)
     (hNs : K.Mem Ns) (hNsc : Model.card Ns = D.lam0)
     (fs : Language.Embedding K.τ D.M0.carrier Ns.carrier) (hfs : K.Strong fs) (δ : Type u)
     (pt : δ → Ns.carrier)
@@ -1464,10 +1464,10 @@ theorem infra_10_7_list_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbo
         have e4 : aBW.onVertex PUnit.unit (eB (d0 m)) = eW (dW (d0 m)) :=
           codedArrow_apply K hμ hB' hW hB'c hWc dW hdW (d0 m)
         rw [e3, e4, hcompx]
-      let x : TupleOver K oneVertexShape P.scheme hμ (M0obj K D) :=
+      let x : GaloisTypeRep K oneVertexShape P.scheme hμ (M0obj K D) :=
         ⟨D.lam0, hμ, Bo, aXB, trivial, Σ _s : Fin n, PUnit.{u + 1},
           fun t => Bo.occ (eB (dsel t.1))⟩
-      let y : TupleOver K oneVertexShape P.scheme hμ Bo := pointOver K D hD0 aBW (eW (h v))
+      let y : GaloisTypeRep K oneVertexShape P.scheme hμ Bo := pointOver K D hD0 aBW (eW (h v))
       have hSx : SameGaloisType (L.subConcat n (fun i => ix i.castSucc)) x (Equiv.refl _)
           (Equiv.refl _) := by
         refine ⟨D.lam0, hμ, Wo, aNW, aBW, trivial, trivial, ?_, ?_⟩
@@ -1595,8 +1595,8 @@ def stE4 (k : ℕ) (β : Type u) :
 
 set_option maxHeartbeats 3200000 in
 /-- **The test passes a product of free points (Proposition 6.12).** -/
-theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (S0 T : SMObject K D.lam0)
     (inclT : SystemArrow K oneVertexShape
       ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 S0)
@@ -1626,9 +1626,9 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
     (hUpt : ∀ k, k < n → ∃ w, gU.onVertex PUnit.unit w = pt k)
     (hZfree : IsTiedFree fU
       (⟨D.lam0, hD0.2.1, T, inclT, trivial, β, fun t => T.occ (zt t)⟩ :
-        TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 S0)
+        GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 S0)
       (⟨D.lam0, hD0.2.1, T, gU, trivial, β, fun t => T.occ (zt t)⟩ :
-        TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 U)
+        GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 U)
       (Equiv.refl _)) :
     ∃ (Q : Model K.τ) (e : Language.Embedding K.τ T.model.carrier Q.carrier)
       (w : List Q.carrier) (W : Model K.τ)
@@ -1664,15 +1664,15 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
     obtain ⟨Sk, f, g, hgf, -, hout⟩ := hstage k hk
     exact hout (f.onVertex PUnit.unit w) ((hgf w).trans hw)
   -- the tuples over `S0`
-  let aK : ℕ → TupleOver K oneVertexShape P.scheme hμ S0 := fun k =>
+  let aK : ℕ → GaloisTypeRep K oneVertexShape P.scheme hμ S0 := fun k =>
     ⟨D.lam0, hμ, T, inclT, trivial, ULift.{u} (Fin k), fun i => T.occ (pt i.down.val)⟩
-  let pK : ℕ → TupleOver K oneVertexShape P.scheme hμ S0 := fun k =>
+  let pK : ℕ → GaloisTypeRep K oneVertexShape P.scheme hμ S0 := fun k =>
     pointOver K D hD0 inclT (pt k)
-  let zS : TupleOver K oneVertexShape P.scheme hμ S0 :=
+  let zS : GaloisTypeRep K oneVertexShape P.scheme hμ S0 :=
     ⟨D.lam0, hμ, T, inclT, trivial, β, fun t => T.occ (zt t)⟩
-  let zU : TupleOver K oneVertexShape P.scheme hμ U :=
+  let zU : GaloisTypeRep K oneVertexShape P.scheme hμ U :=
     ⟨D.lam0, hμ, T, gU, trivial, β, fun t => T.occ (zt t)⟩
-  let azK : ℕ → TupleOver K oneVertexShape P.scheme hμ S0 := fun k =>
+  let azK : ℕ → GaloisTypeRep K oneVertexShape P.scheme hμ S0 := fun k =>
     ⟨D.lam0, hμ, T, inclT, trivial, ULift.{u} (Fin k) ⊕ β,
       Sum.elim (fun i => T.occ (pt i.down.val)) (fun t => T.occ (zt t))⟩
   -- the chain-side products
@@ -1680,10 +1680,10 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
     intro k hk
     obtain ⟨Sk, f, g, hgf, hin, hout⟩ := hstage k hk
     choose sel hsel using hin
-    let x : TupleOver K oneVertexShape P.scheme hμ S0 :=
+    let x : GaloisTypeRep K oneVertexShape P.scheme hμ S0 :=
       ⟨D.lam0, hμ, Sk, f, trivial, ULift.{u} (Fin k),
         fun i => Sk.occ (sel i.down.val i.down.2)⟩
-    let y : TupleOver K oneVertexShape P.scheme hμ Sk := pointOver K D hD0 g (pt k)
+    let y : GaloisTypeRep K oneVertexShape P.scheme hμ Sk := pointOver K D hD0 g (pt k)
     have hSx : SameGaloisType (aK k) x (Equiv.refl _) (Equiv.refl _) := by
       refine ⟨D.lam0, hμ, T, SystemArrow.refl _, g, trivial, trivial, ?_, ?_⟩
       · intro v
@@ -1715,7 +1715,7 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
   have P2 : ∀ k, k ≤ n → IsProductTied (aK k) zS (azK k) (Equiv.refl _) := by
     intro k hk
     choose selU hselU using hUpt
-    let x : TupleOver K oneVertexShape P.scheme hμ S0 :=
+    let x : GaloisTypeRep K oneVertexShape P.scheme hμ S0 :=
       ⟨D.lam0, hμ, U, fU, trivial, ULift.{u} (Fin k),
         fun i => U.occ (selU i.down.val (lt_of_lt_of_le i.down.2 hk))⟩
     have hSx : SameGaloisType (aK k) x (Equiv.refl _) (Equiv.refl _) := by
@@ -1756,7 +1756,7 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
     SystemArrow.comp inclT aTQ
   let wk : ℕ → Q.carrier := fun k => w.getD k (e (pt 0))
   have hwk : ∀ k (hk : k < w.length), wk k = w[k] := fun k hk => List.getD_eq_getElem _ _ hk
-  let zwK : ℕ → TupleOver K oneVertexShape P.scheme hμ S0 := fun k =>
+  let zwK : ℕ → GaloisTypeRep K oneVertexShape P.scheme hμ S0 := fun k =>
     ⟨D.lam0, hμ, Qo, inclQ, trivial, ULift.{u} (Fin k) ⊕ β,
       Sum.elim (fun i => Qo.occ (eQ (wk i.down.val))) (fun t => Qo.occ (eQ (e (zt t))))⟩
   have Tk : ∀ k, k < n → IsProductTied (zwK k) (pK k) (zwK (k + 1)) (stE4 k β) := by
@@ -1782,11 +1782,11 @@ theorem infra_10_7_local_product (K : AbstractElementaryClass.{u}) [CategoricalU
       obtain ⟨y, hy⟩ := hprev ⟨i, hi.trans hkw⟩ (Fin.mk_lt_mk.mpr hi)
       exact ⟨y, hy.trans (hwk i (hi.trans hkw)).symm⟩
     choose ysel hysel using hsel
-    let x : TupleOver K oneVertexShape P.scheme hμ S0 :=
+    let x : GaloisTypeRep K oneVertexShape P.scheme hμ S0 :=
       ⟨D.lam0, hμ, Mo, aSM, trivial, ULift.{u} (Fin k) ⊕ β,
         Sum.elim (fun i => Mo.occ (eM (ysel i.down.val i.down.2)))
           (fun t => Mo.occ (eM (b (zt t))))⟩
-    let y : TupleOver K oneVertexShape P.scheme hμ Mo := pointOver K D hD0 aMQ (eQ (wk k))
+    let y : GaloisTypeRep K oneVertexShape P.scheme hμ Mo := pointOver K D hD0 aMQ (eQ (wk k))
     have hcomm : ∀ u : S0.model.carrier, inclQ.onVertex PUnit.unit u =
         aMQ.onVertex PUnit.unit (aSM.onVertex PUnit.unit u) := by
       intro u
@@ -1915,8 +1915,8 @@ open FirstOrder Cardinal
 
 /-- Uniqueness of products (Proposition 6.12): two equally long lists of copies of `p₀`, each
 having product with the same test `Z ⊆ B` over `M₀`, have the same joint diagram with `Z`. -/
-theorem infra_10_7_st_uniq (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+theorem infra_10_7_st_uniq (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
     ∀ (μ : Cardinal.{u}), ClosedLevel K (singleModelData_of_categorical K).E (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ →
     ∀ (B : PointedModel K D), Model.card B.M = μ → K.Mem B.M →
     ∀ (N N₀ : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier)
@@ -2109,23 +2109,23 @@ def stPt {θ : Cardinal.{u}} {n : ℕ} {α : Type u} (xN : θ.ord.ToType → Lis
     stIdx θ n → α :=
   fun p => (xN (ofLex p).1).getD (ofLex p).2.val d
 
-instance ptList_linearOrder (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (Ns : Model K.τ) (hNs : K.Mem Ns)
+instance ptList_linearOrder (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (Ns : Model K.τ) (hNs : K.Mem Ns)
     (hNsc : Model.card Ns = D.lam0) (fs : Language.Embedding K.τ D.M0.carrier Ns.carrier)
     (hfs : K.Strong fs) (δ : Type u) [LinearOrder δ] (pt : δ → Ns.carrier) :
     LinearOrder (ptList K D hD0 Ns hNs hNsc fs hfs δ pt).δ :=
   inferInstanceAs (LinearOrder δ)
 
-instance ptList_wellFoundedLT (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (Ns : Model K.τ) (hNs : K.Mem Ns)
+instance ptList_wellFoundedLT (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (Ns : Model K.τ) (hNs : K.Mem Ns)
     (hNsc : Model.card Ns = D.lam0) (fs : Language.Embedding K.τ D.M0.carrier Ns.carrier)
     (hfs : K.Strong fs) (δ : Type u) [LinearOrder δ] [WellFoundedLT δ] (pt : δ → Ns.carrier) :
     WellFoundedLT (ptList K D hD0 Ns hNs hNsc fs hfs δ pt).δ :=
   inferInstanceAs (WellFoundedLT δ)
 
 /-- The level hypotheses of Lemma 7.12(1) hold at `λ₀`. -/
-theorem lamClosed_712 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (A : SMObject K D.lam0) :
+theorem lamClosed_712 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (A : SMObject K D.lam0) :
     infra_712_existence_at (singleModelData_of_categorical K) hD0.2.1 A := by
   let P := singleModelData_of_categorical K
   have hμ : D.lam0 ∈ P.eligible := hD0.2.1
@@ -2142,7 +2142,7 @@ theorem lamClosed_712 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
 
 /-- The points of jointly independent copies, read in a λ₀-section: every duplicate-free list of
 them is a product of copies of `p₀`. -/
-theorem infra_10_7_st_points_product {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem infra_10_7_st_points_product {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (B : PointedModel K D) (θ : Cardinal.{u})
     (x : θ.ord.ToType → List B.M.carrier) (n : ℕ) (hlen : ∀ i, (x i).length = n)
     (hind : ∀ l : List θ.ord.ToType, l.Nodup → FiniteIndependent D B.M B.copy (l.flatMap x))
@@ -2214,8 +2214,8 @@ theorem infra_10_7_st_points_product {K : AbstractElementaryClass.{u}} (D : Mini
 /-- **The witnessing chain of the copies (Lemma 7.12(1) / Theorem 7.13).** A λ₀-section
 `Ns ≤ B` containing `M₀`, `Z` and the copies `x_i`, and a witnessing chain with all-dominated
 increments for the list of the points of the copies over `M₀`. -/
-theorem infra_10_7_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_st_chain (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (B : PointedModel K D) (hB : K.Mem B.M) (hcard : D.lam0 < Model.card B.M)
     (β : Type u) (Z : β → B.M.carrier) (θ : Cardinal.{u}) (hθ : θ.IsRegular) (hZ : #β < θ)
     (hθ0 : θ < D.lam0) (x : θ.ord.ToType → List B.M.carrier) (n : ℕ)
@@ -2319,7 +2319,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Products of copies of `p₀` over a λ₀-model are preserved by strong maps of the host. -/
-theorem IsProductOverModel.map {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem IsProductOverModel.map {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     (hD : D.ProductAxioms) {A Q N' : Model K.τ}
     {fa : Language.Embedding K.τ D.M0.carrier A.carrier}
     {e : Language.Embedding K.τ A.carrier Q.carrier} {w : List Q.carrier}
@@ -2354,8 +2354,8 @@ set_option maxHeartbeats 3200000 in
 /-- **A copy has product with the test (local character and Proposition 6.12).** For the
 witnessing chain of `infra_10_7_st_chain`, some copy `x_j` is a product of copies of `p₀` over a
 λ₀-model containing `M₀` and `Z`. -/
-theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (B : PointedModel K D) (hB : K.Mem B.M) (hcard : D.lam0 < Model.card B.M)
     (hcat : Categorical K (Model.card B.M))
     (β : Type u) (Z : β → B.M.carrier) (θ : Cardinal.{u}) (hθ : θ.IsRegular) (hZ : #β < θ)
@@ -2440,7 +2440,7 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       C.toTop.onVertex PUnit.unit ((C.step (le_top : (p : WithTop L.δ) ≤ ⊤)).onVertex PUnit.unit
         w) ≠ PT p := by
     intro p w hw
-    let pT : TupleOver K oneVertexShape P.scheme hμ (C.stage (p : WithTop L.δ)) :=
+    let pT : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage (p : WithTop L.δ)) :=
       asTuple (C.step (le_top : (p : WithTop L.δ) ≤ ⊤)) (C.step_arrow _)
         (C.mark p ⊤ (WithTop.coe_lt_top p))
     let pR := pT.restrict (C.into (p : WithTop L.δ)) (C.into_arrow _)
@@ -2480,7 +2480,7 @@ theorem infra_10_7_st_local (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   let CC := infra_711_belowChain C ⊤ hnc hex
   -- the test over the top stage
   choose zN hzN using hsZ
-  let zT : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤) :=
+  let zT : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤) :=
     ⟨D.lam0, hμ, T, C.toTop, trivial, β, fun t => T.occ (gT (zN t))⟩
   let σ : Cardinal.{u} := max ℵ₀ #β
   have hσ : ℵ₀ ≤ σ := le_max_left _ _

@@ -61,12 +61,12 @@ theorem infra_615_pad_mono_arg {σ σ' b β₀ : Cardinal.{u}} (hσ : σ ≤ σ'
 
 /-- Countable tower closing `{D.t, P.g}` and the profile recursion at every smaller length. -/
 noncomputable def infra_615_tower (P : SingleModelData K) (κ : Cardinal.{u}) : ℕ → Cardinal.{u}
-  | 0 => max κ (Order.succ (max (ls K) ℵ₀))
+  | 0 => max κ (Order.succ (max (lsNumber K) ℵ₀))
   | n + 1 =>
       let prev := infra_615_tower P κ n
       Order.succ (max
         ((2 : Cardinal.{u}) ^ prev ⊔ closureBound P.D.t P.g prev)
-        (infra_69_pad_recursion prev (max (ls K) ℵ₀) prev (Order.succ prev).ord))
+        (infra_69_pad_recursion prev (max (lsNumber K) ℵ₀) prev (Order.succ prev).ord))
 
 
 
@@ -74,7 +74,7 @@ noncomputable def infra_615_tower (P : SingleModelData K) (κ : Cardinal.{u}) : 
 Approximation sequences for the exhaustion are taken at those lengths. -/
 def infra_615_closed (P : SingleModelData K) : Set Cardinal.{u} :=
   {μ | μ ∈ P.eligible ∧ ∀ σ, ℵ₀ ≤ σ → σ < μ → ∀ β₀, β₀ < μ →
-    infra_69_pad_recursion_closed σ (max (ls K) ℵ₀) β₀ μ}
+    infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀) β₀ μ}
 
 theorem infra_615_tail (P : SingleModelData K) :
     infra_615_closed P ⊆ P.eligible ∧
@@ -85,7 +85,7 @@ theorem infra_615_tail (P : SingleModelData K) :
     have hlt : infra_615_tower P κ n <
         max ((2 : Cardinal.{u}) ^ infra_615_tower P κ n ⊔
             closureBound P.D.t P.g (infra_615_tower P κ n))
-          (infra_69_pad_recursion (infra_615_tower P κ n) (max (ls K) ℵ₀)
+          (infra_69_pad_recursion (infra_615_tower P κ n) (max (lsNumber K) ℵ₀)
             (infra_615_tower P κ n) (Order.succ (infra_615_tower P κ n)).ord) :=
       (cantor _).trans_le (le_sup_left.trans (le_max_left _ _))
     exact hlt.trans (Order.lt_succ _)
@@ -93,15 +93,15 @@ theorem infra_615_tail (P : SingleModelData K) :
       infra_615_tower P κ n ≤ ⨆ n, infra_615_tower P κ n :=
     le_ciSup (f := infra_615_tower P κ) bddAbove_of_small n
   refine ⟨fun μ hμ => hμ.1, fun κ => ?_⟩
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let t := P.D.t
   let g := P.g
   let tower := infra_615_tower P κ
   let μ : Cardinal.{u} := ⨆ n, tower n
   have hμge : κ ≤ μ := le_trans (le_max_left _ _) (infra_615_tower_le_iSup P κ 0)
   have hinf : ℵ₀ ≤ μ :=
-    le_trans (le_max_right (ls K) ℵ₀)
-      (le_trans (le_of_lt (Order.lt_succ (max (ls K) ℵ₀)))
+    le_trans (le_max_right (lsNumber K) ℵ₀)
+      (le_trans (le_of_lt (Order.lt_succ (max (lsNumber K) ℵ₀)))
         (le_trans (le_max_right κ _) (infra_615_tower_le_iSup P κ 0)))
   have hSL : μ.IsStrongLimit := by
     refine ⟨(aleph0_pos.trans_le hinf).ne', fun x hx => ?_⟩
@@ -128,10 +128,10 @@ theorem infra_615_tail (P : SingleModelData K) :
       subst hu
       exact (le_sup_right.trans hbound).trans_lt
         (hstep.trans_le (infra_615_tower_le_iSup P κ (n + 1)))
-  have hls : ls K < μ := by
-    refine (Order.lt_succ (ls K)).trans_le ?_
+  have hls : lsNumber K < μ := by
+    refine (Order.lt_succ (lsNumber K)).trans_le ?_
     refine le_trans ?_ (infra_615_tower_le_iSup P κ 0)
-    refine le_trans (Order.succ_le_succ (le_max_left (ls K) ℵ₀))
+    refine le_trans (Order.succ_le_succ (le_max_left (lsNumber K) ℵ₀))
       (le_max_right κ _)
   have hrec : ∀ σ, ℵ₀ ≤ σ → σ < μ → ∀ β₀, β₀ < μ →
       infra_69_pad_recursion_closed σ b β₀ μ := by
@@ -261,7 +261,7 @@ theorem infra_615_realize_in_substrip
       LiftsTuple P.E P.D hB incl μ slotEmb d z := by
   classical
   have hμel : μ ∈ P.eligible := hμ.1
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hL : ClosedLevel K P.E P.D P.g μ :=
     ClosedLevel.of_closurePoint P.tester hμel.1 hμel.2
   by_cases hempty : IsEmpty α
@@ -282,11 +282,11 @@ theorem infra_615_realize_in_substrip
     have hσ : ℵ₀ ≤ σ := le_max_right _ _
     have hσμ : σ < μ := max_lt hα (P.aleph0_lt hμel)
     have hgμ : P.g σ < μ := hL.g_lt hσ hσμ
-    let τ : Cardinal.{u} := max (P.g σ + ls K) ℵ₀
+    let τ : Cardinal.{u} := max (P.g σ + lsNumber K) ℵ₀
     have hτinf : ℵ₀ ≤ τ := le_max_right _ _
     have hτμ : τ < μ :=
       max_lt (add_lt_of_lt (P.aleph0_le hμel) hgμ (P.ls_lt hμel)) (P.aleph0_lt hμel)
-    have hgle : P.g σ + ls K ≤ τ := le_max_left _ _
+    have hgle : P.g σ + lsNumber K ≤ τ := le_max_left _ _
     let κApx : Cardinal.{u} := (2 : Cardinal.{u}) ^ max σ τ
     have hmaxμ : max σ τ < μ := max_lt hσμ hτμ
     have hκμ : κApx < μ := hμel.1.working.strongLimit.isStrongPrelimit hmaxμ
@@ -310,7 +310,7 @@ theorem infra_615_realize_in_substrip
     let toBobj := eB.toEmbedding.comp toB
     have htoBobj : K.Strong toBobj :=
       K.strong_trans _ _ htoB (strong_of_equiv K eB hB)
-    let p : TupleOver K oneVertexShape P.scheme hμel A :=
+    let p : GaloisTypeRep K oneVertexShape P.scheme hμel A :=
       { ν := μ
         hν := hμel
         host := Bobj
@@ -318,7 +318,7 @@ theorem infra_615_realize_in_substrip
         incl_arrow := trivial
         idx := α
         val := fun i => Bobj.occ (eB (d i)) }
-    have hβ₀ : max (max σ τ) (max (ls K) ℵ₀) < μ :=
+    have hβ₀ : max (max σ τ) (max (lsNumber K) ℵ₀) < μ :=
       max_lt (max_lt hσμ hτμ) (max_lt (P.ls_lt hμel) (P.aleph0_lt hμel))
     obtain ⟨seq, hseqτ, hseqκ⟩ :=
       P.exists_approximationSequence hμel A p rfl σ τ κApx hσ hσμ (le_max_left (#α) ℵ₀)
@@ -363,7 +363,7 @@ theorem infra_615_realize_in_substrip
     have h2μ : (2 : Cardinal.{u}) ^ κApx < μ :=
       hμel.1.working.strongLimit.isStrongPrelimit hκμ
     have hSμ : #↥S < μ := hScard.trans_lt h2μ
-    have hsum : #↥S + ls K < μ := add_lt_of_lt (P.aleph0_le hμel) hSμ (P.ls_lt hμel)
+    have hsum : #↥S + lsNumber K < μ := add_lt_of_lt (P.aleph0_le hμel) hSμ (P.ls_lt hμel)
     have hES : Model.card (P.E.obj ↥S) < μ := by
       have hupper := P.E.card_upper (I := ↥S)
       rw [P.E.ell_eq] at hupper
@@ -409,23 +409,23 @@ theorem infra_615_realize_in_substrip
     have hρSle : #(P.E.obj ↥S).carrier ≤ ρS := le_max_left _ _
     have htμ : P.D.t ρS ≤ μ := (hL.t_lt hρSinf hρSμ).le
     have hterms : SameNaturalDiagram K P.E P.D ρS hρSle
-        (fun x => SupportTerm.along eS (supportTermOf P.E x))
-        (fun x => SupportTerm.along sU (supportTermOf P.E x)) :=
+        (fun x => EMTerm.along eS (supportTermOf P.E x))
+        (fun x => EMTerm.along sU (supportTermOf P.E x)) :=
       sameNaturalDiagram_of_pattern
-        (fun x => SupportTerm.along eS (supportTermOf P.E x))
-        (fun x => SupportTerm.along sU (supportTermOf P.E x))
+        (fun x => EMTerm.along eS (supportTermOf P.E x))
+        (fun x => EMTerm.along sU (supportTermOf P.E x))
         (fun _ => rfl)
         (by
           intro c d k l hk hl hk' hl'
-          simp [SupportTerm.along, eS.map_rel_iff, sU.map_rel_iff])
+          simp [EMTerm.along, eS.map_rel_iff, sU.map_rel_iff])
     have hDS : P.D.same hρSle (P.hE I) (P.hE U) (htμ.trans hIA.ge) (htμ.trans hUE.ge)
-        (fun x => P.E.realize (SupportTerm.along eS (supportTermOf P.E x)))
-        (fun x => P.E.realize (SupportTerm.along sU (supportTermOf P.E x))) :=
+        (fun x => P.E.realize (EMTerm.along eS (supportTermOf P.E x)))
+        (fun x => P.E.realize (EMTerm.along sU (supportTermOf P.E x))) :=
       hterms.same hρSinf (htμ.trans hIA.ge) (htμ.trans hUE.ge) (P.hE I) (P.hE U)
-    have hmapI : (fun x => P.E.realize (SupportTerm.along eS (supportTermOf P.E x))) =
+    have hmapI : (fun x => P.E.realize (EMTerm.along eS (supportTermOf P.E x))) =
         fun x => P.E.map eS x := funext fun x => by
       rw [← P.E.realize_along, realize_supportTermOf]
-    have hmapU : (fun x => P.E.realize (SupportTerm.along sU (supportTermOf P.E x))) =
+    have hmapU : (fun x => P.E.realize (EMTerm.along sU (supportTermOf P.E x))) =
         fun x => P.E.map sU x := funext fun x => by
       rw [← P.E.realize_along, realize_supportTermOf]
     have hDS' : P.D.same hρSle (P.hE I) (P.hE U) (htμ.trans hIA.ge) (htμ.trans hUE.ge)
@@ -480,7 +480,7 @@ theorem infra_615_realize_in_substrip
       P.card_obj_eq hμel _ hILcard
     refine ⟨z, ?_⟩
     -- Testing queries are small enough for Lemma 6.14 and the approximation sequence.
-    have hsmall : ∀ {β : Type u} (_hβ : #β ≤ P.g σ + ls K) (ρ : Cardinal.{u})
+    have hsmall : ∀ {β : Type u} (_hβ : #β ≤ P.g σ + lsNumber K) (ρ : Cardinal.{u})
         (_hρinf : ℵ₀ ≤ ρ) (_hρμ : ρ < μ) (q : β → (P.E.obj I).carrier)
         (hjoint : #(α ⊕ β) ≤ ρ)
         (h₀ : P.D.t ρ ≤ Model.card B)
@@ -493,7 +493,7 @@ theorem infra_615_realize_in_substrip
       -- and the saturated joint over `E(S)` matches `d` with `z` on that move.
       -- The approximation sequence is the majority witness that the move does not
       -- change the diagram of `d`; naturality of terms does the same for `z`.
-      let tq : β → SupportTerm P.E.lab P.E.arity I := fun b => supportTermOf P.E (q b)
+      let tq : β → EMTerm P.E.lab P.E.arity I := fun b => supportTermOf P.E (q b)
       let qIdx := Σ b : β, Fin (P.E.arity (tq b).label)
       let qPos : qIdx → I := fun s => (tq s.1).pos s.2
       have hqIdx : #qIdx ≤ χC := by
@@ -529,7 +529,7 @@ theorem infra_615_realize_in_substrip
         exact hle.trans hmul
       -- Old supports of `w0`: the χ-parameter of the closure. The fixed `T★` already
       -- holds the approximation supports, so every move fixes both.
-      let w0Term : α → SupportTerm P.E.lab P.E.arity U := fun i => supportTermOf P.E (w0 i)
+      let w0Term : α → EMTerm P.E.lab P.E.arity U := fun i => supportTermOf P.E (w0 i)
       let rIdx := Σ i : α,
         {k : Fin (P.E.arity (w0Term i).label) // ∃ j : ↥S, (w0Term i).pos k = sU j}
       let rPos : rIdx → ↥S := fun s => Classical.choose s.2.2
@@ -579,18 +579,18 @@ theorem infra_615_realize_in_substrip
         have hlt := (hpat.2 (Sum.inr ⟨b, i⟩) (Sum.inr ⟨b, j⟩)).1
           ((tq b).increasing hij)
         simpa [qPos] using hlt
-      let tq' : β → SupportTerm P.E.lab P.E.arity I := fun b =>
+      let tq' : β → EMTerm P.E.lab P.E.arity I := fun b =>
         ⟨(tq b).label, fun k => qPos' ⟨b, k⟩, hqlt b⟩
       let q' : β → (P.E.obj I).carrier := fun b => P.E.realize (tq' b)
-      let tS : β → SupportTerm P.E.lab P.E.arity ↥S := fun b =>
+      let tS : β → EMTerm P.E.lab P.E.arity ↥S := fun b =>
         ⟨(tq b).label, fun k => ⟨qPos' ⟨b, k⟩, hqS ⟨b, k⟩⟩, hqlt b⟩
       let xS : β → (P.E.obj ↥S).carrier := fun b => P.E.realize (tS b)
       have hq'eq : q' = fun b => P.E.map eS (xS b) := by
         funext b
-        have halong : tq' b = SupportTerm.along eS (tS b) := by
-          apply SupportTerm.ext_of_label_eq rfl
+        have halong : tq' b = EMTerm.along eS (tS b) := by
+          apply EMTerm.ext_of_label_eq rfl
           intro k
-          simp [SupportTerm.along, tq', tS, OrderEmbedding.subtype]
+          simp [EMTerm.along, tq', tS, OrderEmbedding.subtype]
         change P.E.realize (tq' b) = P.E.map eS (P.E.realize (tS b))
         rw [halong, ← P.E.realize_along]
       -- On the moved query, both sides are reindexings of the saturated joint.
@@ -719,14 +719,14 @@ theorem infra_615_realize_in_substrip
               (ht0.trans hcard.ge) (ht0.trans hUE.ge) (ht0.trans hstripCard.ge) _ _ _ h2 hIncl
             rw [hstripEq] at h3
             exact h3
-          let σBig : Cardinal.{u} := max (max σ0 ρJ) (ls K)
+          let σBig : Cardinal.{u} := max (max σ0 ρJ) (lsNumber K)
           have hBig : ℵ₀ ≤ σBig := hσ0.trans ((le_max_left σ0 ρJ).trans (le_max_left _ _))
           have hBigμ : σBig < μ := max_lt (max_lt hσ0μ hρJμ) (P.ls_lt hμel)
           have htBig : P.D.t σBig ≤ μ := (hL.t_lt hBig hBigμ).le
           exact P.D.same_relevel (le_max_left _ _) hσ0 hρJinf
-            ((le_max_left σ0 ρJ).trans (le_max_left _ (ls K)))
-            ((le_max_right σ0 ρJ).trans (le_max_left _ (ls K)))
-            (le_max_right _ (ls K))
+            ((le_max_left σ0 ρJ).trans (le_max_left _ (lsNumber K)))
+            ((le_max_right σ0 ρJ).trans (le_max_left _ (lsNumber K)))
+            (le_max_right _ (lsNumber K))
             hB (P.hE _)
             (ht0.trans hcard.ge) (ht0.trans hstripCard.ge)
             (htBig.trans hcard.ge) (htBig.trans hstripCard.ge)
@@ -735,15 +735,15 @@ theorem infra_615_realize_in_substrip
         have hre : P.D.same hjoint hB (P.hE _) h₀ h₁
             (fun t => (Sum.elim (fun x => incl (P.E.map eS x)) d) (ιr t))
             (fun t => (Sum.elim (fun x => P.E.map uIncl (P.E.map sU x)) z) (ιr t)) := by
-          let σ' : Cardinal.{u} := max (max ρJ ρ) (ls K)
+          let σ' : Cardinal.{u} := max (max ρJ ρ) (lsNumber K)
           have hσ'inf : ℵ₀ ≤ σ' := hρJinf.trans ((le_max_left ρJ ρ).trans (le_max_left _ _))
           have hσ'μ : σ' < μ :=
             max_lt (max_lt hρJμ _hρμ) (P.ls_lt hμel)
           have ht' : P.D.t σ' ≤ μ := (hL.t_lt hσ'inf hσ'μ).le
           exact P.D.same_relevel hsumle hρJinf _hρinf
-            ((le_max_left ρJ ρ).trans (le_max_left _ (ls K)))
-            ((le_max_right ρJ ρ).trans (le_max_left _ (ls K)))
-            (le_max_right _ (ls K)) hB (P.hE _)
+            ((le_max_left ρJ ρ).trans (le_max_left _ (lsNumber K)))
+            ((le_max_right ρJ ρ).trans (le_max_left _ (lsNumber K)))
+            (le_max_right _ (lsNumber K)) hB (P.hE _)
             (htJ.trans hcard.ge) (htJ.trans hstripCard.ge)
             (ht'.trans hcard.ge) (ht'.trans hstripCard.ge)
             h₀ h₁
@@ -782,14 +782,14 @@ theorem infra_615_realize_in_substrip
           (Sum.elim z (fun b => P.E.map (slotEmb) (q b)))
           (Sum.elim z (fun b => P.E.map (slotEmb) (q' b))) := by
         let emb := slotEmb
-        let tL : α → SupportTerm P.E.lab P.E.arity (Jt) :=
-          fun i => SupportTerm.along uIncl (w0Term i)
-        let tR : β → SupportTerm P.E.lab P.E.arity (Jt) :=
-          fun b => SupportTerm.along emb (tq b)
-        let tR' : β → SupportTerm P.E.lab P.E.arity (Jt) :=
-          fun b => SupportTerm.along emb (tq' b)
-        let tA : α ⊕ β → SupportTerm P.E.lab P.E.arity (Jt) := Sum.elim tL tR
-        let tA' : α ⊕ β → SupportTerm P.E.lab P.E.arity (Jt) := Sum.elim tL tR'
+        let tL : α → EMTerm P.E.lab P.E.arity (Jt) :=
+          fun i => EMTerm.along uIncl (w0Term i)
+        let tR : β → EMTerm P.E.lab P.E.arity (Jt) :=
+          fun b => EMTerm.along emb (tq b)
+        let tR' : β → EMTerm P.E.lab P.E.arity (Jt) :=
+          fun b => EMTerm.along emb (tq' b)
+        let tA : α ⊕ β → EMTerm P.E.lab P.E.arity (Jt) := Sum.elim tL tR
+        let tA' : α ⊕ β → EMTerm P.E.lab P.E.arity (Jt) := Sum.elim tL tR'
         have hzl : ∀ (i : α) (b : β) (k : Fin (P.E.arity (w0Term i).label))
             (l : Fin (P.E.arity (tq b).label)),
             uIncl ((w0Term i).pos k) < emb ((tq b).pos l) ↔
@@ -863,21 +863,21 @@ theorem infra_615_realize_in_substrip
           | inl i =>
             cases d with
             | inl j =>
-              simp only [tA, tA', tL, Sum.elim, SupportTerm.along]
+              simp only [tA, tA', tL, Sum.elim, EMTerm.along]
             | inr b =>
-              simp only [tA, tA', tL, tR, tR', Sum.elim, SupportTerm.along]
+              simp only [tA, tA', tL, tR, tR', Sum.elim, EMTerm.along]
               rw [show (⟨k, hk⟩ : Fin (P.E.arity (w0Term i).label)) = ⟨k, hk'⟩ from Fin.ext rfl,
                 show (⟨l, hl⟩ : Fin (P.E.arity (tq b).label)) = ⟨l, hl'⟩ from Fin.ext rfl]
               exact hzl i b ⟨k, hk⟩ ⟨l, hl⟩
           | inr b =>
             cases d with
             | inl j =>
-              simp only [tA, tA', tL, tR, tR', Sum.elim, SupportTerm.along]
+              simp only [tA, tA', tL, tR, tR', Sum.elim, EMTerm.along]
               rw [show (⟨k, hk⟩ : Fin (P.E.arity (tq b).label)) = ⟨k, hk'⟩ from Fin.ext rfl,
                 show (⟨l, hl⟩ : Fin (P.E.arity (w0Term j).label)) = ⟨l, hl'⟩ from Fin.ext rfl]
               exact hlz j b ⟨l, hl⟩ ⟨k, hk⟩
             | inr b' =>
-              simp only [tA, tA', tR, tR', Sum.elim, SupportTerm.along]
+              simp only [tA, tA', tR, tR', Sum.elim, EMTerm.along]
               rw [show (⟨k, hk⟩ : Fin (P.E.arity (tq b).label)) = ⟨k, hk'⟩ from Fin.ext rfl,
                 show (⟨l, hl⟩ : Fin (P.E.arity (tq b').label)) = ⟨l, hl'⟩ from Fin.ext rfl]
               exact hqq b b' ⟨k, hk⟩ ⟨l, hl⟩
@@ -885,13 +885,13 @@ theorem infra_615_realize_in_substrip
           (hσ := hjoint) tA tA' (fun c => by cases c <;> rfl) hord
         have hsame := hnat.same (hσinf := _hρinf) h₁ h₁ (P.hE _) (P.hE _)
         have hreL : ∀ i, P.E.realize (tL i) = z i := fun i => by
-          change P.E.realize (SupportTerm.along uIncl (supportTermOf P.E (w0 i))) = z i
+          change P.E.realize (EMTerm.along uIncl (supportTermOf P.E (w0 i))) = z i
           rw [← P.E.realize_along, realize_supportTermOf P.E (w0 i)]
         have hreR : ∀ b, P.E.realize (tR b) = P.E.map emb (q b) := fun b => by
-          change P.E.realize (SupportTerm.along emb (tq b)) = P.E.map emb (q b)
+          change P.E.realize (EMTerm.along emb (tq b)) = P.E.map emb (q b)
           rw [← P.E.realize_along, realize_supportTermOf P.E (q b)]
         have hreR' : ∀ b, P.E.realize (tR' b) = P.E.map emb (q' b) := fun b => by
-          change P.E.realize (SupportTerm.along emb (tq' b)) = P.E.map emb (q' b)
+          change P.E.realize (EMTerm.along emb (tq' b)) = P.E.map emb (q' b)
           rw [← P.E.realize_along]
         have hfun : (fun c => P.E.realize (tA c)) =
             Sum.elim z (fun b => P.E.map emb (q b)) := by
@@ -918,10 +918,10 @@ theorem infra_615_realize_in_substrip
           (Sum.elim (fun a => seqElt (i, a)) q)
           (Sum.elim (fun a => seqElt (i, a)) q') := by
         intro i
-        let tC : α → SupportTerm P.E.lab P.E.arity I :=
+        let tC : α → EMTerm P.E.lab P.E.arity I :=
           fun a => supportTermOf P.E (seqElt (i, a))
-        let tAll : α ⊕ β → SupportTerm P.E.lab P.E.arity I := Sum.elim tC tq
-        let tAll' : α ⊕ β → SupportTerm P.E.lab P.E.arity I := Sum.elim tC tq'
+        let tAll : α ⊕ β → EMTerm P.E.lab P.E.arity I := Sum.elim tC tq
+        let tAll' : α ⊕ β → EMTerm P.E.lab P.E.arity I := Sum.elim tC tq'
         have hCT : ∀ a b (k : Fin (P.E.arity (tC a).label))
             (l : Fin (P.E.arity (tq b).label)),
             (tC a).pos k < (tq b).pos l ↔ (tC a).pos k < (tq' b).pos l := by
@@ -1014,14 +1014,14 @@ theorem infra_615_realize_in_substrip
         have hσ0 : ℵ₀ ≤ σ0 := le_max_right _ _
         have hσ0ρ : σ0 ≤ ρ := max_le hjoint _hρinf
         have ht0 : P.D.t σ0 ≤ Model.card A.model := (P.D.mono _ _ hσ0ρ).trans htA
-        let σ' : Cardinal.{u} := max (max ρ σ0) (ls K)
+        let σ' : Cardinal.{u} := max (max ρ σ0) (lsNumber K)
         have hσ' : ℵ₀ ≤ σ' := _hρinf.trans ((le_max_left ρ σ0).trans (le_max_left _ _))
         have hσ'μ : σ' < μ := max_lt (max_lt _hρμ (hσ0ρ.trans_lt _hρμ)) (P.ls_lt hμel)
         have ht' : P.D.t σ' ≤ Model.card A.model := (hL.t_lt hσ' hσ'μ).le.trans A.card.ge
         have hAA0 := P.D.same_relevel hjoint _hρinf hσ0
-          ((le_max_left ρ σ0).trans (le_max_left _ (ls K)))
-          ((le_max_right ρ σ0).trans (le_max_left _ (ls K)))
-          (le_max_right _ (ls K)) A.mem A.mem htA htA ht' ht' ht0 ht0 _ _ hAA (le_max_left _ _) id
+          ((le_max_left ρ σ0).trans (le_max_left _ (lsNumber K)))
+          ((le_max_right ρ σ0).trans (le_max_left _ (lsNumber K)))
+          (le_max_right _ (lsNumber K)) A.mem A.mem htA htA ht' ht' ht0 ht0 _ _ hAA (le_max_left _ _) id
         have hEq := (SingleModelData.diagramEq_iff_sameD hμel hμel A A
           (fun t => eA (left t)) (fun t => eA (right t)) hαμ hαμ).mpr
           ⟨A.mem, A.mem, ht0, ht0, hAA0⟩
@@ -1095,16 +1095,16 @@ theorem infra_615_realize_in_substrip
       have hBB' := P.D.trans (le_max_left _ _) hB Bobj.mem hB htB hBc htB _ _ _
         (P.D.symm (le_max_left _ _) Bobj.mem hB hBc htB _ _ hBackL)
         (P.D.trans (le_max_left _ _) Bobj.mem Bobj.mem hB hBc hBc htB _ _ _ hBB hBackR)
-      let σBig : Cardinal.{u} := max (max (max #(α ⊕ β) ℵ₀) ρ) (ls K)
+      let σBig : Cardinal.{u} := max (max (max #(α ⊕ β) ℵ₀) ρ) (lsNumber K)
       have hBig : ℵ₀ ≤ σBig := hσB.trans ((le_max_left _ ρ).trans (le_max_left _ _))
       have hBigμ : σBig < μ :=
         max_lt (max_lt (hσBρ.trans_lt _hρμ) _hρμ) (P.ls_lt hμel)
       have htBig : P.D.t σBig ≤ Model.card B := (hL.t_lt hBig hBigμ).le.trans hcard.ge
       have hdMove : P.D.same hjoint hB hB h₀ h₀ leftB rightB :=
         P.D.same_relevel (le_max_left _ _) hσB _hρinf
-          ((le_max_left _ ρ).trans (le_max_left _ (ls K)))
-          ((le_max_right _ ρ).trans (le_max_left _ (ls K)))
-          (le_max_right _ (ls K)) hB hB htB htB htBig htBig h₀ h₀ _ _ hBB' hjoint id
+          ((le_max_left _ ρ).trans (le_max_left _ (lsNumber K)))
+          ((le_max_right _ ρ).trans (le_max_left _ (lsNumber K)))
+          (le_max_right _ (lsNumber K)) hB hB htB htB htBig htBig h₀ h₀ _ _ hBB' hjoint id
       have hstep := P.D.trans hjoint hB hB (P.hE _) h₀ h₀ h₁ _ _ _ hdMove hmoved
       exact P.D.trans hjoint hB (P.hE _) (P.hE _) h₀ h₁ h₁ _ _ _ hstep
         (P.D.symm hjoint (P.hE _) (P.hE _) h₁ h₁ _ _ hzMove)
@@ -1382,7 +1382,7 @@ theorem infra_615_transport
     LiftsTuple P.E P.D hB f μ (e.trans (sumLexEmbedLeftIncl S (lvlOrder μ))) d z := by
   intro β ρ hρinf hρμ p hj hBc hJc
   have hμel : μ ∈ P.eligible := hμ.1
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hL : ClosedLevel K P.E P.D P.g μ :=
     ClosedLevel.of_closurePoint P.tester hμel.1 hμel.2
   have hQc : P.D.t ρ ≤ Model.card Q := (hL.t_lt hρinf hρμ).le.trans hcQ.ge
@@ -1440,7 +1440,7 @@ theorem infra_615_step
         P.E.map (sumLexEmbedLeftIncl (StripBase (J := J) μ (n + 1)) (lvlOrder μ))
           (prev x) := by
   have hμel : μ ∈ P.eligible := hμ.1
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   let σ : Cardinal.{u} := max (Model.card M) ℵ₀
   have hσ : ℵ₀ ≤ σ := le_max_right _ _
   have hσμ : σ < μ := max_lt hM (P.aleph0_lt hμel)
@@ -1528,7 +1528,7 @@ theorem infra_615_exhaust_embed
       (congrArg (fun e => P.E.map e a) (baseIncl_push μ n)))
   classical
   have hμel : μ ∈ P.eligible := hμ.1
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hL : ClosedLevel K P.E P.D P.g μ :=
     ClosedLevel.of_closurePoint P.tester hμel.1 hμel.2
   obtain ⟨M, j, hj, hMc, hmono, hcov, _⟩ :=
@@ -1641,7 +1641,7 @@ theorem infra_615_transport_emb
     LiftsTuple P.E P.D hB f μ (e.trans eStep) d z := by
   intro β ρ hρinf hρμ p hj hBc hJc
   have hμel : μ ∈ P.eligible := hμ.1
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hL : ClosedLevel K P.E P.D P.g μ :=
     ClosedLevel.of_closurePoint P.tester hμel.1 hμel.2
   have hQc : P.D.t ρ ≤ Model.card Q := (hL.t_lt hρinf hρμ).le.trans hcQ.ge

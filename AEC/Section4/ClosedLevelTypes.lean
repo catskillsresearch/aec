@@ -41,7 +41,7 @@ variable {K : AbstractElementaryClass.{u}}
 
 section Pattern
 
-variable {E : OrderPresentation K} {D : StableDiagram K} {I : Type u} [LinearOrder I]
+variable {E : EMBlueprint K} {D : StabilizedTypeDiagram K} {I : Type u} [LinearOrder I]
   [Nonempty I] {α : Type u}
 
 /-- **The support profile over all old positions determines the placed comparison.** Two
@@ -84,7 +84,7 @@ noncomputable def Placement.singletonCode (P : Placement lab arity I PUnit.{u + 
 positions. -/
 theorem sameProfile_of_singletonCode_eq {P P' : Placement lab arity I PUnit.{u + 1}}
     (h : P.singletonCode = P'.singletonCode) : SameProfile Set.univ P P' := by
-  have key : ∀ (t : SupportTerm lab arity P.J) (t' : SupportTerm lab arity P'.J),
+  have key : ∀ (t : EMTerm lab arity P.J) (t' : EMTerm lab arity P'.J),
       (⟨t.label, fun k => P.cutCode Set.univ (t.pos k)⟩ : SingletonCode lab arity I) =
           ⟨t'.label, fun k => P'.cutCode Set.univ (t'.pos k)⟩ →
         t.label = t'.label ∧ ∀ k (hk : k < arity t.label) (hk' : k < arity t'.label),
@@ -126,7 +126,7 @@ end SingletonCode
 
 section Amalgam
 
-variable {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
+variable {E : EMBlueprint K} {D : StabilizedTypeDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
   {μ : Cardinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I]
   {B₀ B₁ : Model K.τ} {hB₀ : K.Mem B₀} {hB₁ : K.Mem B₁}
   {incl₀ : Language.Embedding K.τ (E.obj I).carrier B₀.carrier}
@@ -158,7 +158,7 @@ end Amalgam
 
 section Base
 
-variable [CategoricalUnbounded K] {E : OrderPresentation K} {D : StableDiagram K}
+variable [CategoricalInUnboundedlyMany K] {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
   {g : Cardinal.{u} → Cardinal.{u}} {μ : Cardinal.{u}}
 
 theorem below_nonempty {μ : Cardinal.{u}} (hμ : aleph0 ≤ μ) : Nonempty (Below μ) :=
@@ -209,7 +209,7 @@ theorem ClosedLevel.exists_tuple_amalgam (hL : ClosedLevel K E D g μ) {σ : Car
     (d₀ : α → B₀.carrier) (d₁ : α → B₁.carrier)
     (hA : K.Mem A) (hB₀ : K.Mem B₀) (hB₁ : K.Mem B₁) (hf₀ : K.Strong f₀) (hf₁ : K.Strong f₁)
     (hcA : Model.card A = μ) (hc₀ : Model.card B₀ = μ) (hc₁ : Model.card B₁ = μ)
-    (htest : ∀ {β : Type u} (_ : #β ≤ g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+    (htest : ∀ {β : Type u} (_ : #β ≤ g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
       (_ : ρ < μ) (p : β → A.carrier) (hjoint : #(α ⊕ β) ≤ ρ)
       (h₀ : D.t ρ ≤ Model.card B₀) (h₁ : D.t ρ ≤ Model.card B₁),
       D.same hjoint hB₀ hB₁ h₀ h₁
@@ -258,7 +258,7 @@ theorem ClosedLevel.tuple_amalgamation_iff (hL : ClosedLevel K E D g μ) {σ : C
         (g₁ : Language.Embedding K.τ B₁.carrier P.carrier),
         K.Mem P ∧ K.Strong g₀ ∧ K.Strong g₁ ∧
         (∀ x, g₀ (f₀ x) = g₁ (f₁ x)) ∧ ∀ i, g₀ (d₀ i) = g₁ (d₁ i)) ↔
-      ∀ {β : Type u} (_ : #β ≤ g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ) (_ : ρ < μ)
+      ∀ {β : Type u} (_ : #β ≤ g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ) (_ : ρ < μ)
         (p : β → A.carrier) (hjoint : #(α ⊕ β) ≤ ρ)
         (h₀ : D.t ρ ≤ Model.card B₀) (h₁ : D.t ρ ≤ Model.card B₁),
         D.same hjoint hB₀ hB₁ h₀ h₁

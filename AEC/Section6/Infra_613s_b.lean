@@ -37,7 +37,7 @@ theorem infra_613s_common_move {K : AbstractElementaryClass.{u}} {S : SystemShap
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    {q : TupleOver K S W hμ A}
+    {q : GaloisTypeRep K S W hμ A}
     (seq seq' : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B)) (hι : #ι < μ) :
     ∃ Z1 : ι → Occurrence K S (W.asSystem hμ A),
@@ -72,11 +72,11 @@ theorem infra_613s_common_move {K : AbstractElementaryClass.{u}} {S : SystemShap
 
 /-- **Proposition 6.13, local character at a bounded query size (any scheme).** -/
 theorem infra_613s_bounded {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (C : General.SameLevelChain W hμ)
-        (p : TupleOver K S W hμ C.unionObj),
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (C : General.LevelKChain W hμ)
+        (p : GaloisTypeRep K S W hμ C.unionObj),
         p.ν = μ → #p.idx < μ → #p.idx < C.δ.cof →
         ∀ τ₀ : Cardinal.{u}, ℵ₀ ≤ τ₀ → τ₀ < μ →
         ∃ (i : Ordinal.{u}) (hi : i < C.δ),
@@ -225,14 +225,14 @@ open FirstOrder Cardinal
 set_option maxHeartbeats 1600000 in
 /-- **Testing reduction for tied freeness (any scheme).** -/
 theorem infra_613s_upto {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (κ : Cardinal.{u}), κ < μ →
         ∃ τ₀ : Cardinal.{u}, ℵ₀ ≤ τ₀ ∧ τ₀ < μ ∧
           ∀ {A B : W.Object μ hμ}
             (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-            (hf : W.permitted (X := A) (Y := B) f) (q : TupleOver K S W hμ B),
+            (hf : W.permitted (X := A) (Y := B) f) (q : GaloisTypeRep K S W hμ B),
             q.ν = μ → #q.idx = κ →
             General.IsTiedFreeUpTo f (q.restrict f hf) q (Equiv.refl _) τ₀ →
             General.IsTiedFree f (q.restrict f hf) q (Equiv.refl _) := by
@@ -306,11 +306,11 @@ open FirstOrder Cardinal
 
 /-- **Proposition 6.13, local character (any scheme).** -/
 theorem infra_613s_local {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (C : General.SameLevelChain W hμ)
-        (p : TupleOver K S W hμ C.unionObj),
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (C : General.LevelKChain W hμ)
+        (p : GaloisTypeRep K S W hμ C.unionObj),
         p.ν = μ → #p.idx < μ → #p.idx < C.δ.cof →
         ∃ (i : Ordinal.{u}) (hi : i < C.δ),
           General.IsTiedFree (C.toUnion i hi)

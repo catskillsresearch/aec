@@ -94,11 +94,11 @@ def IsRestrictIsolatingFragment
     {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (qB : TupleOver K S W hμ B) {uIdx cIdx ι : Type u}
+    (qB : GaloisTypeRep K S W hμ B) {uIdx cIdx ι : Type u}
     (e : qB.idx ≃ uIdx ⊕ cIdx)
     (Z : ι → Occurrence K S (W.asSystem hμ B)) : Prop :=
   #ι < μ ∧
-    ∀ (qB' : TupleOver K S W hμ B) (e' : qB'.idx ≃ uIdx ⊕ cIdx),
+    ∀ (qB' : GaloisTypeRep K S W hμ B) (e' : qB'.idx ≃ uIdx ⊕ cIdx),
       qB'.ν = μ →
       SameGaloisType (qB.marginal e) (qB'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
       W.DiagramEq (X := qB.host) (Y := qB'.host)
@@ -112,9 +112,9 @@ abbrev IsFiniteProductTied := @AEC.IsFiniteProductTied
 def infra_75_markOver {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
     (hf : W.permitted (X := X) (Y := Y) f)
-    (x : TupleOver K S W hμ Y) {bIdx : Type u}
+    (x : GaloisTypeRep K S W hμ Y) {bIdx : Type u}
     (b : bIdx → Occurrence K S (W.asSystem hμ Y)) :
-    TupleOver K S W hμ X where
+    GaloisTypeRep K S W hμ X where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -127,9 +127,9 @@ def infra_75_markOver {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y : W.Obj
 def infra_75_jointOver {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
     (hf : W.permitted (X := X) (Y := Y) f)
-    (x : TupleOver K S W hμ Y) {bIdx : Type u}
+    (x : GaloisTypeRep K S W hμ Y) {bIdx : Type u}
     (b : bIdx → Occurrence K S (W.asSystem hμ Y)) :
-    TupleOver K S W hμ X where
+    GaloisTypeRep K S W hμ X where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -140,19 +140,19 @@ def infra_75_jointOver {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y : W.Ob
     | Sum.inl k => x.val k
     | Sum.inr k => x.incl.mapOcc (b k)
 
-abbrev SameLevelChain := @AEC.SameLevelChain
+abbrev LevelKChain := @AEC.LevelKChain
 
 /-- **Definition 7.7 at one level.** The continuity clause of Definition 7.7 at the eligible
 level `μ'` (aec.tex 2928): along a same-level chain at `μ'` starting over `A`, stage-wise tied
 freeness of a lift `b` of `p` gives tied freeness of `b` over the union. -/
 @[reducible] def ContinuityTiedAt {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    (p : TupleOver K S W hμ A) {μ' : Cardinal.{u}} (hμ' : μ' ∈ W.eligible) : Prop :=
-  ∀ (C' : SameLevelChain W hμ')
+    (p : GaloisTypeRep K S W hμ A) {μ' : Cardinal.{u}} (hμ' : μ' ∈ W.eligible) : Prop :=
+  ∀ (C' : LevelKChain W hμ')
     (g : SystemArrow K S (W.asSystem hμ A)
       (W.asSystem hμ' (C'.obj 0 C'.hlim.1)))
     (_hg : W.permitted (X := A) (Y := C'.obj 0 C'.hlim.1) g)
-    (b : TupleOver K S W hμ' C'.unionObj) (e : p.idx ≃ b.idx),
+    (b : GaloisTypeRep K S W hμ' C'.unionObj) (e : p.idx ≃ b.idx),
     b.ν = μ' →
     IsTiedFreeMixed g p (b.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)) e →
     (∀ (i : Ordinal.{u}) (hi : i < C'.δ),
@@ -167,7 +167,7 @@ freeness of a lift `b` of `p` gives tied freeness of `b` over the union. -/
 of `T5` (Convention 5.3, 2130), inside the closure tail of `C`. -/
 def SatisfiesContinuityTied {S : SystemShape.{u}} {W : WorkingScheme K S} {T5 : Set Cardinal.{u}} (C : LevelClosure W T5)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    (p : TupleOver K S W hμ A) : Prop :=
+    (p : GaloisTypeRep K S W hμ A) : Prop :=
   ∃ T, ∃ hT : Tail W.eligible T, EligibleSubclass T5 T ∧ T ⊆ C.tail ∧
     ∀ μ' (hμ' : μ' ∈ T), μ ≤ μ' → ContinuityTiedAt p (Tail.mem hT hμ')
 

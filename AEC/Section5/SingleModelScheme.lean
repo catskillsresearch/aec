@@ -77,7 +77,7 @@ def oneVertexOcc {M : Model K.τ} {hM : K.Mem M} (a : M.carrier) :
 
 
 /-- The term template of an order presentation: `I ↦ E(I)`, with `E.map` on order embeddings. -/
-def orderPresentationTemplate (E : OrderPresentation K)
+def orderPresentationTemplate (E : EMBlueprint K)
     (hE : ∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Mem (E.obj I)) :
     TermTemplate K oneVertexShape where
   present I := oneVertexObject K (E.obj I) (hE I)
@@ -95,18 +95,18 @@ def orderPresentationTemplate (E : OrderPresentation K)
 
 /-- `D`-diagram equality of two lists at the canonical bound `#α ⊔ ℵ₀`, in models above the
 threshold `t(#α ⊔ ℵ₀)`. -/
-def StableDiagram.SameD (D : StableDiagram K) {α : Type u} (M N : Model K.τ)
+def StabilizedTypeDiagram.SameD (D : StabilizedTypeDiagram K) {α : Type u} (M N : Model K.τ)
     (xs : α → M.carrier) (ys : α → N.carrier) : Prop :=
   ∃ (hM : K.Mem M) (hN : K.Mem N) (hMc : D.t (max #α ℵ₀) ≤ Model.card M)
     (hNc : D.t (max #α ℵ₀) ≤ Model.card N),
     D.same (le_max_left _ _) hM hN hMc hNc xs ys
 
-theorem StableDiagram.SameD.symm {D : StableDiagram K} {α : Type u} {M N : Model K.τ}
+theorem StabilizedTypeDiagram.SameD.symm {D : StabilizedTypeDiagram K} {α : Type u} {M N : Model K.τ}
     {xs : α → M.carrier} {ys : α → N.carrier} (h : D.SameD M N xs ys) : D.SameD N M ys xs := by
   obtain ⟨hM, hN, hMc, hNc, h⟩ := h
   exact ⟨hN, hM, hNc, hMc, D.symm _ hM hN hMc hNc xs ys h⟩
 
-theorem StableDiagram.SameD.trans {D : StableDiagram K} {α : Type u} {M N Q : Model K.τ}
+theorem StabilizedTypeDiagram.SameD.trans {D : StabilizedTypeDiagram K} {α : Type u} {M N Q : Model K.τ}
     {xs : α → M.carrier} {ys : α → N.carrier} {zs : α → Q.carrier}
     (h₁ : D.SameD M N xs ys) (h₂ : D.SameD N Q ys zs) : D.SameD M Q xs zs := by
   obtain ⟨hM, hN, hMc, hNc, h₁⟩ := h₁
@@ -114,7 +114,7 @@ theorem StableDiagram.SameD.trans {D : StableDiagram K} {α : Type u} {M N Q : M
   exact ⟨hM, hQ, hMc, hQc, D.trans _ hM hN hQ hMc hNc hQc xs ys zs h₁ h₂⟩
 
 /-- A stable-diagram function gives categoricity in unboundedly many cardinals. -/
-theorem StableDiagram.categoricalUnbounded (D : StableDiagram K) : CategoricalUnbounded K where
+theorem StabilizedTypeDiagram.categoricalUnbounded (D : StabilizedTypeDiagram K) : CategoricalInUnboundedlyMany K where
   unbounded κ := by
     have hσ : ℵ₀ ≤ max κ ℵ₀ := le_max_right _ _
     exact ⟨D.t (max κ ℵ₀), (le_max_left κ ℵ₀).trans (sigma_lt_t D hσ).le, D.categoricity _ hσ⟩
@@ -214,11 +214,11 @@ theorem lvlEmb_trans {μ ρ κ : Cardinal.{u}} (h₁ : μ ≤ ρ) (h₂ : ρ ≤
 levels (`ClosedLevel K E D g μ`) are available at every eligible `μ` (Thm 4.11 / 6.6). -/
 structure SingleModelData (K : AbstractElementaryClass.{u}) where
   /-- The stable-diagram function of Proposition 4.2. -/
-  D : StableDiagram K
+  D : StabilizedTypeDiagram K
   /-- A further bound under which the levels are closed. -/
   g : Cardinal.{u} → Cardinal.{u}
   /-- The order presentation of Theorem 2.6. -/
-  E : OrderPresentation K
+  E : EMBlueprint K
   /-- The presentations are models of `K`. -/
   hE : ∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Mem (E.obj I)
   /-- `g` is a placed testing bound (Proposition 4.8). -/
@@ -229,14 +229,14 @@ namespace SingleModelData
 variable (P : SingleModelData K)
 
 /-- The levels: closure points of `{D.t, g}` above `ℓ = LS(K)`. -/
-def eligible : Set Cardinal.{u} := {μ | IsClosurePoint {P.D.t, P.g} μ ∧ ls K < μ}
+def eligible : Set Cardinal.{u} := {μ | IsClosurePoint {P.D.t, P.g} μ ∧ lsNumber K < μ}
 
 variable {P}
 variable {μ ν ρ κ : Cardinal.{u}}
 
 theorem aleph0_le (hμ : μ ∈ P.eligible) : ℵ₀ ≤ μ := hμ.1.working.infinite
 
-theorem ls_lt (hμ : μ ∈ P.eligible) : ls K < μ := hμ.2
+theorem ls_lt (hμ : μ ∈ P.eligible) : lsNumber K < μ := hμ.2
 
 /-- The levels are strictly closed under `D.t`. -/
 theorem t_lt (hμ : μ ∈ P.eligible) {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (h : σ < μ) :
@@ -244,7 +244,7 @@ theorem t_lt (hμ : μ ∈ P.eligible) {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ)
   (hμ.1.closed P.D.t (Set.mem_insert _ _)).below σ hσ h
 
 theorem aleph0_lt (hμ : μ ∈ P.eligible) : ℵ₀ < μ :=
-  (isLSBound_ls K).1.trans_lt hμ.2
+  (hasLSTBound_lsNumber K).1.trans_lt hμ.2
 
 theorem max_mem (hμ : μ ∈ P.eligible) (hν : ν ∈ P.eligible) : max μ ν ∈ P.eligible := by
   rcases le_total μ ν with h | h
@@ -254,7 +254,7 @@ theorem max_mem (hμ : μ ∈ P.eligible) (hν : ν ∈ P.eligible) : max μ ν 
 variable (P) in
 /-- The levels are unbounded (the countable closure construction after Proposition 4.3). -/
 theorem exists_ge (κ : Cardinal.{u}) : ∃ μ, κ ≤ μ ∧ μ ∈ P.eligible := by
-  obtain ⟨μ, hle, hμ⟩ := exists_closurePoint_ge P.D.t P.g (max κ (Order.succ (ls K)))
+  obtain ⟨μ, hle, hμ⟩ := exists_closurePoint_ge P.D.t P.g (max κ (Order.succ (lsNumber K)))
   exact ⟨μ, (le_max_left _ _).trans hle, hμ,
     (Order.lt_succ _).trans_le ((le_max_right _ _).trans hle)⟩
 
@@ -290,24 +290,24 @@ theorem sameD_of_strong (hμ : μ ∈ P.eligible) (hν : ν ∈ P.eligible) {M N
     P.D.of_strong _ hM hN hMc hNc xs ys f (le_max_right _ _) hf hxy⟩
 
 /-- Diagram equality of bounded lists passes to sublists and reindexings
-(`StableDiagram.same_relevel`). -/
+(`StabilizedTypeDiagram.same_relevel`). -/
 theorem sameD_comp (hμ : μ ∈ P.eligible) (hν : ν ∈ P.eligible) {M N : Model K.τ}
     (hcM : Model.card M = μ) (hcN : Model.card N = ν) {α γ : Type u}
     {xs : α → M.carrier} {ys : α → N.carrier} (h : P.D.SameD M N xs ys) (ι : γ → α)
     (hαμ : #α < μ) (hαν : #α < ν) (hγμ : #γ < μ) (hγν : #γ < ν) :
     P.D.SameD M N (fun c => xs (ι c)) (fun c => ys (ι c)) := by
   obtain ⟨hM, hN, hMc, hNc, h⟩ := h
-  have hσ'μ : max (max (max #α ℵ₀) (max #γ ℵ₀)) (ls K) < μ :=
+  have hσ'μ : max (max (max #α ℵ₀) (max #γ ℵ₀)) (lsNumber K) < μ :=
     max_lt (max_lt (max_lt hαμ (aleph0_lt hμ)) (max_lt hγμ (aleph0_lt hμ))) (ls_lt hμ)
-  have hσ'ν : max (max (max #α ℵ₀) (max #γ ℵ₀)) (ls K) < ν :=
+  have hσ'ν : max (max (max #α ℵ₀) (max #γ ℵ₀)) (lsNumber K) < ν :=
     max_lt (max_lt (max_lt hαν (aleph0_lt hν)) (max_lt hγν (aleph0_lt hν))) (ls_lt hν)
-  have hσ' : ℵ₀ ≤ max (max (max #α ℵ₀) (max #γ ℵ₀)) (ls K) :=
+  have hσ' : ℵ₀ ≤ max (max (max #α ℵ₀) (max #γ ℵ₀)) (lsNumber K) :=
     (le_max_right #α ℵ₀).trans ((le_max_left _ _).trans (le_max_left _ _))
   have hMcτ := t_le hμ hcM (le_max_right #γ ℵ₀) (max_lt hγμ (aleph0_lt hμ))
   have hNcτ := t_le hν hcN (le_max_right #γ ℵ₀) (max_lt hγν (aleph0_lt hν))
   exact ⟨hM, hN, hMcτ, hNcτ,
     P.D.same_relevel (σ := max #α ℵ₀) (τ := max #γ ℵ₀)
-      (σ' := max (max (max #α ℵ₀) (max #γ ℵ₀)) (ls K))
+      (σ' := max (max (max #α ℵ₀) (max #γ ℵ₀)) (lsNumber K))
       (le_max_left _ _) (le_max_right _ _) (le_max_right _ _)
       ((le_max_left _ _).trans (le_max_left _ _)) ((le_max_right _ _).trans (le_max_left _ _))
       (le_max_right _ _) hM hN hMc hNc (t_le hμ hcM hσ' hσ'μ) (t_le hν hcN hσ' hσ'ν)
@@ -340,7 +340,7 @@ theorem card_G (hμ : μ ∈ P.eligible) : Model.card (P.G μ) = μ := by
   have hI : #(lvlOrder μ) = μ := mk_lvlOrder (aleph0_le hμ)
   apply le_antisymm
   · calc Model.card (P.G μ) ≤ #(lvlOrder μ) + P.E.ell := P.E.card_upper
-      _ = μ + ls K := by rw [hI, P.E.ell_eq]
+      _ = μ + lsNumber K := by rw [hI, P.E.ell_eq]
       _ = μ := Cardinal.add_eq_left (aleph0_le hμ) (ls_lt hμ).le
   · calc μ = #(lvlOrder μ) := hI.symm
       _ ≤ Model.card (P.G μ) := P.E.card_lower
@@ -350,7 +350,7 @@ theorem card_obj_eq (hμ : μ ∈ P.eligible) (I : Type u) [LinearOrder I] [None
     (hI : #I = μ) : Model.card (P.E.obj I) = μ := by
   apply le_antisymm
   · calc Model.card (P.E.obj I) ≤ #I + P.E.ell := P.E.card_upper
-      _ = μ + ls K := by rw [hI, P.E.ell_eq]
+      _ = μ + lsNumber K := by rw [hI, P.E.ell_eq]
       _ = μ := Cardinal.add_eq_left (aleph0_le hμ) (ls_lt hμ).le
   · calc μ = #I := hI.symm
       _ ≤ Model.card (P.E.obj I) := P.E.card_lower
@@ -545,7 +545,7 @@ theorem count_bound (α : Type u) : ∃ B : Cardinal.{u},
   classical
   haveI := P.D.categoricalUnbounded
   set σ : Cardinal.{u} := max #α ℵ₀ with hσdef
-  refine ⟨orbitRecordBound (ls K) σ, fun {ι} μ hμ X xs hα hne => ?_⟩
+  refine ⟨orbitRecordBound (lsNumber K) σ, fun {ι} μ hμ X xs hα hne => ?_⟩
   obtain ⟨ρ, hκρ, hρ⟩ := P.exists_ge
     (max (max (⨆ i, μ i) (Order.succ σ)) (stableThreshold K σ))
   have hbdd : BddAbove (Set.range μ) := bddAbove_of_small
@@ -557,7 +557,7 @@ theorem count_bound (α : Type u) : ∃ B : Cardinal.{u},
   have hrev : ReversalProperty K σ ρ :=
     reversal_at_stableThreshold K σ ρ ((le_max_right _ _).trans hκρ) (P.categorical hρ)
   have hα' : #α ≤ σ := le_max_left _ _
-  have hle : max (ls K) (Order.succ σ) ≤ ρ :=
+  have hle : max (lsNumber K) (Order.succ σ) ≤ ρ :=
     max_le (ls_lt hρ).le (Order.succ_le_iff.mpr hσρ)
   have hσ0 : ℵ₀ ≤ σ := le_max_right _ _
   let s := strongClassSetoid K ρ σ (P.categorical hρ) hrev (P.mem_G ρ) (card_G hρ) hα'

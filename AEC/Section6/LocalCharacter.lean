@@ -64,14 +64,14 @@ theorem seqJoint_pushOcc {idx ι : Type u} {X Y : SystemObject K oneVertexShape}
 
 
 
-namespace SameLevelChain
+namespace LevelKChain
 
 variable {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
 
-theorem cof_aleph0 (C : SameLevelChain P.scheme hμ) : aleph0 ≤ C.δ.cof :=
+theorem cof_aleph0 (C : LevelKChain P.scheme hμ) : aleph0 ≤ C.δ.cof :=
   aleph0_le_cof_iff.mpr (one_lt_cof_iff.mpr C.hlim.2)
 
-theorem toUnion_le_apply (C : SameLevelChain P.scheme hμ)
+theorem toUnion_le_apply (C : LevelKChain P.scheme hμ)
     {i j : Ordinal.{u}} (hi : i < C.δ) (hj : j < C.δ) (hij : i ≤ j)
     (y : Occurrence K oneVertexShape (P.scheme.asSystem hμ (C.obj i hi))) :
     pushOcc (C.toUnion j hj) (pushOcc (C.le hi hj hij) y) =
@@ -80,41 +80,41 @@ theorem toUnion_le_apply (C : SameLevelChain P.scheme hμ)
   exact congrArg (fun e => pushOcc e y) (C.toUnion_comp hi hj hij)
 
 /-- A stage and a preimage for one union element. -/
-structure PointPre (C : SameLevelChain P.scheme hμ)
+structure PointPre (C : LevelKChain P.scheme hμ)
     (x : Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj)) where
   i : Ordinal.{u}
   hi : i < C.δ
   y : Occurrence K oneVertexShape (P.scheme.asSystem hμ (C.obj i hi))
   push_eq : pushOcc (C.toUnion i hi) y = x
 
-theorem PointPre.nonempty (C : SameLevelChain P.scheme hμ)
+theorem PointPre.nonempty (C : LevelKChain P.scheme hμ)
     (x : Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj)) :
     Nonempty (C.PointPre x) := by
   obtain ⟨i, hi, y, hy⟩ := C.joint x
   exact ⟨⟨i, hi, y, hy⟩⟩
 
 /-- One stage containing a whole row of the chain, with chosen preimages. -/
-structure RowPre (C : SameLevelChain P.scheme hμ) {idx : Type u}
+structure RowPre (C : LevelKChain P.scheme hμ) {idx : Type u}
     (fam : idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj)) where
   i : Ordinal.{u}
   hi : i < C.δ
   pre : idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ (C.obj i hi))
   push_eq : ∀ j, pushOcc (C.toUnion i hi) (pre j) = fam j
 
-end SameLevelChain
+end LevelKChain
 
 /-- Fewer than `cf(δ)` union elements lie in a single stage. -/
 theorem infra_613_bounded_in_stage
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    (C : SameLevelChain P.scheme hμ) {ι : Type u}
+    (C : LevelKChain P.scheme hμ) {ι : Type u}
     (t : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj))
     (hι : #ι < C.δ.cof) :
     ∃ i : Ordinal.{u}, ∃ hi : i < C.δ,
       ∃ t0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ (C.obj i hi)),
         ∀ j, pushOcc (C.toUnion i hi) (t0 j) = t j := by
   classical
-  let pp : ∀ j, SameLevelChain.PointPre C (t j) :=
-    fun j => Classical.choice (SameLevelChain.PointPre.nonempty C (t j))
+  let pp : ∀ j, LevelKChain.PointPre C (t j) :=
+    fun j => Classical.choice (LevelKChain.PointPre.nonempty C (t j))
   let iFun : ι → Ordinal.{u} := fun j => (pp j).i
   have hs : iSup iFun < C.δ :=
     Ordinal.iSup_lt_of_lt_cof hι (fun j => (pp j).hi)
@@ -123,9 +123,9 @@ theorem infra_613_bounded_in_stage
   rw [← (pp j).push_eq]
   exact C.toUnion_le_apply (pp j).hi hs (Ordinal.le_iSup iFun j) (pp j).y
 
-theorem SameLevelChain.rowPre_nonempty
+theorem LevelKChain.rowPre_nonempty
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    (C : SameLevelChain P.scheme hμ) {idx : Type u}
+    (C : LevelKChain P.scheme hμ) {idx : Type u}
     (fam : idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj))
     (hidx : #idx < C.δ.cof) : Nonempty (C.RowPre fam) := by
   obtain ⟨i, hi, t0, ht0⟩ := infra_613_bounded_in_stage C fam hidx
@@ -154,7 +154,7 @@ theorem infra_613_stage_majority
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ B)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (seq : ApproximationSequence p)
     (seq' : ApproximationSequence (p.restrict f hf))
     (emb : seq'.κIndex ↪ seq.κIndex)
@@ -202,8 +202,8 @@ theorem infra_613_stage_majority
 
 theorem infra_613_trap_in_stage
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    (C : SameLevelChain P.scheme hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
+    (C : LevelKChain P.scheme hμ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ C.unionObj)
     (seq : ApproximationSequence p)
     (hidxCof : #p.idx < C.δ.cof) (hidxμ : #p.idx < μ) (hτμ : seq.τ < μ)
     (hprod : #seq.κIndex * #p.idx < μ) (hlen : seq.τ + aleph0 < #seq.κIndex)
@@ -222,7 +222,7 @@ theorem infra_613_trap_in_stage
       {A B : P.scheme.Object μ hμ}
       (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
       (hf : P.scheme.permitted (X := A) (Y := B) f)
-      (p : TupleOver K oneVertexShape P.scheme hμ B)
+      (p : GaloisTypeRep K oneVertexShape P.scheme hμ B)
       (seq : ApproximationSequence p)
       {S : Set seq.κIndex}
       (family' : ↥S → p.idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
@@ -390,7 +390,7 @@ theorem infra_613_trap_in_stage
 
 theorem infra_613_cocone_arrow
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    (C : SameLevelChain P.scheme hμ)
+    (C : LevelKChain P.scheme hμ)
     {X : P.scheme.Object μ hμ}
     (g : SystemArrow K oneVertexShape
       (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ (C.obj 0 C.hlim.1)))

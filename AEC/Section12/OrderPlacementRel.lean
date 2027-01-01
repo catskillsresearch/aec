@@ -27,40 +27,40 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}}
 
 /-- Same natural diagram (Definition 4.4) at every infinite bound, for nonempty index orders. -/
-def OrderPresentation.NatDiagAll (E : OrderPresentation K) (D : StableDiagram K)
+def EMBlueprint.NatDiagAll (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
-    (t : γ → SupportTerm E.lab E.arity I) (s : γ → SupportTerm E.lab E.arity I') : Prop :=
+    (t : γ → EMTerm E.lab E.arity I) (s : γ → EMTerm E.lab E.arity I') : Prop :=
   ∀ (σ : Cardinal.{u}) (_hσinf : aleph0 ≤ σ) (hσ : #γ ≤ σ) [Nonempty I] [Nonempty I'],
     SameNaturalDiagram K E D σ hσ t s
 
-namespace OrderPresentation.NatDiagAll
+namespace EMBlueprint.NatDiagAll
 
-variable {E : OrderPresentation K} {D : StableDiagram K}
+variable {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
 
 theorem nonempty_of_term {I : Type u} [LinearOrder I] {γ : Type u} [Nonempty γ]
-    (t : γ → SupportTerm E.lab E.arity I) : Nonempty I :=
+    (t : γ → EMTerm E.lab E.arity I) : Nonempty I :=
   let c := Classical.arbitrary γ
   ⟨(t c).pos ⟨0, E.arity_pos (t c).label⟩⟩
 
 theorem of_isEmpty {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u} [IsEmpty γ]
-    (t : γ → SupportTerm E.lab E.arity I) (s : γ → SupportTerm E.lab E.arity I') :
+    (t : γ → EMTerm E.lab E.arity I) (s : γ → EMTerm E.lab E.arity I') :
     E.NatDiagAll D t s := by
   intro σ _ hσ _ _
   exact sameNaturalDiagram_of_pattern t s (fun c => isEmptyElim c)
     (fun c => isEmptyElim c)
 
-theorem of_one [CategoricalUnbounded K] {I I' : Type u} [LinearOrder I] [LinearOrder I']
+theorem of_one [CategoricalInUnboundedlyMany K] {I I' : Type u} [LinearOrder I] [LinearOrder I']
     [Nonempty I] [Nonempty I'] {γ : Type u}
-    {t : γ → SupportTerm E.lab E.arity I} {s : γ → SupportTerm E.lab E.arity I'}
+    {t : γ → EMTerm E.lab E.arity I} {s : γ → EMTerm E.lab E.arity I'}
     {σ₀ : Cardinal.{u}} (hσ₀inf : aleph0 ≤ σ₀) {hσ₀ : #γ ≤ σ₀}
     (h : SameNaturalDiagram K E D σ₀ hσ₀ t s) : E.NatDiagAll D t s := by
   intro σ hσinf hσ _ _
   have := SameNaturalDiagram.relevel (K := K) (E := E) (D := D) hσ₀inf hσinf h hσ id
   exact this
 
-theorem realize_eq [CategoricalUnbounded K] {I I' : Type u} [LinearOrder I] [LinearOrder I']
+theorem realize_eq [CategoricalInUnboundedlyMany K] {I I' : Type u} [LinearOrder I] [LinearOrder I']
     [Nonempty I] [Nonempty I'] {γ : Type u}
-    {t : γ → SupportTerm E.lab E.arity I} {s : γ → SupportTerm E.lab E.arity I'}
+    {t : γ → EMTerm E.lab E.arity I} {s : γ → EMTerm E.lab E.arity I'}
     (h : E.NatDiagAll D t s) {c₁ c₂ : γ} (hs : E.realize (s c₁) = E.realize (s c₂)) :
     E.realize (t c₁) = E.realize (t c₂) := by
   obtain ⟨L, _, _, e, hcL⟩ := exists_large_extension E I (D.t (#γ ⊔ aleph0))
@@ -68,22 +68,22 @@ theorem realize_eq [CategoricalUnbounded K] {I I' : Type u} [LinearOrder I] [Lin
   have h1 := (h (#γ ⊔ aleph0) le_sup_right le_sup_left).along le_sup_right e e'
   have h2 := h1.same le_sup_right hcL hcL' (orderPresentation_obj_mem E L)
     (orderPresentation_obj_mem E L')
-  have hs' : E.realize (SupportTerm.along e' (s c₁)) = E.realize (SupportTerm.along e' (s c₂)) := by
+  have hs' : E.realize (EMTerm.along e' (s c₁)) = E.realize (EMTerm.along e' (s c₂)) := by
     rw [← E.realize_along, ← E.realize_along, hs]
   have ht := (D.preserves_atomic _ _ _ _ _ _ _ h2 c₁ c₂).2 hs'
   rw [← E.realize_along, ← E.realize_along] at ht
   exact (E.map e).injective ht
 
 theorem of_realize_eq {I : Type u} [LinearOrder I] [Nonempty I] {γ : Type u}
-    (t t' : γ → SupportTerm E.lab E.arity I) (h : ∀ c, E.realize (t c) = E.realize (t' c)) :
+    (t t' : γ → EMTerm E.lab E.arity I) (h : ∀ c, E.realize (t c) = E.realize (t' c)) :
     E.NatDiagAll D t t' := fun σ _ hσ _ _ => sameNaturalDiagram_of_realize_eq t t' h
 
-end OrderPresentation.NatDiagAll
+end EMBlueprint.NatDiagAll
 
 /-- **The natural diagram relation of an order presentation** with the properties used by
 compact placement (Lemma 6.4). -/
-noncomputable def OrderPresentation.natPlacementRel [CategoricalUnbounded K] (E : OrderPresentation K)
-    (D : StableDiagram K) : PlacementRel E.lab E.arity where
+noncomputable def EMBlueprint.natPlacementRel [CategoricalInUnboundedlyMany K] (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) : PlacementRel E.lab E.arity where
   R := fun t s => E.NatDiagAll D t s
   of_along := by
     intro X X' I I' _ _ _ _ γ t s e e' h σ hσinf hσ _ _
@@ -93,9 +93,9 @@ noncomputable def OrderPresentation.natPlacementRel [CategoricalUnbounded K] (E 
   along := by
     intro X X' I I' _ _ _ _ γ t s e e' h σ hσinf hσ _ _
     rcases isEmpty_or_nonempty γ with hγ | hγ
-    · exact OrderPresentation.NatDiagAll.of_isEmpty _ _ σ hσinf hσ
-    · haveI := OrderPresentation.NatDiagAll.nonempty_of_term t
-      haveI := OrderPresentation.NatDiagAll.nonempty_of_term s
+    · exact EMBlueprint.NatDiagAll.of_isEmpty _ _ σ hσinf hσ
+    · haveI := EMBlueprint.NatDiagAll.nonempty_of_term t
+      haveI := EMBlueprint.NatDiagAll.nonempty_of_term s
       exact (h σ hσinf hσ).along hσinf e e'
   reindex := by
     intro I I' _ _ γ γ' t s ι h σ hσinf hσ _ _
@@ -110,8 +110,8 @@ noncomputable def OrderPresentation.natPlacementRel [CategoricalUnbounded K] (E 
   trans := by
     intro I I' I'' _ _ _ γ t s r h₁ h₂ σ hσinf hσ _ _
     rcases isEmpty_or_nonempty γ with hγ | hγ
-    · exact OrderPresentation.NatDiagAll.of_isEmpty _ _ σ hσinf hσ
-    · haveI := OrderPresentation.NatDiagAll.nonempty_of_term s
+    · exact EMBlueprint.NatDiagAll.of_isEmpty _ _ σ hσinf hσ
+    · haveI := EMBlueprint.NatDiagAll.nonempty_of_term s
       exact (h₁ σ hσinf hσ).trans hσinf (h₂ σ hσinf hσ)
   pattern := by
     intro I₁ I₂ _ _ γ t t' hlab hpat σ hσinf hσ _ _

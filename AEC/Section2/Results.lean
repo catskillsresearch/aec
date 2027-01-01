@@ -4,13 +4,13 @@ public import AEC.Section2.DirectLimit
 public import AEC.Section2.DirectedLimit
 public import AEC.Section2.ValidCode
 public import AEC.Section2.Recovery
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section2.Partition
 public import AEC.Section2.Presentation
-public import AEC.Section1.UniformThreshold
-public import AEC.Section1.UnboundedCategoricity
-public import AEC.Section1.CategoricalTail
-public import AEC.Section1.ArbitrarilyLarge
+public import AEC.Section1.EventualCategoricityThreshold
+public import AEC.Section1.CategoricalInUnboundedlyMany
+public import AEC.Section1.EventuallyCategorical
+public import AEC.Section1.ArbitrarilyLargeModels
 public import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.Linter.HaveILetI
 
@@ -47,8 +47,8 @@ theorem lemma_2_1 (K : AbstractElementaryClass.{u}) (S : DirectedSystem K.τ)
 /-- **Lemma 2.2** (Recovery from small models and pairs). An AEC in a finitary language `τ`
 of cardinality at most `lam`, with `LS(K) ≤ lam`, is recovered from a set code for its models
 of cardinality at most `lam` and the strong inclusions between them. -/
-theorem lemma_2_2 {τ : Tau.{u}} {lam : Cardinal.{u}} (K : AbstractElementaryClass.{u})
-    (hτ : τ = K.τ) (hcard : τ.card ≤ lam) (hLS : isLSBound K lam) :
+theorem lemma_2_2 {τ : Vocabulary.{u}} {lam : Cardinal.{u}} (K : AbstractElementaryClass.{u})
+    (hτ : τ = K.τ) (hcard : τ.card ≤ lam) (hLS : HasLSTBound K lam) :
     ∃ c : SmallCode τ lam, IsValidCode lam c ∧
       (∀ M : Model K.τ, K.Mem M ↔ DecodedMem (hτ ▸ c) M) ∧
       (∀ {M N : Model K.τ} (f : Language.Embedding K.τ M.carrier N.carrier),
@@ -62,14 +62,14 @@ theorem lemma_2_2 {τ : Tau.{u}} {lam : Cardinal.{u}} (K : AbstractElementaryCla
 equivalent to the qualitative assertion that every AEC categorical in unboundedly many
 cardinals is categorical above some bound depending on that AEC. -/
 theorem proposition_2_3 :
-    (∃ μ : Cardinal.{u} → Cardinal.{u}, IsUniformThreshold μ) ↔
-      ∀ K : AbstractElementaryClass.{u}, CategoricalUnbounded K → CategoricalOnTail K := by
+    (∃ μ : Cardinal.{u} → Cardinal.{u}, IsEventualCategoricityThreshold μ) ↔
+      ∀ K : AbstractElementaryClass.{u}, CategoricalInUnboundedlyMany K → EventuallyCategorical K := by
   constructor
   · intro ⟨μ, hμ⟩ K hK
-    have hls : isLSBound K (ls K) := isLSBound_ls K
-    obtain ⟨κ, hκ, hcat⟩ := hK.unbounded (μ (ls K))
-    exact ⟨μ (ls K), fun κ' hκ' =>
-      (hμ.threshold (ls K) hls.1).2 K hls ⟨κ, hκ, hcat⟩ κ' hκ'⟩
+    have hls : HasLSTBound K (lsNumber K) := hasLSTBound_lsNumber K
+    obtain ⟨κ, hκ, hcat⟩ := hK.unbounded (μ (lsNumber K))
+    exact ⟨μ (lsNumber K), fun κ' hκ' =>
+      (hμ.threshold (lsNumber K) hls.1).2 K hls ⟨κ, hκ, hcat⟩ κ' hκ'⟩
   · intro hqual
     let μ : Cardinal.{u} → Cardinal.{u} := fun lam =>
       max (lam + aleph0) (canBound lam + 1)
@@ -119,10 +119,10 @@ theorem lemma_2_5 (ξ ν : Cardinal.{u}) (k : ℕ) (hξ : aleph0 ≤ ξ) (hν : 
 /-- **Theorem 2.6** (Order presentation). An AEC with arbitrarily large models has an
 Ehrenfeucht–Mostowski presentation by finitely supported labeled terms, and therefore a model
 of every infinite cardinality at least `LS(K)`. -/
-theorem theorem_2_6 (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K] :
-    ∃ E : OrderPresentation K,
+theorem theorem_2_6 (K : AbstractElementaryClass.{u}) [HasArbitrarilyLargeModels K] :
+    ∃ E : EMBlueprint K,
       (∀ (I : Type u) [LinearOrder I] [Nonempty I], K.Mem (E.obj I)) ∧
-      ∀ κ : Cardinal.{u}, aleph0 ≤ κ → ls K ≤ κ →
+      ∀ κ : Cardinal.{u}, aleph0 ≤ κ → lsNumber K ≤ κ →
         ∃ M : Model K.τ, K.Mem M ∧ Model.card M = κ := by
   let E := emOrderPresentation K
   refine ⟨E, fun I => (emLimit_spec (K := K) I).1, ?_⟩
@@ -139,7 +139,7 @@ theorem theorem_2_6 (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K] :
     apply le_antisymm
     · have hupper := E.card_upper (I := I)
       rw [E.ell_eq] at hupper
-      have h_add : #I + ls K = κ := by
+      have h_add : #I + lsNumber K = κ := by
         rw [hI_card]
         exact add_eq_left hκ hls
       exact hupper.trans (le_of_eq h_add)

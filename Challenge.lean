@@ -19,36 +19,36 @@ universe u
 open FirstOrder Cardinal
 open scoped FirstOrder
 
-abbrev Tau := FirstOrder.Language.{u, u}
+abbrev Vocabulary := FirstOrder.Language.{u, u}
 
-structure Model (τ : Tau.{u}) where
+structure Model (τ : Vocabulary.{u}) where
   carrier : Type u
   str : τ.Structure carrier
 
-instance (τ : Tau.{u}) (M : Model τ) : τ.Structure M.carrier := M.str
+instance (τ : Vocabulary.{u}) (M : Model τ) : τ.Structure M.carrier := M.str
 
 namespace Model
 
-variable {τ : Tau.{u}}
+variable {τ : Vocabulary.{u}}
 
 def card (M : Model τ) : Cardinal.{u} := #M.carrier
 
 end Model
 
-structure OrdinalChain (τ : Tau.{u}) where
+structure OrdinalChain (τ : Vocabulary.{u}) where
   δ : _root_.Ordinal.{u}
   nonzero : δ ≠ 0
   obj : (i : _root_.Ordinal.{u}) → i < δ → Model τ
   map : (i j : _root_.Ordinal.{u}) → (hi : i < δ) → (hj : j < δ) → i < j →
     Language.Embedding τ (obj i hi).carrier (obj j hj).carrier
 
-def OrdinalChain.map_comp_prop (τ : Tau.{u}) (C : OrdinalChain τ) : Prop :=
+def OrdinalChain.map_comp_prop (τ : Vocabulary.{u}) (C : OrdinalChain τ) : Prop :=
   ∀ (i j k : _root_.Ordinal.{u}) (hi : i < C.δ) (hj : j < C.δ) (hk : k < C.δ)
     (hij : i < j) (hjk : j < k),
     Language.Embedding.comp (C.map j k hj hk hjk) (C.map i j hi hj hij) =
       C.map i k hi hk (hij.trans hjk)
 
-structure ChainUnion {τ : Tau.{u}} (C : OrdinalChain τ) where
+structure ChainUnion {τ : Vocabulary.{u}} (C : OrdinalChain τ) where
   obj : Model τ
   incl : (i : _root_.Ordinal.{u}) → (hi : i < C.δ) →
     Language.Embedding τ (C.obj i hi).carrier obj.carrier
@@ -58,7 +58,7 @@ structure ChainUnion {τ : Tau.{u}} (C : OrdinalChain τ) where
     ∃ y : (C.obj i hi).carrier, incl i hi y = x
 
 structure AbstractElementaryClass where
-  τ : Tau.{u}
+  τ : Vocabulary.{u}
   Mem : Model τ → Prop
   Strong : ∀ {M N : Model τ}, Language.Embedding τ M.carrier N.carrier → Prop
   strong_mem_dom : ∀ {M N : Model τ} (f : Language.Embedding τ M.carrier N.carrier),
@@ -109,7 +109,7 @@ structure AbstractElementaryClass where
       Mem N ∧ Strong f ∧ (∀ a ∈ A, ∃ n, f n = a) ∧
       Model.card N ≤ mk A + lsBound
 
-def isLSBound (K : AbstractElementaryClass.{u}) (ℓ : Cardinal.{u}) : Prop :=
+def HasLSTBound (K : AbstractElementaryClass.{u}) (ℓ : Cardinal.{u}) : Prop :=
   aleph0 ≤ ℓ ∧ K.τ.card + aleph0 ≤ ℓ ∧
     ∀ M : Model K.τ, K.Mem M → ∀ A : Set M.carrier,
       ∃ N : Model K.τ, ∃ f : Language.Embedding K.τ N.carrier M.carrier,
@@ -121,23 +121,23 @@ class Categorical (K : AbstractElementaryClass.{u}) (κ : Cardinal.{u}) : Prop w
   unique_model : ∀ M N : Model K.τ, K.Mem M → K.Mem N →
     Model.card M = κ → Model.card N = κ → Nonempty (M.carrier ≃[K.τ] N.carrier)
 
-class IsUniformThreshold (μ : Cardinal.{u} → Cardinal.{u}) : Prop where
+class IsEventualCategoricityThreshold (μ : Cardinal.{u} → Cardinal.{u}) : Prop where
   threshold : ∀ lam : Cardinal.{u}, aleph0 ≤ lam → lam ≤ μ lam ∧
-    ∀ K : AbstractElementaryClass.{u}, isLSBound K lam →
+    ∀ K : AbstractElementaryClass.{u}, HasLSTBound K lam →
       (∃ κ : Cardinal.{u}, μ lam ≤ κ ∧ Categorical K κ) →
         ∀ κ' : Cardinal.{u}, μ lam ≤ κ' → Categorical K κ'
 
-class CategoricalUnbounded (K : AbstractElementaryClass.{u}) : Prop where
+class CategoricalInUnboundedlyMany (K : AbstractElementaryClass.{u}) : Prop where
   unbounded : ∀ κ : Cardinal.{u}, ∃ μ : Cardinal.{u}, κ ≤ μ ∧ Categorical K μ
 
-class CategoricalOnTail (K : AbstractElementaryClass.{u}) : Prop where
+class EventuallyCategorical (K : AbstractElementaryClass.{u}) : Prop where
   tail : ∃ μ : Cardinal.{u}, ∀ κ : Cardinal.{u}, μ ≤ κ → Categorical K κ
 
-theorem theorem_1_2 : ∃ μ : Cardinal.{u} → Cardinal.{u}, IsUniformThreshold μ := by
+theorem shelah_eventual_categoricity_uniform : ∃ μ : Cardinal.{u} → Cardinal.{u}, IsEventualCategoricityThreshold μ := by
   sorry
 
-theorem theorem_1_3 (K : AbstractElementaryClass.{u}) :
-    CategoricalUnbounded K → CategoricalOnTail K := by
+theorem eventually_categorical_of_unbounded (K : AbstractElementaryClass.{u}) :
+    CategoricalInUnboundedlyMany K → EventuallyCategorical K := by
   sorry
 
 end AEC

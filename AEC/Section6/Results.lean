@@ -2,7 +2,7 @@ module
 
 public import AEC.Section6.FreeExtension
 public import AEC.Section6.ProductType
-public import AEC.Section6.TupleOver
+public import AEC.Section6.GaloisTypeRep
 public import AEC.Section6.ApproximateRetraction
 public import AEC.Section7.AllDominated
 public import Mathlib.SetTheory.Ordinal.Basic
@@ -66,7 +66,7 @@ discharge English “sufficiently closed / fixed scheme”; they are not extra c
 * `hiso : AssemblesStructIso W b` — automorphisms fixing at most `b` occurrences assemble
   into structural isomorphisms. `b` bounds labels and the fixed scheme data (Lemma 6.1).
 * `χ`, `hpow`, `hb`, `hχ` — the uniform orbit threshold of Lemma 6.1, determined by `b`,
-  `σ`, and the fixed scheme (`ls K` and `2 ^ (2 ^ σ)`). `hpow` is `χ ^ σ = χ`; `hb` is
+  `σ`, and the fixed scheme (`lsNumber K` and `2 ^ (2 ^ σ)`). `hpow` is `χ ^ σ = χ`; `hb` is
   `b + σ < χ`.
 * `σ`, `τ`, `κ` — the tuple bound, the query size, and the sequence length.
 
@@ -78,13 +78,13 @@ Theorem 6.10. This lemma does not prove that transport.
 **English gloss** (`UniformApproximations.lean`). The construction is the single-model
 chain `infra_69_assemble`, at levels in `infra_69_recursion_tail` where the `σ⁺` profile
 recursion lies below the level. A general `WorkingScheme` is not that chain.
-`TupleOver.InBase` and `ApproximationSequence.ofConstFamily` are **not** a Lemma 6.9
+`GaloisTypeRep.InBase` and `ApproximationSequence.ofConstFamily` are **not** a Lemma 6.9
 proof. -/
 theorem lemma_6_9 {K : AbstractElementaryClass.{u}}
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
     ∃ T, ∃ hT : Tail P.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
-        (p : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A) (τ κ : Cardinal.{u}),
+        (p : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) A) (τ κ : Cardinal.{u}),
         p.ν = μ →
         #p.idx ≤ σ → #p.idx < μ →
         aleph0 ≤ τ → τ < μ → aleph0 ≤ κ → κ < μ →
@@ -100,7 +100,7 @@ theorem lemma_6_9 {K : AbstractElementaryClass.{u}}
     exact ⟨μ, (le_max_left _ _).trans hle, ⟨⟨hμ, hrec⟩, (le_max_right _ _).trans hle⟩⟩
   refine ⟨T, hT, fun μ hμ A p τ κ hνμ hσidx hidx hτ hμτ hκ hκμ hμκ => ?_⟩
   have hσμ : σ < μ := (Order.lt_succ σ).trans_le hμ.2
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let β₀ : Cardinal.{u} := max (max σ τ) b
   have hβ : β₀ < μ :=
     max_lt (max_lt hσμ hμτ) (max_lt (P.ls_lt (Tail.mem hT hμ)) (P.aleph0_lt (Tail.mem hT hμ)))
@@ -116,7 +116,7 @@ theorem lemma_6_9_subtuple {K : AbstractElementaryClass.{u}}
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
     ∃ T, ∃ hT : Tail P.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
-        (p : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A) (τ κ : Cardinal.{u}),
+        (p : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) A) (τ κ : Cardinal.{u}),
         p.ν = μ →
         #p.idx ≤ σ → #p.idx < μ →
         aleph0 ≤ τ → τ < μ → aleph0 ≤ κ → κ < μ →

@@ -33,7 +33,7 @@ says "If an auxiliary root basis has been chosen, replace the target root basis 
 the prescribed root isomorphism; Lemma 11.4 permits that replacement without changing any
 prescribed nonroot piece" (4551). The former output, a piece-preserving `GeometricArrow` with root
 map `e_∅`, required `e_∅` to carry the chosen root basis into the chosen root basis. -/
-abbrev ClassifyExtend {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+abbrev ClassifyExtend {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (n : ℕ)
     (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
   ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
     X.UniformAt μ → Y.UniformAt μ →
@@ -50,7 +50,7 @@ abbrev ClassifyExtend {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n :
 G_L. Choose pieces of X, extend them to pieces of Y and Z, and prescribe a bijection C_s^Y ≃ C_s^Z
 for every active label s. Then there is a system isomorphism Y ≃_X Z realizing every prescribed
 bijection"). -/
-abbrev ClassifyAmalgam {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+abbrev ClassifyAmalgam {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (n : ℕ)
     (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
   ∀ (X Y Z : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
       (PZ : Z.IsPointed D), X.UniformAt μ → Y.UniformAt μ → Z.UniformAt μ →

@@ -35,7 +35,7 @@ universe u
 
 open FirstOrder
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
 
 /-- **Tiled presentation** (Proposition 11.6, aec.tex 4388, 4406). -/
 structure TiledPresentation (T : PointedOrderTemplate D) {n : ℕ} {L : Set (Finset (Fin n))}

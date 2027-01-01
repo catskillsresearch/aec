@@ -218,7 +218,7 @@ def infra_73_toType_le {o₁ o₂ : Ordinal.{u}} (h : o₁ ≤ o₂) : o₁.ToTy
 /-- Move a term supported in `T` along `mv`. -/
 def infra_73_moveTerm {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I]
     (mv : I → I) (T : Set I) (hmono : StrictMonoOn mv T)
-    (t : SupportTerm lab arity I) (ht : ∀ k, t.pos k ∈ T) : SupportTerm lab arity I where
+    (t : EMTerm lab arity I) (ht : ∀ k, t.pos k ∈ T) : EMTerm lab arity I where
   label := t.label
   pos := fun k => mv (t.pos k)
   increasing := fun _ _ hab => hmono (ht _) (ht _) (t.increasing hab)
@@ -226,15 +226,15 @@ def infra_73_moveTerm {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearO
 /-- **Moving inside a clean block keeps the natural diagram** (English: "No position of
 either candidate separates the interior of `J`, so the move preserves the natural diagram
 with either candidate"). -/
-theorem infra_73_moved_pattern {K : AbstractElementaryClass.{u}} {E : OrderPresentation K}
-    {D : StableDiagram K} {Bk M : Type u} [LinearOrder Bk] [LinearOrder M]
+theorem infra_73_moved_pattern {K : AbstractElementaryClass.{u}} {E : EMBlueprint K}
+    {D : StabilizedTypeDiagram K} {Bk M : Type u} [LinearOrder Bk] [LinearOrder M]
     [Nonempty (Bk ×ₗ M)] {α β : Type u} {σ : Cardinal.{u}} (hσ : #(α ⊕ β) ≤ σ)
     (Q : Placement E.lab E.arity (Bk ×ₗ M) α) (b : Bk)
     (hclean : ∀ a k, ¬ Infra73MeetsBlock Q.f ((Q.z a).pos k) b)
     (mv : Bk ×ₗ M → Bk ×ₗ M) (T : Set (Bk ×ₗ M)) (hmono : StrictMonoOn mv T)
     (hout : ∀ x ∈ T, (ofLex x).1 ≠ b → mv x = x)
     (hin : ∀ x ∈ T, (ofLex x).1 = b → (ofLex (mv x)).1 = b)
-    (s : β → SupportTerm E.lab E.arity (Bk ×ₗ M)) (hs : ∀ j k, (s j).pos k ∈ T) :
+    (s : β → EMTerm E.lab E.arity (Bk ×ₗ M)) (hs : ∀ j k, (s j).pos k ∈ T) :
     SameNaturalDiagram K E D σ hσ (Q.joint s)
       (Q.joint (fun j => infra_73_moveTerm mv T hmono (s j) (hs j))) := by
   have hz : ∀ a (k : Fin (E.arity (Q.z a).label)) (p : Bk ×ₗ M), p ∈ T →
@@ -277,11 +277,11 @@ set_option maxHeartbeats 800000 in
 diagram get the same answer from `q` (Proposition 4.9: the placement realizes the tests). -/
 theorem infra_73_lifts_diagramEq (P : SingleModelData K) {μ : Cardinal.{u}}
     (hμ : μ ∈ P.eligible) {A : P.scheme.Object μ hμ}
-    (q : TupleOver K oneVertexShape P.scheme hμ A) (hqν : q.ν = μ)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hqν : q.ν = μ)
     {I : Type u} [LinearOrder I] [Nonempty I] (hI : #I = μ)
     (eA : (P.E.obj I).carrier ≃[K.τ] A.model.carrier)
     (Q : Placement P.E.lab P.E.arity I q.idx) {ρ : Cardinal.{u}} (hρinf : ℵ₀ ≤ ρ)
-    (hρμ : ρ < μ) (hls : ls K ≤ ρ) {β : Type u} (hj : #(q.idx ⊕ β) ≤ ρ)
+    (hρμ : ρ < μ) (hls : lsNumber K ≤ ρ) {β : Type u} (hj : #(q.idx ⊕ β) ≤ ρ)
     (p1 p2 : β → (P.E.obj I).carrier)
     (hL1 : Q.Lifts P.E P.D q.host.mem ((q.incl.onVertex PUnit.unit).comp eA.toEmbedding)
       (fun a => q.host.val (q.val a)) ρ hj p1)
@@ -341,8 +341,8 @@ end Lifts
 
 theorem infra_73_card_terms {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I]
     (J : Set I) :
-    #{t : SupportTerm lab arity I // termSupport t ⊆ J} ≤ #lab * max ℵ₀ #J := by
-  let F : {t : SupportTerm lab arity I // termSupport t ⊆ J} → lab × List J :=
+    #{t : EMTerm lab arity I // termSupport t ⊆ J} ≤ #lab * max ℵ₀ #J := by
+  let F : {t : EMTerm lab arity I // termSupport t ⊆ J} → lab × List J :=
     fun t => (t.1.label, List.ofFn (fun k => (⟨t.1.pos k, t.2 ⟨k, rfl⟩⟩ : J)))
   have hF : Function.Injective F := by
     rintro ⟨⟨l1, p1, m1⟩, h1⟩ ⟨⟨l2, p2, m2⟩, h2⟩ hEq
@@ -354,7 +354,7 @@ theorem infra_73_card_terms {lab : Type u} {arity : lab → ℕ} {I : Type u} [L
       exact congrArg Subtype.val (congrFun h k)
     subst hp
     rfl
-  calc #{t : SupportTerm lab arity I // termSupport t ⊆ J} ≤ #(lab × List J) :=
+  calc #{t : EMTerm lab arity I // termSupport t ⊆ J} ≤ #(lab × List J) :=
         mk_le_of_injective hF
     _ = #lab * #(List J) := by rw [mk_prod, lift_id, lift_id]
     _ ≤ #lab * max ℵ₀ #J := mul_le_mul_right (mk_list_le_max _) _
@@ -364,7 +364,7 @@ theorem infra_73_card_iUnion_countable {α X : Type u} (f : α → Set X)
   (mk_iUnion_le f).trans (mul_le_mul_right (ciSup_le' hf) _)
 
 theorem infra_73_card_termSupport {lab : Type u} {arity : lab → ℕ} {I : Type u}
-    [LinearOrder I] (t : SupportTerm lab arity I) : #(termSupport t) ≤ ℵ₀ := by
+    [LinearOrder I] (t : EMTerm lab arity I) : #(termSupport t) ≤ ℵ₀ := by
   have : Countable (termSupport t) := (Set.finite_range t.pos).countable.to_subtype
   exact mk_le_aleph0
 
@@ -390,12 +390,12 @@ block presentation `A ≅ E(Bk ×ₗ M)` realizing its tests of size at most `χ
 `Q` meets block `b`; the test terms are moved inside `b` by `mv`. -/
 theorem infra_73_moved_answer (P : SingleModelData K) {μ : Cardinal.{u}}
     (hμ : μ ∈ P.eligible) {A : P.scheme.Object μ hμ}
-    (q : TupleOver K oneVertexShape P.scheme hμ A) (hqν : q.ν = μ)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hqν : q.ν = μ)
     {Bk M : Type u} [LinearOrder Bk] [LinearOrder M] [Nonempty (Bk ×ₗ M)]
     (hI : #(Bk ×ₗ M) = μ)
     (eA : (P.E.obj (Bk ×ₗ M)).carrier ≃[K.τ] A.model.carrier)
     {σ χ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hidx : #q.idx ≤ σ) (hσμ : σ < μ) (hχμ : χ < μ)
-    (hls : ls K ≤ σ + χ)
+    (hls : lsNumber K ≤ σ + χ)
     (Q : Placement P.E.lab P.E.arity (Bk ×ₗ M) q.idx)
     (hQ : ∀ {β : Type u} (_ : #β ≤ χ) (p : β → (P.E.obj (Bk ×ₗ M)).carrier)
       (hj : #(q.idx ⊕ β) ≤ σ + χ),
@@ -406,7 +406,7 @@ theorem infra_73_moved_answer (P : SingleModelData K) {μ : Cardinal.{u}}
     (hout : ∀ x ∈ T, (ofLex x).1 ≠ b → mv x = x)
     (hin : ∀ x ∈ T, (ofLex x).1 = b → (ofLex (mv x)).1 = b)
     {β : Type u} (hβ : #β ≤ χ)
-    (s : β → SupportTerm P.E.lab P.E.arity (Bk ×ₗ M)) (hs : ∀ j k, (s j).pos k ∈ T) :
+    (s : β → EMTerm P.E.lab P.E.arity (Bk ×ₗ M)) (hs : ∀ j k, (s j).pos k ∈ T) :
     P.scheme.DiagramEq (X := q.host) (Y := q.host)
       (typeJoint (p := q) (fun j => A.occ (eA (P.E.realize (s j)))))
       (typeJoint (p := q) (fun j => A.occ (eA (P.E.realize
@@ -427,8 +427,8 @@ theorem infra_73_moved_answer (P : SingleModelData K) {μ : Cardinal.{u}}
     cases c with
     | inl a => rfl
     | inr j =>
-      change P.E.realize (SupportTerm.along Q.f (supportTermOf P.E (p1 j))) =
-        P.E.realize (SupportTerm.along Q.f (s j))
+      change P.E.realize (EMTerm.along Q.f (supportTermOf P.E (p1 j))) =
+        P.E.realize (EMTerm.along Q.f (s j))
       rw [← P.E.realize_along, ← P.E.realize_along, realize_supportTermOf]
   have n2 := infra_73_moved_pattern (D := P.D) hj Q b hclean mv T hmono hout hin s hs
   have n3 : SameNaturalDiagram K P.E P.D (σ + χ) hj
@@ -439,8 +439,8 @@ theorem infra_73_moved_answer (P : SingleModelData K) {μ : Cardinal.{u}}
     cases c with
     | inl a => rfl
     | inr j =>
-      change P.E.realize (SupportTerm.along Q.f (infra_73_moveTerm mv T hmono (s j) (hs j))) =
-        P.E.realize (SupportTerm.along Q.f (supportTermOf P.E (p2 j)))
+      change P.E.realize (EMTerm.along Q.f (infra_73_moveTerm mv T hmono (s j) (hs j))) =
+        P.E.realize (EMTerm.along Q.f (supportTermOf P.E (p2 j)))
       rw [← P.E.realize_along, ← P.E.realize_along, realize_supportTermOf]
   have hN := SameNaturalDiagram.trans hρinf (SameNaturalDiagram.trans hρinf n1 n2) n3
   exact infra_73_lifts_diagramEq P hμ q hqν hI eA Q hρinf hρμ hls hj p1 p2
@@ -478,12 +478,12 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
   have hχ0h : Order.succ χ0 ≤ infra_73_h P σ := Order.succ_le_succ (le_max_right _ _)
   have hσh : Order.succ σ ≤ infra_73_h P σ := Order.succ_le_succ (le_max_left _ _)
   have hhinf : ℵ₀ ≤ infra_73_h P σ := hσ.trans ((Order.le_succ σ).trans hσh)
-  have hgχ0 : P.g σ + ls K ≤ χ0 :=
+  have hgχ0 : P.g σ + lsNumber K ≤ χ0 :=
     (add_le_add le_rfl (le_max_left _ _)).trans (le_max_right _ _)
   have hχ0inf : ℵ₀ ≤ χ0 :=
-    (le_max_right (ls K) ℵ₀).trans (le_add_self.trans (le_max_right _ _))
-  have hlsh : ls K ≤ infra_73_h P σ :=
-    ((le_max_left (ls K) ℵ₀).trans (le_add_self.trans (le_max_right _ _))).trans
+    (le_max_right (lsNumber K) ℵ₀).trans (le_add_self.trans (le_max_right _ _))
+  have hlsh : lsNumber K ≤ infra_73_h P σ :=
+    ((le_max_left (lsNumber K) ℵ₀).trans (le_add_self.trans (le_max_right _ _))).trans
       ((Order.le_succ χ0).trans hχ0h)
   -- the block presentation
   let Bk : Type u := (Order.succ σ).ord.ToType
@@ -507,7 +507,7 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
   let SeqSupp : Set (Bk ×ₗ M) := ⋃ x, termSupport (supportTermOf P.E (eA.symm (L x)))
   let Res : Set (Bk ×ₗ M) := {x | (ofLex x).2 ∈ Set.range ρres}
   let J0 : Set (Bk ×ₗ M) := SeqSupp ∪ Res
-  let ιZ : Type u := {t : SupportTerm P.E.lab P.E.arity (Bk ×ₗ M) // termSupport t ⊆ J0}
+  let ιZ : Type u := {t : EMTerm P.E.lab P.E.arity (Bk ×ₗ M) // termSupport t ⊆ J0}
   let Z : ιZ → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
     fun t => A.occ (eA (P.E.realize t.1))
   have hSeq : #SeqSupp ≤ infra_73_h P σ := by
@@ -543,18 +543,18 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
   have hidx' : #q'.idx ≤ σ := by rw [← Cardinal.mk_congr (e.trans e'.symm)]; exact hidx
   -- placements of `q` and `q'` (Proposition 4.9)
   have hgσ : P.g σ < μ := (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
-  have hκμ : max (P.g σ + ls K) (ls K + σ) < μ :=
+  have hκμ : max (P.g σ + lsNumber K) (lsNumber K + σ) < μ :=
     max_lt (add_lt_of_lt hμinf hgσ (P.ls_lt hμ)) (add_lt_of_lt hμinf (P.ls_lt hμ) hσlt)
   obtain ⟨χ, hχgt, hχμ, hpow⟩ :=
     exists_power_fixed_below hμ.1.working.strongLimit hσ hσlt hκμ
-  have hlsχ : ls K + σ < χ := (le_max_right _ _).trans_lt hχgt
-  have hgχ : P.g σ + ls K < χ := (le_max_left _ _).trans_lt hχgt
+  have hlsχ : lsNumber K + σ < χ := (le_max_right _ _).trans_lt hχgt
+  have hgχ : P.g σ + lsNumber K < χ := (le_max_left _ _).trans_lt hχgt
   have hρinf : ℵ₀ ≤ σ + χ := hσ.trans (self_le_add_right σ χ)
   have hρμ : σ + χ < μ := add_lt_of_lt hμinf hσlt hχμ
   have ht : P.D.t (σ + χ) ≤ μ := (P.t_lt hμ hρinf hρμ).le
-  have hls : ls K ≤ σ + χ :=
-    (self_le_add_right (ls K) σ).trans (hlsχ.le.trans (self_le_add_left χ σ))
-  have : CategoricalUnbounded K := P.D.categoricalUnbounded
+  have hls : lsNumber K ≤ σ + χ :=
+    (self_le_add_right (lsNumber K) σ).trans (hlsχ.le.trans (self_le_add_left χ σ))
+  have : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hIc : Model.card (P.E.obj (Bk ×ₗ M)) = μ :=
     SingleModelData.card_obj_eq (P := P) hμ (Bk ×ₗ M) hI
   have heA : K.Strong eA.toEmbedding := strong_of_equiv K eA (P.hE _)
@@ -609,11 +609,11 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
   have hsub : ∀ x, termSupport (supportTermOf P.E (eA.symm (L x))) ⊆ Set.range incS :=
     fun x y hy => ⟨⟨y, Or.inl (Or.inl (Set.mem_iUnion.mpr ⟨x, hy⟩))⟩, rfl⟩
   let Lstar : seq.κIndex × q.idx → Astar.model.carrier :=
-    fun x => φS (P.E.realize (SupportTerm.pullback incS _ (hsub x)))
+    fun x => φS (P.E.realize (EMTerm.pullback incS _ (hsub x)))
   have hιL : ∀ x, ιmap (Lstar x) = L x := by
     intro x
     change eA (P.E.map incS (φS.symm (φS _))) = L x
-    rw [φS.symm_apply_apply, P.E.realize_along, SupportTerm.along_pullback,
+    rw [φS.symm_apply_apply, P.E.realize_along, EMTerm.along_pullback,
       realize_supportTermOf, eA.apply_symm_apply]
   have hLμ : #(seq.κIndex × q.idx) < μ := seq.concat_bounded
   have hD : SingleModelData.DiagramEq (P := P) hμ hμ A Astar L Lstar := by
@@ -644,8 +644,8 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
     have hβχ0 : #β ≤ χ0 := hβ.trans hgχ0
     have hβχ : #β ≤ χ := hβ.trans hgχ.le
     let w : β → (P.E.obj S).carrier := fun j => φS.symm (eψ (A.val (Y j)))
-    let sT : β → SupportTerm P.E.lab P.E.arity (Bk ×ₗ M) :=
-      fun j => SupportTerm.along incS (supportTermOf P.E (w j))
+    let sT : β → EMTerm P.E.lab P.E.arity (Bk ×ₗ M) :=
+      fun j => EMTerm.along incS (supportTermOf P.E (w j))
     let T : Set (Bk ×ₗ M) := ⋃ j, termSupport (sT j)
     have hsT : ∀ j k, (sT j).pos k ∈ T := fun j k => Set.mem_iUnion.mpr ⟨j, k, rfl⟩
     have hTS : ∀ x ∈ T, x ∈ S := by
@@ -670,7 +670,7 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
       fun x _ hx => infra_73_mv_out b ρres T emb x hx
     have hin : ∀ x ∈ T, (ofLex x).1 = b → (ofLex (mv x)).1 = b :=
       fun x hx hb => (infra_73_mv_in b ρres T emb x hx hb).1
-    let mT : β → SupportTerm P.E.lab P.E.arity (Bk ×ₗ M) :=
+    let mT : β → EMTerm P.E.lab P.E.arity (Bk ×ₗ M) :=
       fun j => infra_73_moveTerm mv T hmono (sT j) (hsT j)
     have hmJ0 : ∀ j, termSupport (mT j) ⊆ J0 := by
       rintro j _ ⟨k, rfl⟩
@@ -705,7 +705,7 @@ theorem infra_73_block_restriction (P : SingleModelData K) (σ : Cardinal.{u})
         (fun t => by cases t <;> rfl) (fun t => by cases t <;> rfl)
     have hY : ∀ j, g.onVertex (Y j).1 (Y j).2 = eA (P.E.realize (sT j)) := by
       intro j
-      change ιmap (eψ (Y j).2) = eA (P.E.realize (SupportTerm.along incS _))
+      change ιmap (eψ (Y j).2) = eA (P.E.realize (EMTerm.along incS _))
       rw [← P.E.realize_along, realize_supportTermOf]
       rfl
     have c1 := P.scheme.diagram_trans q.host q.host q'.host _ _ _ al0 hZ
@@ -740,7 +740,7 @@ clause is `IsTiedFree`, not the vacuous untied `IsFreeLift`. -/
 theorem infra_78_tied_dichotomy (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {μ : Cardinal.{u}} (hμT : μ ∈ infra_73_tailSet P σ)
     {A : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT)}
-    (q : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ) :
     (∃ (ι : Type u)
@@ -750,7 +750,7 @@ theorem infra_78_tied_dichotomy (P : SingleModelData K) (σ : Cardinal.{u}) (hσ
       (∃ (B : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT))
         (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ A) (P.scheme.asSystem _ B))
         (hf : P.scheme.permitted (X := A) (Y := B) f)
-        (qB : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) B)
+        (qB : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) B)
         (eB : q.idx ≃ qB.idx),
         qB.ν = μ ∧
         SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) ∧
@@ -776,13 +776,13 @@ same-level extension `A → B` and `qB` over `B` extending `q`, at level `μ`, w
 theorem infra_78_nonfree_extension_tied (P : SingleModelData K) (σ : Cardinal.{u})
     (hσ : ℵ₀ ≤ σ) {μ : Cardinal.{u}} (hμT : μ ∈ infra_73_tailSet P σ)
     {A : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT)}
-    (q : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ) (hnot : ¬ IsRelativelyIsolated q e) :
     ∃ (B : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT))
       (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ A) (P.scheme.asSystem _ B))
       (hf : P.scheme.permitted (X := A) (Y := B) f)
-      (qB : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) B)
+      (qB : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) B)
       (eB : q.idx ≃ qB.idx),
       qB.ν = μ ∧
       SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) ∧

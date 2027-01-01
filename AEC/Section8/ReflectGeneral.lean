@@ -64,14 +64,14 @@ noncomputable def infra_82_markedComp_general {K : AbstractElementaryClass.{u}} 
 def infra_82_markVia_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {M₁ M₂ : MarkedPair K S W P} (σ : M₁.bIdx ≃ M₂.bIdx) :
-    TupleOver K S W M₂.hμ M₂.X :=
+    GaloisTypeRep K S W M₂.hμ M₂.X :=
   ⟨M₂.μ, M₂.hμ, M₂.Y, M₂.incl, M₂.incl_arrow, M₁.bIdx, fun k => M₂.b (σ k)⟩
 
 
 /-- Reindex a Galois equality to the common index `q.idx` (`infra_73_sgt_uncommon`, general `W`). -/
 theorem infra_82_sgt_uncommon_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {q q' : TupleOver K S W hμ A} {ι : Type u} {e : q.idx ≃ ι} {e' : q'.idx ≃ ι}
+    {q q' : GaloisTypeRep K S W hμ A} {ι : Type u} {e : q.idx ≃ ι} {e' : q'.idx ≃ ι}
     (h : SameGaloisType q q' e e') :
     SameGaloisType q q' (e.trans e'.symm) (Equiv.refl q'.idx) := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
@@ -86,7 +86,7 @@ theorem infra_82_sgt_uncommon_general {K : AbstractElementaryClass.{u}} {S : Sys
 theorem infra_82_sgt_trans_amalg_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     (hpack : IsWorkingPackage W) (hap : General.AmalgamationAt W hμ) {A : W.Object μ hμ}
-    {t1 t2 t3 : TupleOver K S W hμ A} {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
+    {t1 t2 t3 : GaloisTypeRep K S W hμ A} {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
     (hν1 : t1.ν = μ) (hν2 : t2.ν = μ) (hν3 : t3.ν = μ)
     (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32) :
@@ -99,7 +99,7 @@ read over `M.X` along `f.onX` and the mark of `M` have the same type over `M.X` 
 theorem infra_82_sgt_pull_mark_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {M N : MarkedPair K S W P} (f : MarkedArrow K S W P M N) {ι κ : Type u} (τ : ι → M.bIdx)
-    {t : TupleOver K S W M.hμ M.X} {a : ι ≃ κ} {c : t.idx ≃ κ}
+    {t : GaloisTypeRep K S W M.hμ M.X} {a : ι ≃ κ} {c : t.idx ≃ κ}
     (h : SameGaloisType ((asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap (τ k)))).restrict
       f.onX f.onX_arrow) t a c) :
     SameGaloisType (asTuple M.incl M.incl_arrow (fun k => M.b (τ k))) t a c := by
@@ -119,7 +119,7 @@ theorem infra_82_sgt_pull_mark_general {K : AbstractElementaryClass.{u}} {S : Sy
 /-- Collapse the two matchings of a Galois equality into one matching `φ`. -/
 theorem infra_82_sgt_collapse_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {κ : Type u} {t1 t2 : TupleOver K S W hμ A} {e1 : t1.idx ≃ κ} {e2 : t2.idx ≃ κ}
+    {κ : Type u} {t1 t2 : GaloisTypeRep K S W hμ A} {e1 : t1.idx ≃ κ} {e2 : t2.idx ≃ κ}
     (h : SameGaloisType t1 t2 e1 e2) (φ : t1.idx ≃ t2.idx)
     (heq : ∀ j, e2.symm (e1 j) = φ j) :
     SameGaloisType t1 t2 φ (Equiv.refl _) := by
@@ -150,13 +150,13 @@ levels in `R` above `θ`), which cannot absorb the closure refinements the proof
 free lifts (Theorem 6.10 "at a sufficiently closed level", 2710, `infra_610s_unique`) and
 amalgamation (Theorem 6.6 "At sufficiently closed levels, C has amalgamation", 2643,
 `infra_79s_amalgam_subclass`). It now returns an eligible subclass `T` of `R` (as
-`infra_82_mixed_preserve_lift_list`, 96ab7a5) and takes `[CategoricalUnbounded K]` (as
+`infra_82_mixed_preserve_lift_list`, 96ab7a5) and takes `[CategoricalInUnboundedlyMany K]` (as
 `lemma_8_2`). Nothing in Lean called the old form. Proof: port of `infra_82_mark_reflect_single`;
 its positional step is `infra_82_mark_positional_general` (uniqueness plus
 `infra_82_mark_tied_general`), its Galois transitivities are `General.isolation_trans` at the
 amalgamation levels `N₂.μ` and `M₁.μ`, and the iso step is `infra_82_mark_type_iso_general`. -/
 theorem infra_82_mark_reflect_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K]
+    [CategoricalInUnboundedlyMany K]
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} (hpack : IsWorkingPackage W)
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :

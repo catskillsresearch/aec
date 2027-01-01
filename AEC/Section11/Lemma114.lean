@@ -60,7 +60,7 @@ def GeometricSystem.replacePiece (X : GeometricSystem K n L)
 
 /-- A componentwise strong system embedding of pointed systems (aec.tex 4356 "A componentwise
 strong system embedding"): commuting pointed strong embeddings at every vertex. -/
-structure PointedSystemEmb {D : MinimalData K} {X Y : GeometricSystem K n L}
+structure PointedSystemEmb {D : MinimalTypeData K} {X Y : GeometricSystem K n L}
     (PX : X.IsPointed D) (PY : Y.IsPointed D) where
   onVertex : ∀ t, Language.Embedding K.τ (X.vertex t).carrier (Y.vertex t).carrier
   onVertex_strong : ∀ t, K.Strong (onVertex t)
@@ -70,7 +70,7 @@ structure PointedSystemEmb {D : MinimalData K} {X Y : GeometricSystem K n L}
 
 /-- The embedding is an arrow (Definition 11.1, 4338): a witnessing partition for `X` extends to a
 witnessing partition for `Y` (the `extends_witness` field of `PointedSystemMap`). -/
-def PointedSystemEmb.IsArrow {D : MinimalData K} {X Y : GeometricSystem K n L}
+def PointedSystemEmb.IsArrow {D : MinimalTypeData K} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} (f : PointedSystemEmb PX PY) : Prop :=
   ∃ (R : ∀ s, s ∈ L → Set (X.vertex s).carrier) (Q : ∀ s, s ∈ L → Set (Y.vertex s).carrier),
     X.IsWitnessingPartition R ∧ Y.IsWitnessingPartition Q ∧
@@ -78,13 +78,13 @@ def PointedSystemEmb.IsArrow {D : MinimalData K} {X Y : GeometricSystem K n L}
 
 /-- The embedding preserves relative independence (Definition 11.1, 4338 "each finite tuple from
 P(X_t) independent over D_t(X) remains independent over D_t(Y)"). -/
-def PointedSystemEmb.PreservesRelIndep {D : MinimalData K} {X Y : GeometricSystem K n L}
+def PointedSystemEmb.PreservesRelIndep {D : MinimalTypeData K} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} (f : PointedSystemEmb PX PY) : Prop :=
   ∀ t (F : Set (X.vertex t).carrier), F.Finite → X.IndepOver t F →
     Y.IndepOver t (f.onVertex t '' F)
 
 /-- The underlying embedding of an arrow of `G_L`. -/
-def PointedSystemMap.toEmb {D : MinimalData K} {X Y : GeometricSystem K n L}
+def PointedSystemMap.toEmb {D : MinimalTypeData K} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} (f : PointedSystemMap PX PY) :
     PointedSystemEmb PX PY where
   onVertex := f.onVertex
@@ -93,25 +93,25 @@ def PointedSystemMap.toEmb {D : MinimalData K} {X Y : GeometricSystem K n L}
   pointed := f.pointed
 
 /-- All vertices have size at least `λ₀` (aec.tex 4316 "All model sizes exceed the threshold"). -/
-def GeometricSystem.LargeVertices (D : MinimalData K) (X : GeometricSystem K n L) : Prop :=
+def GeometricSystem.LargeVertices (D : MinimalTypeData K) (X : GeometricSystem K n L) : Prop :=
   ∀ t, D.lam0 ≤ Model.card (X.vertex t)
 
 /-- Lemma 11.4, first assertion (aec.tex 4356): relative bases form a witnessing partition. -/
-def Lemma114Replace (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) : Prop :=
+def Lemma114Replace (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) : Prop :=
   ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.LargeVertices D →
     ∀ B : ∀ s, s ∈ L → Set (X.vertex s).carrier, (∀ s (hs : s ∈ L), X.IsRelBasis s (B s hs)) →
       X.IsWitnessingPartition B
 
 /-- Lemma 11.4, second assertion (aec.tex 4356): "A componentwise strong system embedding is an
 arrow precisely when it preserves the relative independence in Definition 11.1." -/
-def Lemma114Criterion (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) : Prop :=
+def Lemma114Criterion (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) : Prop :=
   ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
     X.LargeVertices D → Y.LargeVertices D →
     ∀ f : PointedSystemEmb PX PY, f.IsArrow ↔ f.PreservesRelIndep
 
 /-- Lemma 11.4, third assertion (aec.tex 4356): "For an arrow, every witnessing partition of its
 domain extends to one of its codomain." -/
-def Lemma114Extend (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) : Prop :=
+def Lemma114Extend (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) : Prop :=
   ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
     X.LargeVertices D → Y.LargeVertices D →
     ∀ (f : PointedSystemMap PX PY) (R : ∀ s, s ∈ L → Set (X.vertex s).carrier),

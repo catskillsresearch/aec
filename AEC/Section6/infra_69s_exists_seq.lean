@@ -31,10 +31,10 @@ size is the prescribed one, `max lam ℵ₀` (an infinite size, "τ ≥ ℵ_0");
 Theorem 6.10's construction (eventual.pdf p. 45 "Use τ = c(σ) ... prescribe the majority answers on
 every query of size at most τ"). -/
 theorem infra_69s_exists_seq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
-      ∀ ν, ν ∈ T → ∀ (hν : ν ∈ W.eligible) {A : W.Object ν hν} (p : TupleOver K S W hν A),
+      ∀ ν, ν ∈ T → ∀ (hν : ν ∈ W.eligible) {A : W.Object ν hν} (p : GaloisTypeRep K S W hν A),
         p.ν = ν → #p.idx < ν → ∀ lam, lam < ν →
         ∃ seq : ApproximationSequence p,
           lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < ν ∧ seq.τ = max lam ℵ₀ := by

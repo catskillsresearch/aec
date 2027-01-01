@@ -57,7 +57,7 @@ theorem infra84_split_tags {U A β : Type u} (r : β → U ⊕ A) :
 
 /-- Bounded parameter readings agree with the raw host in both ambients. Strip
 the mark only after comparing the joint lists; no pointwise equality of layout maps is needed. -/
-theorem Infra84Built.tagged_raw_diagrams [CategoricalUnbounded K] (B : Infra84Built F)
+theorem Infra84Built.tagged_raw_diagrams [CategoricalInUnboundedlyMany K] (B : Infra84Built F)
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral) (hc : B.Compares)
     {β : Type u} (r : β → B.Tag) (hβ : #β < F.ν) :
     W.DiagramEq (X := F.Tt) (Y := B.base.Y) (B.readT ∘ r) (B.readRaw ∘ r) ∧
@@ -121,7 +121,7 @@ private theorem full_raw_readings (B : Infra84Built F) (C : B.D.StripLanguage)
     (hs : B.HasTemplateStep) (c : B.H' → Fin 2)
     (hcol : ∀ x, c x = 0 ↔ x ∈ Set.range B.stripEmb) :
     let _ := B.linH'; let _ := B.wfH'; let _ := B.neH'
-    let term := SupportTerm _ (B.D.stripArity C.fs) B.H'
+    let term := EMTerm _ (B.D.stripArity C.fs) B.H'
     let ok := fun (x : B.Tag) (t : term) =>
       x.isLeft = t.label.1.isRight ∧ B.readRaw x = B.D.stripOcc C.fs B.hH' t
     (∀ t : term, Designated (B.D.stripParts C.fs) c t → ∃ x, ok x t) ∧
@@ -139,7 +139,7 @@ private theorem full_raw_readings (B : Infra84Built F) (C : B.D.StripLanguage)
     | inr v =>
       rcases Set.mem_insert_iff.mp hp with rfl | hp
       · choose pre hpre using fun k => (hcol (pos k)).mp (hpos k)
-        let s : SupportTerm (C.fs.Lab (Sum.inr v)) (C.fs.arity _) B.H := ⟨l, pre,
+        let s : EMTerm (C.fs.Lab (Sum.inr v)) (C.fs.arity _) B.H := ⟨l, pre,
           fun i j hij => B.stripEmb.lt_iff_lt.mp (by rw [hpre, hpre]; exact inc hij)⟩
         obtain ⟨u, hu⟩ := ranges.2.1 v (C.fs.realize _ s)
         refine ⟨.inl ⟨v,u⟩, rfl, Sigma.ext rfl (heq_of_eq ?_)⟩
@@ -148,7 +148,7 @@ private theorem full_raw_readings (B : Infra84Built F) (C : B.D.StripLanguage)
         apply hu.trans
         apply congrArg (B.D.eY _ B.hH' v)
         apply (C.fs.realize_map B.stripEmb _ s).trans
-        exact congrArg (C.fs.realize _) (SupportTerm.ext_of_label_eq rfl hpre)
+        exact congrArg (C.fs.realize _) (EMTerm.ext_of_label_eq rfl hpre)
       · obtain rfl := Set.mem_singleton_iff.mp hp
         contradiction
   · rintro (⟨v,u⟩ | ⟨v,a⟩)
@@ -173,9 +173,9 @@ theorem infra_84_raw_question_readings (B : Infra84Built F) (C : B.D.StripLangua
     let _ := B.linH'; let _ := B.wfH'; let _ := B.neH'
     ∃ (I : Type u) (_ : LinearOrder I) (_ : WellFoundedLT I) (_ : Nonempty I)
       (slot : I ↪o B.H') (κ : I → Fin 2), Monotone κ ∧
-      let E := {t : SupportTerm _ (B.D.stripArity C.fs) I // Designated (B.D.stripParts C.fs) κ t}
+      let E := {t : EMTerm _ (B.D.stripArity C.fs) I // Designated (B.D.stripParts C.fs) κ t}
       #E < F.ν ∧ ∃ (r : E → B.Tag) (q : F.questU ⊕ F.questC → E),
-        (∀ t, B.readRaw (r t) = B.D.stripOcc C.fs B.hH' (SupportTerm.along slot t.val)) ∧
+        (∀ t, B.readRaw (r t) = B.D.stripOcc C.fs B.hH' (EMTerm.along slot t.val)) ∧
         ∀ i, r (q i) = Sum.map F.ZU z i := by
   classical
   let _ := B.linH'; let _ := B.wfH'; let _ := B.neH'
@@ -191,17 +191,17 @@ theorem infra_84_raw_question_readings (B : Infra84Built F) (C : B.D.StripLangua
   have hsize : #I < F.ν :=
     (PlacementRel.mk_paramSupport_le s (le_max_left ℵ₀ #(F.questU ⊕ F.questC))
       (by rw [mk_univ]; exact le_max_right _ _)).trans_lt (max_lt h0 hlen)
-  let E := {t : SupportTerm _ (B.D.stripArity C.fs) I // Designated (B.D.stripParts C.fs) κ t}
+  let E := {t : EMTerm _ (B.D.stripArity C.fs) I // Designated (B.D.stripParts C.fs) κ t}
   have hE : #E < F.ν := by
-    let j (t : E) : {s : SupportTerm _ (B.D.stripArity C.fs) I // termSupport s ⊆ Set.univ} :=
+    let j (t : E) : {s : EMTerm _ (B.D.stripArity C.fs) I // termSupport s ⊆ Set.univ} :=
       ⟨t.val, Set.subset_univ _⟩
     have hj : Function.Injective j := fun _ _ h =>
-      Subtype.ext (congrArg (fun t : {s : SupportTerm _ (B.D.stripArity C.fs) I //
+      Subtype.ext (congrArg (fun t : {s : EMTerm _ (B.D.stripArity C.fs) I //
         termSupport s ⊆ Set.univ} => t.val) h)
     have h := (mk_le_of_injective hj).trans (mk_terms_le Set.univ)
     rw [mk_univ] at h
     exact h.trans_lt (max_lt (max_lt hsize hlab) h0)
-  choose r hr using fun t : E => hread (SupportTerm.along slot t.val)
+  choose r hr using fun t : E => hread (EMTerm.along slot t.val)
     (t.property.along slot (fun _ => rfl))
   have hpos i := PlacementRel.termSupport_subset_paramSupport s (Set.mem_univ i)
   let q (i : F.questU ⊕ F.questC) : E := ⟨(s i).restrict I (hpos i), by
@@ -210,7 +210,7 @@ theorem infra_84_raw_question_readings (B : Infra84Built F) (C : B.D.StripLangua
   refine ⟨I, inferInstance, inferInstance, inferInstance, slot, κ, hm.comp slot.monotone,
     hE, r, q, fun t => (hr t).2, fun i => ?_⟩
   have h := hr (q i)
-  have hq : SupportTerm.along slot (q i).val = s i := (s i).along_restrict I (hpos i)
+  have hq : EMTerm.along slot (q i).val = s i := (s i).along_restrict I (hpos i)
   rw [hq] at h
   exact tag_ext B (h.1.trans (hsval i).1.symm) (h.2.trans (hsval i).2.symm)
 
@@ -255,12 +255,12 @@ private theorem place_candidate {D : Lemma83Data W P} (C : D.StripLanguage)
     {I J : Type u} [LinearOrder I] [LinearOrder J] [WellFoundedLT J] [Nonempty J]
     (slot : I ↪o J) (hJ : #J ∈ D.T) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {X : W.Object μ hμ} (hlev : (D.val J hJ).μ = μ)
-    {E α : Type u} (term : E → SupportTerm _ (D.stripArity C.fs) I)
+    {E α : Type u} (term : E → EMTerm _ (D.stripArity C.fs) I)
     (x : E → Occurrence K S (W.asSystem hμ X)) (hx : #E < μ)
     (hd : W.DiagramEq (X := X) (Y := (D.val J hJ).Y) x
-      (fun i => D.stripOcc C.fs hJ (SupportTerm.along slot (term i))))
+      (fun i => D.stripOcc C.fs hJ (EMTerm.along slot (term i))))
     (v : α → Occurrence K S (W.asSystem hμ X)) :
-    ∃ t : α → SupportTerm _ (D.stripArity C.fs) J,
+    ∃ t : α → EMTerm _ (D.stripArity C.fs) J,
       ∀ {β : Type u} (par : β → E), #(α ⊕ β) < μ →
         W.DiagramEq (X := X) (Y := (D.val J hJ).Y) (Sum.elim v (x ∘ par))
           (D.stripOcc C.fs hJ ∘ (⟨J, slot, t⟩ : Placement _ _ I α).joint (term ∘ par)) := by
@@ -273,7 +273,7 @@ private theorem place_candidate {D : Lemma83Data W P} (C : D.StripLanguage)
   · exact (ht a).symm
   · exact he (par b)
 
-private theorem small_test_of_readings [CategoricalUnbounded K]
+private theorem small_test_of_readings [CategoricalInUnboundedlyMany K]
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (D : Lemma83Data W P) (C : D.StripLanguage) {g : Cardinal.{u} → Cardinal.{u}}
     (hg : C.rel.DesignatedTester (D.stripParts C.fs) g)
@@ -292,7 +292,7 @@ private theorem small_test_of_readings [CategoricalUnbounded K]
   obtain ⟨z, hz⟩ := infra_84_questioned_C_factor_general B
   obtain ⟨I, linI, wfI, neI, slot, κ, hκ, hE, r, q, hr, hq⟩ :=
     infra_84_raw_question_readings B C hs hlab h0 z
-  let E := {t : SupportTerm _ (B.D.stripArity C.fs) I // Designated (B.D.stripParts C.fs) κ t}
+  let E := {t : EMTerm _ (B.D.stripArity C.fs) I // Designated (B.D.stripParts C.fs) κ t}
   let J := B.H' ⊕ₗ F.μ.ord.ToType
   let pad := sumLexEmbedLeftIncl B.H' F.μ.ord.ToType
   have hJ : #J = F.μ := by
@@ -301,12 +301,12 @@ private theorem small_test_of_readings [CategoricalUnbounded K]
     exact add_eq_right (W.eligible_infinite _ F.hμ) F.hνμ.le
   have hm : #J ∈ B.D.T := hJ ▸ hμ
   have hlev := ((B.D.values J hm).1.trans hJ)
-  let t := fun i : E => SupportTerm.along slot i.val
+  let t := fun i : E => EMTerm.along slot i.val
   have hνlen : #E < #B.H' := B.hcardH' ▸ hE
   have hμlen : #E < #J := hJ ▸ hE.trans F.hνμ
   have hrefl := (C.diagram B.hH' B.hH' t t hνlen hνlen).mpr (W.diagram_refl _ _)
   have halong := C.rel.along t t (OrderIso.refl B.H').toOrderEmbedding pad hrefl
-  simp only [SupportTerm.along_refl] at halong
+  simp only [EMTerm.along_refl] at halong
   have hpad := (C.diagram B.hH' hm _ _ hνlen hμlen).mp halong
   have hraw := infra_613s_diagramEq_of_eq hpad (fun i => (hr i).symm) (fun _ => rfl)
   have hboth := B.tagged_raw_diagrams hpack hTA hc r hE
@@ -380,7 +380,7 @@ layout (`B.hcover`), they disagree on a test with first part in `U` and second p
 `A_{H'}` (read in `C` through `B.jAH`), of size at most `k ν σ`. -/
 theorem infra_84_questioned_small_test_general
     {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     {P : StationaryPrescription K S W} {DD : DistinguishedData W}
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     {source : Infra84TailData W P DD} (layout : Infra84LayoutTail W P source) :
@@ -508,7 +508,7 @@ of size at most `k ν σ` on which `v` and `v'` disagree; its `C`-part factors t
 `A_{H'} → C`. Tests in `U'` are read by the specified map. This is not `Lemma84Conclusion`
 (it concerns one questioned test of a frame, on a tail where the layout is built). -/
 theorem infra_84_small_witness_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral) {DD : DistinguishedData W}
     (source : Infra84TailData W P DD)
     (layout : Infra84LayoutTail W P source) :
@@ -569,7 +569,7 @@ tail before the frame and not depending on `H`, `H'`, or `V`. For one questioned
 contrapositive of `infra_84_small_witness_general` supplies a disagreeing test of size at most
 `k(σ)`; `infra_84_thin_scheme_general` records that this witness still has size `< ν`. -/
 theorem infra_84_determine_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (_hTA : P.TiedAlongGeneral)
     (_hcompIso : ComponentwiseIso W) (_hElig : EligibleSubclass W.eligible W.eligible)
@@ -636,10 +636,10 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the standing hypotheses of Lemma 8.3
-(`hfix`, `hTA`, `hcompIso`, `hElig`, `[CategoricalUnbounded K]`; aec.tex 3301, 3303), because the proof
+(`hfix`, `hTA`, `hcompIso`, `hElig`, `[CategoricalInUnboundedlyMany K]`; aec.tex 3301, 3303), because the proof
 presents the pair by Lemma 8.3 (aec.tex 3407 "Present (A, U, b) as F^b(H)"). -/
 theorem infra_84_testing_subclass {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :

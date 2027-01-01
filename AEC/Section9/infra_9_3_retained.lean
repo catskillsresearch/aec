@@ -69,7 +69,7 @@ theorem CubeChain.retains {W : WorkingScheme K oneVertexShape}
 object to a `C_m` object at the same level. Its faces are the retained faces of `X`. Its marks
 are the marks of `X` located in the retained face, with the vertex read through `u` and the same
 kind (a root name, or the same component of an axis mark). -/
-theorem infra_9_3_retained_objects [CategoricalUnbounded K] {W : WorkingScheme K oneVertexShape}
+theorem infra_9_3_retained_objects [CategoricalInUnboundedlyMany K] {W : WorkingScheme K oneVertexShape}
     {r : StationaryPrescription K _ W} (ch : CubeChain W r) {m n : ℕ} (u : Fin m ↪o Fin n)
     {μ : Cardinal.{u}} {hμ : μ ∈ (ch.C n).W.eligible} (X : (ch.C n).W.Object μ hμ) :
     ∃ (hμ' : μ ∈ (ch.C m).W.eligible) (Y : (ch.C m).W.Object μ hμ')

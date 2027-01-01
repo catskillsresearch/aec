@@ -2,7 +2,7 @@ module
 
 public import AEC.Section4.NaturalDiagram
 public import AEC.Section4.OrbitsOverParameters
-public import AEC.Section1.UnboundedCategoricity
+public import AEC.Section1.CategoricalInUnboundedlyMany
 public import AEC.Section5.TermTemplate
 public import Mathlib.Order.PiLex
 public import Mathlib.Basic.Sign.Defs
@@ -203,15 +203,15 @@ original configuration when `i < j`, and a copy of the modified one when `j < i`
 the image under an order embedding of the whole index order. -/
 def RepeatsAlong {lab : Type u} {arity : lab → ℕ} {I I' : Type u}
     [LinearOrder I] [LinearOrder I'] {α β : Type u}
-    (t : α → SupportTerm lab arity I) (s : β → SupportTerm lab arity I)
-    (t' : α → SupportTerm lab arity I') (s' : β → SupportTerm lab arity I')
+    (t : α → EMTerm lab arity I) (s : β → EMTerm lab arity I)
+    (t' : α → EMTerm lab arity I') (s' : β → EMTerm lab arity I')
     (L : Type u) [LinearOrder L] : Prop :=
-  ∃ (J : Type u) (_ : LinearOrder J) (d : L → α → SupportTerm lab arity J)
-    (e : L → β → SupportTerm lab arity J),
+  ∃ (J : Type u) (_ : LinearOrder J) (d : L → α → EMTerm lab arity J)
+    (e : L → β → EMTerm lab arity J),
     (∀ i j, i < j → ∃ φ : I ↪o J,
-      (∀ a, SupportTerm.along φ (t a) = d i a) ∧ ∀ b, SupportTerm.along φ (s b) = e j b) ∧
+      (∀ a, EMTerm.along φ (t a) = d i a) ∧ ∀ b, EMTerm.along φ (s b) = e j b) ∧
     (∀ i j, j < i → ∃ φ : I' ↪o J,
-      (∀ a, SupportTerm.along φ (t' a) = d i a) ∧ ∀ b, SupportTerm.along φ (s' b) = e j b)
+      (∀ a, EMTerm.along φ (t' a) = d i a) ∧ ∀ b, EMTerm.along φ (s' b) = e j b)
 
 /-- Cardinality of an index order padded on the right by `Below κ`. -/
 theorem mk_sumLex_below {J : Type u} {κ : Cardinal.{u}} (hκ : aleph0 ≤ κ) (hJ : #J ≤ κ) :
@@ -230,20 +230,20 @@ cannot lie in pairwise distinct orbits over them, and an automorphism fixing the
 and moving one branch tuple to another carries the configuration at a divider between the
 two branches from the original pattern to the modified one. -/
 theorem sameNaturalDiagram_of_repeatsAlong (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (D : StableDiagram K)
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I I' : Type u} [LinearOrder I] [LinearOrder I'] [Nonempty I] [Nonempty I']
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : aleph0 ≤ σ)
-    (t : α → SupportTerm E.lab E.arity I) (s : β → SupportTerm E.lab E.arity I)
-    (t' : α → SupportTerm E.lab E.arity I') (s' : β → SupportTerm E.lab E.arity I')
-    (hrep : RepeatsAlong t s t' s' (LexTree.Point (LexTree.chi (ls K) σ))) :
+    (t : α → EMTerm E.lab E.arity I) (s : β → EMTerm E.lab E.arity I)
+    (t' : α → EMTerm E.lab E.arity I') (s' : β → EMTerm E.lab E.arity I')
+    (hrep : RepeatsAlong t s t' s' (LexTree.Point (LexTree.chi (lsNumber K) σ))) :
     SameNaturalDiagram K E D σ hjoint (Sum.elim t s) (Sum.elim t' s') := by
   classical
   -- the cardinal `χ`
-  set χ : Cardinal.{u} := LexTree.chi (ls K) σ with hχdef
-  have hpow : χ ^ σ = χ := LexTree.chi_pow (ls K) σ hσ
-  have hχ : ls K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ := LexTree.le_chi (ls K) σ
-  have hχinf : aleph0 ≤ χ := LexTree.aleph0_le_chi (ls K) σ hσ
-  have hσχ : σ ≤ χ := LexTree.sigma_le_chi (ls K) σ
+  set χ : Cardinal.{u} := LexTree.chi (lsNumber K) σ with hχdef
+  have hpow : χ ^ σ = χ := LexTree.chi_pow (lsNumber K) σ hσ
+  have hχ : lsNumber K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ := LexTree.le_chi (lsNumber K) σ
+  have hχinf : aleph0 ≤ χ := LexTree.aleph0_le_chi (lsNumber K) σ hσ
+  have hσχ : σ ≤ χ := LexTree.sigma_le_chi (lsNumber K) σ
   have hα : #α ≤ σ := (mk_le_of_injective Sum.inl_injective).trans hjoint
   have hβ : #β ≤ σ := (mk_le_of_injective Sum.inr_injective).trans hjoint
   -- the repeated blocks along the tree order
@@ -251,9 +251,9 @@ theorem sameNaturalDiagram_of_repeatsAlong (K : AbstractElementaryClass.{u})
   -- pad to a large categoricity size
   obtain ⟨κ0, h45⟩ := lemma_4_5_with_E K E σ χ hσ hpow hχ
   obtain ⟨κ, hκ, hcat⟩ :=
-    CategoricalUnbounded.unbounded (K := K) (κ0 ⊔ D.t σ ⊔ #J ⊔ ls K ⊔ aleph0)
+    CategoricalInUnboundedlyMany.unbounded (K := K) (κ0 ⊔ D.t σ ⊔ #J ⊔ lsNumber K ⊔ aleph0)
   have hκinf : aleph0 ≤ κ := le_sup_right.trans hκ
-  have hκls : ls K ≤ κ := (le_sup_right.trans le_sup_left).trans hκ
+  have hκlsNumber : lsNumber K ≤ κ := (le_sup_right.trans le_sup_left).trans hκ
   have hκJ : #J ≤ κ := ((le_sup_right.trans le_sup_left).trans le_sup_left).trans hκ
   have hκt : D.t σ ≤ κ :=
     (((le_sup_right.trans le_sup_left).trans le_sup_left).trans le_sup_left).trans hκ
@@ -263,26 +263,26 @@ theorem sameNaturalDiagram_of_repeatsAlong (K : AbstractElementaryClass.{u})
     mk_ne_zero_iff.mp (by rw [mk_ord_toType]; exact (aleph0_pos.trans_le hκinf).ne')
   have hM : K.Mem (E.obj (J ⊕ₗ Below κ)) := orderPresentation_obj_mem E _
   have hMcard : Model.card (E.obj (J ⊕ₗ Below κ)) = κ :=
-    orderPresentation_obj_card E (mk_sumLex_below hκinf hκJ) hκls hκinf
+    orderPresentation_obj_card E (mk_sumLex_below hκinf hκJ) hκlsNumber hκinf
   have hcard : D.t σ ≤ Model.card (E.obj (J ⊕ₗ Below κ)) := hκt.trans hMcard.ge
   let pad : J ↪o J ⊕ₗ Below κ := sumLexEmbedLeftIncl J (Below κ)
   -- the divider tuples are at most `χ` parameters
   let par : LexTree.Node χ × β → (E.obj (J ⊕ₗ Below κ)).carrier := fun q =>
-    E.realize (SupportTerm.along pad (e (LexTree.divider q.1) q.2))
+    E.realize (EMTerm.along pad (e (LexTree.divider q.1) q.2))
   have hP : #(Set.range par) ≤ χ := by
     refine mk_range_le.trans ?_
     rw [mk_prod, lift_id, lift_id]
     exact (mul_le_mul' (LexTree.mk_node_le hχinf) (hβ.trans hσχ)).trans (mul_eq_self hχinf).le
   -- the branch tuples
   let xs : (LexTree.Level χ → Bool) → α → (E.obj (J ⊕ₗ Below κ)).carrier := fun b a =>
-    E.realize (SupportTerm.along pad (d (LexTree.branch b) a))
+    E.realize (EMTerm.along pad (d (LexTree.branch b) a))
   -- a divider between two branch tuples in one orbit identifies the two diagrams
   have core : ∀ (i i' : LexTree.Point χ) (n : LexTree.Node χ),
       i < LexTree.divider n → LexTree.divider n < i' →
       ∀ ψ : (E.obj (J ⊕ₗ Below κ)).carrier ≃[K.τ] (E.obj (J ⊕ₗ Below κ)).carrier,
         (∀ p ∈ Set.range par, ψ p = p) →
-        (∀ a, ψ (E.realize (SupportTerm.along pad (d i a))) =
-          E.realize (SupportTerm.along pad (d i' a))) →
+        (∀ a, ψ (E.realize (EMTerm.along pad (d i a))) =
+          E.realize (EMTerm.along pad (d i' a))) →
         SameNaturalDiagram K E D σ hjoint (Sum.elim t s) (Sum.elim t' s') := by
     intro i i' n hin hni' ψ hψP hψ
     obtain ⟨φ, hφt, hφs⟩ := hlt i (LexTree.divider n) hin
@@ -291,12 +291,12 @@ theorem sameNaturalDiagram_of_repeatsAlong (K : AbstractElementaryClass.{u})
     refine D.of_strong hjoint hM hM hcard hcard _ _ ψ.toEmbedding hσ
       (strong_of_equiv K ψ hM) ?_
     rintro (a | b)
-    · change ψ (E.realize (SupportTerm.along pad (SupportTerm.along φ (t a)))) =
-        E.realize (SupportTerm.along pad (SupportTerm.along φ' (t' a)))
+    · change ψ (E.realize (EMTerm.along pad (EMTerm.along φ (t a)))) =
+        E.realize (EMTerm.along pad (EMTerm.along φ' (t' a)))
       rw [hφt, hφ't]
       exact hψ a
-    · change ψ (E.realize (SupportTerm.along pad (SupportTerm.along φ (s b)))) =
-        E.realize (SupportTerm.along pad (SupportTerm.along φ' (s' b)))
+    · change ψ (E.realize (EMTerm.along pad (EMTerm.along φ (s b)))) =
+        E.realize (EMTerm.along pad (EMTerm.along φ' (s' b)))
       rw [hφs, hφ's]
       exact hψP _ ⟨(n, b), rfl⟩
   -- Lemma 4.5: at most `χ` orbits of `α`-tuples over the parameters
@@ -544,8 +544,8 @@ theorem strictMono_toEquiv_comp {n : ℕ} {pos : Fin n → I} (hpos : StrictMono
   exact (T.lt_iff_of_not_crossed _ _ hnc).mpr (hpos hab)
 
 /-- The term after the interchange: same label, positions moved by `toEquiv`. -/
-def move {lab : Type u} {arity : lab → ℕ} (t : SupportTerm lab arity I)
-    (h : (∀ k, t.pos k ∉ R.second) ∨ (∀ k, t.pos k ∉ R.first)) : SupportTerm lab arity I' where
+def move {lab : Type u} {arity : lab → ℕ} (t : EMTerm lab arity I)
+    (h : (∀ k, t.pos k ∉ R.second) ∨ (∀ k, t.pos k ∉ R.first)) : EMTerm lab arity I' where
   label := t.label
   pos := T.toEquiv ∘ t.pos
   increasing := T.strictMono_toEquiv_comp t.increasing h
@@ -602,31 +602,31 @@ order `L` (along the reverse of `L` where the first family's block is on the rig
 those at index `j`. For `i < j` the pair `(d i, e j)` is a copy of the original configuration,
 and for `j < i` a copy of the interchanged one. -/
 theorem repeatsAlong {lab : Type u} {arity : lab → ℕ} {α β : Type u}
-    (t : α → SupportTerm lab arity I) (s : β → SupportTerm lab arity I)
+    (t : α → EMTerm lab arity I) (s : β → EMTerm lab arity I)
     (ht : ∀ a k, (t a).pos k ∉ R.second) (hs : ∀ b k, (s b).pos k ∉ R.first)
     (L : Type u) [LinearOrder L] :
     RepeatsAlong t s (fun a => T.move (t a) (Or.inl (ht a)))
       (fun b => T.move (s b) (Or.inr (hs b))) L := by
   refine ⟨R.Rep L, inferInstance,
-    fun i a => SupportTerm.along
+    fun i a => EMTerm.along
       (OrderEmbedding.ofStrictMono (R.place i i) (R.place_strictMono le_rfl)) (t a),
-    fun j b => SupportTerm.along
+    fun j b => EMTerm.along
       (OrderEmbedding.ofStrictMono (R.place j j) (R.place_strictMono le_rfl)) (s b), ?_, ?_⟩
   · intro i j hij
     refine ⟨OrderEmbedding.ofStrictMono (R.place i j) (R.place_strictMono hij.le),
       fun a => ?_, fun b => ?_⟩
-    · refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    · refine EMTerm.ext_of_label_eq rfl fun k => ?_
       exact R.place_eq_of_notMem_second i j (ht a k)
-    · refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    · refine EMTerm.ext_of_label_eq rfl fun k => ?_
       exact R.place_eq_of_notMem_first i j (hs b k)
   · intro i j hji
     refine ⟨OrderEmbedding.ofStrictMono _ (T.place_symm_strictMono hji),
       fun a => ?_, fun b => ?_⟩
-    · refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    · refine EMTerm.ext_of_label_eq rfl fun k => ?_
       change R.place i j (T.toEquiv.symm (T.toEquiv ((t a).pos k))) = R.place i i ((t a).pos k)
       rw [Equiv.symm_apply_apply]
       exact R.place_eq_of_notMem_second i j (ht a k)
-    · refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    · refine EMTerm.ext_of_label_eq rfl fun k => ?_
       change R.place i j (T.toEquiv.symm (T.toEquiv ((s b).pos k))) = R.place j j ((s b).pos k)
       rw [Equiv.symm_apply_apply]
       exact R.place_eq_of_notMem_first i j (hs b k)
@@ -764,11 +764,11 @@ regions. The joint natural diagram is unchanged.
 Proof as in `text.md`: repeat the blocks along the binary-tree order with dividers
 (`BlockRegions.Interchange.repeatsAlong`) and count orbits over the divider parameters with
 Lemma 4.5 (`sameNaturalDiagram_of_repeatsAlong`). -/
-theorem lemma_4_6_blockInterchange (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K)
+theorem lemma_4_6_blockInterchange (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I I' : Type u} [LinearOrder I] [LinearOrder I'] [Nonempty I] [Nonempty I']
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : aleph0 ≤ σ)
-    (t : α → SupportTerm E.lab E.arity I) (s : β → SupportTerm E.lab E.arity I)
+    (t : α → EMTerm E.lab E.arity I) (s : β → EMTerm E.lab E.arity I)
     (R : BlockRegions I) (T : R.Interchange I')
     (ht : ∀ a k, (t a).pos k ∉ R.second) (hs : ∀ b k, (s b).pos k ∉ R.first) :
     SameNaturalDiagram K E D σ hjoint (Sum.elim t s)
@@ -779,11 +779,11 @@ theorem lemma_4_6_blockInterchange (K : AbstractElementaryClass.{u}) [Categorica
 /-- **Lemma 4.6**, for the canonical interchanged order `R.Interchanged` of the regions `R`:
 the configuration obtained by interchanging the two blocks of every region has the same joint
 natural diagram as the original one. -/
-theorem lemma_4_6_blockRegions (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K)
+theorem lemma_4_6_blockRegions (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I : Type u} [LinearOrder I] [Nonempty I]
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : aleph0 ≤ σ)
-    (t : α → SupportTerm E.lab E.arity I) (s : β → SupportTerm E.lab E.arity I)
+    (t : α → EMTerm E.lab E.arity I) (s : β → EMTerm E.lab E.arity I)
     (R : BlockRegions I)
     (ht : ∀ a k, (t a).pos k ∉ R.second) (hs : ∀ b k, (s b).pos k ∉ R.first) :
     SameNaturalDiagram K E D σ hjoint (Sum.elim t s)
@@ -792,11 +792,11 @@ theorem lemma_4_6_blockRegions (K : AbstractElementaryClass.{u}) [CategoricalUnb
   lemma_4_6_blockInterchange K E D σ hjoint hσ t s R R.interchange ht hs
 
 /-- **Lemma 4.6** (canonical Results name): disjoint block interchange along `BlockRegions`. -/
-theorem lemma_4_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K)
+theorem lemma_4_6 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I : Type u} [LinearOrder I] [Nonempty I]
     {α β : Type u} (σ : Cardinal.{u}) (hjoint : #(α ⊕ β) ≤ σ) (hσ : aleph0 ≤ σ)
-    (t : α → SupportTerm E.lab E.arity I) (s : β → SupportTerm E.lab E.arity I)
+    (t : α → EMTerm E.lab E.arity I) (s : β → EMTerm E.lab E.arity I)
     (R : BlockRegions I)
     (ht : ∀ a k, (t a).pos k ∉ R.second) (hs : ∀ b k, (s b).pos k ∉ R.first) :
     SameNaturalDiagram K E D σ hjoint (Sum.elim t s)

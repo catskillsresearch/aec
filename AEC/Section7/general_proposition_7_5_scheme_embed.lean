@@ -39,11 +39,11 @@ objects and extensions in a displayed type are at one eligible level, unless a c
 stated"; 2888 states clause 1 directly as "a tuple b' of the same type over X". -/
 theorem general_proposition_7_5_scheme_embed {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
-        (p : TupleOver K S W hμ X)
+        (p : GaloisTypeRep K S W hμ X)
         (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
         (hf : W.permitted (X := X) (Y := Y) f)
         (b : p.idx → Occurrence K S (W.asSystem hμ Y)), p.ν = μ → #p.idx < μ →
@@ -54,7 +54,7 @@ theorem general_proposition_7_5_scheme_embed {K : AbstractElementaryClass.{u}}
           (hg : W.permitted (X := X) (Y := N) g)
           (b' : p.idx → Occurrence K S (W.asSystem hν N)),
           μ ≤ ν →
-          SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ : TupleOver K S W hμ X)
+          SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ : GaloisTypeRep K S W hμ X)
             (Equiv.refl p.idx) (Equiv.refl p.idx) →
           ∃ h : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hν N),
             W.permitted (X := Y) (Y := N) h ∧
@@ -69,7 +69,7 @@ theorem general_proposition_7_5_scheme_embed {K : AbstractElementaryClass.{u}}
   have hd := infra_75s_embed_down p g hg k g0 hk hg0 hgk b' b0 hb0 hGal'
   -- "a tuple b' of the same type over X": tp(b/X) = p = tp(b0/X), transitivity at level μ.
   have hbb := Htr μ μ m3 m3 hμ hμ le_rfl X (asTuple f hf b) p
-    (⟨μ, hμ, N0, g0, hg0, p.idx, b0⟩ : TupleOver K S W hμ X)
+    (⟨μ, hμ, N0, g0, hg0, p.idx, b0⟩ : GaloisTypeRep K S W hμ X)
     (Equiv.refl _) (Equiv.refl _) (Equiv.refl _) hpν le_rfl le_rfl hb hGal.symm hd
   obtain ⟨h0, hh0, hc0, hm0⟩ := Hsame μ m2 hμ X Y f hf b hb hAll N0 g0 hg0 b0 hbb
   refine ⟨SystemArrow.comp h0 k, W.comp h0 k hh0 hk, ?_, fun i => ?_⟩

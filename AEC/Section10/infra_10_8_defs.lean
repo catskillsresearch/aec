@@ -14,7 +14,7 @@ public import AEC.Section10.Infra_10_7_s0
   bookkeeping of the prescription (restriction along name-preserving maps, transport along strong
   maps, query matching over the named list, Lemma 10.1-style nonalgebraicity from finite fibres)
   and the embedding of a model with a named diagram into a larger one respecting the names
-  (bounded-diagram homogeneity, `StableDiagram.to_strong`).
+  (bounded-diagram homogeneity, `StabilizedTypeDiagram.to_strong`).
 - excerpt: The prescription is the value attained by all but the permitted number of entries in $ D^{K} (c_{i}, $ z), for each test z of arity at most τ.
 -/
 
@@ -31,22 +31,22 @@ open FirstOrder Cardinal
 
 /-- The uniform testing arity τ of Lemma 10.8: the singleton comparison size `g(ℵ₀) + LS(K)` of
 Theorem 4.11(2) (`infra_10_7_st_testing_level`). -/
-noncomputable def prescriptionArity (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
+noncomputable def prescriptionArity (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] :
     Cardinal.{u} :=
-  (singleModelData_of_categorical K).g aleph0 + ls K
+  (singleModelData_of_categorical K).g aleph0 + lsNumber K
 
-theorem prescriptionArity_aleph0_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
+theorem prescriptionArity_aleph0_le (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] :
     aleph0 ≤ prescriptionArity K :=
-  (isLSBound_ls K).1.trans le_add_self
+  (hasLSTBound_lsNumber K).1.trans le_add_self
 
 theorem LamClosedLevel.prescriptionArity_lt {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {lam0 : Cardinal.{u}} (h : LamClosedLevel K lam0) :
+    [CategoricalInUnboundedlyMany K] {lam0 : Cardinal.{u}} (h : LamClosedLevel K lam0) :
     prescriptionArity K < lam0 :=
   Cardinal.add_lt_of_lt h.1.le (h.closedLevel.g_lt le_rfl h.1) h.closedLevel.ls_lt
 
 /-- Above a sufficiently closed level `λ₀`, every test size below `λ₀` has its diagram threshold
 below the model. -/
-theorem LamClosedLevel.t_le {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem LamClosedLevel.t_le {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (h : LamClosedLevel K lam0) {M : Model K.τ}
     (hM : lam0 ≤ Model.card M) :
     ∀ ρ, aleph0 ≤ ρ → ρ < lam0 → (singleModelData_of_categorical K).D.t ρ ≤ Model.card M :=
@@ -56,21 +56,21 @@ theorem LamClosedLevel.t_le {K : AbstractElementaryClass.{u}} [CategoricalUnboun
 all but the permitted number of entries in `D^K(c_i, z)`, for each test `z` of arity at most τ").
 The realization `b` (over `B`, strong in `N` by `g`) answers each test `Z ⊆ B` of arity `≤ τ` as
 all named entries `c_i` but at most `|Z| + ℵ₀` of them (Definition 6.8). -/
-def MajorityPrescribed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+def MajorityPrescribed (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     (lam0 τ : Cardinal.{u}) {ι : Type u} {B N : Model K.τ} (cB : ι → B.carrier)
     (g : Language.Embedding K.τ B.carrier N.carrier) (b : N.carrier) : Prop :=
   ∀ (β : Type u), #β ≤ τ → ∀ Z : β → B.carrier,
     #{i : ι // ¬ JointAgree (singleModelData_of_categorical K).D lam0
       (fun _ : Fin 1 => g (cB i)) (fun _ : Fin 1 => b) (g ∘ Z) (g ∘ Z)} ≤ #β + aleph0
 
-theorem JointAgree.refl {K : AbstractElementaryClass.{u}} {SD : StableDiagram K}
+theorem JointAgree.refl {K : AbstractElementaryClass.{u}} {SD : StabilizedTypeDiagram K}
     (μ : Cardinal.{u}) {n : ℕ} {β : Type u} {M : Model K.τ} (u : Fin n → M.carrier)
     (Z : β → M.carrier) : JointAgree SD μ u u Z Z := by
   intro ρ h0 hρ hj hM hN h1 h2
   exact SD.refl hj hM h1 _
 
 /-- Joint agreement is invariant under strong maps of both hosts. -/
-theorem JointAgree.map_iff {K : AbstractElementaryClass.{u}} {SD : StableDiagram K}
+theorem JointAgree.map_iff {K : AbstractElementaryClass.{u}} {SD : StabilizedTypeDiagram K}
     {μ : Cardinal.{u}} {n : ℕ} {β : Type u} {M N M' N' : Model K.τ}
     (k : Language.Embedding K.τ M.carrier M'.carrier)
     (k' : Language.Embedding K.τ N.carrier N'.carrier) (hk : K.Strong k) (hk' : K.Strong k')
@@ -94,7 +94,7 @@ theorem JointAgree.map_iff {K : AbstractElementaryClass.{u}} {SD : StableDiagram
 /-- **Restriction along a name-preserving map** (Lemma 10.8 (2)): a prescribed realization over
 `B'` restricts to a prescribed realization over `B` along any map carrying the names of `B` to
 those of `B'`. -/
-theorem MajorityPrescribed.comp {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem MajorityPrescribed.comp {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {lam0 τ : Cardinal.{u}} {ι : Type u} {B B' N : Model K.τ} {cB : ι → B.carrier}
     {cB' : ι → B'.carrier} {g : Language.Embedding K.τ B'.carrier N.carrier} {b : N.carrier}
     (h : Language.Embedding K.τ B.carrier B'.carrier) (hc : ∀ i, h (cB i) = cB' i)
@@ -111,7 +111,7 @@ theorem MajorityPrescribed.comp {K : AbstractElementaryClass.{u}} [CategoricalUn
   exact hJ
 
 /-- A prescribed realization is still prescribed after a strong map of its host, and conversely. -/
-theorem MajorityPrescribed.map_iff {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem MajorityPrescribed.map_iff {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {lam0 τ : Cardinal.{u}} (hl : LamClosedLevel K lam0) {ι : Type u} {B N N' : Model K.τ}
     {cB : ι → B.carrier} {g : Language.Embedding K.τ B.carrier N.carrier} {b : N.carrier}
     (k : Language.Embedding K.τ N.carrier N'.carrier) (hk : K.Strong k)
@@ -140,7 +140,7 @@ transported by matching each query over the named list inside the old base"): if
 and `Z' ⊆ B'` of arity `≤ τ` have the same joint diagram with every named entry, two prescribed
 realizations answer them alike. More entries than `τ` leave a common entry outside both exception
 sets. -/
-theorem MajorityPrescribed.jointAgree {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem MajorityPrescribed.jointAgree {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {lam0 τ : Cardinal.{u}} (hl : LamClosedLevel K lam0) (hτ : aleph0 ≤ τ) {ι : Type u}
     (hι : τ < #ι) {B B' N N' : Model K.τ} {cB : ι → B.carrier} {cB' : ι → B'.carrier}
     {g : Language.Embedding K.τ B.carrier N.carrier}
@@ -189,7 +189,7 @@ theorem MajorityPrescribed.jointAgree {K : AbstractElementaryClass.{u}} [Categor
     (hl.t_le hB'c) Jg').trans hN' (hl.t_le hN'c) h2
 
 /-- At `ℵ₀`, joint agreement of `(x, z)` with `(y, w)` transfers the equality `x = z`. -/
-theorem JointAgree.eq_iff {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem JointAgree.eq_iff {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hl : LamClosedLevel K lam0) {M N : Model K.τ} (hM : K.Mem M)
     (hN : K.Mem N) (hMc : lam0 ≤ Model.card M) (hNc : lam0 ≤ Model.card N)
     {x z : M.carrier} {y w : N.carrier}
@@ -203,7 +203,7 @@ theorem JointAgree.eq_iff {K : AbstractElementaryClass.{u}} [CategoricalUnbounde
 
 /-- **Finite fibres of the names** (Lemma 10.1 read backwards): if the prescription is realized
 outside its base, each value of the names is taken at most `ℵ₀` times. -/
-theorem MajorityPrescribed.fiber_le {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem MajorityPrescribed.fiber_le {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {lam0 τ : Cardinal.{u}} (hl : LamClosedLevel K lam0) (hτ : aleph0 ≤ τ) {ι : Type u}
     {B N : Model K.τ} {cB : ι → B.carrier} {g : Language.Embedding K.τ B.carrier N.carrier}
     {b : N.carrier} (hN : K.Mem N) (hNc : lam0 ≤ Model.card N)
@@ -219,7 +219,7 @@ theorem MajorityPrescribed.fiber_le {K : AbstractElementaryClass.{u}} [Categoric
 
 /-- **Nonalgebraicity** (Lemma 10.1): when the names have countable fibres and more than `ℵ₀`
 entries, a prescribed realization lies outside its base. -/
-theorem MajorityPrescribed.nonalg {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem MajorityPrescribed.nonalg {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {lam0 τ : Cardinal.{u}} (hl : LamClosedLevel K lam0) (hτ : aleph0 ≤ τ) {ι : Type u}
     (hι : aleph0 < #ι) {B N : Model K.τ} {cB : ι → B.carrier}
     {g : Language.Embedding K.τ B.carrier N.carrier} {b : N.carrier} (hN : K.Mem N)
@@ -247,7 +247,7 @@ theorem MajorityPrescribed.nonalg {K : AbstractElementaryClass.{u}} [Categorical
   exact Cardinal.add_le_of_le le_rfl Cardinal.one_le_aleph0 le_rfl
 
 /-- Countable fibres of the names pass along equality of the named diagrams. -/
-theorem StableDiagram.fiber_le_of_same {K : AbstractElementaryClass.{u}} (SD : StableDiagram K)
+theorem StabilizedTypeDiagram.fiber_le_of_same {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K)
     {σ : Cardinal.{u}} {ι γ : Type u} {M N : Model K.τ} (hα : #(ι ⊕ γ) ≤ σ) (hM : K.Mem M)
     (hN : K.Mem N) (hMc : SD.t σ ≤ Model.card M) (hNc : SD.t σ ≤ Model.card N)
     (c : ι → M.carrier) (cB : ι → N.carrier) (X : γ → M.carrier) (Y : γ → N.carrier)
@@ -268,10 +268,10 @@ theorem StableDiagram.fiber_le_of_same {K : AbstractElementaryClass.{u}} (SD : S
 respecting the names. This is possible by bounded-diagram homogeneity"): equal named diagrams of
 size `≤ β` give a strong map from the smaller categoricity-size model to the larger one carrying
 the names to the names. -/
-theorem StableDiagram.exists_named_embedding {K : AbstractElementaryClass.{u}}
-    (SD : StableDiagram K) {β : Cardinal.{u}} (hβ : aleph0 ≤ β) {α : Type u} (hα : #α ≤ β)
+theorem StabilizedTypeDiagram.exists_named_embedding {K : AbstractElementaryClass.{u}}
+    (SD : StabilizedTypeDiagram K) {β : Cardinal.{u}} (hβ : aleph0 ≤ β) {α : Type u} (hα : #α ≤ β)
     {X Y : Model K.τ} (hX : K.Mem X) (hY : K.Mem Y) (hXc : SD.t β ≤ Model.card X)
-    (hYc : SD.t β ≤ Model.card Y) (hls : ls K ≤ Model.card X)
+    (hYc : SD.t β ≤ Model.card Y) (hls : lsNumber K ≤ Model.card X)
     (hcat : Categorical K (Model.card X)) (hle : Model.card X ≤ Model.card Y)
     (xs : α → X.carrier) (ys : α → Y.carrier) (hs : SD.same hα hX hY hXc hYc xs ys) :
     ∃ f : Language.Embedding K.τ X.carrier Y.carrier, K.Strong f ∧ ∀ i, f (xs i) = ys i := by

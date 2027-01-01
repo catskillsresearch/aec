@@ -174,7 +174,7 @@ theorem sepb_read {W : WorkingScheme K S} {μ ν : Cardinal.{u}} {hμ : μ ∈ W
 /-- An amalgam at level `μ` in the working scheme `G_L` of two scheme arrows `X → Y0`, `X → Y1`
 (read through their faces as the geometric arrows `g0`, `g1`) which identifies the two fresh
 tuples is a common pointed geometric type at `μ` (`SamePointedGeometricType`). -/
-theorem infra_11_10_sep_bridge {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ}
+theorem infra_11_10_sep_bridge {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} (X Y0 Y1 top : W.Object μ hμ)
     (sf0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y0))
@@ -322,9 +322,9 @@ open FirstOrder Cardinal
 
 /-- Common system (aec.tex 4498): an extension `U` of `X` at `μ`, root-rich over `X_∅`, with a
 jointly fresh list of reserved coordinates of any prescribed labels, fewer than `μ` of them. -/
-theorem infra_11_10_tb_common (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tb_common (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
     (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
@@ -491,8 +491,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_10_zero_lift (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem infra_11_10_zero_lift (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n = 0)
     (X Y0 Y1 : GeometricSystem K n L) (PX : X.IsPointed D) (P0 : Y0.IsPointed D)
@@ -708,7 +708,7 @@ theorem infra_11_10_zero_shrink (K : AbstractElementaryClass.{u}) {n : ℕ}
     (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1)
     {k : ℕ} (labs : Fin k → Finset (Fin n))
     (b0 : ∀ i, (Y0.vertex (labs i)).carrier) (b1 : ∀ i, (Y1.vertex (labs i)).carrier)
-    {μ : Cardinal.{u}} (hls : ls K ≤ μ)
+    {μ : Cardinal.{u}} (hls : lsNumber K ≤ μ)
     (hc0 : ∀ t, Model.card (Y0.vertex t) ≤ μ) (hc1 : ∀ t, Model.card (Y1.vertex t) ≤ μ)
     (N : Model K.τ) (h0 : ∀ t, Language.Embedding K.τ (Y0.vertex t).carrier N.carrier)
     (h1 : ∀ t, Language.Embedding K.τ (Y1.vertex t).carrier N.carrier)
@@ -721,7 +721,7 @@ theorem infra_11_10_zero_shrink (K : AbstractElementaryClass.{u}) {n : ℕ}
       (∀ t, (h0' t).comp (f0.onVertex t) = (h1' t).comp (f1.onVertex t)) ∧
       (∀ i, h0' (labs i) (b0 i) = h1' (labs i) (b1 i)) ∧ Model.card N' ≤ μ := by
   classical
-  have hω : ℵ₀ ≤ μ := (isLSBound_ls K).1.trans hls
+  have hω : ℵ₀ ≤ μ := (hasLSTBound_lsNumber K).1.trans hls
   let A : Set N.carrier :=
     ⋃ t : ULift.{u} (Finset (Fin n)), (Set.range (h0 t.down) ∪ Set.range (h1 t.down))
   have hA : #A ≤ μ := by
@@ -735,7 +735,7 @@ theorem infra_11_10_zero_shrink (K : AbstractElementaryClass.{u}) {n : ℕ}
         (Cardinal.add_le_of_le hω (Cardinal.mk_range_le.trans (hc0 t.down))
           (Cardinal.mk_range_le.trans (hc1 t.down)))
     exact (mul_le_mul' hfin hsup).trans (Cardinal.mul_eq_self hω).le
-  obtain ⟨N', e, hN', he, hAe, hcard⟩ := (isLSBound_ls K).2.2 N hN A
+  obtain ⟨N', e, hN', he, hAe, hcard⟩ := (hasLSTBound_lsNumber K).2.2 N hN A
   have himg0 : ∀ t (y : (Y0.vertex t).carrier), ∃ z, e z = h0 t y := fun t y =>
     hAe _ (Set.mem_iUnion.2 ⟨ULift.up t, Or.inl ⟨y, rfl⟩⟩)
   have himg1 : ∀ t (y : (Y1.vertex t).carrier), ∃ z, e z = h1 t y := fun t y =>
@@ -764,7 +764,7 @@ section
 - source: source/openai-tex/build/sections/11-geometric-systems.tex:645-654
 - step: the root isomorphism W_∅ ≃ U_∅ over X_∅ from the second assertion for zero axes.
 - excerpt: aec.tex 4500 "For a leaf W, its root marked coordinates and those in U are independent over P(X_∅). Both full root complements have size µ, and the prescribed match uses fewer than µ coordinates. Extend that match to a bijection of root complements. The already proved second assertion for zero axes gives an isomorphism W_∅ ≃ U_∅ over X_∅ carrying all root marked coordinates correctly."
-- note: pre-decomposition of `infra_11_10_tb_leaf_iso` (Dec 8). The zero-axis systems are the restrictions of X, W, U to the empty set of axes (Lemma 11.5, 4364 "Restriction to any subset of axes preserves systems and arrows"); `hamal0` is the second assertion for zero axes (4549-4557). Interpretation, not a repair: the restriction is pointed under the standing Section 11 threshold `ls K ≤ λ₀` (4316 "All model sizes exceed the threshold of Corollary 10.10"; the hypothesis of Lemmas 11.4 and 11.5 and of `claim_11_10`), threaded through `infra_11_10_tb_leaf_iso`, `infra_11_10_tree_leaves`, `infra_11_10_tree` from `infra_11_10_remaining`.
+- note: pre-decomposition of `infra_11_10_tb_leaf_iso` (Dec 8). The zero-axis systems are the restrictions of X, W, U to the empty set of axes (Lemma 11.5, 4364 "Restriction to any subset of axes preserves systems and arrows"); `hamal0` is the second assertion for zero axes (4549-4557). Interpretation, not a repair: the restriction is pointed under the standing Section 11 threshold `lsNumber K ≤ λ₀` (4316 "All model sizes exceed the threshold of Corollary 10.10"; the hypothesis of Lemmas 11.4 and 11.5 and of `claim_11_10`), threaded through `infra_11_10_tb_leaf_iso`, `infra_11_10_tree_leaves`, `infra_11_10_tree` from `infra_11_10_remaining`.
 -/
 
 
@@ -779,9 +779,9 @@ open FirstOrder Cardinal
 
 /-- Root isomorphism of two root-rich leaves over `X_∅`, carrying the root marked coordinates
 (aec.tex 4500). -/
-theorem infra_11_10_li_root (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_li_root (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hamal0 : ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ)
@@ -922,9 +922,9 @@ subclass T closed under suprema of strictly increasing countable sequences"; 280
 eligible-subclass hypothesis of Convention 5.3"). Proof: same-level Theorem 6.6
 (`infra_79s_testing_level`, beside `infra_79s_id_testing`) gives an amalgam at `μ`, which is a
 common type in `G_L` (`infra_11_10_sep_bridge`). -/
-theorem infra_11_10_separating (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_separating (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5)
     (Gb : GLSchemeBase W D n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass W.eligible T ∧

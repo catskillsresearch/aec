@@ -25,8 +25,8 @@ def IsTiedFreeUpTo
     {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (q : TupleOver K S W hμ A)
-    (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hμ A)
+    (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) (τ₀ : Cardinal.{u}) : Prop :=
   ∀ (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B))

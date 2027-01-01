@@ -31,10 +31,10 @@ open FirstOrder Cardinal
 
 /-- **Prop 7.3, uniform fragment (any scheme).** -/
 theorem infra_73s_uniform_fragment {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ h : Cardinal.{u} → Cardinal.{u}, ∃ T, EligibleSubclass T5 T ∧
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A : W.Object μ hμ} (q : TupleOver K S W hμ A)
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A)
         {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
         q.ν = μ → #q.idx < μ → IsRelativelyIsolated q e →
         ∃ (ι : Type u) (Z : ι → Occurrence K S (W.asSystem hμ A)),

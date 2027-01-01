@@ -25,8 +25,8 @@ open FirstOrder Cardinal
 
 /-- **Transport of the point matroid** (aec.tex 4012): along a strong embedding over `M₀`, the
 point matroid of the source is the comap of the point matroid of the target. -/
-theorem pointMatroid_comap (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem pointMatroid_comap (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (M M' : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
     (f : Language.Embedding K.τ M.carrier M'.carrier)
@@ -67,27 +67,27 @@ theorem pointMatroid_comap (K : AbstractElementaryClass.{u}) [CategoricalUnbound
       refine ⟨fun x hx => (hpt x).2 (hIP ⟨x, hx, rfl⟩), fun J hJ hJfin => ?_⟩
       exact (hmap J).2 (hIfin _ (Set.image_mono hJ) (hJfin.image f))
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The point matroid of the vertex `t` of a pointed system with large vertices. -/
-noncomputable def GeometricSystem.IsPointed.mat (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+noncomputable def GeometricSystem.IsPointed.mat (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hX : X.LargeVertices D)
     (t : Finset (Fin n)) : Matroid (X.vertex t).carrier :=
   pointMatroid K D hD (X.vertex t) (PX.copy t) (X.inK t) (PX.copy_strong t) (hX t) hls0
 
-instance GeometricSystem.IsPointed.mat_finitary (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+instance GeometricSystem.IsPointed.mat_finitary (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hX : X.LargeVertices D)
     (t : Finset (Fin n)) : (PX.mat hD hls0 hX t).Finitary :=
   pointMatroid_finitary K D hD _ _ _ _ _ hls0
 
-theorem GeometricSystem.IsPointed.mat_E (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem GeometricSystem.IsPointed.mat_E (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hX : X.LargeVertices D)
     (t : Finset (Fin n)) : (PX.mat hD hls0 hX t).E = X.inP t := by
   rw [PX.inP_eq]; rfl
 
 /-- Finite independence at a vertex is matroid independence of a finite set. -/
-theorem GeometricSystem.IsPointed.indep_iff (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem GeometricSystem.IsPointed.indep_iff (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hX : X.LargeVertices D)
     (t : Finset (Fin n)) (S : Set (X.vertex t).carrier) :
     X.indep t S ↔ S.Finite ∧ (PX.mat hD hls0 hX t).Indep S := by
@@ -104,7 +104,7 @@ theorem GeometricSystem.IsPointed.indep_iff (hD : D.ProductAxioms) (hls0 : ls K 
     exact h S subset_rfl hfin
 
 /-- Point closure at a vertex is the matroid closure. -/
-theorem GeometricSystem.IsPointed.pcl_eq (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem GeometricSystem.IsPointed.pcl_eq (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hX : X.LargeVertices D)
     (t : Finset (Fin n)) {S : Set (X.vertex t).carrier} (hS : S ⊆ X.inP t) :
     PointClosureOf (X.indep t) S = (PX.mat hD hls0 hX t).closure S := by
@@ -115,7 +115,7 @@ theorem GeometricSystem.IsPointed.pcl_eq (hD : D.ProductAxioms) (hls0 : ls K ≤
       (by rw [← PX.inP_eq]; exact hS)]
 
 /-- Along an inclusion of vertices, the matroid of the smaller vertex is the comap. -/
-theorem GeometricSystem.IsPointed.mat_le (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem GeometricSystem.IsPointed.mat_le (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hX : X.LargeVertices D)
     {s t : Finset (Fin n)} (h : s ⊆ t) :
     PX.mat hD hls0 hX s = (PX.mat hD hls0 hX t).comap (X.le h) :=
@@ -123,7 +123,7 @@ theorem GeometricSystem.IsPointed.mat_le (hD : D.ProductAxioms) (hls0 : ls K ≤
     (PX.copy_strong t) (X.le_strong h) (PX.copy_comm h) (hX s) (hX t)
 
 /-- Along a componentwise embedding, the matroid of the source vertex is the comap. -/
-theorem PointedSystemEmb.mat_comap (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem PointedSystemEmb.mat_comap (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {X Y : GeometricSystem K n L} {PX : X.IsPointed D} {PY : Y.IsPointed D}
     (hX : X.LargeVertices D) (hY : Y.LargeVertices D) (f : PointedSystemEmb PX PY)
     (t : Finset (Fin n)) :
@@ -144,7 +144,7 @@ theorem Matroid.indep_comap_image {α β : Type*} {M : Matroid β} {f : α → �
 
 
 theorem GeometricSystem.IsPointed.relativeSpan_subset_E (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) {X : GeometricSystem K n L} (PX : X.IsPointed D)
+    (hls0 : lsNumber K ≤ D.lam0) {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (hX : X.LargeVertices D) (t : Finset (Fin n)) :
     RelativeSpan K X t ⊆ (PX.mat hD hls0 hX t).E := by
   intro x hx
@@ -152,7 +152,7 @@ theorem GeometricSystem.IsPointed.relativeSpan_subset_E (hD : D.ProductAxioms)
   exact h1.subset_ground rfl
 
 /-- **Relative independence is independence in the contraction by the relative span.** -/
-theorem GeometricSystem.IsPointed.indepOver_iff (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem GeometricSystem.IsPointed.indepOver_iff (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hX : X.LargeVertices D)
     (t : Finset (Fin n)) (F : Set (X.vertex t).carrier) :
     X.IndepOver t F ↔ ((PX.mat hD hls0 hX t).contract (RelativeSpan K X t)).Indep F := by

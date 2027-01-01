@@ -31,7 +31,7 @@ variable {K : AbstractElementaryClass.{u}}
 structural isomorphism. -/
 theorem SameGaloisType.refl {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    (t : TupleOver K S W hμ base) :
+    (t : GaloisTypeRep K S W hμ base) :
     SameGaloisType t t (Equiv.refl t.idx) (Equiv.refl t.idx) := by
   have hperm : W.permitted (X := t.host) (Y := t.host)
       (SystemArrow.refl (W.asSystem t.hν t.host)) :=
@@ -44,7 +44,7 @@ theorem SameGaloisType.refl {S : SystemShape.{u}} {W : WorkingScheme K S}
 
 theorem SameGaloisType.symm {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ base} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K S W hμ base} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2) : SameGaloisType t2 t1 e2 e1 := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
@@ -57,7 +57,7 @@ theorem SameGaloisType.symm {S : SystemShape.{u}} {W : WorkingScheme K S}
 /-- Move the nontrivial coordinate equivalence from the first tuple onto the second. -/
 theorem SameGaloisType.swap_refl {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ base} {e : t1.idx ≃ t2.idx}
+    {t1 t2 : GaloisTypeRep K S W hμ base} {e : t1.idx ≃ t2.idx}
     (h : SameGaloisType t1 t2 e (Equiv.refl t2.idx)) :
     SameGaloisType t1 t2 (Equiv.refl t1.idx) e.symm := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
@@ -74,12 +74,12 @@ the identity arrow. -/
 theorem infra_612_same_galois
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    (t1 t2 : TupleOver K oneVertexShape P.scheme hμ A)
+    (t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e : t1.idx ≃ t2.idx)
     (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) (hσμ : σ < μ)
     (hidx : #t1.idx ≤ σ) (hν1 : t1.ν = μ) (hν2 : t2.ν = μ)
     (hL : ClosedLevel K P.E P.D P.g μ)
-    (htest : ∀ {β : Type u} (_ : #β ≤ P.g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+    (htest : ∀ {β : Type u} (_ : #β ≤ P.g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
       (_ : ρ < μ) (params : β → A.model.carrier) (hjoint : #(t2.idx ⊕ β) ≤ ρ)
       (h₀ : P.D.t ρ ≤ Model.card t1.host.model)
       (h₁ : P.D.t ρ ≤ Model.card t2.host.model),
@@ -105,14 +105,14 @@ theorem infra_612_same_galois
     exact (hcomm v).trans (congrArg (f2.onVertex v).comp hcomp)
   · intro i
     have hval' := hval i
-    simp only [TupleOver.restrict, Equiv.refl_symm, Equiv.refl_apply] at hval'
+    simp only [GaloisTypeRep.restrict, Equiv.refl_symm, Equiv.refl_apply] at hval'
     exact hval'
 
 /-- A Galois identification is a diagram identification over every parameter list. -/
 theorem SameGaloisType.to_sameD
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2)
     {β : Type u} (params : β → A.model.carrier)
@@ -153,7 +153,7 @@ theorem SameGaloisType.to_sameD
 theorem SameGaloisType.trans_via
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A}
+    {t1 t2 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
     (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32)
@@ -177,13 +177,13 @@ theorem SameGaloisType.trans_via
     (by simpa [Equiv.refl_symm] using hab) (by simpa [Equiv.refl_symm] using hbc)
   have hc1 : Model.card t1.host.model = μ := by simpa [hν1] using t1.host.card
   have hc3 : Model.card t3.host.model = μ := by simpa [hν3] using t3.host.card
-  let σ' : Cardinal.{u} := max ρ0 (ls K)
+  let σ' : Cardinal.{u} := max ρ0 (lsNumber K)
   have hσ'μ : σ' < μ := max_lt hρμ (P.ls_lt hμ)
   have hσ'inf : aleph0 ≤ σ' := hρinf.trans (le_max_left _ _)
   have ht' : P.D.t σ' ≤ μ := (P.t_lt hμ hσ'inf hσ'μ).le
   let hι : (t3.idx ⊕ β) → (t2.idx ⊕ β) := Sum.map e32 id
-  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (ls K)) (le_max_left ρ0 (ls K))
-    (le_max_right ρ0 (ls K)) t1.host.mem t3.host.mem h0 h1
+  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (lsNumber K)) (le_max_left ρ0 (lsNumber K))
+    (le_max_right ρ0 (lsNumber K)) t1.host.mem t3.host.mem h0 h1
     (ht'.trans hc1.ge) (ht'.trans hc3.ge) h0 h1 _ _ hmid hjnt hι
   convert hL1 using 1
   · funext c
@@ -233,11 +233,11 @@ theorem infra_612_test_of_diagram
       (fun t => Y₁.val (xs t)) (fun t => Y₂.val (ys t)) hα₁ hα₂).mp hDE
   obtain ⟨_, _, hMc, hNc, hs⟩ := hSame
   let ρ0 : Cardinal.{u} := max #α aleph0
-  let ρ' : Cardinal.{u} := max ρ (ls K)
+  let ρ' : Cardinal.{u} := max ρ (lsNumber K)
   have hρ0inf : aleph0 ≤ ρ0 := le_max_right _ _
   have hρ0le : ρ0 ≤ ρ' :=
     max_le (hαle.trans (le_max_left _ _)) (hρinf.trans (le_max_left _ _))
-  have hls : ls K ≤ ρ' := le_max_right _ _
+  have hls : lsNumber K ≤ ρ' := le_max_right _ _
   have hρle' : ρ ≤ ρ' := le_max_left _ _
   have hρ'μ : ρ' < μ := max_lt hρμ (P.ls_lt hμ)
   have hρ'inf : aleph0 ≤ ρ' := hρinf.trans hρle'
@@ -258,15 +258,15 @@ theorem infra_612_anchored_join
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (x : TupleOver K oneVertexShape P.scheme hμ A)
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (ex : p.idx ≃ x.idx)
-    (y₁ y₂ : TupleOver K oneVertexShape P.scheme x.hν x.host)
+    (y₁ y₂ : GaloisTypeRep K oneVertexShape P.scheme x.hν x.host)
     (ey₁ : q.idx ≃ y₁.idx) (ey₂ : q.idx ≃ y₂.idx)
     (hν₁ : y₁.ν = μ) (hν₂ : y₂.ν = μ)
     (seq : ApproximationSequence q)
-    (hτ : σ + (P.g σ + ls K) ≤ seq.τ) (hτμ : seq.τ < μ)
+    (hτ : σ + (P.g σ + lsNumber K) ≤ seq.τ) (hτμ : seq.τ < μ)
     (hκ : seq.τ + aleph0 < #seq.κIndex)
     (hanchor : ∀ {ι : Type u}
       (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem x.hν x.host)),
@@ -334,18 +334,18 @@ theorem infra_612_anchored_join
       | inl j =>
         rw [Equiv.sumCongr_symm, Equiv.refl_symm, Equiv.sumCongr_apply, Sum.map_inl,
           Equiv.refl_apply]
-        simp only [TupleOver.join, infra_612_anchored, ρ, Z, Sum.elim_inl, SMObject.val,
+        simp only [GaloisTypeRep.join, infra_612_anchored, ρ, Z, Sum.elim_inl, SMObject.val,
           oneVertexVal]
         rfl
       | inr k =>
         rw [Equiv.sumCongr_symm, Equiv.sumCongr_apply, Sum.map_inr, Equiv.symm_trans,
           Equiv.trans_apply, Equiv.symm_symm]
-        simp only [TupleOver.join, infra_612_anchored, ρ, SMObject.val, oneVertexVal]
+        simp only [GaloisTypeRep.join, infra_612_anchored, ρ, SMObject.val, oneVertexVal]
         rfl
     | inr b =>
       change (x.join y₁).incl.onVertex PUnit.unit (params b) =
         y₁.host.val (infra_612_anchored ey₁ y₁.incl y₁.val Z (ρ (Sum.inr b)))
-      simp only [infra_612_anchored, ρ, Z, Sum.elim_inr, TupleOver.join, SystemArrow.comp,
+      simp only [infra_612_anchored, ρ, Z, Sum.elim_inr, GaloisTypeRep.join, SystemArrow.comp,
         SMObject.occ, oneVertexOcc, SMObject.val, oneVertexVal]
       exact Language.Embedding.comp_apply _ _ _
   have hR : (Sum.elim (fun i => (x.join y₂).host.val ((x.join y₂).val i))
@@ -357,7 +357,7 @@ theorem infra_612_anchored_join
       change (x.join y₂).host.val ((x.join y₂).val k) = _
       cases k with
       | inl j =>
-        simp only [TupleOver.join, infra_612_anchored, ρ, Z, Sum.elim_inl, SMObject.val,
+        simp only [GaloisTypeRep.join, infra_612_anchored, ρ, Z, Sum.elim_inl, SMObject.val,
           oneVertexVal]
         rfl
       | inr k =>
@@ -368,7 +368,7 @@ theorem infra_612_anchored_join
     | inr b =>
       change (x.join y₂).incl.onVertex PUnit.unit (params b) =
         y₂.host.val (infra_612_anchored ey₂ y₂.incl y₂.val Z (ρ (Sum.inr b)))
-      simp only [infra_612_anchored, ρ, Z, Sum.elim_inr, TupleOver.join, SystemArrow.comp,
+      simp only [infra_612_anchored, ρ, Z, Sum.elim_inr, GaloisTypeRep.join, SystemArrow.comp,
         SMObject.occ, oneVertexOcc, SMObject.val, oneVertexVal]
       exact Language.Embedding.comp_apply _ _ _
   refine Eq.mp ?_ htest
@@ -382,14 +382,14 @@ theorem infra_612_product_unique
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (x : TupleOver K oneVertexShape P.scheme hμ A) (ex : p.idx ≃ x.idx)
-    (y₁ y₂ : TupleOver K oneVertexShape P.scheme x.hν x.host)
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ A) (ex : p.idx ≃ x.idx)
+    (y₁ y₂ : GaloisTypeRep K oneVertexShape P.scheme x.hν x.host)
     (ey₁ : q.idx ≃ y₁.idx) (ey₂ : q.idx ≃ y₂.idx)
     (hν₁ : y₁.ν = μ) (hν₂ : y₂.ν = μ)
     (seq : ApproximationSequence q)
-    (hτ : σ + (P.g σ + ls K) ≤ seq.τ) (hτμ : seq.τ < μ)
+    (hτ : σ + (P.g σ + lsNumber K) ≤ seq.τ) (hτμ : seq.τ < μ)
     (hκ : seq.τ + aleph0 < #seq.κIndex)
     (hanchor : ∀ {ι : Type u}
       (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem x.hν x.host)),
@@ -399,7 +399,7 @@ theorem infra_612_product_unique
             (infra_612_anchored ey₁ y₁.incl y₁.val Z) ∧
           IsMajorityValue seq Z0 y₂.hν y₂.host
             (infra_612_anchored ey₂ y₂.incl y₂.val Z))
-    (joint₁ joint₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (joint₁ joint₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ joint₁.idx) (e₂ : p.idx ⊕ q.idx ≃ joint₂.idx)
     (hJ₁ : SameGaloisType joint₁ (x.join y₁)
       (e₁.symm.trans (Equiv.sumCongr ex ey₁)) (Equiv.refl (x.idx ⊕ y₁.idx)))

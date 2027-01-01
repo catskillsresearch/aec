@@ -41,29 +41,29 @@ variable {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I] {m : 
 colours of one part `(Λ, A) ∈ 𝒜`. (The labels carry the sort of a term, so a part may also single
 out a vertex of a system.) -/
 def Designated (𝒜 : Set (Set lab × Set (Fin m))) (κ : I → Fin m)
-    (t : SupportTerm lab arity I) : Prop :=
+    (t : EMTerm lab arity I) : Prop :=
   ∃ P ∈ 𝒜, t.label ∈ P.1 ∧ ∀ k, κ (t.pos k) ∈ P.2
 
 theorem Designated.along {J : Type u} [LinearOrder J] {𝒜 : Set (Set lab × Set (Fin m))}
     {κ : I → Fin m} {κ' : J → Fin m} (h : I ↪o J) (hκ : ∀ i, κ' (h i) = κ i)
-    {t : SupportTerm lab arity I} (ht : Designated 𝒜 κ t) :
-    Designated 𝒜 κ' (SupportTerm.along h t) := by
+    {t : EMTerm lab arity I} (ht : Designated 𝒜 κ t) :
+    Designated 𝒜 κ' (EMTerm.along h t) := by
   obtain ⟨P, hP, hl, hk⟩ := ht
-  exact ⟨P, hP, hl, fun k => by simpa [SupportTerm.along, hκ] using hk k⟩
+  exact ⟨P, hP, hl, fun k => by simpa [EMTerm.along, hκ] using hk k⟩
 
 end Designated
 
 section Agree
 
-variable {K : AbstractElementaryClass.{u}} (E : OrderPresentation K) (D : StableDiagram K)
+variable {K : AbstractElementaryClass.{u}} (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
 variable {I I₁ I₂ : Type u} [LinearOrder I] [LinearOrder I₁] [LinearOrder I₂]
   [Nonempty I] [Nonempty I₁] [Nonempty I₂] {α : Type u}
 
 /-- **Agreement on a set `Y` of terms.** The placements have the same natural diagram with every
 list of parameters from `Y`. -/
 def Placement.AgreeOnTerms (P P' : Placement E.lab E.arity I α)
-    (Y : Set (SupportTerm E.lab E.arity I)) : Prop :=
-  ∀ ⦃β : Type u⦄ (par : β → SupportTerm E.lab E.arity I) (τ : Cardinal.{u}) (_ : aleph0 ≤ τ)
+    (Y : Set (EMTerm E.lab E.arity I)) : Prop :=
+  ∀ ⦃β : Type u⦄ (par : β → EMTerm E.lab E.arity I) (τ : Cardinal.{u}) (_ : aleph0 ≤ τ)
     (hj : #(α ⊕ β) ≤ τ), (∀ b, par b ∈ Y) →
     SameNaturalDiagram K E D τ hj (P.joint par) (P'.joint par)
 
@@ -72,24 +72,24 @@ variable {E D}
 
 /-- Agreement is preserved by extending the orders of the two placements. -/
 theorem Placement.AgreeOnTerms.along {P₁ P₁' P₂ P₂' : Placement E.lab E.arity I α}
-    {Y : Set (SupportTerm E.lab E.arity I)} (hag : P₁.AgreeOnTerms E D P₁' Y)
+    {Y : Set (EMTerm E.lab E.arity I)} (hag : P₁.AgreeOnTerms E D P₁' Y)
     (h : P₁.J ↪o P₂.J) (h' : P₁'.J ↪o P₂'.J)
     (hf : ∀ i, h (P₁.f i) = P₂.f i) (hf' : ∀ i, h' (P₁'.f i) = P₂'.f i)
-    (hz : ∀ a, SupportTerm.along h (P₁.z a) = P₂.z a)
-    (hz' : ∀ a, SupportTerm.along h' (P₁'.z a) = P₂'.z a) :
+    (hz : ∀ a, EMTerm.along h (P₁.z a) = P₂.z a)
+    (hz' : ∀ a, EMTerm.along h' (P₁'.z a) = P₂'.z a) :
     P₂.AgreeOnTerms E D P₂' Y := by
   intro β par τ hτ hj hpar
   have h1 := (hag par τ hτ hj hpar).along hτ h h'
-  have e1 : (fun c => SupportTerm.along h (P₁.joint par c)) = P₂.joint par := by
+  have e1 : (fun c => EMTerm.along h (P₁.joint par c)) = P₂.joint par := by
     funext c
     rcases c with a | b
     · exact hz a
-    · exact SupportTerm.ext_of_label_eq rfl fun k => hf ((par b).pos k)
-  have e2 : (fun c => SupportTerm.along h' (P₁'.joint par c)) = P₂'.joint par := by
+    · exact EMTerm.ext_of_label_eq rfl fun k => hf ((par b).pos k)
+  have e2 : (fun c => EMTerm.along h' (P₁'.joint par c)) = P₂'.joint par := by
     funext c
     rcases c with a | b
     · exact hz' a
-    · exact SupportTerm.ext_of_label_eq rfl fun k => hf' ((par b).pos k)
+    · exact EMTerm.ext_of_label_eq rfl fun k => hf' ((par b).pos k)
   rw [e1, e2] at h1
   exact h1
 
@@ -100,25 +100,25 @@ theorem Placement.AgreeOnTerms.of_base_change {P₁ P₁' : Placement E.lab E.ar
     {P₂ P₂' : Placement E.lab E.arity I₂ α} (hI : I₁ ↪o I₂) (h : P₁.J ↪o P₂.J)
     (h' : P₁'.J ↪o P₂'.J)
     (hf : ∀ i, h (P₁.f i) = P₂.f (hI i)) (hf' : ∀ i, h' (P₁'.f i) = P₂'.f (hI i))
-    (hz : ∀ a, SupportTerm.along h (P₁.z a) = P₂.z a)
-    (hz' : ∀ a, SupportTerm.along h' (P₁'.z a) = P₂'.z a)
-    {Y₁ : Set (SupportTerm E.lab E.arity I₁)} {Y₂ : Set (SupportTerm E.lab E.arity I₂)}
-    (hY : ∀ t ∈ Y₁, SupportTerm.along hI t ∈ Y₂) (hag : P₂.AgreeOnTerms E D P₂' Y₂) :
+    (hz : ∀ a, EMTerm.along h (P₁.z a) = P₂.z a)
+    (hz' : ∀ a, EMTerm.along h' (P₁'.z a) = P₂'.z a)
+    {Y₁ : Set (EMTerm E.lab E.arity I₁)} {Y₂ : Set (EMTerm E.lab E.arity I₂)}
+    (hY : ∀ t ∈ Y₁, EMTerm.along hI t ∈ Y₂) (hag : P₂.AgreeOnTerms E D P₂' Y₂) :
     P₁.AgreeOnTerms E D P₁' Y₁ := by
   intro β par τ hτ hj hpar
-  have h2 := hag (fun b => SupportTerm.along hI (par b)) τ hτ hj fun b => hY _ (hpar b)
-  have e1 : P₂.joint (fun b => SupportTerm.along hI (par b)) =
-      fun c => SupportTerm.along h (P₁.joint par c) := by
+  have h2 := hag (fun b => EMTerm.along hI (par b)) τ hτ hj fun b => hY _ (hpar b)
+  have e1 : P₂.joint (fun b => EMTerm.along hI (par b)) =
+      fun c => EMTerm.along h (P₁.joint par c) := by
     funext c
     rcases c with a | b
     · exact (hz a).symm
-    · exact SupportTerm.ext_of_label_eq rfl fun k => (hf ((par b).pos k)).symm
-  have e2 : P₂'.joint (fun b => SupportTerm.along hI (par b)) =
-      fun c => SupportTerm.along h' (P₁'.joint par c) := by
+    · exact EMTerm.ext_of_label_eq rfl fun k => (hf ((par b).pos k)).symm
+  have e2 : P₂'.joint (fun b => EMTerm.along hI (par b)) =
+      fun c => EMTerm.along h' (P₁'.joint par c) := by
     funext c
     rcases c with a | b
     · exact (hz' a).symm
-    · exact SupportTerm.ext_of_label_eq rfl fun k => (hf' ((par b).pos k)).symm
+    · exact EMTerm.ext_of_label_eq rfl fun k => (hf' ((par b).pos k)).symm
   rw [e1, e2] at h2
   exact sameNaturalDiagram_of_along h h' h2
 
@@ -159,7 +159,7 @@ attribute [instance] ColoredLayoutBase.ordI ColoredLayoutBase.ordL ColoredLayout
     Placement lab arity W.I ↥F.F.A where
   J := W.L
   f := W.e
-  z := fun a => SupportTerm.along W.ιT (F.F.z a)
+  z := fun a => EMTerm.along W.ιT (F.F.z a)
 
 /-- The second placement of a coloured layout. -/
 @[reducible] def ColoredLayoutBase.plc' {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ}
@@ -167,7 +167,7 @@ attribute [instance] ColoredLayoutBase.ordI ColoredLayoutBase.ordL ColoredLayout
     Placement lab arity W.I ↥F.F.A where
   J := W.L
   f := W.e
-  z := fun a => SupportTerm.along W.ιT (F.F.z' a)
+  z := fun a => EMTerm.along W.ιT (F.F.z' a)
 
 structure CLayout {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : ℕ}
     (F : CFrozen lab arity σ m) (v : LowerSet ↥F.F.T × Fin m → Ordinal.{u})
@@ -307,15 +307,15 @@ end CLayout
 
 section Bound
 
-variable {K : AbstractElementaryClass.{u}} (E : OrderPresentation K) (D : StableDiagram K)
+variable {K : AbstractElementaryClass.{u}} (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
   {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
 
 
 /-- The number of terms with support in a set `X` of positions. -/
 theorem mk_terms_le {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I] (X : Set I) :
-    #{t : SupportTerm lab arity I // termSupport t ⊆ X} ≤ max (max #X #lab) aleph0 := by
+    #{t : EMTerm lab arity I // termSupport t ⊆ X} ≤ max (max #X #lab) aleph0 := by
   classical
-  let f : {t : SupportTerm lab arity I // termSupport t ⊆ X} →
+  let f : {t : EMTerm lab arity I // termSupport t ⊆ X} →
       Σ l : lab, (Fin (arity l) → ↥X) := fun t =>
     ⟨t.1.label, fun k => ⟨t.1.pos k, t.2 (Set.mem_range_self k)⟩⟩
   have hf : Function.Injective f := by
@@ -330,7 +330,7 @@ theorem mk_terms_le {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrd
     rw [Cardinal.mk_arrow]
     simp only [Cardinal.lift_id', Cardinal.mk_fin, Cardinal.lift_natCast]
     exact power_nat_le_max.trans (by simp)
-  calc #{t : SupportTerm lab arity I // termSupport t ⊆ X}
+  calc #{t : EMTerm lab arity I // termSupport t ⊆ X}
       ≤ #(Σ l : lab, (Fin (arity l) → ↥X)) := Cardinal.mk_le_of_injective hf
     _ = Cardinal.sum fun l : lab => #(Fin (arity l) → ↥X) := Cardinal.mk_sigma _
     _ ≤ Cardinal.sum fun _ : lab => max #X aleph0 := Cardinal.sum_le_sum _ _ hc
@@ -346,14 +346,14 @@ end Bound
 
 section Testing
 
-variable {K : AbstractElementaryClass.{u}} {E : OrderPresentation K} {D : StableDiagram K}
+variable {K : AbstractElementaryClass.{u}} {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
   {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
   {I : Type u} [LinearOrder I] [Nonempty I] {L : Type u} [LinearOrder L]
   {α α' : Type u} {σ : Cardinal.{u}}
 
 /-- Agreement passes to reindexings of the placed tuples. -/
-theorem Placement.AgreeOnTerms.reindex [CategoricalUnbounded K]
-    {P P' : Placement E.lab E.arity I α} {Y : Set (SupportTerm E.lab E.arity I)}
+theorem Placement.AgreeOnTerms.reindex [CategoricalInUnboundedlyMany K]
+    {P P' : Placement E.lab E.arity I α} {Y : Set (EMTerm E.lab E.arity I)}
     (h : P.AgreeOnTerms E D P' Y) (ε : α' → α) :
     (P.reindex ε).AgreeOnTerms E D (P'.reindex ε) Y := by
   intro β par τ hτ hj hpar

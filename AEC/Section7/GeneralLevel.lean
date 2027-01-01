@@ -28,7 +28,7 @@ variable {K : AbstractElementaryClass.{u}}
 theorem infra_78_marginal_general_level (P : SingleModelData K) :
     ∀ μ (hμ : μ ∈ infra_78_closedTail P)
       (X : P.scheme.Object μ (Tail.mem (infra_78_closedTail_tail P) hμ))
-      (p : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_78_closedTail_tail P) hμ) X)
+      (p : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_78_closedTail_tail P) hμ) X)
       (θ : Cardinal.{u}),
       Finite p.idx → aleph0 ≤ θ → θ < μ →
       ∃ (U : P.scheme.Object μ (Tail.mem (infra_78_closedTail_tail P) hμ))
@@ -46,7 +46,7 @@ theorem infra_78_marginal_general_level (P : SingleModelData K) :
   have hidx0 : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
   obtain ⟨host, incl, hincl, val, h12⟩ :=
     infra_612_exists_level_copy p (hidx0.trans (P.aleph0_le hel))
-  let p' : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_78_closedTail_tail P) hμ) X :=
+  let p' : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_78_closedTail_tail P) hμ) X :=
     ⟨μ, Tail.mem (infra_78_closedTail_tail P) hμ, host, incl, hincl, p.idx, val⟩
   obtain ⟨U, f, hf, b, hgal, hiso⟩ :=
     infra_78_matrix_assembly_level P μ hμ X p' θ hfin rfl hθ hθμ

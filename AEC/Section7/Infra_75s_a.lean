@@ -28,7 +28,7 @@ open FirstOrder Cardinal
 which the base arrow factors. -/
 theorem infra_75s_embed_down {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {X N0 : W.Object μ hμ} {N : W.Object ν hν} (p : TupleOver K S W hμ X)
+    {X N0 : W.Object μ hμ} {N : W.Object ν hν} (p : GaloisTypeRep K S W hμ X)
     (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν N))
     (hg : W.permitted (X := X) (Y := N) g)
     (k : SystemArrow K S (W.asSystem hμ N0) (W.asSystem hν N))
@@ -38,9 +38,9 @@ theorem infra_75s_embed_down {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (b' : p.idx → Occurrence K S (W.asSystem hν N))
     (b0 : p.idx → Occurrence K S (W.asSystem hμ N0))
     (hb : ∀ i, k.mapOcc (b0 i) = b' i)
-    (h : SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ : TupleOver K S W hμ X)
+    (h : SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ : GaloisTypeRep K S W hμ X)
       (Equiv.refl p.idx) (Equiv.refl p.idx)) :
-    SameGaloisType p (⟨μ, hμ, N0, g0, hg0, p.idx, b0⟩ : TupleOver K S W hμ X)
+    SameGaloisType p (⟨μ, hμ, N0, g0, hg0, p.idx, b0⟩ : GaloisTypeRep K S W hμ X)
       (Equiv.refl p.idx) (Equiv.refl p.idx) := by
   have hb' : b' = fun i => k.mapOcc (b0 i) := funext fun i => (hb i).symm
   subst hb' hgk
@@ -76,7 +76,7 @@ open FirstOrder Cardinal
 /-- **Mixed downward section.** A bounded tuple of an extension `N` of `X` at a level `ν ≥ μ`
 lies in a level-`μ` object `N0 → N` through which the base arrow `X → N` factors. -/
 theorem infra_75s_embed_section {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {ν : Cardinal.{u}} (hν : ν ∈ W.eligible), μ ≤ ν →
@@ -209,7 +209,7 @@ the correct full type.
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the body of `infra_75s_es_step` with its
 all-domination hypothesis weakened to isolation of the new list, so that Lemma 8.3 shares it. -/
 theorem infra_75s_es_step_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
     (hf : W.permitted (X := X) (Y := Y) f) {bIdx : Type u}
@@ -224,11 +224,11 @@ theorem infra_75s_es_step_iso {K : AbstractElementaryClass.{u}} {S : SystemShape
       (asTuple f hf (seqJoint b c')) (Equiv.refl _))
     (d : α → Occurrence K S (W.asSystem hμ N))
     (hGal : SameGaloisType (asTuple f hf (seqJoint b c))
-      (⟨μ, hμ, N, g, hg, bIdx ⊕ α, seqJoint b' d⟩ : TupleOver K S W hμ X)
+      (⟨μ, hμ, N, g, hg, bIdx ⊕ α, seqJoint b' d⟩ : GaloisTypeRep K S W hμ X)
       (Equiv.refl _) (Equiv.refl _)) :
     ∃ d' : β → Occurrence K S (W.asSystem hμ N), (∀ i, d' (e i) = d i) ∧
       SameGaloisType (asTuple f hf (seqJoint b c'))
-        (⟨μ, hμ, N, g, hg, bIdx ⊕ β, seqJoint b' d'⟩ : TupleOver K S W hμ X)
+        (⟨μ, hμ, N, g, hg, bIdx ⊕ β, seqJoint b' d'⟩ : GaloisTypeRep K S W hμ X)
         (Equiv.refl _) (Equiv.refl _) := by
   classical
   have hinf : ℵ₀ ≤ μ := W.eligible_infinite μ hμ
@@ -251,8 +251,8 @@ theorem infra_75s_es_step_iso {K : AbstractElementaryClass.{u}} {S : SystemShape
   -- Relative isolation of `tp(b, c'/X)` (Definition 7.4): an isolating fragment `Z ⊆ X`
   obtain ⟨ι, Z, hι, hiso⟩ := hIsoNew
   -- the old image and the source list have the same diagram over `Z`
-  let t1 : TupleOver K S W hμ X := asTuple f hf (seqJoint b (fun j : α0 => c' j.1))
-  let t2 : TupleOver K S W hμ X := ⟨μ, hμ, N, g, hg, bIdx ⊕ α0, seqJoint b' (fun j => d (sec j))⟩
+  let t1 : GaloisTypeRep K S W hμ X := asTuple f hf (seqJoint b (fun j : α0 => c' j.1))
+  let t2 : GaloisTypeRep K S W hμ X := ⟨μ, hμ, N, g, hg, bIdx ⊕ α0, seqJoint b' (fun j => d (sec j))⟩
   have hGal0 : SameGaloisType t1 t2 (Equiv.refl _) (Equiv.refl _) := by
     obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩ := hGal
     refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
@@ -307,7 +307,7 @@ all-dominated over `X + b` and the image `d` of a bounded list `c` in a level-`�
 has the correct full type over `X` jointly with `b ↦ b'`, then `d` extends to an image `d'` of
 any larger bounded list `c'`, again with the correct full type. -/
 theorem infra_75s_es_step {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
@@ -323,11 +323,11 @@ theorem infra_75s_es_step {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
           (e : α → β), (∀ i, c' (e i) = c i) → #β < μ →
           ∀ d : α → Occurrence K S (W.asSystem hμ N),
           SameGaloisType (asTuple f hf (seqJoint b c))
-            (⟨μ, hμ, N, g, hg, bIdx ⊕ α, seqJoint b' d⟩ : TupleOver K S W hμ X)
+            (⟨μ, hμ, N, g, hg, bIdx ⊕ α, seqJoint b' d⟩ : GaloisTypeRep K S W hμ X)
             (Equiv.refl _) (Equiv.refl _) →
           ∃ d' : β → Occurrence K S (W.asSystem hμ N), (∀ i, d' (e i) = d i) ∧
             SameGaloisType (asTuple f hf (seqJoint b c'))
-              (⟨μ, hμ, N, g, hg, bIdx ⊕ β, seqJoint b' d'⟩ : TupleOver K S W hμ X)
+              (⟨μ, hμ, N, g, hg, bIdx ⊕ β, seqJoint b' d'⟩ : GaloisTypeRep K S W hμ X)
               (Equiv.refl _) (Equiv.refl _) := by
   refine ⟨T5, ⟨subset_rfl, hT5.2.1, hT5.2.2⟩, ?_⟩
   intro μ _ hμ X Y f hf bIdx b hb hAll N g hg b' α β c c' e hce hβ d hGal
@@ -342,7 +342,7 @@ realization `b'` of `tp(b/X)` in `N` extends to nested images `d n` with the cor
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the recursion of `infra_75s_embed_same`,
 stated once for both Proposition 7.5 and Lemma 8.3. -/
 theorem infra_75s_es_recursion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X Y N : W.Object μ hμ)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)) (hf : W.permitted (X := X) (Y := Y) f)
     (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N)) (hg : W.permitted (X := X) (Y := N) g)
@@ -353,22 +353,22 @@ theorem infra_75s_es_recursion {K : AbstractElementaryClass.{u}} {S : SystemShap
     (hisoN : ∀ n, IsRelativelyIsolated (uIdx := bIdx) (cIdx := α n)
       (asTuple f hf (seqJoint b (c n))) (Equiv.refl _))
     (hGal : SameGaloisType (asTuple f hf b)
-      (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : TupleOver K S W hμ X) (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+      (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : GaloisTypeRep K S W hμ X) (Equiv.refl bIdx) (Equiv.refl bIdx)) :
     ∃ d : ∀ n, α n → Occurrence K S (W.asSystem hμ N), (∀ n i, d (n + 1) (e n i) = d n i) ∧
       ∀ n, SameGaloisType (asTuple f hf (seqJoint b (c n)))
-        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : TupleOver K S W hμ X)
+        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : GaloisTypeRep K S W hμ X)
         (Equiv.refl _) (Equiv.refl _) := by
   classical
   let Stage : ℕ → Type u := fun n => {d : α n → Occurrence K S (W.asSystem hμ N) //
       SameGaloisType (asTuple f hf (seqJoint b (c n)))
-        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' d⟩ : TupleOver K S W hμ X)
+        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' d⟩ : GaloisTypeRep K S W hμ X)
         (Equiv.refl _) (Equiv.refl _)}
   -- Stage 0: "the correct full type over X" of the empty list is tp(b/X) = tp(b'/X).
   have h0 : SameGaloisType
       (asTuple f hf (seqJoint b (PEmpty.elim : PEmpty.{u+1} → Occurrence K S (W.asSystem hμ Y))))
       (⟨μ, hμ, N, g, hg, bIdx ⊕ PEmpty.{u+1},
         seqJoint b' (PEmpty.elim : PEmpty.{u+1} → Occurrence K S (W.asSystem hμ N))⟩ :
-          TupleOver K S W hμ X) (Equiv.refl _) (Equiv.refl _) := by
+          GaloisTypeRep K S W hμ X) (Equiv.refl _) (Equiv.refl _) := by
     rcases hGal with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
     refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, ?_⟩
     rintro (i | i)
@@ -441,7 +441,7 @@ vertex by smaller strong submodels) such that any compatible family of images `d
 extension `N` of `X`, each with "the correct full type over X" jointly with `b ↦ b'`, unions to a
 permitted arrow `Y → N` over `X`. -/
 theorem infra_75s_es_lists {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ)
@@ -459,7 +459,7 @@ theorem infra_75s_es_lists {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
             (d : ∀ n, α n → Occurrence K S (W.asSystem hμ N)),
             (∀ n i, d (n + 1) (e n i) = d n i) →
             (∀ n, SameGaloisType (asTuple f hf (seqJoint b (c n)))
-              (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : TupleOver K S W hμ X)
+              (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : GaloisTypeRep K S W hμ X)
               (Equiv.refl _) (Equiv.refl _)) →
             ∃ h : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ N),
               W.permitted (X := Y) (Y := N) h ∧
@@ -468,11 +468,11 @@ theorem infra_75s_es_lists {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
               ∀ i, h.mapOcc (b i) = b' i := by
   classical
   have hT55 : EligibleSubclass T5 T5 := ⟨subset_rfl, hT5.2.1, hT5.2.2⟩
-  refine ⟨eligibleTail {μ ∈ T5 | Ordinal.cof μ.ord = ℵ₀} (Order.succ (ls K)),
+  refine ⟨eligibleTail {μ ∈ T5 | Ordinal.cof μ.ord = ℵ₀} (Order.succ (lsNumber K)),
     hT55.countableCofinality.tail _, ?_⟩
   rintro μ ⟨⟨-, hcof⟩, hls⟩ hμ X Y f hf
   have hμinf : ℵ₀ ≤ μ := W.eligible_infinite μ hμ
-  have hlsμ : ls K < μ := Order.succ_le_iff.mp hls
+  have hlsμ : lsNumber K < μ := Order.succ_le_iff.mp hls
   -- exhaustions of every vertex by smaller strong submodels (aec.tex 2900)
   have htw : ∀ v : S.Vertex,
       ∃ (M : ℕ → Model K.τ) (j : ∀ n, Language.Embedding K.τ (M n).carrier
@@ -509,7 +509,7 @@ theorem infra_75s_es_lists {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   intro N g hg bIdx b b' d hd hGal
   -- each stage is matched by a structural isomorphism `Y ≃ N` (one-level diagram criterion)
   have hGalc : ∀ n, SameGaloisType (asTuple f hf (c n))
-      (⟨μ, hμ, N, g, hg, α n, d n⟩ : TupleOver K S W hμ X) (Equiv.refl _) (Equiv.refl _) := by
+      (⟨μ, hμ, N, g, hg, α n, d n⟩ : GaloisTypeRep K S W hμ X) (Equiv.refl _) (Equiv.refl _) := by
     intro n
     obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩ := hGal n
     exact ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, fun k => hval (Sum.inr k)⟩
@@ -641,7 +641,7 @@ type over X" -- the hypothesis is stated directly as `tp(b/X) = tp(b'/X)`, with 
 type `p`; the reduction from a type `p` at level `μ` is done (by transitivity at the closed level
 `μ`) in `general_proposition_7_5_scheme_embed`. -/
 theorem infra_75s_embed_same {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X Y : W.Object μ hμ) {bIdx : Type u}
@@ -653,7 +653,7 @@ theorem infra_75s_embed_same {K : AbstractElementaryClass.{u}} {S : SystemShape.
           (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N))
           (hg : W.permitted (X := X) (Y := N) g)
           (b' : bIdx → Occurrence K S (W.asSystem hμ N)),
-          SameGaloisType (asTuple f hf b) (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : TupleOver K S W hμ X)
+          SameGaloisType (asTuple f hf b) (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : GaloisTypeRep K S W hμ X)
             (Equiv.refl bIdx) (Equiv.refl bIdx) →
           ∃ h : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ N),
             W.permitted (X := Y) (Y := N) h ∧

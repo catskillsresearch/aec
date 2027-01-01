@@ -74,8 +74,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Exchange step for relative independence (aec.tex 4338, 4456). -/
-theorem infra_11_11_fl_indep_insert (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_indep_insert (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (s : Finset (Fin n)) (A : Set (X.vertex s).carrier) (hA : A.Finite) (hind : X.IndepOver s A)
     (x : (X.vertex s).carrier) (hx : x ∈ X.inP s)
@@ -128,8 +128,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Transport of a dependence witness along a vertex-bijective arrow (aec.tex 4656). -/
-theorem infra_11_11_fl_iso_closure (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_iso_closure (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {Y V : GeometricSystem K n L} (PY : Y.IsPointed D)
     (PV : V.IsPointed D) (E : PointedSystemMap PY PV) (hbij : ∀ t, Function.Bijective (E.onVertex t))
     (s : Finset (Fin n)) (A : Set (Y.vertex s).carrier) (x : (Y.vertex s).carrier)
@@ -189,8 +189,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- The relative-rank contradiction (aec.tex 4656). -/
-theorem infra_11_11_fl_rank (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_rank (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {V : GeometricSystem K n L} (PV : V.IsPointed D)
     (s : Finset (Fin n)) (j : ℕ) (c : Fin j → (V.vertex s).carrier)
     (a : Fin (j + 1) → (V.vertex s).carrier) (hinj : Function.Injective a)

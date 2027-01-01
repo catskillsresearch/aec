@@ -65,7 +65,7 @@ def PointedAt (p : StationaryPrescription K _ W) (μ : Cardinal.{u}) : Prop :=
       ∃ a : MarkedArrow K _ W p M N, a.onX = f ∧ a.markMap = σ ∧
         (∀ v, Function.Bijective (a.onY.onVertex v)) ∧ ∀ j, a.onY.mapOcc (c j) = c' j
 
-theorem pointedLevels [CategoricalUnbounded K] {n} {C : CubeScheme K n} (m : C.IsMarked)
+theorem pointedLevels [CategoricalInUnboundedlyMany K] {n} {C : CubeScheme K n} (m : C.IsMarked)
     (p : StationaryPrescription K _ C.W) (iso : p.CommutesWithIso) :
     ∃ T, EligibleSubclass C.W.eligible T ∧ ∀ μ ∈ T, PointedAt p μ := by
   obtain ⟨T, hT, test⟩ := infra_82_pointed_eligible C.W p m.package m.arrows iso m.componentwiseIso m.eligible

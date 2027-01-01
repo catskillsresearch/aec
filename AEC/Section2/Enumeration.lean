@@ -19,17 +19,17 @@ noncomputable local instance instDecidablePropEnumeration (P : Prop) : Decidable
 
 /-- The ordinals below the initial ordinal of `LS(K)`. Every hull of size at most `LS(K)`
 is enumerated by this type. -/
-abbrev Enum (K : AbstractElementaryClass.{u}) := (ls K).ord.ToType
+abbrev Enum (K : AbstractElementaryClass.{u}) := (lsNumber K).ord.ToType
 
-theorem enum_card (K : AbstractElementaryClass.{u}) : #(Enum K) = ls K :=
+theorem enum_card (K : AbstractElementaryClass.{u}) : #(Enum K) = lsNumber K :=
   Cardinal.mk_ord_toType _
 
 theorem enum_noMax (K : AbstractElementaryClass.{u}) : NoMaxOrder (Enum K) :=
-  Cardinal.noMaxOrder (isLSBound_ls K).1
+  Cardinal.noMaxOrder (hasLSTBound_lsNumber K).1
 
 theorem enum_nonempty (K : AbstractElementaryClass.{u}) : Nonempty (Enum K) := by
   rw [← Cardinal.mk_ne_zero_iff, enum_card]
-  exact ne_of_gt ((natCast_lt_aleph0 (n := 0)).trans_le (isLSBound_ls K).1)
+  exact ne_of_gt ((natCast_lt_aleph0 (n := 0)).trans_le (hasLSTBound_lsNumber K).1)
 
 /-- The `n`-th element of the enumeration order. -/
 noncomputable def enumNth (K : AbstractElementaryClass.{u}) : ℕ → Enum K
@@ -88,12 +88,12 @@ theorem slot_card (K : AbstractElementaryClass.{u}) (n : ℕ) :
 
 /-- Names outside the first `n` still have cardinality `LS(K)`. -/
 theorem complement_card (K : AbstractElementaryClass.{u}) (n : ℕ) :
-    #({e : Enum K // ¬ inSlot K n e}) = ls K := by
+    #({e : Enum K // ¬ inSlot K n e}) = lsNumber K := by
   let slots : Set (Enum K) := {e | inSlot K n e}
   have hsum := mk_sum_compl slots
   have hslots : #slots = n := slot_card K n
   rw [hslots, enum_card] at hsum
-  have hall : aleph0 ≤ ls K := (isLSBound_ls K).1
+  have hall : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
   have hcomp : #(slotsᶜ : Set (Enum K)) = #({e : Enum K // ¬ inSlot K n e}) := rfl
   rw [hcomp] at hsum
   have hinf : aleph0 ≤ #({e : Enum K // ¬ inSlot K n e}) := by
@@ -112,19 +112,19 @@ theorem complement_card (K : AbstractElementaryClass.{u}) (n : ℕ) :
 variable {K : AbstractElementaryClass.{u}}
 
 /-- An injection of a small nonempty set into the enumeration names outside the first `n`. -/
-noncomputable def enumRest {α : Type u} (hα : #α ≤ ls K) (n : ℕ) [Nonempty α] :
+noncomputable def enumRest {α : Type u} (hα : #α ≤ lsNumber K) (n : ℕ) [Nonempty α] :
     α ↪ {e : Enum K // ¬ inSlot K n e} :=
   Classical.choice ((le_def α _).mp (hα.trans_eq (complement_card K n).symm))
 
 /-- A surjection from the enumeration onto a nonempty set of size at most `LS(K)`,
 sending the first `n` names to a prescribed injective tuple. -/
-noncomputable def enumOf {α : Type u} (hα : #α ≤ ls K) {n : ℕ}
+noncomputable def enumOf {α : Type u} (hα : #α ≤ lsNumber K) {n : ℕ}
     (seed : Fin n → α) (_hseed : Function.Injective seed) [Nonempty α] : Enum K → α :=
   fun e =>
     if h : inSlot K n e then seed (Classical.choose h)
     else Function.invFun (enumRest hα n) ⟨e, h⟩
 
-theorem enumOf_slot {α : Type u} (hα : #α ≤ ls K) {n : ℕ}
+theorem enumOf_slot {α : Type u} (hα : #α ≤ lsNumber K) {n : ℕ}
     (seed : Fin n → α) (hseed : Function.Injective seed) [Nonempty α] (i : Fin n) :
     enumOf hα seed hseed (slot K n i) = seed i := by
   have h : inSlot K n (slot K n i) := ⟨i, rfl⟩
@@ -133,12 +133,12 @@ theorem enumOf_slot {α : Type u} (hα : #α ≤ ls K) {n : ℕ}
     slot_injective K n (Classical.choose_spec h).symm
   rw [hidx]
 
-theorem enumRest_irrel {α : Type u} (hα hα' : #α ≤ ls K) (n : ℕ) [Nonempty α] :
+theorem enumRest_irrel {α : Type u} (hα hα' : #α ≤ lsNumber K) (n : ℕ) [Nonempty α] :
     enumRest hα n = enumRest hα' n := by
   unfold enumRest
   exact congrArg Classical.choice (Subsingleton.elim _ _)
 
-theorem enumOf_congr {α : Type u} (hα hα' : #α ≤ ls K) {n : ℕ}
+theorem enumOf_congr {α : Type u} (hα hα' : #α ≤ lsNumber K) {n : ℕ}
     {seed seed' : Fin n → α} (hseed : Function.Injective seed)
     (hseed' : Function.Injective seed') (hs : seed = seed') [Nonempty α] :
     enumOf hα seed hseed = enumOf hα' seed' hseed' := by
@@ -152,7 +152,7 @@ theorem enumOf_congr {α : Type u} (hα hα' : #α ≤ ls K) {n : ℕ}
 /-- An enumeration is unchanged by transporting its carrier along an equality, and by
 transporting the finite seed along an equality of its length. -/
 theorem enumOf_point_heq {α β : Type u} (hαβ : α = β) {n m : ℕ} (hnm : n = m)
-    (hα : #α ≤ ls K) (hβ : #β ≤ ls K) {seed : Fin n → α} {seed' : Fin m → β}
+    (hα : #α ≤ lsNumber K) (hβ : #β ≤ lsNumber K) {seed : Fin n → α} {seed' : Fin m → β}
     (hseed : Function.Injective seed) (hseed' : Function.Injective seed')
     (hs : ∀ i : Fin n, HEq (seed i) (seed' (Fin.cast hnm i)))
     [Nonempty α] [Nonempty β] (η : Enum K) :
@@ -164,7 +164,7 @@ theorem enumOf_point_heq {α β : Type u} (hαβ : α = β) {n m : ℕ} (hnm : n
     exact eq_of_heq (hs i)
   rw [enumOf_congr hα hβ hseed hseed' hseedeq]
 
-theorem enumOf_surjective {α : Type u} (hα : #α ≤ ls K) {n : ℕ}
+theorem enumOf_surjective {α : Type u} (hα : #α ≤ lsNumber K) {n : ℕ}
     (seed : Fin n → α) (hseed : Function.Injective seed) [Nonempty α] :
     Function.Surjective (enumOf hα seed hseed) := by
   intro a

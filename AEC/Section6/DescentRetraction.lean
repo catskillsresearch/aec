@@ -139,7 +139,7 @@ theorem infra_617_same_galois
   intro p q
   refine ⟨μ, hμ, U, toU, SystemArrow.refl (P.scheme.asSystem hμ U), htoU, trivial, ?_, ?_⟩
   · intro v
-    simp only [SystemArrow.refl, TupleOver.restrict, SystemArrow.comp]
+    simp only [SystemArrow.refl, GaloisTypeRep.restrict, SystemArrow.comp]
     exact (hsq v).symm
   · intro i
     rfl
@@ -155,7 +155,7 @@ theorem infra_617_move_query
     {A' : P.scheme.Object ν hν} {A : P.scheme.Object μ hμ}
     (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν A') (P.scheme.asSystem hμ A))
     (htoA : P.scheme.permitted (X := A') (Y := A) toA)
-    {p : TupleOver K oneVertexShape P.scheme hν A'}
+    {p : GaloisTypeRep K oneVertexShape P.scheme hν A'}
     (seq : ApproximationSequence p)
     {ι : Type u}
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))

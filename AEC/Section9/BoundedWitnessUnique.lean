@@ -23,7 +23,7 @@ open FirstOrder Cardinal
 /-- **Lemma 7.12 (uniqueness), bounded entries.** `infra_713s_witness_unique` without the
 finiteness of the entries. -/
 theorem infra_713s_witness_unique_bounded {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)

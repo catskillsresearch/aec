@@ -31,7 +31,7 @@ theorem infra_610s_ta_move {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    {p : TupleOver K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
+    {p : GaloisTypeRep K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B)) (hι : #ι < ν) :
     ∃ Z0 : ι → Occurrence K S (W.asSystem hν A), General.infra_78_isMoveMixed f seq Z Z0 := by
   classical
@@ -77,11 +77,11 @@ theorem infra_610s_ta_place {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible} (hμT : μ ∈ tail.T)
     (hνμ : ν ≤ μ) {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hν A) (hpν : p.ν = ν)
+    (hf : W.permitted (X := A) (Y := B) f) (p : GaloisTypeRep K S W hν A) (hpν : p.ν = ν)
     (seq : ApproximationSequence p) (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hτν : seq.τ < ν)
     (hστ : max (#p.idx) ℵ₀ < seq.τ) (hpow : seq.τ ^ max (#p.idx) ℵ₀ = seq.τ)
     (hlab : ∀ v, #(tail.fs.Lab v) < seq.τ) :
-    ∃ (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
+    ∃ (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
       ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B)), #ι ≤ seq.τ →
         ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
           General.infra_78_isMoveMixed f seq Z Z0 ∧

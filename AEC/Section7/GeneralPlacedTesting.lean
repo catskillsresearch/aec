@@ -32,20 +32,20 @@ reindexings. -/
 structure NatRel (lab : Type u) (arity : lab → ℕ) : Type (u + 1) where
   /-- Two lists of terms have the same natural diagram. -/
   R : ∀ {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u},
-    (γ → SupportTerm lab arity I) → (γ → SupportTerm lab arity I') → Prop
+    (γ → EMTerm lab arity I) → (γ → EMTerm lab arity I') → Prop
   /-- The relation is reflected by order embeddings. -/
   of_along : ∀ {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
-    [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm lab arity X)
-    (s : γ → SupportTerm lab arity X') (e : X ↪o I) (e' : X' ↪o I'),
-    R (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a)) → R t s
+    [LinearOrder I'] {γ : Type u} (t : γ → EMTerm lab arity X)
+    (s : γ → EMTerm lab arity X') (e : X ↪o I) (e' : X' ↪o I'),
+    R (fun a => EMTerm.along e (t a)) (fun a => EMTerm.along e' (s a)) → R t s
   /-- The relation is preserved by order embeddings. -/
   along : ∀ {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I]
-    [LinearOrder I'] {γ : Type u} (t : γ → SupportTerm lab arity X)
-    (s : γ → SupportTerm lab arity X') (e : X ↪o I) (e' : X' ↪o I'),
-    R t s → R (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a))
+    [LinearOrder I'] {γ : Type u} (t : γ → EMTerm lab arity X)
+    (s : γ → EMTerm lab arity X') (e : X ↪o I) (e' : X' ↪o I'),
+    R t s → R (fun a => EMTerm.along e (t a)) (fun a => EMTerm.along e' (s a))
   /-- The relation passes to sublists and reindexings. -/
   reindex : ∀ {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ γ' : Type u}
-    (t : γ → SupportTerm lab arity I) (s : γ → SupportTerm lab arity I') (ι : γ' → γ),
+    (t : γ → EMTerm lab arity I) (s : γ → EMTerm lab arity I') (ι : γ' → γ),
     R t s → R (fun c => t (ι c)) (fun c => s (ι c))
 
 namespace NatRel
@@ -61,7 +61,7 @@ every list of parameters supported in `X`. For `X = Set.univ` this says that `P`
 have the same placed comparison over the layout. -/
 def AgreeOn {I : Type u} [LinearOrder I] {α : Type u}
     (P P' : Placement lab arity I α) (X : Set I) : Prop :=
-  ∀ ⦃β : Type u⦄ (par : β → SupportTerm lab arity I), (∀ b, termSupport (par b) ⊆ X) →
+  ∀ ⦃β : Type u⦄ (par : β → EMTerm lab arity I), (∀ b, termSupport (par b) ⊆ X) →
     N.R (P.joint par) (P'.joint par)
 
 /-- **Proposition 4.8 / 6.3, as a property of `g`.** Over every well-order `I`, two placements
@@ -89,21 +89,21 @@ theorem AgreeOn.mono {P P' : Placement lab arity I α} {X Y : Set I}
 theorem AgreeOn.along {P₁ P₁' P₂ P₂' : Placement lab arity I α} {X : Set I}
     (hag : N.AgreeOn P₁ P₁' X) (h : P₁.J ↪o P₂.J) (h' : P₁'.J ↪o P₂'.J)
     (hf : ∀ i, h (P₁.f i) = P₂.f i) (hf' : ∀ i, h' (P₁'.f i) = P₂'.f i)
-    (hz : ∀ a, SupportTerm.along h (P₁.z a) = P₂.z a)
-    (hz' : ∀ a, SupportTerm.along h' (P₁'.z a) = P₂'.z a) :
+    (hz : ∀ a, EMTerm.along h (P₁.z a) = P₂.z a)
+    (hz' : ∀ a, EMTerm.along h' (P₁'.z a) = P₂'.z a) :
     N.AgreeOn P₂ P₂' X := by
   intro β par hpar
   have h1 := N.along _ _ h h' (hag par hpar)
-  have e1 : (fun c => SupportTerm.along h (P₁.joint par c)) = P₂.joint par := by
+  have e1 : (fun c => EMTerm.along h (P₁.joint par c)) = P₂.joint par := by
     funext c
     rcases c with a | b
     · exact hz a
-    · exact SupportTerm.ext_of_label_eq rfl fun k => hf ((par b).pos k)
-  have e2 : (fun c => SupportTerm.along h' (P₁'.joint par c)) = P₂'.joint par := by
+    · exact EMTerm.ext_of_label_eq rfl fun k => hf ((par b).pos k)
+  have e2 : (fun c => EMTerm.along h' (P₁'.joint par c)) = P₂'.joint par := by
     funext c
     rcases c with a | b
     · exact hz' a
-    · exact SupportTerm.ext_of_label_eq rfl fun k => hf' ((par b).pos k)
+    · exact EMTerm.ext_of_label_eq rfl fun k => hf' ((par b).pos k)
   rw [e1, e2] at h1
   exact h1
 
@@ -112,25 +112,25 @@ theorem AgreeOn.of_base_change {P₁ P₁' : Placement lab arity I₁ α}
     {P₂ P₂' : Placement lab arity I₂ α} (hI : I₁ ↪o I₂) (h : P₁.J ↪o P₂.J)
     (h' : P₁'.J ↪o P₂'.J)
     (hf : ∀ i, h (P₁.f i) = P₂.f (hI i)) (hf' : ∀ i, h' (P₁'.f i) = P₂'.f (hI i))
-    (hz : ∀ a, SupportTerm.along h (P₁.z a) = P₂.z a)
-    (hz' : ∀ a, SupportTerm.along h' (P₁'.z a) = P₂'.z a)
+    (hz : ∀ a, EMTerm.along h (P₁.z a) = P₂.z a)
+    (hz' : ∀ a, EMTerm.along h' (P₁'.z a) = P₂'.z a)
     {X : Set I₁} (hag : N.AgreeOn P₂ P₂' (hI '' X)) : N.AgreeOn P₁ P₁' X := by
   intro β par hpar
-  have h2 := hag (fun b => SupportTerm.along hI (par b)) (by
+  have h2 := hag (fun b => EMTerm.along hI (par b)) (by
     rintro b _ ⟨k, rfl⟩
     exact ⟨(par b).pos k, hpar b (Set.mem_range_self k), rfl⟩)
-  have e1 : P₂.joint (fun b => SupportTerm.along hI (par b)) =
-      fun c => SupportTerm.along h (P₁.joint par c) := by
+  have e1 : P₂.joint (fun b => EMTerm.along hI (par b)) =
+      fun c => EMTerm.along h (P₁.joint par c) := by
     funext c
     rcases c with a | b
     · exact (hz a).symm
-    · exact SupportTerm.ext_of_label_eq rfl fun k => (hf ((par b).pos k)).symm
-  have e2 : P₂'.joint (fun b => SupportTerm.along hI (par b)) =
-      fun c => SupportTerm.along h' (P₁'.joint par c) := by
+    · exact EMTerm.ext_of_label_eq rfl fun k => (hf ((par b).pos k)).symm
+  have e2 : P₂'.joint (fun b => EMTerm.along hI (par b)) =
+      fun c => EMTerm.along h' (P₁'.joint par c) := by
     funext c
     rcases c with a | b
     · exact (hz' a).symm
-    · exact SupportTerm.ext_of_label_eq rfl fun k => (hf' ((par b).pos k)).symm
+    · exact EMTerm.ext_of_label_eq rfl fun k => (hf' ((par b).pos k)).symm
   rw [e1, e2] at h2
   exact N.of_along _ _ h h' h2
 
@@ -215,13 +215,13 @@ variable {N} {I : Type u} [LinearOrder I] [Nonempty I] {L : Type u} [LinearOrder
 /-- **Uniform testing for fixed frozen data.** -/
 theorem exists_small_disagreement_of_frozen (F : FrozenData lab arity σ) (e : I ↪o L)
     (ιT : ↥F.T ↪o L) (hbase : ∀ t, ιT t ∈ Set.range e ↔ t ∈ F.base)
-    (hbad : ¬ N.AgreeOn ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.z a) } :
+    (hbad : ¬ N.AgreeOn ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.z a) } :
         Placement lab arity I ↥F.A)
-      { J := L, f := e, z := fun a => SupportTerm.along ιT (F.z' a) } Set.univ) :
+      { J := L, f := e, z := fun a => EMTerm.along ιT (F.z' a) } Set.univ) :
     ∃ X : Set I, #X ≤ N.frozenBound F ∧
-      ¬ N.AgreeOn ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.z a) } :
+      ¬ N.AgreeOn ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.z a) } :
           Placement lab arity I ↥F.A)
-        { J := L, f := e, z := fun a => SupportTerm.along ιT (F.z' a) } X := by
+        { J := L, f := e, z := fun a => EMTerm.along ιT (F.z' a) } X := by
   classical
   let L' : Set L := Set.range ιT ∪ Set.range e
   let incl : ↥L' ↪o L := OrderEmbedding.subtype (· ∈ L')
@@ -265,41 +265,41 @@ theorem exists_small_disagreement_of_frozen (F : FrozenData lab arity σ) (e : I
     rw [hcomm]
     rfl
   · intro a
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    refine EMTerm.ext_of_label_eq rfl fun k => ?_
     change incl (hL (W.ιT ((F.z a).pos k))) = ιT ((F.z a).pos k)
     rw [hT]
     rfl
   · intro a
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    refine EMTerm.ext_of_label_eq rfl fun k => ?_
     change incl (hL (W.ιT ((F.z' a).pos k))) = ιT ((F.z' a).pos k)
     rw [hT]
     rfl
 
 /-- **Uniform testing over a common order.** -/
 theorem exists_small_disagreement (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ)
-    (e : I ↪o L) (z z' : α → SupportTerm lab arity L)
+    (e : I ↪o L) (z z' : α → EMTerm lab arity L)
     (hbad : ¬ N.AgreeOn ({ J := L, f := e, z := z } : Placement lab arity I α)
       { J := L, f := e, z := z' } Set.univ) :
     ∃ X : Set I, #X ≤ N.frozenBoundAt σ ∧
       ¬ N.AgreeOn ({ J := L, f := e, z := z } : Placement lab arity I α)
         { J := L, f := e, z := z' } X := by
   obtain ⟨F, ιT, ε, hbase, hzF, hzF'⟩ := exists_frozenData hσinf hα e z z'
-  have hQbad : ¬ N.AgreeOn ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.z a) } :
+  have hQbad : ¬ N.AgreeOn ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.z a) } :
         Placement lab arity I ↥F.A)
-      { J := L, f := e, z := fun a => SupportTerm.along ιT (F.z' a) } Set.univ := by
+      { J := L, f := e, z := fun a => EMTerm.along ιT (F.z' a) } Set.univ := by
     intro hag
     have h := hag.reindex ε
-    have e1 : (fun a => SupportTerm.along ιT (F.z (ε a))) = z := funext hzF
-    have e2 : (fun a => SupportTerm.along ιT (F.z' (ε a))) = z' := funext hzF'
+    have e1 : (fun a => EMTerm.along ιT (F.z (ε a))) = z := funext hzF
+    have e2 : (fun a => EMTerm.along ιT (F.z' (ε a))) = z' := funext hzF'
     simp only [Placement.reindex, e1, e2] at h
     exact hbad h
   obtain ⟨X, hXcard, hXbad⟩ := exists_small_disagreement_of_frozen F e ιT hbase hQbad
   refine ⟨X, hXcard.trans (N.frozenBound_le_frozenBoundAt F), fun hag => hXbad ?_⟩
   have h := hag.reindex ε.symm
-  have e1 : (fun a => z (ε.symm a)) = fun a => SupportTerm.along ιT (F.z a) := by
+  have e1 : (fun a => z (ε.symm a)) = fun a => EMTerm.along ιT (F.z a) := by
     funext a
     rw [← hzF, Equiv.apply_symm_apply]
-  have e2 : (fun a => z' (ε.symm a)) = fun a => SupportTerm.along ιT (F.z' a) := by
+  have e2 : (fun a => z' (ε.symm a)) = fun a => EMTerm.along ιT (F.z' a) := by
     funext a
     rw [← hzF', Equiv.apply_symm_apply]
   simp only [Placement.reindex, e1, e2] at h
@@ -316,9 +316,9 @@ theorem exists_placedTester :
   intro I _ _ _ α σ hσinf hα P P' hsmall
   by_contra hbad
   obtain ⟨L, linL, F, H, hFH⟩ := exists_linearOrder_amalgam P.f P'.f
-  have hQbad : ¬ N.AgreeOn ({ J := L, f := P.f.trans F, z := fun a => SupportTerm.along F (P.z a) } :
+  have hQbad : ¬ N.AgreeOn ({ J := L, f := P.f.trans F, z := fun a => EMTerm.along F (P.z a) } :
         Placement lab arity I α)
-      { J := L, f := P.f.trans F, z := fun a => SupportTerm.along H (P'.z a) } Set.univ := by
+      { J := L, f := P.f.trans F, z := fun a => EMTerm.along H (P'.z a) } Set.univ := by
     intro hag
     refine hbad (AgreeOn.of_base_change (OrderIso.refl I).toOrderEmbedding F H
       (fun i => rfl) (fun i => (hFH i).symm) (fun a => rfl) (fun a => rfl)

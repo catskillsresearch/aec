@@ -63,7 +63,7 @@ replaces `e` by an isomorphism agreeing with it on `a` and on the lower preimage
 (`infra_9_5_base_iso`); pointed Lemma 8.2 extends it to an isomorphism of the marked pairs
 matching `(a, v)` with `(e(a), h(v))`; gluing its two layers gives a permitted arrow of `C_n`
 (`Increment.boundary_diagram_of_markedArrow`), which preserves the full diagram. -/
-theorem infra_9_5_joint_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] {m : ℕ}
+theorem infra_9_5_joint_succ (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] {m : ℕ}
     {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {C : CubeScheme K (m + 1)} {p : StationaryPrescription K _ C.W}
     {D : CubeScheme K (m + 1 + 1)} {q : StationaryPrescription K _ D.W}

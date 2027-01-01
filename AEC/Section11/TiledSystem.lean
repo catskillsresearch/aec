@@ -43,7 +43,7 @@ theorem Matroid.indep_union_of_contract_indep {α : Type*} {M : _root_.Matroid �
 
 namespace TiledSys
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} (T : PointedOrderTemplate D)
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} (T : PointedOrderTemplate D)
 
 /-- The copy of `M₀` in `E(I)` through an order embedding of the initial order. -/
 noncomputable def tcopy {I : Type u} [LinearOrder I] [Nonempty I] (j : T.J₀ ↪o I) :
@@ -74,7 +74,7 @@ theorem tcopy_trans {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] 
   ext a
   exact map_map T j g (T.copy a)
 
-variable [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+variable [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
 
 /-- The intrinsic point matroid of `E(I)` (Theorem 10.5), pointed through `j`. -/
 noncomputable def tmat {I : Type u} [LinearOrder I] [Nonempty I] (j : T.J₀ ↪o I) :
@@ -93,25 +93,25 @@ theorem tmat_comap {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [
 variable {T} {n : ℕ} {L : Set (Finset (Fin n))} {σ : ActiveLabel L ↪ ℕ}
   (d : TiledOrders T.J₀ σ)
 
-omit [CategoricalUnbounded K] in
+omit [CategoricalInUnboundedlyMany K] in
 theorem incl_self {s : Finset (Fin n)} (h : s ⊆ s) :
     d.incl h = (OrderIso.refl (d.Vertex s)).toOrderEmbedding := by
   ext p
   rfl
 
-omit [CategoricalUnbounded K] in
+omit [CategoricalInUnboundedlyMany K] in
 theorem map_incl_self {s : Finset (Fin n)} (h : s ⊆ s) (y : (T.E.obj (d.Vertex s)).carrier) :
     T.E.map (d.incl h) y = y := by
   rw [incl_self d h, T.E.map_id]
   rfl
 
-omit [CategoricalUnbounded K] in
+omit [CategoricalInUnboundedlyMany K] in
 theorem incl_trans {s t u : Finset (Fin n)} (hst : s ⊆ t) (htu : t ⊆ u) :
     (d.incl hst).trans (d.incl htu) = d.incl (hst.trans htu) := by
   ext p
   rfl
 
-omit [CategoricalUnbounded K] in
+omit [CategoricalInUnboundedlyMany K] in
 theorem initIncl_incl {s t : Finset (Fin n)} (h : s ⊆ t) :
     (d.initIncl s).trans (d.incl h) = d.initIncl t := by
   ext j
@@ -355,7 +355,7 @@ end TiledOrders
 
 namespace TiledSys
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {T : PointedOrderTemplate D}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {T : PointedOrderTemplate D}
   {n : ℕ} {L : Set (Finset (Fin n))} {σ : ActiveLabel L ↪ ℕ} (d : TiledOrders T.J₀ σ)
 
 /-- Elements of the vertices `X_r`, tagged by their vertex. -/
@@ -365,7 +365,7 @@ abbrev Elt : Type u := Σ r : Finset (Fin n), (T.E.obj (d.Vertex r)).carrier
 noncomputable def topE (e : Elt d) : (T.E.obj (d.Vertex Finset.univ)).carrier :=
   T.E.map (d.incl (Finset.subset_univ e.1)) e.2
 
-variable [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+variable [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
 
 /-- **Transfer** (aec.tex 4408 "a finite dependence ... remains a dependence after the finite
 move", 4418). A finite family of points of vertices moves into the vertex `s` along a finite
@@ -393,8 +393,8 @@ theorem transfer {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ) (s :
     exact ⟨q', hq'⟩
   obtain ⟨z, hz⟩ : ∃ z : ∀ k, (T.E.obj (dz.Vertex (x k).1)).carrier,
       ∀ k, T.E.map (eι.vertexMap (x k).1) (z k) = (x k).2 := by
-    refine ⟨fun k => T.E.realize (SupportTerm.liftTerm _ (τ k) (hmem k)), fun k => ?_⟩
-    rw [OrderPresentation.realize_mapTerm, SupportTerm.mapTerm_liftTerm, hτ]
+    refine ⟨fun k => T.E.realize (EMTerm.liftTerm _ (τ k) (hmem k)), fun k => ?_⟩
+    rw [EMBlueprint.realize_mapTerm, EMTerm.mapTerm_liftTerm, hτ]
   let ρs : dz.Vertex Finset.univ ↪o d.Vertex s :=
     TiledOrders.vRestrict ρ (fun p _ i hi => (htile p i hi).2)
   have hρs : (dz.initIncl Finset.univ).trans ρs = d.initIncl s := by
@@ -638,7 +638,7 @@ theorem span_eq (hL : Admissible n L) (t : Finset (Fin n)) :
 
 /-! ### The tiled system and its presentation -/
 
-omit [CategoricalUnbounded K] in
+omit [CategoricalInUnboundedlyMany K] in
 /-- Every vertex contains the buffers, so has size at least `μ` (aec.tex 4406). -/
 theorem vertex_card_ge (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ)
     (s : Finset (Fin n)) : μ ≤ #(d.Vertex s) := by
@@ -720,11 +720,11 @@ theorem tsys_isRelBasis (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt �
     exact Set.Subset.antisymm (E_subset_closure hD hls0 d s)
       ((vmat hD hls0 d s).closure_subset_ground _)
 
-omit [CategoricalUnbounded K] in
+omit [CategoricalInUnboundedlyMany K] in
 /-- The vertex models have size `μ` (aec.tex 4406 "All I_s have size µ, since they contain all
 buffers. The models have size µ"). -/
 theorem tobj_card_eq (hL : Admissible n L) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
-    (hJ : #T.J₀ ≤ μ) (hls : ls K ≤ μ) (s : Finset (Fin n)) :
+    (hJ : #T.J₀ ≤ μ) (hls : lsNumber K ≤ μ) (s : Finset (Fin n)) :
     Model.card (T.E.obj (d.Vertex s)) = μ := by
   refine le_antisymm ?_ ((vertex_card_ge d hL hd s).trans T.E.card_lower)
   calc Model.card (T.E.obj (d.Vertex s)) ≤ #(d.Vertex s) + T.E.ell := T.E.card_upper

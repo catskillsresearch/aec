@@ -198,7 +198,7 @@ def StageExtends {μ : Cardinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I]
 /-- Extend a matched list by a bounded list contained in one stage. The old
 images are kept, and the new joint type over the whole union base is the source
 type. With an empty old list this is `infra_85_stage_transfer`. -/
-theorem infra_85_stage_extend [CategoricalUnbounded K]
+theorem infra_85_stage_extend [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
@@ -414,7 +414,7 @@ small pairs run along that sequence. Each small top lies in one stage, so
 `infra_85_stage_extend` extends the map on its whole enumeration, and there are
 no proper limit stages. Both retraction families are scheduled for the final
 limit, where `infra_85_types_of_retractions` gives the type over the union base. -/
-theorem infra_85_countable_transfer [CategoricalUnbounded K]
+theorem infra_85_countable_transfer [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧

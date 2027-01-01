@@ -44,7 +44,7 @@ private theorem compareJoint (hP : P.Comparison)
 /-- Project a tied free lift. Move the query over both the full approximating list and
 the pulled-back projected list at once. Only the query and the second list need to be
 retained; no lifting or modification of an approximation sequence is required. -/
-theorem tiedFree_toProj [CategoricalUnbounded K] (hC : IsWorkingPackage C) (hP : P.Comparison)
+theorem tiedFree_toProj [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C) (hP : P.Comparison)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∀ μ, μ ∈ T → ∀ {ν} (hμ : μ ∈ C.eligible)
       (hν : ν ∈ C.eligible), μ ≤ ν → ∀ (X : C.Object μ hμ) (Y : C.Object ν hν)

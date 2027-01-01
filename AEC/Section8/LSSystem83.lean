@@ -117,47 +117,47 @@ theorem subInclFactor_comp (t s : {t : Finset α // t.Nonempty})
 
 /-- Finitely many smaller hulls, each of size at most `LS(K)`, still have size at most `LS(K)`. -/
 theorem subModel_card (s : {t : Finset α // t.Nonempty}) :
-    Model.card (subModel ch base s) ≤ ls K := by
+    Model.card (subModel ch base s) ≤ lsNumber K := by
   refine WellFounded.induction
-    (C := fun s => Model.card (subModel ch base s) ≤ ls K) cardRel_wf s ?_
+    (C := fun s => Model.card (subModel ch base s) ≤ lsNumber K) cardRel_wf s ?_
   intro s ih
-  have hall : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hle : Model.card (subModel ch base s) ≤ mk (subHull ch base s).1 + ls K :=
+  have hall : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have hle : Model.card (subModel ch base s) ≤ mk (subHull ch base s).1 + lsNumber K :=
     (subHull ch base s).2.card_le
-  have hA : mk (subHull ch base s).1 ≤ ls K := by
+  have hA : mk (subHull ch base s).1 ≤ lsNumber K := by
     rw [subHull_eq ch base s]
     have hset :
         (subHullStep ch base s (fun t _ => subHull ch base t)).1 =
           displayed base s ∪ lowerRanges s (fun t _ => subHull ch base t) := rfl
     rw [hset]
     refine (mk_union_le _ _).trans ?_
-    have himg : mk (displayed base s) ≤ ls K := by
+    have himg : mk (displayed base s) ≤ lsNumber K := by
       have hfin : (displayed base s).Finite := (s.1.finite_toSet).image base
       exact (mk_le_aleph0_iff.mpr hfin.countable).trans hall
     let recs : ∀ t : {t : Finset α // t.Nonempty}, t.1.card < s.1.card →
         Σ A : Set M.carrier, ChosenHull K M A := fun t _ => subHull ch base t
-    have hpieces : mk (lowerRanges s recs) ≤ ls K := by
+    have hpieces : mk (lowerRanges s recs) ≤ lsNumber K := by
       let pieceSet : ULift.{u} ↥(properSubs s.1) → Set M.carrier := fun t =>
         let ht := mem_properSubs.mp t.down.2
         Set.range (recs ⟨t.down.1, ht.2.1⟩ ht.2.2).2.incl
       have hunion : lowerRanges s recs = Set.iUnion pieceSet := rfl
       rw [hunion]
       refine (mk_iUnion_le pieceSet).trans ?_
-      have hone (t : ULift.{u} ↥(properSubs s.1)) : #(pieceSet t) ≤ ls K := by
+      have hone (t : ULift.{u} ↥(properSubs s.1)) : #(pieceSet t) ≤ lsNumber K := by
         unfold pieceSet
         let ht := mem_properSubs.mp t.down.2
         refine mk_range_le.trans ?_
         exact ih ⟨t.down.1, ht.2.1⟩ ht.2.2
-      have hsup : (⨆ t, #(pieceSet t)) ≤ ls K := ciSup_le' hone
+      have hsup : (⨆ t, #(pieceSet t)) ≤ lsNumber K := ciSup_le' hone
       refine (mul_le_mul' mk_le_aleph0 hsup).trans ?_
       rw [aleph0_mul_eq hall]
     exact (add_le_add himg hpieces).trans <| by
       rw [add_eq_max hall, max_self]
   calc Model.card (subModel ch base s)
-      ≤ mk (subHull ch base s).1 + ls K := hle
-    _ = ls K + mk (subHull ch base s).1 := add_comm _ _
-    _ = max (ls K) (mk (subHull ch base s).1) := add_eq_max hall
-    _ = ls K := max_eq_left hA
+      ≤ mk (subHull ch base s).1 + lsNumber K := hle
+    _ = lsNumber K + mk (subHull ch base s).1 := add_comm _ _
+    _ = max (lsNumber K) (mk (subHull ch base s).1) := add_eq_max hall
+    _ = lsNumber K := max_eq_left hA
 
 
 theorem mem_of_ch (ch : ∀ A : Set M.carrier, ChosenHull K M A) : K.Mem M :=

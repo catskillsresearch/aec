@@ -12,7 +12,7 @@ universe u
 open Cardinal
 
 /-- `K` has arbitrarily large models: above every cardinal there is a larger model. -/
-class ArbitrarilyLarge (K : AbstractElementaryClass.{u}) : Prop where
+class HasArbitrarilyLargeModels (K : AbstractElementaryClass.{u}) : Prop where
   large : ∀ κ : Cardinal.{u}, ∃ M : Model K.τ, K.Mem M ∧ κ ≤ Model.card M
 
 end

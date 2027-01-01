@@ -115,7 +115,7 @@ theorem WorkingScheme.hasTermPresentations_named (W : WorkingScheme K S)
     have hμ' := EligibleSubclass.mem_source hT hμ
     have hν' := EligibleSubclass.mem_source hT hν
     -- the chart preimages of the names are realized terms on `I0`
-    have hs : ∀ j, ∃ s : SupportTerm (Φ.Lab (c j).1) (Φ.arity (c j).1) I0,
+    have hs : ∀ j, ∃ s : EMTerm (Φ.Lab (c j).1) (Φ.arity (c j).1) I0,
         e hμ0 I0 hI0 (c j).1 (Φ.realize (c j).1 s) = x j := by
       intro j
       obtain ⟨y, hy⟩ := (e hμ0 I0 hI0 (c j).1).surjective (x j)
@@ -127,7 +127,7 @@ theorem WorkingScheme.hasTermPresentations_named (W : WorkingScheme K S)
     let f : I' ↪o I0 ⊕ₗ H' := sumLexEmbedRight (J := I0) ρ
     let vv : ι ⊕ α → S.Vertex := Sum.elim (fun j => (c j).1) v
     let qU : ∀ i, Fin (t i).label.arity' → ↥U := fun i a => ⟨(t i).pos a, hU i a⟩
-    let tt : ∀ k, SupportTerm (Φ.Lab (vv k)) (Φ.arity (vv k)) I' := fun k =>
+    let tt : ∀ k, EMTerm (Φ.Lab (vv k)) (Φ.arity (vv k)) I' := fun k =>
       match k with
       | Sum.inl j => ⟨(s j).label, fun a => toLex (Sum.inl ((s j).pos a)),
           fun _ _ h => Sum.Lex.inl_lt_inl_iff.mpr ((s j).increasing h)⟩
@@ -157,7 +157,7 @@ theorem WorkingScheme.hasTermPresentations_named (W : WorkingScheme K S)
         congr 2
         show Φ.realize _ _ = Φ.realize _ _
         congr 1
-        exact SupportTerm.ext_of_label_eq rfl
+        exact EMTerm.ext_of_label_eq rfl
           (fun a => congrFun (sumLexEmbedRight_splitPos _ (t i).label (qU i)) a)
     · funext k
       rcases k with j | i
@@ -169,7 +169,7 @@ theorem WorkingScheme.hasTermPresentations_named (W : WorkingScheme K S)
         congr 2
         show Φ.realize _ _ = Φ.realize _ _
         congr 1
-        exact SupportTerm.ext_of_label_eq rfl
+        exact EMTerm.ext_of_label_eq rfl
           (fun a => congrFun (sumLexEmbedRight_splitPos ρ (t i).label (qU i)) a)
 
 end

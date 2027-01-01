@@ -1,8 +1,8 @@
 module
 
 public import AEC.Section2.CategoricitySpectrum
-public import AEC.Section1.CategoricalTail
-public import AEC.Section1.UnboundedCategoricity
+public import AEC.Section1.EventuallyCategorical
+public import AEC.Section1.CategoricalInUnboundedlyMany
 public import AEC.Section1.LoewenheimSkolem
 
 @[expose] public section
@@ -19,27 +19,27 @@ infinite cardinal strictly above every categoricity cardinal. If the spectrum is
 unbounded, `b_c` is the least infinite cardinal from which the class is categorical. -/
 def spectrumBoundSet (K : AbstractElementaryClass.{u}) : Set Cardinal.{u} :=
   {κ | aleph0 ≤ κ ∧
-    ((SpectrumBounded K ∧ ∀ μ ∈ categoricitySpectrum K, μ < κ) ∨
-      (¬ SpectrumBounded K ∧ ∀ μ, κ ≤ μ → Categorical K μ))}
+    ((HasBoundedCategoricitySpectrum K ∧ ∀ μ ∈ categoricitySpectrum K, μ < κ) ∨
+      (¬ HasBoundedCategoricitySpectrum K ∧ ∀ μ, κ ≤ μ → Categorical K μ))}
 
 noncomputable def spectrumBound (K : AbstractElementaryClass.{u}) : Cardinal.{u} :=
   sInf (spectrumBoundSet K)
 
 theorem spectrumBoundSet_nonempty (K : AbstractElementaryClass.{u})
-    (hqual : CategoricalUnbounded K → CategoricalOnTail K) :
+    (hqual : CategoricalInUnboundedlyMany K → EventuallyCategorical K) :
     (spectrumBoundSet K).Nonempty := by
-  by_cases h : SpectrumBounded K
+  by_cases h : HasBoundedCategoricitySpectrum K
   · obtain ⟨κ₀, hκ₀⟩ := h.bound
     refine ⟨max aleph0 (Order.succ κ₀), le_max_left _ _, Or.inl ⟨h, ?_⟩⟩
     intro μ hμ
     have hle := hκ₀ μ hμ
     have hlt := Order.lt_succ_of_le hle
     exact hlt.trans_le (le_max_right _ _)
-  · have hunb : CategoricalUnbounded K := by
+  · have hunb : CategoricalInUnboundedlyMany K := by
       refine ⟨?_⟩
       intro κ
       by_contra! hle
-      have hbdd : SpectrumBounded K := ⟨κ, fun μ hμ => by
+      have hbdd : HasBoundedCategoricitySpectrum K := ⟨κ, fun μ hμ => by
         by_contra! hgt
         exact hle μ hgt.le hμ⟩
       exact h hbdd
@@ -49,13 +49,13 @@ theorem spectrumBoundSet_nonempty (K : AbstractElementaryClass.{u})
     exact hμ₀ μ ((le_max_right _ _).trans hμ)
 
 theorem spectrumBound_mem (K : AbstractElementaryClass.{u})
-    (hqual : CategoricalUnbounded K → CategoricalOnTail K) :
+    (hqual : CategoricalInUnboundedlyMany K → EventuallyCategorical K) :
     spectrumBound K ∈ spectrumBoundSet K :=
   csInf_mem (spectrumBoundSet_nonempty K hqual)
 
 
 theorem categorical_of_ge_spectrumBound (K : AbstractElementaryClass.{u})
-    (hqual : CategoricalUnbounded K → CategoricalOnTail K)
+    (hqual : CategoricalInUnboundedlyMany K → EventuallyCategorical K)
     {κ : Cardinal.{u}} (hκ : spectrumBound K ≤ κ) (hcat : Categorical K κ) :
     ∀ κ', spectrumBound K ≤ κ' → Categorical K κ' := by
   have hmem := spectrumBound_mem K hqual

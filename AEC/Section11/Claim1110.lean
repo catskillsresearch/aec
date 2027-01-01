@@ -84,8 +84,8 @@ theorem exists_treeScale_of_strongLimit {μ : Cardinal.{u}} (hμ : μ.IsStrongLi
   }, rfl, (le_max_left _ _).trans_lt hχbig⟩
 
 /-- Uniqueness of finite jointly fresh types over a pointed base, at one level. -/
-abbrev FreshUniqueness (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) {n : ℕ} {L : Set (Finset (Fin n))} (μ : Cardinal.{u}) : Prop :=
+abbrev FreshUniqueness (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) {n : ℕ} {L : Set (Finset (Fin n))} (μ : Cardinal.{u}) : Prop :=
   ∀ (X Y0 Y1 : GeometricSystem K n L) (PX : X.IsPointed D) (P0 : Y0.IsPointed D)
     (P1 : Y1.IsPointed D),
     X.UniformAt μ → Y0.UniformAt μ → Y1.UniformAt μ →

@@ -22,7 +22,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- A singleton is independent exactly when it is a point. -/
-theorem pointIndep_singleton_iff {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem pointIndep_singleton_iff {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (x : M.carrier) :
     pointIndep D M incl {x} ↔ InPointSet D M incl x := by
@@ -33,11 +33,11 @@ theorem pointIndep_singleton_iff {K : AbstractElementaryClass.{u}} (D : MinimalD
     exact ⟨[x], finiteIndependent_singleton D hD M incl hM hx, fun z => by simp⟩
 
 /-- Every finitely independent set of points extends to a basis of the point geometry. -/
-theorem exists_point_basis (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem exists_point_basis (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) (A : Set M.carrier)
+    (hls0 : lsNumber K ≤ D.lam0) (A : Set M.carrier)
     (hA : ∀ F : Set M.carrier, F.Finite → F ⊆ A → pointIndep D M incl F) :
     ∃ Q : Set M.carrier, A ⊆ Q ∧
       (∀ F : Set M.carrier, F.Finite → F ⊆ Q → pointIndep D M incl F) ∧

@@ -55,7 +55,7 @@ def DesignatedTestAt (W : WorkingScheme K S) (𝒱 : Set S.Vertex) {μ : Cardina
 /-- **Uniform testing over designated vertices holds at sufficiently closed levels**, with a
 testing bound `G` under which those levels are closed. -/
 theorem designated_testing (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (hE : EligibleSubclass W.eligible W.eligible) (𝒱 : Set S.Vertex) :
+    [CategoricalInUnboundedlyMany K] (hE : EligibleSubclass W.eligible W.eligible) (𝒱 : Set S.Vertex) :
     ∃ (G : Cardinal.{u} → Cardinal.{u}) (T : Set Cardinal.{u}),
       EligibleSubclass W.eligible T ∧ (∀ σ, σ ≤ G σ) ∧
       ∀ μ (hμ : μ ∈ W.eligible), μ ∈ T →
@@ -100,7 +100,7 @@ theorem designated_testing (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   have hψp := W.structural_iso _ _ ψ hψ
   have hψb := W.isStructIso_bijective _ _ ψ hψ
   have hterm : ∀ o : Occurrence K S (W.asSystem hμ A),
-      ∃ τ : SupportTerm (SigLab fs) (sigArity fs) I, ψ.mapOcc (N.occ hμ I hI τ) = o := by
+      ∃ τ : EMTerm (SigLab fs) (sigArity fs) I, ψ.mapOcc (N.occ hμ I hI τ) = o := by
     intro o
     obtain ⟨x, hx⟩ := (hψb o.1).2 o.2
     obtain ⟨τ, hτ⟩ := N.exists_termRep hμ I hI ⟨o.1, x⟩
@@ -108,7 +108,7 @@ theorem designated_testing (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     rw [hτ]
     exact Sigma.ext rfl (heq_of_eq hx)
   choose rep hrep using hterm
-  have hsmall' : ∀ {β : Type u} (t : β → SupportTerm (SigLab fs) (sigArity fs) I),
+  have hsmall' : ∀ {β : Type u} (t : β → EMTerm (SigLab fs) (sigArity fs) I),
       (∀ b, Designated (designatedParts fs 𝒱) κ (t b)) → #β ≤ G σ →
       W.DiagramEq (X := B₀) (Y := B₁)
         (Sum.elim (fun i => occMap (ψ.comp f₀) (N.occ hμ I hI (t i))) d₀)

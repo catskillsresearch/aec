@@ -27,7 +27,7 @@ variable {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The comparisons of two lists in two tops differ (aec.tex 4690, (13)): some admissible bound
 separates their bounded K-diagrams. -/
-def TopListsDiffer (SD : StableDiagram K) (Z0 Z1 : GeometricSystem K n L) {α : Type u}
+def TopListsDiffer (SD : StabilizedTypeDiagram K) (Z0 Z1 : GeometricSystem K n L) {α : Type u}
     (x0 : α → (Z0.vertex Finset.univ).carrier) (x1 : α → (Z1.vertex Finset.univ).carrier) :
     Prop :=
   ∃ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (_ : aleph0 ≤ σ)
@@ -47,7 +47,7 @@ def topTestList (Z : GeometricSystem K n L) {α β : Type u}
 upper test with one copy in each child, the given identification between their proper vertices
 (the identity on the current branch world, carrying one copy of the test to the other), and
 opposite comparisons to the copy of `f`. -/
-structure BranchChildren (D : MinimalData K) (SD : StableDiagram K) (Q : Set (Finset (Fin n)))
+structure BranchChildren (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K) (Q : Set (Finset (Fin n)))
     (μ : Cardinal.{u}) {α : Type u} (β : Type u) {C : GeometricSystem K n L}
     (PC : C.IsPointed D) (f : α → (C.vertex Finset.univ).carrier) where
   child : Bool → GeometricSystem K n L
@@ -69,9 +69,9 @@ structure BranchChildren (D : MinimalData K) (SD : StableDiagram K) (Q : Set (Fi
 
 /-- The splitting property of the tree (aec.tex 4710, 4720): at every splitting node the two
 children have opposite comparisons of their copies of `f` with the two copies of the test. -/
-def BranchTree.Splits {D : MinimalData K} {Q : Set (Finset (Fin n))} {μ : Cardinal.{u}}
+def BranchTree.Splits {D : MinimalTypeData K} {Q : Set (Finset (Fin n))} {μ : Cardinal.{u}}
     {ϵ : Ordinal.{u}} {α β : Type u} {X : GeometricSystem K n L}
-    {f : α → (X.vertex Finset.univ).carrier} (SD : StableDiagram K)
+    {f : α → (X.vertex Finset.univ).carrier} (SD : StabilizedTypeDiagram K)
     (Tr : BranchTree K D L Q μ ϵ β X f) : Prop :=
   ∀ (i : Ordinal.{u}) (hi : Order.succ i ≤ ϵ) (η : Set.Iio i → Bool),
     TopListsDiffer SD (Tr.C _ hi (branchSnoc η false)) (Tr.C _ hi (branchSnoc η true))
@@ -82,7 +82,7 @@ def BranchTree.Splits {D : MinimalData K} {Q : Set (Finset (Fin n))} {μ : Cardi
 
 /-- A leaf isomorphism `j_η : C_η ≃ R_ϵ` (aec.tex 4718): pointed, strong, extending the boundary
 map `b_η`, and commuting with the inclusions. -/
-def BranchTree.LeafIsoAt {D : MinimalData K} {Q : Set (Finset (Fin n))} {μ : Cardinal.{u}}
+def BranchTree.LeafIsoAt {D : MinimalTypeData K} {Q : Set (Finset (Fin n))} {μ : Cardinal.{u}}
     {ϵ : Ordinal.{u}} {α β : Type u} {X : GeometricSystem K n L}
     {f : α → (X.vertex Finset.univ).carrier} (Tr : BranchTree K D L Q μ ϵ β X f)
     (η : Set.Iio ϵ → Bool) : Prop :=
@@ -97,7 +97,7 @@ def BranchTree.LeafIsoAt {D : MinimalData K} {Q : Set (Finset (Fin n))} {μ : Ca
 /-- The return isomorphism and transport (aec.tex 4710): over every pointed uniform `C` receiving
 a pointed arrow `g` from `X`, the children `ch0` of `X` transport to children of `C` for the copy
 `g(f)` of `f`. -/
-def ReturnTransport (D : MinimalData K) (SD : StableDiagram K) (Q : Set (Finset (Fin n)))
+def ReturnTransport (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K) (Q : Set (Finset (Fin n)))
     (μ : Cardinal.{u}) {α β : Type u} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f) : Prop :=
   ∀ (C : GeometricSystem K n L) (PC : C.IsPointed D), C.UniformAt μ →
@@ -107,7 +107,7 @@ def ReturnTransport (D : MinimalData K) (SD : StableDiagram K) (Q : Set (Finset 
 /-- The plus-child boundary extension (aec.tex 4714): for a reference step `r : R → R'` of shape
 `Q` and a boundary map `b : ∂C ≃ ∂R`, both children receive boundary maps onto `∂R'` extending
 `b`, under which the two copies of the test have the same image. -/
-def PlusBoundaryExt {D : MinimalData K} {SD : StableDiagram K} {Q : Set (Finset (Fin n))}
+def PlusBoundaryExt {D : MinimalTypeData K} {SD : StabilizedTypeDiagram K} {Q : Set (Finset (Fin n))}
     {μ : Cardinal.{u}} {α β : Type u} {C : GeometricSystem K n L} {PC : C.IsPointed D}
     {f : α → (C.vertex Finset.univ).carrier} (ch : BranchChildren D SD Q μ β PC f) : Prop :=
   ∀ (R R' : GeometricSystem K n L) (PR : R.IsPointed D) (PR' : R'.IsPointed D),
@@ -125,7 +125,7 @@ def PlusBoundaryExt {D : MinimalData K} {SD : StableDiagram K} {Q : Set (Finset 
 reference chain. The lower-dimensional working scheme has the chain and common-upper-bound
 properties, and these unions have size µ"): a coherent well-ordered chain of fewer than `μ`
 pointed uniform systems has a pointed uniform union. -/
-def ChainUnionAt (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
+def ChainUnionAt (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
     Prop :=
   ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I], #I < μ →
     ∀ (Z : I → GeometricSystem K n L) (PZ : ∀ i, (Z i).IsPointed D),

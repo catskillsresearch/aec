@@ -39,7 +39,7 @@ theorem tiedFree_incl_congr {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     {i1 i2 : SystemArrow K S (W.asSystem hν A) (W.asSystem hρ H)}
     (h1 : W.permitted (X := A) (Y := H) i1) (h2 : W.permitted (X := A) (Y := H) i2)
-    {idx : Type u} (val : idx → Occurrence K S (W.asSystem hρ H)) (r : TupleOver K S W hμ B)
+    {idx : Type u} (val : idx → Occurrence K S (W.asSystem hρ H)) (r : GaloisTypeRep K S W hμ B)
     (e : idx ≃ r.idx) (hi : i1 = i2)
     (h : General.IsTiedFreeMixed f ⟨ρ, hρ, H, i1, h1, idx, val⟩ r e) :
     General.IsTiedFreeMixed f ⟨ρ, hρ, H, i2, h2, idx, val⟩ r e := by
@@ -87,7 +87,7 @@ theorem type_mark (hap : General.AmalgamationAt C hμ) (i : I) (hTi : (T i).ν �
     (⟨μ, hμ, (c P hC hμl x0 hx0 hS j).1, SystemArrow.comp (lmap (s0_le P hC hμl hI x0 hx0 hS i))
       (lmap (c_le P hC hμl hI x0 hx0 hS i j hcov.le)), C.comp _ _ (lmap_arrow (s0_le P hC hμl hI x0 hx0 hS i))
       (lmap_arrow (c_le P hC hμl hI x0 hx0 hS i j hcov.le)), α,
-      P.full (mark P hC hμl hI x0 hx0 hS i j hcov.lt)⟩ : TupleOver K S C hμ X)
+      P.full (mark P hC hμl hI x0 hx0 hS i j hcov.lt)⟩ : GaloisTypeRep K S C hμ X)
     ⟨μ, hμ, (c P hC hμl x0 hx0 hS ⊤).1, g, hg, α,
         P.full (mark P hC hμl hI x0 hx0 hS i ⊤ (WithTop.coe_lt_top i))⟩
     (lmap (c_le P hC hμl hI x0 hx0 hS j ⊤ hjt)) (lmap_arrow _)
@@ -112,7 +112,7 @@ theorem free_mark (hap : General.AmalgamationAt C hμ) (i : I) (hTi : (T i).ν �
   have hS1 := sameGalois_of_arrow
     (⟨μ, hμ, (c P hC hμl x0 hx0 hS j).1, lmap (c_le P hC hμl hI x0 hx0 hS i j hcov.le),
       lmap_arrow _, α, P.full (mark P hC hμl hI x0 hx0 hS i j hcov.lt)⟩ :
-        TupleOver K S C hμ (c P hC hμl x0 hx0 hS i).1)
+        GaloisTypeRep K S C hμ (c P hC hμl x0 hx0 hS i).1)
     (markOver P hC hμl hI x0 hx0 hS i).toFull
     (lmap (c_le P hC hμl hI x0 hx0 hS j ⊤ hjt)) (lmap_arrow _)
     (fun v => congrArg (fun F => SystemArrow.onVertex F v) harr) (Equiv.refl α) (fun k => by

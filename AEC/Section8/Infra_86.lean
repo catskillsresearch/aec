@@ -787,7 +787,7 @@ theorem Infra86Ready.canonicalArrow_refl
 
 /-- Select all 8.6 prerequisites on one eligible subclass, without changing the
 8.3 template from which finite support and the marked-pair presentations come. -/
-theorem infra_86_ready {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem infra_86_ready {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
@@ -1624,7 +1624,7 @@ open FirstOrder Cardinal
 positions. Replacing it by some other base isomorphism could lose the bounded lower
 tuple matched in the diagram-reflection step of Theorem 9.3. -/
 theorem infra_82_positional_iso_extension
-    {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {DD : DistinguishedData W} {T : Set Cardinal.{u}}
     (hready : EligibleSubclass W.eligible T) (hW : IsWorkingPackage W)
@@ -1681,7 +1681,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
   {W : WorkingScheme K S} {P : StationaryPrescription K S W}
   {DD : DistinguishedData W} {source : Infra84TailData W P DD}
   {R T : Set Cardinal.{u}} (ready : Infra86Ready W P source R T)
@@ -1823,7 +1823,7 @@ theorem Infra86Ready.presentation_natural
     (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ) (hJ : #J = ν)
     {α : Type u} (hαμ : #α < μ) (hαν : #α < ν) (v : α → S.doubled.Vertex)
-    (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
+    (t : ∀ i, EMTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
     (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J) :
     ready.diagramEq hR hW harr hiso hμ hν
       (fun i => ⟨v i, ready.presentationEquiv hR hμ I hI (v i) (fs.realize (v i) (t i))⟩)
@@ -1872,7 +1872,7 @@ theorem Infra86Ready.presentation_natural
           fun _ _ h => ρ.strictMono ((t i).increasing h)⟩))⟩
     rw [haI, haJ, fs.realize_map, fs.realize_map]
     congr 3
-    refine SupportTerm.ext_of_label_eq rfl (fun a => ?_)
+    refine EMTerm.ext_of_label_eq rfl (fun a => ?_)
     exact congrArg incl (hFH ⟨(t i).pos a, hU i a⟩)
   exact ready.diagramEq_trans hR hW harr hiso hμ hκ hν xs
     (fun i => aI.asDoubled.mapOcc (xs i)) ys dI
@@ -1954,7 +1954,7 @@ private theorem infra86_carried_positional_type
 The refinement simultaneously supports the positional type theorem and the pointed
 isomorphism test; no equality of arbitrary mark maps is assumed. -/
 theorem Infra86Ready.canonicalCoordinates_diagramEq
-    [CategoricalUnbounded K]
+    [CategoricalInUnboundedlyMany K]
     (hcompIso : ComponentwiseIso W)
     (hElig : EligibleSubclass W.eligible W.eligible)
     (hTA : P.TiedAlongGeneral) :
@@ -2221,7 +2221,7 @@ private theorem infra86_coordinate_tail_subclass
 
 /-- Pack the ordered coordinate diagram into Section 5's name-preserving working scheme. -/
 noncomputable def Infra86Ready.namedCoordinateScheme
-   [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+   [CategoricalInUnboundedlyMany K] {Tcoord : Set Cardinal.{u}}
    (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
    (hμ0 : μ0 ∈ Tcoord) (hcoordSub : Tcoord ⊆ T) :
    WorkingScheme K S.doubled :=
@@ -2238,7 +2238,7 @@ noncomputable def Infra86Ready.namedCoordinateScheme
 
 /-- Every level above the root in the coordinate tail has its canonical named realization. -/
 noncomputable def Infra86Ready.namedCanonicalObject
-   [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+   [CategoricalInUnboundedlyMany K] {Tcoord : Set Cardinal.{u}}
    (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
    (hμ0 : μ0 ∈ Tcoord) (hcoordSub : Tcoord ⊆ T)
    (hcoords :
@@ -2260,7 +2260,7 @@ noncomputable def Infra86Ready.namedCanonicalObject
 /-- The positional scheme itself is a working package with the Section 5 fixed-prefix
 template. Changing the template does not change its named objects, arrows or diagrams. -/
 theorem Infra86Ready.namedCoordinate_package
-    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    [CategoricalInUnboundedlyMany K] {Tcoord : Set Cardinal.{u}}
     (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
     (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T) :
     let V := ready.namedCoordinateScheme hR hW harr hiso hcoord hμ0 hsub
@@ -2288,7 +2288,7 @@ theorem Infra86Ready.namedCoordinate_package
 with the prescribed position map. Even with repeated values we can *choose* this map; it
 need not be the map of every raw arrow inducing the same doubled system arrow. -/
 theorem Infra86Ready.namedCanonical_permitted_iff
-    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    [CategoricalInUnboundedlyMany K] {Tcoord : Set Cardinal.{u}}
     (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
     (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T)
     (hcoords : ∀ {μ ν} (hμ : μ ∈ Tcoord) (hν : ν ∈ Tcoord),
@@ -2330,7 +2330,7 @@ theorem Infra86Ready.namedCanonical_permitted_iff
 even mixed permitted arrows are precisely the positional marked arrows. The charts are
 chosen before the arrow, so the same chart works for every arrow incident to an object. -/
 theorem Infra86Ready.namedCoordinate_charts
-    [CategoricalUnbounded K] {Tcoord : Set Cardinal.{u}}
+    [CategoricalInUnboundedlyMany K] {Tcoord : Set Cardinal.{u}}
     (hcoord : EligibleSubclass W.eligible Tcoord) {μ0 : Cardinal.{u}}
     (hμ0 : μ0 ∈ Tcoord) (hsub : Tcoord ⊆ T)
     (hcoords : ∀ {μ ν} (hμ : μ ∈ Tcoord) (hν : ν ∈ Tcoord),

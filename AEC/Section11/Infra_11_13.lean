@@ -72,7 +72,7 @@ open FirstOrder Cardinal
 lets `t0` inherit every Galois-type identification of `t1`. -/
 theorem infra_11_13_sgt_host_pre {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ}
-    {t0 t1 t2 : TupleOver K S W hμ X} {idx : Type u} {e0 : t0.idx ≃ idx} {e1 : t1.idx ≃ idx}
+    {t0 t1 t2 : GaloisTypeRep K S W hμ X} {idx : Type u} {e0 : t0.idx ≃ idx} {e1 : t1.idx ≃ idx}
     {e2 : t2.idx ≃ idx}
     (h : SystemArrow K S (W.asSystem t0.hν t0.host) (W.asSystem t1.hν t1.host))
     (hh : W.permitted (X := t0.host) (Y := t1.host) h)
@@ -232,16 +232,16 @@ open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_11_13_assemble`. -/
 theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT := by
   have infra_11_13_dom_onto (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-      (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
-      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-      (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+      (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+      (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
       ∃ θ : Cardinal.{u}, ∀ μ (hμ : μ ∈ W.eligible), θ ≤ μ →
         ∀ (X U Z : W.Object μ hμ)
           (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ U))
@@ -460,8 +460,8 @@ theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
           Occurrence K S (W.asSystem hμ Z)) = d j
         rw [infra_79s_invArrow_left]
   have infra_11_13_dom_hull_embed (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
       (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
       (hhull : BoundedFreshHull K S W Gd T hT) :
       ∃ T', EligibleSubclass T T' ∧
@@ -492,8 +492,8 @@ theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
       hAll (SameGaloisType.refl _) μ _ U sf hsf _ le_rfl hgal.symm
     exact ⟨Z, incl, hincl, c, emb, hAll, hemb, hcomp, hmap⟩
   have infra_11_13_embed (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
       (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
       (hhull : BoundedFreshHull K S W Gd T hT) (hdom : ComplementsAllDominated K S W Gd T hT) :
       ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
@@ -511,9 +511,9 @@ theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
       (SameGaloisType.refl _) μ _ Y sg hsg _ le_rfl hgal
     exact ⟨sh, hsh, hcomp, hmap⟩
   have infra_11_13_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-      (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+      (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
       (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
       (hhull : BoundedFreshHull K S W Gd T hT) :
       ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',

@@ -13,7 +13,7 @@ open FirstOrder Cardinal
 
 /-- **Definition 10.3**, the containment test. `F` forces `x` when every strong image of a
 size-`λ₀` section that contains `F` also contains `x`. -/
-def Forces {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
+def Forces {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (F : Set M.carrier) (x : M.carrier) : Prop :=
   ∀ (N : Model K.τ) (g : Language.Embedding K.τ N.carrier M.carrier)

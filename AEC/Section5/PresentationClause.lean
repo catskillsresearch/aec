@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section5.WorkingScheme
-public import AEC.Section2.SupportTerm
+public import AEC.Section2.EMTerm
 
 @[expose] public section
 
@@ -38,18 +38,18 @@ structure TermTemplate.FiniteSupport {K : AbstractElementaryClass.{u}} {S : Syst
   Lab : S.Vertex → Type u
   arity : ∀ v, Lab v → ℕ
   realize : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (v : S.Vertex),
-    SupportTerm (Lab v) (arity v) I → ((F.present I).obj v).carrier
+    EMTerm (Lab v) (arity v) I → ((F.present I).obj v).carrier
   realize_surjective : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (v : S.Vertex),
     Function.Surjective (realize (I := I) v)
   /-- Substitution of positions along an order embedding is `F(f)`. -/
   realize_map : ∀ {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
-    (f : I ↪o J) (v : S.Vertex) (t : SupportTerm (Lab v) (arity v) I),
+    (f : I ↪o J) (v : S.Vertex) (t : EMTerm (Lab v) (arity v) I),
     (F.onOrder f).onVertex v (realize v t) =
       realize v ⟨t.label, f ∘ t.pos, f.strictMono.comp t.increasing⟩
   /-- Equality and the symbols of the vertex structures are evaluated from the labels and the
   order and equality pattern. -/
   pattern_vertex : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (v : S.Vertex) {n : ℕ}
-    (t s : Fin n → SupportTerm (Lab v) (arity v) I)
+    (t s : Fin n → EMTerm (Lab v) (arity v) I)
     (hlabel : ∀ i, (t i).label = (s i).label),
     (∀ i j (a : Fin (arity v (t i).label)) (b : Fin (arity v (t j).label)),
       (t i).pos a = (t j).pos b ↔
@@ -125,7 +125,7 @@ class HasTermPresentations {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
           [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ) (hJ : #J = ν)
           {α : Type u} (_hαμ : #α < μ) (_hαν : #α < ν) (v : α → S.Vertex)
-          (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
+          (t : ∀ i, EMTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
           (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J),
           W.DiagramEq (X := pres hμ I hI) (Y := pres hν J hJ)
             (fun i => ⟨v i, e hμ I hI (v i) (fs.realize (v i) (t i))⟩)
@@ -163,7 +163,7 @@ structure TermPresentationData {K : AbstractElementaryClass.{u}} {S : SystemShap
     (I J : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ) (hJ : #J = ν)
     {α : Type u} (_hαμ : #α < μ) (_hαν : #α < ν) (v : α → S.Vertex)
-    (t : ∀ i, SupportTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
+    (t : ∀ i, EMTerm (fs.Lab (v i)) (fs.arity (v i)) I) (U : Set I)
     (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J),
     W.DiagramEq (X := pres hμ I hI) (Y := pres hν J hJ)
       (fun i => ⟨v i, e hμ I hI (v i) (fs.realize (v i) (t i))⟩)

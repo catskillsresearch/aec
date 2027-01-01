@@ -20,7 +20,7 @@ invariant (5) at limits for marks shorter than the cofinality, in particular fin
 (`infra_78_tied_continuity`, English Prop 6.13). For bounded marks at small cofinality the paper
 assumes Def 7.7 as a hypothesis on the mark; that case is tracked separately on the board.
 `infra_78_matrix_limit_step` (cycle 47) assembles these: the stages below `δ` form a
-`SameLevelChain` over `X_δ` (`infra_78_partialChain`), invariant (5) moves between the hosts
+`LevelKChain` over `X_δ` (`infra_78_partialChain`), invariant (5) moves between the hosts
 `Y_j` and `Y_δ` by the host-relation lemmas, and tied continuity gives (5) at `δ`.
 -/
 
@@ -223,10 +223,10 @@ variable {P : SingleModelData K} {ρ κ : Cardinal.{u}} {hκ : κ ∈ P.eligible
 def infra_78_markTuple {X Y : P.scheme.Object κ hκ}
     (pr : SystemArrow K oneVertexShape (P.scheme.asSystem hκ X) (P.scheme.asSystem hκ Y))
     {uIdx : Type u} (b : uIdx → Occurrence K oneVertexShape (P.scheme.asSystem hκ Y)) :
-    TupleOver K oneVertexShape P.scheme hκ X :=
+    GaloisTypeRep K oneVertexShape P.scheme hκ X :=
   ⟨κ, hκ, Y, pr, trivial, uIdx, b⟩
 
-/-- The stages below a limit `δ` of a partial matrix, as a `SameLevelChain` over a given union
+/-- The stages below a limit `δ` of a partial matrix, as a `LevelKChain` over a given union
 with covering legs. -/
 noncomputable def infra_78_partialChain {δ : (Order.succ ρ).ord.ToType}
     (hδ : Order.IsSuccLimit δ) (X : Set.Iio δ → P.scheme.Object κ hκ)
@@ -238,7 +238,7 @@ noncomputable def infra_78_partialChain {δ : (Order.succ ρ).ord.ToType}
     (l : ∀ j, SystemArrow K oneVertexShape (P.scheme.asSystem hκ (X j)) (P.scheme.asSystem hκ U))
     (hl : ∀ {a b : Set.Iio δ} (h : a ≤ b), SystemArrow.comp (sX h) (l b) = l a)
     (hcov : ∀ x : U.model.carrier, ∃ j y, (l j).onVertex PUnit.unit y = x) :
-    SameLevelChain P.scheme hκ where
+    LevelKChain P.scheme hκ where
   δ := (Ordinal.ToType.toOrd δ).1
   hlim := infra_78_stg_ord_limit δ hδ
   obj α hα := X ⟨infra_78_stg δ α hα, infra_78_stg_lt δ α hα⟩

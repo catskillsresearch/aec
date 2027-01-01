@@ -43,7 +43,7 @@ theorem infra_711_tiedFree_of_bijective {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hbij : ∀ v, Function.Bijective (f.onVertex v))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B) :
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B) :
     IsTiedFree f (q.restrict f hf) q (Equiv.refl _) := by
   intro seq ι Z Z0 hκI hι hιμ hmove
   let Z' : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
@@ -115,7 +115,7 @@ theorem infra_711_tiedFree_of_bijective {A B : P.scheme.Object μ hμ}
 /-- Transport of tied freeness along equal tuples and equal arrows. -/
 theorem infra_711_tiedFree_transport {X Y : P.scheme.Object μ hμ}
     {f f' : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y)}
-    {q q' : TupleOver K oneVertexShape P.scheme hμ Y} (hq : q = q') (hff : f = f')
+    {q q' : GaloisTypeRep K oneVertexShape P.scheme hμ Y} (hq : q = q') (hff : f = f')
     (hf : P.scheme.permitted (X := X) (Y := Y) f)
     (hf' : P.scheme.permitted (X := X) (Y := Y) f') :
     IsTiedFree f (q.restrict f hf) q (Equiv.refl _) →
@@ -124,7 +124,7 @@ theorem infra_711_tiedFree_transport {X Y : P.scheme.Object μ hμ}
 
 /-- Restricting twice is restricting along the composite. -/
 theorem infra_711_restrict_restrict {X Y Z : P.scheme.Object μ hμ}
-    (q : TupleOver K oneVertexShape P.scheme hμ Z)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ Z)
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ Y) (P.scheme.asSystem hμ Z))
     (hf : P.scheme.permitted (X := Y) (Y := Z) f)
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
@@ -143,7 +143,7 @@ variable {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
 
 /-- `x` has the tied product with every finite injective selection of marks below stage `k`. -/
 def prodBelow (C : TiedListWitnessingChain L)
-    (x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤)) (k : WithTop L.δ) : Prop :=
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤)) (k : WithTop L.δ) : Prop :=
   ∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
     (∀ s, ((ix s : L.δ) : WithTop L.δ) < k) →
     IsProductTied (x.restrict (C.into ⊤) (C.into_arrow ⊤)) (C.selectionOver x n ix)
@@ -151,18 +151,18 @@ def prodBelow (C : TiedListWitnessingChain L)
 
 /-- `tp(x/M_k)` is free from `A` (tied). -/
 def freeAt (C : TiedListWitnessingChain L)
-    (x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤)) (k : WithTop L.δ) : Prop :=
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤)) (k : WithTop L.δ) : Prop :=
   IsTiedFree (C.into k)
     ((x.restrict (C.step (le_top : k ≤ ⊤)) (C.step_arrow _)).restrict (C.into k) (C.into_arrow k))
     (x.restrict (C.step (le_top : k ≤ ⊤)) (C.step_arrow _)) (Equiv.refl _)
 
 /-- The induction claim of Lemma 7.11 at stage `k`. -/
 def Claim (C : TiedListWitnessingChain L) (k : WithTop L.δ) : Prop :=
-  ∀ x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤),
+  ∀ x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤),
     Finite x.idx → x.ν = μ → C.prodBelow x k → C.freeAt x k
 
 theorem prodBelow_mono (C : TiedListWitnessingChain L)
-    {x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤)} {i j : WithTop L.δ} (hij : i ≤ j)
+    {x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤)} {i j : WithTop L.δ} (hij : i ≤ j)
     (h : C.prodBelow x j) : C.prodBelow x i :=
   fun n ix hinj hlt => h n ix hinj (fun s => (hlt s).trans_le hij)
 
@@ -234,7 +234,7 @@ theorem infra_711_at_level (P : SingleModelData K) (hsucc : infra_711_successor_
     (hw2 : Order.succ (infra_75_wide P ℵ₀) ≤ μ) (A : P.scheme.Object μ hμ)
     (L : TupleList P.scheme hμ A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ]
     (C : TiedListWitnessingChain L) (hinc : C.AllDominatedIncrement)
-    (x : TupleOver K oneVertexShape P.scheme hμ (C.stage ⊤)) (hfin : Finite x.idx) (hxν : x.ν = μ)
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage ⊤)) (hfin : Finite x.idx) (hxν : x.ν = μ)
     (hprod : ∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
       IsProductTied (x.restrict (C.into ⊤) (C.into_arrow ⊤)) (C.selectionOver x n ix)
         (C.jointWith x n ix) (Equiv.refl _)) :
@@ -255,7 +255,7 @@ theorem infra_711_at_level (P : SingleModelData K) (hsucc : infra_711_successor_
         apply SystemArrow.ext; intro v
         ext y
         exact congrArg (fun z => incl.onVertex v z) (hid v y)
-      simp only [TupleOver.restrict, this]
+      simp only [GaloisTypeRep.restrict, this]
   exact infra_711_tiedFree_transport hx rfl _ _ hfree
 
 /-- **Lemma 7.11 from its successor step** (`infra_711_induction`). The conclusion is
@@ -266,7 +266,7 @@ theorem infra_711_induction (P : SingleModelData K) (hsucc : infra_711_successor
         (L : TupleList P.scheme (Tail.mem hT hμ) A) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ]
         (C : TiedListWitnessingChain L),
         C.AllDominatedIncrement →
-        ∀ (x : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) (C.stage ⊤)),
+        ∀ (x : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) (C.stage ⊤)),
           Finite x.idx → x.ν = μ →
           (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
             IsProductTied (x.restrict (C.into ⊤) (C.into_arrow ⊤)) (C.selectionOver x n ix)

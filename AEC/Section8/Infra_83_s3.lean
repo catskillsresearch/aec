@@ -97,7 +97,7 @@ open FirstOrder Cardinal
 /-- A template element whose positions lie in a nonempty finite set `Q` is supported in `Q`. -/
 theorem insupp_of_pos {K : AbstractElementaryClass.{u}} {T : SystemShape.{u}} {F : TermTemplate K T}
     (fs : F.FiniteSupport) {I : Type u} [LinearOrder I] [Nonempty I] (v : T.Vertex) (Q : Finset I)
-    (hne : Q.Nonempty) (t : SupportTerm (fs.Lab v) (fs.arity v) I) (hQ : ∀ a, t.pos a ∈ Q) :
+    (hne : Q.Nonempty) (t : EMTerm (fs.Lab v) (fs.arity v) I) (hQ : ∀ a, t.pos a ∈ Q) :
     InSupp83 F I Q v (fs.realize v t) :=
   have : Nonempty {a // a ∈ Q} := hne.to_subtype
   ⟨this, fs.realize v ⟨t.label, fun a => ⟨t.pos a, hQ a⟩, fun _ _ h => t.increasing h⟩,
@@ -282,7 +282,7 @@ theorem infra_83_eval_rep_general {K : AbstractElementaryClass.{u}} {S : SystemS
         @Language.Structure.RelMap SL.L _ (A.lstr I hI) 1 (SL.vtx v)
           ![occo Hc A SL.pres I hI ⟨v, y⟩]) ∧
       (∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I ∈ A.T) v y,
-        ∃ t : SupportTerm (SL.fs.Lab v) (SL.fs.arity v) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I),
+        ∃ t : EMTerm (SL.fs.Lab v) (SL.fs.arity v) (Ch Hc 0 I ⊕ₗ Ch Hc 2 I),
           @Language.Structure.RelMap SL.L _ (A.lstr I hI) 1 (SL.repTag 2 v t.label)
             ![occo Hc A SL.pres I hI ⟨v, y⟩] ∧
           (∀ k : Fin (SL.fs.arity v t.label),
@@ -442,7 +442,7 @@ leaves `infra_83_chart_order_general`, `infra_83_colMap_functor`, `infra_83_char
 chartlink}_general`; the field group `occTerm`/`vtxH`/`repLH` from `infra_83_eval_rep_general`
 (REPAIR OF STUB DECOMPOSITION, Dec 9). -/
 theorem infra_83_eval_template_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -579,7 +579,7 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): proved from two pieces, 
 evaluated on `H` (`infra_83_eval_colours_general`) and the template read off that evaluation
 (`infra_83_eval_template_general`). -/
 theorem infra_83_evaluate_on_H_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -635,7 +635,7 @@ conclusion is `Lemma83Values`: the values are marked pairs presented by `F^b`, w
 carrying the mark. The class lies inside a given eligible subclass `R` ("on a further class of
 sufficiently closed eligible levels"), so that `infra_83_from_values` can intersect with Lemma 8.2's
 class. Lemma 8.2 is used through the proof ("Proposition 6.15 ... puts Y over X into", 3351ff), so
-`[CategoricalUnbounded K]`, `hTA` (Definition 8.1, 3303) and `hcompIso`, `hElig` (aec.tex 3301
+`[CategoricalInUnboundedlyMany K]`, `hTA` (Definition 8.1, 3303) and `hcompIso`, `hElig` (aec.tex 3301
 "Throughout this Section, C is a working scheme whose arrows are precisely the componentwise strong
 embeddings preserving its specified maps and distinguished data"; "An unbounded output class is
 asserted under the eligible-subclass hypothesis of Convention 5.3") are taken, as in `lemma_8_2`.
@@ -643,7 +643,7 @@ Port plan: the single-model proof `infra_83_lemma_8_3_full_single_closed` (`Lemm
 `infra_83_pair_template_clauses_small`, `infra_83_bounded_list_match`; Stage 1-3 data in
 `Lemma83Stages12`, `Lemma83Stage3F/L/X`; isolation in `Lemma83Isolation`). -/
 theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso)
@@ -692,7 +692,7 @@ theorem infra_83_construction_general {K : AbstractElementaryClass.{u}}
 Use `infra_83_construction_general` when a later argument needs the chart orders or the original
 natural presentation. -/
 theorem infra_83_values_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso)

@@ -61,7 +61,7 @@ noncomputable def normTuple {α ι : Type u} {θ : Cardinal.{u}} (hι : #ι ≤ 
 /-- Reindexing both tuples along one bijection does not change orbit equality. -/
 theorem sameAutOrbit_reindex (K : AbstractElementaryClass.{u}) {M : Model K.τ}
     {ι ι' : Type u} (e : ι' ≃ ι) (xs ys : ι → M.carrier) :
-    SameAutOrbit K M (fun j => xs (e j)) (fun j => ys (e j)) ↔ SameAutOrbit K M xs ys := by
+    SameAutomorphismOrbit K M (fun j => xs (e j)) (fun j => ys (e j)) ↔ SameAutomorphismOrbit K M xs ys := by
   constructor
   · rintro ⟨g, hg, h⟩
     refine ⟨g, hg, fun i => ?_⟩
@@ -96,7 +96,7 @@ theorem OrbitNaming.name_congr_set {K : AbstractElementaryClass.{u}} {θ : Cardi
 /-! ### The record-to-name function of a presentation -/
 
 /-- An order isomorphism of index orders carries realizations to realizations. -/
-theorem realizes_orderIso {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem realizes_orderIso {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J] (ψ : I ≃o J)
     (rec : OrbitRecord E.lab E.arity) (place : rec.slot → I)
     (zs : rec.index → (E.obj I).carrier)
@@ -118,7 +118,7 @@ theorem realizes_orderIso {K : AbstractElementaryClass.{u}} (E : OrderPresentati
 /-- The partial function `F` of Section 3.3 for the presentation `E(I)`: a canonical record
 realized in `E(I)` is sent to the `N₀`-name of a realizing tuple, indexed by the record's own
 index set. -/
-noncomputable def recordAssign {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def recordAssign {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {θ : Cardinal.{u}} (N₀ : OrbitNaming K θ) (I : Type u) [LinearOrder I] [Nonempty I]
     (r : CanonicalRecord E.lab E.arity θ) : Option (OrbitName K θ) := by
   classical
@@ -139,20 +139,20 @@ theorem mk_of_horderIso {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ)
   rw [mk_uLift, ← HOrder.card_eq hδ] at h1
   exact Cardinal.lift_injective h1
 
-theorem card_obj_of_horderIso {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
-    {θ κ : Cardinal.{u}} (hle : max (ls K) (Order.succ θ) ≤ κ)
+theorem card_obj_of_horderIso {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
+    {θ κ : Cardinal.{u}} (hle : max (lsNumber K) (Order.succ θ) ≤ κ)
     {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ) (hδcard : δ.card = κ)
     {I : Type u} [LinearOrder I] [Nonempty I] (e : HOrder δ ≃o I) :
     Model.card (E.obj I) = κ := by
-  have hls : ls K ≤ κ := (le_max_left _ _).trans hle
+  have hls : lsNumber K ≤ κ := (le_max_left _ _).trans hle
   exact orderPresentation_obj_card E ((mk_of_horderIso hδ e).trans hδcard) hls
-    ((isLSBound_ls K).1.trans hls)
+    ((hasLSTBound_lsNumber K).1.trans hls)
 
 /-- In a presentation over a copy of `H(δ)` with `cf(δ) > θ` of a large categoricity size,
 `recordAssign` returns the name of every realizing tuple (they all lie in one orbit). -/
-theorem recordAssign_of_realizes {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem recordAssign_of_realizes {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ) {κ : Cardinal.{u}}
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ) (hcf : θ < Ordinal.cof δ)
     {I : Type u} [LinearOrder I] [Nonempty I] (e : HOrder δ ≃o I)
     (hcard : Model.card (E.obj I) = κ)
@@ -169,7 +169,7 @@ theorem recordAssign_of_realizes {K : AbstractElementaryClass.{u}} (E : OrderPre
     have horb := same_record_sameAutOrbit E δ θ hδ hθ hcf e
       (CanonicalRecord.toOrbitRecord r) (canonical_record_card_slot r)
       (Classical.choose hne) place (Classical.choose (Classical.choose_spec hne)) zs hys hreal
-    have hleM : max (ls K) (Order.succ θ) ≤ Model.card (E.obj I) := by rw [hcard]; exact hle
+    have hleM : max (lsNumber K) (Order.succ θ) ≤ Model.card (E.obj I) := by rw [hcard]; exact hle
     have hcatM : Categorical K (Model.card (E.obj I)) := by rw [hcard]; exact hcat
     exact congrArg some
       ((N₀.name_spec (orderPresentation_obj_mem E I) _ zs (canonical_record_card_index r)
@@ -177,7 +177,7 @@ theorem recordAssign_of_realizes {K : AbstractElementaryClass.{u}} (E : OrderPre
   · exact (hne ⟨place, zs, hreal⟩).elim
 
 /-- A record with no realization in `E(I)` is outside the domain of `recordAssign`. -/
-theorem recordAssign_eq_none {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem recordAssign_eq_none {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {θ : Cardinal.{u}} (N₀ : OrbitNaming K θ) {I : Type u} [LinearOrder I] [Nonempty I]
     (r : CanonicalRecord E.lab E.arity θ)
     (h : ¬ ∃ (place : (CanonicalRecord.toOrbitRecord r).slot → I)
@@ -191,9 +191,9 @@ theorem recordAssign_eq_none {K : AbstractElementaryClass.{u}} (E : OrderPresent
 
 /-- `recordAssign` does not depend on the chosen copy of `H(δ)`. -/
 theorem recordAssign_congr_orderIso {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
+    (E : EMBlueprint K)
     {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ) {κ : Cardinal.{u}}
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ) (hcf : θ < Ordinal.cof δ)
     {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (e : HOrder δ ≃o I) (ψ : I ≃o J)
@@ -220,9 +220,9 @@ theorem recordAssign_congr_orderIso {K : AbstractElementaryClass.{u}}
 
 /-- The canonical record of a tuple is assigned the normalized name of that tuple. -/
 theorem recordAssign_canonicalOfTuple {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
+    (E : EMBlueprint K)
     {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ) {κ : Cardinal.{u}}
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ) (hcf : θ < Ordinal.cof δ)
     {I : Type u} [LinearOrder I] [Nonempty I] (e : HOrder δ ≃o I)
     (hcard : Model.card (E.obj I) = κ)
@@ -235,9 +235,9 @@ theorem recordAssign_canonicalOfTuple {K : AbstractElementaryClass.{u}}
 /-- A canonical record realized by the canonical reindexing of `xs` is assigned the
 normalized name of `xs`. -/
 theorem recordAssign_of_realizes_reindex {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
+    (E : EMBlueprint K)
     {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ) {κ : Cardinal.{u}}
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ) (hcf : θ < Ordinal.cof δ)
     {I : Type u} [LinearOrder I] [Nonempty I] (e : HOrder δ ≃o I)
     (hcard : Model.card (E.obj I) = κ)
@@ -290,7 +290,7 @@ noncomputable def softCopy {δ : _root_.Ordinal.{u}} (h : Order.IsSuccLimit δ) 
 
 /-- The record-to-name function `F_{κ,δ}` of the fixed soft copy of `H(δ)`, `κ = |δ|`.
 For a non-limit `δ` it is the empty function. -/
-noncomputable def deltaAssign {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def deltaAssign {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {θ : Cardinal.{u}} (N₀ : OrbitNaming K θ) (δ : _root_.Ordinal.{u}) :
     CanonicalRecord E.lab E.arity θ → Option (OrbitName K θ) := by
   classical
@@ -298,9 +298,9 @@ noncomputable def deltaAssign {K : AbstractElementaryClass.{u}} (E : OrderPresen
     if h : Order.IsSuccLimit δ then recordAssign E N₀ (softCopy h).I else fun _ => none
 
 /-- `deltaAssign` is the record-to-name function of every copy of `H(δ)`. -/
-theorem deltaAssign_eq {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem deltaAssign_eq {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ) {κ : Cardinal.{u}}
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {δ : _root_.Ordinal.{u}} (hδ : Order.IsSuccLimit δ) (hcf : θ < Ordinal.cof δ)
     (hδcard : δ.card = κ)
     {I : Type u} [LinearOrder I] [Nonempty I] (e : HOrder δ ≃o I) :
@@ -316,7 +316,7 @@ theorem deltaAssign_eq {K : AbstractElementaryClass.{u}} (E : OrderPresentation 
 
 /-- `F` is the record-to-name function of cofinally many presentations of the model of size
 `κ`, over the indecomposable ordinals of size `κ` and cofinality `τ` from Lemma 3.10. -/
-def RecursCofinally {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+def RecursCofinally {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {θ : Cardinal.{u}} (N₀ : OrbitNaming K θ) (κ τ : Cardinal.{u})
     (F : CanonicalRecord E.lab E.arity θ → Option (OrbitName K θ)) : Prop :=
   ∀ η : _root_.Ordinal.{u}, η < (Order.succ κ).ord →
@@ -325,7 +325,7 @@ def RecursCofinally {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
       deltaAssign E N₀ δ = F
 
 /-- There are at most `P = 2^B` record-to-name functions. -/
-theorem mk_assign_le (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem mk_assign_le (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) :
     #(CanonicalRecord E.lab E.arity θ → Option (OrbitName K θ)) ≤ profilePaletteBound K θ := by
   refine le_trans (mk_le_of_injective
@@ -336,7 +336,7 @@ theorem mk_assign_le (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
 
 /-- One record-to-name function recurs cofinally in `κ⁺` (text.md 186): otherwise the
 supremum of at most `P < κ⁺` bounded fibers would be below the regular cardinal `κ⁺`. -/
-theorem exists_recurring_assign (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem exists_recurring_assign (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ) (κ τ : Cardinal.{u})
     (hκ : aleph0 ≤ κ) (hτ : aleph0 ≤ τ) (hreg : Cardinal.IsRegular τ) (hle : τ ≤ κ)
     (hP : profilePaletteBound K θ < κ) :
@@ -369,9 +369,9 @@ theorem exists_recurring_assign (K : AbstractElementaryClass.{u}) (E : OrderPres
 /-- Two categoricity sizes `a < μ` sharing one cofinally recurring record-to-name function,
 at cofinalities `τ_a > θ` and `τ_μ > a`, carry the common-profile data of Proposition 3.9
 for the normalized naming. -/
-theorem exists_common_profile_setup (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem exists_common_profile_setup (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ) (a μ : Cardinal.{u})
-    (hale : max (ls K) (Order.succ θ) ≤ a) (hμle : max (ls K) (Order.succ θ) ≤ μ)
+    (hale : max (lsNumber K) (Order.succ θ) ≤ a) (hμle : max (lsNumber K) (Order.succ θ) ≤ μ)
     (hcatA : Categorical K a) (hcatμ : Categorical K μ)
     (τa τμ : Cardinal.{u}) (hθτa : θ < τa) (haτμ : a < τμ)
     (F : CanonicalRecord E.lab E.arity θ → Option (OrbitName K θ))
@@ -379,7 +379,7 @@ theorem exists_common_profile_setup (K : AbstractElementaryClass.{u}) (E : Order
     Nonempty (CommonProfileSetup K E θ a μ N₀.normalize hθ) := by
   classical
   have hθa : θ < a := (Order.lt_succ θ).trans_le ((le_max_right _ _).trans hale)
-  have hμinf : aleph0 ≤ μ := (isLSBound_ls K).1.trans ((le_max_left _ _).trans hμle)
+  have hμinf : aleph0 ≤ μ := (hasLSTBound_lsNumber K).1.trans ((le_max_left _ _).trans hμle)
   have h0 : (0 : _root_.Ordinal.{u}) < (Order.succ μ).ord :=
     (Cardinal.isSuccLimit_ord (hμinf.trans (Order.le_succ μ))).bot_lt
   obtain ⟨β, -, -, hβind, hβcard, hβcof, hβF⟩ := hFμ 0 h0
@@ -478,14 +478,14 @@ theorem failingSequence_lt_failingCof (K : AbstractElementaryClass.{u}) (θ : Ca
   exact (hle.trans (le_max_right _ _)).trans_lt (Order.lt_succ _)
 
 /-- The recurring record-to-name function at stage `i` of the failing sequence. -/
-theorem failing_recurring (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem failing_recurring (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ)
     (hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ)
     (i : Below (Order.succ (profilePaletteBound K θ))) :
     ∃ F, RecursCofinally E N₀ (failingSequence K θ hUnb i) (failingCof K θ hUnb i) F := by
   have hspec := failingSequence_spec K θ hUnb i
   have hκ : aleph0 ≤ failingSequence K θ hUnb i :=
-    (isLSBound_ls K).1.trans ((le_max_left _ _).trans hspec.2.1)
+    (hasLSTBound_lsNumber K).1.trans ((le_max_left _ _).trans hspec.2.1)
   exact exists_recurring_assign K E θ hθ N₀ _ _ hκ
     (hθ.trans (lt_failingCof K θ hUnb i).le) (failingCof_isRegular K θ hθ hUnb i)
     (failingCof_le K θ hUnb i) hspec.2.2
@@ -493,7 +493,7 @@ theorem failing_recurring (K : AbstractElementaryClass.{u}) (E : OrderPresentati
 /-! ### Pigeonhole over the failing sizes (text.md 186) -/
 
 /-- Any `P⁺`-indexed family of coded profiles repeats a value. -/
-theorem exists_pair_same_profile (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem exists_pair_same_profile (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ)
     (f : Below (Order.succ (profilePaletteBound K θ)) → FailProfile K E θ) :
     ∃ i j, i < j ∧ f i = f j := by
@@ -527,10 +527,10 @@ theorem exists_pair_same_profile (K : AbstractElementaryClass.{u}) (E : OrderPre
 arrow `p ⟶ r` whose source name occurs at size `a`, and one named arrow relation at both
 sizes (text.md 186–188). -/
 theorem exists_asymmetric_common_setup (K : AbstractElementaryClass.{u})
-    (E : OrderPresentation K) (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ)
+    (E : EMBlueprint K) (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (N₀ : OrbitNaming K θ)
     (hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ) :
     ∃ (a μ : Cardinal.{u}) (haFail : FailsReversal K θ a) (hμFail : FailsReversal K θ μ)
-      (hale : max (ls K) (Order.succ θ) ≤ a) (hμle : max (ls K) (Order.succ θ) ≤ μ),
+      (hale : max (lsNumber K) (Order.succ θ) ≤ a) (hμle : max (lsNumber K) (Order.succ θ) ≤ μ),
       a < μ ∧ a ^ θ ≤ μ ∧
         Nonempty (CommonProfileSetup K E θ a μ N₀.normalize hθ) ∧
         ∃ p r : OrbitName K θ,

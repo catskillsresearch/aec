@@ -76,7 +76,7 @@ end TiledOrders
 
 namespace TiledPresentation
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {T : PointedOrderTemplate D} {n : ℕ} {L : Set (Finset (Fin n))}
   {σ : ActiveLabel L ↪ ℕ} {d : TiledOrders T.J₀ σ} {X : GeometricSystem K n L}
   {PX : X.IsPointed D} (p : TiledPresentation T d PX) (t : SlotLabel σ)
@@ -164,7 +164,7 @@ theorem lower_mem_cutPoints (U : Set (d.tile t)) {s : Finset (Fin n)} (hs : s �
   rw [PX.inP_eq] at hx
   exact ⟨f x, inPointSet_map D f hf cp hx, sq x⟩
 
-theorem cutPoints_closed [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem cutPoints_closed [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (hX : X.LargeVertices D) (U : Set (d.tile t)) :
     (PX.mat hD hls0 hX t.1).closure (p.cutPoints t U) ⊆ p.cutPoints t U := by
   let A := cutModel (T := T) t U

@@ -115,8 +115,8 @@ theorem infra_79_tiedFreeMixed_right_congr {P : SingleModelData K} {ν μ : Card
     {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    {q : TupleOver K oneVertexShape P.scheme hν A}
-    {qB qB' : TupleOver K oneVertexShape P.scheme hμ B} (eB : q.idx ≃ qB.idx)
+    {q : GaloisTypeRep K oneVertexShape P.scheme hν A}
+    {qB qB' : GaloisTypeRep K oneVertexShape P.scheme hμ B} (eB : q.idx ≃ qB.idx)
     (e' : qB.idx ≃ qB'.idx) (H : IsTiedFreeMixed f q qB eB)
     (hS : SameGaloisType qB qB' e' (Equiv.refl _))
     (hidx : #q.idx < ν) (hν1 : ν ≤ qB.ν) (hν2 : ν ≤ qB'.ν) :
@@ -150,7 +150,7 @@ diagrams of `p`, the upper mark is its mixed tied free lift, and every `tp(b, c/
 is isolated relative to `b`. -/
 theorem infra_79_lift_isolate (P : SingleModelData K) {ν l : Cardinal.{u}}
     (hν : ν ∈ infra_78_closedTail P) (hl : l ∈ infra_78_closedTail P) (hνl : ν < l)
-    (X : P.scheme.Object ν hν.1) (p : TupleOver K oneVertexShape P.scheme hν.1 X)
+    (X : P.scheme.Object ν hν.1) (p : GaloisTypeRep K oneVertexShape P.scheme hν.1 X)
     (hpν : p.ν = ν) [Finite p.idx] :
     ∃ (B U : P.scheme.Object l hl.1)
       (ι : SystemArrow K oneVertexShape (P.scheme.asSystem hν.1 X) (P.scheme.asSystem hl.1 B))
@@ -174,7 +174,7 @@ theorem infra_79_lift_isolate (P : SingleModelData K) {ν l : Cardinal.{u}}
   have hidx : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
   obtain ⟨qB, eB, hqν, hD, hT⟩ := infra_78_tied_free_lift_mixed P ℵ₀ le_rfl hν.1 hrec
     (Order.succ_le_of_lt hlt) hl.1 hrecl hνl.le ι trivial p hpν hidx
-  let q0 : TupleOver K oneVertexShape P.scheme hl.1 B :=
+  let q0 : GaloisTypeRep K oneVertexShape P.scheme hl.1 B :=
     ⟨qB.ν, qB.hν, qB.host, qB.incl, qB.incl_arrow, p.idx, fun k => qB.val (eB k)⟩
   have hT0 : IsTiedFreeMixed ι p q0 (Equiv.refl _) := by
     intro seq ι' Z Z0 hlen hιτ hιν hmove
@@ -191,7 +191,7 @@ theorem infra_79_lift_isolate (P : SingleModelData K) {ν l : Cardinal.{u}}
   have : Finite q0.idx := inferInstanceAs (Finite p.idx)
   obtain ⟨U, f, hf, b, hgal, hiso⟩ :=
     infra_78_marginal_general_level P l hl B q0 ν inferInstance hν0 hνl
-  let q : TupleOver K oneVertexShape P.scheme hl.1 B := asTuple f trivial b
+  let q : GaloisTypeRep K oneVertexShape P.scheme hl.1 B := asTuple f trivial b
   have hidxν : #p.idx < ν := (Cardinal.lt_aleph0_of_finite p.idx).trans hlt
   have hq0ν : ν ≤ q0.ν := by
     change ν ≤ qB.ν
@@ -216,7 +216,7 @@ theorem infra_79_lift_isolate (P : SingleModelData K) {ν l : Cardinal.{u}}
         (typeJoint (p := q0.restrict ι trivial) Z) (typeJoint (p := q.restrict ι trivial) Z) :=
       infra_73_diagramEq_of_eq D2 (by rintro (k | x) <;> rfl) (by rintro (k | x) <;> rfl)
     exact P.scheme.diagram_trans _ _ _ _ _ _ (hD0 Z hβ) D2'
-  let qr : TupleOver K oneVertexShape P.scheme hν.1 X := q.restrict ι trivial
+  let qr : GaloisTypeRep K oneVertexShape P.scheme hν.1 X := q.restrict ι trivial
   have hTr : IsTiedFreeMixed ι qr q ((Equiv.refl p.idx).trans
       ((Equiv.refl p.idx).trans (Equiv.refl q0.idx))) :=
     infra_78_tiedFreeMixed_left_congr (q := p) (q' := qr) (qB := q) ι
@@ -237,7 +237,7 @@ sequence for `p` (`infra_78_tied_at_mixed`), transferred to the restricted upper
 `infra_78_marginal_identify_level`. -/
 theorem infra_79_identify (P : SingleModelData K) {ν l : Cardinal.{u}}
     (hν : ν ∈ infra_78_closedTail P) (hl : l ∈ P.eligible) (hνl : ν ≤ l)
-    (X : P.scheme.Object ν hν.1) (p : TupleOver K oneVertexShape P.scheme hν.1 X)
+    (X : P.scheme.Object ν hν.1) (p : GaloisTypeRep K oneVertexShape P.scheme hν.1 X)
     (hpν : p.ν = ν) [Finite p.idx]
     {B U : P.scheme.Object l hl}
     (ι : SystemArrow K oneVertexShape (P.scheme.asSystem hν.1 X) (P.scheme.asSystem hl B))
@@ -268,7 +268,7 @@ theorem infra_79_identify (P : SingleModelData K) {ν l : Cardinal.{u}}
   have hidx : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
   obtain ⟨seq, -, -, -, -, htest, hlong, hτν, -⟩ := infra_78_tied_at_mixed P ℵ₀ le_rfl hν.1 hrec
     (Order.succ_le_of_lt hlt) hl hνl ι trivial p hpν hidx ℵ₀ hlt
-  let q : TupleOver K oneVertexShape P.scheme hl B := asTuple f trivial bU
+  let q : GaloisTypeRep K oneVertexShape P.scheme hl B := asTuple f trivial bU
   let seqq : ApproximationSequence (q.restrict ι trivial) :=
     infra_78_seq_diagram_transfer (t2 := q.restrict ι trivial) (Equiv.refl p.idx) seq
       (fun Z hZ => by
@@ -341,7 +341,7 @@ infra_615_closed P`. -/
 theorem infra_79_existence_at (P : SingleModelData K)
     (h : infra_79_tail_statement P ∧ infra_79_retraction_pair_statement P) {μ : Cardinal.{u}}
     (hμ : μ ∈ infra_78_closedTail P ∩ infra_615_closed P) (X : P.scheme.Object μ hμ.1.1)
-    (p : TupleOver K oneVertexShape P.scheme hμ.1.1 X) (hfin : Finite p.idx) :
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ.1.1 X) (hfin : Finite p.idx) :
     ∃ (Y : P.scheme.Object μ hμ.1.1)
       (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ X) (P.scheme.asSystem _ Y))
       (hf : P.scheme.permitted (X := X) (Y := Y) f)
@@ -354,7 +354,7 @@ theorem infra_79_existence_at (P : SingleModelData K)
   have hidx0 : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
   obtain ⟨host, incl, hincl, val, h12⟩ :=
     infra_612_exists_level_copy p (hidx0.trans hlt.le)
-  let p' : TupleOver K oneVertexShape P.scheme hμ.1.1 X := ⟨μ, hμ.1.1, host, incl, hincl, p.idx, val⟩
+  let p' : GaloisTypeRep K oneVertexShape P.scheme hμ.1.1 X := ⟨μ, hμ.1.1, host, incl, hincl, p.idx, val⟩
   have : Finite p'.idx := hfin
   obtain ⟨l, hμl', hlT, hlC⟩ := htail (Order.succ μ)
   have hμl : μ < l := (Order.lt_succ_of_not_isMax (not_isMax μ)).trans_le hμl'

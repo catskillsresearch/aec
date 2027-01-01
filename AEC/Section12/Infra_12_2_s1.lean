@@ -42,7 +42,7 @@ section
 - source: source/openai-tex/build/sections/12-geometric-boundaries.tex:424-429
 - step: Suppose the top is active and exact lifting is available on fewer axes: boundary union, tiled presentations, alternating forth and back matches, union.
 - excerpt: aec.tex 4768 "Suppose the top is active and exact lifting is available on fewer axes. Refine the uniform levels for Lemma 12.3, the working packages, and the indicated one-dimensional layout bounds. The compatible face maps have a bijective union h: $ B^{-} → B^{+}$ preserving all bounded joint K-diagrams in the tops."; 4786 "Since cf(µ) \(= \aleph_0,\) choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered. ... It is consequently an isomorphism of the whole geometric systems."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): active-top case of `infra_12_2_step_succ`. Split (Dec 15) into `infra_12_2_act_fewer` (one class for the finitely many fewer-axis shapes), `infra_12_2_act_card` (tops of size µ), `infra_12_2_act_match_empty` (invariant (15) for the empty match, Lemma 12.3), `infra_12_2_act_forward` (forward step), `infra_12_2_act_backward` (backward step), `infra_12_2_act_chain` (the alternating chain, cf µ = ℵ₀) `infra_12_2_act_tclosed` (levels closed under the diagram threshold t, added Dec 15) and `infra_12_2_act_unionmap` (its union is a K-isomorphism restricting to h_s); the assembly (here, proved) intersects the classes, refines to countable cofinality above `SD.t (ls K + ℵ₀)`, and extends the union map by the prescribed face maps. The stable diagrams are Proposition 4.2's.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): active-top case of `infra_12_2_step_succ`. Split (Dec 15) into `infra_12_2_act_fewer` (one class for the finitely many fewer-axis shapes), `infra_12_2_act_card` (tops of size µ), `infra_12_2_act_match_empty` (invariant (15) for the empty match, Lemma 12.3), `infra_12_2_act_forward` (forward step), `infra_12_2_act_backward` (backward step), `infra_12_2_act_chain` (the alternating chain, cf µ = ℵ₀) `infra_12_2_act_tclosed` (levels closed under the diagram threshold t, added Dec 15) and `infra_12_2_act_unionmap` (its union is a K-isomorphism restricting to h_s); the assembly (here, proved) intersects the classes, refines to countable cofinality above `SD.t (lsNumber K + ℵ₀)`, and extends the union map by the prescribed face maps. The stable diagrams are Proposition 4.2's.
 -/
 
 
@@ -105,24 +105,24 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (n : ℕ)
+theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (n : ℕ)
     (ih : ∀ m, m < n → ∀ {L : Set (Finset (Fin m))}, Admissible m L →
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, ExactBoundaryLiftingAt D m L μ)
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D n L μ := by
-  have infra_12_2_succ_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (n : ℕ)
+  have infra_12_2_succ_active (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (n : ℕ)
       (ih : ∀ m, m < n + 1 → ∀ {L : Set (Finset (Fin m))}, Admissible m L →
         ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
           ∀ μ ∈ T, ExactBoundaryLiftingAt D m L μ)
       {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) (htop : Finset.univ ∈ L) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, ExactBoundaryLiftingAt D (n + 1) L μ := by
-    have infra_12_2_act_match_empty (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-        (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+    have infra_12_2_act_match_empty (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+        (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (SD : StabilizedTypeDiagram K) {n : ℕ}
         {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
         ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
           ∀ μ ∈ T, (∀ m < n + 1, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
@@ -146,11 +146,11 @@ theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     obtain ⟨T5, hT5, h5⟩ := infra_12_2_act_backward K D hD hD0 hls0 SD hL htop
     have hT0 : EligibleSubclass Set.univ (T1 ∩ T2 ∩ T3 ∩ T4 ∩ T5 ∩ {μ | ∀ κ < μ, SD.t κ < μ}) :=
       ((((hT1.inter hT2).inter hT3).inter hT4).inter hT5).inter (infra_12_2_act_tclosed SD)
-    refine ⟨_, ((hT0.tail (Order.succ (SD.t (ls K + aleph0))))).countableCofinality, ?_⟩
+    refine ⟨_, ((hT0.tail (Order.succ (SD.t (lsNumber K + aleph0))))).countableCofinality, ?_⟩
     rintro μ ⟨⟨⟨⟨⟨⟨⟨m1, m2⟩, m3⟩, m4⟩, m5⟩, m6⟩, hμt⟩, hcof⟩
-    have hσ : aleph0 ≤ ls K + aleph0 := le_add_left le_rfl
-    have htμ : SD.t (ls K + aleph0) < μ := (Order.lt_succ _).trans_le hμt
-    have hlsμ : ls K + aleph0 < μ := (sigma_lt_t SD hσ).trans htμ
+    have hσ : aleph0 ≤ lsNumber K + aleph0 := le_add_left le_rfl
+    have htμ : SD.t (lsNumber K + aleph0) < μ := (Order.lt_succ _).trans_le hμt
+    have hlsμ : lsNumber K + aleph0 < μ := (sigma_lt_t SD hσ).trans htμ
     intro X Y PX PY hXu hYu h hP
     have hfew := h1 μ m1
     have hXc := h2 μ m2 X PX hXu
@@ -191,8 +191,8 @@ theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
       · have hs : s ≠ Finset.univ := fun hs => ht (Finset.univ_subset_iff.mp (hs ▸ hst))
         rw [e_ne t ht, e_ne s hs]
         exact congrArg (fun f => f x) (h.comm s t hs ht hst)
-  have infra_12_2_step_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (n : ℕ)
+  have infra_12_2_step_succ (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (n : ℕ)
       (ih : ∀ m, m < n + 1 → ∀ {L : Set (Finset (Fin m))}, Admissible m L →
         ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
           ∀ μ ∈ T, ExactBoundaryLiftingAt D m L μ)

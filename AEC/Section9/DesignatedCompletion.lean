@@ -348,7 +348,7 @@ of designated parameters of `J` has the diagram of its candidate image in `Kf`, 
 extension of `Kf` receives an arrow from `J` extending the candidate images. The extension
 step for condition (C) at that level is a hypothesis here; it is `designated_step`. -/
 theorem designated_completion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (hE : EligibleSubclass W.eligible W.eligible) (𝒱 : Set S.Vertex) :
     ∃ T, EligibleSubclass W.eligible T ∧
       ∀ μ (hμ : μ ∈ W.eligible), μ ∈ T → DesignatedStepAt W 𝒱 hμ →
@@ -393,7 +393,7 @@ def BoundaryJointAt {μ : Cardinal.{u}} (hμ : μ ∈ C.W.eligible) : Prop :=
         (fun i => C.boundaryOcc Kf (xs i).1.1 (h.onFace (xs i).1.2 (xs i).2))
 
 /-- **Theorem 9.6 from Lemma 9.5 in the same dimension** (text.md:161-171). -/
-theorem completion_of_joint (hC : C.IsMarked) [CategoricalUnbounded K] :
+theorem completion_of_joint (hC : C.IsMarked) [CategoricalInUnboundedlyMany K] :
     ∃ T, EligibleSubclass C.W.eligible T ∧
       ∀ μ (hμ : μ ∈ C.W.eligible), μ ∈ T →
         DesignatedStepAt C.W {v | IsProper v.down} hμ →

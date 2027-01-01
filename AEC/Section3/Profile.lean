@@ -26,7 +26,7 @@ structure Profile (Record Name : Type u) where
 
 /-- A package of common-profile data for Proposition 3.9: one indecomposable presentation of
 `C_μ` and a cofinal family of indecomposable presentations of `C_a` sharing one assign. -/
-structure CommonProfileSetup (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+structure CommonProfileSetup (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ a μ : Cardinal.{u}) (N : OrbitNaming K θ) (hθ : aleph0 ≤ θ) where
   β : _root_.Ordinal.{u}
   β_indecomposable : AdditivelyIndecomposable β

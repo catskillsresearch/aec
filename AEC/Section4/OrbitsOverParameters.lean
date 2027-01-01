@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section3.UniformOrbitBound
 public import AEC.Section3.Elimination
 public import AEC.Section3.Alignment
@@ -8,7 +8,7 @@ public import AEC.Section3.IndecomposableSegment
 public import AEC.Section3.Occupancy
 public import AEC.Section3.OrderEqualityDiagram
 public import AEC.Section1.Categorical
-public import AEC.Section1.ArbitrarilyLarge
+public import AEC.Section1.ArbitrarilyLargeModels
 public import AEC.Section2.Results
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
@@ -577,11 +577,11 @@ theorem abstractifySoft_eq_of_abstractify {δ : _root_.Ordinal.{u}} {χ : Cardin
 
 
 /-- Soft support of a set of EM-model elements. -/
-noncomputable def paramSoftSupport {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def paramSoftSupport {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] (P : Set (E.obj I).carrier) : Set I :=
   ⋃ x ∈ P, Set.range (supportTermOf E x).pos
 
-theorem paramSoftSupport_card {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem paramSoftSupport_card {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
     (P : Set (E.obj I).carrier) (hP : #P ≤ χ) :
     #(paramSoftSupport E P) ≤ χ := by
@@ -614,7 +614,7 @@ noncomputable def relOccOf {σ : Cardinal.{u}} {α : Type u} [LinearOrder α]
 /-- Soft-place fingerprint of a short tuple over fixed parameter support.
 Uses the full flattened support slots of `xs` (via `canonicalPlaceOfTuple`), not only leading
 positions, so `soft`/`eqOld`/`occ` track the joint soft presentation relative to `S`,`T`. -/
-noncomputable def relFingerprintOf {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def relFingerprintOf {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {δ : _root_.Ordinal.{u}} {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
     (T : Set δ.ToType) (hT : #T ≤ χ)
@@ -643,7 +643,7 @@ noncomputable def relFingerprintOf {K : AbstractElementaryClass.{u}} (E : OrderP
 Index/slot universes are `P ⊕ newCanon.idx` and `param.slot ⊕ newCanon.slt`, so they depend
 only on `p` and `fp` (equal fingerprints ⇒ identical types for `toCanonical`). -/
 noncomputable def relJointOrbitRecordOf {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
+    (E : EMBlueprint K) {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
     {I : Type u} [LinearOrder I] [Nonempty I]
     {P : Type u} (hP : #P ≤ χ)
     (p : P → (E.obj I).carrier) (fp : RelFingerprint E.lab E.arity σ χ) :
@@ -684,7 +684,7 @@ noncomputable def relJointOrbitRecordOf {K : AbstractElementaryClass.{u}}
 
 /-- Joint soft `CanonicalRecord` determined by fixed parameters + relative fingerprint. -/
 noncomputable def relJointCanonOf {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
+    (E : EMBlueprint K) {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ)
     (hσle : σ ≤ χ)
     {I : Type u} [LinearOrder I] [Nonempty I]
     {P : Type u} (hP : #P ≤ χ)
@@ -706,7 +706,7 @@ noncomputable def relJointCanonOf {K : AbstractElementaryClass.{u}}
 
 /-- Relative code of a `σ`-tuple over fixed parameters in a soft copy.
 `jointCanon` is the fingerprint-determined joint soft canon. -/
-noncomputable def relCodeOf {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def relCodeOf {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {δ : _root_.Ordinal.{u}} {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ)
     (hσle : σ ≤ χ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
@@ -722,7 +722,7 @@ noncomputable def relCodeOf {K : AbstractElementaryClass.{u}} (E : OrderPresenta
 
 /-- From equal fingerprints, the σ-canons of the new tuples agree. -/
 theorem equal_fingerprint_equal_newCanon {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
+    (E : EMBlueprint K)
     {δ : _root_.Ordinal.{u}} {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ)
     (hσle : σ ≤ χ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
@@ -740,7 +740,7 @@ theorem equal_fingerprint_equal_newCanon {K : AbstractElementaryClass.{u}}
 
 /-- Soft positions of parameters have ordinal support inside `ordinalSupportOf`. -/
 theorem mem_ordinalSupportOf_of_paramSoftSupport {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {δ : _root_.Ordinal.{u}}
+    (E : EMBlueprint K) {δ : _root_.Ordinal.{u}}
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
     (P : Set (E.obj I).carrier) {s : I} (hs : s ∈ paramSoftSupport E P)
     {i : OrdIndex δ} (hi : i ∈ hSupport (eISO.symm s)) :
@@ -988,7 +988,7 @@ theorem abstractify_lt_of_hSupport {δ : _root_.Ordinal.{u}} {χ : Cardinal.{u}}
     _ ↔ softHPush T y s < softHPush T y y := by rw [hs_eq, hxyH]
     _ ↔ s < y := hlty.symm
 
-theorem soft_eq_of_fingerprint {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem soft_eq_of_fingerprint {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {δ : _root_.Ordinal.{u}} {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
     (T : Set δ.ToType) (hT : #T ≤ χ) (S : Set I) (hS : #S ≤ χ)
@@ -1000,7 +1000,7 @@ theorem soft_eq_of_fingerprint {K : AbstractElementaryClass.{u}} (E : OrderPrese
       (relFingerprintOf E hχ hσ eISO T hT S hS hι ys).soft b :=
   congrFun (congrArg RelFingerprint.soft hfp) b
 
-theorem eqOld_eq_of_fingerprint {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem eqOld_eq_of_fingerprint {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {δ : _root_.Ordinal.{u}} {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
     (T : Set δ.ToType) (hT : #T ≤ χ) (S : Set I) (hS : #S ≤ χ)
@@ -1014,7 +1014,7 @@ theorem eqOld_eq_of_fingerprint {K : AbstractElementaryClass.{u}} (E : OrderPres
 
 /-- Equal fingerprints determine the same order/occupancy diagram on `S ⊕ new` places. -/
 theorem fingerprint_same_order_and_occupancy {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K)
+    (E : EMBlueprint K)
     {δ : _root_.Ordinal.{u}} {χ σ : Cardinal.{u}} (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
     (T : Set δ.ToType) (hT : #T ≤ χ) (S : Set I) (hS : #S ≤ χ)
@@ -1669,7 +1669,7 @@ English route: equal soft records give matching diagrams on `S ⊕ newCanon.slt`
 yields an order auto fixing `S`; the induced presentation auto fixes parameters and matches
 the tuples. Avoids equal joint `canonicalOfTuple` / `embedBelow` on distinct slot subtypes. -/
 theorem equal_fingerprint_same_orbit_over_params {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (δ : _root_.Ordinal.{u}) (χ σ : Cardinal.{u})
+    (E : EMBlueprint K) (δ : _root_.Ordinal.{u}) (χ σ : Cardinal.{u})
     (hδ : Order.IsSuccLimit δ) (hχ : aleph0 ≤ χ) (hσ : aleph0 ≤ σ) (hσle : σ ≤ χ)
     (hcf : χ < Ordinal.cof δ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
@@ -1786,7 +1786,7 @@ theorem equal_fingerprint_same_orbit_over_params {K : AbstractElementaryClass.{u
     change E.map ψ.toOrderEmbedding (p a) = p a
     rw [← realize_supportTermOf E (p a), hmap]
     refine congrArg E.realize ?_
-    exact SupportTerm.ext_of_label_eq rfl fun k => by
+    exact EMTerm.ext_of_label_eq rfl fun k => by
       change ψ ((supportTermOf E (p a)).pos k) =
         (supportTermOf E (p a)).pos (Fin.cast (congrArg E.arity rfl) k)
       simpa using hψS ⟨_, hpos k⟩
@@ -1823,7 +1823,7 @@ theorem equal_fingerprint_same_orbit_over_params {K : AbstractElementaryClass.{u
       rw [hpos₁ a, hpos₂ a]
       exact hψplace _
     rw [hxsi, hxs, hmap, hysi, hys]
-    refine congrArg E.realize (SupportTerm.ext_of_label_eq rfl fun a => ?_)
+    refine congrArg E.realize (EMTerm.ext_of_label_eq rfl fun a => ?_)
     change (ψ ∘ pos₁) a = pos₂ (Fin.cast (congrArg E.arity rfl) a)
     simpa using hposψ a
 
@@ -1835,9 +1835,9 @@ theorem sigma_le_chi_of_lemma45 {σ χ : Cardinal.{u}} (hσ : aleph0 ≤ σ)
     (power_le_power_left two_ne_zero (cantor σ).le).trans h2
 
 /-- Main soft-copy form of Lemma 4.5: ≤χ orbits over ≤χ parameters. -/
-theorem orbits_over_params_soft {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem orbits_over_params_soft {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     (σ χ : Cardinal.{u}) (hσ : aleph0 ≤ σ) (hpow : χ ^ σ = χ)
-    (hχbound : ls K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ)
+    (hχbound : lsNumber K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ)
     (δ : _root_.Ordinal.{u}) (hδ : Order.IsSuccLimit δ)
     (hcf : χ < Ordinal.cof δ)
     {I : Type u} [LinearOrder I] [Nonempty I] (eISO : HOrder δ ≃o I)
@@ -1854,7 +1854,7 @@ theorem orbits_over_params_soft {K : AbstractElementaryClass.{u}} (E : OrderPres
       (power_le_power_left two_ne_zero (cantor σ).le).trans h2
   have hσle : σ ≤ χ := sigma_le_chi_of_lemma45 hσ h2
   have hlab : #E.lab ≤ χ := by
-    have : #E.lab ≤ ls K := by simpa [E.ell_eq] using E.lab_small
+    have : #E.lab ≤ lsNumber K := by simpa [E.ell_eq] using E.lab_small
     exact this.trans ((le_add_of_le_left (le_refl _)).trans hχbound)
   let S : Set I := paramSoftSupport E P
   have hS : #S ≤ χ := paramSoftSupport_card E hχinf P hP
@@ -1896,9 +1896,9 @@ theorem orbits_over_params_soft {K : AbstractElementaryClass.{u}} (E : OrderPres
   simpa [hrng] using horb
 
 /-- **Lemma 4.5** (Orbits over parameters), soft-presentation form with an EM functor. -/
-theorem lemma_4_5_with_E (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem lemma_4_5_with_E (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (σ χ : Cardinal.{u}) (hσ : aleph0 ≤ σ) (hpow : χ ^ σ = χ)
-    (hχ : ls K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ) :
+    (hχ : lsNumber K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ) :
     ∃ κ0 : Cardinal.{u}, ∀ κ, κ0 ≤ κ → Categorical K κ →
       ∀ (M : Model K.τ), K.Mem M → Model.card M = κ →
         ∀ P : Set M.carrier, #P ≤ χ →
@@ -1913,9 +1913,9 @@ theorem lemma_4_5_with_E (K : AbstractElementaryClass.{u}) (E : OrderPresentatio
   have hχinf : aleph0 ≤ χ :=
     (le_trans hσ (cantor σ).le).trans <|
       (power_le_power_left two_ne_zero (cantor σ).le).trans h2
-  let κ0 := max (ls K) (Order.succ χ)
+  let κ0 := max (lsNumber K) (Order.succ χ)
   refine ⟨κ0, fun κ hκ0 hcat M hM hMcard P hP ι hι => ?_⟩
-  have hle : max (ls K) (Order.succ χ) ≤ κ := hκ0
+  have hle : max (lsNumber K) (Order.succ χ) ≤ κ := hκ0
   let soft := catSoftIndex K E χ κ hχinf hle hcat
   have hδlim := categoricityOrdinal_isSuccLimit (κ := κ) (θ := χ) hχinf
   have hδcof := categoricityOrdinal_cof (κ := κ) (θ := χ) hχinf

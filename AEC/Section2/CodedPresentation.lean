@@ -14,7 +14,7 @@ open FirstOrder
 
 /-- A directed system of allowed small models, with the transition embeddings matching
 allowed pairs after transport to the ordinal presentations. -/
-structure CodedPresentation {τ : Tau.{u}} {lam : Cardinal.{u}} (c : SmallCode τ lam) where
+structure CodedPresentation {τ : Vocabulary.{u}} {lam : Cardinal.{u}} (c : SmallCode τ lam) where
   system : DirectedSystem τ
   rep : system.ι → SmallModel τ lam
   rep_mem : ∀ i, rep i ∈ c.model

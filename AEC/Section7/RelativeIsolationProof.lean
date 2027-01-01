@@ -53,7 +53,7 @@ def pushParams {P : SingleModelData K} {μ ν : Cardinal.{u}}
 theorem projectUC0_val
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ} {uIdx c0Idx c1Idx : Type u}
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)) (i : uIdx ⊕ c0Idx) :
     (q.projectUC0 e).val i = q.val (e.symm (Sum.map id Sum.inl i)) := by
   cases i <;> rfl
@@ -73,10 +73,10 @@ theorem mk_uc0_le_three {uIdx c0Idx c1Idx : Type u} :
 noncomputable def infra_721_full_in_host
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ} {uIdx c0Idx c1Idx : Type u}
-    (q0' : TupleOver K oneVertexShape P.scheme hμ A)
+    (q0' : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e0' : q0'.idx ≃ uIdx ⊕ c0Idx)
     (c1' : c1Idx → Occurrence K oneVertexShape (P.scheme.asSystem q0'.hν q0'.host)) :
-    TupleOver K oneVertexShape P.scheme hμ A where
+    GaloisTypeRep K oneVertexShape P.scheme hμ A where
   ν := q0'.ν
   hν := q0'.hν
   host := q0'.host
@@ -126,7 +126,7 @@ theorem infra_721_ρ_injective {uIdx c0Idx c1Idx ι : Type u} :
 theorem infra_721_projection
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ} {uIdx c0Idx c1Idx : Type u}
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx))
     {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
     (hIso : IsIsolatingFragment q e Z)
@@ -241,13 +241,13 @@ theorem infra_721_projection
     have hv := hval (Sum.inl a)
     -- LHS: projectUC0 at `inl a` is `q.val (e.symm (inl a))`
     -- RHS: `q0'.val` equals `qFull.val` at that coordinate
-    simp only [TupleOver.projectUC0, TupleOver.reindex, projectUC0ρ, projectDecomp,
+    simp only [GaloisTypeRep.projectUC0, GaloisTypeRep.reindex, projectUC0ρ, projectDecomp,
       Equiv.refl_symm, Equiv.refl_apply, infra_721_full_in_host, eFull,
       Equiv.refl] at hv ⊢
     exact hv
   | inr b =>
     have hv := hval (Sum.inr (Sum.inl b))
-    simp only [TupleOver.projectUC0, TupleOver.reindex, projectUC0ρ, projectDecomp,
+    simp only [GaloisTypeRep.projectUC0, GaloisTypeRep.reindex, projectUC0ρ, projectDecomp,
       Equiv.refl_symm, Equiv.refl_apply, infra_721_full_in_host, eFull,
       Equiv.refl] at hv ⊢
     exact hv

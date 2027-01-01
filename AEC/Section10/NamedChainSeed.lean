@@ -14,7 +14,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
 
 /-- Root data belonging to the descriptor, not to the putative pair. `target` only
 uses the pair at its own level and makes no demand that the target be dominated. -/

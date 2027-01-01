@@ -33,9 +33,9 @@ variable {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
 def infra_75_markOver {X Y : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
     (hf : P.scheme.permitted (X := X) (Y := Y) f)
-    (x : TupleOver K oneVertexShape P.scheme hμ Y) {bIdx : Type u}
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ Y) {bIdx : Type u}
     (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)) :
-    TupleOver K oneVertexShape P.scheme hμ X where
+    GaloisTypeRep K oneVertexShape P.scheme hμ X where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -48,9 +48,9 @@ def infra_75_markOver {X Y : P.scheme.Object μ hμ}
 def infra_75_jointOver {X Y : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
     (hf : P.scheme.permitted (X := X) (Y := Y) f)
-    (x : TupleOver K oneVertexShape P.scheme hμ Y) {bIdx : Type u}
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ Y) {bIdx : Type u}
     (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)) :
-    TupleOver K oneVertexShape P.scheme hμ X where
+    GaloisTypeRep K oneVertexShape P.scheme hμ X where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -65,7 +65,7 @@ def infra_75_jointOver {X Y : P.scheme.Object μ hμ}
 marks. The level form of 7.5(3) is stated at levels closed at this arity as well (the paper's
 "sufficiently closed eligible level"), since its symmetry step runs on `(b, c)`. -/
 def infra_75_wide (P : SingleModelData K) (σ : Cardinal.{u}) : Cardinal.{u} :=
-  σ + (P.g σ + ls K)
+  σ + (P.g σ + lsNumber K)
 
 /-- **Proposition 7.5(3), actual coupling, level joints (statement; open tip
 `infra_75_product_free_level`).** -/
@@ -78,7 +78,7 @@ def infra_75_product_free_level_statement (P : SingleModelData K) : Prop :=
       (hf : P.scheme.permitted (X := X) (Y := Y) f)
       (bIdx : Type u) (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)),
       #bIdx ≤ σ → AllDominated f hf bIdx b →
-      ∀ x : TupleOver K oneVertexShape P.scheme hμ Y, x.ν = μ → #x.idx ≤ σ →
+      ∀ x : GaloisTypeRep K oneVertexShape P.scheme hμ Y, x.ν = μ → #x.idx ≤ σ →
         IsProductTied (x.restrict f hf) (infra_75_markOver f hf x b)
           (infra_75_jointOver f hf x b) (Equiv.refl _) →
         IsTiedFree f (x.restrict f hf) x (Equiv.refl _)
@@ -95,13 +95,13 @@ theorem infra_75_tiedFree_of_tests
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
-    (htest : ∀ (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (htest : ∀ (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
       (eB : (q.restrict f hf).idx ≃ qB.idx), qB.ν = μ →
       IsTiedFree f (q.restrict f hf) qB eB →
       ∀ (β : Type u) (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
-        #β ≤ P.g σ + ls K →
+        #β ≤ P.g σ + lsNumber K →
         P.scheme.DiagramEq (X := qB.host) (Y := q.host)
           (infra_612_anchored eB qB.incl qB.val Z)
           (infra_612_anchored (Equiv.refl q.idx) q.incl q.val Z)) :
@@ -144,14 +144,14 @@ def infra_75_free_eval_level_statement (P : SingleModelData K) : Prop :=
       (hf : P.scheme.permitted (X := X) (Y := Y) f)
       (bIdx : Type u) (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)),
       #bIdx ≤ σ → AllDominated f hf bIdx b →
-      ∀ x : TupleOver K oneVertexShape P.scheme hμ Y, x.ν = μ → #x.idx ≤ σ →
+      ∀ x : GaloisTypeRep K oneVertexShape P.scheme hμ Y, x.ν = μ → #x.idx ≤ σ →
         IsProductTied (x.restrict f hf) (infra_75_markOver f hf x b)
           (infra_75_jointOver f hf x b) (Equiv.refl _) →
-        ∀ (qB : TupleOver K oneVertexShape P.scheme hμ Y)
+        ∀ (qB : GaloisTypeRep K oneVertexShape P.scheme hμ Y)
           (eB : (x.restrict f hf).idx ≃ qB.idx), qB.ν = μ →
           IsTiedFree f (x.restrict f hf) qB eB →
           ∀ (β : Type u) (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)),
-            #β ≤ P.g σ + ls K →
+            #β ≤ P.g σ + lsNumber K →
             P.scheme.DiagramEq (X := qB.host) (Y := x.host)
               (infra_612_anchored eB qB.incl qB.val Z)
               (infra_612_anchored (Equiv.refl x.idx) x.incl x.val Z)
@@ -167,20 +167,20 @@ theorem infra_75_product_free_level_of_eval (P : SingleModelData K)
 def infra_75_markTestOver {X Y : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
     (hf : P.scheme.permitted (X := X) (Y := Y) f)
-    (x : TupleOver K oneVertexShape P.scheme hμ Y) {bIdx β : Type u}
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ Y) {bIdx β : Type u}
     (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
     (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)) :
-    TupleOver K oneVertexShape P.scheme hμ X :=
+    GaloisTypeRep K oneVertexShape P.scheme hμ X :=
   infra_75_markOver f hf x (Sum.elim b Z)
 
 /-- The joint `(x, b, Z)` over `X`. -/
 def infra_75_jointTestOver {X Y : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
     (hf : P.scheme.permitted (X := X) (Y := Y) f)
-    (x : TupleOver K oneVertexShape P.scheme hμ Y) {bIdx β : Type u}
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ Y) {bIdx β : Type u}
     (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
     (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)) :
-    TupleOver K oneVertexShape P.scheme hμ X :=
+    GaloisTypeRep K oneVertexShape P.scheme hμ X :=
   infra_75_jointOver f hf x (Sum.elim b Z)
 
 /-- The common hypotheses of the level form of Proposition 7.5(3), with a conclusion `C`. -/
@@ -190,7 +190,7 @@ def infra_75_levelHyps (P : SingleModelData K)
       (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
       (_hf : P.scheme.permitted (X := X) (Y := Y) f)
       (bIdx : Type u) (_b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
-      (_x : TupleOver K oneVertexShape P.scheme hμ Y), Prop) : Prop :=
+      (_x : GaloisTypeRep K oneVertexShape P.scheme hμ Y), Prop) : Prop :=
   ∀ (σ : Cardinal.{u}), ℵ₀ ≤ σ → ∀ {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible),
     μ ∈ recursionClosedLevels P σ → Order.succ σ ≤ μ →
     μ ∈ recursionClosedLevels P (infra_75_wide P σ) → Order.succ (infra_75_wide P σ) ≤ μ →
@@ -199,7 +199,7 @@ def infra_75_levelHyps (P : SingleModelData K)
       (hf : P.scheme.permitted (X := X) (Y := Y) f)
       (bIdx : Type u) (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y)),
       #bIdx ≤ σ → AllDominated f hf bIdx b →
-      ∀ x : TupleOver K oneVertexShape P.scheme hμ Y, x.ν = μ → #x.idx ≤ σ →
+      ∀ x : GaloisTypeRep K oneVertexShape P.scheme hμ Y, x.ν = μ → #x.idx ≤ σ →
         IsProductTied (x.restrict f hf) (infra_75_markOver f hf x b)
           (infra_75_jointOver f hf x b) (Equiv.refl _) →
         C σ μ hμ X Y f hf bIdx b x
@@ -210,7 +210,7 @@ tied product over `X` with `(b, Z)` for every bounded test `Z ⊆ Y` (paper: "He
 def infra_75_eval_product_statement (P : SingleModelData K) : Prop :=
   infra_75_levelHyps P fun σ _ hμ' _ Y f hf _ b x =>
     ∀ (β : Type u) (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ' Y)),
-      #β ≤ P.g σ + ls K →
+      #β ≤ P.g σ + lsNumber K →
       IsProductTied (x.restrict f hf) (infra_75_markTestOver f hf x b Z)
         (infra_75_jointTestOver f hf x b Z) (Equiv.refl _)
 
@@ -220,14 +220,14 @@ test `Z ⊆ Y`. -/
 def infra_75_eval_project_statement (P : SingleModelData K) : Prop :=
   infra_75_levelHyps P fun σ μ' hμ' _ Y f hf _ b x =>
     (∀ (β : Type u) (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ' Y)),
-      #β ≤ P.g σ + ls K →
+      #β ≤ P.g σ + lsNumber K →
       IsProductTied (x.restrict f hf) (infra_75_markTestOver f hf x b Z)
         (infra_75_jointTestOver f hf x b Z) (Equiv.refl _)) →
-    ∀ (qB : TupleOver K oneVertexShape P.scheme hμ' Y)
+    ∀ (qB : GaloisTypeRep K oneVertexShape P.scheme hμ' Y)
       (eB : (x.restrict f hf).idx ≃ qB.idx), qB.ν = μ' →
       IsTiedFree f (x.restrict f hf) qB eB →
       ∀ (β : Type u) (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ' Y)),
-        #β ≤ P.g σ + ls K →
+        #β ≤ P.g σ + lsNumber K →
         P.scheme.DiagramEq (X := qB.host) (Y := x.host)
           (infra_612_anchored eB qB.incl qB.val Z)
           (infra_612_anchored (Equiv.refl x.idx) x.incl x.val Z)
@@ -248,12 +248,12 @@ theorem infra_75_eval_one
     {X Y : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
     (hf : P.scheme.permitted (X := X) (Y := Y) f)
-    (x : TupleOver K oneVertexShape P.scheme hμ Y) (hxν : x.ν = μ) (hxσ : #x.idx ≤ σ)
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ Y) (hxν : x.ν = μ) (hxσ : #x.idx ≤ σ)
     {cIdx : Type u} (c : cIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
     (hcσ : #cIdx ≤ σ')
     (hprod : IsProductTied (x.restrict f hf) (infra_75_markOver f hf x c)
       (infra_75_jointOver f hf x c) (Equiv.refl _))
-    (qB : TupleOver K oneVertexShape P.scheme hμ Y)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ Y)
     (eB : (x.restrict f hf).idx ≃ qB.idx)
     (hqB : IsTiedFree f (x.restrict f hf) qB eB)
     {β : Type u} (ι : β → cIdx) (hβ : #β ≤ σ') :
@@ -267,7 +267,7 @@ theorem infra_75_eval_one
   have hσ' : ℵ₀ ≤ σ' := hσ.trans hσσ'
   have hσlt' : σ' < ν := (Order.lt_succ σ').trans_le hσμ'
   have hβμ : #β < ν := hβ.trans_lt hσlt'
-  let x : TupleOver K oneVertexShape P.scheme hμ Y := ⟨ν, hν, H, xi, hxi, idx, val⟩
+  let x : GaloisTypeRep K oneVertexShape P.scheme hμ Y := ⟨ν, hν, H, xi, hxi, idx, val⟩
   let q := x.restrict f hf
   let pc := infra_75_markOver f hf x c
   -- tied free lift of `x ↾ X` into the host of `x`
@@ -325,20 +325,20 @@ theorem infra_75_eval_one
 theorem infra_75_tiedFree_base_congr {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (p : TupleOver K oneVertexShape P.scheme hμ A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     {ν' : Cardinal.{u}} {hν' : ν' ∈ P.eligible} {H' : P.scheme.Object ν' hν'}
     {incl' : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hν' H')}
     (hincl' : P.scheme.permitted (X := A) (Y := H') incl')
     (val' : p.idx → Occurrence K oneVertexShape (P.scheme.asSystem hν' H'))
-    (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx)
     (hD : ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
       #ι < μ → P.scheme.DiagramEq (X := H') (Y := p.host)
         (typeJoint (p := (⟨ν', hν', H', incl', hincl', p.idx, val'⟩ :
-          TupleOver K oneVertexShape P.scheme hμ A)) Z) (typeJoint (p := p) Z))
+          GaloisTypeRep K oneVertexShape P.scheme hμ A)) Z) (typeJoint (p := p) Z))
     (hT : IsTiedFree f p qB eB) :
     IsTiedFree f (⟨ν', hν', H', incl', hincl', p.idx, val'⟩ :
-      TupleOver K oneVertexShape P.scheme hμ A) qB eB := by
-  let p' : TupleOver K oneVertexShape P.scheme hμ A := ⟨ν', hν', H', incl', hincl', p.idx, val'⟩
+      GaloisTypeRep K oneVertexShape P.scheme hμ A) qB eB := by
+  let p' : GaloisTypeRep K oneVertexShape P.scheme hμ A := ⟨ν', hν', H', incl', hincl', p.idx, val'⟩
   intro seq' ι Z Z0 hlong hι hιμ hmv
   let seq : ApproximationSequence p :=
     { τ := #ι
@@ -369,15 +369,15 @@ theorem infra_75_tiedFree_base_congr {P : SingleModelData K} {μ : Cardinal.{u}}
 theorem infra_75_tiedFree_target_push {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (p : TupleOver K oneVertexShape P.scheme hμ A) (hpμ : #p.idx < μ)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx) (hqBν : qB.ν = μ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hpμ : #p.idx < μ)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx) (hqBν : qB.ν = μ)
     {T : P.scheme.Object μ hμ}
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem qB.hν qB.host) (P.scheme.asSystem hμ T))
     (hg : P.scheme.permitted (X := qB.host) (Y := T) g)
     (hT : IsTiedFree f p qB eB) :
     IsTiedFree f p (⟨μ, hμ, T, SystemArrow.comp qB.incl g,
         P.scheme.comp qB.incl g qB.incl_arrow hg, p.idx,
-        fun k => g.mapOcc (qB.val (eB k))⟩ : TupleOver K oneVertexShape P.scheme hμ B)
+        fun k => g.mapOcc (qB.val (eB k))⟩ : GaloisTypeRep K oneVertexShape P.scheme hμ B)
       (Equiv.refl _) := by
   intro seq ι Z Z0 hlong hι hιμ hmv
   have T0 := hT seq Z Z0 hlong hι hιμ hmv
@@ -408,7 +408,7 @@ theorem infra_75_product_extend
     (hf : P.scheme.permitted (X := X) (Y := Y) f)
     {bIdx : Type u} (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
     (hb : #bIdx ≤ σ)
-    (x : TupleOver K oneVertexShape P.scheme hμ Y) (hxν : x.ν = μ) (hxσ : #x.idx ≤ σ)
+    (x : GaloisTypeRep K oneVertexShape P.scheme hμ Y) (hxν : x.ν = μ) (hxσ : #x.idx ≤ σ)
     (hprod : IsProductTied (x.restrict f hf) (infra_75_markOver f hf x b)
       (infra_75_jointOver f hf x b) (Equiv.refl _))
     {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
@@ -423,7 +423,7 @@ theorem infra_75_product_extend
   have hσ' : ℵ₀ ≤ σ' := hσ.trans hσσ'
   have hσlt : σ < ν := (Order.lt_succ σ).trans_le hσμ
   have hσlt' : σ' < ν := (Order.lt_succ σ').trans_le hσμ'
-  let x : TupleOver K oneVertexShape P.scheme hμ Y := ⟨ν, hν, H, xi, hxi, idx, val⟩
+  let x : GaloisTypeRep K oneVertexShape P.scheme hμ Y := ⟨ν, hν, H, xi, hxi, idx, val⟩
   let q := x.restrict f hf
   let pb := infra_75_markOver f hf x b
   let pc := infra_75_markOver f hf x (Sum.elim b Z)
@@ -440,7 +440,7 @@ theorem infra_75_product_extend
     (Equiv.sumCongr (Equiv.refl _) eyb) hprod hprod2 rfl hybν
   obtain ⟨T, g1, g2, hg1, hg2, hcomm, hval⟩ :=
     infra_78_same_level_type_amalgam (infra_75_jointOver f hf x b) (q.join yb) _ _ rfl hybν S
-  let qB : TupleOver K oneVertexShape P.scheme hμ H :=
+  let qB : GaloisTypeRep K oneVertexShape P.scheme hμ H :=
     ⟨ν, hμ, T, SystemArrow.comp yb.incl g2, P.scheme.comp yb.incl g2 yb.incl_arrow hg2,
       bIdx ⊕ β, Sum.elim (fun t => g2.mapOcc (yb.val (eyb t)))
         (fun d => g1.mapOcc (xi.mapOcc (Z d)))⟩
@@ -470,13 +470,13 @@ theorem infra_75_product_extend
   have hDm : ∀ {ι : Type u} (Z' : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ X)),
       #ι < ν → P.scheme.DiagramEq (X := Y) (Y := H)
         (typeJoint (p := (⟨ν, hμ, Y, f, hf, bIdx, fun t => b t⟩ :
-          TupleOver K oneVertexShape P.scheme hμ X)) Z') (typeJoint (p := pb) Z') := by
+          GaloisTypeRep K oneVertexShape P.scheme hμ X)) Z') (typeJoint (p := pb) Z') := by
     intro ι Z' hι
     have d := P.scheme.diagram_preserved Y H xi hxi
       (typeJoint (p := (⟨ν, hμ, Y, f, hf, bIdx, fun t => b t⟩ :
-          TupleOver K oneVertexShape P.scheme hμ X)) Z') (hα hι) (hα hι)
+          GaloisTypeRep K oneVertexShape P.scheme hμ X)) Z') (hα hι) (hα hι)
     exact infra_73_diagramEq_of_eq d (fun t => rfl) (fun t => by cases t <;> rfl)
-  let ybT : TupleOver K oneVertexShape P.scheme hν H :=
+  let ybT : GaloisTypeRep K oneVertexShape P.scheme hν H :=
     ⟨ν, hμ, T, SystemArrow.comp yb.incl g2, P.scheme.comp yb.incl g2 yb.incl_arrow hg2, bIdx,
       fun k => g2.mapOcc (yb.val (eyb k))⟩
   have hM1' : IsTiedFree pb.incl pb ybT (Equiv.refl _) := hM1
@@ -487,7 +487,7 @@ theorem infra_75_product_extend
   have hDc : ∀ {ι : Type u} (Z' : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ X)),
       #ι < ν → P.scheme.DiagramEq (X := H) (Y := Y)
         (typeJoint (p := (⟨ν, hμ, H, pb.incl, pb.incl_arrow, bIdx ⊕ β,
-          fun t => xi.mapOcc (Sum.elim b Z t)⟩ : TupleOver K oneVertexShape P.scheme hμ X)) Z')
+          fun t => xi.mapOcc (Sum.elim b Z t)⟩ : GaloisTypeRep K oneVertexShape P.scheme hμ X)) Z')
         (typeJoint (p := qL) Z') := by
     intro ι Z' hι
     have d := P.scheme.diagram_preserved Y H xi hxi (typeJoint (p := qL) Z') (hα' hι) (hα' hι)
@@ -560,7 +560,7 @@ theorem proposition_7_5_product_free (P : SingleModelData K) (σ : Cardinal.{u})
         (hf : P.scheme.permitted (X := X) (Y := Y) f)
         (bIdx : Type u) (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem _ Y)),
         #bIdx ≤ σ → AllDominated f hf bIdx b →
-        ∀ x : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) Y, x.ν = μ → #x.idx ≤ σ →
+        ∀ x : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) Y, x.ν = μ → #x.idx ≤ σ →
           IsProductTied (x.restrict f hf) (infra_75_markOver f hf x b)
             (infra_75_jointOver f hf x b) (Equiv.refl _) →
           IsTiedFree f (x.restrict f hf) x (Equiv.refl _) := by

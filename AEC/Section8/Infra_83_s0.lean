@@ -313,7 +313,7 @@ levels of `R` (Ehrenfeucht-Mostowski: every finite part is realized in an actual
 sample). REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): first piece of
 `infra_83_evaluate_on_H_general`. -/
 theorem infra_83_eval_colours_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -388,7 +388,7 @@ open FirstOrder Cardinal
 in Theorem 2.6 chooses compatible colors at all finite arities while retaining arbitrarily large
 homogeneous samples." REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): restated from a trivially true support stub to a stage of the general `Template83G` (`Lemma83GeneralStages`). -/
 theorem infra_83_homogeneous_hulls_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -571,7 +571,7 @@ is below λ by closure"). REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the 
 of `infra_83_bounded_arity_isolation_general`; its closed levels are intersected into `R` in
 `infra_83_values_general` (3363 "Let H be a well-order of a sufficiently closed input size λ"). -/
 theorem infra_83_isolation_matched_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (hpack : IsWorkingPackage W) (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ MatchedIsolation83 W T := by
   classical
@@ -706,7 +706,7 @@ REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): the mark is bounded (`hb
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): fifth piece of
 `infra_83_remove_arity_general`. -/
 theorem infra_83_ra_pullback_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (htr : GaloisTransAt83 W μ hμ) (X Y V : W.Object μ hμ)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)) (hf : W.permitted (X := X) (Y := Y) f)
     (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ V)) (hg : W.permitted (X := X) (Y := V) g)
@@ -806,7 +806,7 @@ step `infra_75s_es_step` uses all-domination only for the new list).
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): third piece of
 `infra_83_remove_arity_general`. -/
 theorem infra_83_ra_step_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X Y N : W.Object μ hμ)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)) (hf : W.permitted (X := X) (Y := Y) f)
     (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N)) (hg : W.permitted (X := X) (Y := N) g)
@@ -817,10 +817,10 @@ theorem infra_83_ra_step_general {K : AbstractElementaryClass.{u}} {S : SystemSh
     (hisoN : ∀ n, IsRelativelyIsolated (uIdx := bIdx) (cIdx := α n)
       (asTuple f hf (seqJoint b (c n))) (Equiv.refl _))
     (hGal : SameGaloisType (asTuple f hf b)
-      (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : TupleOver K S W hμ X) (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+      (⟨μ, hμ, N, g, hg, bIdx, b'⟩ : GaloisTypeRep K S W hμ X) (Equiv.refl bIdx) (Equiv.refl bIdx)) :
     ∃ d : ∀ n, α n → Occurrence K S (W.asSystem hμ N), (∀ n i, d (n + 1) (e n i) = d n i) ∧
       ∀ n, SameGaloisType (asTuple f hf (seqJoint b (c n)))
-        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : TupleOver K S W hμ X)
+        (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : GaloisTypeRep K S W hμ X)
         (Equiv.refl _) (Equiv.refl _) :=
   infra_75s_es_recursion W hW hμ X Y N f hf g hg b b' hb c e hcard hce hisoN hGal
 
@@ -856,7 +856,7 @@ and only the equality with `tp(b/X_H)` is used afterwards (3391 the recursion st
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): first piece of
 `infra_83_remove_arity_general`. -/
 theorem infra_83_ra_target_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -873,7 +873,7 @@ theorem infra_83_ra_target_general {K : AbstractElementaryClass.{u}}
       (b' : D.bIdx I hI → Occurrence K S (W.asSystem (D.hT.1 hI) V)),
       AllDominated g hg (D.bIdx I hI) b' ∧
       SameGaloisType (asTuple (D.incl I hI) (hLS.1 I hI).1 (D.b I hI))
-        (⟨#I, D.hT.1 hI, V, g, hg, D.bIdx I hI, b'⟩ : TupleOver K S W (D.hT.1 hI) (D.X I hI))
+        (⟨#I, D.hT.1 hI, V, g, hg, D.bIdx I hI, b'⟩ : GaloisTypeRep K S W (D.hT.1 hI) (D.X I hI))
         (Equiv.refl _) (Equiv.refl _) := by
   have hfin : Finite (D.bIdx I hI) := by
     obtain ⟨em, -⟩ := D.hmarkC I hI
@@ -914,7 +914,7 @@ the working package (Definition 5.2(4)); the any-list form of the union step of
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): fourth piece of
 `infra_83_remove_arity_general`. -/
 theorem infra_83_ra_union_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X Y N : W.Object μ hμ)
     (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)) (hf : W.permitted (X := X) (Y := Y) f)
     (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ N)) (hg : W.permitted (X := X) (Y := N) g)
@@ -925,7 +925,7 @@ theorem infra_83_ra_union_general {K : AbstractElementaryClass.{u}} {S : SystemS
     (hcov : ∀ o, ∃ n i, c n i = o) (hSC : StageCover83 c)
     (d : ∀ n, α n → Occurrence K S (W.asSystem hμ N)) (hd : ∀ n i, d (n + 1) (e n i) = d n i)
     (hGal : ∀ n, SameGaloisType (asTuple f hf (seqJoint b (c n)))
-      (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : TupleOver K S W hμ X)
+      (⟨μ, hμ, N, g, hg, bIdx ⊕ α n, seqJoint b' (d n)⟩ : GaloisTypeRep K S W hμ X)
       (Equiv.refl _) (Equiv.refl _)) :
     ∃ h : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ N),
       W.permitted (X := Y) (Y := N) h ∧ SystemArrow.comp f h = g ∧
@@ -934,7 +934,7 @@ theorem infra_83_ra_union_general {K : AbstractElementaryClass.{u}} {S : SystemS
   -- each stage is matched by a structural isomorphism `Y ≃ N` (one-level diagram criterion),
   -- as in `infra_75s_es_lists`
   have hGalc : ∀ n, SameGaloisType (asTuple f hf (c n))
-      (⟨μ, hμ, N, g, hg, α n, d n⟩ : TupleOver K S W hμ X) (Equiv.refl _) (Equiv.refl _) := by
+      (⟨μ, hμ, N, g, hg, α n, d n⟩ : GaloisTypeRep K S W hμ X) (Equiv.refl _) (Equiv.refl _) := by
     intro n
     obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩ := hGal n
     exact ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, fun k => hval (Sum.inr k)⟩
@@ -1281,7 +1281,7 @@ the Corollary 6.16 family `r_i : Y → X` of 3348 at the sample level.
 REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): the sample half of
 `infra_83_samples_language_general`; the expansion half is `infra_83_sample_expansion_general`. -/
 theorem infra_83_samples_high_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -1411,7 +1411,7 @@ Lemma 8.2 extends the isomorphism (3317 "An isomorphism e: X ≃ X' extends to a
 (X, Y, b) ≃ (X', Y', b')"). REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): new stub;
 the class is Lemma 8.2's (`infra_82_iso_extend_eligible`), with its hypotheses. -/
 theorem infra_83_value_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
@@ -1552,7 +1552,7 @@ of the general `Template83G`. Proof: the inclusions and the transported `F^b(f)`
 are componentwise strong system arrows carrying the distinguished data (`ddIncl`, `ddL`, `ddOrdX`,
 `ddOrdY`), hence arrows of `C` (`Section8Arrows`). -/
 theorem infra_83_vertex_ls_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -1741,12 +1741,12 @@ noncomputable def ws (v : S.Vertex) : (LS83.lsW K).Structure (C.V v) :=
 /-- Chosen representing labels (3347 "For each element of a chart choose a representing label
 and its finite list of positions"). -/
 noncomputable def repJ (v : S.Vertex) (x : ((W.asSystem C.Sm.M.hμ C.Sm.M.X).obj v).carrier) :
-    SupportTerm (fs.Lab v) (fs.arity v) C.Sm.J.α :=
+    EMTerm (fs.Lab v) (fs.arity v) C.Sm.J.α :=
   (fs.realize_surjective v ((C.Sm.eJ v).symm x)).choose
-noncomputable def repZ (v : S.Vertex) (y : C.V v) : SupportTerm (fs.Lab v) (fs.arity v) C.Sm.Z.α :=
+noncomputable def repZ (v : S.Vertex) (y : C.V v) : EMTerm (fs.Lab v) (fs.arity v) C.Sm.Z.α :=
   (fs.realize_surjective v ((C.Sm.eZ v).symm y)).choose
 noncomputable def repL (v : S.Vertex) (y : C.V v) :
-    SupportTerm (fs.Lab v) (fs.arity v) (C.Sm.J.α ⊕ₗ C.Sm.Wo.α) :=
+    EMTerm (fs.Lab v) (fs.arity v) (C.Sm.J.α ⊕ₗ C.Sm.Wo.α) :=
   (fs.realize_surjective v ((C.Sm.eL v).symm (C.Sm.toL.onVertex v y))).choose
 
 /-- The representation of an occurrence in chart `s`, as a label and positions in the carrier. -/
@@ -2018,7 +2018,7 @@ distinguished sequence is indexed by `Z` with slot 0 the chart `Z` and slot 1 (`
 retraction indices through `#Z = μ = #index` (3361 "a long ordinal-indexed sequence bundling an
 increasing sequence in each order sort and a sequence of distinct retraction indices"). -/
 theorem infra_83_sample_expansion_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -2141,7 +2141,7 @@ Bounded stages use `Template83G.smallF` (values of `F^b` on finite suborders are
 REPAIR OF STUB DECOMPOSITION (Dec 9; not of the paper): second piece of
 `infra_83_remove_arity_general`. -/
 theorem infra_83_ra_exhaust_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -2274,7 +2274,7 @@ all-dominated over X + b. ... Expand a sample by sorts for the orders and charts
 maps, the inclusions, and the mark. ... This is one fixed set-sized finitary expansion."
 REPAIR OF STUB DECOMPOSITION (Dec 8 night; not of the paper): restated from a trivially true support stub to a stage of the general `Template83G` (`Lemma83GeneralStages`). -/
 theorem infra_83_samples_language_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)
@@ -2320,7 +2320,7 @@ horizontal arity with the vertex witness models (`_ra_exhaust_`), the recursion 
 levels carry `hRA : RemoveArityLevels83 W P R` (3363 "a sufficiently closed input size λ"),
 supplied in `infra_83_values_general`. -/
 theorem infra_83_remove_arity_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso)

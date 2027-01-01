@@ -112,7 +112,7 @@ def ProductIndependentTied {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
     (L : TupleList W hμ A) : Prop :=
   ∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-    ∃ (joint : TupleOver K S W hμ A)
+    ∃ (joint : GaloisTypeRep K S W hμ A)
       (E : (Σ i, (L.one (ix i)).idx) ≃ joint.idx),
       IsFiniteProductTied n (fun i => L.one (ix i)) joint E ∧
       SameGaloisType (L.subConcat n ix) joint E (Equiv.refl joint.idx)
@@ -129,8 +129,8 @@ abbrev AllDominatedIncrement (C : TiedListWitnessingChain L) : Prop :=
 /-- The finite selection `(b_{ix s})_s` of marks, as a tuple over `A` hosted with a coupled
 tuple `x` over `M_δ`. -/
 def selectionOver (C : TiedListWitnessingChain L)
-    (x : TupleOver K S W hμ (C.stage ⊤)) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K S W hμ A where
+    (x : GaloisTypeRep K S W hμ (C.stage ⊤)) (n : ℕ)
+    (ix : Fin n → L.δ) : GaloisTypeRep K S W hμ A where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -141,8 +141,8 @@ def selectionOver (C : TiedListWitnessingChain L)
 
 /-- Joint of a coupled tuple `x` with a finite selection of marks, over `A`. -/
 def jointWith (C : TiedListWitnessingChain L)
-    (x : TupleOver K S W hμ (C.stage ⊤)) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K S W hμ A where
+    (x : GaloisTypeRep K S W hμ (C.stage ⊤)) (n : ℕ)
+    (ix : Fin n → L.δ) : GaloisTypeRep K S W hμ A where
   ν := x.ν
   hν := x.hν
   host := x.host

@@ -59,21 +59,21 @@ theorem infra_85_place_list {fs : W.template.FiniteSupport}
     let pl : Placement (SigLab fs) (sigArity fs) I α :=
       { J := I, f := e, z := fun a => rep (f.mapOcc (v a)) }
     refine ⟨pl, N.natDiag_of_diagramEq _ _ hμ hμ I I hI hI (hlen hβ) (hlen hβ) e e ?_⟩
-    have hs : (fun c => N.occ hμ I hI (SupportTerm.along e (pl.joint (dstTerm ∘ p) c))) =
+    have hs : (fun c => N.occ hμ I hI (EMTerm.along e (pl.joint (dstTerm ∘ p) c))) =
         f.mapOcc ∘ Sum.elim v (src ∘ p) := by
       funext c; cases c with
       | inl a =>
-        change N.occ hμ I hI (SupportTerm.along e (rep (f.mapOcc (v a)))) = _
-        rw [show ∀ t, SupportTerm.along e t = t from fun t => SupportTerm.along_refl t]
+        change N.occ hμ I hI (EMTerm.along e (rep (f.mapOcc (v a)))) = _
+        rw [show ∀ t, EMTerm.along e t = t from fun t => EMTerm.along_refl t]
         exact hrep _
       | inr b =>
-        change N.occ hμ I hI (SupportTerm.along e (SupportTerm.along e (dstTerm (p b)))) =
+        change N.occ hμ I hI (EMTerm.along e (EMTerm.along e (dstTerm (p b)))) =
           chart.mapOcc (g.mapOcc (src (p b)))
-        rw [show ∀ t, SupportTerm.along e t = t from fun t => SupportTerm.along_refl t,
-          show ∀ t, SupportTerm.along e t = t from fun t => SupportTerm.along_refl t]
+        rw [show ∀ t, EMTerm.along e t = t from fun t => EMTerm.along_refl t,
+          show ∀ t, EMTerm.along e t = t from fun t => EMTerm.along_refl t]
         exact (hrep _).trans (congrArg chart.mapOcc (hp b))
     rw [hs]
-    simp only [e, SupportTerm.along_refl]
+    simp only [e, EMTerm.along_refl]
     have hq : (fun c => N.occ hμ I hI (q p c)) = toG.mapOcc ∘ Sum.elim v (src ∘ p) :=
       funext fun _ => hrep _
     rw [hq]
@@ -94,18 +94,18 @@ theorem infra_85_place_list {fs : W.template.FiniteSupport}
   obtain ⟨back, hback, hfix⟩ := (W.diagram_iso (N.pres hμ J hJ) B _ _ hA).1
     (W.diagram_symm _ _ _ _ (W.diagram_preserved B _ f hf dst hA hA))
   refine ⟨fun a => back.mapOcc (N.occ hμ J hJ (z a)), fun {β} p hβ => ?_⟩
-  let jt := Sum.elim z (fun b => SupportTerm.along slot (dstTerm (p b)))
-  have heq : pl.joint (dstTerm ∘ p) = fun c => SupportTerm.along inc (jt c) := by
+  let jt := Sum.elim z (fun b => EMTerm.along slot (dstTerm (p b)))
+  have heq : pl.joint (dstTerm ∘ p) = fun c => EMTerm.along inc (jt c) := by
     funext c; cases c with
     | inl a => exact (hz a).symm
-    | inr b => exact SupportTerm.ext_of_label_eq rfl fun _ => (hslot _).symm
+    | inr b => exact EMTerm.ext_of_label_eq rfl fun _ => (hslot _).symm
   have hd : N.NatDiag (pl.joint (dstTerm ∘ p)) (q p) := hpl hβ p
-  have hqe : q p = fun c => SupportTerm.along e (q p c) :=
-    funext fun _ => (SupportTerm.along_refl _).symm
+  have hqe : q p = fun c => EMTerm.along e (q p c) :=
+    funext fun _ => (EMTerm.along_refl _).symm
   rw [heq, hqe] at hd
   have hread := N.natDiag_of_along jt (q p) inc e hd hμ hμ J I hJ hI
     (hlen hβ) (hlen hβ) (OrderIso.refl J).toOrderEmbedding e
-  simp only [e, SupportTerm.along_refl] at hread
+  simp only [e, EMTerm.along_refl] at hread
   have hsource : (fun c => N.occ hμ I hI (q p c)) = toG.mapOcc ∘ Sum.elim v (src ∘ p) :=
     funext fun _ => hrep _
   rw [hsource] at hread
@@ -116,7 +116,7 @@ theorem infra_85_place_list {fs : W.template.FiniteSupport}
   rintro (a | b)
   · rfl
   · have hh : N.occ hμ J hJ (jt (.inr b)) = f.mapOcc (dst (p b)) := by
-      change N.occ hμ J hJ (SupportTerm.along slot (dstTerm (p b))) =
+      change N.occ hμ J hJ (EMTerm.along slot (dstTerm (p b))) =
         arr.mapOcc (chart.mapOcc (dst (p b)))
       exact (((N.atLevel hμ).pushOcc_term slot hI hJ _ _).symm.trans
         (congrArg ((N.atLevel hμ).pushOcc slot hI hJ) (hrep _))).trans

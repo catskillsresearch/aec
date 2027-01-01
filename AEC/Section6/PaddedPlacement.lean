@@ -370,7 +370,7 @@ theorem infra_69_pad_stage_card {σ b β₀ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ
 
 /-! ## The obstruction -/
 
-variable [CategoricalUnbounded K] {E : OrderPresentation K} {D : StableDiagram K}
+variable [CategoricalInUnboundedlyMany K] {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
 
 /-- **Infra `infra_69_pad_obstruction`.** One placement solves every prescription of size at
 most the test size `β₀`, once the `σ⁺` profile recursion from `β₀` fits under `‖E(I)‖`.

@@ -110,10 +110,10 @@ theorem DistinguishedData.exists_fixedPrefix (DD : DistinguishedData W)
         N.arrow hμ hν (J ⊕ₗ I) (J ⊕ₗ I') (sumLexEmbedRight f) (sz hμ I hI) (sz hν I' hI')
       natural := by
         intro μ ν hμ hν I I' _ _ _ _ _ _ hI hI' α hα hα' v t U hU ρ
-        let q (i : α) : SupportTerm (SplitLabel (fs.Lab (v i)) (fs.arity (v i)) J)
+        let q (i : α) : EMTerm (SplitLabel (fs.Lab (v i)) (fs.arity (v i)) J)
             SplitLabel.arity' U :=
           ⟨(t i).label, fun k => ⟨(t i).pos k, hU i k⟩, (t i).increasing.codRestrict _⟩
-        let s (i : α) : SupportTerm (General.SigLab fs) (General.sigArity fs) (J ⊕ₗ U) :=
+        let s (i : α) : EMTerm (General.SigLab fs) (General.sigArity fs) (J ⊕ₗ U) :=
           ⟨⟨v i, (q i).unsplit.label⟩, (q i).unsplit.pos, (q i).unsplit.increasing⟩
         let g := OrderEmbedding.subtype (· ∈ U)
         have d := N.natDiag_transfer s hμ hν (J ⊕ₗ I) (J ⊕ₗ I') (sz hμ I hI)
@@ -123,19 +123,19 @@ theorem DistinguishedData.exists_fixedPrefix (DD : DistinguishedData W)
           apply congrArg (Sigma.mk (v i))
           apply congrArg (N.e hμ _ _ _)
           apply congrArg (fs.realize _)
-          exact SupportTerm.ext_of_label_eq rfl fun k =>
+          exact EMTerm.ext_of_label_eq rfl fun k =>
             congrFun (sumLexEmbedRight_splitPos g (q i).label (q i).pos) k
         · funext i
           apply congrArg (Sigma.mk (v i))
           apply congrArg (N.e hν _ _ _)
           apply congrArg (fs.realize _)
-          exact SupportTerm.ext_of_label_eq rfl fun k =>
+          exact EMTerm.ext_of_label_eq rfl fun k =>
             congrFun (sumLexEmbedRight_splitPos ρ (q i).label (q i).pos) k }
   refine ⟨J, inferInstance, inferInstance,
     package_of_padded (W.isWorkingPackageCore_withTemplate F hw.core) N', ?_⟩
   let X := N.pres hκ J hJ
   let v (i : DD.idx X) := (DD.dat X i).1
-  have rep (i : DD.idx X) : ∃ t : SupportTerm (fs.Lab (v i)) (fs.arity (v i)) J,
+  have rep (i : DD.idx X) : ∃ t : EMTerm (fs.Lab (v i)) (fs.arity (v i)) J,
       N.e hκ J hJ (v i) (fs.realize _ t) = (DD.dat X i).2 := by
     obtain ⟨x, hx⟩ := (N.e hκ J hJ (v i)).surjective (DD.dat X i).2
     obtain ⟨t, rfl⟩ := fs.realize_surjective (v i) x
@@ -159,7 +159,7 @@ theorem DistinguishedData.exists_fixedPrefix (DD : DistinguishedData W)
   rw [← ht i, action, fs.realize_map]
   apply congrArg (N.e hμ _ _ _)
   apply congrArg (fs.realize _)
-  refine SupportTerm.ext_of_label_eq ?_ ?_
+  refine EMTerm.ext_of_label_eq ?_ ?_
   · rfl
   intro k
   change (sumLexEmbedLeftIncl J I) ((t i).pos k) = splitPos (lab i) _ k

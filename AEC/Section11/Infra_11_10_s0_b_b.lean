@@ -30,8 +30,8 @@ open FirstOrder Cardinal
 /-- Exchange of chosen basis pieces (aec.tex 4494, Lemma 11.4): for a pointed arrow `g : X → Y`
 with complementary pieces `extra` and any witnessing partition `R` of `X`, the pieces
 `g(R_s) ∪ extra_s` form a witnessing partition of `Y`, and `g(R_s)` misses `extra_s`. -/
-theorem infra_11_10_tb_exchange (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_10_tb_exchange (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (g : GeometricArrow K X Y) (hg : g.IsPointed PX PY)
     (extra : ∀ s, s ∈ L → Set (Y.vertex s).carrier) (hpe : IsPieceExtension g extra)
@@ -229,7 +229,7 @@ open FirstOrder Cardinal
 
 /-- Arrows of stages compose. -/
 theorem infra_11_10_tb_le_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β → Occurrence K S (W.asSystem hμ X)}
     {J : Type u} {b : J → Bool} {a a' a'' : TbStage w f b}
@@ -283,11 +283,11 @@ open FirstOrder Cardinal
 /-- The rich leaf (aec.tex 4496): from a stage that has passed every level, a root-rich extension
 of `X` with all marked tuples jointly fresh and the diagrams of every level. -/
 theorem infra_11_10_tb_leaf_rich {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β → Occurrence K S (W.asSystem hμ X)}
-    {J : Type u} {b : J → Bool} [CategoricalUnbounded K]
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hrich : RichExtensionsAt D n L μ)
+    {J : Type u} {b : J → Bool} [CategoricalInUnboundedlyMany K]
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hrich : RichExtensionsAt D n L μ)
     (hβ : #β < μ) (a : TbStage w f b) (hdone : a.done = Set.univ) :
     ∃ (V : W.Object μ hμ) (sfV : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ V))
       (gV : GeometricArrow K (Gb.G X) (Gb.G V))
@@ -396,11 +396,11 @@ open FirstOrder Cardinal
 /-- Limit step (aec.tex 4494): a coherent chain of stages, of length below `μ`, has a stage
 above it, with coherent arrows. -/
 theorem infra_11_10_tb_limit {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β → Occurrence K S (W.asSystem hμ X)}
-    {J : Type u} {b : J → Bool} [CategoricalUnbounded K]
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hβ : #β < μ)
+    {J : Type u} {b : J → Bool} [CategoricalInUnboundedlyMany K]
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hβ : #β < μ)
     {I : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempty I] (hI : #I < μ)
     (cf : I → TbStage w f b)
     (kg : ∀ i j, i ≤ j → GeometricArrow K (Gb.G (cf i).V) (Gb.G (cf j).V))

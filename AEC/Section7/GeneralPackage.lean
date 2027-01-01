@@ -44,7 +44,7 @@ This board entry covers the twelve numbered declarations below and `general_leve
 each with its own hypotheses and tail. It is not a theorem giving all twelve paper results
 for an arbitrary `W` on one common tail.
 
-* **Arbitrary shape and working scheme.** Under `CategoricalUnbounded K` and Convention 5.3,
+* **Arbitrary shape and working scheme.** Under `CategoricalInUnboundedlyMany K` and Convention 5.3,
   `general_levelClosure` gives an unbounded closure tail inside the supplied subclass `T5`.
   Proposition 6.15 uses a natural presentation of `W.template` on admissible orders; 6.16
   gives approximate retractions, and 6.17 gives tied descent across levels. In Section 7,
@@ -81,10 +81,10 @@ def levelClosure_single (P : SingleModelData K) : General.LevelClosure P.scheme 
 Proposition 4.8 (placed-testing bound `g`) for a class categorical in unboundedly many cardinals, as
 in the proof of Proposition 5.6. -/
 noncomputable def singleModelData_of_categorical (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] : SingleModelData K :=
-  let D : StableDiagram K := Classical.choice (proposition_4_2 K)
+    [CategoricalInUnboundedlyMany K] : SingleModelData K :=
+  let D : StabilizedTypeDiagram K := Classical.choice (proposition_4_2 K)
   let hEx := exists_orderPresentation_of_categoricalUnbounded K
-  let E : OrderPresentation K := Classical.choose hEx
+  let E : EMBlueprint K := Classical.choose hEx
   let hE := (Classical.choose_spec hEx).1
   let hg := exists_placedTester E D
   ⟨D, Classical.choose hg, E, hE, (Classical.choose_spec hg).2.2⟩
@@ -99,7 +99,7 @@ gives arbitrarily large members of T strictly closed under that bound. ... For a
 refinement ... use {µ ∈ T: sup(T ∩ µ) = µ > 0}." Proof: the K-level data `D, g, E`
 (`singleModelData_of_categorical`) and the tower of `infra_78_closedTowerT_sup_mem`, whose successive
 members are chosen in `T`. No claim that all eligible levels are closure points is made. -/
-theorem general_levelClosure [CategoricalUnbounded K] {S : SystemShape.{u}} (W : WorkingScheme K S)
+theorem general_levelClosure [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}} (W : WorkingScheme K S)
     (_hW : IsWorkingPackage W) (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     Nonempty (General.LevelClosure W T5) :=
   ⟨⟨singleModelData_of_categorical K, fun κ =>
@@ -133,7 +133,7 @@ orders ("We may take J, Z, and a further order W, to be padded dense orders"). P
 `general_615_tower_exhaust` (steps `general_615_realize_in_substrip`, `general_615_tower_step`). -/
 theorem general_proposition_6_15 {S : SystemShape.{u}} (W : WorkingScheme K S)
     (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    [CategoricalInUnboundedlyMany K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (fs : W.template.FiniteSupport) {Adm : ∀ (J : Type u) [LinearOrder J], Prop}
     (G : General.NaturalPresentation W fs Adm) :
     ∃ T, ∃ hT : Tail W.eligible T,
@@ -231,7 +231,7 @@ theorem ret_padded (J : Type u) [LinearOrder J] [WellFoundedLT J] : IsPadded J :
 levels. Two arbitrary unbounded tails need not intersect. Public for Section 8 ports that
 compose Galois types via `General.isolation_trans`. -/
 theorem retAmalgamationTail {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    [CategoricalInUnboundedlyMany K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T), General.AmalgamationAt W (Tail.mem hT hμ) ∧
@@ -293,7 +293,7 @@ theorem retAmalgamationTail {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : 
     exact (hlf v z).trans (hrg v z).symm
   intro A B incl hincl
   obtain ⟨ψ, hψ, -⟩ := (W.diagram_iso P A _ _ h0).1 (W.diagram_empty P A)
-  let val (v : S.Vertex) (t : SupportTerm (fs.Lab v) (fs.arity v) (RetWell μ)) :=
+  let val (v : S.Vertex) (t : EMTerm (fs.Lab v) (fs.arity v) (RetWell μ)) :=
     ψ.onVertex v (G.e hel (RetWell μ) hR v (fs.realize v t))
   -- The retraction for `i` fixes the realization of every term supported off block `i`.
   have one (i : lvlOrder μ) : ∃ r : SystemArrow K S (W.asSystem hel B) (W.asSystem hel A),
@@ -340,7 +340,7 @@ theorem retAmalgamationTail {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : 
 each occurrence of `A` is moved only finitely often. Present `A` on `RetWell μ` and
 apply Proposition 6.15 over the complement of each block. -/
 theorem general_corollary_6_16 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    [CategoricalInUnboundedlyMany K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A B : W.Object μ (Tail.mem hT hμ))
@@ -504,7 +504,7 @@ mixed sequence-move into `A'`, the actual type over `A` answers with the type ov
 `lemma_6_17_untied`). For each bounded query choose more retractions than its exception
 bound, and use saturation to move the query over both the sequence and the retraction images. -/
 theorem general_lemma_6_17 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    [CategoricalInUnboundedlyMany K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
@@ -558,12 +558,12 @@ through restrictions / Prop 7.3 “extension of `q`”).
 
 Full `IsRelativelyIsolated qB` over `B` needs a tied-free `u`-marginal; see `lemma_7_2_tied`. -/
 theorem general_lemma_7_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
+    [CategoricalInUnboundedlyMany K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
     ∃ T, ∃ hT : Tail W.eligible T,
       T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T) (A : W.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K S W (Tail.mem hT hμ) A)
+        (q : GaloisTypeRep K S W (Tail.mem hT hμ) A)
         {uIdx c0Idx c1Idx : Type u}
         (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
         q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
@@ -575,7 +575,7 @@ theorem general_lemma_7_2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
               (W.asSystem (Tail.mem hT hμ) A)
               (W.asSystem (Tail.mem hT hμ) B))
             (hf : W.permitted (X := A) (Y := B) f)
-            (qB : TupleOver K S W (Tail.mem hT hμ) B)
+            (qB : GaloisTypeRep K S W (Tail.mem hT hμ) B)
             (eB : q.idx ≃ qB.idx),
             qB.ν = μ →
             SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →

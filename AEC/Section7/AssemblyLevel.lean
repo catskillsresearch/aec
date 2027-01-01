@@ -35,7 +35,7 @@ variable {K : AbstractElementaryClass.{u}}
 def infra_78_matrix_assembly_level_statement (P : SingleModelData K) : Prop :=
   ∀ μ (hμ : μ ∈ infra_78_closedTail P)
     (X : P.scheme.Object μ (Tail.mem (infra_78_closedTail_tail P) hμ))
-    (p : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_78_closedTail_tail P) hμ) X)
+    (p : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_78_closedTail_tail P) hμ) X)
     (θ : Cardinal.{u}),
     Finite p.idx → p.ν = μ → aleph0 ≤ θ → θ < μ →
     ∃ (U : P.scheme.Object μ (Tail.mem (infra_78_closedTail_tail P) hμ))
@@ -80,7 +80,7 @@ the same list is an approximation sequence for any tuple over `X` with the same 
 of size `≤ τ` (here: the mark restricted to `X` at the isolated stage). -/
 noncomputable def infra_78_seq_diagram_transfer {P : SingleModelData K} {ν : Cardinal.{u}}
     {hν : ν ∈ P.eligible} {X : P.scheme.Object ν hν}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hν X} (e : t1.idx ≃ t2.idx)
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hν X} (e : t1.idx ≃ t2.idx)
     (seq : ApproximationSequence t1)
     (hD : ∀ {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hν X)),
       #β ≤ seq.τ →

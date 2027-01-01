@@ -12,7 +12,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
 
 /-- Construct the named zero stage before choosing a common level. A matching pair
 supplies its own target for primeness, via the named isomorphism onto its base. -/

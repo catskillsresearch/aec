@@ -37,9 +37,9 @@ def kindOf (env : Environment) (n : Name) (info : ConstantInfo) : String :=
 def main : IO Unit := do
   initSearchPath (← findSysroot)
   let env ← importModules #[{ module := `Solution }, { module := `AECAudit }] {}
-  -- 1. Compute exact kernel closure of theorem_1_2 and theorem_1_3
+  -- 1. Compute exact kernel closure of shelah_eventual_categoricity_uniform and eventually_categorical_of_unbounded
   let mut closure : NameSet := {}
-  let mut stack : Array Name := #[`AEC.theorem_1_2, `AEC.theorem_1_3]
+  let mut stack : Array Name := #[`AEC.shelah_eventual_categoricity_uniform, `AEC.eventually_categorical_of_unbounded]
   while !stack.isEmpty do
     let n := stack.back!
     stack := stack.pop

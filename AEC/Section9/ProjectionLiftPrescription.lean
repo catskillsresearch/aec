@@ -27,7 +27,7 @@ def restrictSource {T : Set Cardinal.{u}} (hT : EligibleSubclass C.eligible T) :
 /-- Construct the lifted prescription, including mixed tied stationarity, on one common
 eligible refinement. Only the projected prescription is input. The source needs a vertex
 to read the inequality between the levels of an arrow (for cubes, take the empty face). -/
-theorem exists_liftPrescription [CategoricalUnbounded K] (v : S.Vertex)
+theorem exists_liftPrescription [CategoricalInUnboundedlyMany K] (v : S.Vertex)
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D) (cmp : P.Comparison)
     (T₀ : Set Cardinal.{u}) (h₀ : EligibleSubclass C.eligible T₀)
     (r : StationaryPrescription K S' D) (hr : r.TiedAlongGeneral) :

@@ -30,7 +30,7 @@ open FirstOrder Cardinal
 
 /-- Choose `λ₀` closed under the single-model package and the singleton-type bound, and a model
 of that cardinality. -/
-theorem infra_10_2_base (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
+theorem infra_10_2_base (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] :
     ∃ lam0 : Cardinal.{u}, aleph0 ≤ lam0 ∧ LamClosedLevel K lam0 ∧
       ∃ M0 : Model K.τ, K.Mem M0 ∧ Model.card M0 = lam0 := by
   obtain ⟨lam0, -, h⟩ := exists_lamClosedLevel K ℵ₀
@@ -81,7 +81,7 @@ theorem SR.injective {s s' : K.τ.Structure (TCar lam0)} {f : TCar lam0 → TCar
 
 /-- The union of a chain of length `κ ≤ λ₀` of λ₀-models on the fixed carrier, again on the fixed
 carrier, with its universal property (Definition 1.1 chain axioms). -/
-theorem union_on_carrier [CategoricalUnbounded K] (hL : LamClosedLevel K lam0) (κ : Ordinal.{u}) (hκ0 : κ ≠ 0)
+theorem union_on_carrier [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K lam0) (κ : Ordinal.{u}) (hκ0 : κ ≠ 0)
     (hκ : κ ≤ lam0.ord) (s : ∀ i, i < κ → K.τ.Structure (TCar lam0))
     (h : ∀ i j, i < κ → j < κ → TCar lam0 → TCar lam0)
     (hs : ∀ i hi, K.Mem (TM K (s i hi)))
@@ -200,7 +200,7 @@ theorem map_id {F : TFan K lam0 Λ} (hF : F.Valid) : F.Map F (idMM (lam0 := lam0
 
 /-- Limit stage of a continuous chain of fans: unions of the bases and, separately for each index,
 of the realizing models (aec.tex 4004). -/
-theorem fan_limit [CategoricalUnbounded K] (hL : LamClosedLevel K lam0) (κ : Ordinal.{u})
+theorem fan_limit [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K lam0) (κ : Ordinal.{u})
     (hκ0 : κ ≠ 0) (hκ : κ ≤ lam0.ord) (G : ∀ i, i < κ → TFan K lam0 Λ)
     (Mf : ∀ i j, i < κ → j < κ → MM lam0 Λ) (hV : ∀ i hi, (G i hi).Valid)
     (hM : ∀ i j hi hj, i ≤ j → (G i hi).Map (G j hj) (Mf i j hi hj).1 (Mf i j hi hj).2)
@@ -296,7 +296,7 @@ theorem choose_maps {κ : Ordinal.{u}} {G : ∀ i, i < κ → TFan K lam0 Λ}
 end Chain102
 
 /-- Transfinite construction of a continuous coherent chain of fans of length `δ ≤ λ₀`. -/
-theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_chain (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hL : LamClosedLevel K lam0) {Λ : Type u}
     (δ : Ordinal.{u}) (hδ : δ ≤ lam0.ord) (F0 : TFan K lam0 Λ) (h0 : F0.Valid)
     (Good : Ordinal.{u} → TFan K lam0 Λ → TFan K lam0 Λ → (TCar lam0 → TCar lam0) →
@@ -497,9 +497,9 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- More than λ₀ pairwise different λ₀-types over a λ₀-model contradict the type bound. -/
-theorem infra_10_2_count (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_count (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hL : LamClosedLevel K lam0) {B : Model K.τ} (hB : K.Mem B)
-    (hBc : Model.card B = lam0) (r : (ℕ → TCar lam0) → LamType K lam0 B)
+    (hBc : Model.card B = lam0) (r : (ℕ → TCar lam0) → SingletonGaloisType K lam0 B)
     (hr : ∀ b b', b ≠ b' → ¬ (r b).Same (r b')) : False := by
   classical
   have hCL := hL.closedLevel
@@ -531,7 +531,7 @@ section
 /-!
 # Hole tip `infra_10_2_delta`
 
-The legacy strong-copy invariant used by `MinimalData`. The full stabilized diagram is
+The legacy strong-copy invariant used by `MinimalTypeData`. The full stabilized diagram is
 chosen separately in the named construction of `infra_10_6_scheme`.
 -/
 
@@ -583,13 +583,13 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Every model of size λ₀ carries a nonalgebraic singleton type. -/
-theorem infra_10_2_nonalg (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_nonalg (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hL : LamClosedLevel K lam0) (A : Model K.τ) (hA : K.Mem A)
-    (hAc : Model.card A = lam0) : Nonempty (LamType K lam0 A) := by
+    (hAc : Model.card A = lam0) : Nonempty (SingletonGaloisType K lam0 A) := by
   classical
   have hCL := hL.closedLevel
   have hinf : aleph0 ≤ lam0 := hL.1.le
-  have hls0 : ls K ≤ lam0 := hCL.ls_lt.le
+  have hls0 : lsNumber K ≤ lam0 := hCL.ls_lt.le
   have hlt : lam0 < Order.succ lam0 := Order.lt_succ lam0
   obtain ⟨Bm, ι, hBm, hι, hBmc⟩ := exists_extend_to_card K (singleModelData_of_categorical K).E
     lam0 (Order.succ lam0) hinf hls0 hlt.le hCL.cat A hA hAc
@@ -684,7 +684,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_2_testing_at (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_testing_at (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     (lam0 : Cardinal.{u}) (hD0 : LamClosedLevel K lam0) :
     ∀ (μ : Cardinal.{u}), ClosedLevel K (singleModelData_of_categorical K).E (singleModelData_of_categorical K).D (singleModelData_of_categorical K).g μ →
     ∀ (B N N₀ : Model K.τ), Model.card B = μ → Model.card N = μ → Model.card N₀ = μ →
@@ -692,7 +692,7 @@ theorem infra_10_2_testing_at (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       (g₀ : Language.Embedding K.τ B.carrier N₀.carrier),
       K.Mem N → K.Mem N₀ → K.Strong g → K.Strong g₀ →
       ∀ (n : ℕ) (xs : Fin n → N.carrier) (ys : Fin n → N₀.carrier),
-        (∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + ls K → ∀ Z : β → B.carrier,
+        (∀ (β : Type u), #β ≤ (singleModelData_of_categorical K).g aleph0 + lsNumber K → ∀ Z : β → B.carrier,
           JointAgree (singleModelData_of_categorical K).D lam0 xs ys (g ∘ Z) (g₀ ∘ Z)) →
         ∃ (N' : Model K.τ) (h : Language.Embedding K.τ N.carrier N'.carrier)
           (h₀ : Language.Embedding K.τ N₀.carrier N'.carrier),
@@ -701,8 +701,8 @@ theorem infra_10_2_testing_at (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   classical
   intro μ hμ B N N₀ hBc hNc hN₀c hB g g₀ hN hN₀ hg hg₀ n xs ys htest
   set SM := singleModelData_of_categorical K
-  set σ₀ := SM.g aleph0 + ls K
-  have hls : aleph0 ≤ ls K := (isLSBound_ls K).1
+  set σ₀ := SM.g aleph0 + lsNumber K
+  have hls : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
   have hσ₀inf : aleph0 ≤ σ₀ := hls.trans le_add_self
   have hσ₀l : σ₀ < lam0 :=
     Cardinal.add_lt_of_lt (hD0.1.le) (hD0.closedLevel.g_lt le_rfl hD0.1) hD0.closedLevel.ls_lt

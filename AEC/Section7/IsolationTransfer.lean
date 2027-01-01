@@ -43,8 +43,8 @@ theorem infra_78_tiedFreeMixed_host_transfer {P : SingleModelData K} {ν μ : Ca
     {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    (p₁ p₂ : TupleOver K oneVertexShape P.scheme hν A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p₂.idx ≃ qB.idx)
+    (p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hν A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p₂.idx ≃ qB.idx)
     (h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
       (P.scheme.asSystem p₂.hν p₂.host))
     (hh : P.scheme.permitted (X := p₁.host) (Y := p₂.host) h) (e : p₁.idx ≃ p₂.idx)
@@ -136,7 +136,7 @@ theorem infra_78_isolation_over_shrink (P : SingleModelData K) (σ : Cardinal.{u
     {B : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT)}
     (jA : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ A) (P.scheme.asSystem _ B))
     (hjA : P.scheme.permitted (X := A) (Y := B) jA)
-    (q : TupleOver K oneVertexShape P.scheme _ B) (hqν : q.ν = μ)
+    (q : GaloisTypeRep K oneVertexShape P.scheme _ B) (hqν : q.ν = μ)
     (gu : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ A) (P.scheme.asSystem hℓ U))
     (hgu : P.scheme.permitted (X := A) (Y := U) gu)
     (jU : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ U) (P.scheme.asSystem q.hν q.host))
@@ -149,9 +149,9 @@ theorem infra_78_isolation_over_shrink (P : SingleModelData K) (σ : Cardinal.{u
     (hT : IsTiedFreeMixed jA (q.restrict jA hjA) q (Equiv.refl _))
     (hIso : IsRelativelyIsolated q eA) :
     IsRelativelyIsolated (⟨ℓ, hℓ, U, gu, hgu, q.idx, vA⟩ :
-      TupleOver K oneVertexShape P.scheme hℓ A) eA := by
+      GaloisTypeRep K oneVertexShape P.scheme hℓ A) eA := by
   classical
-  let qA : TupleOver K oneVertexShape P.scheme hℓ A := ⟨ℓ, hℓ, U, gu, hgu, q.idx, vA⟩
+  let qA : GaloisTypeRep K oneVertexShape P.scheme hℓ A := ⟨ℓ, hℓ, U, gu, hgu, q.idx, vA⟩
   have hσ2 : σ ≤ infra_76_sigma2 P σ :=
     (infra_76_lt_h P σ).le.trans (infra_76_lt_h P _).le
   have hidxℓ : #q.idx < ℓ :=
@@ -238,7 +238,7 @@ theorem infra_78_isolation_over_A (hidx : #(uIdx ⊕ cIdx) ≤ σ)
             ∀ c : J → Occurrence K oneVertexShape (P.scheme.asSystem hℓel U),
             IsRelativelyIsolated
               (⟨ℓ, hℓel, U, gu, trivial, uIdx ⊕ J, Sum.elim bU c⟩ :
-                TupleOver K oneVertexShape P.scheme hℓel A)
+                GaloisTypeRep K oneVertexShape P.scheme hℓel A)
               (Equiv.refl (uIdx ⊕ J)) := by
   classical
   have hpad := infra_78_padSeed_of_closed ρ hℓel s0 hseed

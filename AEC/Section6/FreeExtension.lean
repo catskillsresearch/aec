@@ -14,11 +14,11 @@ open Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
 
 /-- The same tuple, read over the source of an arrow `A → B` by composing inclusions. -/
-def TupleOver.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+def GaloisTypeRep.restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
     {A : W.Object μ hμ} {B : W.Object ν hν}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hν B) : TupleOver K S W hμ A where
+    (q : GaloisTypeRep K S W hν B) : GaloisTypeRep K S W hμ A where
   ν := q.ν
   hν := q.hν
   host := q.host
@@ -43,7 +43,7 @@ params on the majority clause). Same Galois type is Thm 6.6 amalgam via the Lem 
 placement root (`infra_610_place_z_as_free_lift`, chart-root tests). -/
 def IsFreeLift {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
     {A : W.Object μ hμ} {B : W.Object ν hν}
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
+    (p : GaloisTypeRep K S W hμ A) (q : GaloisTypeRep K S W hν B)
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
     (hf : W.permitted (X := A) (Y := B) f)
     (e : p.idx ≃ q.idx) : Prop :=
@@ -60,7 +60,7 @@ clause (taking `τ = 0` and an empty approximation sequence). -/
 theorem isFreeLift_iff_sameGaloisType_restrict
     {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
     {A : W.Object μ hμ} {B : W.Object ν hν}
-    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
+    (p : GaloisTypeRep K S W hμ A) (q : GaloisTypeRep K S W hν B)
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
     (hf : W.permitted (X := A) (Y := B) f) (e : p.idx ≃ q.idx) :
     IsFreeLift p q f hf e ↔ SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) := by

@@ -164,7 +164,7 @@ theorem infra_82_sameGalois_restrict_general {K : AbstractElementaryClass.{u}}
     {A : W.Object μ hμ} {B : W.Object ν hν}
     (e : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
     (he : W.permitted (X := A) (Y := B) e)
-    {t1 t2 : TupleOver K S W hν B} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K S W hν B} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) :
     SameGaloisType (t1.restrict e he) (t2.restrict e he) e1 e2 := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
@@ -181,7 +181,7 @@ theorem infra_82_isolated_base_iso_general {K : AbstractElementaryClass.{u}}
     (hg : W.permitted (X := B) (Y := A) g)
     (heg : ∀ v x, e.onVertex v (g.onVertex v x) = x)
     (hge : ∀ v x, g.onVertex v (e.onVertex v x) = x)
-    (q₀ : TupleOver K S W hμ B) {uIdx cIdx : Type u}
+    (q₀ : GaloisTypeRep K S W hμ B) {uIdx cIdx : Type u}
     (eq : q₀.idx ≃ uIdx ⊕ cIdx) (h : IsRelativelyIsolated q₀ eq) :
     IsRelativelyIsolated (q₀.restrict e he) eq := by
   obtain ⟨ι, Z, hι, H⟩ := h
@@ -434,7 +434,7 @@ host-map is `refl` on `p.host` and whose right host-map `hj : Y → p.host` sati
 `hj ∘ f = p.incl` and `hj (b i) = p.val i`. No amalgamation required. -/
 theorem infra_82_sgt_trans_level_copy {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t : TupleOver K S W hμ A} {p : TupleOver K S W hμ A} {ι : Type u}
+    {t : GaloisTypeRep K S W hμ A} {p : GaloisTypeRep K S W hμ A} {ι : Type u}
     {e1 : t.idx ≃ ι} {e2 : p.idx ≃ ι}
     (h : SameGaloisType t p e1 e2)
     (Y : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ Y))
@@ -464,7 +464,7 @@ theorem infra_82_sgt_trans_level_copy {K : AbstractElementaryClass.{u}} {S : Sys
 theorem infra_82_level_copy_witness {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hdown : HasMixedDownward W)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    (p : TupleOver K S W hμ A) (hp : #p.idx ≤ μ) :
+    (p : GaloisTypeRep K S W hμ A) (hp : #p.idx ≤ μ) :
     ∃ (Y : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ Y))
       (hf : W.permitted (X := A) (Y := Y) f)
       (b : p.idx → Occurrence K S (W.asSystem hμ Y))
@@ -510,7 +510,7 @@ def infra_82_markOverIso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (M N : MarkedPair K S W P)
     (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
     (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx) :
-    TupleOver K S W M.hμ M.X :=
+    GaloisTypeRep K S W M.hμ M.X :=
   ⟨N.μ, N.hμ, N.Y, SystemArrow.comp e N.incl, W.comp e N.incl he N.incl_arrow, M.bIdx,
     fun j => N.b (σ j)⟩
 
@@ -587,8 +587,8 @@ theorem infra_82_mark_galois_along {K : AbstractElementaryClass.{u}} {S : System
   refine ⟨σ, ?_⟩
   let pM := P.assign hμ X
   let pN := P.assign hμ X'
-  let tM : TupleOver K S W hμ X := asTuple incl hincl b
-  let tN : TupleOver K S W hμ X' := asTuple incl' hincl' b'
+  let tM : GaloisTypeRep K S W hμ X := asTuple incl hincl b
+  let tN : GaloisTypeRep K S W hμ X' := asTuple incl' hincl' b'
   let tNr := tN.restrict e he
   let pNr := pN.restrict e he
   have hNr : SameGaloisType tNr pNr eN (Equiv.refl _) :=
@@ -599,14 +599,14 @@ theorem infra_82_mark_galois_along {K : AbstractElementaryClass.{u}} {S : System
     exact infra_82_assign_idx_le P X'
   obtain ⟨Yr, fr, hfr, br, hjr, hhjr, hcr, hvr⟩ :=
     infra_82_level_copy_witness hpack.2.1 pNr hpNr
-  let qNr : TupleOver K S W hμ X := asTuple fr hfr br
+  let qNr : GaloisTypeRep K S W hμ X := asTuple fr hfr br
   have hFL_q : SameGaloisType pM qNr e0 (Equiv.refl _) :=
     infra_82_sgt_trans_level_copy hFL Yr fr hfr br hjr hhjr hcr hvr
   have hNr_q : SameGaloisType tNr qNr eN (Equiv.refl _) :=
     infra_82_sgt_trans_level_copy hNr Yr fr hfr br hjr hhjr hcr hvr
   obtain ⟨Ym, fm, hfm, bm, hjm, hhjm, hcm, hvm⟩ :=
     infra_82_level_copy_witness hpack.2.1 pM hpM
-  let qM : TupleOver K S W hμ X := asTuple fm hfm bm
+  let qM : GaloisTypeRep K S W hμ X := asTuple fm hfm bm
   have h_qM_qNr : SameGaloisType qM qNr e0 (Equiv.refl _) :=
     SameGaloisType.symm
       (infra_82_sgt_trans_level_copy (SameGaloisType.symm hFL_q) Ym fm hfm bm hjm hhjm hcm hvm)

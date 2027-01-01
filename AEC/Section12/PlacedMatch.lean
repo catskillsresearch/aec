@@ -25,15 +25,15 @@ open FirstOrder Cardinal
 /-- **Placed comparison over the boundary** (aec.tex 4782): `zStar`, placed over `J* ⊇ J`, has
 the joint K-diagram of `x` with every bounded boundary query of size at most `κ`, the query read
 in the target top through `h` and the presentation `e : Y_top ≃ E(J)`. -/
-def PlacedMatch {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : ℕ}
+def PlacedMatch {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (h : PrescribedBoundaryIso K X Y)
-    (μ : Cardinal.{u}) (E : OrderPresentation K) {J Jstar : Type u} [LinearOrder J] [Nonempty J]
+    (μ : Cardinal.{u}) (E : EMBlueprint K) {J Jstar : Type u} [LinearOrder J] [Nonempty J]
     [LinearOrder Jstar] [Nonempty Jstar] (incl : J ↪o Jstar)
     (e : (Y.vertex Finset.univ).carrier ≃[K.τ] (E.obj J).carrier)
     {ζ : Type u} (x : ζ → (X.vertex Finset.univ).carrier)
-    (zStar : ζ → SupportTerm E.lab E.arity Jstar) (κ : Cardinal.{u}) : Prop :=
+    (zStar : ζ → EMTerm E.lab E.arity Jstar) (κ : Cardinal.{u}) : Prop :=
   ∀ {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
-    (rq : γ → SupportTerm E.lab E.arity J),
+    (rq : γ → EMTerm E.lab E.arity J),
     (∀ i, E.realize (rq i) =
       e (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) →
     #γ ≤ κ → #(ζ ⊕ γ) < μ →
@@ -41,7 +41,7 @@ def PlacedMatch {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : �
       (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ)) (hJ : SD.t σ ≤ Model.card (E.obj Jstar)),
       SD.same hσ (X.inK Finset.univ) (orderPresentation_obj_mem E Jstar) hX hJ
         (Sum.elim x (fun i => X.le (Finset.subset_univ _) (occ i).2))
-        (fun k => E.realize (Sum.elim zStar (fun i => SupportTerm.along incl (rq i)) k))
+        (fun k => E.realize (Sum.elim zStar (fun i => EMTerm.along incl (rq i)) k))
 
 end
 end AEC

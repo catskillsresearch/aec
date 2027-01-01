@@ -43,7 +43,7 @@ is product-independent and the unique whole type with the lifted finite data; (2
 satisfies Definition 7.7; (3) has an all-dominated realization `Y` over `X + b`, which embeds over
 these data into the host of `L`. -/
 theorem general_theorem_7_13_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -60,10 +60,10 @@ theorem general_theorem_7_13_scheme {K : AbstractElementaryClass.{u}} {S : Syste
         (∀ (B : W.Object μ hμ)
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
             (hf : W.permitted (X := X) (Y := B) f)
-            (q : TupleOver K S W hμ B) (eq : L.whole.idx ≃ q.idx),
+            (q : GaloisTypeRep K S W hμ B) (eq : L.whole.idx ≃ q.idx),
           General.IsTiedFree f L.whole q eq → q.ν = μ →
           (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-            ∃ (joint : TupleOver K S W hμ B)
+            ∃ (joint : GaloisTypeRep K S W hμ B)
               (E : (Σ s, ((q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩))).idx) ≃
                 joint.idx),
               General.IsFiniteProductTied n
@@ -71,7 +71,7 @@ theorem general_theorem_7_13_scheme {K : AbstractElementaryClass.{u}} {S : Syste
               SameGaloisType
                 (q.reindex (fun p : Σ s : Fin n, L.indexAt (ix s) => eq ⟨ix p.1, p.2⟩)) joint E
                 (Equiv.refl _)) ∧
-          ∀ (q' : TupleOver K S W hμ B) (eq' : q.idx ≃ q'.idx),
+          ∀ (q' : GaloisTypeRep K S W hμ B) (eq' : q.idx ≃ q'.idx),
             q'.ν = μ →
             (∀ (ι : Type u) [Finite ι] (ix : ι → q.idx), Function.Injective ix →
               SameGaloisType (q.reindex ix) (q'.reindex (fun s => eq' (ix s)))

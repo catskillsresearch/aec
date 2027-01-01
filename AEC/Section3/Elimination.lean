@@ -9,10 +9,10 @@ public import AEC.Section3.OrbitRecordBound
 public import AEC.Section3.AdditivelyIndecomposable
 public import AEC.Section3.UniformOrbitBound
 public import AEC.Section2.Presentation
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section2.SmallModel
 public import AEC.Section2.DirectedLimit
-public import AEC.Section1.ArbitrarilyLarge
+public import AEC.Section1.ArbitrarilyLargeModels
 public import AEC.Section1.Categorical
 public import AEC.Section1.LoewenheimSkolem
 public import AEC.Section1.OrdinalChain
@@ -64,18 +64,18 @@ theorem exists_asymmetric_orbitArrow (K : AbstractElementaryClass.{u})
 /-- Profile palette bound `P = 2^{B(ℓ,θ)}` from the Theorem 3.11 proof. -/
 noncomputable def profilePaletteBound (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u}) :
     Cardinal.{u} :=
-  (2 : Cardinal.{u}) ^ orbitRecordBound (ls K) θ
+  (2 : Cardinal.{u}) ^ orbitRecordBound (lsNumber K) θ
 
 theorem profilePaletteBound_aleph0_le (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u})
     (_hθ : aleph0 ≤ θ) : aleph0 ≤ profilePaletteBound K θ := by
-  have hell : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hsum : aleph0 ≤ ls K + θ := le_add_of_le_left hell
-  have hB : aleph0 ≤ orbitRecordBound (ls K) θ := by
+  have hell : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have hsum : aleph0 ≤ lsNumber K + θ := le_add_of_le_left hell
+  have hB : aleph0 ≤ orbitRecordBound (lsNumber K) θ := by
     dsimp [orbitRecordBound]
-    have hinner : aleph0 ≤ (2 : Cardinal.{u}) ^ (ls K + θ) :=
+    have hinner : aleph0 ≤ (2 : Cardinal.{u}) ^ (lsNumber K + θ) :=
       le_trans (cantor (aleph0 : Cardinal.{u})).le (power_le_power_left two_ne_zero hsum)
     have hpow : (2 : Cardinal.{u}) ^ (aleph0 : Cardinal.{u}) ≤
-        (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (ls K + θ)) :=
+        (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ (lsNumber K + θ)) :=
       power_le_power_left two_ne_zero hinner
     exact le_trans (cantor (aleph0 : Cardinal.{u})).le hpow
   dsimp [profilePaletteBound]
@@ -85,7 +85,7 @@ theorem profilePaletteBound_aleph0_le (K : AbstractElementaryClass.{u}) (θ : Ca
 theorem arbitrarilyLarge_of_unbounded_fails (K : AbstractElementaryClass.{u})
     (θ : Cardinal.{u})
     (hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ) :
-    ArbitrarilyLarge K :=
+    HasArbitrarilyLargeModels K :=
   ⟨fun bound => by
     obtain ⟨κ, hFail, hlt⟩ := hUnb bound
     obtain ⟨M, hM, hcard⟩ := hFail.1.exists_model
@@ -96,12 +96,12 @@ theorem exists_fail_above (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u})
     (hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ)
     (B : Cardinal.{u}) :
     ∃ κ, FailsReversal K θ κ ∧
-      B < κ ∧ max (ls K) (Order.succ θ) ≤ κ ∧ profilePaletteBound K θ < κ := by
-  let bound := max B (max (max (ls K) (Order.succ θ)) (profilePaletteBound K θ))
+      B < κ ∧ max (lsNumber K) (Order.succ θ) ≤ κ ∧ profilePaletteBound K θ < κ := by
+  let bound := max B (max (max (lsNumber K) (Order.succ θ)) (profilePaletteBound K θ))
   obtain ⟨κ, hFail, hlt⟩ := hUnb (Order.succ bound)
   have hbig : bound < κ := (Order.lt_succ bound).trans hlt
   refine ⟨κ, hFail, (le_max_left B _).trans_lt hbig, ?_, ?_⟩
-  · have h1 : max (ls K) (Order.succ θ) ≤ bound :=
+  · have h1 : max (lsNumber K) (Order.succ θ) ≤ bound :=
       (le_max_left _ _).trans (le_max_right B _)
     exact h1.trans hbig.le
   · have h1 : profilePaletteBound K θ ≤ bound :=
@@ -138,7 +138,7 @@ theorem failingSequence_spec (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u
     (hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ)
     (i : Below (Order.succ (profilePaletteBound K θ))) :
     FailsReversal K θ (failingSequence K θ hUnb i) ∧
-      max (ls K) (Order.succ θ) ≤ failingSequence K θ hUnb i ∧
+      max (lsNumber K) (Order.succ θ) ≤ failingSequence K θ hUnb i ∧
       profilePaletteBound K θ < failingSequence K θ hUnb i := by
   rw [failingSequence_eq]
   have h := Classical.choose_spec (exists_fail_above K θ hUnb
@@ -201,22 +201,22 @@ def AlignmentProperty (K : AbstractElementaryClass.{u}) (θ a μ : Cardinal.{u})
 /-! ### Orbit naming from an order presentation (text.md 128–128) -/
 
 /-- Fixed injection of canonical records into the name set `B(ℓ, θ)`. -/
-noncomputable def recordNameEmb (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+noncomputable def recordNameEmb (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) :
     CanonicalRecord E.lab E.arity θ ↪ OrbitName K θ := by
   classical
-  have hell : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hlab : #E.lab ≤ ls K := by simpa [E.ell_eq] using E.lab_small
-  have hR : #(CanonicalRecord E.lab E.arity θ) ≤ orbitRecordBound (ls K) θ :=
-    mk_canonicalRecord_le_orbitRecordBound (arity := E.arity) θ (ls K) hlab hθ hell
-  have hBelow : #(OrbitName K θ) = orbitRecordBound (ls K) θ := by
+  have hell : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have hlab : #E.lab ≤ lsNumber K := by simpa [E.ell_eq] using E.lab_small
+  have hR : #(CanonicalRecord E.lab E.arity θ) ≤ orbitRecordBound (lsNumber K) θ :=
+    mk_canonicalRecord_le_orbitRecordBound (arity := E.arity) θ (lsNumber K) hlab hθ hell
+  have hBelow : #(OrbitName K θ) = orbitRecordBound (lsNumber K) θ := by
     dsimp [OrbitName, Below]; exact mk_ord_toType _
   have : #(CanonicalRecord E.lab E.arity θ) ≤ #(OrbitName K θ) := by
     rw [hBelow]; exact hR
   exact Classical.choice ((Cardinal.le_def _ _).mp this)
 
 /-- Soft presentation of the unique model of a large categoricity cardinal. -/
-structure CatSoftIndex (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+structure CatSoftIndex (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ κ : Cardinal.{u}) where
   I : Type u
   lin : LinearOrder I
@@ -227,14 +227,14 @@ structure CatSoftIndex (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
 
 attribute [instance] CatSoftIndex.lin CatSoftIndex.non
 
-noncomputable def catSoftIndex (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+noncomputable def catSoftIndex (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ κ : Cardinal.{u}) (hθ : aleph0 ≤ θ)
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (_hcat : Categorical K κ) :
+    (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (_hcat : Categorical K κ) :
     CatSoftIndex K E θ κ := by
   classical
-  have hlsκ : ls K ≤ κ := (le_max_left _ _).trans hle
+  have hlsκ : lsNumber K ≤ κ := (le_max_left _ _).trans hle
   have hsuccκ : Order.succ θ ≤ κ := (le_max_right _ _).trans hle
-  have hell : aleph0 ≤ ls K := (isLSBound_ls K).1
+  have hell : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
   have hκinf : aleph0 ≤ κ := hell.trans hlsκ
   let δ := categoricityOrdinal κ θ
   have hδcard := categoricityOrdinal_card (κ := κ) (θ := θ) hκinf hsuccκ
@@ -246,9 +246,9 @@ noncomputable def catSoftIndex (K : AbstractElementaryClass.{u}) (E : OrderPrese
 /-! ### Orbit naming via soft-copy Quotient.out -/
 
 /-- Name a tuple by the canonical record of its soft-copy orbit representative. -/
-noncomputable def catOrbitNameAt (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+noncomputable def catOrbitNameAt (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (κ : Cardinal.{u})
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {M : Model K.τ} {ι : Type u}
     (hM : K.Mem M) (hMcard : Model.card M = κ)
     (xs : ι → M.carrier) (hι : #ι ≤ θ) : OrbitName K θ := by
@@ -264,10 +264,10 @@ noncomputable def catOrbitNameAt (K : AbstractElementaryClass.{u}) (E : OrderPre
     (canonicalOfTuple E hθ hι (Quotient.out (s := s) (⟦φ ∘ xs⟧ : Quotient s)))
 
 /-- Convenience wrapper at `Model.card M`. -/
-noncomputable def catOrbitName (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+noncomputable def catOrbitName (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) {M : Model K.τ} {ι : Type u}
     (hM : K.Mem M) (xs : ι → M.carrier) (hι : #ι ≤ θ)
-    (hle : max (ls K) (Order.succ θ) ≤ Model.card M)
+    (hle : max (lsNumber K) (Order.succ θ) ≤ Model.card M)
     (hcat : Categorical K (Model.card M)) : OrbitName K θ :=
   catOrbitNameAt K E θ hθ (Model.card M) hle hcat hM rfl xs hι
 
@@ -275,8 +275,8 @@ noncomputable def catOrbitName (K : AbstractElementaryClass.{u}) (E : OrderPrese
 noncomputable def defaultOrbitName (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u}) :
     OrbitName K θ := by
   classical
-  have hell : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hpos : (0 : Cardinal.{u}) < orbitRecordBound (ls K) θ := by
+  have hell : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have hpos : (0 : Cardinal.{u}) < orbitRecordBound (lsNumber K) θ := by
     dsimp [orbitRecordBound]
     exact zero_lt_one.trans_le (one_le_aleph0.trans
       ((cantor (aleph0 : Cardinal.{u})).le.trans
@@ -290,17 +290,17 @@ noncomputable def defaultOrbitName (K : AbstractElementaryClass.{u}) (θ : Cardi
     exact hpos.ne'
   exact Classical.choice this
 
-noncomputable def namingDecision (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+noncomputable def namingDecision (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) {M : Model K.τ} {ι : Type u}
     (hM : K.Mem M) (xs : ι → M.carrier) (hι : #ι ≤ θ) : OrbitName K θ := by
   classical
-  by_cases h : max (ls K) (Order.succ θ) ≤ Model.card M ∧ Categorical K (Model.card M)
+  by_cases h : max (lsNumber K) (Order.succ θ) ≤ Model.card M ∧ Categorical K (Model.card M)
   · exact catOrbitName K E θ hθ hM xs hι h.1 h.2
   · exact defaultOrbitName K θ
 
-theorem catOrbitNameAt_iso (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem catOrbitNameAt_iso (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) (κ : Cardinal.{u})
-    (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {M₁ M₂ : Model K.τ} (φ : M₁.carrier ≃[K.τ] M₂.carrier)
     (hM₁ : K.Mem M₁) (hM₂ : K.Mem M₂)
     (hc1 : Model.card M₁ = κ) (hc2 : Model.card M₂ = κ)
@@ -320,7 +320,7 @@ theorem catOrbitNameAt_iso (K : AbstractElementaryClass.{u}) (E : OrderPresentat
   let s := autOrbitSetoid K (E.obj I) hImem ι
   let auto : (E.obj I).carrier ≃[K.τ] (E.obj I).carrier :=
     ψ₂.comp (φ.comp ψ₁.symm)
-  have horb : SameAutOrbit K (E.obj I) (ψ₁ ∘ xs) (ψ₂ ∘ (fun i => φ (xs i))) := by
+  have horb : SameAutomorphismOrbit K (E.obj I) (ψ₁ ∘ xs) (ψ₂ ∘ (fun i => φ (xs i))) := by
     refine ⟨auto, strong_of_equiv K auto hImem, fun i => ?_⟩
     change ψ₂ (φ (ψ₁.symm (ψ₁ (xs i)))) = ψ₂ (φ (xs i))
     simp [Language.Equiv.symm_apply_apply]
@@ -329,10 +329,10 @@ theorem catOrbitNameAt_iso (K : AbstractElementaryClass.{u}) (E : OrderPresentat
       canonicalOfTuple E hθ hι (Quotient.out (s := s) q))
       (Quotient.sound horb))
 
-theorem catOrbitNameAt_card_eq (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem catOrbitNameAt_card_eq (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) {κ₁ κ₂ : Cardinal.{u}}
-    (hle₁ : max (ls K) (Order.succ θ) ≤ κ₁) (hcat₁ : Categorical K κ₁)
-    (hle₂ : max (ls K) (Order.succ θ) ≤ κ₂) (hcat₂ : Categorical K κ₂)
+    (hle₁ : max (lsNumber K) (Order.succ θ) ≤ κ₁) (hcat₁ : Categorical K κ₁)
+    (hle₂ : max (lsNumber K) (Order.succ θ) ≤ κ₂) (hcat₂ : Categorical K κ₂)
     (hκ : κ₁ = κ₂) {M : Model K.τ} {ι : Type u}
     (hM : K.Mem M) (hc₁ : Model.card M = κ₁) (hc₂ : Model.card M = κ₂)
     (xs : ι → M.carrier) (hι : #ι ≤ θ) :
@@ -341,7 +341,7 @@ theorem catOrbitNameAt_card_eq (K : AbstractElementaryClass.{u}) (E : OrderPrese
   subst hκ
   rfl
 
-noncomputable def elimOrbitNaming (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+noncomputable def elimOrbitNaming (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) : OrbitNaming K θ where
   name := namingDecision K E θ hθ
   name_spec {M} {ι} hM xs ys hι hle hcat := by
@@ -389,8 +389,8 @@ noncomputable def elimOrbitNaming (K : AbstractElementaryClass.{u}) (E : OrderPr
     have hcard : Model.card M₁ = Model.card M₂ :=
       le_antisymm (mk_le_of_injective φ.injective) (mk_le_of_injective φ.symm.injective)
     dsimp [namingDecision]
-    by_cases h₁ : max (ls K) (Order.succ θ) ≤ Model.card M₁ ∧ Categorical K (Model.card M₁)
-    · have h₂ : max (ls K) (Order.succ θ) ≤ Model.card M₂ ∧ Categorical K (Model.card M₂) := by
+    by_cases h₁ : max (lsNumber K) (Order.succ θ) ≤ Model.card M₁ ∧ Categorical K (Model.card M₁)
+    · have h₂ : max (lsNumber K) (Order.succ θ) ≤ Model.card M₂ ∧ Categorical K (Model.card M₂) := by
         rw [← hcard]; exact h₁
       simp only [h₁, h₂]
       dsimp [catOrbitName]
@@ -398,7 +398,7 @@ noncomputable def elimOrbitNaming (K : AbstractElementaryClass.{u}) (E : OrderPr
         φ hM₁ hM₂ rfl hcard.symm xs hι).trans ?_
       exact catOrbitNameAt_card_eq K E θ hθ h₁.1 h₁.2 h₂.1 h₂.2 hcard
         hM₂ hcard.symm rfl (fun i => φ (xs i)) hι
-    · have h₂ : ¬ (max (ls K) (Order.succ θ) ≤ Model.card M₂ ∧
+    · have h₂ : ¬ (max (lsNumber K) (Order.succ θ) ≤ Model.card M₂ ∧
           Categorical K (Model.card M₂)) := by
         rw [← hcard]; exact h₁
       split_ifs <;> first | rfl | contradiction
@@ -425,7 +425,7 @@ theorem orbitArrow_iso (K : AbstractElementaryClass.{u}) {M N : Model K.τ}
 
 theorem orbitArrow_of_sameAutOrbit (K : AbstractElementaryClass.{u}) {M : Model K.τ}
     (hM : K.Mem M) {ι : Type u} {xs ys xs' ys' : ι → M.carrier}
-    (hxs : SameAutOrbit K M xs xs') (hys : SameAutOrbit K M ys ys')
+    (hxs : SameAutomorphismOrbit K M xs xs') (hys : SameAutomorphismOrbit K M ys ys')
     (harrow : OrbitArrow K M xs ys) : OrbitArrow K M xs' ys' := by
   obtain ⟨e, _, he⟩ := hxs
   obtain ⟨f, _, hf⟩ := hys
@@ -457,7 +457,7 @@ theorem exactPad_card {ι : Type u} (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ)
 /-- Failure at a large categoricity size yields an asymmetric `NamedArrow` at length `θ`. -/
 theorem exists_asymmetric_namedArrow (K : AbstractElementaryClass.{u})
     (θ κ : Cardinal.{u}) (N : OrbitNaming K θ) (hθ : aleph0 ≤ θ)
-    (hFail : FailsReversal K θ κ) (hle : max (ls K) (Order.succ θ) ≤ κ) :
+    (hFail : FailsReversal K θ κ) (hle : max (lsNumber K) (Order.succ θ) ≤ κ) :
     ∃ p r : OrbitName K θ,
       NamedArrow K θ κ N p r ∧ ¬ NamedArrow K θ κ N r p ∧
         (∃ (M : Model K.τ) (hM : K.Mem M), Model.card M = κ ∧
@@ -506,26 +506,26 @@ theorem exists_asymmetric_namedArrow (K : AbstractElementaryClass.{u})
     rw [← N.name_iso φ hM' hM us hιB, hus]
   have hvs' : N.name hM (fun i => φ (vs i)) hιB = p := by
     rw [← N.name_iso φ hM' hM vs hιB, hvs]
-  have hleM : max (ls K) (Order.succ θ) ≤ Model.card M := by rw [hc]; exact hle
+  have hleM : max (lsNumber K) (Order.succ θ) ≤ Model.card M := by rw [hc]; exact hle
   have hcatM : Categorical K (Model.card M) := by rw [hc]; exact hFail.1
-  have hus_orb : SameAutOrbit K M (fun i => φ (us i)) ysB :=
+  have hus_orb : SameAutomorphismOrbit K M (fun i => φ (us i)) ysB :=
     (N.name_spec hM (fun i => φ (us i)) ysB hιB hleM hcatM).1 hus'
-  have hvs_orb : SameAutOrbit K M (fun i => φ (vs i)) xsB :=
+  have hvs_orb : SameAutomorphismOrbit K M (fun i => φ (vs i)) xsB :=
     (N.name_spec hM (fun i => φ (vs i)) xsB hιB hleM hcatM).1 hvs'
   exact hnoB (orbitArrow_of_sameAutOrbit K hM hus_orb hvs_orb harrowM)
 
 /-! ### Profiles for the pigeonhole (text.md 186–188) -/
 
 /-- A coded profile: named-arrow relation and record assign, as concrete functions. -/
-structure FailProfile (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+structure FailProfile (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) where
   arrow : OrbitName K θ → OrbitName K θ → Bool
   assign : CanonicalRecord E.lab E.arity θ → Option (OrbitName K θ)
 
 
 private theorem orbitRecordBound_aleph0 (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u}) :
-    aleph0 ≤ orbitRecordBound (ls K) θ := by
-  have hell : aleph0 ≤ ls K := (isLSBound_ls K).1
+    aleph0 ≤ orbitRecordBound (lsNumber K) θ := by
+  have hell : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
   dsimp [orbitRecordBound]
   exact le_trans (cantor (aleph0 : Cardinal.{u})).le
     (power_le_power_left two_ne_zero
@@ -533,24 +533,24 @@ private theorem orbitRecordBound_aleph0 (K : AbstractElementaryClass.{u}) (θ : 
         (power_le_power_left two_ne_zero (le_add_of_le_left hell))))
 
 /-- `#FailProfile ≤ P = 2^B`. -/
-theorem mk_failProfile_le (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem mk_failProfile_le (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) :
     #(FailProfile K E θ) ≤ profilePaletteBound K θ := by
   classical
   have hB := orbitRecordBound_aleph0 K θ
-  have hName : #(OrbitName K θ) = orbitRecordBound (ls K) θ := by
+  have hName : #(OrbitName K θ) = orbitRecordBound (lsNumber K) θ := by
     dsimp [OrbitName, Below]; exact mk_ord_toType _
-  have hell : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hlab : #E.lab ≤ ls K := by simpa [E.ell_eq] using E.lab_small
-  have hRec : #(CanonicalRecord E.lab E.arity θ) ≤ orbitRecordBound (ls K) θ :=
-    mk_canonicalRecord_le_orbitRecordBound (arity := E.arity) θ (ls K) hlab hθ hell
-  have h2B : (2 : Cardinal.{u}) ^ orbitRecordBound (ls K) θ ≤ profilePaletteBound K θ :=
+  have hell : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have hlab : #E.lab ≤ lsNumber K := by simpa [E.ell_eq] using E.lab_small
+  have hRec : #(CanonicalRecord E.lab E.arity θ) ≤ orbitRecordBound (lsNumber K) θ :=
+    mk_canonicalRecord_le_orbitRecordBound (arity := E.arity) θ (lsNumber K) hlab hθ hell
+  have h2B : (2 : Cardinal.{u}) ^ orbitRecordBound (lsNumber K) θ ≤ profilePaletteBound K θ :=
     le_of_eq rfl
-  have hadd1 : orbitRecordBound (ls K) θ + 1 ≤
-      (2 : Cardinal.{u}) ^ orbitRecordBound (ls K) θ := by
-    have hle : orbitRecordBound (ls K) θ ≤ (2 : Cardinal.{u}) ^ orbitRecordBound (ls K) θ :=
+  have hadd1 : orbitRecordBound (lsNumber K) θ + 1 ≤
+      (2 : Cardinal.{u}) ^ orbitRecordBound (lsNumber K) θ := by
+    have hle : orbitRecordBound (lsNumber K) θ ≤ (2 : Cardinal.{u}) ^ orbitRecordBound (lsNumber K) θ :=
       (cantor _).le
-    have hone : (1 : Cardinal.{u}) ≤ (2 : Cardinal.{u}) ^ orbitRecordBound (ls K) θ :=
+    have hone : (1 : Cardinal.{u}) ≤ (2 : Cardinal.{u}) ^ orbitRecordBound (lsNumber K) θ :=
       one_le_aleph0.trans ((cantor _).le.trans (power_le_power_left two_ne_zero hB))
     exact (add_le_add hle hone).trans <| by
       rw [Cardinal.add_eq_self ((cantor _).le.trans (power_le_power_left two_ne_zero hB))]
@@ -578,7 +578,7 @@ theorem mk_failProfile_le (K : AbstractElementaryClass.{u}) (E : OrderPresentati
   have hassign : #(CanonicalRecord E.lab E.arity θ → Option (OrbitName K θ)) ≤
       profilePaletteBound K θ := by
     have hop : #(Option (OrbitName K θ)) ≤ profilePaletteBound K θ := by
-      have : #(Option (OrbitName K θ)) = orbitRecordBound (ls K) θ + 1 := by
+      have : #(Option (OrbitName K θ)) = orbitRecordBound (lsNumber K) θ + 1 := by
         simp [mk_option, hName]
       rw [this]
       exact hadd1.trans h2B
@@ -591,7 +591,7 @@ theorem mk_failProfile_le (K : AbstractElementaryClass.{u}) (E : OrderPresentati
       ne_of_gt (lt_of_lt_of_le zero_lt_one
         (one_le_aleph0.trans (profilePaletteBound_aleph0_le K θ hθ)))
     have : profilePaletteBound K θ ^ #(CanonicalRecord E.lab E.arity θ) ≤
-        profilePaletteBound K θ ^ orbitRecordBound (ls K) θ :=
+        profilePaletteBound K θ ^ orbitRecordBound (lsNumber K) θ :=
       power_le_power_left hPne hRec
     refine this.trans ?_
     dsimp [profilePaletteBound]

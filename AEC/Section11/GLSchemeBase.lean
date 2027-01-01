@@ -33,7 +33,7 @@ Definition 11.1"; the fields are those of `proposition_11_7`), and every pointed
 at an eligible level is isomorphic to the face of an object (4332; 4428 "every object at an input
 level is isomorphic to its presentation"). -/
 structure GLSchemeBase {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) where
+    (W : WorkingScheme K S) (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) where
   face : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), GLFace D W hμ X n L
   uniform : ∀ μ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ), (face μ hμ X).G.UniformAt μ
   /-- Every pointed system uniform at an eligible level is isomorphic to the face of an object:
@@ -61,7 +61,7 @@ structure GLSchemeBase {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 namespace GLSchemeBase
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The pointed geometric system of an object. -/
 abbrev G (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}

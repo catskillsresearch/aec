@@ -16,7 +16,7 @@ def categoricitySpectrum (K : AbstractElementaryClass.{u}) : Set Cardinal.{u} :=
   {κ | Categorical K κ}
 
 /-- The spectrum is bounded when only boundedly many cardinals lie in it. -/
-class SpectrumBounded (K : AbstractElementaryClass.{u}) : Prop where
+class HasBoundedCategoricitySpectrum (K : AbstractElementaryClass.{u}) : Prop where
   bound : ∃ κ : Cardinal.{u}, ∀ μ ∈ categoricitySpectrum K, μ ≤ κ
 
 end

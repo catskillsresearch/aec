@@ -28,7 +28,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- `PointClosureOf` of finite independence is the point closure of Definition 10.3. -/
-theorem pointClosureOf_pointIndep {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem pointClosureOf_pointIndep {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (S : Set M.carrier) :
     PointClosureOf (pointIndep D M incl) S = pointClosure D M incl S := by
@@ -37,18 +37,18 @@ theorem pointClosureOf_pointIndep {K : AbstractElementaryClass.{u}} (D : Minimal
     pointIndep_singleton_iff D hD M incl hM x]
 
 /-- Sets of points all of whose finite subsets are finitely independent. -/
-def PointIndepSet {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
+def PointIndepSet {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (I : Set M.carrier) : Prop :=
   I ⊆ {x | InPointSet D M incl x} ∧ ∀ J ⊆ I, J.Finite → pointIndep D M incl J
 
-theorem pointIndep_empty {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
+theorem pointIndep_empty {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) : pointIndep D M incl ∅ :=
   ⟨[], ⟨List.nodup_nil, fun a ha => by simp at ha,
     fun N f g ys _ _ _ _ _ hys => by
       have : ys = [] := List.map_eq_nil_iff.1 hys
       subst this; exact D.empty N f⟩, fun z => by simp⟩
 
-theorem pointIndep_finite {K : AbstractElementaryClass.{u}} {D : MinimalData K} {M : Model K.τ}
+theorem pointIndep_finite {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {M : Model K.τ}
     {incl : Language.Embedding K.τ D.M0.carrier M.carrier} {S : Set M.carrier}
     (h : pointIndep D M incl S) : S.Finite := by
   obtain ⟨ys, -, hys⟩ := h
@@ -56,11 +56,11 @@ theorem pointIndep_finite {K : AbstractElementaryClass.{u}} {D : MinimalData K} 
 
 /-- **Exchange for one new point** (aec.tex 4026, Theorem 10.5(1)). Over a finite independent set, adding a point
 outside it keeps independence exactly when the point is not in the closure. -/
-theorem infra_pm_indep_insert (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_pm_indep_insert (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) {F : Set M.carrier} (hF : pointIndep D M incl F)
+    (hls0 : lsNumber K ≤ D.lam0) {F : Set M.carrier} (hF : pointIndep D M incl F)
     {x : M.carrier} (hx : InPointSet D M incl x) (hxF : x ∉ F) :
     pointIndep D M incl (insert x F) ↔ x ∉ pointClosure D M incl F := by
   have hsub := fun {A B : Set M.carrier} (hAB : A ⊆ B) (hB : pointIndep D M incl B) =>
@@ -80,11 +80,11 @@ theorem infra_pm_indep_insert (K : AbstractElementaryClass.{u}) [CategoricalUnbo
 
 /-- **Steinitz exchange** in the point pregeometry: a finite independent set inside the closure
 of a finite independent set `I` has at most `|I|` elements. -/
-theorem pm_steinitz (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem pm_steinitz (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) {J : Set M.carrier} (hJ : pointIndep D M incl J) :
+    (hls0 : lsNumber K ≤ D.lam0) {J : Set M.carrier} (hJ : pointIndep D M incl J) :
     ∀ (k : ℕ) (I : Set M.carrier), (I \ J).ncard = k → pointIndep D M incl I →
       J ⊆ pointClosure D M incl I → J.ncard ≤ I.ncard := by
   have hsub := fun {A B : Set M.carrier} (hAB : A ⊆ B) (hB : pointIndep D M incl B) =>
@@ -158,11 +158,11 @@ theorem pm_steinitz (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       exact hcardeq ▸ ih _ hlt' _ rfl hI''ind hJI''
 
 /-- **Augmentation** (Steinitz exchange in the pregeometry of Theorem 10.5). -/
-theorem infra_pm_augment (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_pm_augment (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) {I J : Set M.carrier} (hI : pointIndep D M incl I)
+    (hls0 : lsNumber K ≤ D.lam0) {I J : Set M.carrier} (hI : pointIndep D M incl I)
     (hJ : pointIndep D M incl J) (hlt : I.ncard < J.ncard) :
     ∃ e ∈ J, e ∉ I ∧ pointIndep D M incl (insert e I) := by
   have hP : ∀ {A : Set M.carrier}, pointIndep D M incl A → A ⊆ {x | InPointSet D M incl x} := by
@@ -180,11 +180,11 @@ theorem infra_pm_augment (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   exact absurd (pm_steinitz K D hD M incl hM hstrong hcard hls0 hJ _ I rfl hI hJI) (not_le.2 hlt)
 
 /-- The point geometry of `M` as a finitary matroid on the point set (Theorem 10.5). -/
-noncomputable def pointMatroid (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+noncomputable def pointMatroid (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) : Matroid M.carrier :=
+    (hls0 : lsNumber K ≤ D.lam0) : Matroid M.carrier :=
   (IndepMatroid.ofFinitaryCardAugment {x | InPointSet D M incl x} (PointIndepSet D M incl)
     ⟨Set.empty_subset _, fun J hJ _ => (Set.subset_empty_iff.1 hJ) ▸ pointIndep_empty D M incl⟩
     (fun I J hJ hIJ => ⟨hIJ.trans hJ.1, fun F hF hFin => hJ.2 F (hF.trans hIJ) hFin⟩)
@@ -201,37 +201,37 @@ noncomputable def pointMatroid (K : AbstractElementaryClass.{u}) [CategoricalUnb
       fun J hJ hJfin => (hI J hJ hJfin).2 J le_rfl hJfin⟩)
     (fun I hI => hI.1)).matroid
 
-theorem pointMatroid_indep_iff (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem pointMatroid_indep_iff (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) (I : Set M.carrier) :
+    (hls0 : lsNumber K ≤ D.lam0) (I : Set M.carrier) :
     (pointMatroid K D hD M incl hM hstrong hcard hls0).Indep I ↔ PointIndepSet D M incl I :=
   Iff.rfl
 
-theorem pointMatroid_E (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem pointMatroid_E (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) :
+    (hls0 : lsNumber K ≤ D.lam0) :
     (pointMatroid K D hD M incl hM hstrong hcard hls0).E = {x | InPointSet D M incl x} :=
   rfl
 
-instance pointMatroid_finitary (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+instance pointMatroid_finitary (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) : (pointMatroid K D hD M incl hM hstrong hcard hls0).Finitary := by
+    (hls0 : lsNumber K ≤ D.lam0) : (pointMatroid K D hD M incl hM hstrong hcard hls0).Finitary := by
   refine ⟨fun I hI => ⟨fun x hx =>
     (hI {x} (Set.singleton_subset_iff.2 hx) (Set.finite_singleton x)).1 rfl,
     fun J hJ hJfin => (hI J hJ hJfin).2 J le_rfl hJfin⟩⟩
 
 /-- **The matroid closure is the point closure** (Theorem 10.5). -/
-theorem infra_pm_closure (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_pm_closure (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) {S : Set M.carrier} (hS : S ⊆ {x | InPointSet D M incl x}) :
+    (hls0 : lsNumber K ≤ D.lam0) {S : Set M.carrier} (hS : S ⊆ {x | InPointSet D M incl x}) :
     (pointMatroid K D hD M incl hM hstrong hcard hls0).closure S = pointClosure D M incl S := by
   set Mt := pointMatroid K D hD M incl hM hstrong hcard hls0
   have hsub := fun {A B : Set M.carrier} (hAB : A ⊆ B) (hB : pointIndep D M incl B) =>
@@ -278,11 +278,11 @@ theorem infra_pm_closure (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       exact hni ((hS0M.insert_indep_iff_of_notMem hxS0).2 ⟨hxP, hxcl⟩)
 
 /-- **Strong embeddings over `M₀` preserve and reflect independence** (aec.tex 4012). -/
-theorem infra_pm_indep_map (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_pm_indep_map (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) (M' : Model K.τ)
+    (hls0 : lsNumber K ≤ D.lam0) (M' : Model K.τ)
     (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
     (f : Language.Embedding K.τ M.carrier M'.carrier) (hM' : K.Mem M')
     (hstrong' : K.Strong incl') (hf : K.Strong f) (hcomp : f.comp incl = incl')
@@ -291,11 +291,11 @@ theorem infra_pm_indep_map (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   exact pointIndep_map_iff K D hD M M' incl incl' f hM hM' hstrong hf hcomp hcard hls0 S
 
 /-- **Strong embeddings over `M₀` carry closures into closures** (aec.tex 4031). -/
-theorem infra_pm_closure_map (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_pm_closure_map (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) (M' : Model K.τ)
+    (hls0 : lsNumber K ≤ D.lam0) (M' : Model K.τ)
     (incl' : Language.Embedding K.τ D.M0.carrier M'.carrier)
     (f : Language.Embedding K.τ M.carrier M'.carrier) (hM' : K.Mem M')
     (hstrong' : K.Strong incl') (hf : K.Strong f) (hcomp : f.comp incl = incl')

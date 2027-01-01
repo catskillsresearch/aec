@@ -25,13 +25,13 @@ index: two level-`μ` type-identifying amalgams (`infra_78_same_level_type_amalg
 amalgamated over the middle host by Theorem 4.11(1) (`ClosedLevel.amalgamation`). -/
 theorem infra_712_trans_level (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (h0 : μ ∈ recursionClosedLevels P ℵ₀) {A : P.scheme.Object μ hμ}
-    {t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+    {t1 t2 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
     (e1 : t1.idx ≃ ι) (e2 : t2.idx ≃ ι) (e3 : t3.idx ≃ ι)
     (h1 : t1.ν = μ) (h2 : t2.ν = μ) (h3 : t3.ν = μ)
     (h12 : SameGaloisType t1 t2 e1 e2) (h23 : SameGaloisType t2 t3 e2 e3) :
     SameGaloisType t1 t3 e1 e3 := by
   classical
-  have : CategoricalUnbounded K := P.D.categoricalUnbounded
+  have : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hL := infra_610_closed_level P ℵ₀ le_rfl hμ h0
   obtain ⟨T, f1, f2, -, -, hc12, hv12⟩ := infra_78_same_level_type_amalgam t1 t2 e1 e2 h1 h2 h12
   obtain ⟨U, g2, g3, -, -, hc23, hv23⟩ := infra_78_same_level_type_amalgam t2 t3 e2 e3 h2 h3 h23
@@ -76,7 +76,7 @@ theorem infra_712_trans_level (P : SingleModelData K) {μ : Cardinal.{u}} (hμ :
 /-- The whole list of marks of a witnessing chain, in its last stage, over `A`. -/
 def TiedListWitnessingChain.marksWhole {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ} {L : TupleList P.scheme hμ A}
-    [LinearOrder L.δ] (C : TiedListWitnessingChain L) : TupleOver K oneVertexShape P.scheme hμ A where
+    [LinearOrder L.δ] (C : TiedListWitnessingChain L) : GaloisTypeRep K oneVertexShape P.scheme hμ A where
   ν := μ
   hν := hμ
   host := C.stage ⊤
@@ -151,8 +151,8 @@ theorem infra_712u_tiedFree_restrict
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ A))
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ X)
-    (q : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ q.idx)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ X)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ q.idx)
     (h : IsTiedFree (SystemArrow.comp g f) p q eB) :
     IsTiedFree g p (q.restrict f hf) eB := by
   intro seq ι Z Z0 hκ hι hιμ hmove
@@ -181,7 +181,7 @@ theorem infra_712u_tiedFree_restrict
 
 theorem infra_712u_sg_congr_right {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
     {f : t1.idx ≃ ι} {g g' : t2.idx ≃ ι} (h : SameGaloisType t1 t2 f g)
     (hg : ∀ x, g x = g' x) : SameGaloisType t1 t2 f g' := Equiv.ext hg ▸ h
 
@@ -199,9 +199,9 @@ theorem infra_712u_step (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ �
     (ha : P.scheme.permitted (X := A) (Y := M) a)
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ M) (P.scheme.asSystem hμ N))
     (hg : P.scheme.permitted (X := M) (Y := N) g)
-    (q : TupleOver K oneVertexShape P.scheme hμ M) (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ M) (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
     (hq : IsTiedFree a (q.restrict a ha) q (Equiv.refl _))
-    (r : TupleOver K oneVertexShape P.scheme hμ N) (hrν : r.ν = μ) (er : q.idx ≃ r.idx)
+    (r : GaloisTypeRep K oneVertexShape P.scheme hμ N) (hrν : r.ν = μ) (er : q.idx ≃ r.idx)
     (hr : IsTiedFree (SystemArrow.comp a g) (q.restrict a ha) r er) :
     SameGaloisType q (r.restrict g hg) er (Equiv.refl _) := by
   have hrM := infra_712u_tiedFree_restrict a g hg (q.restrict a ha) r er hr
@@ -216,10 +216,10 @@ Finite base tuples at the level. -/
 theorem infra_712u_tiedFree_base_sameGalois {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (p p' : TupleOver K oneVertexShape P.scheme hμ A) (hν : p.ν = μ) (hν' : p'.ν = μ)
+    (p p' : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hν : p.ν = μ) (hν' : p'.ν = μ)
     (hlt : #p.idx < μ) (e : p'.idx ≃ p.idx)
     (hS : SameGaloisType p' p e (Equiv.refl _))
-    (r : TupleOver K oneVertexShape P.scheme hμ B) (er : p.idx ≃ r.idx)
+    (r : GaloisTypeRep K oneVertexShape P.scheme hμ B) (er : p.idx ≃ r.idx)
     (hT : IsTiedFree f p r er) : IsTiedFree f p' r (e.trans er) := by
   have hM : IsTiedFreeMixed f p r er := hT
   have H := infra_711_tiedFree_base_equiv f p p' e r er (fun {β} Z hβ => by
@@ -247,7 +247,7 @@ theorem infra_712u_succ (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ �
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ M) (P.scheme.asSystem hμ N))
     (g' : SystemArrow K oneVertexShape (P.scheme.asSystem hμ M') (P.scheme.asSystem hμ N))
     (hcomm : SystemArrow.comp a g = SystemArrow.comp a' g')
-    (q : TupleOver K oneVertexShape P.scheme hμ M) (q' : TupleOver K oneVertexShape P.scheme hμ M')
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ M) (q' : GaloisTypeRep K oneVertexShape P.scheme hμ M')
     (hqν : q.ν = μ) (hqν' : q'.ν = μ) (hidx : #q.idx ≤ σ)
     (hq : IsTiedFree a (q.restrict a trivial) q (Equiv.refl _))
     (hq' : IsTiedFree a' (q'.restrict a' trivial) q' (Equiv.refl _))
@@ -264,7 +264,7 @@ theorem infra_712u_succ (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ �
           Occurrence K oneVertexShape (P.scheme.asSystem hμ N₁)) =
         ⟨(q'.val (e.symm x)).1, k'.onVertex _ (q'.val (e.symm x)).2⟩ := by
   classical
-  have : CategoricalUnbounded K := P.D.categoricalUnbounded
+  have : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hL := infra_610_closed_level P σ hσ hμ h0
   have hσμ : σ < μ := (Order.lt_succ_of_not_isMax (not_isMax σ)).trans_le h1
   obtain ⟨r, er, hrν, -, hr⟩ := infra_610_tied_free_lift P σ hσ hμ h0 h1

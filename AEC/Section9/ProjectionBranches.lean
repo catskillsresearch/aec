@@ -152,7 +152,7 @@ end BrRec
 
 open BrRec in
 /-- **Proposition 9.1, injectivity at the base level.** -/
-theorem reflects_sameLevel [CategoricalUnbounded K] (hC : IsWorkingPackage C)
+theorem reflects_sameLevel [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C)
     (hD : IsWorkingPackage D) (hP : P.Comparison)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ U, EligibleSubclass T5 U ∧ ∀ μ ∈ U, P.ReflectsTypesAt μ := by

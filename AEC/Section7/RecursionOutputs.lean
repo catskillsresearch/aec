@@ -70,7 +70,7 @@ theorem infra_78_limit_inv5_cocone (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
   let j0 : Set.Iio δ := ⟨infra_78_stg δ 0 C.hlim.1, infra_78_stg_lt δ 0 C.hlim.1⟩
   obtain rfl : SystemArrow.comp (g j0) (lX j0) = gδ := hgδ j0
   have hqκ : #uIdx < κ := hidx.trans_lt (Order.succ_le_iff.1 hσSucc)
-  let p : TupleOver K oneVertexShape P.scheme hκ C.unionObj := infra_78_markTuple pδ bδ
+  let p : GaloisTypeRep K oneVertexShape P.scheme hκ C.unionObj := infra_78_markTuple pδ bδ
   have hsqx : ∀ j (x : (X j).model.carrier),
       (lY j).onVertex PUnit.unit ((pair j).onVertex PUnit.unit x) =
         pδ.onVertex PUnit.unit ((lX j).onVertex PUnit.unit x) := fun j x =>
@@ -112,7 +112,7 @@ sequence chain `b ⌢ Z₀ ≡ copy ⌢ Z₀ ≡ copy ⌢ Z ≡ b ⌢ Z`). -/
 theorem infra_78_tiedFree_of_id {A : P.scheme.Object κ hκ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hκ A) (P.scheme.asSystem hκ A))
     (hfid : ∀ x, f.onVertex PUnit.unit x = x) (hf : P.scheme.permitted (X := A) (Y := A) f)
-    (q : TupleOver K oneVertexShape P.scheme hκ A) :
+    (q : GaloisTypeRep K oneVertexShape P.scheme hκ A) :
     IsTiedFree f (q.restrict f hf) q (Equiv.refl _) := by
   intro seq ι Z Z0 hκI hι _ hmove
   have hb0 := seq.few_exceptions Z0 hι

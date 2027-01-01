@@ -12,8 +12,8 @@ public import AEC.Section4.StableDiagramConstruction
 public import AEC.Section4.Prop43BAF
 public import AEC.Section4.TypeUWitness
 public import AEC.Section4.OrbitsOverParameters
-public import AEC.Section1.ArbitrarilyLarge
-public import AEC.Section1.UnboundedCategoricity
+public import AEC.Section1.ArbitrarilyLargeModels
+public import AEC.Section1.CategoricalInUnboundedlyMany
 public import AEC.Section2.FiniteHull
 public import AEC.Section2.DirectedLimit
 public import AEC.Section3.Reversal
@@ -32,10 +32,10 @@ open FirstOrder Cardinal Ordinal
 /-- The natural diagrams of two placements `t`, `s` of a `σ`-tuple over `I` already differ on
 the induced suborder `X`: every position used by `t` and `s` lies in `X`, and the restrictions
 of the two placements to `X` have different natural diagrams. -/
-def DiagramsDifferOnSubset (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) {I : Type u} [LinearOrder I] [Nonempty I]
+def DiagramsDifferOnSubset (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) {I : Type u} [LinearOrder I] [Nonempty I]
     {α : Type u} (σ : Cardinal.{u}) (hσ : #α ≤ σ)
-    (t s : α → SupportTerm E.lab E.arity I) (X : Set I) (hX : X.Nonempty) : Prop :=
+    (t s : α → EMTerm E.lab E.arity I) (X : Set I) (hX : X.Nonempty) : Prop :=
   haveI : Nonempty (↥X) := hX.to_subtype
   ∃ (ht : ∀ a, termSupport (t a) ⊆ X) (hs : ∀ a, termSupport (s a) ⊆ X),
     ¬ SameNaturalDiagram K E D σ hσ
@@ -58,7 +58,7 @@ well-defined `≡σκ`-class: any two strong `κ`-submodels containing it are re
 sending the tuple to itself, and a strong embedding of models of size at least `κ` preserves
 that class. -/
 theorem lemma_4_1 (K : AbstractElementaryClass.{u}) (κ θ : Cardinal.{u})
-    (hcat : Categorical K κ) (hls : ls K ≤ κ) (hrev : ReversalProperty K θ κ)
+    (hcat : Categorical K κ) (hls : lsNumber K ≤ κ) (hrev : ReversalProperty K θ κ)
     (N : Model K.τ) (hN : K.Mem N) (hcard : κ ≤ Model.card N)
     {α : Type u} (a : α → N.carrier) (hα : #α ≤ θ) :
     (∀ (M₁ M₂ : Model K.τ)
@@ -82,7 +82,7 @@ theorem lemma_4_1 (K : AbstractElementaryClass.{u}) (κ θ : Cardinal.{u})
           K.Strong e ∧
           ∀ i x y, f₁ x = a i → f₂ y = g (a i) → e x = y := by
   classical
-  have hκinf : aleph0 ≤ κ := (isLSBound_ls K).1.trans hls
+  have hκinf : aleph0 ≤ κ := (hasLSTBound_lsNumber K).1.trans hls
   /- Common strong `κ`-hull of two strong `κ`-embeddings into an ambient model. -/
   have commonHull {M₁ M₂ P : Model K.τ}
       (f₁ : Language.Embedding K.τ M₁.carrier P.carrier)
@@ -111,7 +111,7 @@ theorem lemma_4_1 (K : AbstractElementaryClass.{u}) (κ θ : Cardinal.{u})
         (mk_range_eq (⇑f₁) f₁.injective).trans hc₁
       exact hr.symm.trans_le (mk_le_mk_of_subset Set.subset_union_left)
     have hA_eq : #A = κ := le_antisymm hA_le hA_ge
-    obtain ⟨M₃, f₃, hM₃, hf₃, hcov, hcard₃⟩ := (isLSBound_ls K).2.2 P hP A
+    obtain ⟨M₃, f₃, hM₃, hf₃, hcov, hcard₃⟩ := (hasLSTBound_lsNumber K).2.2 P hP A
     have hcard_le : Model.card M₃ ≤ κ := by
       have h := hcard₃.trans (add_le_add (le_of_eq hA_eq) hls)
       rwa [add_eq_self hκinf] at h
@@ -196,7 +196,7 @@ theorem lemma_4_1 (K : AbstractElementaryClass.{u}) (κ θ : Cardinal.{u})
 /-- From a `SameDiagramAt` witness at equal ambient categoricity size, recover a strong map of
 the ambient models, using Lemma 4.1 to identify each model with its `κ`-hull. -/
 theorem sameDiagramAt_to_strong (K : AbstractElementaryClass.{u}) (κ θ : Cardinal.{u})
-    (hcat : Categorical K κ) (hls : ls K ≤ κ) (hrev : ReversalProperty K θ κ)
+    (hcat : Categorical K κ) (hls : lsNumber K ≤ κ) (hrev : ReversalProperty K θ κ)
     {α : Type u} {M N : Model K.τ}
     (hM : K.Mem M) (hN : K.Mem N)
     (hcM : Model.card M = κ) (hcN : Model.card N = κ)
@@ -218,7 +218,7 @@ theorem sameDiagramAt_to_strong (K : AbstractElementaryClass.{u}) (κ θ : Cardi
 
 /-- Transitivity of `SameDiagramAt` via Lemma 4.1 on the middle ambient. -/
 theorem sameDiagramAt_trans (K : AbstractElementaryClass.{u}) (κ θ : Cardinal.{u})
-    (hcat : Categorical K κ) (hls : ls K ≤ κ) (hrev : ReversalProperty K θ κ)
+    (hcat : Categorical K κ) (hls : lsNumber K ≤ κ) (hrev : ReversalProperty K θ κ)
     {α : Type u} {M N P : Model K.τ}
     (hN : K.Mem N) (hα : #α ≤ θ)
     (xs : α → M.carrier) (ys : α → N.carrier) (zs : α → P.carrier)
@@ -243,7 +243,7 @@ theorem sameDiagramAt_trans (K : AbstractElementaryClass.{u}) (κ θ : Cardinal.
   rw [het1 i, heBCt i (yB i) (xC i) (hyB i) (hxC i), het2 i]
 
 /-- Reversal at length `σ` for every categoricity cardinal `≥ stableThreshold K σ`. -/
-theorem reversal_at_stableThreshold (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem reversal_at_stableThreshold (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     (σ κ : Cardinal.{u}) (hle : stableThreshold K σ ≤ κ)
     (hcat : Categorical K κ) : ReversalProperty K σ κ :=
   (stableThreshold_reversal_of_le K σ σ le_sup_left κ hle hcat).2
@@ -251,19 +251,19 @@ theorem reversal_at_stableThreshold (K : AbstractElementaryClass.{u}) [Categoric
 /-- Ready package at categoricity cardinals past `stableBound`. -/
 theorem readyAt (K : AbstractElementaryClass.{u}) (σ κ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (hb : stableBound K σ ≤ κ) (hcat : Categorical K κ) :
-    max (ls K) (Order.succ σ) ≤ κ ∧ ReversalProperty K σ κ ∧
-      ls K ≤ κ ∧ aleph0 ≤ κ := by
+    max (lsNumber K) (Order.succ σ) ≤ κ ∧ ReversalProperty K σ κ ∧
+      lsNumber K ≤ κ ∧ aleph0 ≤ κ := by
   have hr := stableBound_ready K σ hσ
   have hle := hr.1.trans hb
   exact ⟨hle, (hr.2 κ hb hcat).2, (le_max_left _ _).trans hle,
-    (isLSBound_ls K).1.trans ((le_max_left _ _).trans hle)⟩
+    (hasLSTBound_lsNumber K).1.trans ((le_max_left _ _).trans hle)⟩
 
 /-- Nondecreasing of `numStrongClasses` along `κ ≤ γ` (surjective class projection). -/
-theorem numStrongClasses_mono (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (σ κ γ : Cardinal.{u})
+theorem numStrongClasses_mono (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (σ κ γ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (hκγ : κ ≤ γ)
     (hcatκ : Categorical K κ) (hcatγ : Categorical K γ)
-    (hleκ : max (ls K) (Order.succ σ) ≤ κ)
+    (hleκ : max (lsNumber K) (Order.succ σ) ≤ κ)
     (hrevκ : ReversalProperty K σ κ) (hrevγ : ReversalProperty K σ γ) :
     numStrongClasses K σ κ hσ hcatκ hleκ hrevκ ≤
       numStrongClasses K σ γ hσ hcatγ (hleκ.trans hκγ) hrevγ := by
@@ -277,8 +277,8 @@ theorem numStrongClasses_mono (K : AbstractElementaryClass.{u}) [CategoricalUnbo
   have hα : #(Below σ) ≤ σ := by simp [Below]
   let sκ := strongClassSetoid K κ σ hcatκ hrevκ hMκ hcκ hα
   let sγ := strongClassSetoid K γ σ hcatγ hrevγ hMγ hcγ hα
-  have hlsκ : ls K ≤ κ := (le_max_left _ _).trans hleκ
-  have hκinf : aleph0 ≤ κ := (isLSBound_ls K).1.trans hlsκ
+  have hlsκ : lsNumber K ≤ κ := (le_max_left _ _).trans hleκ
+  have hκinf : aleph0 ≤ κ := (hasLSTBound_lsNumber K).1.trans hlsκ
   have hακ : #(Below σ) ≤ κ :=
     hα.trans ((Order.le_succ σ).trans ((le_max_right _ _).trans hleκ))
   have hσleκ : σ ≤ κ := (Order.le_succ σ).trans ((le_max_right _ _).trans hleκ)
@@ -357,25 +357,25 @@ theorem codeOfNum_lt {B n m : Cardinal.{u}} (hn : n ≤ B) (hm : m ≤ B) (hlt :
   (ToType.mk.lt_iff_lt).2 (Cardinal.ord_lt_ord.mpr hlt)
 
 def NumClassesUnstable (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) : Prop :=
+    [CategoricalInUnboundedlyMany K] (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) : Prop :=
   ∀ (κ₀ : Cardinal.{u}), stableBound K σ ≤ κ₀ →
     ∀ (_hcat₀ : Categorical K κ₀),
       ∃ γ, κ₀ ≤ γ ∧
         ∃ (_hcatγ : Categorical K γ)
-          (_hle₀ : max (ls K) (Order.succ σ) ≤ κ₀)
+          (_hle₀ : max (lsNumber K) (Order.succ σ) ≤ κ₀)
           (_hrev₀ : ReversalProperty K σ κ₀)
-          (_hleγ : max (ls K) (Order.succ σ) ≤ γ)
+          (_hleγ : max (lsNumber K) (Order.succ σ) ≤ γ)
           (_hrevγ : ReversalProperty K σ γ),
           numStrongClasses K σ κ₀ hσ _hcat₀ _hle₀ _hrev₀ ≠
             numStrongClasses K σ γ hσ _hcatγ _hleγ _hrevγ
 
 noncomputable def numStabStage (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (h : NumClassesUnstable K σ hσ)
-    (i : (Order.succ (Order.succ (orbitRecordBound (ls K) σ))).ord.ToType) :
+    (i : (Order.succ (Order.succ (orbitRecordBound (lsNumber K) σ))).ord.ToType) :
     Cardinal.{u} × Cardinal.{u} × Cardinal.{u} :=
   let β := stableBound K σ
-  let B := orbitRecordBound (ls K) σ
+  let B := orbitRecordBound (lsNumber K) σ
   let prev :=
     ⨆ j : { j : (Order.succ (Order.succ B)).ord.ToType // j < i },
       (numStabStage K E σ hσ h j.1).2.1
@@ -399,10 +399,10 @@ decreasing_by
   exact j.2
 
 theorem numStabStage_num_le_B (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (h : NumClassesUnstable K σ hσ)
-    (i : (Order.succ (Order.succ (orbitRecordBound (ls K) σ))).ord.ToType) :
-    (numStabStage K E σ hσ h i).2.2 ≤ orbitRecordBound (ls K) σ := by
+    (i : (Order.succ (Order.succ (orbitRecordBound (lsNumber K) σ))).ord.ToType) :
+    (numStabStage K E σ hσ h i).2.2 ≤ orbitRecordBound (lsNumber K) σ := by
   classical
   rw [numStabStage.eq_def]
   dsimp only
@@ -410,24 +410,24 @@ theorem numStabStage_num_le_B (K : AbstractElementaryClass.{u})
 
 /-- Unpack stage: κ₀ ≤ γ, both cat/ready, and N κ₀ < N γ (= cached num). -/
 theorem numStabStage_props (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (h : NumClassesUnstable K σ hσ)
-    (i : (Order.succ (Order.succ (orbitRecordBound (ls K) σ))).ord.ToType) :
+    (i : (Order.succ (Order.succ (orbitRecordBound (lsNumber K) σ))).ord.ToType) :
     let κ₀ := (numStabStage K E σ hσ h i).1
     let γ := (numStabStage K E σ hσ h i).2.1
     let n := (numStabStage K E σ hσ h i).2.2
     stableBound K σ ≤ κ₀ ∧ κ₀ ≤ γ ∧
       ∃ (hcatκ : Categorical K κ₀) (hcatγ : Categorical K γ)
-        (hle₀ : max (ls K) (Order.succ σ) ≤ κ₀)
+        (hle₀ : max (lsNumber K) (Order.succ σ) ≤ κ₀)
         (hrev₀ : ReversalProperty K σ κ₀)
-        (hleγ : max (ls K) (Order.succ σ) ≤ γ)
+        (hleγ : max (lsNumber K) (Order.succ σ) ≤ γ)
         (hrevγ : ReversalProperty K σ γ),
         numStrongClasses K σ κ₀ hσ hcatκ hle₀ hrev₀ <
           numStrongClasses K σ γ hσ hcatγ hleγ hrevγ ∧
         n = numStrongClasses K σ γ hσ hcatγ hleγ hrevγ := by
   classical
   let β := stableBound K σ
-  let B := orbitRecordBound (ls K) σ
+  let B := orbitRecordBound (lsNumber K) σ
   rw [numStabStage.eq_def]
   dsimp only
   set prev :=
@@ -454,14 +454,14 @@ theorem numStabStage_props (K : AbstractElementaryClass.{u})
     lt_of_le_of_ne hmono hne, rfl⟩
 
 theorem numStabStage_num_strict_mono (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (h : NumClassesUnstable K σ hσ)
-    {i j : (Order.succ (Order.succ (orbitRecordBound (ls K) σ))).ord.ToType}
+    {i j : (Order.succ (Order.succ (orbitRecordBound (lsNumber K) σ))).ord.ToType}
     (hij : i < j) :
     (numStabStage K E σ hσ h i).2.2 < (numStabStage K E σ hσ h j).2.2 := by
   classical
   let β := stableBound K σ
-  let B := orbitRecordBound (ls K) σ
+  let B := orbitRecordBound (lsNumber K) σ
   obtain ⟨hβi, hκγi, hcati0, hcati, hlei0, hrevi0, hlei, hrevi, hlti, hni⟩ :=
     numStabStage_props K E σ hσ h i
   obtain ⟨hβj, hκγj, hcatj0, hcatj, hlej0, hrevj0, hlej, hrevj, hltj, hnj⟩ :=
@@ -493,25 +493,25 @@ theorem numStabStage_num_strict_mono (K : AbstractElementaryClass.{u})
   exact hlt'
 
 theorem exists_num_stabilization (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) :
     ∃ (κ₀ : Cardinal.{u}) (hβ : stableBound K σ ≤ κ₀) (hcat₀ : Categorical K κ₀),
       ∀ (γ : Cardinal.{u}) (hκ₀γ : κ₀ ≤ γ) (hcatγ : Categorical K γ)
-        (hle₀ : max (ls K) (Order.succ σ) ≤ κ₀)
+        (hle₀ : max (lsNumber K) (Order.succ σ) ≤ κ₀)
         (hrev₀ : ReversalProperty K σ κ₀)
-        (hleγ : max (ls K) (Order.succ σ) ≤ γ)
+        (hleγ : max (lsNumber K) (Order.succ σ) ≤ γ)
         (hrevγ : ReversalProperty K σ γ),
         numStrongClasses K σ κ₀ hσ hcat₀ hle₀ hrev₀ =
           numStrongClasses K σ γ hσ hcatγ hleγ hrevγ := by
   classical
   let β := stableBound K σ
-  let B := orbitRecordBound (ls K) σ
+  let B := orbitRecordBound (lsNumber K) σ
   by_cases h :
       ∃ (κ₀ : Cardinal.{u}) (_hβ : β ≤ κ₀) (_hcat₀ : Categorical K κ₀),
         ∀ (γ : Cardinal.{u}) (_hκ₀γ : κ₀ ≤ γ) (_hcatγ : Categorical K γ)
-          (_hle₀ : max (ls K) (Order.succ σ) ≤ κ₀)
+          (_hle₀ : max (lsNumber K) (Order.succ σ) ≤ κ₀)
           (_hrev₀ : ReversalProperty K σ κ₀)
-          (_hleγ : max (ls K) (Order.succ σ) ≤ γ)
+          (_hleγ : max (lsNumber K) (Order.succ σ) ≤ γ)
           (_hrevγ : ReversalProperty K σ γ),
           numStrongClasses K σ κ₀ hσ _hcat₀ _hle₀ _hrev₀ =
             numStrongClasses K σ γ hσ _hcatγ _hleγ _hrevγ
@@ -536,7 +536,7 @@ theorem exists_num_stabilization (K : AbstractElementaryClass.{u})
 /-! ### Projection injectivity via English pair coding -/
 
 def ProjectionUnstable (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) : Prop :=
+    [CategoricalInUnboundedlyMany K] (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) : Prop :=
   ∀ (κ₀ : Cardinal.{u}), stableBound K σ ≤ κ₀ →
     ∀ (_hcat₀ : Categorical K κ₀),
       ∃ κ γ, κ₀ ≤ κ ∧ κ ≤ γ ∧ Categorical K κ ∧ Categorical K γ ∧
@@ -545,7 +545,7 @@ def ProjectionUnstable (K : AbstractElementaryClass.{u})
 /-- Unpack a projection failure into `Below σ`-tuples in ambient models of size `≥ γ`. -/
 theorem exists_proj_fail_below (K : AbstractElementaryClass.{u})
     (σ κ γ : Cardinal.{u}) (hσ : aleph0 ≤ σ) (hcatγ : Categorical K γ)
-    (hleγ : max (ls K) (Order.succ σ) ≤ γ)
+    (hleγ : max (lsNumber K) (Order.succ σ) ≤ γ)
     (hfail : ¬ ProjectionInjective K σ κ γ) :
     ∃ (M N : Model K.τ) (hM : K.Mem M) (hN : K.Mem N)
       (xs : Below σ → M.carrier) (ys : Below σ → N.carrier),
@@ -555,8 +555,8 @@ theorem exists_proj_fail_below (K : AbstractElementaryClass.{u})
   unfold ProjectionInjective at hfail
   push Not at hfail
   obtain ⟨α, M, N, hα, xs, ys, hMc, hNc, hsameκ, hnotγ⟩ := hfail
-  have hls : ls K ≤ γ := (le_max_left _ _).trans hleγ
-  have hγinf : aleph0 ≤ γ := (isLSBound_ls K).1.trans hls
+  have hls : lsNumber K ≤ γ := (le_max_left _ _).trans hleγ
+  have hγinf : aleph0 ≤ γ := (hasLSTBound_lsNumber K).1.trans hls
   have hM : K.Mem M := by
     obtain ⟨_, _, f, _, _, _, _, _, hf, _, _, _, _, _, _⟩ := hsameκ
     exact K.strong_mem_cod f hf
@@ -574,11 +574,11 @@ theorem exists_proj_fail_below (K : AbstractElementaryClass.{u})
   exact hnotγ (sameDiagramAt_of_extendBelow e _ _ xs ys hγ)
 
 /-- Lift a pair of `Below σ`-tuples from size-`≥γ` models into one categoricity model of size `ρ ≥ γ`. -/
-theorem exists_lift_pair_to_card (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (σ γ ρ : Cardinal.{u})
+theorem exists_lift_pair_to_card (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (σ γ ρ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (hγρ : γ ≤ ρ)
     (hcatγ : Categorical K γ) (hcatρ : Categorical K ρ)
-    (hleγ : max (ls K) (Order.succ σ) ≤ γ)
+    (hleγ : max (lsNumber K) (Order.succ σ) ≤ γ)
     {M N : Model K.τ} (hM : K.Mem M) (hN : K.Mem N)
     (hMc : γ ≤ Model.card M) (hNc : γ ≤ Model.card N)
     (xs : Below σ → M.carrier) (ys : Below σ → N.carrier) :
@@ -586,8 +586,8 @@ theorem exists_lift_pair_to_card (K : AbstractElementaryClass.{u}) [CategoricalU
       (xs' ys' : Below σ → R.carrier),
       SameDiagramAt K γ xs xs' ∧ SameDiagramAt K γ ys ys' := by
   classical
-  have hls : ls K ≤ γ := (le_max_left _ _).trans hleγ
-  have hγinf : aleph0 ≤ γ := (isLSBound_ls K).1.trans hls
+  have hls : lsNumber K ≤ γ := (le_max_left _ _).trans hleγ
+  have hγinf : aleph0 ≤ γ := (hasLSTBound_lsNumber K).1.trans hls
   have hασ : #(Below σ) ≤ σ := by simp [Below, mk_ord_toType]
   have hαγ : #(Below σ) ≤ γ :=
     hασ.trans ((Order.le_succ σ).trans ((le_max_right _ _).trans hleγ))
@@ -623,12 +623,12 @@ theorem exists_lift_pair_to_card (K : AbstractElementaryClass.{u}) [CategoricalU
   exact ⟨R, hR, hcR, xs', ys', hxs, hys⟩
 
 noncomputable def projStabStage (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (h : ProjectionUnstable K σ hσ)
-    (i : (Order.succ (Order.succ (orbitRecordBound (ls K) σ))).ord.ToType) :
+    (i : (Order.succ (Order.succ (orbitRecordBound (lsNumber K) σ))).ord.ToType) :
     Cardinal.{u} × Cardinal.{u} :=
   let β := stableBound K σ
-  let B := orbitRecordBound (ls K) σ
+  let B := orbitRecordBound (lsNumber K) σ
   let prev :=
     ⨆ j : { j : (Order.succ (Order.succ B)).ord.ToType // j < i },
       (projStabStage K E σ hσ h j.1).2
@@ -644,16 +644,16 @@ decreasing_by
   exact j.2
 
 theorem projStabStage_props (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (h : ProjectionUnstable K σ hσ)
-    (i : (Order.succ (Order.succ (orbitRecordBound (ls K) σ))).ord.ToType) :
+    (i : (Order.succ (Order.succ (orbitRecordBound (lsNumber K) σ))).ord.ToType) :
     let κ := (projStabStage K E σ hσ h i).1
     let γ := (projStabStage K E σ hσ h i).2
     stableBound K σ ≤ κ ∧ κ ≤ γ ∧ Categorical K κ ∧ Categorical K γ ∧
       ¬ ProjectionInjective K σ κ γ := by
   classical
   let β := stableBound K σ
-  let B := orbitRecordBound (ls K) σ
+  let B := orbitRecordBound (lsNumber K) σ
   rw [projStabStage.eq_def]
   dsimp only
   set prev :=
@@ -670,14 +670,14 @@ theorem projStabStage_props (K : AbstractElementaryClass.{u})
   exact ⟨(le_sup_left.trans hmem.1).trans hγ.1, hγ.2.1, hγ.2.2.1, hγ.2.2.2.1, hγ.2.2.2.2⟩
 
 theorem projStabStage_γ_le_next (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (h : ProjectionUnstable K σ hσ)
-    {i j : (Order.succ (Order.succ (orbitRecordBound (ls K) σ))).ord.ToType}
+    {i j : (Order.succ (Order.succ (orbitRecordBound (lsNumber K) σ))).ord.ToType}
     (hij : i < j) :
     (projStabStage K E σ hσ h i).2 ≤ (projStabStage K E σ hσ h j).1 := by
   classical
   let β := stableBound K σ
-  let B := orbitRecordBound (ls K) σ
+  let B := orbitRecordBound (lsNumber K) σ
   have hγi_le_prev : (projStabStage K E σ hσ h i).2 ≤
       (⨆ k : { k : (Order.succ (Order.succ B)).ord.ToType // k < j },
         (projStabStage K E σ hσ h k.1).2) :=
@@ -698,9 +698,9 @@ theorem projStabStage_γ_le_next (K : AbstractElementaryClass.{u})
 /-- A projection-failure witness at stage `i`, realized inside a fixed `ρ`-model, retaining
 κ-agreement and γ-disagreement. -/
 theorem exists_proj_fail_in_model (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (h : ProjectionUnstable K σ hσ)
-    (i : (Order.succ (Order.succ (orbitRecordBound (ls K) σ))).ord.ToType)
+    (i : (Order.succ (Order.succ (orbitRecordBound (lsNumber K) σ))).ord.ToType)
     (ρ : Cardinal.{u}) {R : Model K.τ} (hR : K.Mem R) (hcR : Model.card R = ρ)
     (hcatρ : Categorical K ρ)
     (hγρ : (projStabStage K E σ hσ h i).2 ≤ ρ) :
@@ -723,11 +723,11 @@ theorem exists_proj_fail_in_model (K : AbstractElementaryClass.{u})
   let xs' : Below σ → R.carrier := fun a => φ (xs0 a)
   let ys' : Below σ → R.carrier := fun a => φ (ys0 a)
   have hασ : #(Below σ) ≤ σ := by simp [Below, mk_ord_toType]
-  have hlsγ : ls K ≤ γ := (le_max_left _ _).trans hreadyγ.1
-  have hγinf : aleph0 ≤ γ := (isLSBound_ls K).1.trans hlsγ
+  have hlsγ : lsNumber K ≤ γ := (le_max_left _ _).trans hreadyγ.1
+  have hγinf : aleph0 ≤ γ := (hasLSTBound_lsNumber K).1.trans hlsγ
   have hσleγ : σ ≤ γ := (Order.le_succ σ).trans ((le_max_right _ _).trans hreadyγ.1)
-  have hlsκ : ls K ≤ κ := (le_max_left _ _).trans hreadyκ.1
-  have hκinf : aleph0 ≤ κ := (isLSBound_ls K).1.trans hlsκ
+  have hlsκ : lsNumber K ≤ κ := (le_max_left _ _).trans hreadyκ.1
+  have hκinf : aleph0 ≤ κ := (hasLSTBound_lsNumber K).1.trans hlsκ
   have hσleκ : σ ≤ κ := (Order.le_succ σ).trans ((le_max_right _ _).trans hreadyκ.1)
   have hxsκ : SameDiagramAt K κ xs xs0 :=
     sameDiagramAt_of_le K κ γ σ hprops.2.1 hprops.2.2.1 hlsκ hκinf
@@ -770,7 +770,7 @@ theorem exists_proj_fail_in_model (K : AbstractElementaryClass.{u})
 
 /-- After the bound `κ₀`, projections `π_γκ` are injective (English Prop. 4.2 pair coding). -/
 theorem exists_proj_stabilization (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) :
     ∃ (κ₀ : Cardinal.{u}) (_hβ : stableBound K σ ≤ κ₀) (_hcat₀ : Categorical K κ₀),
       ∀ (κ γ : Cardinal.{u}), κ₀ ≤ κ → κ ≤ γ →
@@ -778,7 +778,7 @@ theorem exists_proj_stabilization (K : AbstractElementaryClass.{u})
         ProjectionInjective K σ κ γ := by
   classical
   let β := stableBound K σ
-  let B := orbitRecordBound (ls K) σ
+  let B := orbitRecordBound (lsNumber K) σ
   by_cases h :
       ∃ (κ₀ : Cardinal.{u}) (_hβ : β ≤ κ₀) (_hcat₀ : Categorical K κ₀),
         ∀ (κ γ : Cardinal.{u}), κ₀ ≤ κ → κ ≤ γ →
@@ -820,7 +820,7 @@ theorem exists_proj_stabilization (K : AbstractElementaryClass.{u})
       dsimp [B, orbitRecordBound]
       exact (cantor (aleph0 : Cardinal.{u})).le.trans
         (power_le_power_left two_ne_zero ((cantor (aleph0 : Cardinal.{u})).le.trans
-          (power_le_power_left two_ne_zero (le_add_of_le_left (isLSBound_ls K).1))))
+          (power_le_power_left two_ne_zero (le_add_of_le_left (hasLSTBound_lsNumber K).1))))
     have hmk : #(OrbitName K σ × OrbitName K σ) ≤ B := by
       have hName : #(OrbitName K σ) = B := by
         dsimp [OrbitName, Below, B]; exact mk_ord_toType _
@@ -837,12 +837,12 @@ theorem exists_proj_stabilization (K : AbstractElementaryClass.{u})
         (hpropsi.1.trans hpropsi.2.1) hpropsi.2.2.2.1
       have hreadyj := readyAt K σ (projStabStage K E σ hσ hunstab j).1 hσ
         hpropsj.1 hpropsj.2.2.1
-      have hleρ' : max (ls K) (Order.succ σ) ≤ ρ := hreadyρ.1
-      have hleM : max (ls K) (Order.succ σ) ≤ Model.card R := by rw [hcR]; exact hleρ'
+      have hleρ' : max (lsNumber K) (Order.succ σ) ≤ ρ := hreadyρ.1
+      have hleM : max (lsNumber K) (Order.succ σ) ≤ Model.card R := by rw [hcR]; exact hleρ'
       have hcatM : Categorical K (Model.card R) := by rw [hcR]; exact hcatρ
-      have horbx : SameAutOrbit K R (xsOf i) (xsOf j) :=
+      have horbx : SameAutomorphismOrbit K R (xsOf i) (xsOf j) :=
         (Nam.name_spec hR (xsOf i) (xsOf j) hασ hleM hcatM).1 (Prod.mk.inj hfij).1
-      have horby : SameAutOrbit K R (ysOf i) (ysOf j) :=
+      have horby : SameAutomorphismOrbit K R (ysOf i) (ysOf j) :=
         (Nam.name_spec hR (ysOf i) (ysOf j) hασ hleM hcatM).1 (Prod.mk.inj hfij).2
       have hdiagx : SameDiagramAt K ρ (xsOf i) (xsOf j) := by
         obtain ⟨e, het⟩ := (sameAutOrbit_iff_equiv K hR (xsOf i) (xsOf j)).1 horbx
@@ -855,12 +855,12 @@ theorem exists_proj_stabilization (K : AbstractElementaryClass.{u})
       set γi := (projStabStage K E σ hσ hunstab i).2
       set κj := (projStabStage K E σ hσ hunstab j).1
       have hagree_j := (hsep j).1
-      have hlsκj : ls K ≤ κj := (le_max_left _ _).trans hreadyj.1
-      have hκjinf : aleph0 ≤ κj := (isLSBound_ls K).1.trans hlsκj
+      have hlsκj : lsNumber K ≤ κj := (le_max_left _ _).trans hreadyj.1
+      have hκjinf : aleph0 ≤ κj := (hasLSTBound_lsNumber K).1.trans hlsκj
       have hσleκj : σ ≤ κj :=
         (Order.le_succ σ).trans ((le_max_right _ _).trans hreadyj.1)
-      have hlsγi : ls K ≤ γi := (le_max_left _ _).trans hreadyi.1
-      have hγiinf : aleph0 ≤ γi := (isLSBound_ls K).1.trans hlsγi
+      have hlsγi : lsNumber K ≤ γi := (le_max_left _ _).trans hreadyi.1
+      have hγiinf : aleph0 ≤ γi := (hasLSTBound_lsNumber K).1.trans hlsγi
       have hσleγi : σ ≤ γi :=
         (Order.le_succ σ).trans ((le_max_right _ _).trans hreadyi.1)
       have hcatγi : Categorical K γi := hpropsi.2.2.2.1
@@ -907,23 +907,23 @@ theorem belowOrdCard_codeOfNum {B n : Cardinal.{u}} (hn : n ≤ B) :
 
 /-- Combined proj/num stabilization bound at length `ν` (applied at `ν ⊔ ℵ₀`). -/
 noncomputable def lengthStabAt (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (ν : Cardinal.{u}) : Cardinal.{u} :=
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (ν : Cardinal.{u}) : Cardinal.{u} :=
   Classical.choose (exists_proj_stabilization K E (ν ⊔ aleph0) le_sup_right) ⊔
     Classical.choose (exists_num_stabilization K E (ν ⊔ aleph0) le_sup_right)
 
 /-- Sup of stabilization points for all lengths coded below `succ(σ ⊔ ℵ₀)`. -/
 noncomputable def lengthStabSup (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) : Cardinal.{u} :=
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) : Cardinal.{u} :=
   haveI : Nonempty (Below (Order.succ (σ ⊔ aleph0))) := by simp [Below]
   ⨆ i : Below (Order.succ (σ ⊔ aleph0)), lengthStabAt K E (belowOrdCard i)
 
 /-- Raw monotone bound: language/LS/reversal plus all length-stabilization points `≤ σ ⊔ ℵ₀`. -/
 noncomputable def diagramRawBound (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) : Cardinal.{u} :=
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) : Cardinal.{u} :=
   Order.succ (K.τ.card + σ) ⊔ stableBound K (σ ⊔ aleph0) ⊔ lengthStabSup K E σ
 
 theorem diagramRawBound_mono (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) {σ τ : Cardinal.{u}}
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) {σ τ : Cardinal.{u}}
     (hle : σ ≤ τ) : diagramRawBound K E σ ≤ diagramRawBound K E τ := by
   dsimp [diagramRawBound, lengthStabSup]
   haveI : Nonempty (Below (Order.succ (σ ⊔ aleph0))) := by simp [Below]
@@ -943,26 +943,26 @@ theorem diagramRawBound_mono (K : AbstractElementaryClass.{u})
 
 /-- Definable `t(σ)` of Proposition 4.2. -/
 noncomputable def diagramThreshold (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) : Cardinal.{u} :=
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) : Cardinal.{u} :=
   leastCategorical K (diagramRawBound K E σ)
 
 theorem diagramThreshold_mono (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) {σ τ : Cardinal.{u}}
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) {σ τ : Cardinal.{u}}
     (hle : σ ≤ τ) : diagramThreshold K E σ ≤ diagramThreshold K E τ :=
   leastCategorical_mono K (diagramRawBound_mono K E hle)
 
 theorem diagramThreshold_categorical (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) :
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) :
     Categorical K (diagramThreshold K E σ) :=
   (leastCategorical_mem K (diagramRawBound K E σ)).2
 
 theorem diagramThreshold_above_raw (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) :
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) :
     diagramRawBound K E σ ≤ diagramThreshold K E σ :=
   (leastCategorical_mem K (diagramRawBound K E σ)).1
 
 theorem diagramThreshold_above_tau (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (_hσ : aleph0 ≤ σ) :
     K.τ.card + σ < diagramThreshold K E σ :=
   (Order.lt_succ _).trans_le <|
@@ -970,13 +970,13 @@ theorem diagramThreshold_above_tau (K : AbstractElementaryClass.{u})
       (diagramThreshold_above_raw K E σ)
 
 theorem diagramThreshold_ge_stableBound (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) :
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) :
     stableBound K (σ ⊔ aleph0) ≤ diagramThreshold K E σ :=
   (le_sup_of_le_left (le_sup_of_le_right (le_rfl : _ ≤ _))).trans
     (diagramThreshold_above_raw K E σ)
 
 theorem diagramThreshold_ge_lengthStabAt (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) :
     lengthStabAt K E σ ≤ diagramThreshold K E σ := by
   haveI : Nonempty (Below (Order.succ (σ ⊔ aleph0))) := by simp [Below]
@@ -991,15 +991,15 @@ theorem diagramThreshold_ge_lengthStabAt (K : AbstractElementaryClass.{u})
     (hterm.trans le_sup_right)).trans hraw
 
 theorem diagramThreshold_ge_ls (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) :
-    ls K ≤ diagramThreshold K E σ := by
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) :
+    lsNumber K ≤ diagramThreshold K E σ := by
   have h := diagramThreshold_ge_stableBound K E σ
-  have : ls K ≤ stableBound K (σ ⊔ aleph0) :=
+  have : lsNumber K ≤ stableBound K (σ ⊔ aleph0) :=
     (stableBound_ready K (σ ⊔ aleph0) le_sup_right).1.trans' (le_max_left _ _)
   exact this.trans h
 
 theorem diagramThreshold_ge_succ_sigma (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) :
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) :
     Order.succ σ ≤ diagramThreshold K E σ := by
   have h := diagramThreshold_ge_stableBound K E σ
   have hsb := (stableBound_ready K (σ ⊔ aleph0) le_sup_right).1
@@ -1009,7 +1009,7 @@ theorem diagramThreshold_ge_succ_sigma (K : AbstractElementaryClass.{u})
 
 /-- Projection injectivity for all cat pairs past `diagramThreshold`. -/
 theorem projection_injective_past_threshold (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u})
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) {κ γ : Cardinal.{u}}
     (hκ : diagramThreshold K E σ ≤ κ) (hκγ : κ ≤ γ)
     (hcatκ : Categorical K κ) (hcatγ : Categorical K γ) :
@@ -1025,7 +1025,7 @@ theorem projection_injective_past_threshold (K : AbstractElementaryClass.{u})
 
 /-- Reversal at length `σ` past `diagramThreshold`. -/
 theorem reversal_at_diagramThreshold (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (E : OrderPresentation K) (σ : Cardinal.{u}) :
+    [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (σ : Cardinal.{u}) :
     ReversalProperty K σ (diagramThreshold K E σ) := by
   have hβ := diagramThreshold_ge_stableBound K E σ
   have hrev :=
@@ -1045,17 +1045,17 @@ theorem sameDiagramAt_comp_inl (K : AbstractElementaryClass.{u}) (κ : Cardinal.
     hA, hB, hfA, hfB, hcA, hcB, fun i => hxA (Sum.inl i), fun i => hyB (Sum.inl i),
     ⟨e, he, fun i => het (Sum.inl i)⟩⟩
 
-/-- **Proposition 4.2** (Stable diagrams). The returned `StableDiagram` packages the
+/-- **Proposition 4.2** (Stable diagrams). The returned `StabilizedTypeDiagram` packages the
 canonical diagrams together with Prop 4.2’s operational clauses (`trans`, `of_strong`,
 `to_strong`, `realize_joint`). -/
-theorem proposition_4_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
-    Nonempty (StableDiagram K) := by
+theorem proposition_4_2 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] :
+    Nonempty (StabilizedTypeDiagram K) := by
   classical
   obtain ⟨E, _, _⟩ := exists_orderPresentation_of_categoricalUnbounded K
   let tFun := diagramThreshold K E
   have ht_cat (σ) : Categorical K (tFun σ) := diagramThreshold_categorical K E σ
-  have hlsθ (σ) : ls K ≤ tFun σ := diagramThreshold_ge_ls K E σ
-  have hinfθ (σ) : aleph0 ≤ tFun σ := (isLSBound_ls K).1.trans (hlsθ σ)
+  have hlsθ (σ) : lsNumber K ≤ tFun σ := diagramThreshold_ge_ls K E σ
+  have hinfθ (σ) : aleph0 ≤ tFun σ := (hasLSTBound_lsNumber K).1.trans (hlsθ σ)
   have hσle (σ) : σ ≤ tFun σ :=
     (Order.le_succ σ).trans (diagramThreshold_ge_succ_sigma K E σ)
   have hrevθ (σ) : ReversalProperty K σ (tFun σ) :=
@@ -1086,7 +1086,7 @@ theorem proposition_4_2 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     to_strong := fun {σ α M N} hα hM hN xs ys hσ hcat hc hMc _hNc hsame => by
       have hready := readyAt K (σ ⊔ aleph0) (Model.card M) le_sup_right
         ((diagramThreshold_ge_stableBound K E σ).trans hMc) hcat
-      have hlsM : ls K ≤ Model.card M := (le_max_left _ _).trans hready.1
+      have hlsM : lsNumber K ≤ Model.card M := (le_max_left _ _).trans hready.1
       have hrevM : ReversalProperty K σ (Model.card M) :=
         fun M' f _ xs' hM' hcM' hf hι =>
           hready.2.1 M' f xs' hM' hcM' hf (hι.trans le_sup_left)
@@ -1175,13 +1175,13 @@ English proof (text.md): countable alternating back-and-forth using Prop 4.2 at 
 `t(σ) < ζ`, then union of partial strong matches.
 
 Existence at `ζ` is `exists_model_of_card_gt_ls` (`infra_zeta_model_existence`), under
-`ArbitrarilyLarge`. Uniqueness and the extension clause are the hull back-and-forth of
+`HasArbitrarilyLargeModels`. Uniqueness and the extension clause are the hull back-and-forth of
 `Prop43BAF.lean` (`prop43_hull_back_and_forth`): stages are partial matches carried by a
 common strong hull of size `t(σ) < ζ` (`HullMatch`), extended by `D.to_strong` between hulls;
 no strong embedding of the full `ζ`-models is used. -/
-theorem proposition_4_3 (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K]
-    (D : StableDiagram K)
-    (ζ : Cardinal.{u}) (hζ : ls K < ζ) (hcof : Ordinal.cof ζ.ord = aleph0)
+theorem proposition_4_3 (K : AbstractElementaryClass.{u}) [HasArbitrarilyLargeModels K]
+    (D : StabilizedTypeDiagram K)
+    (ζ : Cardinal.{u}) (hζ : lsNumber K < ζ) (hcof : Ordinal.cof ζ.ord = aleph0)
     (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ) :
     Categorical K ζ ∧
     ∀ {α : Type u} (M N : Model K.τ) (xs : α → M.carrier) (ys : α → N.carrier)
@@ -1199,10 +1199,10 @@ orbits of `σ`-tuples over any parameter set of size at most `χ`.
 
 Uses an EM presentation from unbounded categoricity and soft-copy packaging
 `lemma_4_5_with_E` (fingerprint order/occupancy + orbit transfer closed; no `sorryAx`). -/
-theorem lemma_4_5 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem lemma_4_5 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     (σ χ : Cardinal.{u})
     (hσ : aleph0 ≤ σ) (hpow : χ ^ σ = χ)
-    (hχ : ls K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ) :
+    (hχ : lsNumber K + (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ σ) ≤ χ) :
     ∃ κ0 : Cardinal.{u}, ∀ κ, κ0 ≤ κ → Categorical K κ →
       ∀ (M : Model K.τ), K.Mem M → Model.card M = κ →
         ∀ P : Set M.carrier, #P ≤ χ →
@@ -1235,14 +1235,14 @@ parameter set of size at most `g(σ)`.
 Here `g σ = max ℵ₀ σ` and the test set is the joint support of the two placements
 (`testingSet`): by `sameNaturalDiagram_restrict_iff` the natural diagram comparison only
 depends on the labels and the joint order pattern of the supports. As in every operational
-clause of `StableDiagram`, the tuple length bound `σ` is infinite. -/
-theorem proposition_4_8 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) :
+clause of `StabilizedTypeDiagram`, the tuple length bound `σ` is infinite. -/
+theorem proposition_4_8 (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) :
     ∃ g : Cardinal.{u} → Cardinal.{u},
       (∀ σ τ, σ ≤ τ → g σ ≤ g τ) ∧ (∀ σ, aleph0 ≤ g σ) ∧
       ∀ {I : Type u} [LinearOrder I] [Nonempty I] [WellFoundedLT I]
         {α : Type u} (σ : Cardinal.{u}) (hσinf : aleph0 ≤ σ) (hσ : #α ≤ σ)
-        (t s : α → SupportTerm E.lab E.arity I),
+        (t s : α → EMTerm E.lab E.arity I),
         ¬ SameNaturalDiagram K E D σ hσ t s →
         ∃ X : Set I, ∃ hX : X.Nonempty, #X ≤ g σ ∧
           DiagramsDifferOnSubset K E D σ hσ t s X hX := by
@@ -1268,8 +1268,8 @@ components of `I \ T` in the strict slots over `T` (`Layout`), embeddings of con
 from coordinatewise domination (`Layout.exists_embedding`), and Lemma 4.7
 (`type_u_witness_set`) on the class of unequal configurations (`exists_frozenBound`). Here `g`
 is not explicit. -/
-theorem proposition_4_8_over_base (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K) :
+theorem proposition_4_8_over_base (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K) :
     ∃ g : Cardinal.{u} → Cardinal.{u},
       (∀ σ τ, σ ≤ τ → g σ ≤ g τ) ∧ (∀ σ, aleph0 ≤ g σ) ∧ PlacedTester K E D g :=
   exists_placedTester E D
@@ -1287,19 +1287,19 @@ the threshold `t(σ + χ)`). The English hypotheses are:
 * `hcoh`: the prescriptions restrict coherently, i.e. restricting (or reindexing) the
   parameters of `q p` along `ι` gives the diagram prescribed for `p ∘ ι`.
 
-As in every operational clause of `StableDiagram`, the length bound `σ` is infinite, and
-Lemma 4.6 and Proposition 4.2 are used through `CategoricalUnbounded`.
+As in every operational clause of `StabilizedTypeDiagram`, the length bound `σ` is infinite, and
+Lemma 4.6 and Proposition 4.2 are used through `CategoricalInUnboundedlyMany`.
 
 Proof (`compact_placement` in `CompactPlacement.lean`, following `text.md`): support profiles
 over `S_X` (`SameProfile`, at most `χ` codes), continuations with no new event
 (`exists_inert_continuation`), the no-event comparison by Lemma 4.6 on the slots
 (`sameNaturalDiagram_of_sameProfile_noEvent`), local realizability by Proposition 4.2
 (`exists_local_placement`), and the `σ⁺`-stage obstruction with at most `σ` new events. -/
-theorem proposition_4_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K)
-    (D : StableDiagram K) {I : Type u} [LinearOrder I] [Nonempty I] [WellFoundedLT I]
+theorem proposition_4_9 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) {I : Type u} [LinearOrder I] [Nonempty I] [WellFoundedLT I]
     {α : Type u} (σ χ : Cardinal.{u}) (hσinf : aleph0 ≤ σ) (hσ : #α ≤ σ)
-    (hχ : ls K + σ < χ) (hpow : χ ^ σ = χ) (hI : K.Mem (E.obj I))
+    (hχ : lsNumber K + σ < χ) (hpow : χ ^ σ = χ) (hI : K.Mem (E.obj I))
     (q : ∀ {β : Type u}, #β ≤ χ → (β → (E.obj I).carrier) → α ⊕ β → (E.obj I).carrier)
     (hnat : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → (E.obj I).carrier)
       (hpar : #β ≤ σ + χ) (hcardI : D.t (σ + χ) ≤ Model.card (E.obj I)),
@@ -1339,7 +1339,7 @@ theorem proposition_4_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
       funext c
       rcases c with a | b
       · rfl
-      · change E.realize (SupportTerm.along P.f (supportTermOf E (p b))) = E.map P.f (p b)
+      · change E.realize (EMTerm.along P.f (supportTermOf E (p b))) = E.map P.f (p b)
         rw [← E.realize_along, realize_supportTermOf]
     have e2 : (fun i => E.map P.f (q hβ p i)) =
         Sum.elim (fun a => E.map P.f (q hβ p (Sum.inl a)))
@@ -1361,7 +1361,7 @@ diagram.
 
 * The diagrams `D(d, X; B)`, `X ⊆ A`, `|X| < μ`, are the diagrams of `(d, p)` at the infinite
   bounds `ρ < μ`: their thresholds `t(ρ)` lie below `μ = ‖B‖`. (A diagram of length `μ` is not
-  defined in `B`, since `t(μ) > μ` by `StableDiagram.above`.)
+  defined in `B`, since `t(μ) > μ` by `StabilizedTypeDiagram.above`.)
 * The lift is a tuple `z` of `E(J)`, `J ⊇ I`; `J` is taken above the threshold for diagrams of
   length `μ`, so that the placed comparison of `z` over all of `A` is defined in `E(J)`.
 * Uniqueness: every other lift `z'` in a presentation above that threshold has the same
@@ -1370,7 +1370,7 @@ diagram.
   `Placement.LiftsBounded.reindex` is the restriction clause.
 
 Hypotheses beyond the English statement: `μ` is a categoricity cardinal (`hcat`, Proposition
-4.3 at `μ`), `σ` is infinite as in every operational clause of `StableDiagram`, and `g` is a
+4.3 at `μ`), `σ` is infinite as in every operational clause of `StabilizedTypeDiagram`, and `g` is a
 testing bound of Proposition 4.8 (`hg : PlacedTester K E D g`, supplied by
 `proposition_4_8_over_base`).
 
@@ -1379,11 +1379,11 @@ Proposition 4.9 gives a placement realizing the tests of size at most `χ`; the 
 for `p` is the diagram of `(φ ∘ d, p)` for a strong `φ : B → A` fixing `p`. Once `χ ≥ g(σ)`
 any two such placements have the same full comparison by Proposition 4.8. Fix one; every
 bounded test is covered by a larger `χ`. -/
-theorem lemma_4_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K)
-    (D : StableDiagram K) (g : Cardinal.{u} → Cardinal.{u}) (hg : PlacedTester K E D g)
+theorem lemma_4_10 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) (g : Cardinal.{u} → Cardinal.{u}) (hg : PlacedTester K E D g)
     (μ σ : Cardinal.{u}) (hμ : IsClosurePoint {D.t, g} μ) (hσinf : aleph0 ≤ σ) (hσ : σ < μ)
-    (hℓ : ls K < μ) (hcat : Categorical K μ)
+    (hℓ : lsNumber K < μ) (hcat : Categorical K μ)
     {I : Type u} [LinearOrder I] [Nonempty I] [WellFoundedLT I]
     (hI : #I = μ) (Aeq : K.Mem (E.obj I))
     (B : Model K.τ) (incl : Language.Embedding K.τ (E.obj I).carrier B.carrier)
@@ -1433,10 +1433,10 @@ unboundedly many cardinals), as in Lemma 4.10. `S` is the class of closure point
 * In (2) the diagrams `D(dᵢ, X; Bᵢ)`, `X ⊆ A`, `|X| ≤ g(σ)`, are the diagrams of `(dᵢ, fᵢ ∘ p)`
   at the infinite bounds `ρ < μ`, whose thresholds `t(ρ)` lie below `μ = ‖Bᵢ‖`, as in
   Lemma 4.10. (A diagram of length `μ` is not defined in `Bᵢ`, since `t(μ) > μ` by
-  `StableDiagram.above`.) The parameter lists `p` have length at most `g(σ) + ℓ`: `g(σ)`
+  `StabilizedTypeDiagram.above`.) The parameter lists `p` have length at most `g(σ) + ℓ`: `g(σ)`
   bounds a set of positions of the order presenting `A`, and the elements of `A` supported on
   at most `g(σ)` positions number at most `g(σ) + ℓ`. `σ` is infinite, as in every operational
-  clause of `StableDiagram`.
+  clause of `StabilizedTypeDiagram`.
 * In (3) the singleton types over `A` are the classes of the elements `x` of the
   `μ`-extensions `(B, f)` of `A` under identification in an amalgam over `A`; `code B f x`
   takes at most `μ` values (`μ.ord.ToType`) and is a complete invariant.
@@ -1445,12 +1445,12 @@ Proof (`ClosedLevels.lean`, `ClosedLevelAmalgam.lean`, `ClosedLevelTypes.lean`, 
 `text.md`): `A ≅ E(I)` by categoricity (Proposition 4.3), `I` of order type `μ`. Fix `G = E(J)`,
 `J ⊇ I`, of a categoricity size at least `t(μ)`. A `μ`-extension `B` of `A` is a countable
 union of strong submodels smaller than `μ`; Lemma 4.10 lifts their enumerations compatibly
-into `G` over `A`, each lift is strong by `StableDiagram.to_strong`, and the union is a strong
+into `G` over `A`, each lift is strong by `StabilizedTypeDiagram.to_strong`, and the union is a strong
 map `B → G` over `A` (1). A common placed lift of `d₀`, `d₁` (Propositions 4.8 and 4.2) is
 realized once and both maps are built extending it (2). The placed lift of a singleton is
 determined by its label and the cuts of its finite support in `I`: at most `μ` codes (3). -/
-theorem theorem_4_11 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K)
+theorem theorem_4_11 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     (g : Cardinal.{u} → Cardinal.{u}) (hg : PlacedTester K E D g) :
     ∃ S : Set Cardinal.{u},
       (∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ S) ∧
@@ -1478,7 +1478,7 @@ theorem theorem_4_11 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 (g₁ : Language.Embedding K.τ B₁.carrier P.carrier),
                 K.Mem P ∧ K.Strong g₀ ∧ K.Strong g₁ ∧
                 (∀ x, g₀ (f₀ x) = g₁ (f₁ x)) ∧ ∀ i, g₀ (d₀ i) = g₁ (d₁ i)) ↔
-              (∀ {β : Type u} (_ : #β ≤ g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+              (∀ {β : Type u} (_ : #β ≤ g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
                   (_ : ρ < μ) (p : β → A.carrier) (hjoint : #(α ⊕ β) ≤ ρ)
                   (h₀ : D.t ρ ≤ Model.card B₀) (h₁ : D.t ρ ≤ Model.card B₁),
                 D.same hjoint hB₀ hB₁ h₀ h₁
@@ -1497,11 +1497,11 @@ theorem theorem_4_11 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                     (g₁ : Language.Embedding K.τ B₁.carrier P.carrier),
                     K.Mem P ∧ K.Strong g₀ ∧ K.Strong g₁ ∧
                     (∀ a, g₀ (f₀ a) = g₁ (f₁ a)) ∧ g₀ x = g₁ y) := by
-  refine ⟨{μ | IsClosurePoint {D.t, g} μ ∧ ls K < μ}, fun κ => ?_, fun μ hμ => hμ.1,
+  refine ⟨{μ | IsClosurePoint {D.t, g} μ ∧ lsNumber K < μ}, fun κ => ?_, fun μ hμ => hμ.1,
     fun μ hμ => ?_⟩
-  · obtain ⟨μ, hκμ, hμ⟩ := exists_closurePoint_ge D.t g (max κ (Order.succ (ls K)))
+  · obtain ⟨μ, hκμ, hμ⟩ := exists_closurePoint_ge D.t g (max κ (Order.succ (lsNumber K)))
     exact ⟨μ, (le_max_left _ _).trans hκμ, hμ,
-      (Order.lt_succ (ls K)).trans_le ((le_max_right _ _).trans hκμ)⟩
+      (Order.lt_succ (lsNumber K)).trans_le ((le_max_right _ _).trans hκμ)⟩
   · have hL : ClosedLevel K E D g μ := ClosedLevel.of_closurePoint hg hμ.1 hμ.2
     refine ⟨hL.cat, ?_, ?_, ?_⟩
     · intro A B₀ B₁ f₀ f₁ hA hB₀ hB₁ hf₀ hf₁ hcA hc₀ hc₁

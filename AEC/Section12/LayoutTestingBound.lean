@@ -22,25 +22,25 @@ universe u
 open FirstOrder Cardinal
 
 /-- **Testing bound of a parameter layout** (aec.tex 4750, 4822). -/
-def LayoutTestingBound (K : AbstractElementaryClass.{u}) (E : OrderPresentation K) (D : StableDiagram K)
+def LayoutTestingBound (K : AbstractElementaryClass.{u}) (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {J : Type u} [LinearOrder J] [Nonempty J] {B : Type u}
-    (q0 : B → SupportTerm E.lab E.arity J) (μ : Cardinal.{u})
+    (q0 : B → EMTerm E.lab E.arity J) (μ : Cardinal.{u})
     (g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}) : Prop :=
   ∀ {Istar : Type u} [LinearOrder Istar] [Nonempty Istar] (incl : J ↪o Istar)
     {α β : Type u} (σ τ : Cardinal.{u}), aleph0 ≤ σ → #α ≤ σ → #β ≤ τ → σ < μ → τ < μ →
-    ∀ (t s : α → SupportTerm E.lab E.arity Istar) (c : β → SupportTerm E.lab E.arity J),
+    ∀ (t s : α → EMTerm E.lab E.arity Istar) (c : β → EMTerm E.lab E.arity J),
     (∀ {ι : Type u} (q : ι → B) (_hq : #ι ≤ g σ τ) (h : #((α ⊕ β) ⊕ ι) ≤ σ + τ + g σ τ),
       SameNaturalDiagram K E D (σ + τ + g σ τ) h
-        (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-          (fun i => SupportTerm.along incl (q0 (q i))))
-        (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-          (fun i => SupportTerm.along incl (q0 (q i))))) →
+        (Sum.elim (Sum.elim t (fun b => EMTerm.along incl (c b)))
+          (fun i => EMTerm.along incl (q0 (q i))))
+        (Sum.elim (Sum.elim s (fun b => EMTerm.along incl (c b)))
+          (fun i => EMTerm.along incl (q0 (q i))))) →
     ∀ {ι : Type u} (q : ι → B) (κ : Cardinal.{u}) (h : #((α ⊕ β) ⊕ ι) ≤ κ), aleph0 ≤ κ → κ < μ →
       SameNaturalDiagram K E D κ h
-        (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-          (fun i => SupportTerm.along incl (q0 (q i))))
-        (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-          (fun i => SupportTerm.along incl (q0 (q i))))
+        (Sum.elim (Sum.elim t (fun b => EMTerm.along incl (c b)))
+          (fun i => EMTerm.along incl (q0 (q i))))
+        (Sum.elim (Sum.elim s (fun b => EMTerm.along incl (c b)))
+          (fun i => EMTerm.along incl (q0 (q i))))
 
 end
 end AEC

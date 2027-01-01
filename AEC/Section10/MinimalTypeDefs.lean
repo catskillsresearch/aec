@@ -25,9 +25,10 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-/-- A nonalgebraic singleton type over `A` at level `λ₀`: a realization `c` in a strong extension
-`N` of `A` of size `λ₀`, outside the image of `A`. -/
-structure LamType (K : AbstractElementaryClass.{u}) (lam0 : Cardinal.{u}) (A : Model K.τ) where
+/-- A representative of a **nonalgebraic singleton Galois type** `ga-tp(c/A; N) ∈ gS^{na}(A)`
+over `A ∈ K_{λ₀}`: a `K`-extension `g : A →_K N` with `N ∈ K_{λ₀}` and `c ∈ |N| \ g[|A|]`.
+(Called `LamType` in the earlier formalization.) -/
+structure SingletonGaloisType (K : AbstractElementaryClass.{u}) (lam0 : Cardinal.{u}) (A : Model K.τ) where
   N : Model K.τ
   g : Language.Embedding K.τ A.carrier N.carrier
   c : N.carrier
@@ -36,50 +37,50 @@ structure LamType (K : AbstractElementaryClass.{u}) (lam0 : Cardinal.{u}) (A : M
   card : Model.card N = lam0
   out : ∀ y, g y ≠ c
 
-namespace LamType
+namespace SingletonGaloisType
 
 variable {K : AbstractElementaryClass.{u}} {lam0 : Cardinal.{u}} {A B C : Model K.τ}
 
 /-- `q` over `B` extends `p` over `A` along `e`: an amalgam identifies the realizations over `A`
 (aec.tex 2655). -/
-def Extends (e : Language.Embedding K.τ A.carrier B.carrier) (p : LamType K lam0 A)
-    (q : LamType K lam0 B) : Prop :=
+def Extends (e : Language.Embedding K.τ A.carrier B.carrier) (p : SingletonGaloisType K lam0 A)
+    (q : SingletonGaloisType K lam0 B) : Prop :=
   ∃ (P : Model K.τ) (h1 : Language.Embedding K.τ p.N.carrier P.carrier)
     (h2 : Language.Embedding K.τ q.N.carrier P.carrier),
     K.Mem P ∧ K.Strong h1 ∧ K.Strong h2 ∧ (∀ x, h1 (p.g x) = h2 (q.g (e x))) ∧ h1 p.c = h2 q.c
 
 /-- Two types over the same model are equal. -/
-def Same (p q : LamType K lam0 A) : Prop := Extends (Language.Embedding.refl K.τ A.carrier) p q
+def Same (p q : SingletonGaloisType K lam0 A) : Prop := Extends (Language.Embedding.refl K.τ A.carrier) p q
 
 /-- `q` extends `p` along `e`, witnessed by a strong map of the realizing models carrying the
 realization (aec.tex 4004: "Along each branch retain a witness model and the same distinguished
 realization"). -/
-def WExt (e : Language.Embedding K.τ A.carrier B.carrier) (p : LamType K lam0 A)
-    (q : LamType K lam0 B) : Prop :=
+def WExt (e : Language.Embedding K.τ A.carrier B.carrier) (p : SingletonGaloisType K lam0 A)
+    (q : SingletonGaloisType K lam0 B) : Prop :=
   ∃ m : Language.Embedding K.τ p.N.carrier q.N.carrier,
     K.Strong m ∧ (∀ x, m (p.g x) = q.g (e x)) ∧ m p.c = q.c
 
 /-- **Minimality** (aec.tex 3990, 3996): over every strong extension of size λ₀ there is at most
 one nonalgebraic extension of `p`. -/
-def Minimal (p : LamType K lam0 A) : Prop :=
+def Minimal (p : SingletonGaloisType K lam0 A) : Prop :=
   ∀ (B : Model K.τ) (e : Language.Embedding K.τ A.carrier B.carrier),
     K.Mem B → K.Strong e → Model.card B = lam0 →
-    ∀ q1 q2 : LamType K lam0 B, Extends e p q1 → Extends e p q2 → Same q1 q2
+    ∀ q1 q2 : SingletonGaloisType K lam0 B, Extends e p q1 → Extends e p q2 → Same q1 q2
 
-theorem WExt.toExtends {e : Language.Embedding K.τ A.carrier B.carrier} {p : LamType K lam0 A}
-    {q : LamType K lam0 B} (h : WExt e p q) : Extends e p q := by
+theorem WExt.toExtends {e : Language.Embedding K.τ A.carrier B.carrier} {p : SingletonGaloisType K lam0 A}
+    {q : SingletonGaloisType K lam0 B} (h : WExt e p q) : Extends e p q := by
   obtain ⟨m, hm, hg, hc⟩ := h
   exact ⟨q.N, m, Language.Embedding.refl K.τ q.N.carrier, q.mem, hm, K.strong_refl _ q.mem,
     hg, hc⟩
 
 theorem Extends.congr {e e' : Language.Embedding K.τ A.carrier B.carrier} (hee : ∀ x, e x = e' x)
-    {p : LamType K lam0 A} {q : LamType K lam0 B} (h : Extends e p q) : Extends e' p q := by
+    {p : SingletonGaloisType K lam0 A} {q : SingletonGaloisType K lam0 B} (h : Extends e p q) : Extends e' p q := by
   obtain ⟨P, h1, h2, hP, hh1, hh2, hg, hc⟩ := h
   exact ⟨P, h1, h2, hP, hh1, hh2, fun x => by rw [← hee]; exact hg x, hc⟩
 
 
 /-- Identifications in amalgams compose through a middle λ₀-model (Theorem 4.11(1)). -/
-theorem amalg_trans [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
+theorem amalg_trans [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K lam0)
     {N1 N2 N3 P12 P23 : Model K.τ} (hN2 : K.Mem N2)
     (c1 : Model.card N1 = lam0) (c2 : Model.card N2 = lam0) (c3 : Model.card N3 = lam0)
     (hP12 : K.Mem P12) (hP23 : K.Mem P23)
@@ -94,7 +95,7 @@ theorem amalg_trans [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
       ∀ (y1 : N1.carrier) (z : N2.carrier) (y3 : N3.carrier),
         a1 y1 = a2 z → b2 z = b3 y3 → k1 y1 = k3 y3 := by
   have hcl := hL.closedLevel
-  have hls : ls K ≤ lam0 := hcl.ls_lt.le
+  have hls : lsNumber K ≤ lam0 := hcl.ls_lt.le
   have hinf : aleph0 ≤ lam0 := hcl.inf
   obtain ⟨S1, s1, f1, f2, hS1, hs1, hf1, hf2, hS1c, e1, e2⟩ :=
     exists_section_two K lam0 hls hinf hP12 a1 a2 ha1 ha2 c1 c2
@@ -110,9 +111,9 @@ theorem amalg_trans [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
   simp only [Language.Embedding.comp_apply]
   rw [k1, hj z, k2]
 
-theorem Extends.trans [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
+theorem Extends.trans [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K lam0)
     {e : Language.Embedding K.τ A.carrier B.carrier} {e' : Language.Embedding K.τ B.carrier C.carrier}
-    {p : LamType K lam0 A} {q : LamType K lam0 B} {r : LamType K lam0 C}
+    {p : SingletonGaloisType K lam0 A} {q : SingletonGaloisType K lam0 B} {r : SingletonGaloisType K lam0 C}
     (h : Extends e p q) (h' : Extends e' q r) : Extends (e'.comp e) p r := by
   obtain ⟨P1, h1, h2, hP1, hh1, hh2, hg, hc⟩ := h
   obtain ⟨P2, k1, k2, hP2, hk1, hk2, hg', hc'⟩ := h'
@@ -121,24 +122,24 @@ theorem Extends.trans [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
   exact ⟨P, l1, l3, hP, hl1, hl3, fun x => hl _ _ _ (hg x) (hg' (e x)), hl _ _ _ hc hc'⟩
 
 
-theorem Same.symm {p q : LamType K lam0 A} (h : Same p q) : Same q p := by
+theorem Same.symm {p q : SingletonGaloisType K lam0 A} (h : Same p q) : Same q p := by
   obtain ⟨P, h1, h2, hP, hh1, hh2, hg, hc⟩ := h
   exact ⟨P, h2, h1, hP, hh2, hh1, fun x => (hg x).symm, hc.symm⟩
 
-theorem Same.trans [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
-    {p q r : LamType K lam0 A} (h : Same p q) (h' : Same q r) : Same p r :=
+theorem Same.trans [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K lam0)
+    {p q r : SingletonGaloisType K lam0 A} (h : Same p q) (h' : Same q r) : Same p r :=
   (Extends.trans hL h h').congr (fun _ => rfl)
 
 /-- Extending along `e` respects equality of the extensions. -/
-theorem Extends.of_same [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
-    {e : Language.Embedding K.τ A.carrier B.carrier} {p : LamType K lam0 A}
-    {q q' : LamType K lam0 B} (h : Extends e p q) (hq : Same q q') : Extends e p q' :=
+theorem Extends.of_same [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K lam0)
+    {e : Language.Embedding K.τ A.carrier B.carrier} {p : SingletonGaloisType K lam0 A}
+    {q q' : SingletonGaloisType K lam0 B} (h : Extends e p q) (hq : Same q q') : Extends e p q' :=
   (Extends.trans hL h hq).congr (fun _ => rfl)
 
 /-- Types whose extensions along `e` are equal are equal (restriction). -/
-theorem same_of_extends [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
-    {e : Language.Embedding K.τ A.carrier B.carrier} {p p' : LamType K lam0 A}
-    {q q' : LamType K lam0 B} (h : Extends e p q) (h' : Extends e p' q') (hq : Same q q') :
+theorem same_of_extends [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K lam0)
+    {e : Language.Embedding K.τ A.carrier B.carrier} {p p' : SingletonGaloisType K lam0 A}
+    {q q' : SingletonGaloisType K lam0 B} (h : Extends e p q) (h' : Extends e p' q') (hq : Same q q') :
     Same p p' := by
   have h1 : Extends e p q' := h.of_same hL hq
   obtain ⟨P1, a1, a2, hP1, ha1, ha2, hg1, hc1⟩ := h1
@@ -149,15 +150,15 @@ theorem same_of_extends [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
 
 /-- An extension is equal to one witnessed by a map of realizing models (cut the amalgam to a
 λ₀-section). -/
-theorem Extends.toWExt [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
-    {e : Language.Embedding K.τ A.carrier B.carrier} {p : LamType K lam0 A}
-    {q : LamType K lam0 B} (h : Extends e p q) :
-    ∃ q' : LamType K lam0 B, WExt e p q' ∧ Same q q' := by
+theorem Extends.toWExt [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K lam0)
+    {e : Language.Embedding K.τ A.carrier B.carrier} {p : SingletonGaloisType K lam0 A}
+    {q : SingletonGaloisType K lam0 B} (h : Extends e p q) :
+    ∃ q' : SingletonGaloisType K lam0 B, WExt e p q' ∧ Same q q' := by
   have hcl := hL.closedLevel
   obtain ⟨P, h1, h2, hP, hh1, hh2, hg, hc⟩ := h
   obtain ⟨S, s, f1, f2, hS, hs, hf1, hf2, hSc, e1, e2⟩ :=
     exists_section_two K lam0 hcl.ls_lt.le hcl.inf hP h1 h2 hh1 hh2 p.card q.card
-  let q' : LamType K lam0 B :=
+  let q' : SingletonGaloisType K lam0 B :=
     { N := S, g := f2.comp q.g, c := f2 q.c, mem := hS, strong := K.strong_trans _ _ q.strong hf2,
       card := hSc, out := fun y h => q.out y (f2.injective h) }
   refine ⟨q', ⟨f1, hf1, fun x => s.injective ?_, s.injective ?_⟩, ?_⟩
@@ -168,7 +169,7 @@ theorem Extends.toWExt [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)
   · exact ⟨S, f2, Language.Embedding.refl K.τ S.carrier, hS, hf2, K.strong_refl _ hS,
       fun _ => rfl, rfl⟩
 
-end LamType
+end SingletonGaloisType
 
 /-! ## Structures on a fixed carrier of size λ₀ -/
 

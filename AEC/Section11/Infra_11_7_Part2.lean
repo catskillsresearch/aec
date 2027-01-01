@@ -76,14 +76,14 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))} {ι Name : Type u}
 
 /-- **Reversal at a level, for one arity** (Proposition 5.8, first route,
 `AEC/Section5/text.md:122`: "the relation of being sent to another list by an arrow is
 reversible on lists of cardinality at most σ"): every self-arrow of an object of the level is
 undone, on each `ι`-tuple, by a self-arrow. -/
-def SystemReversalAt (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) (ι : Type u)
+def SystemReversalAt (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) (ι : Type u)
     (κ : Cardinal.{u}) : Prop :=
   ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt κ →
     ∀ (f : PointedSystemMap PX PX) (xs : ι → Σ t, (X.vertex t).carrier),
@@ -345,7 +345,7 @@ theorem CommonProfile.exists_aligned (C : CommonProfile N T σ θ a μ) (hT : Ti
 /-- **One round seen from the small object** (`text.md:120`). An object of level `a` has a
 self-arrow sending every `θ`-tuple to a tuple whose name cannot reach `p` in the arrow
 relation of level `µ`. -/
-theorem exists_small_dead_systemMap [CategoricalUnbounded K] (C : CommonProfile N T σ θ a μ)
+theorem exists_small_dead_systemMap [CategoricalInUnboundedlyMany K] (C : CommonProfile N T σ θ a μ)
     (hT : TiledFacts T n L b) (hba : b ≤ a) (hθ : ℵ₀ ≤ θ) (hι : #ι ≤ θ)
     (hθa : Order.succ θ ≤ a) (haμ : a < μ) (hpow : a ^ θ ≤ μ)
     (hNa : N.NumbersAt a) (hNμ : N.NumbersAt μ)
@@ -434,7 +434,7 @@ theorem exists_small_dead_systemMap [CategoricalUnbounded K] (C : CommonProfile 
 /-- **The `θ⁺` rounds and their union** (`text.md:120`: "After θ⁺ rounds every θ-tuple of
 their union occurred at a proper round ... Alignment says that none of the tuples of the small
 union can reach p"). Some object of level `a` has no `θ`-tuple named `p`. -/
-theorem exists_killed_system [CategoricalUnbounded K] (C : CommonProfile N T σ θ a μ)
+theorem exists_killed_system [CategoricalInUnboundedlyMany K] (C : CommonProfile N T σ θ a μ)
     (hT : TiledFacts T n L b) (hba : b ≤ a) (hθ : ℵ₀ ≤ θ) (hι : #ι ≤ θ)
     (hθa : Order.succ θ ≤ a) (haμ : a < μ) (hpow : a ^ θ ≤ μ)
     (hNa : N.NumbersAt a) (hNμ : N.NumbersAt μ)
@@ -511,8 +511,8 @@ The class of categorical levels is not assumed closed in any way; if the failing
 levels were unbounded, `infra_11_7_common_profile` would give two of them with a common
 profile, and `exists_killed_system` an object of the smaller level omitting an orbit name which
 categoricity realizes there. -/
-theorem infra_11_7_reversal (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : ls K ≤ D.lam0)
+theorem infra_11_7_reversal (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (ι : Type u) :
     ∃ b : Cardinal.{u}, ∀ κ, b ≤ κ → GLCategoricalAt D n L κ → SystemReversalAt D n L ι κ := by
   classical
@@ -560,8 +560,8 @@ lists of cardinality at most σ"; `AEC/Section11/text.md:124`: "the required ari
 reversal ... were proved above"). One bound serves all index types of cardinality at most `σ`:
 a nonempty shorter tuple is padded by repetitions (`AEC/Section3/text.md:176`), and the bound
 also serves arrows between two objects of the level. -/
-theorem infra_11_7_reversal_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : ls K ≤ D.lam0)
+theorem infra_11_7_reversal_le (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (σ : Cardinal.{u}) :
     ∃ b : Cardinal.{u}, ∀ κ, b ≤ κ → GLCategoricalAt D n L κ →
       ∀ (ι : Type u), #ι ≤ σ →
@@ -595,8 +595,8 @@ theorem infra_11_7_reversal_le (K : AbstractElementaryClass.{u}) [CategoricalUnb
 Proposition 11.7 (`AEC/Section11/text.md:110`: "Suppose that G_L is categorical at every level
 in an unbounded class of eligible levels"). Neither unboundedness nor any closure property of
 the class `T` is needed for this step. -/
-theorem infra_11_7_reversal_on (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : ls K ≤ D.lam0)
+theorem infra_11_7_reversal_on (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (T : Set Cardinal.{u})
     (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) (σ : Cardinal.{u}) :
     ∃ b : Cardinal.{u}, ∀ μ ∈ T, b ≤ μ →
@@ -649,7 +649,7 @@ mentions diagrams, not yet part of a pre-scheme), at the eligible levels `μ ≥
 - Categoricity is used only in `onto`. The hypotheses `E`, `hT : EligibleSubclass E T` of
   Proposition 11.7 are not used.
 - Finite supports. The pattern clauses of `TermTemplate.FiniteSupport` are not taken from
-  `OrderPresentation.pattern_determines`; they follow from substitution and order amalgamation
+  `EMBlueprint.pattern_determines`; they follow from substitution and order amalgamation
   (`TermTemplate.FiniteSupport.ofSubstitution`), which is also the route of the naturality clause
   (`text.md:128` "Order embeddings and order amalgamation make the diagrams natural on term
   tuples").
@@ -674,7 +674,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
   {L : Set (Finset (Fin n))}
 
 /-- **Definition 5.2(2) for a structural pre-scheme**, at the eligible levels `μ ≥ b`: a
@@ -854,8 +854,8 @@ every object at an input level is isomorphic to its presentation." For a structu
 `P` whose levels are categorical, Definition 5.2(2) holds at the eligible levels above the
 threshold of Proposition 11.6. -/
 theorem GLPreScheme.exists_termPresentations (K : AbstractElementaryClass.{u})
-    [CategoricalUnbounded K] (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
-    (hls0 : ls K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L)
+    [CategoricalInUnboundedlyMany K] (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed)
+    (hls0 : lsNumber K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (P : GLPreScheme D n L) (T : Set Cardinal.{u}) (hPT : P.eligible ⊆ T)
     (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
     ∃ b : Cardinal.{u}, Nonempty (P.TermPresentations b) := by
@@ -1222,7 +1222,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- **A small presentation inside a presentation** (`text.md:122`). Given `ν` elements of a
@@ -1280,21 +1280,21 @@ theorem infra_11_7_downward_presentation (T : PointedOrderTemplate D)
     apply (e.vertexMap (zs j).1).lt_iff_lt.mp
     rw [hpos, hpos]
     exact (terms j).increasing hkl
-  let t := SupportTerm.mk (terms j).label pos hinc
+  let t := EMTerm.mk (terms j).label pos hinc
   refine ⟨(pW.iso (zs j).1).symm (T.E.realize t), ?_⟩
   apply (pZ.iso (zs j).1).injective
   rw [hf, FirstOrder.Language.Equiv.apply_symm_apply, T.E.realize_map]
-  have ht : SupportTerm.mk t.label ((e.vertexMap (zs j).1) ∘ t.pos)
+  have ht : EMTerm.mk t.label ((e.vertexMap (zs j).1) ∘ t.pos)
       ((e.vertexMap (zs j).1).strictMono.comp t.increasing) = terms j :=
-    SupportTerm.ext_of_label_eq rfl (fun k => hpos k)
+    EMTerm.ext_of_label_eq rfl (fun k => hpos k)
   rw [ht, hterms]
 
 /-- **Mixed containment for pointed systems** (`text.md:122`: "Transport through a
 presentation of an arbitrary large object gives mixed containment"). At a categorical level
 `μ`, any `ν` elements of a pointed uniform system lie in the image of an arrow of `G_L` from
 a tiled presentation at `ν`, for `b ≤ ν ≤ μ`. -/
-theorem infra_11_7_downward_system [CategoricalUnbounded K] (hD : D.ProductAxioms)
-    (hls : ls K ≤ D.lam0) {T : PointedOrderTemplate D} {b : Cardinal.{u}}
+theorem infra_11_7_downward_system [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms)
+    (hls : lsNumber K ≤ D.lam0) {T : PointedOrderTemplate D} {b : Cardinal.{u}}
     (hT : TiledFacts T n L b) (σ : ActiveLabel L ↪ ℕ) {μ ν : Cardinal.{u}}
     (hbν : b ≤ ν) (hνμ : ν ≤ μ) (cat : GLCategoricalAt D n L μ)
     {X : GeometricSystem K n L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
@@ -1326,8 +1326,8 @@ theorem infra_11_7_downward_system [CategoricalUnbounded K] (hD : D.ProductAxiom
 /-- **Mixed downward closure** (Definition 5.2(2), `HasMixedDownward.downward`; Proposition
 11.7, `text.md:122`). Above one threshold, at most `ν` occurrences in an object of level `μ`
 lie in the image of a permitted arrow from an object of level `ν ≤ μ`. -/
-theorem GLPreScheme.mixed_downward (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem GLPreScheme.mixed_downward (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (T : Set Cardinal.{u}) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ)
     (P : GLPreScheme D n L) (hPT : P.eligible ⊆ T) :
@@ -1367,8 +1367,8 @@ sent to another list by an arrow is reversible on lists of cardinality at most �
 `AEC/Section11/text.md:120`, `124`). Above one threshold depending on `σ`, every permitted
 arrow between two objects of a level is undone on every list of at most `σ` occurrences by a
 permitted arrow back. This is `infra_11_7_reversal_on` read through `GLPreScheme.permitted`. -/
-theorem GLPreScheme.reversal_on (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem GLPreScheme.reversal_on (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (T : Set Cardinal.{u}) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ)
     (P : GLPreScheme D n L) (hPT : P.eligible ⊆ T) (σ : Cardinal.{u}) :
@@ -1446,7 +1446,7 @@ variable {K : AbstractElementaryClass.{u}}
 
 namespace GLPreScheme.TermPresentations
 
-variable {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {P : GLPreScheme D n L}
+variable {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {P : GLPreScheme D n L}
   {b : Cardinal.{u}}
 
 
@@ -1473,7 +1473,7 @@ theorem exists_amalgam_arrows (Tp : P.TermPresentations b) {μ ν κ : Cardinal.
         Tp.e hκ hbκ Lw hLw v ((Tp.template.onOrder F).onVertex v x)) ∧
       (∀ v x, arrH.onVertex v (Tp.e hν hbν J hJ v x) =
         Tp.e hκ hbκ Lw hLw v ((Tp.template.onOrder H).onVertex v x)) ∧
-      ∀ v (t : SupportTerm (Tp.fs.Lab v) (Tp.fs.arity v) I) (hU : ∀ a, t.pos a ∈ U),
+      ∀ v (t : EMTerm (Tp.fs.Lab v) (Tp.fs.arity v) I) (hU : ∀ a, t.pos a ∈ U),
         arrF.onVertex v (Tp.e hμ hbμ I hI v (Tp.fs.realize v t)) =
           arrH.onVertex v (Tp.e hν hbν J hJ v (Tp.fs.realize v
             ⟨t.label, fun a => ρ ⟨t.pos a, hU a⟩,
@@ -1487,7 +1487,7 @@ theorem exists_amalgam_arrows (Tp : P.TermPresentations b) {μ ν κ : Cardinal.
   refine ⟨Lw, linL, wfL, neL, hLw, F, H, arrF, arrH, hFH, hF, hH, hFe, hHe, fun v t hU => ?_⟩
   rw [hFe, hHe, Tp.fs.realize_map, Tp.fs.realize_map]
   congr 2
-  exact SupportTerm.ext_of_label_eq rfl (fun a => hFH ⟨t.pos a, hU a⟩)
+  exact EMTerm.ext_of_label_eq rfl (fun a => hFH ⟨t.pos a, hU a⟩)
 
 /-- **Naturality of term lists** (Definition 5.2(3); `text.md:128` "Order embeddings and order
 amalgamation make the diagrams natural on term tuples"). Let `DEq` be a relation between lists
@@ -1522,7 +1522,7 @@ theorem natural_of_preserved (Tp : P.TermPresentations b) (El : Set Cardinal.{u}
     {μ ν : Cardinal.{u}} (hμ : μ ∈ El) (hν : ν ∈ El) (I J : Type u) [LinearOrder I]
     [WellFoundedLT I] [Nonempty I] [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I = μ)
     (hJ : #J = ν) {α : Type u} (hαμ : #α < μ) (hαν : #α < ν) (v : α → (glShape n).Vertex)
-    (t : ∀ i, SupportTerm (Tp.fs.Lab (v i)) (Tp.fs.arity (v i)) I) (U : Set I)
+    (t : ∀ i, EMTerm (Tp.fs.Lab (v i)) (Tp.fs.arity (v i)) I) (U : Set I)
     (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J) :
     DEq hμ hν (Tp.pres (hEl hμ) (hElb μ hμ) I hI) (Tp.pres (hEl hν) (hElb ν hν) J hJ)
       (fun i => ⟨v i, Tp.e (hEl hμ) (hElb μ hμ) I hI (v i) (Tp.fs.realize (v i) (t i))⟩)
@@ -1778,15 +1778,15 @@ theorem scheme_exhaustion (F : TermTemplate K S) : SatisfiesExhaustion (E.scheme
 
 end RouteScheme.Receiving
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- **Finite character of the arrows of `G_L`** (Lemma 11.4, finite relative-independence
 criterion; `AEC/Section11/text.md:130`). A system embedding between two objects which, on every
 finite set of occurrences, is implemented by arrows through subobjects `X' → X`, `X' → Y'`,
 `Y' → Y` is an arrow. -/
-theorem GLPreScheme.permitted_of_local [CategoricalUnbounded K] (P : GLPreScheme D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
+theorem GLPreScheme.permitted_of_local [CategoricalInUnboundedlyMany K] (P : GLPreScheme D n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hμ0 : D.lam0 ≤ μ) (X Y : P.Object μ hμ)
     (F : SystemArrow K (glShape n) (P.asSystem hμ X) (P.asSystem hμ Y))
     (hloc : ∀ s : Finset (Occurrence K (glShape n) (P.asSystem hμ X)),
@@ -1953,15 +1953,15 @@ theorem EligibleSubclass.strictlyClosedUnder {S T : Set Cardinal.{u}}
     obtain ⟨_, ⟨n, rfl⟩, hn⟩ := (lt_csSup_iff bddAbove_of_small (Set.range_nonempty f)).1 hσ
     exact ((hf n).2 σ hn).trans_le (hle f n)
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- **The uniform orbit bound for the pre-scheme** (`AEC/Section11/text.md:116`: "Hence the
 system orbits at that arity have a uniform set bound."). At each arity and at all sufficiently
 large levels, a family of lists in objects of the level, no one of which is carried to another
 by a permitted arrow, has at most `B` members, with `B` independent of the level. -/
-theorem GLPreScheme.orbit_bound (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem GLPreScheme.orbit_bound (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (T : Set Cardinal.{u}) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ)
     (P : GLPreScheme D n L) (hPT : P.eligible ⊆ T) (α : Type u) :
@@ -2110,7 +2110,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- **The presentation clause** for the scheme of the first route over the geometric
@@ -2226,8 +2226,8 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_11_7_package (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_7_package (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (E T : Set Cardinal.{u})
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
@@ -2429,8 +2429,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_11_7_assemble`. -/
-theorem infra_11_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (E T : Set Cardinal.{u})
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
@@ -2453,8 +2453,8 @@ theorem infra_11_7_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         (f : PointedSystemMap (face μ hμ X).PG (face ν hν Y).PG),
         ∃ sf : SystemArrow K (glShape n) (W.asSystem hμ X) (W.asSystem hν Y),
           SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) := by
-  have infra_11_7_objects (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+  have infra_11_7_objects (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
       {L : Set (Finset (Fin n))} (hL : Admissible n L)
       (E T : Set Cardinal.{u})
       (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :

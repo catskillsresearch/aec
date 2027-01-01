@@ -44,7 +44,7 @@ theorem infra_78_anchor_answers {P : SingleModelData K} {ν μ : Cardinal.{u}}
     {X : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (ι j : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hμ B))
     (hι : P.scheme.permitted (X := X) (Y := B) ι) (hj : P.scheme.permitted (X := X) (Y := B) j)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hT : IsTiedFreeMixed ι (q.restrict ι hι) q (Equiv.refl _))
     (seq : ApproximationSequence (q.restrict ι hι))
     (hagree : ∀ i k, (⟨(seq.family i k).1, ι.onVertex (seq.family i k).1 (seq.family i k).2⟩ :
@@ -84,7 +84,7 @@ theorem infra_78_anchor_transport {P : SingleModelData K} {ν μ : Cardinal.{u}}
     (ι : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hμ B))
     (jA : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hι : P.scheme.permitted (X := X) (Y := B) ι)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hT : IsTiedFreeMixed ι (q.restrict ι hι) q (Equiv.refl _))
     (seq : ApproximationSequence (q.restrict ι hι))
     (hanch : ∀ i k, ∃ y, jA.onVertex PUnit.unit y =
@@ -146,14 +146,14 @@ theorem infra_78_marginal_section {P : SingleModelData K} {ν μ : Cardinal.{u}}
     (φ : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hν A))
     (jA : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (gu : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hν U))
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (jU : SystemArrow K oneVertexShape (P.scheme.asSystem hν U) (P.scheme.asSystem q.hν q.host))
     (hsq : ∀ x, jU.onVertex PUnit.unit (gu.onVertex PUnit.unit x) =
       q.incl.onVertex PUnit.unit (jA.onVertex PUnit.unit x))
     (bU : q.idx → Occurrence K oneVertexShape (P.scheme.asSystem hν U))
     (hbU : ∀ k, q.val k = ⟨(bU k).1, jU.onVertex (bU k).1 (bU k).2⟩) :
     SameGaloisType (⟨ν, hν, U, SystemArrow.comp φ gu, trivial, q.idx, bU⟩ :
-        TupleOver K oneVertexShape P.scheme hν X)
+        GaloisTypeRep K oneVertexShape P.scheme hν X)
       (q.restrict (SystemArrow.comp φ jA) trivial) (Equiv.refl _) (Equiv.refl _) := by
   have hperm : P.scheme.permitted (X := q.host) (Y := q.host)
       (SystemArrow.refl (P.scheme.asSystem q.hν q.host)) := trivial
@@ -176,7 +176,7 @@ theorem infra_78_tiedFreeMixed_trans
     (hg : P.scheme.permitted (X := X) (Y := A) g)
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B) (hνμ : ν ≤ μ)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B) (hνμ : ν ≤ μ)
     (hXA : IsTiedFreeMixed g ((q.restrict f hf).restrict g hg) (q.restrict f hf) (Equiv.refl _))
     (hAB : IsTiedFree f (q.restrict f hf) q (Equiv.refl _)) :
     IsTiedFreeMixed (SystemArrow.comp g f) (q.restrict (SystemArrow.comp g f) trivial) q
@@ -237,16 +237,16 @@ theorem infra_78_marginal_identify_level (P : SingleModelData K) (σ : Cardinal.
     (hσ : ℵ₀ ≤ σ) {ν μ : Cardinal.{u}} (hν : ν ∈ P.eligible) {hμ : μ ∈ P.eligible}
     (hrec : ν ∈ recursionClosedLevels P σ) (hσν : σ < ν) (hνμ : ν ≤ μ)
     {X A U : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
-    (p : TupleOver K oneVertexShape P.scheme hν X) (hpν : p.ν = ν) (hidx : #p.idx ≤ σ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hν X) (hpν : p.ν = ν) (hidx : #p.idx ≤ σ)
     (ι : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hμ B))
     (hι : P.scheme.permitted (X := X) (Y := B) ι)
-    (q : TupleOver K oneVertexShape P.scheme hμ B) (hqν : ν ≤ q.ν) (e : p.idx ≃ q.idx)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B) (hqν : ν ≤ q.ν) (e : p.idx ≃ q.idx)
     (hseed : ∀ {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hν X)),
       #β < ν →
       P.scheme.DiagramEq (X := p.host) (Y := q.host)
         (alignJoint e (typeJoint (p := p) Z)) (typeJoint (p := q.restrict ι hι) Z))
     (hT : IsTiedFreeMixed ι (q.restrict ι hι) q (Equiv.refl _))
-    (seq : ApproximationSequence (q.restrict ι hι)) (hτ : P.g σ + ls K ≤ seq.τ)
+    (seq : ApproximationSequence (q.restrict ι hι)) (hτ : P.g σ + lsNumber K ≤ seq.τ)
     (hlen : seq.τ + ℵ₀ < #seq.κIndex)
     (jA : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hanch : ∀ i k, ∃ y, jA.onVertex PUnit.unit y =
@@ -262,11 +262,11 @@ theorem infra_78_marginal_identify_level (P : SingleModelData K) (σ : Cardinal.
       (∀ i k, jA.onVertex PUnit.unit (φ.onVertex PUnit.unit (seq.family i k).2) =
         ι.onVertex PUnit.unit (seq.family i k).2) ∧
       SameGaloisType p (⟨ν, hν, U, SystemArrow.comp φ gu, trivial, q.idx, bU⟩ :
-        TupleOver K oneVertexShape P.scheme hν X) e (Equiv.refl _) := by
+        GaloisTypeRep K oneVertexShape P.scheme hν X) e (Equiv.refl _) := by
   classical
   have hν0 : ℵ₀ ≤ ν := P.aleph0_le hν
   have hg : P.g σ < ν := (hν.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσν
-  have hgls : P.g σ + ls K < ν := add_lt_of_lt hν0 hg (P.ls_lt hν)
+  have hgls : P.g σ + lsNumber K < ν := add_lt_of_lt hν0 hg (P.ls_lt hν)
   have hqidx : #q.idx < ν := ((Cardinal.mk_congr e).symm.trans_le hidx).trans_lt hσν
   obtain ⟨φ, hφ, hcarry, hans⟩ :=
     infra_78_anchor_transport ι jA hι q hT seq hanch hqidx hνμ hlen
@@ -274,7 +274,7 @@ theorem infra_78_marginal_identify_level (P : SingleModelData K) (σ : Cardinal.
   have hsec := infra_78_marginal_section φ jA gu q jU hsq bU hbU
   refine infra_78_sameGalois_of_diagramEq P σ hσ hν hrec hσν p
     (⟨ν, hν, U, SystemArrow.comp φ gu, trivial, q.idx, bU⟩ :
-      TupleOver K oneVertexShape P.scheme hν X) e hidx hpν rfl (fun {β} Z hβ => ?_)
+      GaloisTypeRep K oneVertexShape P.scheme hν X) e hidx hpν rfl (fun {β} Z hβ => ?_)
   have hβν : #β < ν := hβ.trans_lt hgls
   have hsz : #(q.idx ⊕ β) < ν := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
@@ -287,7 +287,7 @@ theorem infra_78_marginal_identify_level (P : SingleModelData K) (σ : Cardinal.
   have D3'' : P.scheme.DiagramEq (X := q.host) (Y := U)
       (typeJoint (p := q.restrict (SystemArrow.comp φ jA) trivial) Z)
       (typeJoint (p := (⟨ν, hν, U, SystemArrow.comp φ gu, trivial, q.idx, bU⟩ :
-        TupleOver K oneVertexShape P.scheme hν X)) Z) :=
+        GaloisTypeRep K oneVertexShape P.scheme hν X)) Z) :=
     infra_73_diagramEq_of_eq D3' (fun t => by rcases t with k | x <;> rfl)
       (fun t => by rcases t with k | x <;> rfl)
   exact P.scheme.diagram_trans _ _ _ _ _ _ (P.scheme.diagram_trans _ _ _ _ _ _ D1 D2) D3''

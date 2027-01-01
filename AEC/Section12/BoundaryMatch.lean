@@ -24,7 +24,7 @@ open FirstOrder Cardinal
 /-- **The match invariant (15)** (aec.tex 4774): the match `a ↦ b` of tuples of the two tops has
 the same joint K-diagram as its image together with every bounded occurrence-tagged boundary
 list and the facewise image of that list. -/
-def BoundaryMatch {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : ℕ}
+def BoundaryMatch {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (h : PrescribedBoundaryIso K X Y)
     (μ : Cardinal.{u}) {α : Type u} (a : α → (X.vertex Finset.univ).carrier)
     (b : α → (Y.vertex Finset.univ).carrier) : Prop :=
@@ -60,7 +60,7 @@ noncomputable def symm (h : PrescribedBoundaryIso K X Y) : PrescribedBoundaryIso
 @[simp] theorem symm_onFace (h : PrescribedBoundaryIso K X Y) (s : Finset (Fin n))
     (hs : s ≠ Finset.univ) : h.symm.onFace s hs = (h.onFace s hs).symm := rfl
 
-theorem isPointed_symm {D : MinimalData K} {PX : X.IsPointed D} {PY : Y.IsPointed D}
+theorem isPointed_symm {D : MinimalTypeData K} {PX : X.IsPointed D} {PY : Y.IsPointed D}
     {h : PrescribedBoundaryIso K X Y} (hP : h.IsPointed PX PY) : h.symm.IsPointed PY PX := by
   intro s hs a
   rw [symm_onFace, ← hP s hs a, Language.Equiv.symm_apply_apply]
@@ -69,7 +69,7 @@ end PrescribedBoundaryIso
 
 namespace BoundaryMatch
 
-variable {K : AbstractElementaryClass.{u}} {SD : StableDiagram K} {n : ℕ}
+variable {K : AbstractElementaryClass.{u}} {SD : StabilizedTypeDiagram K} {n : ℕ}
   {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} {h : PrescribedBoundaryIso K X Y}
   {μ : Cardinal.{u}} {α : Type u} {a : α → (X.vertex Finset.univ).carrier}
   {b : α → (Y.vertex Finset.univ).carrier}

@@ -23,7 +23,7 @@ namespace GLObjectCode
 open FirstOrder Cardinal
 universe u
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
   {PX : X.IsPointed D} {PY : Y.IsPointed D}
 
@@ -33,7 +33,7 @@ private def seeds (Z : GeometricSystem K n L)
 
 /-- Unlike `GeometricArrow.witnessing_image`, this does not assume preservation of named
 pieces: the categorical isomorphism is only a `PointedSystemMap`. -/
-theorem imageWitnessEmb (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) (large : X.LargeVertices D)
+theorem imageWitnessEmb (hD : D.ProductAxioms) (hls : lsNumber K ≤ D.lam0) (large : X.LargeVertices D)
     (f : PointedSystemEmb PX PY) (bij : ∀ t, Function.Bijective (f.onVertex t))
     {R : ∀ s, s ∈ L → Set (X.vertex s).carrier} (hR : X.IsWitnessingPartition R) :
     Y.IsWitnessingPartition (fun s hs => f.onVertex s '' R s hs) := by
@@ -85,7 +85,7 @@ theorem imageWitnessEmb (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) (large : 
     · rintro ⟨x, hx, rfl⟩
       exact inPointSet_map D _ (f.onVertex_strong t) (f.pointed t) hx
 
-theorem imageWitness (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) (large : X.LargeVertices D)
+theorem imageWitness (hD : D.ProductAxioms) (hls : lsNumber K ≤ D.lam0) (large : X.LargeVertices D)
     (f : PointedSystemMap PX PY) (bij : ∀ t, Function.Bijective (f.onVertex t))
     {R : ∀ s, s ∈ L → Set (X.vertex s).carrier} (hR : X.IsWitnessingPartition R) :
     Y.IsWitnessingPartition (fun s hs => f.onVertex s '' R s hs) :=
@@ -94,7 +94,7 @@ theorem imageWitness (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) (large : X.L
 def Code (Y : GeometricSystem K n L) : Type u :=
   {R : ∀ s, s ∈ L → Set (Y.vertex s).carrier // Y.IsWitnessingPartition R}
 
-theorem realize (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) {μ : Cardinal.{u}}
+theorem realize (hD : D.ProductAxioms) (hls : lsNumber K ≤ D.lam0) {μ : Cardinal.{u}}
     (hμ : D.lam0 ≤ μ) (cat : GLCategoricalAt D n L μ)
     (hX : X.UniformAt μ) (hY : Y.UniformAt μ) (PX : X.IsPointed D) (PY : Y.IsPointed D) :
     ∃ (c : Code Y) (φ : GeometricArrow K X (Y.repiece c.val)),
@@ -114,7 +114,7 @@ theorem realize (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0) {μ : Cardinal.{u
   rw [mk_image_eq (f.onVertex s).injective, X.piece_card, hX.2 s hs]
 
 /-- The repaired realization clause, at every sufficiently large categorical level. -/
-theorem exists_objects (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : ls K ≤ D.lam0)
+theorem exists_objects (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : lsNumber K ≤ D.lam0)
     (hL : Admissible n L) :
     ∃ μ₀ : Cardinal.{u}, ∀ μ, μ₀ ≤ μ → ℵ₀ ≤ μ → GLCategoricalAt D n L μ →
       ∃ (Obj : Type u) (face : Obj → GeometricSystem K n L)
@@ -149,8 +149,8 @@ end GLObjectCode
 open FirstOrder
 
 /-- Inverting a categorical system isomorphism does not require the named pieces to match. -/
-theorem PointedSystemMap.exists_inverse {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls : ls K ≤ D.lam0)
+theorem PointedSystemMap.exists_inverse {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} (large : X.LargeVertices D)
     (f : PointedSystemMap PX PY) (bij : ∀ t, Function.Bijective (f.onVertex t)) :

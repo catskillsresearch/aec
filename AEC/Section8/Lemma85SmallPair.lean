@@ -46,7 +46,7 @@ theorem realizes_of_square (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
 /-- A subpair of a large marked pair with the *specified* base and top images.
 Unlike an abstract downward Löwenheim--Skolem witness, this includes a marked
 arrow and both prescribed sets, so successive choices can retain all old entries. -/
-theorem infra_85_small_marked_cover [CategoricalUnbounded K]
+theorem infra_85_small_marked_cover [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧

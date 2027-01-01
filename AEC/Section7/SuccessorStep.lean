@@ -29,7 +29,7 @@ variable {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
 
 /-- Two tuples over the same base related by a host arrow `h` carrying inclusions and values
 (along `e`). -/
-def infra_78_HostRel {B : P.scheme.Object μ hμ} (p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ B)
+def infra_78_HostRel {B : P.scheme.Object μ hμ} (p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
       (P.scheme.asSystem p₂.hν p₂.host)) (e : p₁.idx ≃ p₂.idx) : Prop :=
   (∀ v x, h.onVertex v (p₁.incl.onVertex v x) = p₂.incl.onVertex v x) ∧
@@ -38,7 +38,7 @@ def infra_78_HostRel {B : P.scheme.Object μ hμ} (p₁ p₂ : TupleOver K oneVe
 
 /-- Diagram equality of the type joint transfers along a host relation. -/
 theorem infra_78_hostRel_diag {B : P.scheme.Object μ hμ}
-    {p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ B}
+    {p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hμ B}
     {h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
       (P.scheme.asSystem p₂.hν p₂.host)} (hh : P.scheme.permitted (X := p₁.host) (Y := p₂.host) h)
     {e : p₁.idx ≃ p₂.idx} (hR : infra_78_HostRel p₁ p₂ h e) {ι : Type u}
@@ -51,7 +51,7 @@ theorem infra_78_hostRel_diag {B : P.scheme.Object μ hμ}
     P.scheme.DiagramEq (X := p₁.host) (Y := W) (typeJoint (p := p₁) Z) ys ↔
       P.scheme.DiagramEq (X := p₂.host) (Y := W) (typeJoint (p := p₂) Z) ys' := by
   have infra_78_hostRel_typeJoint {B : P.scheme.Object μ hμ}
-      {p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ B}
+      {p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hμ B}
       {h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
         (P.scheme.asSystem p₂.hν p₂.host)} {e : p₁.idx ≃ p₂.idx}
       (hR : infra_78_HostRel p₁ p₂ h e) {ι : Type u}
@@ -85,8 +85,8 @@ theorem infra_78_sum_lt {α ι : Type u} (hμinf : ℵ₀ ≤ μ) (hα : #α < �
 /-- **Tied freeness is invariant under a host relation of the target.** -/
 theorem infra_78_tiedFree_host_target {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    {r₁ r₂ : TupleOver K oneVertexShape P.scheme hμ B}
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    {r₁ r₂ : GaloisTypeRep K oneVertexShape P.scheme hμ B}
     {h : SystemArrow K oneVertexShape (P.scheme.asSystem r₁.hν r₁.host)
       (P.scheme.asSystem r₂.hν r₂.host)} (hh : P.scheme.permitted (X := r₁.host) (Y := r₂.host) h)
     {e : r₁.idx ≃ r₂.idx} (hR : infra_78_HostRel r₁ r₂ h e)
@@ -123,7 +123,7 @@ theorem infra_78_tiedFree_host_target {A B : P.scheme.Object μ hμ}
 
 /-- Approximation sequence with test size `#ι`, reindexed along `e` (helper). -/
 noncomputable def infra_78_seq_reindex_host {B : P.scheme.Object μ hμ}
-    {p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ B}
+    {p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hμ B}
     {h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
       (P.scheme.asSystem p₂.hν p₂.host)} (hh : P.scheme.permitted (X := p₁.host) (Y := p₂.host) h)
     {e : p₁.idx ≃ p₂.idx} (hR : infra_78_HostRel p₁ p₂ h e)
@@ -155,7 +155,7 @@ noncomputable def infra_78_seq_reindex_host {B : P.scheme.Object μ hμ}
 
 /-- Reindexed approximation sequence in the other direction (helper). -/
 noncomputable def infra_78_seq_reindex_host' {B : P.scheme.Object μ hμ}
-    {p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ B}
+    {p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hμ B}
     {h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
       (P.scheme.asSystem p₂.hν p₂.host)} (hh : P.scheme.permitted (X := p₁.host) (Y := p₂.host) h)
     {e : p₁.idx ≃ p₂.idx} (hR : infra_78_HostRel p₁ p₂ h e)
@@ -185,12 +185,12 @@ noncomputable def infra_78_seq_reindex_host' {B : P.scheme.Object μ hμ}
 /-- **Tied freeness is invariant under a host relation of the source tuple** (forward). -/
 theorem infra_78_tiedFree_host_source {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    {p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ A}
+    {p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
       (P.scheme.asSystem p₂.hν p₂.host)} (hh : P.scheme.permitted (X := p₁.host) (Y := p₂.host) h)
     {e : p₁.idx ≃ p₂.idx} (hR : infra_78_HostRel p₁ p₂ h e)
     (h₁ : p₁.ν = μ) (h₂ : p₂.ν = μ) (hp : #p₁.idx < μ)
-    (r : TupleOver K oneVertexShape P.scheme hμ B) (e₁ : p₁.idx ≃ r.idx)
+    (r : GaloisTypeRep K oneVertexShape P.scheme hμ B) (e₁ : p₁.idx ≃ r.idx)
     (e₂ : p₂.idx ≃ r.idx) (he : ∀ k, e₂ k = e₁ (e.symm k)) :
     IsTiedFree f p₁ r e₁ → IsTiedFree f p₂ r e₂ := by
   intro H seq ι Z Z0 hκ hι hιμ hmove
@@ -213,12 +213,12 @@ theorem infra_78_tiedFree_host_source {A B : P.scheme.Object μ hμ}
 /-- **Tied freeness is invariant under a host relation of the source tuple** (backward). -/
 theorem infra_78_tiedFree_host_source' {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    {p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ A}
+    {p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
       (P.scheme.asSystem p₂.hν p₂.host)} (hh : P.scheme.permitted (X := p₁.host) (Y := p₂.host) h)
     {e : p₁.idx ≃ p₂.idx} (hR : infra_78_HostRel p₁ p₂ h e)
     (h₁ : p₁.ν = μ) (h₂ : p₂.ν = μ) (hp : #p₁.idx < μ)
-    (r : TupleOver K oneVertexShape P.scheme hμ B) (e₂ : p₂.idx ≃ r.idx)
+    (r : GaloisTypeRep K oneVertexShape P.scheme hμ B) (e₂ : p₂.idx ≃ r.idx)
     (e₁ : p₁.idx ≃ r.idx) (he : ∀ k, e₁ k = e₂ (e k)) :
     IsTiedFree f p₂ r e₂ → IsTiedFree f p₁ r e₁ := by
   intro H seq ι Z Z0 hκ hι hιμ hmove

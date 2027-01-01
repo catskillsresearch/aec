@@ -11,7 +11,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
 
 /-- The two clauses of 10.8(1) needed to choose and compare actual singleton realizations. -/
 structure Provides (lam0 τ : Cardinal.{u}) {M : Model K.τ} {ι : Type u}
@@ -46,7 +46,7 @@ theorem Provides.reindex {lam0 τ : Cardinal.{u}} {ι ι' : Type u} {M : Model K
   · simpa [Function.comp_def] using majority_reindex e.symm hp₂
 
 /-- The levels for reading an anchor, all chosen before the bad pair. -/
-structure Levels (D : MinimalData K) where
+structure Levels (D : MinimalTypeData K) where
   κ : Cardinal.{u}
   hκ : LamClosedLevel K κ
   above : D.lam0 < κ
@@ -59,7 +59,7 @@ structure Levels (D : MinimalData K) where
 
 /-- A set-sized code: even the arity is coded inside one fixed set. The hull is coded
 on the standard carrier at `κ`, not by a model in the next universe. -/
-structure Descriptor (D : MinimalData K) (κ : Cardinal.{u}) where
+structure Descriptor (D : MinimalTypeData K) (κ : Cardinal.{u}) where
   S : Set D.lam0.out
   G : SMObject K κ
   c : S → G.model.carrier
@@ -118,7 +118,7 @@ private theorem code_names {κ : Cardinal.{u}} (hκ : LamClosedLevel K κ) (h0 :
 
 /-- The small family of anchored descriptors covers every actual pair at its level.
 The level of the hull and the family of codes are fixed *before* extracting names. -/
-theorem exists_levels (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+theorem exists_levels (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     ∃ L : Levels D, ∀ (A B : PointedModel K D)
       (f : Language.Embedding K.τ A.M.carrier B.M.carrier) (a : B.M.carrier),
       Model.card A.M ∈ L.T → K.Strong f → (∀ x, f x ≠ a) →

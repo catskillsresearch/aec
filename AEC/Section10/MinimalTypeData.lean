@@ -11,11 +11,12 @@ universe u
 
 open FirstOrder Cardinal
 
-/-- **Proposition 10.2** and **Definition 10.3.** The chosen minimal type: a model `M₀` of size
-`λ₀` and a nonalgebraic singleton type `p₀` over it with exactly one nonalgebraic extension to
-any model of size `λ₀`. `realizes` is membership in `P`, read in the model where the point lives.
+/-- **Proposition 10.2** and **Definition 10.3.** A **minimal Galois type package**
+(Shelah Sh 394, Baldwin Ch. 15): a model `M₀ ∈ K_{λ₀}` and a nonalgebraic singleton Galois
+type `p₀ ∈ gS^{na}(M₀)` with a unique nonalgebraic extension to every `N ∈ K_{λ₀}` with
+`M₀ ≤_K N`. `realizes` is membership in `P`, read in the model where the point lives.
 `productCopies` is a finite product of copies of `p₀`. -/
-structure MinimalData (K : AbstractElementaryClass.{u}) where
+structure MinimalTypeData (K : AbstractElementaryClass.{u}) where
   lam0 : Cardinal.{u}
   M0 : Model K.τ
   inM0 : K.Mem M0

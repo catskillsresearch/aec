@@ -12,7 +12,7 @@ section
 - source: source/openai-tex/build/sections/11-geometric-systems.tex:227-255
 - step: clause (2), induced arrows.
 - excerpt: 4397 '2. Order embeddings of the corresponding tiles and buffers, fixing the initial pointed data, induce arrows, including between different eligible levels.'; 4418 'Next consider componentwise order embeddings into enlarged tiles and buffers ... This contradicts independence of a over D_s(X). Lemma 11.4 therefore gives an arrow. The proof did not require equal source and target sizes.'
-- note: pre-decomposition of `proposition_11_6` (Dec 8); interpretation of the statement in `Proposition116Clauses.lean`, not a repair. Proof: the induced embedding `tiledEmb` (`TiledInduced.lean`) preserves relative independence (`tiledEmb_preservesRelIndep`, `TiledMoveGeom.lean`: the finite dependence witness is moved into the old tiles by `exists_zdata`, `TiledMove.lean`), so Lemma 11.4 makes it an arrow. The standing hypothesis `ls K ≤ D.lam0` is used by Lemma 11.4.
+- note: pre-decomposition of `proposition_11_6` (Dec 8); interpretation of the statement in `Proposition116Clauses.lean`, not a repair. Proof: the induced embedding `tiledEmb` (`TiledInduced.lean`) preserves relative independence (`tiledEmb_preservesRelIndep`, `TiledMoveGeom.lean`: the finite dependence witness is moved into the old tiles by `exists_zdata`, `TiledMove.lean`), so Lemma 11.4 makes it an arrow. The standing hypothesis `lsNumber K ≤ D.lam0` is used by Lemma 11.4.
 -/
 
 
@@ -25,11 +25,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
 
 /-- Proposition 11.6(2). -/
-theorem infra_11_6_arrows (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_6_arrows (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∀ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u}, ∀ μ ν, μ0 ≤ μ → ℵ₀ ≤ μ → μ0 ≤ ν → ℵ₀ ≤ ν →
       Prop116Arrows T n L μ ν := by
@@ -140,15 +140,15 @@ open FirstOrder Cardinal
 /-- The order template of Theorem 2.6 with a fixed initial order carrying a pointed copy of `M₀`.
 At the sufficiently closed level `λ₀` the model `E(J₀)` of the initial order `J₀` of size `λ₀` is
 isomorphic to `M₀` (categoricity at `λ₀`), which gives the pointed copy with its diagram `Δ`. -/
-theorem infra_11_6_template (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+theorem infra_11_6_template (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
     Nonempty (PointedOrderTemplate D) := by
-  haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
+  haveI : HasArbitrarilyLargeModels K := arbitrarilyLarge_of_categoricalUnbounded K
   obtain ⟨E, hmem, -⟩ := theorem_2_6 K
   let P := singleModelData_of_categorical K
   have hμ : D.lam0 ∈ P.eligible := hD0.2.1
   have hinf : ℵ₀ ≤ D.lam0 := P.aleph0_le hμ
-  have hls : ls K < D.lam0 := P.ls_lt hμ
+  have hls : lsNumber K < D.lam0 := P.ls_lt hμ
   let J : Type u := lvlOrder D.lam0
   have hJ : #J = D.lam0 := mk_lvlOrder hinf
   have hcard : Model.card (E.obj J) = D.lam0 := by
@@ -173,7 +173,7 @@ theorem infra_11_6_template (K : AbstractElementaryClass.{u}) [CategoricalUnboun
            copy := Pl.copy
            copy_strong := Pl.copy_strong
            copy_delta := by simpa using h
-           copy_diagram := fun _ => MinimalData.Placement.fixed_hasDiagram hne }⟩
+           copy_diagram := fun _ => MinimalTypeData.Placement.fixed_hasDiagram hne }⟩
 
 end
 end AEC

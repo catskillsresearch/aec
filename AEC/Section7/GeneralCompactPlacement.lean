@@ -31,15 +31,15 @@ open Cardinal
 
 /-- **A natural diagram relation with the properties used by compact placement.** -/
 structure PlacementRel (lab : Type u) (arity : lab → ℕ) extends NatRel lab arity where
-  refl : ∀ {I : Type u} [LinearOrder I] {γ : Type u} (t : γ → SupportTerm lab arity I), R t t
+  refl : ∀ {I : Type u} [LinearOrder I] {γ : Type u} (t : γ → EMTerm lab arity I), R t t
   symm : ∀ {I I' : Type u} [LinearOrder I] [LinearOrder I'] {γ : Type u}
-    (t : γ → SupportTerm lab arity I) (s : γ → SupportTerm lab arity I'), R t s → R s t
+    (t : γ → EMTerm lab arity I) (s : γ → EMTerm lab arity I'), R t s → R s t
   trans : ∀ {I I' I'' : Type u} [LinearOrder I] [LinearOrder I'] [LinearOrder I''] {γ : Type u}
-    (t : γ → SupportTerm lab arity I) (s : γ → SupportTerm lab arity I')
-    (r : γ → SupportTerm lab arity I''), R t s → R s r → R t r
+    (t : γ → EMTerm lab arity I) (s : γ → EMTerm lab arity I')
+    (r : γ → EMTerm lab arity I''), R t s → R s r → R t r
   /-- Natural diagrams depend only on the labels and the order pattern of the positions. -/
   pattern : ∀ {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I₂] {γ : Type u}
-    (t : γ → SupportTerm lab arity I₁) (t' : γ → SupportTerm lab arity I₂)
+    (t : γ → EMTerm lab arity I₁) (t' : γ → EMTerm lab arity I₂)
     (_hlab : ∀ c, (t c).label = (t' c).label)
     (_hpat : ∀ c d k l (hk : k < arity (t c).label) (hl : l < arity (t d).label)
       (hk' : k < arity (t' c).label) (hl' : l < arity (t' d).label),
@@ -47,7 +47,7 @@ structure PlacementRel (lab : Type u) (arity : lab → ℕ) extends NatRel lab a
     R t t'
   /-- **Lemma 4.6** (disjoint block transpositions, aec.tex 1818). -/
   block : ∀ {I : Type u} [LinearOrder I] {α β : Type u}
-    (t : α → SupportTerm lab arity I) (s : β → SupportTerm lab arity I) (Rg : BlockRegions I)
+    (t : α → EMTerm lab arity I) (s : β → EMTerm lab arity I) (Rg : BlockRegions I)
     (ht : ∀ a k, (t a).pos k ∉ Rg.second) (hs : ∀ b k, (s b).pos k ∉ Rg.first),
     R (Sum.elim t s)
       (Sum.elim (fun a => Rg.interchange.move (t a) (Or.inl (ht a)))
@@ -58,12 +58,12 @@ namespace PlacementRel
 variable {lab : Type u} {arity : lab → ℕ} (N : PlacementRel lab arity)
 
 theorem of_along_eq {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I₂] {γ : Type u}
-    (e : I₂ ↪o I₁) (t : γ → SupportTerm lab arity I₁) (t' : γ → SupportTerm lab arity I₂)
-    (h : ∀ c, SupportTerm.along e (t' c) = t c) : N.R t t' := by
+    (e : I₂ ↪o I₁) (t : γ → EMTerm lab arity I₁) (t' : γ → EMTerm lab arity I₂)
+    (h : ∀ c, EMTerm.along e (t' c) = t c) : N.R t t' := by
   refine N.of_along t t' (OrderIso.refl I₁).toOrderEmbedding e ?_
-  have e1 : (fun c => SupportTerm.along (OrderIso.refl I₁).toOrderEmbedding (t c)) = t :=
-    funext fun c => SupportTerm.along_refl _
-  have e2 : (fun c => SupportTerm.along e (t' c)) = t := funext h
+  have e1 : (fun c => EMTerm.along (OrderIso.refl I₁).toOrderEmbedding (t c)) = t :=
+    funext fun c => EMTerm.along_refl _
+  have e2 : (fun c => EMTerm.along e (t' c)) = t := funext h
   rw [e1, e2]
   exact N.refl t
 
@@ -75,17 +75,17 @@ variable {I : Type u} [LinearOrder I] {α β : Type u}
 
 /-- **Lemma 4.6 on the slots.** -/
 theorem normalForm (P : Placement lab arity I α) {S S' : Set I}
-    (hP : P.NoEvent S S') (par : β → SupportTerm lab arity I)
+    (hP : P.NoEvent S S') (par : β → EMTerm lab arity I)
     (hpar : ∀ b, termSupport (par b) ⊆ S') :
     N.R (P.joint par) (P.normalForm hP par hpar) := by
   have step1 : N.R (P.joint par)
       (Sum.elim (fun a => (P.z a).restrict (P.joinSet S') (P.termSupport_z_subset S' a))
-        (fun b => (SupportTerm.along P.f (par b)).restrict (P.joinSet S')
+        (fun b => (EMTerm.along P.f (par b)).restrict (P.joinSet S')
           (P.termSupport_par_subset hpar b))) :=
     N.of_along_eq (OrderEmbedding.subtype (· ∈ P.joinSet S')) _ _ (by rintro (a | b) <;> rfl)
   have step2 := N.block
     (fun a => (P.z a).restrict (P.joinSet S') (P.termSupport_z_subset S' a))
-    (fun b => (SupportTerm.along P.f (par b)).restrict (P.joinSet S')
+    (fun b => (EMTerm.along P.f (par b)).restrict (P.joinSet S')
       (P.termSupport_par_subset hpar b))
     (P.regions S S' hP.2) (P.z_notMem_second hP) (P.par_notMem_first hP hpar)
   exact N.trans _ _ _ step1 step2
@@ -94,7 +94,7 @@ theorem normalForm (P : Placement lab arity I α) {S S' : Set I}
 theorem noEvent (P P' : Placement lab arity I α) {S S' : Set I}
     (hSS' : S ⊆ S') (hprof : SameProfile S P P')
     (hP : P.NoEvent S S') (hP' : P'.NoEvent S S')
-    (par : β → SupportTerm lab arity I) (hpar : ∀ b, termSupport (par b) ⊆ S') :
+    (par : β → EMTerm lab arity I) (hpar : ∀ b, termSupport (par b) ⊆ S') :
     N.R (P.joint par) (P'.joint par) := by
   have n1 := N.normalForm P hP par hpar
   have n2 := N.normalForm P' hP' par hpar
@@ -148,7 +148,7 @@ end NoEvent
 section Compact
 
 variable {I : Type u} [LinearOrder I] [Nonempty I] {A : Type u}
-  (rep : A → SupportTerm lab arity I) {α : Type u}
+  (rep : A → EMTerm lab arity I) {α : Type u}
 
 /-- The supports `S_X ⊆ I` of a parameter set `X ⊆ A` (with one extra point). -/
 noncomputable def paramSupport (X : Set A) : Set I :=
@@ -174,7 +174,7 @@ theorem mk_paramSupport_le {χ : Cardinal.{u}} (hχ : aleph0 ≤ χ) {X : Set A}
 theorem compact_placement [WellFoundedLT I] {L : Type u} [LinearOrder L]
     (σ χ : Cardinal.{u}) (hσinf : aleph0 ≤ σ) (hσ : #α ≤ σ) (hσχ : σ < χ)
     (hlab : #lab ≤ χ) (hpow : χ ^ σ = χ)
-    (q : ∀ {β : Type u}, #β ≤ χ → (β → A) → α ⊕ β → SupportTerm lab arity L)
+    (q : ∀ {β : Type u}, #β ≤ χ → (β → A) → α ⊕ β → EMTerm lab arity L)
     (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ) (p : β → A) (ι : β' → β),
       N.R (fun i => q hβ p (Sum.map id ι i)) (q hβ' (fun b => p (ι b))))
     (hloc : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → A),
@@ -282,7 +282,7 @@ theorem padded_compact_placement {L : Type u} [LinearOrder L]
     (σ b κ : Cardinal.{u}) (hσinf : aleph0 ≤ σ) (hσ : #α ≤ σ) (hb : aleph0 ≤ b)
     (hσκ : σ ≤ κ) (hbκ : b ≤ κ) (hlab : #lab ≤ κ)
     (q : ∀ {β : Type u}, #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord → (β → A) →
-      α ⊕ β → SupportTerm lab arity L)
+      α ⊕ β → EMTerm lab arity L)
     (hcoh : ∀ {β β' : Type u} (hβ : #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord)
       (hβ' : #β' ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord) (p : β → A) (ι : β' → β),
       N.R (fun i => q hβ p (Sum.map id ι i)) (q hβ' (fun b => p (ι b))))

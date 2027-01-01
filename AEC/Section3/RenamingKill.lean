@@ -58,23 +58,23 @@ theorem namedArrow_of_strong (K : AbstractElementaryClass.{u}) (θ κ : Cardinal
 
 /-- The named arrow relation is transitive at a large categoricity size. -/
 theorem namedArrow_trans (K : AbstractElementaryClass.{u}) (θ κ : Cardinal.{u})
-    (N : OrbitNaming K θ) (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (N : OrbitNaming K θ) (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {q₁ q₂ q₃ : OrbitName K θ}
     (h₁ : NamedArrow K θ κ N q₁ q₂) (h₂ : NamedArrow K θ κ N q₂ q₃) :
     NamedArrow K θ κ N q₁ q₃ := by
   obtain ⟨M, hM, hc, xs, ys, hxs, hys, hxy⟩ := h₁
   obtain ⟨M', hM', hc', us, vs, hus, hvs, huv⟩ := h₂
   obtain ⟨φ⟩ := hcat.unique_model M' M hM' hM hc' hc
-  have hleM : max (ls K) (Order.succ θ) ≤ Model.card M := by rw [hc]; exact hle
+  have hleM : max (lsNumber K) (Order.succ θ) ≤ Model.card M := by rw [hc]; exact hle
   have hcatM : Categorical K (Model.card M) := by rw [hc]; exact hcat
   have hιB := mk_below_le θ
   have hus' : N.name hM (fun i => φ (us i)) hιB = q₂ := by
     rw [← N.name_iso φ hM' hM us hιB]; exact hus
   have hvs' : N.name hM (fun i => φ (vs i)) hιB = q₃ := by
     rw [← N.name_iso φ hM' hM vs hιB]; exact hvs
-  have horb : SameAutOrbit K M (fun i => φ (us i)) ys :=
+  have horb : SameAutomorphismOrbit K M (fun i => φ (us i)) ys :=
     (N.name_spec hM _ ys hιB hleM hcatM).1 (hus'.trans hys.symm)
-  have hrefl : SameAutOrbit K M (fun i => φ (vs i)) (fun i => φ (vs i)) :=
+  have hrefl : SameAutomorphismOrbit K M (fun i => φ (vs i)) (fun i => φ (vs i)) :=
     (N.name_spec hM _ _ hιB hleM hcatM).1 rfl
   have harrow := orbitArrow_of_sameAutOrbit K hM horb hrefl (orbitArrow_iso K hM' hM φ huv)
   exact ⟨M, hM, hc, xs, fun i => φ (vs i), hxs, hvs', orbitArrow_comp K M hxy harrow⟩
@@ -82,7 +82,7 @@ theorem namedArrow_trans (K : AbstractElementaryClass.{u}) (θ κ : Cardinal.{u}
 /-- A named arrow out of the name of a given tuple is realized by a strong self-map applied
 to that tuple. -/
 theorem exists_strong_of_namedArrow (K : AbstractElementaryClass.{u}) (θ κ : Cardinal.{u})
-    (N : OrbitNaming K θ) (hle : max (ls K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
+    (N : OrbitNaming K θ) (hle : max (lsNumber K) (Order.succ θ) ≤ κ) (hcat : Categorical K κ)
     {M : Model K.τ} (hM : K.Mem M) (hc : Model.card M = κ)
     (xs : Below θ → M.carrier) {q : OrbitName K θ}
     (h : NamedArrow K θ κ N (N.name hM xs (mk_below_le θ)) q) :
@@ -90,16 +90,16 @@ theorem exists_strong_of_namedArrow (K : AbstractElementaryClass.{u}) (θ κ : C
       N.name hM (fun i => k (xs i)) (mk_below_le θ) = q := by
   obtain ⟨M', hM', hc', us, vs, hus, hvs, huv⟩ := h
   obtain ⟨φ⟩ := hcat.unique_model M' M hM' hM hc' hc
-  have hleM : max (ls K) (Order.succ θ) ≤ Model.card M := by rw [hc]; exact hle
+  have hleM : max (lsNumber K) (Order.succ θ) ≤ Model.card M := by rw [hc]; exact hle
   have hcatM : Categorical K (Model.card M) := by rw [hc]; exact hcat
   have hιB := mk_below_le θ
   have hus' : N.name hM (fun i => φ (us i)) hιB = N.name hM xs hιB := by
     rw [← N.name_iso φ hM' hM us hιB]; exact hus
   have hvs' : N.name hM (fun i => φ (vs i)) hιB = q := by
     rw [← N.name_iso φ hM' hM vs hιB]; exact hvs
-  have horb : SameAutOrbit K M (fun i => φ (us i)) xs :=
+  have horb : SameAutomorphismOrbit K M (fun i => φ (us i)) xs :=
     (N.name_spec hM _ xs hιB hleM hcatM).1 hus'
-  have hrefl : SameAutOrbit K M (fun i => φ (vs i)) (fun i => φ (vs i)) :=
+  have hrefl : SameAutomorphismOrbit K M (fun i => φ (vs i)) (fun i => φ (vs i)) :=
     (N.name_spec hM _ _ hιB hleM hcatM).1 rfl
   obtain ⟨k, hk, hkx⟩ :=
     orbitArrow_of_sameAutOrbit K hM horb hrefl (orbitArrow_iso K hM' hM φ huv)
@@ -112,7 +112,7 @@ theorem exists_strong_of_namedArrow (K : AbstractElementaryClass.{u}) (θ κ : C
 self-map to a tuple whose name cannot reach `p`. If its name reaches `p`, compose with
 `p ⟶ r`; the name `r` cannot reach `p`. -/
 theorem exists_dead_map (K : AbstractElementaryClass.{u}) (θ μ : Cardinal.{u})
-    (N : OrbitNaming K θ) (hle : max (ls K) (Order.succ θ) ≤ μ) (hcat : Categorical K μ)
+    (N : OrbitNaming K θ) (hle : max (lsNumber K) (Order.succ θ) ≤ μ) (hcat : Categorical K μ)
     (p r : OrbitName K θ) (hpr : NamedArrow K θ μ N p r) (hrp : ¬ NamedArrow K θ μ N r p)
     {M : Model K.τ} (hM : K.Mem M) (hc : Model.card M = μ) (xs : Below θ → M.carrier) :
     ∃ k : Language.Embedding K.τ M.carrier M.carrier, K.Strong k ∧
@@ -126,7 +126,7 @@ theorem exists_dead_map (K : AbstractElementaryClass.{u}) (θ μ : Cardinal.{u})
 /-! ### Factoring an embedding through another one -/
 
 /-- An embedding whose range lies in the range of a second embedding factors through it. -/
-theorem exists_factor_embedding {L : Tau.{u}} {A B M : Type u}
+theorem exists_factor_embedding {L : Vocabulary.{u}} {A B M : Type u}
     [L.Structure A] [L.Structure B] [L.Structure M]
     (j : A ↪[L] M) (k : B ↪[L] M) (h : ∀ x, ∃ y, k y = j x) :
     ∃ h₁ : A ↪[L] B, k.comp h₁ = j := by
@@ -156,7 +156,7 @@ theorem exists_factor_embedding {L : Tau.{u}} {A B M : Type u}
 
 /-- The ordinal chain of length `δ` with constant object `M` and transition maps
 `e j i : M → M` for `i < j`. -/
-@[reducible] def selfChain {τ : Tau.{u}} (M : Model τ) (δ : _root_.Ordinal.{u}) (hδ : δ ≠ 0)
+@[reducible] def selfChain {τ : Vocabulary.{u}} (M : Model τ) (δ : _root_.Ordinal.{u}) (hδ : δ ≠ 0)
     (e : _root_.Ordinal.{u} → _root_.Ordinal.{u} → Language.Embedding τ M.carrier M.carrier) :
     OrdinalChain τ where
   δ := δ
@@ -355,14 +355,14 @@ The tuples are processed one per stage along a chain of strong self-maps. A proc
 keeps a name that cannot reach `p` at all later stages, because every transition is an arrow of
 the relation at size `μ`. -/
 theorem exists_dead_selfMap (K : AbstractElementaryClass.{u}) (θ μ : Cardinal.{u})
-    (N : OrbitNaming K θ) (hle : max (ls K) (Order.succ θ) ≤ μ) (hcat : Categorical K μ)
+    (N : OrbitNaming K θ) (hle : max (lsNumber K) (Order.succ θ) ≤ μ) (hcat : Categorical K μ)
     (p r : OrbitName K θ) (hpr : NamedArrow K θ μ N p r) (hrp : ¬ NamedArrow K θ μ N r p)
     {M : Model K.τ} (hM : K.Mem M) (hc : Model.card M = μ)
     {T : Type u} (hT : #T ≤ μ) (tup : T → Below θ → M.carrier) :
     ∃ g : Language.Embedding K.τ M.carrier M.carrier, K.Strong g ∧
       ∀ t, ¬ NamedArrow K θ μ N (N.name hM (fun i => g (tup t i)) (mk_below_le θ)) p := by
   classical
-  have hμ : aleph0 ≤ μ := (isLSBound_ls K).1.trans ((le_max_left _ _).trans hle)
+  have hμ : aleph0 ≤ μ := (hasLSTBound_lsNumber K).1.trans ((le_max_left _ _).trans hle)
   -- The stage `σ t > 0` at which the tuple `t` is processed, and the final stage `Λ`.
   let σ : T → _root_.Ordinal.{u} := fun t =>
     Order.succ (Ordinal.typein (WellOrderingRel (α := T)) t)
@@ -437,7 +437,7 @@ by one strong self-map of the large model, and take an aligned small submodel ar
 image. Coherence makes the small model strong in the aligned one, and alignment transfers the
 large names to it. -/
 theorem exists_small_dead_selfMap (K : AbstractElementaryClass.{u}) (θ a μ : Cardinal.{u})
-    (N : OrbitNaming K θ) (hale : max (ls K) (Order.succ θ) ≤ a) (hlt : a < μ)
+    (N : OrbitNaming K θ) (hale : max (lsNumber K) (Order.succ θ) ≤ a) (hlt : a < μ)
     (hpow : a ^ θ ≤ μ) (hcatA : Categorical K a) (hcatμ : Categorical K μ)
     (hAlign : AlignmentProperty K θ a μ N)
     (p r : OrbitName K θ) (hpr : NamedArrow K θ μ N p r) (hrp : ¬ NamedArrow K θ μ N r p)
@@ -446,7 +446,7 @@ theorem exists_small_dead_selfMap (K : AbstractElementaryClass.{u}) (θ a μ : C
       ∀ us : Below θ → A.carrier,
         ¬ NamedArrow K θ μ N (N.name hA (fun i => h (us i)) (mk_below_le θ)) p := by
   classical
-  have hμle : max (ls K) (Order.succ θ) ≤ μ := hale.trans hlt.le
+  have hμle : max (lsNumber K) (Order.succ θ) ≤ μ := hale.trans hlt.le
   obtain ⟨M, hM, hMc⟩ := hcatμ.exists_model
   -- A strong copy of `A` inside the large model.
   obtain ⟨A₀, f₀, hA₀, hf₀, hA₀c, -, -⟩ := hAlign M hM hMc ∅ (by simp)
@@ -496,7 +496,7 @@ stage since `cf(θ⁺) > θ`; one stage later its name cannot reach `p`, and the
 stage in the union is an arrow of the relation at size `a`. -/
 theorem exists_killed_copy (K : AbstractElementaryClass.{u}) (θ a μ : Cardinal.{u})
     (N : OrbitNaming K θ) (hθ : aleph0 ≤ θ)
-    (hale : max (ls K) (Order.succ θ) ≤ a) (hlt : a < μ) (hpow : a ^ θ ≤ μ)
+    (hale : max (lsNumber K) (Order.succ θ) ≤ a) (hlt : a < μ) (hpow : a ^ θ ≤ μ)
     (hcatA : Categorical K a) (hcatμ : Categorical K μ)
     (hAlign : AlignmentProperty K θ a μ N)
     (p r : OrbitName K θ) (hpr : NamedArrow K θ μ N p r) (hrp : ¬ NamedArrow K θ μ N r p)

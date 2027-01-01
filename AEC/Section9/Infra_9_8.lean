@@ -223,7 +223,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+theorem infra_9_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (n : ℕ) (C : CubeScheme K n)
     (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
     {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
     ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
@@ -234,7 +234,7 @@ theorem infra_9_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           C.W.IsStructIso (X := J) (Y := Kf) e ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
             e.onVertex ⟨s⟩ x = h.onFace hs x := by
-  have infra_9_8_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+  have infra_9_8_above (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (n : ℕ) (C : CubeScheme K n)
       (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
       {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
       ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,

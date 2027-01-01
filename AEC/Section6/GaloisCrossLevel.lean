@@ -34,7 +34,7 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-- A set of size `≤ μ` of a presentation `E(J)`, `μ ≤ #J`, has all its fixed term supports in
 a suborder of size exactly `μ`. -/
-theorem infra_612_small_support (E : OrderPresentation K) {J : Type u} [LinearOrder J]
+theorem infra_612_small_support (E : EMBlueprint K) {J : Type u} [LinearOrder J]
     [Nonempty J] {μ : Cardinal.{u}} (hμ : aleph0 ≤ μ) (hJ : μ ≤ #J)
     (S : Set (E.obj J).carrier) (hS : #S ≤ μ) :
     ∃ I : Set J, #I = μ ∧ ∀ x ∈ S, termSupport (supportTermOf E x) ⊆ I := by
@@ -48,12 +48,12 @@ theorem infra_612_small_support (E : OrderPresentation K) {J : Type u} [LinearOr
     exact mk_le_mk_of_subset Set.subset_union_right
 
 /-- An element whose term support lies in `I` comes from the sub-presentation `E(I)`. -/
-theorem infra_612_map_restrict (E : OrderPresentation K) {J : Type u} [LinearOrder J]
+theorem infra_612_map_restrict (E : EMBlueprint K) {J : Type u} [LinearOrder J]
     [Nonempty J] (I : Set J) [Nonempty I] (x : (E.obj J).carrier)
     (h : termSupport (supportTermOf E x) ⊆ I) :
     E.map (OrderEmbedding.subtype (· ∈ I))
       (E.realize ((supportTermOf E x).restrict I h)) = x := by
-  rw [E.realize_along, SupportTerm.along_restrict, realize_supportTermOf]
+  rw [E.realize_along, EMTerm.along_restrict, realize_supportTermOf]
 
 /-- **Done.** The testing criterion with the first host at any level: if the bounded diagrams
 over `A` of the tuple of `t1` (host at any eligible level) and of `t3` (host at `μ`) agree,
@@ -61,12 +61,12 @@ over `A` of the tuple of `t1` (host at any eligible level) and of `t3` (host at 
 theorem infra_612_same_galois_left_large
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    (t1 t3 : TupleOver K oneVertexShape P.scheme hμ A)
+    (t1 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e : t1.idx ≃ t3.idx)
     (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) (hσμ : σ < μ)
     (hidx : #t1.idx ≤ σ) (hν3 : t3.ν = μ)
     (hL : ClosedLevel K P.E P.D P.g μ)
-    (htest : ∀ {β : Type u} (_ : #β ≤ P.g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+    (htest : ∀ {β : Type u} (_ : #β ≤ P.g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
       (_ : ρ < μ) (params : β → A.model.carrier) (hjoint : #(t3.idx ⊕ β) ≤ ρ)
       (h₀ : P.D.t ρ ≤ Model.card t1.host.model)
       (h₁ : P.D.t ρ ≤ Model.card t3.host.model),
@@ -77,7 +77,7 @@ theorem infra_612_same_galois_left_large
           (fun b => t3.incl.onVertex PUnit.unit (params b)))) :
     SameGaloisType t1 t3 e (Equiv.refl t3.idx) := by
   classical
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   have hν1 : t1.ν ∈ P.eligible := t1.hν
   let c : t1.host.model.carrier ≃[K.τ] (P.G t1.ν).carrier := SingleModelData.chart hν1 t1.host
   have hc : K.Strong c.toEmbedding := strong_of_equiv K c t1.host.mem
@@ -135,7 +135,7 @@ theorem infra_612_same_galois_left_large
     c.symm.toEmbedding.comp (P.E.map ι)
   have hr : K.Strong r := K.strong_trans _ _ hιs (strong_of_equiv K c.symm (P.mem_G _))
   -- tests for the level-`μ` amalgam
-  have htest' : ∀ {β : Type u} (_ : #β ≤ P.g σ + ls K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
+  have htest' : ∀ {β : Type u} (_ : #β ≤ P.g σ + lsNumber K) (ρ : Cardinal.{u}) (_ : aleph0 ≤ ρ)
       (_ : ρ < μ) (p : β → A.model.carrier) (hjoint : #(t3.idx ⊕ β) ≤ ρ)
       (h₀ : P.D.t ρ ≤ Model.card (P.E.obj I)) (h₁ : P.D.t ρ ≤ Model.card t3.host.model),
       P.D.same hjoint hB0 t3.host.mem h₀ h₁
@@ -228,7 +228,7 @@ theorem infra_612_same_galois_left_large
 (converse of `SameGaloisType.swap_refl`). -/
 theorem SameGaloisType.unswap_refl {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ base} {e : t2.idx ≃ t1.idx}
+    {t1 t2 : GaloisTypeRep K S W hμ base} {e : t2.idx ≃ t1.idx}
     (h : SameGaloisType t1 t2 (Equiv.refl t1.idx) e) :
     SameGaloisType t1 t2 e.symm (Equiv.refl t2.idx) := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
@@ -244,7 +244,7 @@ host is at `μ`; the first host may be at any eligible level. -/
 theorem infra_612_galois_trans_cross_level_right_base
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A}
+    {t1 t2 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
     (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32)
@@ -271,13 +271,13 @@ theorem infra_612_galois_trans_cross_level_right_base
     rw [e1] at h
     exact h
   have hc3 : Model.card t3.host.model = μ := by simpa [hν3] using t3.host.card
-  let σ' : Cardinal.{u} := max ρ0 (ls K)
+  let σ' : Cardinal.{u} := max ρ0 (lsNumber K)
   have hσ'μ : σ' < μ := max_lt hρμ (P.ls_lt hμ)
   have hσ'inf : aleph0 ≤ σ' := hρinf.trans (le_max_left _ _)
   have ht' : P.D.t σ' ≤ μ := (P.t_lt hμ hσ'inf hσ'μ).le
   let hι : (t3.idx ⊕ β) → (t2.idx ⊕ β) := Sum.map e32 id
-  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (ls K)) (le_max_left ρ0 (ls K))
-    (le_max_right ρ0 (ls K)) t1.host.mem t3.host.mem h0 h1
+  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (lsNumber K)) (le_max_left ρ0 (lsNumber K))
+    (le_max_right ρ0 (lsNumber K)) t1.host.mem t3.host.mem h0 h1
     (ht'.trans hμ1) (ht'.trans hc3.ge) h0 h1 _ _ hmid hjnt hι
   convert hL1 using 1
   · funext c
@@ -303,7 +303,7 @@ host is at `μ`; the last host may be at any eligible level. Reverse the chain a
 theorem infra_612_galois_trans_cross_level_left_base
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A}
+    {t1 t2 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
     (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32)
@@ -326,7 +326,7 @@ least one outer host is also at `μ`. The residual both-off case
 theorem infra_612_galois_trans_cross_level_of_base_end (P : SingleModelData K)
     (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
-    (A : P.scheme.Object μ hμ) (t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A)
+    (A : P.scheme.Object μ hμ) (t1 t2 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e12 : t1.idx ≃ t2.idx) (e32 : t3.idx ≃ t2.idx)
     (hidx : #t1.idx ≤ σ) (hν2 : t2.ν = μ) (hend : t1.ν = μ ∨ t3.ν = μ)
     (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
@@ -344,13 +344,13 @@ the chart of `t.host` containing the image of `A` and of the tuple. -/
 theorem infra_612_exists_level_copy
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    (t : TupleOver K oneVertexShape P.scheme hμ A) (hidx : #t.idx ≤ μ) :
+    (t : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hidx : #t.idx ≤ μ) :
     ∃ (host : P.scheme.Object μ hμ)
       (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ host))
       (hincl : P.scheme.permitted (X := A) (Y := host) incl)
       (val : t.idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ host)),
       SameGaloisType t (⟨μ, hμ, host, incl, hincl, t.idx, val⟩ :
-        TupleOver K oneVertexShape P.scheme hμ A) (Equiv.refl t.idx) (Equiv.refl t.idx) := by
+        GaloisTypeRep K oneVertexShape P.scheme hμ A) (Equiv.refl t.idx) (Equiv.refl t.idx) := by
   classical
   have hν1 : t.ν ∈ P.eligible := t.hν
   let c : t.host.model.carrier ≃[K.τ] (P.G t.ν).carrier := SingleModelData.chart hν1 t.host

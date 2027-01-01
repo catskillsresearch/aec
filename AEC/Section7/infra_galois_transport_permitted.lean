@@ -33,9 +33,9 @@ theorem infra_galois_transport_permitted {K : AbstractElementaryClass.{u}} {S : 
     (hf : W.permitted (X := Y) (Y := Z) f)
     {idx : Type u} (b : idx → Occurrence K S (W.asSystem hν Y)) :
     SameGaloisType
-      (⟨ν, hν, Y, incl, hincl, idx, b⟩ : TupleOver K S W hμ X)
+      (⟨ν, hν, Y, incl, hincl, idx, b⟩ : GaloisTypeRep K S W hμ X)
       (⟨ρ, hρ, Z, SystemArrow.comp incl f, W.comp incl f hincl hf, idx,
-          fun i => ⟨(b i).1, f.onVertex (b i).1 (b i).2⟩⟩ : TupleOver K S W hμ X)
+          fun i => ⟨(b i).1, f.onVertex (b i).1 (b i).2⟩⟩ : GaloisTypeRep K S W hμ X)
       (Equiv.refl _) (Equiv.refl _) := by
   refine ⟨ρ, hρ, Z, f, SystemArrow.refl _, hf,
       W.structural_iso _ _ _ (W.isStructIso_refl _), fun v => ?_, fun i => ?_⟩

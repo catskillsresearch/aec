@@ -4,8 +4,8 @@ public import AEC.Section14.CardinalAssignment
 public import AEC.Section14.BasisPartition
 public import AEC.Section12.PrescribedBoundaryIso
 public import AEC.Section10.PointedModel
-public import AEC.Section1.UnboundedCategoricity
-public import AEC.Section1.CategoricalTail
+public import AEC.Section1.CategoricalInUnboundedlyMany
+public import AEC.Section1.EventuallyCategorical
 public import AEC.Section12.ResultsSupport
 public import AEC.Section12.Infra_12_3_b
 public import AEC.Section12.Infra_12_5
@@ -48,7 +48,7 @@ open FirstOrder Cardinal
 
 
 /-- A pointed boundary isomorphism extends to a pointed isomorphism of the tops. -/
-def BoundaryExtendsToTop {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+def BoundaryExtendsToTop {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))}
     {X Y : GeometricSystem K n L} (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (h : PrescribedBoundaryIso K X Y) : Prop :=

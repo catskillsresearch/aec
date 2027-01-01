@@ -149,7 +149,7 @@ set_option linter.unusedVariables false in
 /-- **Lemma 9.7 is false as formalized.** -/
 theorem lemma_9_7_false :
     ¬ ∀ (K : AbstractElementaryClass.{u}) {n : ℕ} (J : FaceFamily K n)
-    (D : StableDiagram K) {α : Type u} (z : α → (J.obj Set.univ).carrier)
+    (D : StabilizedTypeDiagram K) {α : Type u} (z : α → (J.obj Set.univ).carrier)
     (σ : Cardinal.{u}),
     ∃ (β : Type u) (a : β → (J.obj Set.univ).carrier), #β ≤ σ + #α ∧
       ∀ (h : BoundaryMap K J J), IsBoundaryIso h →

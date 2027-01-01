@@ -44,7 +44,7 @@ theorem FaceFamily.incl_bijective_of_eq {n : ℕ} (F : FaceFamily K n) {s t : Se
   exact ⟨fun _ _ h => h, fun y => ⟨y, rfl⟩⟩
 
 /-- A bijective strong map of pointed models reflects P-points. -/
-theorem inPointSet_reflect (D : MinimalData K) {M N : Model K.τ} (hN : K.Mem N)
+theorem inPointSet_reflect (D : MinimalTypeData K) {M N : Model K.τ} (hN : K.Mem N)
     (g : Language.Embedding K.τ M.carrier N.carrier) (hbij : Function.Bijective g)
     {c : Language.Embedding K.τ D.M0.carrier M.carrier}
     {c' : Language.Embedding K.τ D.M0.carrier N.carrier} (hc : g.comp c = c')
@@ -62,7 +62,7 @@ theorem inPointSet_reflect (D : MinimalData K) {M N : Model K.τ} (hN : K.Mem N)
 /-- The index-tracking form of the freshness transfer: a tuple of the same Galois type as a tuple
 whose `k`-th entry is new has a new `k`-th entry. -/
 theorem fresh_index_of_sameType {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {t q : TupleOver K S W hμ X} {ι : Type u}
+    {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {t q : GaloisTypeRep K S W hμ X} {ι : Type u}
     {e : t.idx ≃ ι} {d : q.idx ≃ ι} (h : SameGaloisType t q e d) (k : ι)
     (hq : q.val (d.symm k) ∉ Set.range q.incl.mapOcc) :
     t.val (e.symm k) ∉ Set.range t.incl.mapOcc := by
@@ -137,7 +137,7 @@ end CubeScheme
 
 namespace NamedChainAt
 
-variable [CategoricalUnbounded K] {D : MinimalData K} {lam : Cardinal.{u}}
+variable [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K} {lam : Cardinal.{u}}
   (N : NamedChainAt K D lam)
 
 /-- **The distinguished copy of `M₀` in the root of a `C_n` object.** In `C_0` it is the named
@@ -288,7 +288,7 @@ theorem FaceFamily.exists_top_eq {n : ℕ} (F : FaceFamily K n) (o : Σ s : Set 
 
 namespace NamedChainAt
 
-variable [CategoricalUnbounded K] {D : MinimalData K} {lam : Cardinal.{u}}
+variable [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K} {lam : Cardinal.{u}}
   (N : NamedChainAt K D lam)
 
 /-- The kind of the nonalgebraic component of an axis mark. -/
@@ -444,7 +444,7 @@ variable {K : AbstractElementaryClass.{u}}
 
 namespace NamedChainAt
 
-variable [CategoricalUnbounded K] {D : MinimalData K} {lam : Cardinal.{u}}
+variable [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K} {lam : Cardinal.{u}}
   (N : NamedChainAt K D lam)
 
 /-- The copy of `M₀`, read in the top vertex. -/
@@ -485,7 +485,7 @@ theorem points_one (Y : N.Obj 1) (y : ((N.faces Y).obj Set.univ).carrier)
   exact (FaceFamily.top_incl _ _ _).trans (((N.ch.step 0).axis Y).top_pullOcc ⟨⟨∅⟩, z⟩)
 
 /-- **The P-points in the top of every `C_n` object are those in its root.** -/
-theorem points (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+theorem points (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) :
     ∀ (n : ℕ) (X : N.Obj n) (y : ((N.faces X).obj Set.univ).carrier),
       InPointSet D ((N.faces X).obj Set.univ) (N.topCopy X) y →
       ∃ z, (N.faces X).incl (Set.empty_subset _) z = y
@@ -586,10 +586,10 @@ variable {K : AbstractElementaryClass.{u}}
 
 namespace NamedChainAt
 
-variable [CategoricalUnbounded K] {D : MinimalData K} {lam : Cardinal.{u}}
+variable [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K} {lam : Cardinal.{u}}
 
 /-- **The marked constructions at `λ`, read off the named chain (Theorem 10.9).** -/
-def toCubeLevel (N : NamedChainAt K D lam) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+def toCubeLevel (N : NamedChainAt K D lam) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) :
     CubeLevel K D lam where
   Obj := N.Obj
   faces X := N.faces X
@@ -656,9 +656,9 @@ open FirstOrder Cardinal
 /-- **The marked constructions at a uniform level (Theorem 10.9).** There is `λ > λ₀`, chosen
 uniformly before any pair, such that every proper strong pointed pair of size `λ` with unchanged
 points yields the marked constructions `C_n` at `λ` (`CubeLevel`). -/
-theorem infra_10_9_cube_level_exists (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+theorem infra_10_9_cube_level_exists (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ lsNumber K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
@@ -708,9 +708,9 @@ open FirstOrder Cardinal
 /-- **The coherent finite systems (Theorem 10.9).** There is `λ > λ₀`, chosen uniformly before any
 pair, such that every proper strong pointed pair of size `λ` with unchanged points yields coherent
 finite marked systems whose top vertices have size at most `λ`. -/
-theorem infra_10_9_coherent (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+theorem infra_10_9_coherent (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ lsNumber K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
@@ -758,9 +758,9 @@ open FirstOrder Cardinal
 /-- **The colimit (Theorem 10.9, main construction).** There is `λ > λ₀` such that every proper
 strong pointed pair of size `λ` with unchanged points yields, at some sufficiently closed level
 `µ > λ`, a pointed model of size `µ` whose point set has at most `λ` elements. -/
-theorem infra_10_9_colimit (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+theorem infra_10_9_colimit (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ lsNumber K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
@@ -832,17 +832,17 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_10_9_assemble`. -/
-theorem infra_10_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+theorem infra_10_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ lsNumber K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         Function.Surjective f := by
-  have infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-      ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+  have infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+      ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ lsNumber K ≤ lam ∧
         ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
           K.Strong f → f.comp A.copy = B.copy →
           Model.card A.M = lam → Model.card B.M = lam →

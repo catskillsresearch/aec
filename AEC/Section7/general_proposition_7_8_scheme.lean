@@ -34,11 +34,11 @@ open FirstOrder Cardinal
 
 /-- **Proposition 7.8 (arbitrary working scheme).** -/
 theorem general_proposition_7_8_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X)
         (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = μ →
         ∃ (U : W.Object μ hμ)

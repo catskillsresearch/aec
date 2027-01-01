@@ -58,7 +58,7 @@ theorem infra_73_fixed_joint
 theorem infra_73_type_fixed
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (seq : ApproximationSequence q)
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ A))
     (hg : P.scheme.permitted (X := A) (Y := A) g)
@@ -92,8 +92,8 @@ theorem infra_73_restrict_fixed
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (q : TupleOver K oneVertexShape P.scheme hμ A) (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
-    (seq : ApproximationSequence q) (hτge : P.g σ + ls K ≤ seq.τ)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
+    (seq : ApproximationSequence q) (hτge : P.g σ + lsNumber K ≤ seq.τ)
     (hlong : seq.τ + ℵ₀ < #(seq.κIndex))
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ A))
     (hg : P.scheme.permitted (X := A) (Y := A) g)
@@ -121,7 +121,7 @@ theorem infra_73_restrict_fixed
 def ApproximationSequence.marginalSeq
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {q : TupleOver K oneVertexShape P.scheme hμ A} {uIdx cIdx : Type u}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A} {uIdx cIdx : Type u}
     (e : q.idx ≃ uIdx ⊕ cIdx) (seq : ApproximationSequence q) :
     ApproximationSequence (q.marginal e) where
   τ := seq.τ
@@ -142,8 +142,8 @@ theorem infra_73_tied_congr
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (p : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB qB' : TupleOver K oneVertexShape P.scheme hμ B)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB qB' : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : p.idx ≃ qB.idx) (eB' : p.idx ≃ qB'.idx)
     (hBν : qB.ν = μ) (hB'ν : qB'.ν = μ) (hidxμ : #p.idx < μ)
     (hT : IsTiedFree f p qB eB) (hS : SameGaloisType qB qB' eB.symm eB'.symm) :
@@ -164,8 +164,8 @@ theorem infra_73_tied_of_fixed
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p : TupleOver K oneVertexShape P.scheme hμ A) (hpν : p.ν = μ) (hidx : #p.idx ≤ σ)
-    (seq : ApproximationSequence p) (hτge : P.g σ + ls K ≤ seq.τ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hpν : p.ν = μ) (hidx : #p.idx ≤ σ)
+    (seq : ApproximationSequence p) (hτge : P.g σ + lsNumber K ≤ seq.τ)
     (hlong : seq.τ + ℵ₀ < #(seq.κIndex))
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ A))
     (hg : P.scheme.permitted (X := A) (Y := A) g)
@@ -224,12 +224,12 @@ theorem infra_73_alt2_tied
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
-    (seq : ApproximationSequence q) (hτge : P.g σ + ls K ≤ seq.τ)
+    (seq : ApproximationSequence q) (hτge : P.g σ + lsNumber K ≤ seq.τ)
     (hlong : seq.τ + ℵ₀ < #(seq.κIndex))
-    (q' : TupleOver K oneVertexShape P.scheme hμ A) (e' : q'.idx ≃ uIdx ⊕ cIdx)
+    (q' : GaloisTypeRep K oneVertexShape P.scheme hμ A) (e' : q'.idx ≃ uIdx ⊕ cIdx)
     (hq'ν : q'.ν = μ)
     (hMarg : SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx))
     (hneq : ¬ SameGaloisType q q' e e')
@@ -241,7 +241,7 @@ theorem infra_73_alt2_tied
     ∃ (B : P.scheme.Object μ hμ)
       (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
       (hf : P.scheme.permitted (X := A) (Y := B) f)
-      (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : q.idx ≃ qB.idx),
+      (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : q.idx ≃ qB.idx),
       qB.ν = μ ∧
       SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) ∧
       IsTiedFree f (q.marginal e) (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) ∧
@@ -289,14 +289,14 @@ restriction as `q` to a block copy `A* = g(A)` of `A` containing the sequence po
 def Infra73BlockRestriction (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) : Prop :=
   ∀ μ (hμT : μ ∈ infra_73_tailSet P σ)
     (A : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT))
-    (q : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
     q.ν = μ → #q.idx ≤ σ →
-    ∃ seq : ApproximationSequence q, P.g σ + ls K ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧
+    ∃ seq : ApproximationSequence q, P.g σ + lsNumber K ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧
     ∃ (ι : Type u) (Z : ι → Occurrence K oneVertexShape
         (P.scheme.asSystem (Tail.mem (infra_73_tail P σ hσ) hμT) A)),
       #ι ≤ infra_73_h P σ ∧
-      ∀ (q' : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
+      ∀ (q' : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
         (e' : q'.idx ≃ uIdx ⊕ cIdx), q'.ν = μ →
         SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
         P.scheme.DiagramEq (X := q.host) (Y := q'.host)
@@ -316,7 +316,7 @@ theorem infra_73_uniform_of_block
     (hBlock : Infra73BlockRestriction P σ hσ)
     {μ : Cardinal.{u}} (hμT : μ ∈ infra_73_tailSet P σ)
     {A : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT)}
-    (q : TupleOver K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem (infra_73_tail P σ hσ) hμT) A)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ) (hidxμ : #q.idx < μ)
     (hIso : IsRelativelyIsolated q e) :

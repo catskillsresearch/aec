@@ -26,8 +26,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (S : SystemShape.{u})
-  (W : WorkingScheme K S) {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (S : SystemShape.{u})
+  (W : WorkingScheme K S) {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
   (Gd : GLSchemeData W D n L)
 
 /-- First clause: `U` is all-dominated over `X + b` when `b` enumerates the complementary pieces

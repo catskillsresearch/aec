@@ -32,7 +32,7 @@ theorem TupleList.finite_each (L : TupleList W hμ A) [L.FiniteEach] (i : L.δ) 
   TupleList.FiniteEach.finite_each i
 
 /-- The type over `A` of one entry of a tuple list. -/
-def TupleList.one (L : TupleList W hμ A) (i : L.δ) : TupleOver K S W hμ A where
+def TupleList.one (L : TupleList W hμ A) (i : L.δ) : GaloisTypeRep K S W hμ A where
   ν := μ
   hν := hμ
   host := L.host
@@ -43,7 +43,7 @@ def TupleList.one (L : TupleList W hμ A) (i : L.δ) : TupleOver K S W hμ A whe
 
 /-- The joint type over `A` of a finite sublist. -/
 def TupleList.subConcat (L : TupleList W hμ A) (n : ℕ) (ix : Fin n → L.δ) :
-    TupleOver K S W hμ A where
+    GaloisTypeRep K S W hμ A where
   ν := μ
   hν := hμ
   host := L.host

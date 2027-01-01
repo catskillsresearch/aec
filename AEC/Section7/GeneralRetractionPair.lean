@@ -131,14 +131,14 @@ theorem exists_retraction_closed_pair (hdown : HasMixedDownward W) (hu : HasChai
         nextV (step p.1 p.2) (hstep p.1 p.2) p.2.image p.2.card_image_le)
   let A (n : ℕ) := (stages n).1
   let V (n : ℕ) := (stages n).2
-  have ls (n : ℕ) : step (A n) (V n) ⊆ (A (n + 1)).image :=
+  have lsNumber (n : ℕ) : step (A n) (V n) ⊆ (A (n + 1)).image :=
     hA _ _ _ _
   have hAV (n : ℕ) : f.mapOcc '' (A n).image ⊆ (V n).image := by
     cases n
     · exact hfAV _ _ _ _
     · exact hfAV _ _ _ _
   obtain ⟨A', hA'⟩ := exists_image_union hu hνlam A
-    (monotone_nat_of_le_succ fun n x hx => ls n (Or.inl hx))
+    (monotone_nat_of_le_succ fun n x hx => lsNumber n (Or.inl hx))
   obtain ⟨V', hV'⟩ := exists_image_union hu hνlam V (monotone_nat_of_le_succ fun _ => hV _ _ _ _)
   have hrange : f.mapOcc '' A'.image ⊆ V'.image := by
     rw [hA', hV']
@@ -157,7 +157,7 @@ theorem exists_retraction_closed_pair (hdown : HasMixedDownward W) (hu : HasChai
   · rw [hV', hA']
     rintro _ ⟨x, hx, rfl⟩
     obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hx
-    exact Set.mem_iUnion.mpr ⟨n + 1, ls n (Or.inr (Set.mem_iUnion.mpr ⟨i, ⟨x, hn, rfl⟩⟩))⟩
+    exact Set.mem_iUnion.mpr ⟨n + 1, lsNumber n (Or.inr (Set.mem_iUnion.mpr ⟨i, ⟨x, hn, rfl⟩⟩))⟩
 
 
 end AEC.General

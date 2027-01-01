@@ -28,7 +28,7 @@ open FirstOrder Cardinal
 `infra_79s_galois_trans` at `ν = l = μ`). -/
 def GaloisTransAt83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) : Prop :=
-  ∀ (X : W.Object μ hμ) (p r1 r2 : TupleOver K S W hμ X) {I : Type u}
+  ∀ (X : W.Object μ hμ) (p r1 r2 : GaloisTypeRep K S W hμ X) {I : Type u}
     (e0 : p.idx ≃ I) (e1 : r1.idx ≃ I) (e2 : r2.idx ≃ I),
     r1.ν = μ → p.ν ≤ μ → r2.ν ≤ μ → #I < μ →
     SameGaloisType p r1 e0 e1 → SameGaloisType r1 r2 e1 e2 → SameGaloisType p r2 e0 e2
@@ -42,7 +42,7 @@ the level (used to compare types through the arrow `Y_H → V`). -/
 def RemoveArityLevels83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W) (T : Set Cardinal.{u}) : Prop :=
   (∀ μ ∈ T, Ordinal.cof μ.ord = ℵ₀) ∧
-  (∀ μ (hμ : μ ∈ W.eligible), μ ∈ T → ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X),
+  (∀ μ (hμ : μ ∈ W.eligible), μ ∈ T → ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X),
     p.ν = μ → Finite p.idx →
     ∃ (Y : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
       (hf : W.permitted (X := X) (Y := Y) f) (b : p.idx → Occurrence K S (W.asSystem hμ Y)),
@@ -54,7 +54,7 @@ def RemoveArityLevels83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 (`infra_82_finite_realization`), Galois transitivity (`infra_79s_galois_trans`) and countable
 cofinality (`EligibleSubclass.countableCofinality`). -/
 theorem RemoveArityLevels83.exists {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hiso : P.CommutesWithIso) (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, EligibleSubclass R T ∧ RemoveArityLevels83 W P T := by

@@ -13,7 +13,7 @@ public import AEC.Section11.JointFreshness
 
 These definitions were earlier, over-general readings of notions from the source preprint
 that were audited and refuted in `AECAudit`. They are not used in the proof of
-`AEC.theorem_1_2` or `AEC.theorem_1_3`, and are kept here so the audit theorems remain
+`AEC.shelah_eventual_categoricity_uniform` or `AEC.eventually_categorical_of_unbounded`, and are kept here so the audit theorems remain
 self-contained without constraining simplification of the main `AEC` library.
 -/
 
@@ -38,25 +38,25 @@ def IsFreeFrom {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.
     {A : W.Object μ hμ} {B : W.Object ν hν}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hν B) : Prop :=
-  ∃ p : TupleOver K S W hμ A, ∃ e : p.idx ≃ q.idx, IsFreeLift p q f hf e
+    (q : GaloisTypeRep K S W hν B) : Prop :=
+  ∃ p : GaloisTypeRep K S W hμ A, ∃ e : p.idx ≃ q.idx, IsFreeLift p q f hf e
 
 /-- Untied `IsProduct` (audited in `AECAudit.FreeFromVacuous` / `WitnessingChainVacuous`). -/
 def IsProduct {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    (p q joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) : Prop :=
-  ∃ (x : TupleOver K S W hμ A) (ex : p.idx ≃ x.idx),
+    (p q joint : GaloisTypeRep K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) : Prop :=
+  ∃ (x : GaloisTypeRep K S W hμ A) (ex : p.idx ≃ x.idx),
     SameGaloisType p x ex (Equiv.refl x.idx) ∧ x.ν = μ ∧
-    ∃ (y : TupleOver K S W x.hν x.host) (ey : q.idx ≃ y.idx),
+    ∃ (y : GaloisTypeRep K S W x.hν x.host) (ey : q.idx ≃ y.idx),
       IsFreeLift q y x.incl x.incl_arrow ey ∧ y.ν = μ ∧ joint.ν = μ ∧
       SameGaloisType joint (x.join y)
         (e.symm.trans (Equiv.sumCongr ex ey)) (Equiv.refl (x.idx ⊕ y.idx))
 
 /-- Untied `IsFiniteProduct`. -/
 def IsFiniteProduct {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ} :
-    (n : ℕ) → (Fin n → TupleOver K S W hμ A) → TupleOver K S W hμ A → Prop
+    (n : ℕ) → (Fin n → GaloisTypeRep K S W hμ A) → GaloisTypeRep K S W hμ A → Prop
   | 0, _, joint => IsEmpty joint.idx
   | n + 1, b, joint =>
-      ∃ left : TupleOver K S W hμ A,
+      ∃ left : GaloisTypeRep K S W hμ A,
         IsFiniteProduct n (fun i => b i.castSucc) left ∧
         ∃ e : left.idx ⊕ (b (Fin.last n)).idx ≃ joint.idx,
           IsProduct left (b (Fin.last n)) joint e
@@ -65,7 +65,7 @@ def IsFiniteProduct {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object 
 def ProductIndependent {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
     (L : TupleList W hμ A) : Prop :=
   ∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-    ∃ joint : TupleOver K S W hμ A, ∃ e : (L.subConcat n ix).idx ≃ joint.idx,
+    ∃ joint : GaloisTypeRep K S W hμ A, ∃ e : (L.subConcat n ix).idx ≃ joint.idx,
       IsFiniteProduct n (fun i => L.one (ix i)) joint ∧
       SameGaloisType (L.subConcat n ix) joint e (Equiv.refl joint.idx)
 

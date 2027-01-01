@@ -118,9 +118,9 @@ noncomputable def General.stageCof78 {ρ : Cardinal.{u}} (i : (Order.succ ρ).or
 (aec.tex 2938): the list is long, its test size is below the level, and diagrams over queries of
 size at most its test size determine the type over `X`. -/
 def General.Determines78 {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {X : W.Object μ hμ} {p : TupleOver K S W hμ X} (seq : ApproximationSequence p) : Prop :=
+    {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X} (seq : ApproximationSequence p) : Prop :=
   seq.τ < μ ∧ seq.τ + ℵ₀ < #seq.κIndex ∧
-  ∀ (q : TupleOver K S W hμ X) (e : p.idx ≃ q.idx), q.ν = μ →
+  ∀ (q : GaloisTypeRep K S W hμ X) (e : p.idx ≃ q.idx), q.ν = μ →
     (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ X)), #β ≤ seq.τ →
       W.DiagramEq (X := p.host) (Y := q.host) (typeJoint (p := p) Z)
         (alignJoint e.symm (typeJoint (p := q) Z))) →
@@ -131,7 +131,7 @@ level `κ`, with stages `i < ρ⁺`: continuous pairs `X_i ≤ Y_i`, arrows `X �
 `b` (moved along the `Y`-chain), the bookkeeping sets `R_i ⊆ X_i`, `S_i ⊆ Y_i` (increasing,
 continuous, of size `≤ ρ`, `R_i ⊆ S_i`, `I_p ⊆ R_i`, `b ⊆ S_i`) and invariant (5). -/
 structure General.Matrix78 (W : WorkingScheme K S) {μ κ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
-    (hκ : κ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
+    (hκ : κ ∈ W.eligible) (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X)
     (seq : ApproximationSequence p) (ρ : Cardinal.{u}) where
   Xs : (Order.succ ρ).ord.ToType → W.Object κ hκ
   Ys : (Order.succ ρ).ord.ToType → W.Object κ hκ
@@ -186,13 +186,13 @@ structure General.Matrix78 (W : WorkingScheme K S) {μ κ : Cardinal.{u}} (hμ :
 namespace General.Matrix78
 
 variable {W : WorkingScheme K S} {μ κ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : TupleOver K S W hμ X}
+  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X}
   {seq : ApproximationSequence p} {ρ : Cardinal.{u}}
 
 /-- The joint `(b, d)` of the mark with a list `d` from `Y_i`, as a tuple over `X_i`. -/
 abbrev joint (M : General.Matrix78 W hμ hκ X p seq ρ) (i : (Order.succ ρ).ord.ToType)
     {J : Type u} (d : J → Occurrence K S (W.asSystem hκ (M.Ys i))) :
-    TupleOver K S W hκ (M.Xs i) :=
+    GaloisTypeRep K S W hκ (M.Xs i) :=
   asTuple (M.j i) (M.j_arrow i) (seqJoint (M.b i) d)
 
 /-- **Closure requirement 1** at stage `i` (aec.tex 2963): "Any specified at-most-λ sets of base
@@ -348,7 +348,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Lemma 6.9 copies of a top list (scheme).** -/
-theorem infra_78s_scc_copy (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_scc_copy (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ, κ ∈ T → μ < κ → ℵ₀ ≤ μ → ∀ (hκ : κ ∈ W.eligible) {X Y : W.Object κ hκ}
@@ -525,7 +525,7 @@ open FirstOrder Cardinal
 /-- The tuple coordinates of a long approximation sequence are below the level (any scheme). -/
 theorem infra_78s_idx_lt_of_seq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ} {q : TupleOver K S W hμ A}
+    {A : W.Object μ hμ} {q : GaloisTypeRep K S W hμ A}
     (seq : ApproximationSequence q) (hκ : seq.τ + ℵ₀ < #seq.κIndex) :
     #q.idx < μ := by
   have hne : Nonempty seq.κIndex := by
@@ -545,7 +545,7 @@ theorem infra_78s_tied_restrict {K : AbstractElementaryClass.{u}} {S : SystemSha
     (hg : W.permitted (X := X) (Y := A) g)
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hμ B)
     (h : General.IsTiedFree (SystemArrow.comp g f)
       (q.restrict (SystemArrow.comp g f) (W.comp g f hg hf)) q (Equiv.refl _)) :
     General.IsTiedFree g ((q.restrict f hf).restrict g hg) (q.restrict f hf) (Equiv.refl _) := by
@@ -604,11 +604,11 @@ open FirstOrder Cardinal
 
 /-- The anchors `I_p`: an approximation sequence for `p` determining `p`. -/
 theorem infra_78s_anchors {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X)
         (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ → #p.idx ≤ θ → p.ν = μ →
         ∃ seq : ApproximationSequence p, General.Determines78 seq := by
   classical
@@ -661,7 +661,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 /-- **A stage of the Prop 7.8 matrix** (one column of `General.Matrix78`): a pair `X_i ≤ Y_i` at
 level `κ`, the arrow `X → X_i`, the mark `b` in `Y_i`, the bookkeeping sets and invariant (5). -/
 structure General.Stage78 (W : WorkingScheme K S) {μ κ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
-    (hκ : κ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
+    (hκ : κ ∈ W.eligible) (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X)
     (seq : ApproximationSequence p) (ρ : Cardinal.{u}) where
   Xo : W.Object κ hκ
   Yo : W.Object κ hκ
@@ -682,7 +682,7 @@ structure General.Stage78 (W : WorkingScheme K S) {μ κ : Cardinal.{u}} (hμ : 
   inv5 : General.IsTiedFreeMixed ι p (asTuple j j_arrow b) (Equiv.refl _)
 
 variable {W : WorkingScheme K S} {μ κ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : TupleOver K S W hμ X}
+  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X}
   {seq : ApproximationSequence p} {ρ : Cardinal.{u}}
 
 /-- **A step between stages**: compatible arrows of the pairs, fixing `X → X_i` and `b`, carrying
@@ -700,7 +700,7 @@ structure General.StageArr78 (s t : General.Stage78 W hμ hκ X p seq ρ) where
 
 /-- A coherent chain of stages indexed by a preorder. -/
 structure General.StageChain78 (W : WorkingScheme K S) {μ κ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
-    (hκ : κ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
+    (hκ : κ ∈ W.eligible) (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X)
     (seq : ApproximationSequence p) (ρ : Cardinal.{u}) (I : Type u) [Preorder I] where
   st : I → General.Stage78 W hμ hκ X p seq ρ
   arr : ∀ a b, a ≤ b → General.StageArr78 (st a) (st b)
@@ -813,7 +813,7 @@ theorem General.StageArr78.comp_assoc {s t w z : General.Stage78 W hμ hκ X p s
 
 /-- Non-dependent step data: a formal identity, a step with its endpoints, or junk. -/
 inductive General.Mor78 (W : WorkingScheme K S) {μ κ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
-    (hκ : κ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
+    (hκ : κ ∈ W.eligible) (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X)
     (seq : ApproximationSequence p) (ρ : Cardinal.{u}) where
   | idm
   | arr (s t : General.Stage78 W hμ hκ X p seq ρ) (f : General.StageArr78 s t)
@@ -1224,12 +1224,12 @@ open FirstOrder Cardinal
 
 /-- **Homogeneity return.** -/
 theorem infra_78s_return {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (κ ρ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible), μ ≤ κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         #p.idx ≤ θ → p.ν = μ →
         ∀ (seq : ApproximationSequence p), General.Determines78 seq →
         ∀ (M : General.Matrix78 W hμ hκ X p seq ρ) i (A U : W.Object μ hμ)
@@ -1446,7 +1446,7 @@ structure General.SbPair78 (W : WorkingScheme K S) {μ κ : Cardinal.{u}} (hμ :
 /-- **One step of the θ⁺-chain.** -/
 theorem infra_78s_sb_step {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ κ ρ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hκ : κ ∈ W.eligible} {X : W.Object μ hμ}
-    {p : TupleOver K S W hμ X} (θ : Cardinal.{u}) (hθ : ℵ₀ ≤ θ) (hθμ : θ < μ)
+    {p : GaloisTypeRep K S W hμ X} (θ : Cardinal.{u}) (hθ : ℵ₀ ≤ θ) (hθμ : θ < μ)
     (seq : ApproximationSequence p) (M : General.Matrix78 W hμ hκ X p seq ρ)
     (i : (Order.succ ρ).ord.ToType) (h1 : M.Req1 i) (h2 : M.Req2 i)
     (A0 : Set (Occurrence K S (W.asSystem hκ (M.Xs i))))
@@ -1715,7 +1715,7 @@ by a subset of `λ`), stationarily many stages `i ≥ j` have `P` for `w` moved 
 reindexing. -/
 theorem infra_78s_st_fodor {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ κ ρ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hκ : κ ∈ W.eligible}
-    {X : W.Object μ hμ} {p : TupleOver K S W hμ X} {seq : ApproximationSequence p}
+    {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X} {seq : ApproximationSequence p}
     (M : General.Matrix78 W hμ hκ X p seq ρ) (hμ0 : ℵ₀ ≤ μ) (hμρ : μ < ρ) (hpow : ρ ^ μ = ρ)
     (P : ∀ i (J : Type u), (J → Occurrence K S (W.asSystem hκ (M.Ys i))) → Prop)
     (hP : ∀ i, μ < General.stageCof78 i →
@@ -1862,7 +1862,7 @@ stages. -/
 theorem infra_78s_st_union {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ κ ρ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hκ : κ ∈ W.eligible} (hρ : ℵ₀ ≤ ρ) (hρκ : Order.succ ρ < κ)
-    {X : W.Object μ hμ} {p : TupleOver K S W hμ X} {seq : ApproximationSequence p}
+    {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X} {seq : ApproximationSequence p}
     (M : General.Matrix78 W hμ hκ X p seq ρ) :
     ∃ (Xu Yu : W.Object κ hκ)
       (lX : ∀ i, SystemArrow K S (W.asSystem hκ (M.Xs i)) (W.asSystem hκ Xu))
@@ -1936,7 +1936,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **The seed stage.** -/
 theorem infra_78s_eb_seed {W : WorkingScheme K S} {μ κ ρ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible} {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : TupleOver K S W hμ X}
+    {hμ : μ ∈ W.eligible} {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X}
     (hμρ : μ < ρ) (hpρ : #p.idx ≤ ρ) (seq : ApproximationSequence p) (X0 Y0 : W.Object κ hκ)
     (ι0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hκ X0))
     (hι0 : W.permitted (X := X) (Y := X0) ι0)
@@ -1986,7 +1986,7 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   {W : WorkingScheme K S} {μ κ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : TupleOver K S W hμ X}
+  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X}
   {seq : ApproximationSequence p} {ρ : Cardinal.{u}}
 
 /-- **The union pair at a limit stage.** -/
@@ -2086,17 +2086,17 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   {W : WorkingScheme K S} {μ κ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : TupleOver K S W hμ X}
+  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X}
   {seq : ApproximationSequence p} {ρ : Cardinal.{u}}
 
 /-- **The successor bookkeeping closure.** -/
-theorem infra_78s_sc_close (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_sc_close (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (s : General.Stage78 W hμ hκ X p seq ρ),
           ∀ (t : General.Stage78 W hμ hκ X p seq ρ) (f : General.StageArr78 s t),
@@ -2237,7 +2237,7 @@ open FirstOrder Cardinal
 theorem infra_78s_sb_chain {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ κ ρ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hκ : κ ∈ W.eligible} {X : W.Object μ hμ}
-    {p : TupleOver K S W hμ X} (θ : Cardinal.{u}) (hθ : ℵ₀ ≤ θ) (hθμ : θ < μ)
+    {p : GaloisTypeRep K S W hμ X} (θ : Cardinal.{u}) (hθ : ℵ₀ ≤ θ) (hθμ : θ < μ)
     (hidx : #p.idx ≤ θ) (seq : ApproximationSequence p) (M : General.Matrix78 W hμ hκ X p seq ρ)
     (i : (Order.succ ρ).ord.ToType) (h1 : M.Req1 i) (h2 : M.Req2 i) :
     ∃ (A U : (Order.succ θ).ord.ToType → W.Object μ hμ)
@@ -2369,12 +2369,12 @@ open FirstOrder Cardinal
 
 /-- **The θ⁺-chain of pairs and its union.** -/
 theorem infra_78s_sh_build {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (κ ρ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         #p.idx ≤ θ →
         ∀ (seq : ApproximationSequence p) (M : General.Matrix78 W hμ hκ X p seq ρ) i,
           μ < General.stageCof78 i → M.Req1 i → M.Req2 i →

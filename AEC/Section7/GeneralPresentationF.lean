@@ -480,7 +480,7 @@ private theorem piece_cover [Nonempty I] {W : WorkingScheme K S} (P : TermPresen
   classical
   obtain ⟨t, rfl⟩ := P.fs.realize_surjective v x
   let s := Finset.univ.image t.pos
-  let t' : SupportTerm (P.fs.Lab v) (P.fs.arity v) ↥(piece s).1 :=
+  let t' : EMTerm (P.fs.Lab v) (P.fs.arity v) ↥(piece s).1 :=
     ⟨t.label, fun a => ⟨t.pos a, hs s (Finset.mem_image_of_mem _ (Finset.mem_univ a))⟩,
       fun _ _ h => t.increasing h⟩
   refine ⟨s, P.fs.realize v t', ?_⟩
@@ -489,7 +489,7 @@ private theorem piece_cover [Nonempty I] {W : WorkingScheme K S} (P : TermPresen
 
 /-- Two jointly covering cocones of embeddings identify their vertices by a unique chart
 comparison; on a component it just takes one canonical embedding to the other. -/
-private theorem compare_piece_limits {τ : Tau.{u}} (D : DirectedSystem τ) (A B : DirectLimit D) :
+private theorem compare_piece_limits {τ : Vocabulary.{u}} (D : DirectedSystem τ) (A B : DirectLimit D) :
     ∃ e : A.obj.carrier ≃[τ] B.obj.carrier, ∀ i x, e (A.canon i x) = B.canon i x := by
   let a := directLimitEquivAlgebraic D A
   let b := directLimitEquivAlgebraic D B
@@ -674,7 +674,7 @@ theorem general_54_padded_arrow (W : WorkingScheme K S) (hW : IsWorkingPackage W
     le_antisymm (hI ▸ mk_set_le _) (hI ▸ hTpc ▸ mk_le_mk_of_subset Set.subset_union_left)
   haveI : Nonempty ↥J0 := by
     rw [← Cardinal.mk_ne_zero_iff, hJ0, ← hI]; exact Cardinal.mk_ne_zero I
-  let t0 : SupportTerm (P.fs.Lab v) (P.fs.arity v) ↥J0 :=
+  let t0 : EMTerm (P.fs.Lab v) (P.fs.arity v) ↥J0 :=
     ⟨t.label, fun a => ⟨t.pos a, Or.inr ⟨a, rfl⟩⟩, fun _ _ h => t.increasing h⟩
   have hx : (W.template.onOrder (OrderEmbedding.subtype (· ∈ J0))).onVertex v (P.fs.realize v t0) =
       P.fs.realize v t := by
@@ -694,7 +694,7 @@ theorem general_54_padded_natural (W : WorkingScheme K S) (hW : IsWorkingPackage
     (hI : #I = μ) (hJ : #J = ν)
     (A : PaddedPresentation P hμ I hI) (B : PaddedPresentation P hν J hJ)
     {α : Type u} (hαμ : #α < μ) (hαν : #α < ν) (v : α → S.Vertex)
-    (t : ∀ i, SupportTerm (P.fs.Lab (v i)) (P.fs.arity (v i)) I) (U : Set I)
+    (t : ∀ i, EMTerm (P.fs.Lab (v i)) (P.fs.arity (v i)) I) (U : Set I)
     (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J) :
     W.DiagramEq (X := A.X) (Y := B.X)
       (fun i => ⟨v i, A.e (v i) (P.fs.realize (v i) (t i))⟩)
@@ -747,7 +747,7 @@ theorem general_54_padded_natural (W : WorkingScheme K S) (hW : IsWorkingPackage
     funext i
     rw [hs1, hs2, P.fs.realize_map, P.fs.realize_map]
     congr 3
-    refine SupportTerm.ext_of_label_eq rfl (fun a => ?_)
+    refine EMTerm.ext_of_label_eq rfl (fun a => ?_)
     show toLex (Sum.inl (F ((t i).pos a))) = toLex (Sum.inl (H (ρ ⟨(t i).pos a, hU i a⟩)))
     congr 2
     exact Subtype.ext (hFH ⟨(t i).pos a, hU i a⟩)

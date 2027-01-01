@@ -42,7 +42,7 @@ open FirstOrder Cardinal
 (any scheme; the single-model form is `ApproximationSequence.project`). -/
 def infra_713s_seqProject {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {p : TupleOver K S W hμ A} (seq : ApproximationSequence p)
+    {p : GaloisTypeRep K S W hμ A} (seq : ApproximationSequence p)
     {ι : Type u} (ρ : ι → p.idx) (hρ : Function.Injective ρ) :
     ApproximationSequence (p.reindex ρ) where
   τ := seq.τ
@@ -61,13 +61,13 @@ def infra_713s_seqProject {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
 set_option maxHeartbeats 1600000 in
 /-- **Finite projections of tied free lifts (any scheme, one level).** -/
 theorem infra_713s_cf_project {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (p : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx),
+        (p : GaloisTypeRep K S W hμ A) (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx),
         p.ν = μ → #p.idx < μ → qB.ν = μ →
         General.IsTiedFree f p qB eB →
         ∀ {ι : Type u} (ρ : ι → p.idx), Function.Injective ρ →
@@ -159,22 +159,22 @@ open FirstOrder Cardinal
 /-- Rewrite both identifications of a Galois equality. -/
 theorem infra_713s_sg_congr {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ A} {ι : Type u} {f f' : t1.idx ≃ ι} {g g' : t2.idx ≃ ι}
+    {t1 t2 : GaloisTypeRep K S W hμ A} {ι : Type u} {f f' : t1.idx ≃ ι} {g g' : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 f g) (hf : f = f') (hg : g = g') : SameGaloisType t1 t2 f' g' := by
   subst hf hg; exact h
 
 /-- **Binary base change at one level (any scheme).** -/
 theorem infra_713s_product_base_change {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {X B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ B))
         (hf : W.permitted (X := X) (Y := B) f)
-        (p q j : TupleOver K S W hμ X) (e : p.idx ⊕ q.idx ≃ j.idx),
+        (p q j : GaloisTypeRep K S W hμ X) (e : p.idx ⊕ q.idx ≃ j.idx),
         p.ν = μ → q.ν = μ → j.ν = μ → #p.idx < μ → #q.idx < μ →
         General.IsProductTied p q j e →
-        ∀ (pB qB jB : TupleOver K S W hμ B) (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx)
+        ∀ (pB qB jB : GaloisTypeRep K S W hμ B) (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx)
           (eJ : j.idx ≃ jB.idx),
           pB.ν = μ → qB.ν = μ → jB.ν = μ →
           General.IsTiedFree f p pB eP → General.IsTiedFree f q qB eQ →
@@ -212,18 +212,18 @@ theorem infra_713s_product_base_change {K : AbstractElementaryClass.{u}} {S : Sy
 
 /-- **Base change of level finite products at one level (any scheme).** -/
 theorem infra_713s_finite_base_change {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {X B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ B))
         (hf : W.permitted (X := X) (Y := B) f)
-        (n : ℕ) (b : Fin n → TupleOver K S W hμ X), (∀ i, (b i).ν = μ ∧ Finite (b i).idx) →
-        ∀ (j : TupleOver K S W hμ X) (E : (Σ i, (b i).idx) ≃ j.idx),
+        (n : ℕ) (b : Fin n → GaloisTypeRep K S W hμ X), (∀ i, (b i).ν = μ ∧ Finite (b i).idx) →
+        ∀ (j : GaloisTypeRep K S W hμ X) (E : (Σ i, (b i).idx) ≃ j.idx),
         j.ν = μ → General.IsFiniteProductTiedLevel n b j E →
-        ∀ (bB : Fin n → TupleOver K S W hμ B) (eB : ∀ i, (b i).idx ≃ (bB i).idx),
+        ∀ (bB : Fin n → GaloisTypeRep K S W hμ B) (eB : ∀ i, (b i).idx ≃ (bB i).idx),
           (∀ i, (bB i).ν = μ) → (∀ i, General.IsTiedFree f (b i) (bB i) (eB i)) →
-          ∀ (jB : TupleOver K S W hμ B) (eJ : j.idx ≃ jB.idx),
+          ∀ (jB : GaloisTypeRep K S W hμ B) (eJ : j.idx ≃ jB.idx),
           jB.ν = μ → General.IsTiedFree f j jB eJ →
           General.IsFiniteProductTiedLevel n bB jB
             ((Equiv.sigmaCongrRight eB).symm.trans (E.trans eJ)) := by
@@ -299,7 +299,7 @@ namespace General
 along `e` (any scheme; the single-model form is `infra_78_HostRel`). -/
 def HostRel713 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {B : W.Object μ hμ}
-    (p₁ p₂ : TupleOver K S W hμ B)
+    (p₁ p₂ : GaloisTypeRep K S W hμ B)
     (h : SystemArrow K S (W.asSystem p₁.hν p₁.host) (W.asSystem p₂.hν p₂.host))
     (e : p₁.idx ≃ p₂.idx) : Prop :=
   (∀ v x, h.onVertex v (p₁.incl.onVertex v x) = p₂.incl.onVertex v x) ∧
@@ -311,7 +311,7 @@ end General
 any scheme). -/
 theorem infra_713s_sameGalois_pull {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t' t s : TupleOver K S W hμ A}
+    {t' t s : GaloisTypeRep K S W hμ A}
     {r : SystemArrow K S (W.asSystem t'.hν t'.host) (W.asSystem t.hν t.host)}
     (hr : W.permitted (X := t'.host) (Y := t.host) r)
     {e : t'.idx ≃ t.idx} (hR : General.HostRel713 t' t r e) {ι : Type u}
@@ -334,8 +334,8 @@ theorem infra_713s_sameGalois_pull {K : AbstractElementaryClass.{u}} {S : System
 /-- A level-`μ` copy with an arrow back to the host (mixed downward closure; any scheme). -/
 theorem infra_713s_level_copy {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ} (t : TupleOver K S W hμ A) (hidx : #t.idx ≤ μ) :
-    ∃ (t' : TupleOver K S W hμ A) (e : t'.idx ≃ t.idx)
+    {A : W.Object μ hμ} (t : GaloisTypeRep K S W hμ A) (hidx : #t.idx ≤ μ) :
+    ∃ (t' : GaloisTypeRep K S W hμ A) (e : t'.idx ≃ t.idx)
       (r : SystemArrow K S (W.asSystem t'.hν t'.host) (W.asSystem t.hν t.host)),
       t'.ν = μ ∧ W.permitted (X := t'.host) (Y := t.host) r ∧ General.HostRel713 t' t r e := by
   classical
@@ -365,7 +365,7 @@ theorem infra_713s_level_copy {K : AbstractElementaryClass.{u}} {S : SystemShape
 /-- Tied products pull back along a host relation of the joint (any scheme). -/
 theorem infra_713s_productTied_pull_joint {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {p q j j' : TupleOver K S W hμ A} {e : p.idx ⊕ q.idx ≃ j.idx}
+    {p q j j' : GaloisTypeRep K S W hμ A} {e : p.idx ⊕ q.idx ≃ j.idx}
     {r : SystemArrow K S (W.asSystem j'.hν j'.host) (W.asSystem j.hν j.host)}
     (hr : W.permitted (X := j'.host) (Y := j.host) r)
     {eJ : j'.idx ≃ j.idx} (hR : General.HostRel713 j' j r eJ) (h : General.IsProductTied p q j e) :
@@ -377,7 +377,7 @@ theorem infra_713s_productTied_pull_joint {K : AbstractElementaryClass.{u}} {S :
 /-- Tied products pull back along a host relation of the first factor (any scheme). -/
 theorem infra_713s_productTied_pull_left {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {p p' q j : TupleOver K S W hμ A} {e : p.idx ⊕ q.idx ≃ j.idx}
+    {p p' q j : GaloisTypeRep K S W hμ A} {e : p.idx ⊕ q.idx ≃ j.idx}
     {r : SystemArrow K S (W.asSystem p'.hν p'.host) (W.asSystem p.hν p.host)}
     (hr : W.permitted (X := p'.host) (Y := p.host) r)
     {ep : p'.idx ≃ p.idx} (hR : General.HostRel713 p' p r ep) (h : General.IsProductTied p q j e) :
@@ -396,11 +396,11 @@ scheme).** -/
 theorem infra_713s_finite_to_level {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ} :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K S W hμ A),
+    ∀ (n : ℕ) (b : Fin n → GaloisTypeRep K S W hμ A),
       (∀ i, Finite (b i).idx) →
-      ∀ (j : TupleOver K S W hμ A) (E : (Σ i, (b i).idx) ≃ j.idx),
+      ∀ (j : GaloisTypeRep K S W hμ A) (E : (Σ i, (b i).idx) ≃ j.idx),
       General.IsFiniteProductTied n b j E →
-      ∀ (j' : TupleOver K S W hμ A) (eJ : j'.idx ≃ j.idx)
+      ∀ (j' : GaloisTypeRep K S W hμ A) (eJ : j'.idx ≃ j.idx)
         (r : SystemArrow K S (W.asSystem j'.hν j'.host) (W.asSystem j.hν j.host)),
         W.permitted (X := j'.host) (Y := j.host) r → General.HostRel713 j' j r eJ →
         General.IsFiniteProductTiedLevel n b j' (E.trans eJ.symm)
@@ -738,14 +738,14 @@ open FirstOrder Cardinal
 set_option maxHeartbeats 1600000 in
 /-- **Finite projections of tied free lifts (any scheme, mixed levels `ν ≤ μ`).** -/
 theorem infra_713s_cf_project_mixed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
       ∀ {A : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (p : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx),
+        (p : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx),
         p.ν = ν → #p.idx < ν → qB.ν = μ →
         General.IsTiedFreeMixed f p qB eB →
         ∀ {ι : Type u} (ρ : ι → p.idx), Function.Injective ρ →
@@ -845,7 +845,7 @@ Interpretation (statement): the chain level `µ'` lies in the output class `T` a
 closure tail (aec.tex 2928 "at every sufficiently closed eligible level", 2938 "a direct
 application of Proposition 6.13"). -/
 theorem infra_713s_cont_finite {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -853,10 +853,10 @@ theorem infra_713s_cont_finite {K : AbstractElementaryClass.{u}} {S : SystemShap
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
         General.ProductIndependentTied L → #(Σ i, L.indexAt i) < μ →
       ∀ μ' (hμ' : μ' ∈ W.eligible), μ' ∈ Cl.tail → μ' ∈ T → μ ≤ μ' →
-      ∀ (C' : General.SameLevelChain W hμ')
+      ∀ (C' : General.LevelKChain W hμ')
         (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ' (C'.obj 0 C'.hlim.1)))
         (_hg : W.permitted (X := X) (Y := C'.obj 0 C'.hlim.1) g)
-        (b : TupleOver K S W hμ' C'.unionObj) (e : L.whole.idx ≃ b.idx),
+        (b : GaloisTypeRep K S W hμ' C'.unionObj) (e : L.whole.idx ≃ b.idx),
         b.ν = μ' →
         General.IsTiedFreeMixed g L.whole
           (b.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)) e →
@@ -955,17 +955,17 @@ open FirstOrder Cardinal
 /-- Binary base change across levels `ν ≤ μ` (port of `infra_713s_product_base_change`). -/
 theorem infra_713s_product_base_change_mixed {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
       ∀ {X : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν X) (W.asSystem hμ B))
         (hf : W.permitted (X := X) (Y := B) f)
-        (p q j : TupleOver K S W hν X) (e : p.idx ⊕ q.idx ≃ j.idx),
+        (p q j : GaloisTypeRep K S W hν X) (e : p.idx ⊕ q.idx ≃ j.idx),
         p.ν = ν → q.ν = ν → j.ν = ν → #p.idx < ν → #q.idx < ν →
         General.IsProductTied p q j e →
-        ∀ (pB qB jB : TupleOver K S W hμ B) (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx)
+        ∀ (pB qB jB : GaloisTypeRep K S W hμ B) (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx)
           (eJ : j.idx ≃ jB.idx),
           pB.ν = μ → qB.ν = μ → jB.ν = μ →
           General.IsTiedFreeMixed f p pB eP → General.IsTiedFreeMixed f q qB eQ →
@@ -1004,19 +1004,19 @@ theorem infra_713s_product_base_change_mixed {K : AbstractElementaryClass.{u}}
 /-- **Base change of level finite products across levels `ν ≤ μ` (any scheme).** -/
 theorem infra_713s_finite_base_change_mixed {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
       ∀ {X : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν X) (W.asSystem hμ B))
         (hf : W.permitted (X := X) (Y := B) f)
-        (n : ℕ) (b : Fin n → TupleOver K S W hν X), (∀ i, (b i).ν = ν ∧ Finite (b i).idx) →
-        ∀ (j : TupleOver K S W hν X) (E : (Σ i, (b i).idx) ≃ j.idx),
+        (n : ℕ) (b : Fin n → GaloisTypeRep K S W hν X), (∀ i, (b i).ν = ν ∧ Finite (b i).idx) →
+        ∀ (j : GaloisTypeRep K S W hν X) (E : (Σ i, (b i).idx) ≃ j.idx),
         j.ν = ν → General.IsFiniteProductTiedLevel n b j E →
-        ∀ (bB : Fin n → TupleOver K S W hμ B) (eB : ∀ i, (b i).idx ≃ (bB i).idx),
+        ∀ (bB : Fin n → GaloisTypeRep K S W hμ B) (eB : ∀ i, (b i).idx ≃ (bB i).idx),
           (∀ i, (bB i).ν = μ) → (∀ i, General.IsTiedFreeMixed f (b i) (bB i) (eB i)) →
-          ∀ (jB : TupleOver K S W hμ B) (eJ : j.idx ≃ jB.idx),
+          ∀ (jB : GaloisTypeRep K S W hμ B) (eJ : j.idx ≃ jB.idx),
           jB.ν = μ → General.IsTiedFreeMixed f j jB eJ →
           General.IsFiniteProductTiedLevel n bB jB
             ((Equiv.sigmaCongrRight eB).symm.trans (E.trans eJ)) := by
@@ -1090,9 +1090,9 @@ theorem infra_713s_tiedFree_base_sameGalois {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (p p' : TupleOver K S W hμ A) (hlt : #p.idx < μ) (e : p'.idx ≃ p.idx)
+    (p p' : GaloisTypeRep K S W hμ A) (hlt : #p.idx < μ) (e : p'.idx ≃ p.idx)
     (hS : SameGaloisType p' p e (Equiv.refl _))
-    (r : TupleOver K S W hμ B) (er : p.idx ≃ r.idx)
+    (r : GaloisTypeRep K S W hμ B) (er : p.idx ≃ r.idx)
     (hT : General.IsTiedFree f p r er) : General.IsTiedFree f p' r (e.trans er) := by
   have hT' : General.IsTiedFreeMixed f p r er := hT
   have H := infra_79s_tiedFreeMixed_left_congr f er e hT' (q' := p')
@@ -1127,7 +1127,7 @@ theorem infra_713s_sel_injective {δ : Type u} {I : δ → Type u} {n : ℕ} (ix
 free lifts of the factors `L.one (ix s)` and `qJ` one of the selection `L.subConcat n ix` along a
 permitted `f : X → B` (all at the level), then `qJ` is the finite tied product of the `qs s`. -/
 theorem infra_713s_pi_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -1137,9 +1137,9 @@ theorem infra_713s_pi_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
           (hf : W.permitted (X := X) (Y := B) f)
           (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-          ∀ (qs : Fin n → TupleOver K S W hμ B) (es : ∀ s, L.indexAt (ix s) ≃ (qs s).idx),
+          ∀ (qs : Fin n → GaloisTypeRep K S W hμ B) (es : ∀ s, L.indexAt (ix s) ≃ (qs s).idx),
             (∀ s, (qs s).ν = μ) → (∀ s, General.IsTiedFree f (L.one (ix s)) (qs s) (es s)) →
-          ∀ (qJ : TupleOver K S W hμ B) (eJ : (Σ s, L.indexAt (ix s)) ≃ qJ.idx),
+          ∀ (qJ : GaloisTypeRep K S W hμ B) (eJ : (Σ s, L.indexAt (ix s)) ≃ qJ.idx),
             qJ.ν = μ → General.IsTiedFree f (L.subConcat n ix) qJ eJ →
             General.IsFiniteProductTied n qs qJ ((Equiv.sigmaCongrRight es).symm.trans eJ) := by
   classical
@@ -1176,7 +1176,7 @@ theorem infra_713s_pi_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
 
 /-- The finite projections of a tied-free lift are tied finite products (Prop 6.12). -/
 theorem infra_713s_lift_proj {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -1185,10 +1185,10 @@ theorem infra_713s_lift_proj {K : AbstractElementaryClass.{u}} {S : SystemShape.
         ∀ (B : W.Object μ hμ)
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
             (hf : W.permitted (X := X) (Y := B) f)
-            (q : TupleOver K S W hμ B) (eq : L.whole.idx ≃ q.idx),
+            (q : GaloisTypeRep K S W hμ B) (eq : L.whole.idx ≃ q.idx),
           General.IsTiedFree f L.whole q eq → q.ν = μ →
           (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-            ∃ (joint : TupleOver K S W hμ B)
+            ∃ (joint : GaloisTypeRep K S W hμ B)
               (E : (Σ s, ((q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩))).idx) ≃
                 joint.idx),
               General.IsFiniteProductTied n
@@ -1247,8 +1247,8 @@ variable {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
 
 /-- The finite selection `(b_{ix s})_s` of marks, as a tuple over `A` hosted with a coupled
 tuple `x` over `M_δ`. -/
-def selectionOver (C : TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K S W hμ A where
+def selectionOver (C : TiedListPreChain L) (x : GaloisTypeRep K S W hμ (C.stage ⊤)) (n : ℕ)
+    (ix : Fin n → L.δ) : GaloisTypeRep K S W hμ A where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -1258,8 +1258,8 @@ def selectionOver (C : TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤
   val := fun p => x.incl.mapOcc (C.mark (ix p.1) ⊤ (WithTop.coe_lt_top _) p.2)
 
 /-- Joint of a coupled tuple `x` with a finite selection of marks, over `A`. -/
-def jointWith (C : TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K S W hμ A where
+def jointWith (C : TiedListPreChain L) (x : GaloisTypeRep K S W hμ (C.stage ⊤)) (n : ℕ)
+    (ix : Fin n → L.δ) : GaloisTypeRep K S W hμ A where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -1271,7 +1271,7 @@ def jointWith (C : TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (
     | Sum.inr p => x.incl.mapOcc (C.mark (ix p.1) ⊤ (WithTop.coe_lt_top _) p.2)
 
 /-- `x` has the tied product over `A` with every finite injective selection of marks below `k`. -/
-def prodBelow (C : TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (k : WithTop L.δ) :
+def prodBelow (C : TiedListPreChain L) (x : GaloisTypeRep K S W hμ (C.stage ⊤)) (k : WithTop L.δ) :
     Prop :=
   ∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
     (∀ s, ((ix s : L.δ) : WithTop L.δ) < k) →
@@ -1279,7 +1279,7 @@ def prodBelow (C : TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (
       (C.jointWith x n ix) (Equiv.refl _)
 
 /-- `tp(x/M_k)` is free from `A` (tied). -/
-def freeAt (C : TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (k : WithTop L.δ) :
+def freeAt (C : TiedListPreChain L) (x : GaloisTypeRep K S W hμ (C.stage ⊤)) (k : WithTop L.δ) :
     Prop :=
   IsTiedFree (C.into k)
     ((x.restrict (C.step (le_top : k ≤ ⊤)) (C.step_arrow _)).restrict (C.into k) (C.into_arrow k))
@@ -1287,14 +1287,14 @@ def freeAt (C : TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (k :
 
 /-- The induction claim of Lemma 7.11 at stage `k`. -/
 def Claim (C : TiedListPreChain L) (k : WithTop L.δ) : Prop :=
-  ∀ x : TupleOver K S W hμ (C.stage ⊤), Finite x.idx → x.ν = μ → C.prodBelow x k → C.freeAt x k
+  ∀ x : GaloisTypeRep K S W hμ (C.stage ⊤), Finite x.idx → x.ν = μ → C.prodBelow x k → C.freeAt x k
 
-theorem prodBelow_mono (C : TiedListPreChain L) {x : TupleOver K S W hμ (C.stage ⊤)}
+theorem prodBelow_mono (C : TiedListPreChain L) {x : GaloisTypeRep K S W hμ (C.stage ⊤)}
     {i j : WithTop L.δ} (hij : i ≤ j) (h : C.prodBelow x j) : C.prodBelow x i :=
   fun n ix hinj hlt => h n ix hinj (fun s => (hlt s).trans_le hij)
 
 /-- The mark `bᵢ`, read at the top stage. -/
-def markTuple (C : TiedListPreChain L) (i : L.δ) : TupleOver K S W hμ (C.stage ⊤) :=
+def markTuple (C : TiedListPreChain L) (i : L.δ) : GaloisTypeRep K S W hμ (C.stage ⊤) :=
   asTuple (SystemArrow.refl _) (W.structural_iso _ _ _ (W.isStructIso_refl _))
     (C.mark i ⊤ (WithTop.coe_lt_top i))
 
@@ -1305,7 +1305,7 @@ end General
 theorem infra_713s_tiedFree_transport {W : WorkingScheme K S} {μ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {X Y : W.Object μ hμ}
     {f f' : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)}
-    {q q' : TupleOver K S W hμ Y} (hq : q = q') (hff : f = f')
+    {q q' : GaloisTypeRep K S W hμ Y} (hq : q = q') (hff : f = f')
     (hf : W.permitted (X := X) (Y := Y) f) (hf' : W.permitted (X := X) (Y := Y) f') :
     General.IsTiedFree f (q.restrict f hf) q (Equiv.refl _) →
       General.IsTiedFree f' (q'.restrict f' hf') q' (Equiv.refl _) := by
@@ -1313,7 +1313,7 @@ theorem infra_713s_tiedFree_transport {W : WorkingScheme K S} {μ : Cardinal.{u}
 
 /-- Restricting twice is restricting along the composite (any scheme). -/
 theorem infra_713s_restrict_restrict {W : WorkingScheme K S} {μ : Cardinal.{u}}
-    {hμ : μ ∈ W.eligible} {X Y Z : W.Object μ hμ} (q : TupleOver K S W hμ Z)
+    {hμ : μ ∈ W.eligible} {X Y Z : W.Object μ hμ} (q : GaloisTypeRep K S W hμ Z)
     (f : SystemArrow K S (W.asSystem hμ Y) (W.asSystem hμ Z))
     (hf : W.permitted (X := Y) (Y := Z) f)
     (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
@@ -1437,9 +1437,9 @@ theorem infra_713s_tiedFree_base_sameGalois_mixed {K : AbstractElementaryClass.{
     {S : SystemShape.{u}} {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible}
     {hμ : μ ∈ W.eligible} {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    (p p' : TupleOver K S W hν A) (hlt : #p.idx < ν) (e : p'.idx ≃ p.idx)
+    (p p' : GaloisTypeRep K S W hν A) (hlt : #p.idx < ν) (e : p'.idx ≃ p.idx)
     (hS : SameGaloisType p' p e (Equiv.refl _))
-    (r : TupleOver K S W hμ B) (er : p.idx ≃ r.idx)
+    (r : GaloisTypeRep K S W hμ B) (er : p.idx ≃ r.idx)
     (hT : General.IsTiedFreeMixed f p r er) : General.IsTiedFreeMixed f p' r (e.trans er) := by
   have H := infra_79s_tiedFreeMixed_left_congr f er e hT (q' := p')
     (fun {β} Z hβ => by
@@ -1460,7 +1460,7 @@ theorem infra_713s_tiedFree_base_sameGalois_mixed {K : AbstractElementaryClass.{
 /-- **Finite products from tied free factor and selection lifts across levels** (mixed form of
 `infra_713s_pi_core`). -/
 theorem infra_713s_pi_core_mixed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ μ', μ ∈ T → μ' ∈ T → ∀ (hμ : μ ∈ W.eligible) (hμ' : μ' ∈ W.eligible), μ ≤ μ' →
@@ -1471,10 +1471,10 @@ theorem infra_713s_pi_core_mixed {K : AbstractElementaryClass.{u}} {S : SystemSh
           (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
           (hf : W.permitted (X := X) (Y := B) f)
           (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-          ∀ (qs : Fin n → TupleOver K S W hμ' B) (es : ∀ s, L.indexAt (ix s) ≃ (qs s).idx),
+          ∀ (qs : Fin n → GaloisTypeRep K S W hμ' B) (es : ∀ s, L.indexAt (ix s) ≃ (qs s).idx),
             (∀ s, (qs s).ν = μ') →
             (∀ s, General.IsTiedFreeMixed f (L.one (ix s)) (qs s) (es s)) →
-          ∀ (qJ : TupleOver K S W hμ' B) (eJ : (Σ s, L.indexAt (ix s)) ≃ qJ.idx),
+          ∀ (qJ : GaloisTypeRep K S W hμ' B) (eJ : (Σ s, L.indexAt (ix s)) ≃ qJ.idx),
             qJ.ν = μ' → General.IsTiedFreeMixed f (L.subConcat n ix) qJ eJ →
             General.IsFiniteProductTied n qs qJ ((Equiv.sigmaCongrRight es).symm.trans eJ) := by
   classical
@@ -1511,7 +1511,7 @@ theorem infra_713s_pi_core_mixed {K : AbstractElementaryClass.{u}} {S : SystemSh
 
 /-- **The finite projections of a tied free lift across levels are tied finite products.** -/
 theorem infra_713s_lift_proj_mixed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ μ', μ ∈ T → μ' ∈ T → ∀ (hμ : μ ∈ W.eligible) (hμ' : μ' ∈ W.eligible), μ ≤ μ' →
@@ -1521,10 +1521,10 @@ theorem infra_713s_lift_proj_mixed {K : AbstractElementaryClass.{u}} {S : System
         ∀ (B : W.Object μ' hμ')
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
             (hf : W.permitted (X := X) (Y := B) f)
-            (q : TupleOver K S W hμ' B) (eq : L.whole.idx ≃ q.idx),
+            (q : GaloisTypeRep K S W hμ' B) (eq : L.whole.idx ≃ q.idx),
           General.IsTiedFreeMixed f L.whole q eq → q.ν = μ' →
           (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-            ∃ (joint : TupleOver K S W hμ' B)
+            ∃ (joint : GaloisTypeRep K S W hμ' B)
               (E : (Σ s, ((q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩))).idx) ≃
                 joint.idx),
               General.IsFiniteProductTied n
@@ -1587,8 +1587,8 @@ theorem infra_713s_wu_tiedFree_restrict {K : AbstractElementaryClass.{u}} {S : S
     (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ A))
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (p : TupleOver K S W hμ X) (hidx : #p.idx < μ)
-    (q : TupleOver K S W hμ B) (eB : p.idx ≃ q.idx)
+    (p : GaloisTypeRep K S W hμ X) (hidx : #p.idx < μ)
+    (q : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ q.idx)
     (h : General.IsTiedFree (SystemArrow.comp g f) p q eB) :
     General.IsTiedFree g p (q.restrict f hf) eB := by
   intro seq ι Z Z0 hκ hι hιμ hmove
@@ -1616,7 +1616,7 @@ theorem infra_713s_wu_tiedFree_restrict {K : AbstractElementaryClass.{u}} {S : S
 
 /-- **Lemma 7.12(2), successor of the common objects (arbitrary scheme).** -/
 theorem infra_713s_wu_succ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A M M' N : W.Object μ hμ}
@@ -1627,7 +1627,7 @@ theorem infra_713s_wu_succ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
         (ha : W.permitted (X := A) (Y := M) a) (ha' : W.permitted (X := A) (Y := M') a')
         (hg : W.permitted (X := M) (Y := N) g) (hg' : W.permitted (X := M') (Y := N) g'),
         SystemArrow.comp a g = SystemArrow.comp a' g' →
-        ∀ (q : TupleOver K S W hμ M) (q' : TupleOver K S W hμ M'),
+        ∀ (q : GaloisTypeRep K S W hμ M) (q' : GaloisTypeRep K S W hμ M'),
           q.ν = μ → q'.ν = μ → #q.idx < μ →
           General.IsTiedFree a (q.restrict a ha) q (Equiv.refl _) →
           General.IsTiedFree a' (q'.restrict a' ha') q' (Equiv.refl _) →
@@ -1657,7 +1657,7 @@ theorem infra_713s_wu_succ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   rcases r with ⟨ν1, hν1, R, ri, hri, ridx, rv⟩
   dsimp only at hrν er hrM
   subst ν1
-  let r : TupleOver K S W hμ N := ⟨μ, hν1, R, ri, hri, ridx, rv⟩
+  let r : GaloisTypeRep K S W hμ N := ⟨μ, hν1, R, ri, hri, ridx, rv⟩
   have hr : General.IsTiedFree (SystemArrow.comp a g) (q.restrict a ha) r er := hrM
   -- its restriction to either old stage is the prescribed type (transitivity + uniqueness)
   have hr1 := infra_713s_wu_tiedFree_restrict a g hg (q.restrict a ha) hidx r er hr
@@ -1734,7 +1734,7 @@ theorem infra_713s_tiedFree_of_bijective {W : WorkingScheme K S} {μ : Cardinal.
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
     (hbij : ∀ v, Function.Bijective (f.onVertex v))
     (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hμ B) :
+    (q : GaloisTypeRep K S W hμ B) :
     General.IsTiedFree f (q.restrict f hf) q (Equiv.refl _) := by
   intro seq ι Z Z0 hκI hι hιμ hmove
   let Z' : ι → Occurrence K S (W.asSystem hμ A) :=
@@ -1819,7 +1819,7 @@ section
 - result: Theorem 7.13 (product-independent lists), arbitrary working scheme
 - step: Lemma 7.11, limit stage: local character for the finite tuple, the induction hypothesis and transitivity
 - excerpt: aec.tex 3062 "At a limit j, local character for the finite tuple x gives a proper stage i < j from which x/M_j is free. The induction hypothesis and transitivity give freeness from A."
-- note: piece of `infra_713s_wf_claim`; general-scheme counterpart of `claim_limit` / `infra_711_limit` (Proposition 6.13 on the stages below `j`: `infra_613s_local`, `infra_613s_trans`). Proved (Dec 8): port of `infra_711_belowChain` + `claim_limit`; the stages below `j`, re-indexed by their order type, form a `General.SameLevelChain` with union `M_j` (the pre-chain's `continuous` field). Not a repair.
+- note: piece of `infra_713s_wf_claim`; general-scheme counterpart of `claim_limit` / `infra_711_limit` (Proposition 6.13 on the stages below `j`: `infra_613s_local`, `infra_613s_trans`). Proved (Dec 8): port of `infra_711_belowChain` + `claim_limit`; the stages below `j`, re-indexed by their order type, form a `General.LevelKChain` with union `M_j` (the pre-chain's `continuous` field). Not a repair.
 -/
 
 
@@ -1834,12 +1834,12 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
-/-- The stages below a limit stage `j` of a pre-chain, as a `SameLevelChain` with union `M_j`
+/-- The stages below a limit stage `j` of a pre-chain, as a `LevelKChain` with union `M_j`
 (port of `infra_711_belowChain`). -/
 def infra_713s_belowChain {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ} {L : TupleList W hμ A} [LinearOrder L.δ] [WellFoundedLT L.δ]
     (C : General.TiedListPreChain L) (j : WithTop L.δ)
-    (hnc : ∀ i, ¬ i ⋖ j) (hex : ∃ i, i < j) : General.SameLevelChain W hμ := by
+    (hnc : ∀ i, ¬ i ⋖ j) (hex : ∃ i, i < j) : General.LevelKChain W hμ := by
   classical
   let α := {i : WithTop L.δ // i < j}
   let r : α → α → Prop := (· < ·)
@@ -1889,7 +1889,7 @@ def infra_713s_belowChain {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ 
       exact key _ (Ordinal.enum_typein r a) }
 
 /-- **Lemma 7.11, limit stage (scheme).** -/
-theorem infra_713s_wf_limit (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wf_limit (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -1971,8 +1971,8 @@ theorem infra_713s_tiedFreeMixed_restrict {W : WorkingScheme K S} {μ ν ρ : Ca
     (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν A))
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hρ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (p : TupleOver K S W hμ X) (hidx : #p.idx < μ)
-    (q : TupleOver K S W hρ B) (eB : p.idx ≃ q.idx)
+    (p : GaloisTypeRep K S W hμ X) (hidx : #p.idx < μ)
+    (q : GaloisTypeRep K S W hρ B) (eB : p.idx ≃ q.idx)
     (h : General.IsTiedFreeMixed (SystemArrow.comp g f) p q eB) :
     General.IsTiedFreeMixed g p (q.restrict f hf) eB := by
   intro seq ι Z Z0 hκ hι hιμ hmove
@@ -2006,11 +2006,11 @@ amalgam (`infra_713s_sameGalois_pull`), tied freeness restricts along the copy a
 realization and transfers to the copy of the lift by `diagram_preserved`. -/
 theorem infra_713s_productTied_level {W : WorkingScheme K S} (hW : IsWorkingPackage W)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {p q J : TupleOver K S W hμ A} {e : p.idx ⊕ q.idx ≃ J.idx}
+    {p q J : GaloisTypeRep K S W hμ A} {e : p.idx ⊕ q.idx ≃ J.idx}
     (hfp : Finite p.idx) (hfq : Finite q.idx) (h : General.IsProductTied p q J e) :
-    ∃ (x : TupleOver K S W hμ A) (ex : p.idx ≃ x.idx), x.ν = μ ∧
+    ∃ (x : GaloisTypeRep K S W hμ A) (ex : p.idx ≃ x.idx), x.ν = μ ∧
       SameGaloisType p x ex (Equiv.refl x.idx) ∧
-      ∃ (y : TupleOver K S W x.hν x.host) (ey : q.idx ≃ y.idx), y.ν = μ ∧
+      ∃ (y : GaloisTypeRep K S W x.hν x.host) (ey : q.idx ≃ y.idx), y.ν = μ ∧
         General.IsTiedFreeMixed x.incl q y ey ∧
         SameGaloisType J (x.join y) (e.symm.trans (Equiv.sumCongr ex ey))
           (Equiv.refl (x.idx ⊕ y.idx)) := by
@@ -2023,7 +2023,7 @@ theorem infra_713s_productTied_level {W : WorkingScheme K S} (hW : IsWorkingPack
   rcases x0 with ⟨ν0, hν0, H0, i0, hi0, idx0, v0⟩
   dsimp only at hx0 e0 rx hrx hR
   subst ν0
-  let x0 : TupleOver K S W hμ A := ⟨μ, hν0, H0, i0, hi0, idx0, v0⟩
+  let x0 : GaloisTypeRep K S W hμ A := ⟨μ, hν0, H0, i0, hi0, idx0, v0⟩
   -- the realization at the level
   have hS0 : SameGaloisType p x0 (ex.trans e0.symm) (Equiv.refl _) := by
     have h1 := infra_713s_sameGalois_pull (t' := x0) hrx hR (infra_73s_sgt_symm hS)
@@ -2036,7 +2036,7 @@ theorem infra_713s_productTied_level {W : WorkingScheme K S} (hW : IsWorkingPack
   have hT0 : General.IsTiedFreeMixed x0.incl q (y.restrict rx hrx) ey := by
     rw [← hinc] at hT
     exact infra_713s_tiedFreeMixed_restrict x0.incl rx hrx q hidx y ey hT
-  let y0 : TupleOver K S W hν0 H0 := y.restrict rx hrx
+  let y0 : GaloisTypeRep K S W hν0 H0 := y.restrict rx hrx
   have : Finite y0.idx := hfy
   obtain ⟨y1, e1, ry, hy1, hry, hR1⟩ := infra_713s_level_copy hW y0
     ((Cardinal.lt_aleph0_of_finite _).le.trans (W.eligible_infinite _ hν0))
@@ -2090,10 +2090,10 @@ theorem infra_713s_productTied_level {W : WorkingScheme K S} (hW : IsWorkingPack
 
 /-- **Transfer of tied products along Galois identifications (scheme).** -/
 theorem infra_713s_wp_transfer (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
+    [CategoricalInUnboundedlyMany K] (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A : W.Object μ hμ}
-        {p q J p' q' J' : TupleOver K S W hμ A} {e : p.idx ⊕ q.idx ≃ J.idx}
+        {p q J p' q' J' : GaloisTypeRep K S W hμ A} {e : p.idx ⊕ q.idx ≃ J.idx}
         (e' : p'.idx ⊕ q'.idx ≃ J'.idx) (ep : p'.idx ≃ p.idx) (eq : q'.idx ≃ q.idx)
         (g : J'.idx ≃ J.idx),
         (∀ s, g (e' s) = e (Sum.map ep eq s)) →
@@ -2140,7 +2140,7 @@ theorem infra_713s_wp_transfer (W : WorkingScheme K S) (hW : IsWorkingPackage W)
         rcases hk : e.symm j with a | b <;> simp <;> rw [← hk, Equiv.apply_symm_apply])
         (fun j => rfl)
     have R := Htr μ μ hμT hμT hμ hμ le_rfl A J' J (x.join y) g (Equiv.refl _) EJ.symm hj
-      hj'.le (by simpa [TupleOver.join] using hy.le) (hfin _ hfJ) hJ h2
+      hj'.le (by simpa [GaloisTypeRep.join] using hy.le) (hfin _ hfJ) hJ h2
     have hE : g.trans EJ = e'.symm.trans (Equiv.sumCongr (ep.trans ex) (eq.trans ey)) := by
       ext t
       obtain ⟨s, rfl⟩ := e'.surjective t
@@ -2362,7 +2362,7 @@ def infra_713s_wuSuccHyp (W : WorkingScheme K S) (μ : Cardinal.{u}) (hμ : μ �
         (ha : W.permitted (X := A) (Y := M) a) (ha' : W.permitted (X := A) (Y := M') a')
         (hg : W.permitted (X := M) (Y := N) g) (hg' : W.permitted (X := M') (Y := N) g'),
         SystemArrow.comp a g = SystemArrow.comp a' g' →
-        ∀ (q : TupleOver K S W hμ M) (q' : TupleOver K S W hμ M'),
+        ∀ (q : GaloisTypeRep K S W hμ M) (q' : GaloisTypeRep K S W hμ M'),
           q.ν = μ → q'.ν = μ → #q.idx < μ →
           General.IsTiedFree a (q.restrict a ha) q (Equiv.refl _) →
           General.IsTiedFree a' (q'.restrict a' ha') q' (Equiv.refl _) →
@@ -2498,14 +2498,14 @@ theorem infra_713s_wu_succ_R (Hs : infra_713s_wuSuccHyp W μ hμ) (hap : General
       (C'.listToTop.onVertex v).comp (L'.incl.onVertex v)
     rw [C'.into_step]
     exact C'.comm_A v
-  have sg_congr : ∀ {t1 t2 : TupleOver K S W hμ A} {ι : Type u} {f f' : t1.idx ≃ ι}
+  have sg_congr : ∀ {t1 t2 : GaloisTypeRep K S W hμ A} {ι : Type u} {f f' : t1.idx ≃ ι}
       {g g' : t2.idx ≃ ι}, SameGaloisType t1 t2 f g → f = f' → g = g' →
       SameGaloisType t1 t2 f' g' := by
     intro _ _ _ _ _ _ _ h hf hg
     subst hf
     subst hg
     exact h
-  have tr_eq : ∀ {t1 t2 : TupleOver K S W hμ A} {ι ι' : Type u} {e1 : t1.idx ≃ ι}
+  have tr_eq : ∀ {t1 t2 : GaloisTypeRep K S W hμ A} {ι ι' : Type u} {e1 : t1.idx ≃ ι}
       {e2 : t2.idx ≃ ι}, SameGaloisType t1 t2 e1 e2 → ∀ g : ι ≃ ι',
       SameGaloisType t1 t2 (e1.trans g) (e2.trans g) := by
     rintro _ _ _ _ _ _ ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩ g
@@ -2889,8 +2889,8 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 /-- The pair `(x, bᵢ)` as a tuple over `M_δ` hosted with `x` (counterpart of `infra_711_pairUp`). -/
 def infra_713s_pairUp {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ} {L : TupleList W hμ A} [LinearOrder L.δ]
-    (C : General.TiedListPreChain L) (x : TupleOver K S W hμ (C.stage ⊤)) (i0 : L.δ) :
-    TupleOver K S W hμ (C.stage ⊤) where
+    (C : General.TiedListPreChain L) (x : GaloisTypeRep K S W hμ (C.stage ⊤)) (i0 : L.δ) :
+    GaloisTypeRep K S W hμ (C.stage ⊤) where
   ν := x.ν
   hν := x.hν
   host := x.host
@@ -2905,21 +2905,21 @@ theorem infra_713s_product_exists_level {W : WorkingScheme K S} {μ : Cardinal.{
     {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
     (Hex : ∀ (hμ' : μ ∈ W.eligible), μ ≤ μ → ∀ {A' : W.Object μ hμ} {B : W.Object μ hμ'}
         (f : SystemArrow K S (W.asSystem hμ A') (W.asSystem hμ' B))
-        (hf : W.permitted (X := A') (Y := B) f) (p : TupleOver K S W hμ A'),
+        (hf : W.permitted (X := A') (Y := B) f) (p : GaloisTypeRep K S W hμ A'),
         p.ν = μ → #p.idx < μ →
-        ∃ (qB : TupleOver K S W hμ' B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
+        ∃ (qB : GaloisTypeRep K S W hμ' B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
           (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ A')), #β < μ →
             W.DiagramEq (X := p.host) (Y := qB.host) (typeJoint (p := p) Z)
               (alignJoint eB.symm (typeJoint (p := qB.restrict f hf) Z))) ∧
           General.IsTiedFreeMixed f p qB eB)
-    (p q : TupleOver K S W hμ A) (hp : p.ν = μ) (hq : q.ν = μ) (hqμ : #q.idx < μ) :
-    ∃ (jt : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ jt.idx),
+    (p q : GaloisTypeRep K S W hμ A) (hp : p.ν = μ) (hq : q.ν = μ) (hqμ : #q.idx < μ) :
+    ∃ (jt : GaloisTypeRep K S W hμ A) (e : p.idx ⊕ q.idx ≃ jt.idx),
       jt.ν = μ ∧ General.IsProductTied p q jt e := by
   rcases p with ⟨ν, hν, H, incl, hi, idx, val⟩
   simp only at hp
   subst hp
   obtain ⟨y, ey, hyν, -, hyT⟩ := Hex hν le_rfl (B := H) incl hi q hq hqμ
-  let p : TupleOver K S W hμ A := ⟨ν, hν, H, incl, hi, idx, val⟩
+  let p : GaloisTypeRep K S W hμ A := ⟨ν, hν, H, incl, hi, idx, val⟩
   refine ⟨p.join y, Equiv.sumCongr (Equiv.refl _) ey, hyν, p, Equiv.refl _,
     SameGaloisType.refl p, y, ey, hyT, ?_⟩
   have hh : (Equiv.sumCongr (Equiv.refl p.idx) ey).symm.trans
@@ -2929,7 +2929,7 @@ theorem infra_713s_product_exists_level {W : WorkingScheme K S} {μ : Cardinal.{
 
 /-- Normalize a Galois identification so that the first side carries the identity. -/
 theorem infra_713s_normalize {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ} {t1 t2 : TupleOver K S W hμ A} {ι : Type u}
+    {A : W.Object μ hμ} {t1 t2 : GaloisTypeRep K S W hμ A} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) :
     SameGaloisType t2 t1 (Equiv.refl _) (e1.trans e2.symm) := by
   have h' := infra_612s_sameGalois_trans_equiv (infra_73s_sgt_symm h) e2.symm
@@ -2939,11 +2939,11 @@ theorem infra_713s_normalize {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : 
 /-- Same-level transitivity in the shape of `infra_612_galois_trans_cross_level_of_base_end`. -/
 theorem infra_713s_trans_base {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ}
-    (Htr : ∀ (X : W.Object μ hμ) (p r1 r2 : TupleOver K S W hμ X) {I : Type u}
+    (Htr : ∀ (X : W.Object μ hμ) (p r1 r2 : GaloisTypeRep K S W hμ X) {I : Type u}
         (e0 : p.idx ≃ I) (e1 : r1.idx ≃ I) (e2 : r2.idx ≃ I),
         r1.ν = μ → p.ν ≤ μ → r2.ν ≤ μ → #I < μ →
         SameGaloisType p r1 e0 e1 → SameGaloisType r1 r2 e1 e2 → SameGaloisType p r2 e0 e2)
-    {t1 t2 t3 : TupleOver K S W hμ A} (e12 : t1.idx ≃ t2.idx) (e32 : t3.idx ≃ t2.idx)
+    {t1 t2 t3 : GaloisTypeRep K S W hμ A} (e12 : t1.idx ≃ t2.idx) (e32 : t3.idx ≃ t2.idx)
     (hf : Finite t2.idx) (h2 : t2.ν = μ) (h1 : t1.ν ≤ μ) (h3 : t3.ν ≤ μ)
     (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32) :
@@ -2954,14 +2954,14 @@ theorem infra_713s_trans_base {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ :
   rwa [Equiv.self_trans_symm] at R'
 
 /-- **Lemma 7.11, successor: finite product rules (scheme).** -/
-theorem infra_713s_wf_sc_pair (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wf_sc_pair (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ] (C : General.TiedListPreChain L),
         C.AllDominatedIncrement →
         ∀ (i0 : L.δ) (j : WithTop L.δ), (i0 : WithTop L.δ) ⋖ j → C.FreeAt i0 →
-          ∀ x : TupleOver K S W hμ (C.stage ⊤), Finite x.idx → x.ν = μ → C.prodBelow x j →
+          ∀ x : GaloisTypeRep K S W hμ (C.stage ⊤), Finite x.idx → x.ν = μ → C.prodBelow x j →
             C.prodBelow (infra_713s_pairUp C x i0) (i0 : WithTop L.δ) := by
   classical
   obtain ⟨T1, h1, Hex0⟩ := infra_610s_exist W hW T5 hT5
@@ -2980,7 +2980,7 @@ theorem infra_713s_wf_sc_pair (W : WorkingScheme K S) (hW : IsWorkingPackage W) 
   simp only at hxν
   subst hxν
   have hfinx : Finite idx := hfin
-  set x : TupleOver K S W hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩ with hxdef
+  set x : GaloisTypeRep K S W hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩ with hxdef
   have hlt' : ∀ (α : Type u), Finite α → #α < ν := fun α _ =>
     (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)
   let ix1 : Fin 1 → L.δ := fun _ => i0
@@ -3012,7 +3012,7 @@ theorem infra_713s_wf_sc_pair (W : WorkingScheme K S) (hW : IsWorkingPackage W) 
   have hIμ : #(L.indexAt i0) < ν := hlt' _ inferInstance
   have hpush := infra_75s_target_push (C.into (i0 : WithTop L.δ))
     (bT.restrict (C.into i0) (C.into_arrow _)) hIμ bT (Equiv.refl _) rfl xi hxi hfree
-  let qB0 : TupleOver K S W hμ (C.stage (i0 : WithTop L.δ)) :=
+  let qB0 : GaloisTypeRep K S W hμ (C.stage (i0 : WithTop L.δ)) :=
     ⟨ν, hμ, H, SystemArrow.comp s0 xi, W.comp s0 xi (C.step_arrow _) hxi,
       L.indexAt i0, fun k => xi.mapOcc (C.mark i0 ⊤ (WithTop.coe_lt_top i0) k)⟩
   have hpush' : General.IsTiedFreeMixed (C.into (i0 : WithTop L.δ))
@@ -3048,7 +3048,7 @@ theorem infra_713s_wf_sc_pair (W : WorkingScheme K S) (hW : IsWorkingPackage W) 
         ⟨(Z z).1, xi.onVertex (Z z).1 ((C.into ⊤).onVertex (Z z).1 (Z z).2)⟩
       rw [hcomm0]
   -- `b̄` realized in `M_{i₀}`: `b̄ ⊗ b_{i₀}`
-  let xb : TupleOver K S W hμ A :=
+  let xb : GaloisTypeRep K S W hμ A :=
     ⟨ν, hμ, C.stage (i0 : WithTop L.δ), C.into i0, C.into_arrow _, Bb.idx,
       fun p => C.mark (ix p.1) i0 (hlt p.1) p.2⟩
   have hSxb : SameGaloisType Bb xb (Equiv.refl _) (Equiv.refl _) := by
@@ -3162,7 +3162,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 scheme; the single-model `TupleList.consJoint` is its `oneVertexShape` instance). -/
 def General.consJoint {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ} (L : TupleList W hμ A) (i : L.δ) (n : ℕ) (ix : Fin n → L.δ) :
-    TupleOver K S W hμ A where
+    GaloisTypeRep K S W hμ A where
   ν := μ
   hν := hμ
   host := L.host
@@ -3178,11 +3178,11 @@ def General.consJoint {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ 
 `infra_79s_galois_trans`; general form of `infra_712_gtrans`). -/
 theorem infra_713s_gtrans {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ}
-    (Htr : ∀ (X : W.Object μ hμ) (p r1 r2 : TupleOver K S W hμ X) {I : Type u}
+    (Htr : ∀ (X : W.Object μ hμ) (p r1 r2 : GaloisTypeRep K S W hμ X) {I : Type u}
         (e0 : p.idx ≃ I) (e1 : r1.idx ≃ I) (e2 : r2.idx ≃ I),
         r1.ν = μ → p.ν ≤ μ → r2.ν ≤ μ → #I < μ →
         SameGaloisType p r1 e0 e1 → SameGaloisType r1 r2 e1 e2 → SameGaloisType p r2 e0 e2)
-    {t1 t2 t3 : TupleOver K S W hμ A} {ι ι' : Type u}
+    {t1 t2 t3 : GaloisTypeRep K S W hμ A} {ι ι' : Type u}
     (a : t1.idx ≃ ι) (b : t2.idx ≃ ι) (c : t2.idx ≃ ι') (d : t3.idx ≃ ι')
     (h2 : t2.ν = μ) (h1 : t1.ν ≤ μ) (h3 : t3.ν ≤ μ) (hf : Finite t1.idx)
     (h12 : SameGaloisType t1 t2 a b) (h23 : SameGaloisType t2 t3 c d) :
@@ -3199,7 +3199,7 @@ theorem infra_713s_gtrans {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ 
   rwa [hE] at R'
 
 /-- **7.12(1) products in the list (scheme).** -/
-theorem infra_713s_wp_list (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wp_list (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -3209,7 +3209,7 @@ theorem infra_713s_wp_list (W : WorkingScheme K S) (hW : IsWorkingPackage W) [Ca
           General.IsProductTied (L.one i) (L.subConcat n ix) (General.consJoint L i n ix)
             (Equiv.refl _) := by
   have infra_713s_sg_congr_left {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-      {A : W.Object μ hμ} {t1 t2 : TupleOver K S W hμ A} {ι : Type u}
+      {A : W.Object μ hμ} {t1 t2 : GaloisTypeRep K S W hμ A} {ι : Type u}
       {f f' : t1.idx ≃ ι} {g : t2.idx ≃ ι} (h : SameGaloisType t1 t2 f g)
       (hf : ∀ x, f x = f' x) : SameGaloisType t1 t2 f' g := Equiv.ext hf ▸ h
   classical

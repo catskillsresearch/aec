@@ -79,7 +79,7 @@ theorem SlotRecord.exists_orderIso {ι I : Type u} [LinearOrder I]
   change f (e.symm (p i)) = e.symm (q i) at h
   rw [h, OrderIso.apply_symm_apply]
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   (T : PointedOrderTemplate D) {n : ℕ} {L : Set (Finset (Fin n))}
   (σ : ActiveLabel L ↪ ℕ)
 

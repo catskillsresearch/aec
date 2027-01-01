@@ -47,7 +47,7 @@ theorem general_lemma_6_1_scheme {K : AbstractElementaryClass.{u}} {S : SystemSh
   have hbij := W.isStructIso_bijective _ _ φ hφ
   -- every occurrence of `X` is named by a term of the presentation
   have hrep : ∀ o : Occurrence K S (W.asSystem hμ X),
-      ∃ t : SupportTerm (Pd.fs.Lab o.1) (Pd.fs.arity o.1) I,
+      ∃ t : EMTerm (Pd.fs.Lab o.1) (Pd.fs.arity o.1) I,
         φ.onVertex o.1 (Pd.e hμ I hI o.1 (Pd.fs.realize o.1 t)) = o.2 := by
     intro o
     obtain ⟨y, hy⟩ := (hbij o.1).2 o.2
@@ -57,8 +57,8 @@ theorem general_lemma_6_1_scheme {K : AbstractElementaryClass.{u}} {S : SystemSh
     simpa using hy
   choose tm htm using hrep
   let term : Occurrence K S (W.asSystem hμ X) →
-      Σ v, SupportTerm (Pd.fs.Lab v) (Pd.fs.arity v) I := fun o => ⟨o.1, tm o⟩
-  let tc : ρ → Σ v, SupportTerm (Pd.fs.Lab v) (Pd.fs.arity v) I := fun k => term (params k)
+      Σ v, EMTerm (Pd.fs.Lab v) (Pd.fs.arity v) I := fun o => ⟨o.1, tm o⟩
+  let tc : ρ → Σ v, EMTerm (Pd.fs.Lab v) (Pd.fs.arity v) I := fun k => term (params k)
   let P : Set I := orbTermSupport tc
   have hP : #P ≤ χ := by
     have hsurj : P ⊆ Set.range (fun q : Σ k, Fin (Pd.fs.arity (tc k).1 (tc k).2.label) =>

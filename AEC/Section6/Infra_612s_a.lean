@@ -37,21 +37,21 @@ theorem infra_612s_indep_core {K : AbstractElementaryClass.{u}} {S : SystemShape
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
     (tail : Infra72TestingTail W R)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hμT : μ ∈ tail.T)
-    (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
+    (Hseq : ∀ {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A),
         q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
         ∃ seq : ApproximationSequence q,
           lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
     {A : W.Object μ hμ}
-    (p q : TupleOver K S W hμ A)
+    (p q : GaloisTypeRep K S W hμ A)
     (hνq : q.ν = μ) (hpμ : #p.idx < μ) (hqμ : #q.idx < μ)
-    (j₁ j₂ : TupleOver K S W hμ A)
+    (j₁ j₂ : GaloisTypeRep K S W hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx)
-    (x₁ x₂ : TupleOver K S W hμ A)
+    (x₁ x₂ : GaloisTypeRep K S W hμ A)
     (ex₁ : p.idx ≃ x₁.idx) (ex₂ : p.idx ≃ x₂.idx)
     (hS₁ : SameGaloisType p x₁ ex₁ (Equiv.refl x₁.idx))
     (hS₂ : SameGaloisType p x₂ ex₂ (Equiv.refl x₂.idx))
-    (y₁ : TupleOver K S W x₁.hν x₁.host)
-    (y₂ : TupleOver K S W x₂.hν x₂.host)
+    (y₁ : GaloisTypeRep K S W x₁.hν x₁.host)
+    (y₂ : GaloisTypeRep K S W x₂.hν x₂.host)
     (ey₁ : q.idx ≃ y₁.idx) (ey₂ : q.idx ≃ y₂.idx)
     (hT₁ : General.IsTiedFreeMixed x₁.incl q y₁ ey₁)
     (hT₂ : General.IsTiedFreeMixed x₂.incl q y₂ ey₂)
@@ -122,14 +122,14 @@ theorem infra_612s_indep_core {K : AbstractElementaryClass.{u}} {S : SystemShape
 
 /-- **Proposition 6.12 (any scheme): independence of choices: the actual `μ`-types of any two products agree.** -/
 theorem infra_612s_indep {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (A : W.Object μ hμ)
-        (p q : TupleOver K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
-        (∀ (j₁ j₂ : TupleOver K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx),
+        (p q : GaloisTypeRep K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
+        (∀ (j₁ j₂ : GaloisTypeRep K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx),
           General.IsProductTied p q j₁ e₁ → General.IsProductTied p q j₂ e₂ →
-          ∀ (j'₁ j'₂ : TupleOver K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
+          ∀ (j'₁ j'₂ : GaloisTypeRep K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
             SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁ →
             SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂ → j'₁.ν = μ → j'₂.ν = μ →
             SameGaloisType j'₁ j'₂ (r₁.trans e₁.symm) (r₂.trans e₂.symm)) := by
@@ -199,11 +199,11 @@ theorem infra_612s_exists_seq_small {K : AbstractElementaryClass.{u}} {S : Syste
     {W : WorkingScheme K S} {R : Set Cardinal.{u}}
     (tail : Infra72TestingTail W R)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hμT : μ ∈ tail.T)
-    (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
+    (Hseq : ∀ {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A),
         q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
         ∃ seq : ApproximationSequence q,
           lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
-    {A : W.Object μ hμ} (p : TupleOver K S W hμ A)
+    {A : W.Object μ hμ} (p : GaloisTypeRep K S W hμ A)
     (hνμ : p.ν = μ) (hidx : #p.idx < μ) {t : Cardinal.{u}} (ht : t < μ) :
     ∃ seq : ApproximationSequence p, t ≤ seq.τ ∧ seq.τ < μ ∧ seq.τ + ℵ₀ < #seq.κIndex ∧
       #seq.κIndex < μ := by
@@ -252,17 +252,17 @@ theorem infra_612s_symm_copies
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
     (tail : Infra72TestingTail W R)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hμT : μ ∈ tail.T)
-    (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
+    (Hseq : ∀ {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A),
         q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
         ∃ seq : ApproximationSequence q,
           lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
     {A : W.Object μ hμ}
-    (p q : TupleOver K S W hμ A)
+    (p q : GaloisTypeRep K S W hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hpμ : #p.idx < μ) (hqμ : #q.idx < μ)
-    (j₁ j₂ : TupleOver K S W hμ A)
+    (j₁ j₂ : GaloisTypeRep K S W hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx)
     (h₁ : General.IsProductTied p q j₁ e₁) (h₂ : General.IsProductTied q p j₂ e₂)
-    (j'₁ j'₂ : TupleOver K S W hμ A)
+    (j'₁ j'₂ : GaloisTypeRep K S W hμ A)
     (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx)
     (hR₁ : SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁)
     (hR₂ : SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂)
@@ -274,21 +274,21 @@ theorem infra_612s_symm_copies
       {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
       (tail : Infra72TestingTail W R)
       {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hμT : μ ∈ tail.T)
-      (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
+      (Hseq : ∀ {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A),
           q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
           ∃ seq : ApproximationSequence q,
             lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
       {A : W.Object μ hμ}
-      (p q : TupleOver K S W hμ A)
+      (p q : GaloisTypeRep K S W hμ A)
       (hνp : p.ν = μ) (hνq : q.ν = μ) (hpμ : #p.idx < μ) (hqμ : #q.idx < μ)
-      (j₁ j₂ : TupleOver K S W hμ A)
+      (j₁ j₂ : GaloisTypeRep K S W hμ A)
       (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx)
-      (x₁ x₂ : TupleOver K S W hμ A)
+      (x₁ x₂ : GaloisTypeRep K S W hμ A)
       (ex₁ : p.idx ≃ x₁.idx) (ex₂ : q.idx ≃ x₂.idx)
       (hS₁ : SameGaloisType p x₁ ex₁ (Equiv.refl x₁.idx))
       (hS₂ : SameGaloisType q x₂ ex₂ (Equiv.refl x₂.idx))
-      (y₁ : TupleOver K S W x₁.hν x₁.host)
-      (y₂ : TupleOver K S W x₂.hν x₂.host)
+      (y₁ : GaloisTypeRep K S W x₁.hν x₁.host)
+      (y₂ : GaloisTypeRep K S W x₂.hν x₂.host)
       (ey₁ : q.idx ≃ y₁.idx) (ey₂ : p.idx ≃ y₂.idx)
       (hT₁ : General.IsTiedFreeMixed x₁.incl q y₁ ey₁) (hT₂ : General.IsTiedFreeMixed x₂.incl p y₂ ey₂)
       (hD₁ : ∀ {β : Type u} (Y : β → Occurrence K S (W.asSystem hμ A)),
@@ -511,14 +511,14 @@ theorem infra_612s_symm_copies
 
 /-- **Proposition 6.12 (any scheme): symmetry, for the actual `μ`-types.** -/
 theorem infra_612s_symm {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (A : W.Object μ hμ)
-        (p q : TupleOver K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
-        (∀ (j₁ j₂ : TupleOver K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx),
+        (p q : GaloisTypeRep K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
+        (∀ (j₁ j₂ : GaloisTypeRep K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx),
           General.IsProductTied p q j₁ e₁ → General.IsProductTied q p j₂ e₂ →
-          ∀ (j'₁ j'₂ : TupleOver K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
+          ∀ (j'₁ j'₂ : GaloisTypeRep K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
             SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁ →
             SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂ → j'₁.ν = μ → j'₂.ν = μ →
             SameGaloisType j'₁ j'₂ (r₁.trans e₁.symm)
@@ -582,11 +582,11 @@ theorem infra_612s_dEq_comp {K : AbstractElementaryClass.{u}} {S : SystemShape.{
 /-- A Lemma 6.9 sequence of size at least `t` below `µ` (the shape of `infra_78_exists_seq_ge`). -/
 theorem infra_612s_exists_seq_ge {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
+    (Hseq : ∀ {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A),
         q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
         ∃ seq : ApproximationSequence q,
           lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
-    {A : W.Object μ hμ} (p : TupleOver K S W hμ A) (hνp : p.ν = μ) (hpμ : #p.idx < μ)
+    {A : W.Object μ hμ} (p : GaloisTypeRep K S W hμ A) (hνp : p.ν = μ) (hpμ : #p.idx < μ)
     {t : Cardinal.{u}} (ht : t < μ) :
     ∃ seq : ApproximationSequence p, t ≤ seq.τ ∧ seq.τ < μ ∧ seq.τ + ℵ₀ < #seq.κIndex := by
   obtain ⟨s, h1, h2, h3, -⟩ := Hseq p hνp hpμ t ht
@@ -599,8 +599,8 @@ noncomputable def infra_612s_pushSeq
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    (q : TupleOver K S W hν A)
-    (qB : TupleOver K S W hμ B) (eQ : q.idx ≃ qB.idx)
+    (q : GaloisTypeRep K S W hν A)
+    (qB : GaloisTypeRep K S W hμ B) (eQ : q.idx ≃ qB.idx)
     (hQ : General.IsTiedFreeMixed f q qB eQ) (b : ApproximationSequence q)
     (hb : b.τ + ℵ₀ < #b.κIndex) (hbν : b.τ < ν) : ApproximationSequence qB where
   τ := b.τ
@@ -634,10 +634,10 @@ theorem infra_612s_product_entry
     {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {ν : Cardinal.{u}} {hν : ν ∈ W.eligible}
     {A : W.Object ν hν}
-    (p q : TupleOver K S W hν A)
-    (x : TupleOver K S W hν A) (ex : p.idx ≃ x.idx)
+    (p q : GaloisTypeRep K S W hν A)
+    (x : GaloisTypeRep K S W hν A) (ex : p.idx ≃ x.idx)
     (hS : SameGaloisType p x ex (Equiv.refl x.idx))
-    (y : TupleOver K S W x.hν x.host) (ey : q.idx ≃ y.idx)
+    (y : GaloisTypeRep K S W x.hν x.host) (ey : q.idx ≃ y.idx)
     (hT : General.IsTiedFreeMixed x.incl q y ey)
     (a : ApproximationSequence p) (b : ApproximationSequence q)
     {β : Type u} (Y : β → Occurrence K S (W.asSystem hν A))
@@ -695,19 +695,19 @@ theorem infra_612s_base_change_level_joints
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
     (tail : Infra72TestingTail W R)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hμT : μ ∈ tail.T)
-    (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
+    (Hseq : ∀ {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A),
         q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
         ∃ seq : ApproximationSequence q,
           lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
     {A : W.Object μ hμ}
-    (p q : TupleOver K S W hμ A)
+    (p q : GaloisTypeRep K S W hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hpμ : #p.idx < μ) (hqμ : #q.idx < μ)
     {μ' : Cardinal.{u}} (hμ' : μ' ∈ W.eligible) (hμ'T : μ' ∈ tail.T) (hμμ' : μ ≤ μ')
     (B : W.Object μ' hμ')
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ' B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
-    (pB qB jB jB' : TupleOver K S W hμ' B)
+    (joint : GaloisTypeRep K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
+    (pB qB jB jB' : GaloisTypeRep K S W hμ' B)
     (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx) (eJ : joint.idx ≃ jB.idx)
     (e' : pB.idx ⊕ qB.idx ≃ jB'.idx)
     (hprod : General.IsProductTied p q joint e)
@@ -868,8 +868,8 @@ theorem infra_612s_tiedFreeMixed_copy {K : AbstractElementaryClass.{u}} {S : Sys
     {hν : ν ∈ W.eligible} {hμ' : μ' ∈ W.eligible}
     {A : W.Object ν hν} {B : W.Object μ' hμ'}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ' B))
-    (q : TupleOver K S W hν A)
-    (qB qB' : TupleOver K S W hμ' B)
+    (q : GaloisTypeRep K S W hν A)
+    (qB qB' : GaloisTypeRep K S W hμ' B)
     (eB : q.idx ≃ qB.idx) (r : qB'.idx ≃ qB.idx)
     (hR : SameGaloisType qB qB' (Equiv.refl qB.idx) r)
     (hνμ' : ν ≤ μ') (hq : #qB.idx < μ')
@@ -890,18 +890,18 @@ theorem infra_612s_tiedFreeMixed_copy {K : AbstractElementaryClass.{u}} {S : Sys
 `μ` (Theorem 6.10) and independence (clause 2) for `p, q`. -/
 theorem infra_612s_isProductTied_copy {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    (p q : TupleOver K S W hμ A)
-    (hy : ∃ (y : TupleOver K S W p.hν p.host) (ey : q.idx ≃ y.idx),
+    (p q : GaloisTypeRep K S W hμ A)
+    (hy : ∃ (y : GaloisTypeRep K S W p.hν p.host) (ey : q.idx ≃ y.idx),
       y.ν = μ ∧ General.IsTiedFreeMixed p.incl q y ey)
-    (Hind : ∀ (j₁ j₂ : TupleOver K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx),
+    (Hind : ∀ (j₁ j₂ : GaloisTypeRep K S W hμ A) (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx),
               General.IsProductTied p q j₁ e₁ → General.IsProductTied p q j₂ e₂ →
-              ∀ (j'₁ j'₂ : TupleOver K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
+              ∀ (j'₁ j'₂ : GaloisTypeRep K S W hμ A) (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx),
                 SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁ →
                 SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂ → j'₁.ν = μ → j'₂.ν = μ →
                 SameGaloisType j'₁ j'₂ (r₁.trans e₁.symm) (r₂.trans e₂.symm))
-    (j : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ j.idx)
+    (j : GaloisTypeRep K S W hμ A) (e : p.idx ⊕ q.idx ≃ j.idx)
     (h : General.IsProductTied p q j e)
-    (j' : TupleOver K S W hμ A) (r : j'.idx ≃ j.idx)
+    (j' : GaloisTypeRep K S W hμ A) (r : j'.idx ≃ j.idx)
     (hR : SameGaloisType j j' (Equiv.refl j.idx) r) (hj' : j'.ν = μ) :
     General.IsProductTied p q j' (e.trans r.symm) := by
   obtain ⟨y, ey, hyν, hT⟩ := hy
@@ -927,17 +927,17 @@ theorem infra_612s_isProductTied_copy {K : AbstractElementaryClass.{u}} {S : Sys
 
 /-- **Proposition 6.12 (any scheme): base change `(p ⊗ q)^B = p_B ⊗ q^B`, across eligible levels.** -/
 theorem infra_612s_base_change {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (A : W.Object μ hμ)
-        (p q : TupleOver K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
+        (p q : GaloisTypeRep K S W hμ A), p.ν = μ → q.ν = μ → #p.idx < μ → #q.idx < μ →
         (∀ μ', μ' ∈ T → ∀ (hμ' : μ' ∈ W.eligible), μ ≤ μ' →
           ∀ (B : W.Object μ' hμ')
             (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ' B))
             (_hf : W.permitted (X := A) (Y := B) f)
-            (joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
-            (pB qB jB jB' : TupleOver K S W hμ' B)
+            (joint : GaloisTypeRep K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
+            (pB qB jB jB' : GaloisTypeRep K S W hμ' B)
             (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx) (eJ : joint.idx ≃ jB.idx)
             (e' : pB.idx ⊕ qB.idx ≃ jB'.idx),
             General.IsProductTied p q joint e →
@@ -945,7 +945,7 @@ theorem infra_612s_base_change {K : AbstractElementaryClass.{u}} {S : SystemShap
             General.IsTiedFreeMixed f joint jB eJ →
             General.IsProductTied pB qB jB' e' →
             joint.ν = μ → pB.ν = μ' → qB.ν = μ' →
-            ∀ (jC jC' : TupleOver K S W hμ' B)
+            ∀ (jC jC' : GaloisTypeRep K S W hμ' B)
               (rC : jC.idx ≃ jB.idx) (rC' : jC'.idx ≃ jB'.idx),
             SameGaloisType jB jC (Equiv.refl jB.idx) rC →
             SameGaloisType jB' jC' (Equiv.refl jB'.idx) rC' → jC.ν = μ' → jC'.ν = μ' →

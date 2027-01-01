@@ -108,7 +108,7 @@ structure CoveredChain (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈
     ∃ n, ((W.asSystem hμ Y).edge h x, (W.asSystem hμ Y₂).edge h y) ∈ R j n
 
 /-- Pairs identified by two embeddings into one structure are a common-domain match. -/
-theorem commonDomain_of_identified {L : Tau.{u}} {X Y T : Type u}
+theorem commonDomain_of_identified {L : Vocabulary.{u}} {X Y T : Type u}
     [L.Structure X] [L.Structure Y] [L.Structure T]
     (f : X ↪[L] T) (g : Y ↪[L] T) {ι : Type u}
     (xs : ι → X) (ys : ι → Y) (h : ∀ i, f (xs i) = g (ys i)) :

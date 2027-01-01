@@ -16,7 +16,7 @@ structure StationaryPrescription (K : AbstractElementaryClass.{u}) (S : SystemSh
     (W : WorkingScheme K S) where
   n : ℕ
   assign : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
-    TupleOver K S W hμ X
+    GaloisTypeRep K S W hμ X
   arity : ∀ {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ),
     (assign hμ X).idx ≃ Fin n
   /-- Interpretation (aec.tex 3556 "assigns to every object X a type p_X", read with 2802 "All

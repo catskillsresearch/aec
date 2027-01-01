@@ -155,9 +155,9 @@ def finiteSupport {F : TermTemplate K oneVertexShape} (fs : F.FiniteSupport) :
   pattern_edge := by
     intro I _ _ _ _ _ a b p p' q q' hp hp' hq hq' pat
     -- Across the added identity edge this is just the vertex equality pattern of two terms.
-    let t : Fin 2 → SupportTerm (fs.Lab u0) (fs.arity u0) I :=
+    let t : Fin 2 → EMTerm (fs.Lab u0) (fs.arity u0) I :=
       fun i => if i = 0 then ⟨a, p, hp⟩ else ⟨b, q, hq⟩
-    let s : Fin 2 → SupportTerm (fs.Lab u0) (fs.arity u0) I :=
+    let s : Fin 2 → EMTerm (fs.Lab u0) (fs.arity u0) I :=
       fun i => if i = 0 then ⟨a, p', hp'⟩ else ⟨b, q', hq'⟩
     have lab (i) : (t i).label = (s i).label := by fin_cases i <;> simp [t, s]
     have eq (i j) (x : Fin (fs.arity u0 (t i).label)) (y : Fin (fs.arity u0 (t j).label)) :
@@ -259,7 +259,7 @@ variable {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligib
   {A : W.Object μ hμ} {B : W.Object ν hν}
 
 /-- Read an actual tuple on the empty face, without changing its host or index. -/
-def liftTuple (t : TupleOver K _ W hμ A) : TupleOver K _ (scheme W) hμ A where
+def liftTuple (t : GaloisTypeRep K _ W hμ A) : GaloisTypeRep K _ (scheme W) hμ A where
   ν := t.ν
   hν := t.hν
   host := t.host
@@ -268,7 +268,7 @@ def liftTuple (t : TupleOver K _ W hμ A) : TupleOver K _ (scheme W) hμ A where
   idx := t.idx
   val i := liftOcc (t.val i)
 
-theorem lift_same {t q : TupleOver K _ W hμ A} {ι : Type u}
+theorem lift_same {t q : GaloisTypeRep K _ W hμ A} {ι : Type u}
     {e : t.idx ≃ ι} {d : q.idx ≃ ι} (h : SameGaloisType t q e d) :
     SameGaloisType (liftTuple t) (liftTuple q) e d := by
   obtain ⟨ρ, hρ, top, f, g, hf, hg, comm, val⟩ := h
@@ -280,18 +280,18 @@ private theorem drop_seq {α β : Type u} (xs : α → Occurrence K _ (liftSys X
     (fun k => dropOcc (seqJoint xs ys k)) = seqJoint (fun i => dropOcc (xs i))
       (fun j => dropOcc (ys j)) := by funext k; cases k <;> rfl
 
-private theorem drop_type (t : TupleOver K _ W hμ A) {ι : Type u}
+private theorem drop_type (t : GaloisTypeRep K _ W hμ A) {ι : Type u}
     (Z : ι → Occurrence K _ ((scheme W).asSystem hμ A)) :
     (fun k => dropOcc (typeJoint (p := liftTuple t) Z k)) =
       typeJoint (p := t) (fun j => dropOcc (Z j)) := by funext k; cases k <;> rfl
 
-private theorem drop_anchored (q : TupleOver K _ W hν B) {α ι : Type u} (e : α ≃ q.idx)
+private theorem drop_anchored (q : GaloisTypeRep K _ W hν B) {α ι : Type u} (e : α ≃ q.idx)
     (Z : ι → Occurrence K _ ((scheme W).asSystem hν B)) :
     (fun k => dropOcc (infra_612_anchored e (liftTuple q).incl (liftTuple q).val Z k)) =
       infra_612_anchored e q.incl q.val (fun j => dropOcc (Z j)) := by
   funext k; cases k <;> rfl
 
-private theorem approximation_iff (t : TupleOver K _ W hμ A) {ι : Type u}
+private theorem approximation_iff (t : GaloisTypeRep K _ W hμ A) {ι : Type u}
     (xs : t.idx → Occurrence K _ ((scheme W).asSystem hμ A))
     (Z : ι → Occurrence K _ ((scheme W).asSystem hμ A)) :
     (scheme W).DiagramEq t.host A (typeJoint (p := liftTuple t) Z) (seqJoint xs Z) ↔
@@ -299,7 +299,7 @@ private theorem approximation_iff (t : TupleOver K _ W hμ A) {ι : Type u}
         (seqJoint (fun i => dropOcc (xs i)) (fun j => dropOcc (Z j))) :=
   (congrArg₂ (W.DiagramEq t.host A) (drop_type t Z) (drop_seq xs Z)).to_iff
 
-private theorem lift_free {p : TupleOver K _ W hμ A} {q : TupleOver K _ W hν B}
+private theorem lift_free {p : GaloisTypeRep K _ W hμ A} {q : GaloisTypeRep K _ W hν B}
     {f : SystemArrow K _ (W.asSystem hμ A) (W.asSystem hν B)} {hf : W.permitted A B f}
     {e : p.idx ≃ q.idx} (h : IsFreeLift p q f hf e) :
     IsFreeLift (liftTuple p) (liftTuple q) (liftArr f) (permitted_lift hf) e := by
@@ -329,7 +329,7 @@ def prescription (p : StationaryPrescription K _ W) : StationaryPrescription K _
     obtain ⟨e, he⟩ := p.along g hf
     exact ⟨e, lift_free he⟩
 
-private theorem lift_tied {p : TupleOver K _ W hμ A} {q : TupleOver K _ W hν B}
+private theorem lift_tied {p : GaloisTypeRep K _ W hμ A} {q : GaloisTypeRep K _ W hν B}
     {f : SystemArrow K _ (W.asSystem hμ A) (W.asSystem hν B)} {e : p.idx ≃ q.idx}
     (h : General.IsTiedFreeMixed f p q e) :
     General.IsTiedFreeMixed (liftArr f) (liftTuple p) (liftTuple q) e := by

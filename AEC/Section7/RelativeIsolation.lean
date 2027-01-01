@@ -21,8 +21,8 @@ def alignJoint {idx idx' ι : Type u} {X : SystemObject K S} (e : idx ≃ idx')
   | Sum.inr j => xs (Sum.inr j)
 
 /-- The marginal of a concatenated tuple on the first summand. -/
-def TupleOver.marginal {uIdx cIdx : Type u} (q : TupleOver K S W hμ base)
-    (e : q.idx ≃ uIdx ⊕ cIdx) : TupleOver K S W hμ base where
+def GaloisTypeRep.marginal {uIdx cIdx : Type u} (q : GaloisTypeRep K S W hμ base)
+    (e : q.idx ≃ uIdx ⊕ cIdx) : GaloisTypeRep K S W hμ base where
   ν := q.ν
   hν := q.hν
   host := q.host
@@ -39,8 +39,8 @@ def projectUC0ρ {uIdx c0Idx c1Idx idx : Type u}
 
 
 /-- Projection of `tp(u, c₀, c₁/A)` onto `tp(u, c₀/A)`. -/
-def TupleOver.projectUC0 {uIdx c0Idx c1Idx : Type u} (q : TupleOver K S W hμ base)
-    (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)) : TupleOver K S W hμ base :=
+def GaloisTypeRep.projectUC0 {uIdx c0Idx c1Idx : Type u} (q : GaloisTypeRep K S W hμ base)
+    (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)) : GaloisTypeRep K S W hμ base :=
   q.reindex (projectUC0ρ e)
 
 /-- Flat decomposition used when stating relative isolation of a three-way joint. -/
@@ -54,7 +54,7 @@ def projectDecomp {uIdx c0Idx : Type u} : uIdx ⊕ c0Idx ≃ uIdx ⊕ c0Idx :=
 
 /-- The `u`-marginal of a three-way joint agrees with the `u`-marginal of its `(u,c₀)` projection. -/
 theorem marginal_projectUC0 {uIdx c0Idx c1Idx : Type u}
-    (q : TupleOver K S W hμ base) (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)) :
+    (q : GaloisTypeRep K S W hμ base) (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)) :
     (q.projectUC0 e).marginal (projectDecomp (uIdx := uIdx) (c0Idx := c0Idx)) =
       q.marginal e := by
   cases q
@@ -66,11 +66,11 @@ over `Z` equals `q`. The set `Z` is an isolating fragment.
 
 Path A packaging: displayed types sit at one eligible level (`q'.ν = μ`), matching the
 convention of Section 6 (`p.ν = μ`) and the English “one eligible level” rule. -/
-def IsRelativelyIsolated (q : TupleOver K S W hμ base) {uIdx cIdx : Type u}
+def IsRelativelyIsolated (q : GaloisTypeRep K S W hμ base) {uIdx cIdx : Type u}
     (e : q.idx ≃ uIdx ⊕ cIdx) : Prop :=
   ∃ (ι : Type u) (Z : ι → Occurrence K S (W.asSystem hμ base)),
     #ι < μ ∧
-    ∀ (q' : TupleOver K S W hμ base) (e' : q'.idx ≃ uIdx ⊕ cIdx),
+    ∀ (q' : GaloisTypeRep K S W hμ base) (e' : q'.idx ≃ uIdx ⊕ cIdx),
       q'.ν = μ →
       SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
       W.DiagramEq (X := q.host) (Y := q'.host)
@@ -78,24 +78,24 @@ def IsRelativelyIsolated (q : TupleOver K S W hμ base) {uIdx cIdx : Type u}
       SameGaloisType q q' e e'
 
 /-- A parameter enumeration witnessing relative isolation. -/
-def IsIsolatingFragment (q : TupleOver K S W hμ base) {uIdx cIdx : Type u}
+def IsIsolatingFragment (q : GaloisTypeRep K S W hμ base) {uIdx cIdx : Type u}
     (e : q.idx ≃ uIdx ⊕ cIdx) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ base)) : Prop :=
   #ι < μ ∧
-    ∀ (q' : TupleOver K S W hμ base) (e' : q'.idx ≃ uIdx ⊕ cIdx),
+    ∀ (q' : GaloisTypeRep K S W hμ base) (e' : q'.idx ≃ uIdx ⊕ cIdx),
       q'.ν = μ →
       SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
       W.DiagramEq (X := q.host) (Y := q'.host)
         (alignJoint e (typeJoint (p := q) Z)) (alignJoint e' (typeJoint (p := q') Z)) →
       SameGaloisType q q' e e'
 
-theorem IsRelativelyIsolated.of_fragment {q : TupleOver K S W hμ base}
+theorem IsRelativelyIsolated.of_fragment {q : GaloisTypeRep K S W hμ base}
     {uIdx cIdx ι : Type u} {e : q.idx ≃ uIdx ⊕ cIdx}
     {Z : ι → Occurrence K S (W.asSystem hμ base)}
     (h : IsIsolatingFragment q e Z) : IsRelativelyIsolated q e :=
   ⟨ι, Z, h.1, h.2⟩
 
-theorem IsIsolatingFragment.of_relativelyIsolated {q : TupleOver K S W hμ base}
+theorem IsIsolatingFragment.of_relativelyIsolated {q : GaloisTypeRep K S W hμ base}
     {uIdx cIdx : Type u} {e : q.idx ≃ uIdx ⊕ cIdx}
     (h : IsRelativelyIsolated q e) :
     ∃ (ι : Type u) (Z : ι → Occurrence K S (W.asSystem hμ base)),

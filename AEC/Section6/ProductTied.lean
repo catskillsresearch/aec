@@ -54,11 +54,11 @@ variable {K : AbstractElementaryClass.{u}}
 of `p` followed by a tied free lift `y` of `q` to the host of `x`. -/
 def IsProductTied {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ}
-    (p q joint : TupleOver K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) :
+    (p q joint : GaloisTypeRep K S W hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx) :
     Prop :=
-  ∃ (x : TupleOver K S W hμ A) (ex : p.idx ≃ x.idx),
+  ∃ (x : GaloisTypeRep K S W hμ A) (ex : p.idx ≃ x.idx),
     SameGaloisType p x ex (Equiv.refl x.idx) ∧
-    ∃ (y : TupleOver K S W x.hν x.host) (ey : q.idx ≃ y.idx),
+    ∃ (y : GaloisTypeRep K S W x.hν x.host) (ey : q.idx ≃ y.idx),
       IsTiedFreeMixed x.incl q y ey ∧
       SameGaloisType joint (x.join y)
         (e.symm.trans (Equiv.sumCongr ex ey)) (Equiv.refl (x.idx ⊕ y.idx))
@@ -67,12 +67,12 @@ def IsProductTied {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{
 identifying the coordinates `Σ i, (b i).idx` with those of `joint`. -/
 def IsFiniteProductTied {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ} :
-    (n : ℕ) → (b : Fin n → TupleOver K S W hμ A) →
-    (joint : TupleOver K S W hμ A) →
+    (n : ℕ) → (b : Fin n → GaloisTypeRep K S W hμ A) →
+    (joint : GaloisTypeRep K S W hμ A) →
     ((Σ i, (b i).idx) ≃ joint.idx) → Prop
   | 0, _, joint, _ => IsEmpty joint.idx
   | n + 1, b, joint, E =>
-      ∃ (left : TupleOver K S W hμ A)
+      ∃ (left : GaloisTypeRep K S W hμ A)
         (El : (Σ i : Fin n, (b i.castSucc).idx) ≃ left.idx),
         IsFiniteProductTied n (fun i => b i.castSucc) left El ∧
         ∃ e : left.idx ⊕ (b (Fin.last n)).idx ≃ joint.idx,
@@ -91,14 +91,14 @@ theorem infra_612_tied_exists_aux
     (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hν host))
     (hincl : P.scheme.permitted (X := A) (Y := host) incl)
     (idx : Type u) (val : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν host))
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνq : q.ν = μ) (hqσ : #q.idx ≤ σ) :
-    ∃ joint : TupleOver K oneVertexShape P.scheme hμ A,
+    ∃ joint : GaloisTypeRep K oneVertexShape P.scheme hμ A,
       ∃ e : idx ⊕ q.idx ≃ joint.idx,
         IsProductTied (⟨ν, hν, host, incl, hincl, idx, val⟩ :
-          TupleOver K oneVertexShape P.scheme hμ A) q joint e := by
+          GaloisTypeRep K oneVertexShape P.scheme hμ A) q joint e := by
   subst hνμ
-  let x : TupleOver K oneVertexShape P.scheme hν A := ⟨ν, hν, host, incl, hincl, idx, val⟩
+  let x : GaloisTypeRep K oneVertexShape P.scheme hν A := ⟨ν, hν, host, incl, hincl, idx, val⟩
   obtain ⟨y, ey, -, -, hT⟩ :=
     infra_610_tied_free_lift P σ hσ hν hrec hσμ incl hincl q hνq hqσ
   refine ⟨x.join y, Equiv.sumCongr (Equiv.refl idx) ey, x, Equiv.refl _,
@@ -114,9 +114,9 @@ theorem infra_612_tied_exists
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hqσ : #q.idx ≤ σ) :
-    ∃ joint : TupleOver K oneVertexShape P.scheme hμ A,
+    ∃ joint : GaloisTypeRep K oneVertexShape P.scheme hμ A,
       ∃ e : p.idx ⊕ q.idx ≃ joint.idx, IsProductTied p q joint e :=
   infra_612_tied_exists_aux P σ hσ hμ hrec hσμ hνp p.hν p.host p.incl p.incl_arrow
     p.idx p.val q hνq hqσ
@@ -124,7 +124,7 @@ theorem infra_612_tied_exists
 /-- Reindexing both sides of a Galois identification along one equivalence. -/
 theorem infra_612_sameGalois_trans_equiv {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ A} {ι ι' : Type u}
+    {t1 t2 : GaloisTypeRep K S W hμ A} {ι ι' : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) (g : ι ≃ ι') :
     SameGaloisType t1 t2 (e1.trans g) (e2.trans g) := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
@@ -173,7 +173,7 @@ def infra_612_swap3' (a b c : Type u) : (a ⊕ b) ⊕ c ≃ b ⊕ (a ⊕ c) wher
 
 /-- Every tuple over `A` (level `μ`) has its host at a level `≥ μ`. -/
 theorem infra_612_le_nu {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ} (t : TupleOver K oneVertexShape P.scheme hμ A) : μ ≤ t.ν := by
+    {A : P.scheme.Object μ hμ} (t : GaloisTypeRep K oneVertexShape P.scheme hμ A) : μ ≤ t.ν := by
   have a := P.scheme.vertex_card hμ A PUnit.unit
   have b := P.scheme.vertex_card t.hν t.host PUnit.unit
   exact a.symm.le.trans
@@ -183,7 +183,7 @@ theorem infra_612_le_nu {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ �
 bounded below the level of `A`). -/
 theorem infra_612_dEq_of_sameGalois {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2)
     {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
@@ -207,16 +207,16 @@ theorem infra_612_tied_indep_core
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx)
-    (x₁ x₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (x₁ x₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (ex₁ : p.idx ≃ x₁.idx) (ex₂ : p.idx ≃ x₂.idx)
     (hS₁ : SameGaloisType p x₁ ex₁ (Equiv.refl x₁.idx))
     (hS₂ : SameGaloisType p x₂ ex₂ (Equiv.refl x₂.idx))
-    (y₁ : TupleOver K oneVertexShape P.scheme x₁.hν x₁.host)
-    (y₂ : TupleOver K oneVertexShape P.scheme x₂.hν x₂.host)
+    (y₁ : GaloisTypeRep K oneVertexShape P.scheme x₁.hν x₁.host)
+    (y₂ : GaloisTypeRep K oneVertexShape P.scheme x₂.hν x₂.host)
     (ey₁ : q.idx ≃ y₁.idx) (ey₂ : q.idx ≃ y₂.idx)
     (hT₁ : IsTiedFreeMixed x₁.incl q y₁ ey₁) (hT₂ : IsTiedFreeMixed x₂.incl q y₂ ey₂)
     (hD₁ : ∀ {β : Type u} (Y : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
@@ -300,9 +300,9 @@ theorem infra_612_tied_indep_level_joints
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx)
     (h₁ : IsProductTied p q j₁ e₁) (h₂ : IsProductTied p q j₂ e₂)
     (hj₁ : j₁.ν = μ) (hj₂ : j₂.ν = μ) :
@@ -337,12 +337,12 @@ theorem infra_612_tied_indep_copies
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : p.idx ⊕ q.idx ≃ j₂.idx)
     (h₁ : IsProductTied p q j₁ e₁) (h₂ : IsProductTied p q j₂ e₂)
-    (j'₁ j'₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j'₁ j'₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx)
     (hR₁ : SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁)
     (hR₂ : SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂)
@@ -392,15 +392,15 @@ theorem infra_612_tied_exists_witness_aux
     (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hν host))
     (hincl : P.scheme.permitted (X := A) (Y := host) incl)
     (idx : Type u) (val : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν host))
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνq : q.ν = μ) (hqσ : #q.idx ≤ σ) :
-    ∃ (y : TupleOver K oneVertexShape P.scheme hν host) (ey : q.idx ≃ y.idx),
+    ∃ (y : GaloisTypeRep K oneVertexShape P.scheme hν host) (ey : q.idx ≃ y.idx),
       y.ν = μ ∧ IsTiedFreeMixed incl q y ey ∧ IsProductTied (⟨ν, hν, host, incl, hincl, idx, val⟩ :
-          TupleOver K oneVertexShape P.scheme hμ A) q
-        ((⟨ν, hν, host, incl, hincl, idx, val⟩ : TupleOver K oneVertexShape P.scheme hμ A).join y)
+          GaloisTypeRep K oneVertexShape P.scheme hμ A) q
+        ((⟨ν, hν, host, incl, hincl, idx, val⟩ : GaloisTypeRep K oneVertexShape P.scheme hμ A).join y)
         (Equiv.sumCongr (Equiv.refl idx) ey) := by
   subst hνμ
-  let x : TupleOver K oneVertexShape P.scheme hν A := ⟨ν, hν, host, incl, hincl, idx, val⟩
+  let x : GaloisTypeRep K oneVertexShape P.scheme hν A := ⟨ν, hν, host, incl, hincl, idx, val⟩
   obtain ⟨y, ey, hyν, -, hT⟩ :=
     infra_610_tied_free_lift P σ hσ hν hrec hσμ incl hincl q hνq hqσ
   refine ⟨y, ey, hyν, hT, x, Equiv.refl _, SameGaloisType.refl x, y, ey, hT, ?_⟩
@@ -416,11 +416,11 @@ theorem infra_612_isProductTied_copy
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (j : TupleOver K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ j.idx)
+    (j : GaloisTypeRep K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ j.idx)
     (h : IsProductTied p q j e)
-    (j' : TupleOver K oneVertexShape P.scheme hμ A) (r : j'.idx ≃ j.idx)
+    (j' : GaloisTypeRep K oneVertexShape P.scheme hμ A) (r : j'.idx ≃ j.idx)
     (hR : SameGaloisType j j' (Equiv.refl j.idx) r) (hj' : j'.ν = μ) :
     IsProductTied p q j' (e.trans r.symm) := by
   obtain ⟨y, ey, hyν, hT, h0⟩ := infra_612_tied_exists_witness_aux P σ hσ hμ hrec hσμ hνp p.hν
@@ -445,7 +445,7 @@ theorem infra_612_exists_seq_small
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    {base : P.scheme.Object μ hμ} (p : TupleOver K oneVertexShape P.scheme hμ base)
+    {base : P.scheme.Object μ hμ} (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) {t : Cardinal.{u}} (ht : t < μ) :
     ∃ seq : ApproximationSequence p, t ≤ seq.τ ∧ seq.τ < μ ∧ seq.τ + ℵ₀ < #seq.κIndex ∧
       #seq.κIndex < μ := by
@@ -454,8 +454,8 @@ theorem infra_612_exists_seq_small
   let τ : Cardinal.{u} := max t ℵ₀
   have hτ : ℵ₀ ≤ τ := le_max_right _ _
   have hτμ : τ < μ := max_lt ht (P.aleph0_lt hμ)
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ := by
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ := by
     apply hrec.2
     exact max_lt (max_lt hσlt hτμ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
   let ρ : Cardinal.{u} := max τ #p.idx
@@ -503,16 +503,16 @@ theorem infra_612_tied_symm_core
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx)
-    (x₁ x₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (x₁ x₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (ex₁ : p.idx ≃ x₁.idx) (ex₂ : q.idx ≃ x₂.idx)
     (hS₁ : SameGaloisType p x₁ ex₁ (Equiv.refl x₁.idx))
     (hS₂ : SameGaloisType q x₂ ex₂ (Equiv.refl x₂.idx))
-    (y₁ : TupleOver K oneVertexShape P.scheme x₁.hν x₁.host)
-    (y₂ : TupleOver K oneVertexShape P.scheme x₂.hν x₂.host)
+    (y₁ : GaloisTypeRep K oneVertexShape P.scheme x₁.hν x₁.host)
+    (y₂ : GaloisTypeRep K oneVertexShape P.scheme x₂.hν x₂.host)
     (ey₁ : q.idx ≃ y₁.idx) (ey₂ : p.idx ≃ y₂.idx)
     (hT₁ : IsTiedFreeMixed x₁.incl q y₁ ey₁) (hT₂ : IsTiedFreeMixed x₂.incl p y₂ ey₂)
     (hD₁ : ∀ {β : Type u} (Y : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
@@ -714,8 +714,8 @@ noncomputable def infra_612_pushSeq
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    (q : TupleOver K oneVertexShape P.scheme hν A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B) (eQ : q.idx ≃ qB.idx)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hν A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eQ : q.idx ≃ qB.idx)
     (hQ : IsTiedFreeMixed f q qB eQ) (b : ApproximationSequence q)
     (hb : b.τ + ℵ₀ < #b.κIndex) (hbν : b.τ < ν) : ApproximationSequence qB where
   τ := b.τ
@@ -751,9 +751,9 @@ theorem infra_612_tied_symm_level_joints
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx)
     (h₁ : IsProductTied p q j₁ e₁) (h₂ : IsProductTied q p j₂ e₂)
     (hj₁ : j₁.ν = μ) (hj₂ : j₂.ν = μ) :
@@ -788,12 +788,12 @@ theorem infra_612_tied_symm_copies
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx)
     (h₁ : IsProductTied p q j₁ e₁) (h₂ : IsProductTied q p j₂ e₂)
-    (j'₁ j'₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j'₁ j'₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx)
     (hR₁ : SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁)
     (hR₂ : SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂)
@@ -844,10 +844,10 @@ Proposition 6.12, first-realize-`x` order). -/
 theorem infra_612_product_entry
     {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
     {A : P.scheme.Object ν hν}
-    (p q : TupleOver K oneVertexShape P.scheme hν A)
-    (x : TupleOver K oneVertexShape P.scheme hν A) (ex : p.idx ≃ x.idx)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hν A)
+    (x : GaloisTypeRep K oneVertexShape P.scheme hν A) (ex : p.idx ≃ x.idx)
     (hS : SameGaloisType p x ex (Equiv.refl x.idx))
-    (y : TupleOver K oneVertexShape P.scheme x.hν x.host) (ey : q.idx ≃ y.idx)
+    (y : GaloisTypeRep K oneVertexShape P.scheme x.hν x.host) (ey : q.idx ≃ y.idx)
     (hT : IsTiedFreeMixed x.incl q y ey)
     (a : ApproximationSequence p) (b : ApproximationSequence q)
     {β : Type u} (Y : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A))
@@ -905,15 +905,15 @@ theorem infra_612_tied_base_change_level_joints
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
     {μ' : Cardinal.{u}} (hμ' : μ' ∈ P.eligible)
     (hrec' : μ' ∈ recursionClosedLevels P σ) (hσμ' : Order.succ σ ≤ μ') (hμμ' : μ ≤ μ')
     (B : P.scheme.Object μ' hμ')
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ' B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (joint : TupleOver K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
-    (pB qB jB jB' : TupleOver K oneVertexShape P.scheme hμ' B)
+    (joint : GaloisTypeRep K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
+    (pB qB jB jB' : GaloisTypeRep K oneVertexShape P.scheme hμ' B)
     (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx) (eJ : joint.idx ≃ jB.idx)
     (e' : pB.idx ⊕ qB.idx ≃ jB'.idx)
     (hprod : IsProductTied p q joint e)
@@ -1128,10 +1128,10 @@ theorem infra_612_tied_assoc_level_joints
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q r : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q r : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hνr : r.ν = μ)
     (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ) (hrσ : #r.idx ≤ σ)
-    (pq qr j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (pq qr j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (epq : p.idx ⊕ q.idx ≃ pq.idx) (eqr : q.idx ⊕ r.idx ≃ qr.idx)
     (e₁ : pq.idx ⊕ r.idx ≃ j₁.idx) (e₂ : p.idx ⊕ qr.idx ≃ j₂.idx)
     (hPQ : IsProductTied p q pq epq) (h₁ : IsProductTied pq r j₁ e₁)
@@ -1378,16 +1378,16 @@ theorem infra_612_tied_assoc_copies
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q r : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q r : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hνr : r.ν = μ)
     (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ) (hrσ : #r.idx ≤ σ)
-    (pq qr j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (pq qr j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (epq : p.idx ⊕ q.idx ≃ pq.idx) (eqr : q.idx ⊕ r.idx ≃ qr.idx)
     (e₁ : pq.idx ⊕ r.idx ≃ j₁.idx) (e₂ : p.idx ⊕ qr.idx ≃ j₂.idx)
     (hPQ : IsProductTied p q pq epq) (h₁ : IsProductTied pq r j₁ e₁)
     (hQR : IsProductTied q r qr eqr) (h₂ : IsProductTied p qr j₂ e₂)
     (hνpq : pq.ν = μ) (hνqr : qr.ν = μ)
-    (j'₁ j'₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j'₁ j'₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (r₁ : j'₁.idx ≃ j₁.idx) (r₂ : j'₂.idx ≃ j₂.idx)
     (hR₁ : SameGaloisType j₁ j'₁ (Equiv.refl j₁.idx) r₁)
     (hR₂ : SameGaloisType j₂ j'₂ (Equiv.refl j₂.idx) r₂)
@@ -1417,8 +1417,8 @@ theorem infra_612_tiedFreeMixed_copy {P : SingleModelData K} {ν μ' : Cardinal.
     {hν : ν ∈ P.eligible} {hμ' : μ' ∈ P.eligible}
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ' hμ'}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ' B))
-    (q : TupleOver K oneVertexShape P.scheme hν A)
-    (qB qB' : TupleOver K oneVertexShape P.scheme hμ' B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hν A)
+    (qB qB' : GaloisTypeRep K oneVertexShape P.scheme hμ' B)
     (eB : q.idx ≃ qB.idx) (r : qB'.idx ≃ qB.idx)
     (hR : SameGaloisType qB qB' (Equiv.refl qB.idx) r)
     (hνμ' : ν ≤ μ') (hq : #qB.idx < μ')
@@ -1444,15 +1444,15 @@ theorem infra_612_tied_base_change_copies
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
     {μ' : Cardinal.{u}} (hμ' : μ' ∈ P.eligible)
     (hrec' : μ' ∈ recursionClosedLevels P σ) (hσμ' : Order.succ σ ≤ μ') (hμμ' : μ ≤ μ')
     (B : P.scheme.Object μ' hμ')
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ' B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (joint : TupleOver K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
-    (pB qB jB jB' : TupleOver K oneVertexShape P.scheme hμ' B)
+    (joint : GaloisTypeRep K oneVertexShape P.scheme hμ A) (e : p.idx ⊕ q.idx ≃ joint.idx)
+    (pB qB jB jB' : GaloisTypeRep K oneVertexShape P.scheme hμ' B)
     (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx) (eJ : joint.idx ≃ jB.idx)
     (e' : pB.idx ⊕ qB.idx ≃ jB'.idx)
     (hprod : IsProductTied p q joint e)
@@ -1460,7 +1460,7 @@ theorem infra_612_tied_base_change_copies
     (hJ : IsTiedFreeMixed f joint jB eJ)
     (hprodB : IsProductTied pB qB jB' e')
     (hjν : joint.ν = μ) (hpB : pB.ν = μ') (hqB : qB.ν = μ')
-    (jC jC' : TupleOver K oneVertexShape P.scheme hμ' B)
+    (jC jC' : GaloisTypeRep K oneVertexShape P.scheme hμ' B)
     (rC : jC.idx ≃ jB.idx) (rC' : jC'.idx ≃ jB'.idx)
     (hRC : SameGaloisType jB jC (Equiv.refl jB.idx) rC)
     (hRC' : SameGaloisType jB' jC' (Equiv.refl jB'.idx) rC')
@@ -1577,12 +1577,12 @@ theorem infra_612_comb : ∀ (n : ℕ) (κ : Fin n → Type u) {c : Cardinal.{u}
 /-- Finite tied products with every partial product at the level of `A`. -/
 def IsFiniteProductTiedLevel {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ} :
-    (n : ℕ) → (b : Fin n → TupleOver K S W hμ A) →
-    (joint : TupleOver K S W hμ A) →
+    (n : ℕ) → (b : Fin n → GaloisTypeRep K S W hμ A) →
+    (joint : GaloisTypeRep K S W hμ A) →
     ((Σ i, (b i).idx) ≃ joint.idx) → Prop
   | 0, _, joint, _ => IsEmpty joint.idx
   | n + 1, b, joint, E =>
-      ∃ (left : TupleOver K S W hμ A)
+      ∃ (left : GaloisTypeRep K S W hμ A)
         (El : (Σ i : Fin n, (b i.castSucc).idx) ≃ left.idx),
         left.ν = μ ∧
         IsFiniteProductTiedLevel n (fun i => b i.castSucc) left El ∧
@@ -1593,8 +1593,8 @@ def IsFiniteProductTiedLevel {S : SystemShape.{u}} {W : WorkingScheme K S} {μ :
 
 theorem IsFiniteProductTiedLevel.toPlain {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ} :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K S W hμ A)
-      (joint : TupleOver K S W hμ A) (E : (Σ i, (b i).idx) ≃ joint.idx),
+    ∀ (n : ℕ) (b : Fin n → GaloisTypeRep K S W hμ A)
+      (joint : GaloisTypeRep K S W hμ A) (E : (Σ i, (b i).idx) ≃ joint.idx),
       IsFiniteProductTiedLevel n b joint E → IsFiniteProductTied n b joint E
   | 0, _, _, _, h => h
   | n + 1, b, joint, E, h => by
@@ -1627,8 +1627,8 @@ theorem infra_612_finite_generic
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ} {t : Cardinal.{u}} (ht : σ + t < μ) :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A)
-      (joint : TupleOver K oneVertexShape P.scheme hμ A) (E : (Σ i, (b i).idx) ≃ joint.idx),
+    ∀ (n : ℕ) (b : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ A)
+      (joint : GaloisTypeRep K oneVertexShape P.scheme hμ A) (E : (Σ i, (b i).idx) ≃ joint.idx),
       IsFiniteProductTiedLevel n b joint E →
       (∀ i, (b i).ν = μ ∧ #(b i).idx ≤ σ) →
       ∀ (s : (i : Fin n) → ApproximationSequence (b i)),
@@ -1780,7 +1780,7 @@ theorem infra_612_exists_seq_len
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    {base : P.scheme.Object μ hμ} (p : TupleOver K oneVertexShape P.scheme hμ base)
+    {base : P.scheme.Object μ hμ} (p : GaloisTypeRep K oneVertexShape P.scheme hμ base)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) {t : Cardinal.{u}} (ht : t < μ) :
     ∃ seq : ApproximationSequence p, t ≤ seq.τ ∧ seq.τ + ℵ₀ < #seq.κIndex ∧
       #seq.κIndex = Order.succ (max (max t ℵ₀) #p.idx) := by
@@ -1789,8 +1789,8 @@ theorem infra_612_exists_seq_len
   let τ : Cardinal.{u} := max t ℵ₀
   have hτ : ℵ₀ ≤ τ := le_max_right _ _
   have hτμ : τ < μ := max_lt ht (P.aleph0_lt hμ)
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ := by
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ := by
     apply hrec.2
     exact max_lt (max_lt hσlt hτμ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
   let ρ : Cardinal.{u} := max τ #p.idx
@@ -1827,7 +1827,7 @@ theorem infra_612_increasing_seqs
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
-    {A : P.scheme.Object μ hμ} {n : ℕ} (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A)
+    {A : P.scheme.Object μ hμ} {n : ℕ} (b : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hb : ∀ i, (b i).ν = μ ∧ #(b i).idx ≤ σ) {t0 : Cardinal.{u}} (ht0 : t0 < μ)
     (hσt0 : σ ≤ t0) :
     ∃ s : (i : Fin n) → ApproximationSequence (b i),
@@ -1876,9 +1876,9 @@ theorem infra_612_tied_finite_perm_level
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ} (n : ℕ)
-    (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A)
+    (b : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hb : ∀ i, (b i).ν = μ ∧ #(b i).idx ≤ σ) (π : Equiv.Perm (Fin n))
-    (j₁ j₂ : TupleOver K oneVertexShape P.scheme hμ A)
+    (j₁ j₂ : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (E₁ : (Σ i, (b i).idx) ≃ j₁.idx) (E₂ : (Σ i, (b (π i)).idx) ≃ j₂.idx)
     (h₁ : IsFiniteProductTiedLevel n b j₁ E₁)
     (h₂ : IsFiniteProductTiedLevel n (fun i => b (π i)) j₂ E₂)
@@ -1950,9 +1950,9 @@ theorem infra_612_tied_finite_proj_level
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ} (n m : ℕ)
-    (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A)
+    (b : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hb : ∀ i, (b i).ν = μ ∧ #(b i).idx ≤ σ) (sf : Fin m ↪ Fin n)
-    (j j' : TupleOver K oneVertexShape P.scheme hμ A)
+    (j j' : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (E : (Σ i, (b i).idx) ≃ j.idx) (E' : (Σ i, (b (sf i)).idx) ≃ j'.idx)
     (h : IsFiniteProductTiedLevel n b j E)
     (h' : IsFiniteProductTiedLevel m (fun i => b (sf i)) j' E')
@@ -2039,11 +2039,11 @@ theorem infra_612_finiteLevel_copy
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ} :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A),
+    ∀ (n : ℕ) (b : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ A),
       (∀ i, (b i).ν = μ ∧ #(b i).idx ≤ σ) →
-      ∀ (j : TupleOver K oneVertexShape P.scheme hμ A) (E : (Σ i, (b i).idx) ≃ j.idx),
+      ∀ (j : GaloisTypeRep K oneVertexShape P.scheme hμ A) (E : (Σ i, (b i).idx) ≃ j.idx),
       IsFiniteProductTiedLevel n b j E →
-      ∀ (j' : TupleOver K oneVertexShape P.scheme hμ A) (r : j'.idx ≃ j.idx),
+      ∀ (j' : GaloisTypeRep K oneVertexShape P.scheme hμ A) (r : j'.idx ≃ j.idx),
       SameGaloisType j j' (Equiv.refl j.idx) r → j'.ν = μ →
       IsFiniteProductTiedLevel n b j' (E.trans r.symm)
   | 0, _, _, _, _, h, _, r, _, _ => by
@@ -2117,7 +2117,7 @@ theorem proposition_6_12 {K : AbstractElementaryClass.{u}}
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
     ∃ T, ∃ hT : Tail P.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ)),
-      let TO := TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A
+      let TO := GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) A
       ∀ (p q : TO), p.ν = μ → q.ν = μ → #p.idx ≤ σ → #q.idx ≤ σ →
         -- 1. existence
         (∃ (joint : TO) (e : p.idx ⊕ q.idx ≃ joint.idx), IsProductTied p q joint e) ∧
@@ -2186,7 +2186,7 @@ theorem proposition_6_12 {K : AbstractElementaryClass.{u}}
             (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ A) (P.scheme.asSystem _ B))
             (_hf : P.scheme.permitted (X := A) (Y := B) f)
             (joint : TO) (e : p.idx ⊕ q.idx ≃ joint.idx)
-            (pB qB jB jB' : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ') B)
+            (pB qB jB jB' : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ') B)
             (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx) (eJ : joint.idx ≃ jB.idx)
             (e' : pB.idx ⊕ qB.idx ≃ jB'.idx),
             IsProductTied p q joint e →
@@ -2194,7 +2194,7 @@ theorem proposition_6_12 {K : AbstractElementaryClass.{u}}
             IsTiedFreeMixed f joint jB eJ →
             IsProductTied pB qB jB' e' →
             joint.ν = μ → pB.ν = μ' → qB.ν = μ' →
-            ∀ (jC jC' : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ') B)
+            ∀ (jC jC' : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ') B)
               (rC : jC.idx ≃ jB.idx) (rC' : jC'.idx ≃ jB'.idx),
             SameGaloisType jB jC (Equiv.refl jB.idx) rC →
             SameGaloisType jB' jC' (Equiv.refl jB'.idx) rC' → jC.ν = μ' → jC'.ν = μ' →
@@ -2254,7 +2254,7 @@ theorem infra_78_copies_persist_at_limits
     (hg : P.scheme.permitted (X := X) (Y := A) g)
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hνμ : q.ν = μ) (hidx : #q.idx ≤ σ)
     (hfree : IsTiedFree (SystemArrow.comp g f)
       (q.restrict (SystemArrow.comp g f) (P.scheme.comp g f hg hf)) q (Equiv.refl _))

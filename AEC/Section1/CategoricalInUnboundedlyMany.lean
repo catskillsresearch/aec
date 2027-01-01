@@ -13,7 +13,7 @@ open Cardinal
 
 /-- Categoricity in unboundedly many cardinals: above every cardinal there is a
 larger categoricity cardinal. -/
-class CategoricalUnbounded (K : AbstractElementaryClass.{u}) : Prop where
+class CategoricalInUnboundedlyMany (K : AbstractElementaryClass.{u}) : Prop where
   unbounded : ∀ κ : Cardinal.{u}, ∃ μ : Cardinal.{u}, κ ≤ μ ∧ Categorical K μ
 
 end

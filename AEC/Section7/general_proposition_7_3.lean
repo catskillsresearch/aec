@@ -33,16 +33,16 @@ open FirstOrder Cardinal
 
 /-- **Proposition 7.3 (any working scheme).** -/
 theorem general_proposition_7_3 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ h : Cardinal.{u} → Cardinal.{u}, ∃ T, EligibleSubclass T5 T ∧
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A : W.Object μ hμ} (q : TupleOver K S W hμ A)
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A)
         {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
         q.ν = μ → #q.idx < μ →
         Xor (∃ (ι : Type u) (Z : ι → Occurrence K S (W.asSystem hμ A)),
           #ι ≤ h (#q.idx + ℵ₀) ∧ IsIsolatingFragment q e Z)
           (∃ (B : W.Object μ hμ) (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-          (hf : W.permitted (X := A) (Y := B) f) (qB : TupleOver K S W hμ B)
+          (hf : W.permitted (X := A) (Y := B) f) (qB : GaloisTypeRep K S W hμ B)
           (eB : q.idx ≃ qB.idx),
           qB.ν = μ ∧ SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) ∧
           General.IsTiedFreeMixed f (q.marginal e) (qB.marginal (eB.symm.trans e))

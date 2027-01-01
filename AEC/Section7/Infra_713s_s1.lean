@@ -31,7 +31,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **7.12(1) successor step (scheme).** -/
-theorem infra_713s_wt_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wt_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -47,7 +47,7 @@ theorem infra_713s_wt_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [Ca
   obtain ⟨T, hE, H⟩ := general_theorem_7_9_scheme W hW T5 hT5 Cl
   refine ⟨T, hE, ?_⟩
   intro μ hμT hμ X N g hg idx _ b'
-  let p : TupleOver K S W hμ X := ⟨μ, hμ, N, g, hg, idx, b'⟩
+  let p : GaloisTypeRep K S W hμ X := ⟨μ, hμ, N, g, hg, idx, b'⟩
   have hfin : Finite p.idx := inferInstanceAs (Finite idx)
   have hidx : #p.idx < μ := (Cardinal.lt_aleph0_of_finite p.idx).trans_le (W.eligible_infinite μ hμ)
   -- "Theorem 7.9 supplies an all-dominated realization over M_i + b_i."
@@ -398,7 +398,7 @@ well-founded recursion along `WithTop L.δ` (`infra_78_coherent_chain_engine`), 
 `infra_713s_wt_succ`, limits by `infra_713s_wt_limit` (aec.tex 3062 "maintain a common ambient
 containing the original list and the already constructed witnessing chain ... At limits take the
 coherent unions"). -/
-theorem infra_713s_wt_prechain (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wt_prechain (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -438,7 +438,7 @@ open FirstOrder Cardinal
 /-- Lemma 7.12 (existence, arbitrary scheme): a bounded product-independent list has a
 witnessing chain. -/
 theorem infra_713s_witness {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -482,7 +482,7 @@ open FirstOrder Cardinal
 /-- **Theorem 7.13 (1), uniqueness (arbitrary scheme).** The whole type of a bounded
 product-independent list of finite tuples is determined by the product data on finite sublists. -/
 theorem infra_713s_unique {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -538,7 +538,7 @@ open FirstOrder Cardinal
 
 /-- A tied-free lift of the whole type is determined by its finite projections (witnessed uniqueness at the receiving base). -/
 theorem infra_713s_lift_det {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -548,9 +548,9 @@ theorem infra_713s_lift_det {K : AbstractElementaryClass.{u}} {S : SystemShape.{
         ∀ (B : W.Object μ hμ)
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
             (hf : W.permitted (X := X) (Y := B) f)
-            (q : TupleOver K S W hμ B) (eq : L.whole.idx ≃ q.idx),
+            (q : GaloisTypeRep K S W hμ B) (eq : L.whole.idx ≃ q.idx),
           General.IsTiedFree f L.whole q eq → q.ν = μ →
-          ∀ (q' : TupleOver K S W hμ B) (eq' : q.idx ≃ q'.idx),
+          ∀ (q' : GaloisTypeRep K S W hμ B) (eq' : q.idx ≃ q'.idx),
             q'.ν = μ →
             (∀ (ι : Type u) [Finite ι] (ix : ι → q.idx), Function.Injective ix →
               SameGaloisType (q.reindex ix) (q'.reindex (fun s => eq' (ix s)))
@@ -655,7 +655,7 @@ open FirstOrder Cardinal
 
 /-- If every finite sublist of the mark is tied free over the union, the whole mark is. -/
 theorem infra_713s_cont_whole {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -663,10 +663,10 @@ theorem infra_713s_cont_whole {K : AbstractElementaryClass.{u}} {S : SystemShape
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ],
         General.ProductIndependentTied L → #(Σ i, L.indexAt i) < μ →
       ∀ μ' (hμ' : μ' ∈ W.eligible), μ' ∈ Cl.tail → μ' ∈ T → μ ≤ μ' →
-      ∀ (C' : General.SameLevelChain W hμ')
+      ∀ (C' : General.LevelKChain W hμ')
         (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ' (C'.obj 0 C'.hlim.1)))
         (_hg : W.permitted (X := X) (Y := C'.obj 0 C'.hlim.1) g)
-        (b : TupleOver K S W hμ' C'.unionObj) (e : L.whole.idx ≃ b.idx),
+        (b : GaloisTypeRep K S W hμ' C'.unionObj) (e : L.whole.idx ≃ b.idx),
         b.ν = μ' →
         General.IsTiedFreeMixed g L.whole
           (b.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)) e →
@@ -693,7 +693,7 @@ theorem infra_713s_cont_whole {K : AbstractElementaryClass.{u}} {S : SystemShape
   obtain ⟨ν1, hν1, host, incl, hincl, idx, val⟩ := b
   dsimp only at hb
   subst hb
-  let b' : TupleOver K S W hμ' C'.unionObj := ⟨ν1, hν1, host, incl, hincl, idx, val⟩
+  let b' : GaloisTypeRep K S W hμ' C'.unionObj := ⟨ν1, hν1, host, incl, hincl, idx, val⟩
   let p0 := b'.restrict (C'.toUnion 0 C'.hlim.1) (C'.toUnion_arrow 0 C'.hlim.1)
   let L0 : TupleList W hμ' (C'.obj 0 C'.hlim.1) :=
     { δ := L.δ, host := p0.host, incl := p0.incl, incl_arrow := p0.incl_arrow,
@@ -777,7 +777,7 @@ open FirstOrder Cardinal
 type along a permitted `f : X → B` is product-independent and is the unique whole type over `B`
 with the lifted finite data. -/
 theorem infra_713s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -787,10 +787,10 @@ theorem infra_713s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         ∀ (B : W.Object μ hμ)
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ B))
             (hf : W.permitted (X := X) (Y := B) f)
-            (q : TupleOver K S W hμ B) (eq : L.whole.idx ≃ q.idx),
+            (q : GaloisTypeRep K S W hμ B) (eq : L.whole.idx ≃ q.idx),
           General.IsTiedFree f L.whole q eq → q.ν = μ →
           (∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-            ∃ (joint : TupleOver K S W hμ B)
+            ∃ (joint : GaloisTypeRep K S W hμ B)
               (E : (Σ s, ((q.reindex (fun a : L.indexAt (ix s) => eq ⟨ix s, a⟩))).idx) ≃
                 joint.idx),
               General.IsFiniteProductTied n
@@ -798,7 +798,7 @@ theorem infra_713s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
               SameGaloisType
                 (q.reindex (fun p : Σ s : Fin n, L.indexAt (ix s) => eq ⟨ix p.1, p.2⟩)) joint E
                 (Equiv.refl _)) ∧
-          ∀ (q' : TupleOver K S W hμ B) (eq' : q.idx ≃ q'.idx),
+          ∀ (q' : GaloisTypeRep K S W hμ B) (eq' : q.idx ≃ q'.idx),
             q'.ν = μ →
             (∀ (ι : Type u) [Finite ι] (ix : ι → q.idx), Function.Injective ix →
               SameGaloisType (q.reindex ix) (q'.reindex (fun s => eq' (ix s)))
@@ -841,7 +841,7 @@ open FirstOrder Cardinal
 /-- **Theorem 7.13 (2) (arbitrary scheme).** The marked marginal `tp(b/X)` of a bounded
 product-independent list of finite tuples satisfies Definition 7.7. -/
 theorem infra_713s_continuity {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧

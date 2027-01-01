@@ -26,11 +26,11 @@ open FirstOrder Cardinal
 /-- If `F` forces `x` and `S` is a nonempty maximal independent subset of `F`,
 then `x` does not independently extend `S`. The omitting model of `S` supplied
 by Lemma 10.4 retains every point of `F` and still omits `x`. -/
-theorem infra_10_5_maximal_extend (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_5_maximal_extend (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0)
+    (hls0 : lsNumber K ≤ D.lam0)
     (F : Set M.carrier) (hFin : F.Finite) (hFP : F ⊆ {x | InPointSet D M incl x})
     (x : M.carrier) (hx : InPointSet D M incl x) (hFor : Forces D M incl F x)
     (S : Set M.carrier) (hmax : MaximallyIndependent (pointIndep D M incl) F S)
@@ -77,7 +77,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-private theorem finiteIndependent_nil {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem finiteIndependent_nil {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier) :
     FiniteIndependent D M incl [] := by
   refine ⟨List.nodup_nil, fun _ h => by simp at h, ?_⟩
@@ -85,7 +85,7 @@ private theorem finiteIndependent_nil {K : AbstractElementaryClass.{u}} (D : Min
   have hnil : ys = [] := List.map_eq_nil_iff.mp hys
   simpa [hnil] using D.empty N f
 
-theorem finiteIndependent_singleton {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem finiteIndependent_singleton {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (hM : K.Mem M)
     {x : M.carrier} (hx : InPointSet D M incl x) : FiniteIndependent D M incl [x] := by
@@ -106,7 +106,7 @@ theorem finiteIndependent_singleton {K : AbstractElementaryClass.{u}} (D : Minim
   exact hiff.mpr hright
 
 /-- A point of `P(M)` lies outside the image of `M₀`, so the empty set does not force it. -/
-private theorem not_forces_empty {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem not_forces_empty {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (hM : K.Mem M)
     {x : M.carrier} (hx : InPointSet D M incl x) : ¬ Forces D M incl ∅ x := by
@@ -133,7 +133,7 @@ private theorem not_forces_empty {K : AbstractElementaryClass.{u}} (D : MinimalD
     hN D.inM0 (K.strong_refl _ hN) hf0 hcard D.card_eq hface hhit
   exact hb_out d hd
 
-private theorem pointIndep_empty {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem pointIndep_empty {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier) :
     pointIndep D M incl (∅ : Set M.carrier) := by
   refine ⟨[], finiteIndependent_nil D M incl, ?_⟩
@@ -141,7 +141,7 @@ private theorem pointIndep_empty {K : AbstractElementaryClass.{u}} (D : MinimalD
   simp
 
 /-- A finite set has an inclusion-maximal `pointIndep` subset. -/
-theorem exists_maximal_independent {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem exists_maximal_independent {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (F : Set M.carrier) (hF : F.Finite) :
     ∃ S : Set M.carrier, MaximallyIndependent (pointIndep D M incl) F S := by
@@ -194,11 +194,11 @@ theorem exists_maximal_independent {K : AbstractElementaryClass.{u}} (D : Minima
     have hy' : y ∈ s := Finset.mem_coe.mp (show y ∈ (s : Set M.carrier) from hs ▸ hy)
     exact hmax y hy'
 
-theorem infra_10_5_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_5_forces (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) :
+    (hls0 : lsNumber K ≤ D.lam0) :
     let P := {x | InPointSet D M incl x}
     let cl := pointClosure D M incl
     ∀ F : Set M.carrier, F.Finite → F ⊆ P → ∀ x, x ∈ P → (x ∈ cl F ↔ Forces D M incl F x) := by
@@ -271,7 +271,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-private theorem closure_mono {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem closure_mono {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     {A B : Set M.carrier} (hAB : A ⊆ B) :
     pointClosure D M incl A ⊆ pointClosure D M incl B := by
@@ -280,7 +280,7 @@ private theorem closure_mono {K : AbstractElementaryClass.{u}} (D : MinimalData 
     simpa [pointClosure] using hx
   simpa [pointClosure] using And.intro hx'.1 (InClosure.mono hAB hx'.2)
 
-private theorem forces_mono_pregeom_idem {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem forces_mono_pregeom_idem {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     {F G : Set M.carrier} {x : M.carrier} (hFG : F ⊆ G)
     (h : Forces D M incl F x) : Forces D M incl G x := by
@@ -290,17 +290,17 @@ private theorem forces_mono_pregeom_idem {K : AbstractElementaryClass.{u}} (D : 
     W f Dmod d0 dW hW hDm hf hdW hcardW hcardD hface
     (fun a ha c hc => hhit a (hFG ha) c hc)
 
-private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+private theorem closure_iff_forces (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) :
+    (hls0 : lsNumber K ≤ D.lam0) :
     ∀ F : Set M.carrier, F.Finite → F ⊆ {x | InPointSet D M incl x} →
       ∀ x, x ∈ {x | InPointSet D M incl x} →
         (x ∈ pointClosure D M incl F ↔ Forces D M incl F x) := by
   simpa using infra_10_5_forces K D hD M incl hM hstrong hcard hls0
 
-private theorem point_extends_empty {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem point_extends_empty {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (hM : K.Mem M)
     {x : M.carrier} (hx : InPointSet D M incl x) :
@@ -310,7 +310,7 @@ private theorem point_extends_empty {K : AbstractElementaryClass.{u}} (D : Minim
   intro z
   simp [List.mem_singleton, Set.mem_singleton_iff]
 
-private theorem point_not_closure_empty {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem point_not_closure_empty {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (hD : D.ProductAxioms) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (hM : K.Mem M)
     {x : M.carrier} (hx : InPointSet D M incl x) :
@@ -324,11 +324,11 @@ private theorem point_not_closure_empty {K : AbstractElementaryClass.{u}} (D : M
   have hS0 : S = ∅ := Set.subset_empty_iff.mp (hF0 ▸ hmax.1)
   exact hnot (by simpa [hS0] using point_extends_empty D hD M incl hM hx)
 
-theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_5_pregeom_idem (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) :
+    (hls0 : lsNumber K ≤ D.lam0) :
     ∀ F : Set M.carrier, F ⊆ {x | InPointSet D M incl x} →
       pointClosure D M incl (pointClosure D M incl F) ⊆ pointClosure D M incl F := by
   intro F hFP x hx
@@ -454,7 +454,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-private theorem closure_mono_rel_closed {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem closure_mono_rel_closed {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     {A B : Set M.carrier} (hAB : A ⊆ B) :
     pointClosure D M incl A ⊆ pointClosure D M incl B := by
@@ -463,21 +463,21 @@ private theorem closure_mono_rel_closed {K : AbstractElementaryClass.{u}} (D : M
     simpa [pointClosure] using hx
   simpa [pointClosure] using And.intro hx'.1 (InClosure.mono hAB hx'.2)
 
-private theorem closure_iff_forces_rel_closed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+private theorem closure_iff_forces_rel_closed (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) :
+    (hls0 : lsNumber K ≤ D.lam0) :
     ∀ G : Set M.carrier, G.Finite → G ⊆ {z | InPointSet D M incl z} →
       ∀ z, InPointSet D M incl z →
         (z ∈ pointClosure D M incl G ↔ Forces D M incl G z) := by
   simpa using infra_10_5_forces K D hD M incl hM hstrong hcard hls0
 
-theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0)
+    (hls0 : lsNumber K ≤ D.lam0)
     (A : Model K.τ) (fA : Language.Embedding K.τ D.M0.carrier A.carrier)
     (g : Language.Embedding K.τ A.carrier M.carrier)
     (hA : K.Mem A) (hfA : K.Strong fA) (hg : K.Strong g) (hcomp : g.comp fA = incl)
@@ -485,7 +485,7 @@ theorem infra_10_5_rel_closed (K : AbstractElementaryClass.{u}) [CategoricalUnbo
     (hx : x ∈ pointClosure D M incl (g '' {a | InPointSet D A fA a})) :
     ∃ a, InPointSet D A fA a ∧ g a = x := by
   classical
-  have hinf : ℵ₀ ≤ D.lam0 := (isLSBound_ls K).1.trans hls0
+  have hinf : ℵ₀ ≤ D.lam0 := (hasLSTBound_lsNumber K).1.trans hls0
   have hxpair : InPointSet D M incl x ∧
       InClosure (pointIndep D M incl) (g '' {a | InPointSet D A fA a}) x := by
     simpa [pointClosure] using hx
@@ -632,7 +632,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-private theorem closure_mono_exch_finite {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem closure_mono_exch_finite {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     {A B : Set M.carrier} (hAB : A ⊆ B) :
     pointClosure D M incl A ⊆ pointClosure D M incl B := by
@@ -641,7 +641,7 @@ private theorem closure_mono_exch_finite {K : AbstractElementaryClass.{u}} (D : 
     simpa [pointClosure] using hz
   simpa [pointClosure] using And.intro hz'.1 (InClosure.mono hAB hz'.2)
 
-private theorem in_closure_of_finite {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+private theorem in_closure_of_finite {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     {A : Set M.carrier} {z : M.carrier} (hz : InPointSet D M incl z)
     {H : Set M.carrier} (hH : H ⊆ A) (hfin : H.Finite)
@@ -649,21 +649,21 @@ private theorem in_closure_of_finite {K : AbstractElementaryClass.{u}} (D : Mini
     z ∈ pointClosure D M incl A := by
   simpa [pointClosure] using And.intro hz ⟨H, hH, hfin, hInf⟩
 
-private theorem closure_iff_forces_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+private theorem closure_iff_forces_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) :
+    (hls0 : lsNumber K ≤ D.lam0) :
     ∀ G : Set M.carrier, G.Finite → G ⊆ {z | InPointSet D M incl z} →
       ∀ z, InPointSet D M incl z →
         (z ∈ pointClosure D M incl G ↔ Forces D M incl G z) := by
   simpa using infra_10_5_forces K D hD M incl hM hstrong hcard hls0
 
-theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_5_exch_finite (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0)
+    (hls0 : lsNumber K ≤ D.lam0)
     (F : Set M.carrier) (hFin : F.Finite) (hFP : F ⊆ {z | InPointSet D M incl z})
     (x y : M.carrier) (hx : InPointSet D M incl x) (hy : InPointSet D M incl y)
     (hyF : y ∉ F) (hxcl : x ∈ pointClosure D M incl (insert y F))
@@ -788,8 +788,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_5_pregeom_mono (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_5_pregeom_mono (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M) :
     ∀ F G : Set M.carrier, F ⊆ G → pointClosure D M incl F ⊆ pointClosure D M incl G := by

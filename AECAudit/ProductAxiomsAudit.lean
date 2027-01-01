@@ -9,7 +9,7 @@ public import AEC.Section10.ProductAxioms
 # Product clauses of Definition 10.3 (statement audit)
 
 * `setsProduct`: on the AEC of all sets, `p₀` = "a new element", products = duplicate-free lists
-  of new elements. It satisfies `MinimalData.ProductAxioms` (`setsProduct_productAxioms`), so the
+  of new elements. It satisfies `MinimalTypeData.ProductAxioms` (`setsProduct_productAxioms`), so the
   axioms are consistent and non-vacuous.
 * `noPairs_not_productAxioms`: the `noPairs` counterexample to the old Lemma 10.4 / Theorem 10.5
   violates `ProductAxioms.step`, so it is excluded by the restated hypotheses.
@@ -27,7 +27,7 @@ open FirstOrder Cardinal
 set_option linter.unusedVariables false
 
 /-- Honest product copies on the AEC of all sets. -/
-noncomputable abbrev setsProduct : MinimalData allSetsAEC.{u} :=
+noncomputable abbrev setsProduct : MinimalTypeData allSetsAEC.{u} :=
   { setsMinimal.{u} with
     productCopies := fun M f l => l.Nodup ∧ ∀ a ∈ l, a ∉ Set.range f
     singleton := fun M f a => by

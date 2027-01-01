@@ -18,14 +18,14 @@ open scoped Ordinal
 
 /-- Ordinal positions in the finite codes of realizing terms, transported from a soft copy
 of `H(β)` back to ordinal indices below `β`. -/
-noncomputable def ordinalSupportOf {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+noncomputable def ordinalSupportOf {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {β : _root_.Ordinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I]
     (e : HOrder β ≃o I) (S : Set (E.obj I).carrier) : Set β.ToType :=
   ⋃ x ∈ S, ⋃ p ∈ Set.range (supportTermOf E x).pos,
     (fun i : OrdIndex β => Ordinal.ToType.mk (asIio i)) ''
       (hSupport (e.symm p) : Set (OrdIndex β))
 
-theorem ordinalSupportOf_card {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem ordinalSupportOf_card {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {β : _root_.Ordinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I]
     (e : HOrder β ≃o I) {a : Cardinal.{u}} (ha : aleph0 ≤ a)
     (S : Set (E.obj I).carrier) (hS : #S ≤ a) :
@@ -97,7 +97,7 @@ noncomputable def softPush {δ β : _root_.Ordinal.{u}}
   OrderEmbedding.ofStrictMono (fun i => eβ (φ (eδ.symm i))) fun i j hij => by
     exact (eβ.lt_iff_lt).mpr ((φ.lt_iff_lt).mpr ((eδ.symm.lt_iff_lt).mpr hij))
 
-theorem softPush_strong {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+theorem softPush_strong {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {δ β : _root_.Ordinal.{u}} {I J : Type u}
     [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (eδ : HOrder δ ≃o I) (eβ : HOrder β ≃o J) (φ : HOrder δ ↪o HOrder β) :
@@ -127,7 +127,7 @@ theorem exists_profile_delta {θ a : Cardinal.{u}} (ha : aleph0 ≤ a) {β : _ro
 /-- The canonical record of `xs` on `J`, placed into `I` along `softPush`, still realizes the
 image tuple. Occupancy is transported by the hypothesis from Lemma 3.8. -/
 theorem realizes_canonical_softPush {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ)
+    (E : EMBlueprint K) {θ : Cardinal.{u}} (hθ : aleph0 ≤ θ)
     {δ β : _root_.Ordinal.{u}} {I J : Type u}
     [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (eδ : HOrder δ ≃o J) (eβ : HOrder β ≃o I) (φH : HOrder δ ↪o HOrder β)

@@ -7,11 +7,11 @@ import Mathlib.Tactic.Linter.Style
 @[expose] public section
 
 /-!
-# Minimal data on the AEC of all sets (statement audit)
+# A minimal Galois type package on the AEC of all sets (statement audit)
 
 `setsMinimal`: `M₀ = ℕ`, `λ₀ = ℵ₀`, `realizes M f a := a ∉ range f` (the unique nonalgebraic
 type), `Δ := True`, and `productCopies` chosen as `[]`, singletons that realize, or any list of
-length `≥ 2`. Every `MinimalData` axiom holds; the abstract interface does not tie
+length `≥ 2`. Every `MinimalTypeData` axiom holds; the abstract interface does not tie
 `productCopies` to independence.
 -/
 
@@ -74,7 +74,7 @@ theorem amalgRight_inj {A N1 N2 : Type u} (g1 : A → N1) (g2 : A → N2) (a1 : 
       exact congrArg Subtype.val (Sum.inr_injective h)
 
 /-- Minimal data on `allSetsAEC`. -/
-noncomputable abbrev setsMinimal : MinimalData allSetsAEC.{u} where
+noncomputable abbrev setsMinimal : MinimalTypeData allSetsAEC.{u} where
   lam0 := ℵ₀
   M0 := natModel
   inM0 := trivial
@@ -151,7 +151,7 @@ noncomputable def ptd (X : Type u) : PointedModel allSetsAEC.{u} setsMinimal.{u}
 /-- Proposition 10.7 as stated is false: `productCopies` (abstract) accepts `[a, a]`, but an
 independent list is duplicate-free. -/
 theorem proposition_10_7_false :
-    ¬ ∀ (K : AbstractElementaryClass.{u}) (D : MinimalData K) (B : PointedModel K D)
+    ¬ ∀ (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) (B : PointedModel K D)
       (xs : List B.M.carrier),
       FiniteIndependent D B.M B.copy xs ↔ D.productCopies B.M B.copy xs := by
   intro H

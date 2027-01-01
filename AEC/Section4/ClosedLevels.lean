@@ -19,7 +19,7 @@ Proposition 4.8 (`IsClosurePoint {D.t, g} μ`).
 * `exists_strong_of_nat_exhaustion`: a model which is the union of a countable increasing
   family of strong submodels maps strongly into `G` as soon as the submodels do, coherently
   (the chain and common-upper-bound axioms, through `directLimit_in_class`).
-* `StableDiagram.exists_transport`: Proposition 4.2 at a categoricity cardinal `γ = ‖G‖`: a
+* `StabilizedTypeDiagram.exists_transport`: Proposition 4.2 at a categoricity cardinal `γ = ‖G‖`: a
   diagram match between a tuple of a model `M`, `‖M‖ ≥ γ`, and a tuple of `G` is implemented
   by a strong map into `G` of a strong `γ`-submodel of `M` containing any prescribed further
   tuple of length at most `γ`.
@@ -112,10 +112,10 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-- **Proposition 4.3 at a closure point.** `K` is categorical at every closure point above
 `ℓ`. -/
-theorem categorical_of_closurePoint [CategoricalUnbounded K] (D : StableDiagram K)
+theorem categorical_of_closurePoint [CategoricalInUnboundedlyMany K] (D : StabilizedTypeDiagram K)
     {g : Cardinal.{u} → Cardinal.{u}} {μ : Cardinal.{u}} (hμ : IsClosurePoint {D.t, g} μ)
-    (hℓ : ls K < μ) : Categorical K μ := by
-  haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
+    (hℓ : lsNumber K < μ) : Categorical K μ := by
+  haveI : HasArbitrarilyLargeModels K := arbitrarilyLarge_of_categoricalUnbounded K
   exact (prop43_hull_back_and_forth K D μ hℓ hμ.working.countableCof fun σ hσ hσμ =>
     (hμ.closed D.t (Set.mem_insert _ _)).below σ hσ hσμ).1
 
@@ -130,7 +130,7 @@ theorem strong_factorEmbedding {M₀ M₁ M₂ : Model K.τ}
   K.coherence (factorEmbedding f₀₂ f₁₂ himg) f₀₂ f₁₂ hf₀₂ hf₁₂
     (factorEmbedding_comp f₀₂ f₁₂ himg)
 
-theorem factorEmbedding_apply {L : Tau.{u}} {A B C : Type u}
+theorem factorEmbedding_apply {L : Vocabulary.{u}} {A B C : Type u}
     [L.Structure A] [L.Structure B] [L.Structure C]
     (f : A ↪[L] C) (g : B ↪[L] C) (himg : ∀ a, ∃ b, g b = f a) (a : A) :
     g (factorEmbedding f g himg a) = f a :=
@@ -227,9 +227,9 @@ theorem exists_strong_of_nat_exhaustion {B G : Model K.τ} (hB : K.Mem B) (hG : 
 `‖M‖ ≥ γ`. If the tuples `xs` of `M` and `ys` of `G`, of length at most `τ`, have the same
 diagram, a strong `γ`-submodel `N` of `M` containing `xs` and any further tuple `ws` of length
 at most `γ` maps strongly into `G`, taking `xs` to `ys`. -/
-theorem StableDiagram.exists_transport (D : StableDiagram K) {τ : Cardinal.{u}}
+theorem StabilizedTypeDiagram.exists_transport (D : StabilizedTypeDiagram K) {τ : Cardinal.{u}}
     {α β : Type u} {M G : Model K.τ} (hM : K.Mem M) (hG : K.Mem G) (hτ : aleph0 ≤ τ)
-    (hα : #α ≤ τ) (hcat : Categorical K (Model.card G)) (hls : ls K ≤ Model.card G)
+    (hα : #α ≤ τ) (hcat : Categorical K (Model.card G)) (hls : lsNumber K ≤ Model.card G)
     (hGc : D.t τ ≤ Model.card G) (hMG : Model.card G ≤ Model.card M)
     (xs : α → M.carrier) (ys : α → G.carrier)
     (hsame : D.same hα hM hG (hGc.trans hMG) hGc xs ys)
@@ -238,7 +238,7 @@ theorem StableDiagram.exists_transport (D : StableDiagram K) {τ : Cardinal.{u}}
       (φ : Language.Embedding K.τ N.carrier G.carrier),
       K.Mem N ∧ Model.card N = Model.card G ∧ K.Strong i ∧ K.Strong φ ∧
       (∀ a, ∃ x, i x = xs a ∧ φ x = ys a) ∧ ∀ b, ∃ x, i x = ws b := by
-  have hγinf : aleph0 ≤ Model.card G := (isLSBound_ls K).1.trans hls
+  have hγinf : aleph0 ≤ Model.card G := (hasLSTBound_lsNumber K).1.trans hls
   have hαγ : #α ≤ Model.card G := (hα.trans (sigma_lt_t D hτ).le).trans hGc
   have hT : #↥(Set.range xs ∪ Set.range ws) ≤ Model.card G := by
     refine (mk_union_le _ _).trans ?_

@@ -35,7 +35,7 @@ variable {K : AbstractElementaryClass.{u}}
 theorem infra_72_diagramEq_of_sameGalois
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2)
     {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
@@ -110,8 +110,8 @@ theorem infra_722_isFreeLift_of_ext
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : q.idx ≃ qB.idx)
     (hqν : q.ν = μ) (hBν : qB.ν = μ)
     (hidxμ : #q.idx < μ)
@@ -122,7 +122,7 @@ theorem infra_722_isFreeLift_of_ext
   have infra_72_majority_congr
       {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
       {A : P.scheme.Object μ hμ}
-      {p : TupleOver K oneVertexShape P.scheme hμ A}
+      {p : GaloisTypeRep K oneVertexShape P.scheme hμ A}
       (seq : ApproximationSequence p) {ι : Type u}
       (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
       {ν₁ ν₂ : Cardinal.{u}} {hν₁ : ν₁ ∈ P.eligible} {hν₂ : ν₂ ∈ P.eligible}
@@ -166,10 +166,10 @@ theorem infra_722_isFreeLift_of_ext
     funext t; cases t with
     | inl i =>
       simp only [Sum.map_inl, alignJoint, Equiv.refl_symm, Equiv.refl_apply, typeJoint,
-        TupleOver.restrict, infra_612_anchored, pushParams]
+        GaloisTypeRep.restrict, infra_612_anchored, pushParams]
     | inr j =>
       simp only [Sum.map_inr, alignJoint, Equiv.refl_symm, Equiv.refl_apply, typeJoint,
-        TupleOver.restrict, SystemArrow.comp, infra_612_anchored, pushParams, id_eq]
+        GaloisTypeRep.restrict, SystemArrow.comp, infra_612_anchored, pushParams, id_eq]
       rfl
   have hDE : P.scheme.DiagramEq (X := q.host) (Y := qB.host)
       (typeJoint (p := q) Z0)
@@ -188,11 +188,11 @@ def IsRestrictIsolatingFragment
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B) {uIdx cIdx ι : Type u}
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) {uIdx cIdx ι : Type u}
     (e : qB.idx ≃ uIdx ⊕ cIdx)
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) : Prop :=
   #ι < μ ∧
-    ∀ (qB' : TupleOver K oneVertexShape P.scheme hμ B) (e' : qB'.idx ≃ uIdx ⊕ cIdx),
+    ∀ (qB' : GaloisTypeRep K oneVertexShape P.scheme hμ B) (e' : qB'.idx ≃ uIdx ⊕ cIdx),
       qB'.ν = μ →
       SameGaloisType (qB.marginal e) (qB'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
       P.scheme.DiagramEq (X := qB.host) (Y := qB'.host)
@@ -208,11 +208,11 @@ theorem infra_722_free_transfer
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
     {uIdx cIdx : Type u}
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (e : q.idx ≃ uIdx ⊕ cIdx)
     {ι : Type u} (Ziso : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
     (hIso : IsIsolatingFragment q e Ziso)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : q.idx ≃ qB.idx)
     (hqν : q.ν = μ) (hBν : qB.ν = μ)
     (hidx : #q.idx ≤ σ) (hidxμ : #q.idx < μ)
@@ -224,14 +224,14 @@ theorem infra_722_free_transfer
       IsRestrictIsolatingFragment f hf qB (eB.symm.trans e) (pushParams f Ziso) := by
   classical
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let τ : Cardinal.{u} :=
-    max (max (P.g σ + ls K) (#ι + 1)) (max (testCardinal b P.g σ) aleph0)
+    max (max (P.g σ + lsNumber K) (#ι + 1)) (max (testCardinal b P.g σ) aleph0)
   have hτ : ℵ₀ ≤ τ := (le_max_right _ _).trans (le_max_right _ _)
   have hτμ : τ < μ := by
     have hg : P.g σ < μ :=
       (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
-    have hgls : P.g σ + ls K < μ := add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ)
+    have hgls : P.g σ + lsNumber K < μ := add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ)
     have hι1 : #ι + 1 < μ :=
       add_lt_of_lt (P.aleph0_le hμ) hιμ (one_lt_aleph0.trans_le (P.aleph0_le hμ))
     have hb : b < μ := max_lt (P.ls_lt hμ) (P.aleph0_lt hμ)
@@ -259,9 +259,9 @@ theorem infra_722_free_transfer
           ((le_max_left _ _).trans (le_max_right _ _))
       exact hστ.le.trans (Order.le_succ _)
     exact hmul.trans_lt (by rw [hκσ]; exact hκμ)
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ := by
-    have hβ : max (max σ τ) (max (ls K) ℵ₀) < μ :=
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ := by
+    have hβ : max (max σ τ) (max (lsNumber K) ℵ₀) < μ :=
       max_lt (max_lt hσlt hτμ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
     exact hrec.2 _ hβ
   obtain ⟨seq, hseqτ, hseqκ⟩ :=
@@ -282,7 +282,7 @@ theorem infra_722_free_transfer
     exact this.trans hidx
   have hidxBμ : #qB.idx < μ := (Cardinal.mk_congr eB).symm.trans_lt hidxμ
   have absorb : ∀ {base : P.scheme.Object μ hμ}
-      {t1 t2 : TupleOver K oneVertexShape P.scheme hμ base} {ι : Type u}
+      {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ base} {ι : Type u}
       {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι},
       SameGaloisType t1 t2 (e1.trans e2.symm) (Equiv.refl t2.idx) →
       SameGaloisType t1 t2 e1 e2 := by
@@ -297,7 +297,7 @@ theorem infra_722_free_transfer
       try simp [Equiv.symm_trans_apply, Equiv.trans_apply, Equiv.symm_symm,
         Equiv.apply_symm_apply, Equiv.refl_symm, Equiv.refl_apply]
   have emit : ∀ {base : P.scheme.Object μ hμ}
-      {t1 t2 : TupleOver K oneVertexShape P.scheme hμ base} {ι : Type u}
+      {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ base} {ι : Type u}
       {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι},
       SameGaloisType t1 t2 e1 e2 →
       SameGaloisType t1 t2 (e1.trans e2.symm) (Equiv.refl t2.idx) := by
@@ -323,16 +323,16 @@ theorem infra_722_free_transfer
       rcases hMarg' with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
       refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, ?_, fun i => ?_⟩
       · intro v
-        simp only [TupleOver.restrict, TupleOver.marginal, SystemArrow.comp]
+        simp only [GaloisTypeRep.restrict, GaloisTypeRep.marginal, SystemArrow.comp]
         ext x
         exact DFunLike.congr_fun (hcomm v) (f.onVertex v x)
       · have hv := hval i
-        simp only [TupleOver.restrict, TupleOver.marginal] at hv ⊢
+        simp only [GaloisTypeRep.restrict, GaloisTypeRep.marginal] at hv ⊢
         exact hv
     exact SameGaloisType.trans_via (P := P) h1 h2 σ hσ hσlt hidxu hrec
-      (by simpa [TupleOver.marginal, ← hqν] using hqν)
-      (by simpa [TupleOver.restrict, TupleOver.marginal, ← hBν] using hBν)
-      (by simpa [TupleOver.restrict, TupleOver.marginal, ← hB'ν] using hB'ν)
+      (by simpa [GaloisTypeRep.marginal, ← hqν] using hqν)
+      (by simpa [GaloisTypeRep.restrict, GaloisTypeRep.marginal, ← hBν] using hBν)
+      (by simpa [GaloisTypeRep.restrict, GaloisTypeRep.marginal, ← hB'ν] using hB'ν)
   have hDER : P.scheme.DiagramEq (X := q.host) (Y := (qB'.restrict f hf).host)
       (alignJoint e (typeJoint (p := q) Ziso))
       (alignJoint eB' (typeJoint (p := qB'.restrict f hf) Ziso)) := by
@@ -360,10 +360,10 @@ theorem infra_722_free_transfer
       funext t; cases t with
       | inl i =>
         simp only [Sum.map_inl, alignJoint, Equiv.refl_symm, Equiv.refl_apply, typeJoint,
-          TupleOver.restrict, infra_612_anchored, pushParams]
+          GaloisTypeRep.restrict, infra_612_anchored, pushParams]
       | inr j =>
         simp only [Sum.map_inr, alignJoint, Equiv.refl_symm, Equiv.refl_apply, typeJoint,
-          TupleOver.restrict, SystemArrow.comp, infra_612_anchored, pushParams, id_eq]
+          GaloisTypeRep.restrict, SystemArrow.comp, infra_612_anchored, pushParams, id_eq]
         rfl
     have h1' : P.scheme.DiagramEq (X := q.host) (Y := qB.host)
         (typeJoint (p := q) Ziso)
@@ -406,7 +406,7 @@ theorem infra_722_free_transfer
         funext t; cases t with
         | inl _ => rfl
         | inr j =>
-          simp only [alignJoint, typeJoint, pushParams, TupleOver.restrict, SystemArrow.comp]
+          simp only [alignJoint, typeJoint, pushParams, GaloisTypeRep.restrict, SystemArrow.comp]
           rfl
       rw [hEq]
       exact hDE'
@@ -432,9 +432,9 @@ theorem infra_722_free_transfer
       (eB.symm.trans (eB'.trans e.symm).symm) (Equiv.refl qB'.idx) :=
     SameGaloisType.trans_via (P := P) hL hR σ hσ hσlt
       ((Cardinal.mk_congr eB).symm.trans_le hidx) hrec
-      (by simpa [TupleOver.restrict, ← hBν] using hBν)
+      (by simpa [GaloisTypeRep.restrict, ← hBν] using hBν)
       hqν
-      (by simpa [TupleOver.restrict, ← hB'ν] using hB'ν)
+      (by simpa [GaloisTypeRep.restrict, ← hB'ν] using hB'ν)
   have hequiv :
       (eB.symm.trans e).trans eB'.symm = eB.symm.trans (eB'.trans e.symm).symm := by
     ext i
@@ -452,7 +452,7 @@ needs demoted same-head). -/
 theorem infra_72_lemma (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) :
     ∃ T, ∃ hT : Tail P.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A)
+        (q : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) A)
         {uIdx c0Idx c1Idx : Type u}
         (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
         q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
@@ -464,7 +464,7 @@ theorem infra_72_lemma (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0
               (P.scheme.asSystem (Tail.mem hT hμ) A)
               (P.scheme.asSystem (Tail.mem hT hμ) B))
             (hf : P.scheme.permitted (X := A) (Y := B) f)
-            (qB : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) B)
+            (qB : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) B)
             (eB : q.idx ≃ qB.idx),
             qB.ν = μ →
             SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →

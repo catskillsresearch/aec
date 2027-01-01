@@ -30,7 +30,7 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-- The level of the base is at most the level of any host over it. -/
 theorem infra_611_le_nu {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ} (t : TupleOver K oneVertexShape P.scheme hμ A) : μ ≤ t.ν := by
+    {A : P.scheme.Object μ hμ} (t : GaloisTypeRep K oneVertexShape P.scheme hμ A) : μ ≤ t.ν := by
   have a := P.scheme.vertex_card hμ A PUnit.unit
   have b := P.scheme.vertex_card t.hν t.host PUnit.unit
   exact a.symm.le.trans
@@ -54,7 +54,7 @@ theorem infra_611_dEq_comp {P : SingleModelData K} {μ ν : Cardinal.{u}}
 at any smaller length bound `τ' < ν`. -/
 noncomputable def infra_611_seqTransport {P : SingleModelData K} {ν : Cardinal.{u}}
     {hν : ν ∈ P.eligible} {A : P.scheme.Object ν hν}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hν A} (e' : t2.idx ≃ t1.idx)
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hν A} (e' : t2.idx ≃ t1.idx)
     (h : SameGaloisType t1 t2 (Equiv.refl t1.idx) e') (seq : ApproximationSequence t1)
     (τ' : Cardinal.{u}) (hτle : τ' ≤ seq.τ) (hτ' : τ' < ν) (hidx : #t1.idx < ν) :
     ApproximationSequence t2 where
@@ -109,10 +109,10 @@ theorem infra_611_tied_mixed
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ)
     {κI : Type u} (I : κI → q.idx → Occurrence K oneVertexShape (P.scheme.asSystem hν A))
-    (χ : Cardinal.{u}) (hχ : P.g σ + ls K ≤ χ) (hχν : χ < ν)
+    (χ : Cardinal.{u}) (hχ : P.g σ + lsNumber K ≤ χ) (hχν : χ < ν)
     (hκ : χ + ℵ₀ < #κI) (hκν : #κI < ν)
     (hmaj : ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
       #ι ≤ χ →
@@ -276,11 +276,11 @@ theorem lemma_6_11 {K : AbstractElementaryClass.{u}}
         (f : SystemArrow K oneVertexShape
           (P.scheme.asSystem _ A) (P.scheme.asSystem _ B))
         (hf : P.scheme.permitted (X := A) (Y := B) f)
-        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) B)
+        (q : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) B)
         {κI : Type u} (I : κI → q.idx → Occurrence K oneVertexShape (P.scheme.asSystem _ A))
         (χ : Cardinal.{u}),
         q.ν = μ → #q.idx ≤ σ →
-        testCardinal (max (ls K) ℵ₀) P.g σ ≤ χ → χ < ν →
+        testCardinal (max (lsNumber K) ℵ₀) P.g σ ≤ χ → χ < ν →
         χ + ℵ₀ < #κI → #κI < ν →
         (∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem _ B)),
           #ι ≤ χ →

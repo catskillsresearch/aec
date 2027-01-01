@@ -95,7 +95,7 @@ marked cube scheme with boundary completion, let `a : X → Y`, `b : X → Z` be
 `h : ∂Y → ∂Z` a mark-preserving boundary map with `h ∘ ∂a = ∂b`. Every bounded list `t` of
 boundary occurrences of `Y` has the same Galois type over `X` as its image under `h`. -/
 theorem CubeScheme.boundary_type_of_completion {K : AbstractElementaryClass.{u}}
-    [CategoricalUnbounded K] {n : ℕ} (C : CubeScheme K n) (hC : C.IsMarked) :
+    [CategoricalInUnboundedlyMany K] {n : ℕ} (C : CubeScheme K n) (hC : C.IsMarked) :
     ∃ T, EligibleSubclass C.W.eligible T ∧
       ∀ μ (hμ : μ ∈ C.W.eligible), μ ∈ T → C.BoundaryCompletionAt hμ →
         ∀ (X Y Z : C.W.Object μ hμ)

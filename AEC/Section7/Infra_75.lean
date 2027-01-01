@@ -1569,7 +1569,7 @@ A vertex supplies the comparison of host levels with the amalgam (`vertex_card`)
 theorem diagramEq_typeJoint_of_sameGalois
     {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} (W : WorkingScheme K S)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ base} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K S W hμ base} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (v : S.Vertex) (h : SameGaloisType t1 t2 e1 e2)
     {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ base))
@@ -1838,7 +1838,7 @@ theorem infra_75_forth_freshpoint {K : AbstractElementaryClass.{u}} {S : SystemS
     refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
     intro i
     have hv := hval i
-    simp only [asTuple, seqJoint, TupleOver.marginal, q, q₂, Equiv.refl_symm,
+    simp only [asTuple, seqJoint, GaloisTypeRep.marginal, q, q₂, Equiv.refl_symm,
       Equiv.refl_apply] at hv ⊢
     exact hv
   have hAQ : alignJoint (Equiv.refl q.idx) (typeJoint (p := q) Z) =

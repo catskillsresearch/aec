@@ -45,16 +45,16 @@ open FirstOrder Cardinal
 
 section NaturalDiagramAPI
 
-variable {K : AbstractElementaryClass.{u}} {E : OrderPresentation K} {D : StableDiagram K}
+variable {K : AbstractElementaryClass.{u}} {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
 variable {I₁ I₂ : Type u} [LinearOrder I₁] [LinearOrder I₂] [Nonempty I₁] [Nonempty I₂]
   {γ γ' : Type u} {σ τ : Cardinal.{u}} {hσ : #γ ≤ σ}
 
 /-- Natural diagram equality passes to sublists and reindexings, and is compatible with a
 change of the bound: a diagram match in a presentation of categoricity size above both
 thresholds is implemented by a strong map (Proposition 4.2). -/
-theorem SameNaturalDiagram.relevel [CategoricalUnbounded K] (hσinf : aleph0 ≤ σ)
+theorem SameNaturalDiagram.relevel [CategoricalInUnboundedlyMany K] (hσinf : aleph0 ≤ σ)
     (hτinf : aleph0 ≤ τ)
-    {t : γ → SupportTerm E.lab E.arity I₁} {s : γ → SupportTerm E.lab E.arity I₂}
+    {t : γ → EMTerm E.lab E.arity I₁} {s : γ → EMTerm E.lab E.arity I₂}
     (h : SameNaturalDiagram K E D σ hσ t s) (hγ' : #γ' ≤ τ) (ι : γ' → γ) :
     SameNaturalDiagram K E D τ hγ' (fun c => t (ι c)) (fun c => s (ι c)) := by
   obtain ⟨J, linJ, nonJ, f, g, hcJ, hMJ, hsame⟩ := h
@@ -71,14 +71,14 @@ theorem SameNaturalDiagram.relevel [CategoricalUnbounded K] (hσinf : aleph0 ≤
   exact h
 
 /-- Lists of terms with the same realizations have the same natural diagram. -/
-theorem sameNaturalDiagram_of_realize_eq (t t' : γ → SupportTerm E.lab E.arity I₁)
+theorem sameNaturalDiagram_of_realize_eq (t t' : γ → EMTerm E.lab E.arity I₁)
     (h : ∀ c, E.realize (t c) = E.realize (t' c)) :
     SameNaturalDiagram K E D σ hσ t t' := by
   obtain ⟨L, linL, nonL, e, hcard⟩ := exists_large_extension E I₁ (D.t σ)
   have hM : K.Mem (E.obj L) := orderPresentation_obj_mem E L
   refine ⟨L, linL, nonL, e, e, hcard, hM, ?_⟩
-  have heq : (fun a => E.realize (SupportTerm.along e (t a))) =
-      fun a => E.realize (SupportTerm.along e (t' a)) := by
+  have heq : (fun a => E.realize (EMTerm.along e (t a))) =
+      fun a => E.realize (EMTerm.along e (t' a)) := by
     funext a
     rw [← E.realize_along, ← E.realize_along, h a]
   rw [heq]
@@ -88,7 +88,7 @@ theorem sameNaturalDiagram_of_realize_eq (t t' : γ → SupportTerm E.lab E.arit
 natural diagram match: amalgamate the two index orders. -/
 theorem sameNaturalDiagram_of_same_realize {X : Type u} [LinearOrder X] (hσinf : aleph0 ≤ σ)
     (e₁ : X ↪o I₁) (e₂ : X ↪o I₂)
-    (t : γ → SupportTerm E.lab E.arity I₁) (s : γ → SupportTerm E.lab E.arity I₂)
+    (t : γ → EMTerm E.lab E.arity I₁) (s : γ → EMTerm E.lab E.arity I₂)
     (hc₁ : D.t σ ≤ Model.card (E.obj I₁)) (hc₂ : D.t σ ≤ Model.card (E.obj I₂))
     (hM₁ : K.Mem (E.obj I₁)) (hM₂ : K.Mem (E.obj I₂))
     (h : D.same hσ hM₁ hM₂ hc₁ hc₂ (fun a => E.realize (t a)) (fun a => E.realize (s a))) :
@@ -100,10 +100,10 @@ theorem sameNaturalDiagram_of_same_realize {X : Type u} [LinearOrder X] (hσinf 
     hc₁.trans (mk_le_of_injective (E.map F).injective)
   refine ⟨L, linL, inferInstance, F, H, hc, hM, ?_⟩
   have h1 := D.of_strong hσ hM₁ hM hc₁ hc (fun a => E.realize (t a))
-    (fun a => E.realize (SupportTerm.along F (t a))) (E.map F) hσinf (E.map_strong F)
+    (fun a => E.realize (EMTerm.along F (t a))) (E.map F) hσinf (E.map_strong F)
     (fun a => E.realize_along F (t a))
   have h2 := D.of_strong hσ hM₂ hM hc₂ hc (fun a => E.realize (s a))
-    (fun a => E.realize (SupportTerm.along H (s a))) (E.map H) hσinf (E.map_strong H)
+    (fun a => E.realize (EMTerm.along H (s a))) (E.map H) hσinf (E.map_strong H)
     (fun a => E.realize_along H (s a))
   exact D.trans hσ hM hM₁ hM hc hc₁ hc _ _ _ (D.symm hσ hM₁ hM hc₁ hc _ _ h1)
     (D.trans hσ hM₁ hM₂ hM hc₁ hc₂ hc _ _ _ h h2)
@@ -117,8 +117,8 @@ section Pullback
 variable {lab : Type u} {arity : lab → ℕ} {X L : Type u} [LinearOrder X] [LinearOrder L]
 
 /-- Read a term over a suborder `h : X ↪o L` containing all its positions. -/
-noncomputable def SupportTerm.pullback (h : X ↪o L) (t : SupportTerm lab arity L)
-    (ht : termSupport t ⊆ Set.range h) : SupportTerm lab arity X where
+noncomputable def EMTerm.pullback (h : X ↪o L) (t : EMTerm lab arity L)
+    (ht : termSupport t ⊆ Set.range h) : EMTerm lab arity X where
   label := t.label
   pos := fun k => Classical.choose (ht (Set.mem_range_self k))
   increasing := fun a b hab => h.lt_iff_lt.mp (by
@@ -126,9 +126,9 @@ noncomputable def SupportTerm.pullback (h : X ↪o L) (t : SupportTerm lab arity
       Classical.choose_spec (ht (Set.mem_range_self b))]
     exact t.increasing hab)
 
-theorem SupportTerm.along_pullback (h : X ↪o L) (t : SupportTerm lab arity L)
-    (ht : termSupport t ⊆ Set.range h) : SupportTerm.along h (t.pullback h ht) = t :=
-  SupportTerm.ext_of_label_eq rfl fun k => Classical.choose_spec (ht (Set.mem_range_self k))
+theorem EMTerm.along_pullback (h : X ↪o L) (t : EMTerm lab arity L)
+    (ht : termSupport t ⊆ Set.range h) : EMTerm.along h (t.pullback h ht) = t :=
+  EMTerm.ext_of_label_eq rfl fun k => Classical.choose_spec (ht (Set.mem_range_self k))
 
 end Pullback
 
@@ -136,22 +136,22 @@ end Pullback
 
 section Agree
 
-variable {K : AbstractElementaryClass.{u}} (E : OrderPresentation K) (D : StableDiagram K)
+variable {K : AbstractElementaryClass.{u}} (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
 
 /-- **Agreement on `X`.** The placements `P`, `P'` over `I` have the same natural diagram with
 every list of parameters supported in the set `X` of positions. For `X = Set.univ` this says
 that `P` and `P'` have the same placed comparison over `E(I)`. -/
 def Placement.AgreeOn {I : Type u} [LinearOrder I] [Nonempty I] {α : Type u}
     (P P' : Placement E.lab E.arity I α) (X : Set I) : Prop :=
-  ∀ ⦃β : Type u⦄ (par : β → SupportTerm E.lab E.arity I) (τ : Cardinal.{u}) (_ : aleph0 ≤ τ)
+  ∀ ⦃β : Type u⦄ (par : β → EMTerm E.lab E.arity I) (τ : Cardinal.{u}) (_ : aleph0 ≤ τ)
     (hj : #(α ⊕ β) ≤ τ), (∀ b, termSupport (par b) ⊆ X) →
     SameNaturalDiagram K E D τ hj (P.joint par) (P'.joint par)
 
 /-- **Proposition 4.8, as a property of `g`.** Over every well-order `I`, two placements of a
 tuple of length at most an infinite `σ` whose natural diagrams agree over every set of at
 most `g σ` positions of `I` have the same placed comparison over all of `E(I)`. -/
-def PlacedTester (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) (g : Cardinal.{u} → Cardinal.{u}) : Prop :=
+def PlacedTester (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) (g : Cardinal.{u} → Cardinal.{u}) : Prop :=
   ∀ ⦃I : Type u⦄ [LinearOrder I] [Nonempty I] [WellFoundedLT I] ⦃α : Type u⦄
     (σ : Cardinal.{u}), aleph0 ≤ σ → #α ≤ σ → ∀ P P' : Placement E.lab E.arity I α,
       (∀ X : Set I, #X ≤ g σ → P.AgreeOn E D P' X) → P.AgreeOn E D P' Set.univ
@@ -170,21 +170,21 @@ theorem Placement.AgreeOn.mono {P P' : Placement E.lab E.arity I α} {X Y : Set 
 theorem Placement.AgreeOn.along {P₁ P₁' P₂ P₂' : Placement E.lab E.arity I α} {X : Set I}
     (hag : P₁.AgreeOn E D P₁' X) (h : P₁.J ↪o P₂.J) (h' : P₁'.J ↪o P₂'.J)
     (hf : ∀ i, h (P₁.f i) = P₂.f i) (hf' : ∀ i, h' (P₁'.f i) = P₂'.f i)
-    (hz : ∀ a, SupportTerm.along h (P₁.z a) = P₂.z a)
-    (hz' : ∀ a, SupportTerm.along h' (P₁'.z a) = P₂'.z a) :
+    (hz : ∀ a, EMTerm.along h (P₁.z a) = P₂.z a)
+    (hz' : ∀ a, EMTerm.along h' (P₁'.z a) = P₂'.z a) :
     P₂.AgreeOn E D P₂' X := by
   intro β par τ hτ hj hpar
   have h1 := (hag par τ hτ hj hpar).along hτ h h'
-  have e1 : (fun c => SupportTerm.along h (P₁.joint par c)) = P₂.joint par := by
+  have e1 : (fun c => EMTerm.along h (P₁.joint par c)) = P₂.joint par := by
     funext c
     rcases c with a | b
     · exact hz a
-    · exact SupportTerm.ext_of_label_eq rfl fun k => hf ((par b).pos k)
-  have e2 : (fun c => SupportTerm.along h' (P₁'.joint par c)) = P₂'.joint par := by
+    · exact EMTerm.ext_of_label_eq rfl fun k => hf ((par b).pos k)
+  have e2 : (fun c => EMTerm.along h' (P₁'.joint par c)) = P₂'.joint par := by
     funext c
     rcases c with a | b
     · exact hz' a
-    · exact SupportTerm.ext_of_label_eq rfl fun k => hf' ((par b).pos k)
+    · exact EMTerm.ext_of_label_eq rfl fun k => hf' ((par b).pos k)
   rw [e1, e2] at h1
   exact h1
 
@@ -196,25 +196,25 @@ theorem Placement.AgreeOn.of_base_change {P₁ P₁' : Placement E.lab E.arity I
     {P₂ P₂' : Placement E.lab E.arity I₂ α} (hI : I₁ ↪o I₂) (h : P₁.J ↪o P₂.J)
     (h' : P₁'.J ↪o P₂'.J)
     (hf : ∀ i, h (P₁.f i) = P₂.f (hI i)) (hf' : ∀ i, h' (P₁'.f i) = P₂'.f (hI i))
-    (hz : ∀ a, SupportTerm.along h (P₁.z a) = P₂.z a)
-    (hz' : ∀ a, SupportTerm.along h' (P₁'.z a) = P₂'.z a)
+    (hz : ∀ a, EMTerm.along h (P₁.z a) = P₂.z a)
+    (hz' : ∀ a, EMTerm.along h' (P₁'.z a) = P₂'.z a)
     {X : Set I₁} (hag : P₂.AgreeOn E D P₂' (hI '' X)) : P₁.AgreeOn E D P₁' X := by
   intro β par τ hτ hj hpar
-  have h2 := hag (fun b => SupportTerm.along hI (par b)) τ hτ hj (by
+  have h2 := hag (fun b => EMTerm.along hI (par b)) τ hτ hj (by
     rintro b _ ⟨k, rfl⟩
     exact ⟨(par b).pos k, hpar b (Set.mem_range_self k), rfl⟩)
-  have e1 : P₂.joint (fun b => SupportTerm.along hI (par b)) =
-      fun c => SupportTerm.along h (P₁.joint par c) := by
+  have e1 : P₂.joint (fun b => EMTerm.along hI (par b)) =
+      fun c => EMTerm.along h (P₁.joint par c) := by
     funext c
     rcases c with a | b
     · exact (hz a).symm
-    · exact SupportTerm.ext_of_label_eq rfl fun k => (hf ((par b).pos k)).symm
-  have e2 : P₂'.joint (fun b => SupportTerm.along hI (par b)) =
-      fun c => SupportTerm.along h' (P₁'.joint par c) := by
+    · exact EMTerm.ext_of_label_eq rfl fun k => (hf ((par b).pos k)).symm
+  have e2 : P₂'.joint (fun b => EMTerm.along hI (par b)) =
+      fun c => EMTerm.along h' (P₁'.joint par c) := by
     funext c
     rcases c with a | b
     · exact (hz' a).symm
-    · exact SupportTerm.ext_of_label_eq rfl fun k => (hf' ((par b).pos k)).symm
+    · exact EMTerm.ext_of_label_eq rfl fun k => (hf' ((par b).pos k)).symm
   rw [e1, e2] at h2
   exact sameNaturalDiagram_of_along h h' h2
 
@@ -226,13 +226,13 @@ def Placement.reindex {lab : Type u} {arity : lab → ℕ} (P : Placement lab ar
   z := fun a => P.z (ε a)
 
 theorem Placement.reindex_joint {lab : Type u} {arity : lab → ℕ} (P : Placement lab arity I α)
-    (ε : α' → α) {β : Type u} (par : β → SupportTerm lab arity I) :
+    (ε : α' → α) {β : Type u} (par : β → EMTerm lab arity I) :
     (P.reindex ε).joint par = fun c => P.joint par (Sum.map ε id c) := by
   funext c
   rcases c with a | b <;> rfl
 
 /-- Agreement passes to sublists and reindexings of the placed tuples. -/
-theorem Placement.AgreeOn.reindex [CategoricalUnbounded K] {P P' : Placement E.lab E.arity I α}
+theorem Placement.AgreeOn.reindex [CategoricalInUnboundedlyMany K] {P P' : Placement E.lab E.arity I α}
     {X : Set I} (h : P.AgreeOn E D P' X) (ε : α' → α) :
     (P.reindex ε).AgreeOn E D (P'.reindex ε) X := by
   intro β par τ hτ hj hpar
@@ -258,9 +258,9 @@ structure FrozenData (lab : Type u) (arity : lab → ℕ) (σ : Cardinal.{u}) wh
   /-- The positions of `T` which belong to the base order. -/
   base : Set ↥T
   /-- The first tuple. -/
-  z : ↥A → SupportTerm lab arity ↥T
+  z : ↥A → EMTerm lab arity ↥T
   /-- The second tuple. -/
-  z' : ↥A → SupportTerm lab arity ↥T
+  z' : ↥A → EMTerm lab arity ↥T
 
 attribute [instance] FrozenData.ord
 
@@ -297,14 +297,14 @@ variable {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {F : FrozenDat
     Placement lab arity W.I ↥F.A where
   J := W.L
   f := W.e
-  z := fun a => SupportTerm.along W.ιT (F.z a)
+  z := fun a => EMTerm.along W.ιT (F.z a)
 
 /-- The second placement of a layout. -/
 @[reducible] def plc' {v : LowerSet ↥F.T → Ordinal.{u}} (W : Layout F v) :
     Placement lab arity W.I ↥F.A where
   J := W.L
   f := W.e
-  z := fun a => SupportTerm.along W.ιT (F.z' a)
+  z := fun a => EMTerm.along W.ιT (F.z' a)
 
 /-- **Coordinatewise domination gives an order embedding** of the smaller configuration into
 the larger one, fixing `T` and preserving the base positions. -/
@@ -415,7 +415,7 @@ end Layout
 
 section Bound
 
-variable {K : AbstractElementaryClass.{u}} (E : OrderPresentation K) (D : StableDiagram K)
+variable {K : AbstractElementaryClass.{u}} (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
   {σ : Cardinal.{u}}
 
 /-- The class of ordinal vectors of Proposition 4.8: the slot lengths of the configurations
@@ -479,7 +479,7 @@ end Bound
 
 section Testing
 
-variable {K : AbstractElementaryClass.{u}} {E : OrderPresentation K} {D : StableDiagram K}
+variable {K : AbstractElementaryClass.{u}} {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
   {I : Type u} [LinearOrder I] [Nonempty I] {L : Type u} [LinearOrder L]
   {α : Type u} {σ : Cardinal.{u}}
 
@@ -496,11 +496,11 @@ theorem nonempty_orderIso_toType (W : Type u) [LinearOrder W] [WellFoundedLT W] 
 at most `σ` has size at most `σ`; relabel it, and the index set, on the fixed set of size
 `σ`. -/
 theorem exists_frozenData {lab : Type u} {arity : lab → ℕ} (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ)
-    (e : I ↪o L) (z z' : α → SupportTerm lab arity L) :
+    (e : I ↪o L) (z z' : α → EMTerm lab arity L) :
     ∃ (F : FrozenData lab arity σ) (ιT : ↥F.T ↪o L) (ε : α ≃ ↥F.A),
       (∀ t, ιT t ∈ Set.range e ↔ t ∈ F.base) ∧
-      (∀ a, SupportTerm.along ιT (F.z (ε a)) = z a) ∧
-      (∀ a, SupportTerm.along ιT (F.z' (ε a)) = z' a) := by
+      (∀ a, EMTerm.along ιT (F.z (ε a)) = z a) ∧
+      (∀ a, EMTerm.along ιT (F.z' (ε a)) = z' a) := by
   classical
   have hTcard : #↥(tupleSupport z ∪ tupleSupport z') ≤ σ :=
     (mk_union_le _ _).trans (add_le_of_le hσinf
@@ -535,10 +535,10 @@ theorem exists_frozenData {lab : Type u} {arity : lab → ℕ} (hσinf : aleph0 
             z := fun a => (z (ε.symm a)).pullback ιT (hz _)
             z' := fun a => (z' (ε.symm a)).pullback ιT (hz' _) },
     ιT, ε, fun t => Iff.rfl, fun a => ?_, fun a => ?_⟩
-  · change SupportTerm.along ιT ((z (ε.symm (ε a))).pullback ιT (hz _)) = z a
-    rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
-  · change SupportTerm.along ιT ((z' (ε.symm (ε a))).pullback ιT (hz' _)) = z' a
-    rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
+  · change EMTerm.along ιT ((z (ε.symm (ε a))).pullback ιT (hz _)) = z a
+    rw [EMTerm.along_pullback, Equiv.symm_apply_apply]
+  · change EMTerm.along ιT ((z' (ε.symm (ε a))).pullback ιT (hz' _)) = z' a
+    rw [EMTerm.along_pullback, Equiv.symm_apply_apply]
 
 variable [WellFoundedLT I]
 
@@ -548,13 +548,13 @@ image of the base order of the witness is a set of positions of `I` of size at m
 `frozenBound E D F` over which the natural diagrams already differ. -/
 theorem exists_small_disagreement_of_frozen (F : FrozenData E.lab E.arity σ) (e : I ↪o L)
     (ιT : ↥F.T ↪o L) (hbase : ∀ t, ιT t ∈ Set.range e ↔ t ∈ F.base)
-    (hbad : ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.z a) } :
+    (hbad : ¬ ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.z a) } :
         Placement E.lab E.arity I ↥F.A).AgreeOn E D
-      { J := L, f := e, z := fun a => SupportTerm.along ιT (F.z' a) } Set.univ) :
+      { J := L, f := e, z := fun a => EMTerm.along ιT (F.z' a) } Set.univ) :
     ∃ X : Set I, #X ≤ frozenBound E D F ∧
-      ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.z a) } :
+      ¬ ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.z a) } :
           Placement E.lab E.arity I ↥F.A).AgreeOn E D
-        { J := L, f := e, z := fun a => SupportTerm.along ιT (F.z' a) } X := by
+        { J := L, f := e, z := fun a => EMTerm.along ιT (F.z' a) } X := by
   classical
   -- restrict the joint order to the union of `T` and of the base
   let L' : Set L := Set.range ιT ∪ Set.range e
@@ -599,12 +599,12 @@ theorem exists_small_disagreement_of_frozen (F : FrozenData E.lab E.arity σ) (e
     rw [hcomm]
     rfl
   · intro a
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    refine EMTerm.ext_of_label_eq rfl fun k => ?_
     change incl (hL (W.ιT ((F.z a).pos k))) = ιT ((F.z a).pos k)
     rw [hT]
     rfl
   · intro a
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    refine EMTerm.ext_of_label_eq rfl fun k => ?_
     change incl (hL (W.ιT ((F.z' a).pos k))) = ιT ((F.z' a).pos k)
     rw [hT]
     rfl
@@ -613,30 +613,30 @@ theorem exists_small_disagreement_of_frozen (F : FrozenData E.lab E.arity σ) (e
 extension `e : I ↪o L` of a well-order with unequal placed comparisons over `E(I)` already
 have different natural diagrams over a set of at most `frozenBoundAt E D σ` positions of
 `I`. -/
-theorem exists_small_disagreement [CategoricalUnbounded K] (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ)
-    (e : I ↪o L) (z z' : α → SupportTerm E.lab E.arity L)
+theorem exists_small_disagreement [CategoricalInUnboundedlyMany K] (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ)
+    (e : I ↪o L) (z z' : α → EMTerm E.lab E.arity L)
     (hbad : ¬ ({ J := L, f := e, z := z } : Placement E.lab E.arity I α).AgreeOn E D
       { J := L, f := e, z := z' } Set.univ) :
     ∃ X : Set I, #X ≤ frozenBoundAt E D σ ∧
       ¬ ({ J := L, f := e, z := z } : Placement E.lab E.arity I α).AgreeOn E D
         { J := L, f := e, z := z' } X := by
   obtain ⟨F, ιT, ε, hbase, hzF, hzF'⟩ := exists_frozenData hσinf hα e z z'
-  have hQbad : ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.z a) } :
+  have hQbad : ¬ ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.z a) } :
         Placement E.lab E.arity I ↥F.A).AgreeOn E D
-      { J := L, f := e, z := fun a => SupportTerm.along ιT (F.z' a) } Set.univ := by
+      { J := L, f := e, z := fun a => EMTerm.along ιT (F.z' a) } Set.univ := by
     intro hag
     have h := hag.reindex ε
-    have e1 : (fun a => SupportTerm.along ιT (F.z (ε a))) = z := funext hzF
-    have e2 : (fun a => SupportTerm.along ιT (F.z' (ε a))) = z' := funext hzF'
+    have e1 : (fun a => EMTerm.along ιT (F.z (ε a))) = z := funext hzF
+    have e2 : (fun a => EMTerm.along ιT (F.z' (ε a))) = z' := funext hzF'
     simp only [Placement.reindex, e1, e2] at h
     exact hbad h
   obtain ⟨X, hXcard, hXbad⟩ := exists_small_disagreement_of_frozen F e ιT hbase hQbad
   refine ⟨X, hXcard.trans (frozenBound_le_frozenBoundAt E D F), fun hag => hXbad ?_⟩
   have h := hag.reindex ε.symm
-  have e1 : (fun a => z (ε.symm a)) = fun a => SupportTerm.along ιT (F.z a) := by
+  have e1 : (fun a => z (ε.symm a)) = fun a => EMTerm.along ιT (F.z a) := by
     funext a
     rw [← hzF, Equiv.apply_symm_apply]
-  have e2 : (fun a => z' (ε.symm a)) = fun a => SupportTerm.along ιT (F.z' a) := by
+  have e2 : (fun a => z' (ε.symm a)) = fun a => EMTerm.along ιT (F.z' a) := by
     funext a
     rw [← hzF', Equiv.apply_symm_apply]
   simp only [Placement.reindex, e1, e2] at h
@@ -654,8 +654,8 @@ union `T` of the two supports, the labels and supports, and the positions of `T`
 an ordinal vector; domination gives an embedding of configurations (`Layout.exists_embedding`)
 and natural diagrams respect it (`Placement.AgreeOn.of_base_change`); Lemma 4.7 gives a set
 of witnesses. -/
-theorem exists_placedTester [CategoricalUnbounded K] (E : OrderPresentation K)
-    (D : StableDiagram K) :
+theorem exists_placedTester [CategoricalInUnboundedlyMany K] (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) :
     ∃ g : Cardinal.{u} → Cardinal.{u},
       (∀ σ τ, σ ≤ τ → g σ ≤ g τ) ∧ (∀ σ, aleph0 ≤ g σ) ∧ PlacedTester K E D g := by
   refine ⟨placedTestBound E D, fun σ τ h => placedTestBound_mono E D h,
@@ -663,9 +663,9 @@ theorem exists_placedTester [CategoricalUnbounded K] (E : OrderPresentation K)
   intro I _ _ _ α σ hσinf hα P P' hsmall
   by_contra hbad
   obtain ⟨L, linL, F, H, hFH⟩ := exists_linearOrder_amalgam P.f P'.f
-  have hQbad : ¬ ({ J := L, f := P.f.trans F, z := fun a => SupportTerm.along F (P.z a) } :
+  have hQbad : ¬ ({ J := L, f := P.f.trans F, z := fun a => EMTerm.along F (P.z a) } :
         Placement E.lab E.arity I α).AgreeOn E D
-      { J := L, f := P.f.trans F, z := fun a => SupportTerm.along H (P'.z a) } Set.univ := by
+      { J := L, f := P.f.trans F, z := fun a => EMTerm.along H (P'.z a) } Set.univ := by
     intro hag
     refine hbad (Placement.AgreeOn.of_base_change (OrderIso.refl I).toOrderEmbedding F H
       (fun i => rfl) (fun i => (hFH i).symm) (fun a => rfl) (fun a => rfl)

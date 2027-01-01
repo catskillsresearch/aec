@@ -24,7 +24,7 @@ open FirstOrder Cardinal
 and, in an actual coupling (a tuple `x` hosted at the level of `Y`), the bounded `x` has the
 (tied) product with `b` over `X`, then `tp(x/Y)` is tied free from `X`. -/
 theorem general_proposition_7_5_scheme_product_free {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {X Y : W.Object μ hμ}
@@ -32,7 +32,7 @@ theorem general_proposition_7_5_scheme_product_free {K : AbstractElementaryClass
         (hf : W.permitted (X := X) (Y := Y) f) {bIdx : Type u}
         (b : bIdx → Occurrence K S (W.asSystem hμ Y)),
         #bIdx < μ → AllDominated f hf bIdx b →
-      ∀ x : TupleOver K S W hμ Y, x.ν = μ → #x.idx < μ →
+      ∀ x : GaloisTypeRep K S W hμ Y, x.ν = μ → #x.idx < μ →
         General.IsProductTied (x.restrict f hf) (General.infra_75_markOver f hf x b)
           (General.infra_75_jointOver f hf x b) (Equiv.refl _) →
         General.IsTiedFreeMixed f (x.restrict f hf) x (Equiv.refl _) := by

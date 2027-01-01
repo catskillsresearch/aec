@@ -28,7 +28,7 @@ structure SchemeFace {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Proposition 11.7** ("with its actual system isomorphisms and its arrows from Definition
 11.1"): the scheme's own presentation of an object `X` as a pointed geometric system. -/
-structure GLFace {K : AbstractElementaryClass.{u}} (D : MinimalData K) {S : SystemShape.{u}}
+structure GLFace {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) {S : SystemShape.{u}}
     (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
     (n : ℕ) (L : Set (Finset (Fin n))) where
   G : GeometricSystem K n L
@@ -60,7 +60,7 @@ def SchemeFacesAgree {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 `PointedSystemMap`: the witnessing partitions are not named) are the same map of vertices. -/
 def SchemeFacesAgreeP {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {X : W.Object μ hμ} {Y : W.Object ν hν} {D : MinimalData K} {n : ℕ}
+    {X : W.Object μ hμ} {Y : W.Object ν hν} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {Gx Gy : GeometricSystem K n L} {PX : Gx.IsPointed D}
     {PY : Gy.IsPointed D} (f : PointedSystemMap PX PY)
     (sf : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))

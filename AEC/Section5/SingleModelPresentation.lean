@@ -47,7 +47,7 @@ the same list of `E(L)` under the strong maps `E(F)`, `E(H)` (Proposition 4.2). 
 theorem term_natural (P : SingleModelData K) {μ ν : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hν : ν ∈ P.eligible) (I J : Type u) [LinearOrder I] [Nonempty I] [LinearOrder J] [Nonempty J]
     (hI : #I = μ) (hJ : #J = ν) {α : Type u} (hαμ : #α < μ) (hαν : #α < ν)
-    (t : α → SupportTerm P.E.lab P.E.arity I) (U : Set I) (hU : ∀ i a, (t i).pos a ∈ U)
+    (t : α → EMTerm P.E.lab P.E.arity I) (U : Set I) (hU : ∀ i a, (t i).pos a ∈ U)
     (ρ : ↥U ↪o J) :
     P.D.SameD (P.E.obj I) (P.E.obj J) (fun i => P.E.realize (t i))
       (fun i => P.E.realize ⟨(t i).label, fun a => ρ ⟨(t i).pos a, hU i a⟩,
@@ -72,18 +72,18 @@ theorem term_natural (P : SingleModelData K) {μ ν : Cardinal.{u}} (hμ : μ �
       · rw [max_eq_left h, ← hI]; exact Cardinal.mk_le_of_injective F.injective
   have hcL := card_obj_eq hρ ↥L hL
   have hαρ : #α < max μ ν := hαμ.trans_le (le_max_left _ _)
-  let t' : α → SupportTerm P.E.lab P.E.arity J := fun i => ⟨(t i).label,
+  let t' : α → EMTerm P.E.lab P.E.arity J := fun i => ⟨(t i).label,
     fun a => ρ ⟨(t i).pos a, hU i a⟩, fun _ _ h => ρ.strictMono ((t i).increasing h)⟩
   have h1 := sameD_of_strong hμ hρ (card_obj_eq hμ I hI) hcL (P.E.map F) (P.E.map_strong F)
     (fun i => P.E.realize (t i)) _ (fun i => P.E.realize_map F (t i)) hαμ hαρ
   have h2 := sameD_of_strong hν hρ (card_obj_eq hν J hJ) hcL (P.E.map H) (P.E.map_strong H)
     (fun i => P.E.realize (t' i)) _ (fun i => P.E.realize_map H (t' i)) hαν hαρ
   have heq : (fun i => P.E.realize (⟨(t' i).label, H ∘ (t' i).pos,
-      H.strictMono.comp (t' i).increasing⟩ : SupportTerm P.E.lab P.E.arity ↥L)) =
+      H.strictMono.comp (t' i).increasing⟩ : EMTerm P.E.lab P.E.arity ↥L)) =
       fun i => P.E.realize ⟨(t i).label, F ∘ (t i).pos, F.strictMono.comp (t i).increasing⟩ := by
     funext i
     congr 1
-    refine SupportTerm.ext_of_label_eq rfl (fun a => ?_)
+    refine EMTerm.ext_of_label_eq rfl (fun a => ?_)
     exact Subtype.ext (hFH ⟨(t i).pos a, hU i a⟩).symm
   rw [heq] at h2
   exact h1.trans h2.symm

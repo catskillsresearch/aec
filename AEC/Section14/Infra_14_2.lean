@@ -80,7 +80,7 @@ theorem plus142_pointClosure_image {α β : Type u} {indA : Set α → Prop} {in
   · rw [← hext]; exact hnx
 
 /-- A strong isomorphism carrying one copy of `M₀` to another carries the point set. -/
-theorem plus142_inPointSet_iso {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem plus142_inPointSet_iso {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     {M N : Model K.τ} (e : M.carrier ≃[K.τ] N.carrier)
     {incl : Language.Embedding K.τ D.M0.carrier M.carrier}
     {incl' : Language.Embedding K.τ D.M0.carrier N.carrier}
@@ -95,7 +95,7 @@ theorem plus142_inPointSet_iso {K : AbstractElementaryClass.{u}} (D : MinimalDat
   · simp only [Language.Embedding.comp_apply, Language.Equiv.coe_toEmbedding, hgb]
 
 /-- Finite independence (Definition 10.3) is carried by a strong isomorphism over `M₀`. -/
-theorem plus142_finiteIndependent_iso {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem plus142_finiteIndependent_iso {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     {M N : Model K.τ} (e : M.carrier ≃[K.τ] N.carrier)
     {incl : Language.Embedding K.τ D.M0.carrier M.carrier}
     {incl' : Language.Embedding K.τ D.M0.carrier N.carrier}
@@ -122,7 +122,7 @@ theorem plus142_finiteIndependent_iso {K : AbstractElementaryClass.{u}} (D : Min
       exact e.symm_apply_apply a
 
 /-- `pointIndep` is preserved and reflected by a strong isomorphism over `M₀`. -/
-theorem plus142_pointIndep_iso {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+theorem plus142_pointIndep_iso {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     {M N : Model K.τ} (e : M.carrier ≃[K.τ] N.carrier)
     {incl : Language.Embedding K.τ D.M0.carrier M.carrier}
     {incl' : Language.Embedding K.τ D.M0.carrier N.carrier}
@@ -151,7 +151,7 @@ theorem plus142_pointIndep_iso {K : AbstractElementaryClass.{u}} (D : MinimalDat
       exact hw
 
 /-- Closure in a pointed system vertex lies in its point set. -/
-theorem plus142_closure_sub_inP {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem plus142_closure_sub_inP {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (t : Finset (Fin n)) (S : Set (X.vertex t).carrier) :
     PointClosureOf (X.indep t) S ⊆ X.inP t := by
@@ -161,16 +161,16 @@ theorem plus142_closure_sub_inP {K : AbstractElementaryClass.{u}} {D : MinimalDa
   exact hys.inP x ((hmem x).1 rfl)
 
 /-- A pointed vertex contains a copy of `M₀`, so it has at least `λ₀` elements. -/
-theorem plus142_card_le {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem plus142_card_le {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (t : Finset (Fin n)) : D.lam0 ≤ Model.card (X.vertex t) := by
   rw [← D.card_eq]
   exact Cardinal.mk_le_of_injective (PX.copy t).injective
 
 /-- The inclusions of a pointed system preserve and reflect finite independence (aec.tex 4012). -/
-theorem plus142_indep_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    {X : GeometricSystem K n L} (PX : X.IsPointed D) (hls0 : ls K ≤ D.lam0)
+theorem plus142_indep_le (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
+    {X : GeometricSystem K n L} (PX : X.IsPointed D) (hls0 : lsNumber K ≤ D.lam0)
     {s t : Finset (Fin n)} (hst : s ⊆ t) (S : Set (X.vertex s).carrier) :
     pointIndep D (X.vertex s) (PX.copy s) S ↔
       pointIndep D (X.vertex t) (PX.copy t) (X.le hst '' S) :=
@@ -179,9 +179,9 @@ theorem plus142_indep_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     (PX.copy_strong t) (X.le_strong hst) (PX.copy_comm hst) S
 
 /-- The inclusions of a pointed system preserve and reflect points (aec.tex 4012). -/
-theorem plus142_point_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    {X : GeometricSystem K n L} (PX : X.IsPointed D) (hls0 : ls K ≤ D.lam0)
+theorem plus142_point_le (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
+    {X : GeometricSystem K n L} (PX : X.IsPointed D) (hls0 : lsNumber K ≤ D.lam0)
     {s t : Finset (Fin n)} (hst : s ⊆ t) (x : (X.vertex s).carrier) :
     InPointSet D (X.vertex s) (PX.copy s) x ↔
       InPointSet D (X.vertex t) (PX.copy t) (X.le hst x) := by
@@ -189,7 +189,7 @@ theorem plus142_point_le (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     plus142_indep_le K D hD PX hls0 hst, Set.image_singleton]
 
 /-- In a pointed system the vertex closure is the point closure of Definition 10.3. -/
-theorem plus142_pointClosureOf_eq {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem plus142_pointClosureOf_eq {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L}
     (PX : X.IsPointed D) (t : Finset (Fin n)) (S : Set (X.vertex t).carrier) :
     PointClosureOf (X.indep t) S = pointClosure D (X.vertex t) (PX.copy t) S := by
@@ -199,11 +199,11 @@ theorem plus142_pointClosureOf_eq {K : AbstractElementaryClass.{u}} {D : Minimal
 
 /-- A set of points all of whose finite subsets are independent is independent in the point
 matroid. -/
-theorem plus142_matroid_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem plus142_matroid_indep (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) {S : Set M.carrier}
+    (hls0 : lsNumber K ≤ D.lam0) {S : Set M.carrier}
     (h : ∀ F ⊆ S, F.Finite → pointIndep D M incl F) :
     (pointMatroid K D hD M incl hM hstrong hcard hls0).Indep S :=
   ⟨fun x hx => (pointIndep_singleton_iff D hD M incl hM x).1
@@ -211,9 +211,9 @@ theorem plus142_matroid_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbo
 
 /-- Reading a closure computed in a vertex in the top: the image of the closure lies in the
 matroid closure of the image (aec.tex 4031). -/
-theorem plus142_mclosure (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
-    {Y : GeometricSystem K n L} (PY : Y.IsPointed D) (hls0 : ls K ≤ D.lam0)
+theorem plus142_mclosure (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
+    {Y : GeometricSystem K n L} (PY : Y.IsPointed D) (hls0 : lsNumber K ≤ D.lam0)
     (t : Finset (Fin n)) {S S' : Set (Y.vertex t).carrier}
     (hS : S ⊆ {x | InPointSet D (Y.vertex t) (PY.copy t) x})
     (hS' : S' ⊆ PointClosureOf (Y.indep t) S) :
@@ -256,15 +256,15 @@ at most `|L| · κ_top = κ_top` elements.
 
 `hγ : ℵ₀ ≤ γ` is the standing choice of Section 14 (aec.tex, before Definition 14.1): "Fix a
 common uniform level γ from Theorem 13.5 ... In particular γ > λ₀", as in `theorem_14_3`. -/
-theorem infra_14_2_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+theorem infra_14_2_plus (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ κ : Cardinal.{u})
     (A : CardinalAssignment n L γ)
     (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : lsNumber K ≤ D.lam0)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ)
     (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
     (hcardX : ∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s)
@@ -648,8 +648,8 @@ theorem su_inClosure_preimage {α β : Type u} (f : α → β) (hf : Function.In
   · rw [IndependentlyExtends.image f hf hpres, hSeq]
     exact hxS
 
-theorem infra_14_2_su_system (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_14_2_su_system (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (PX : X.IsPointed D)
     (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier) (hbasX : PX.IsBasisPartition HX)
     (U : Finset (Fin n) → Model K.τ)
@@ -877,15 +877,15 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_2_partitions (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+theorem infra_14_2_partitions (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ κ : Cardinal.{u})
     (A : CardinalAssignment n L γ)
     (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : lsNumber K ≤ D.lam0)
     (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ) :
     ∃ (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
       (HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier),
@@ -897,8 +897,8 @@ theorem infra_14_2_partitions (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       PX.IsBasisPartition HX ∧ PY.IsBasisPartition HY ∧
       ∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
         (h.onFace s ht).toEmbedding '' HX s hs = HY s hs := by
-  have infra_14_2_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+  have infra_14_2_minus (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ}
       {L : Set (Finset (Fin n))} (γ κ : Cardinal.{u})
       (A : CardinalAssignment n L γ)
       (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
@@ -1047,15 +1047,15 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ}
     {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
     (A : CardinalAssignment n L γ)
     (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
     (hassign : ∀ s (hs : s ∈ L),
       X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+    (htop : Finset.univ ∈ L) (hγ : aleph0 ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -1182,7 +1182,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       exact hy'
   have infra_14_2_su_ls_closure (K : AbstractElementaryClass.{u}) {ι : Type} [Finite ι]
       (M : ι → Model K.τ) (hM : ∀ j, K.Mem (M j)) (χ : Cardinal.{u}) (hχ : aleph0 ≤ χ)
-      (hls : ls K ≤ χ)
+      (hls : lsNumber K ≤ χ)
       (R : (Σ j, (M j).carrier) → Set (Σ j, (M j).carrier)) (hR : ∀ x, (R x).Finite)
       (seed : Set (Σ j, (M j).carrier)) (hseed : #seed ≤ χ) :
       ∃ (U : ι → Model K.τ) (i : ∀ j, Language.Embedding K.τ (U j).carrier (M j).carrier),
@@ -1196,13 +1196,13 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     have hH : ∀ (T : Set E) (j : ι), ∃ N : Model K.τ,
         ∃ f : Language.Embedding K.τ N.carrier (M j).carrier,
           K.Mem N ∧ K.Strong f ∧ (∀ a ∈ slice T j, ∃ n, f n = a) ∧
-            Model.card N ≤ #(slice T j) + ls K :=
-      fun T j => (isLSBound_ls K).2.2 (M j) (hM j) (slice T j)
+            Model.card N ≤ #(slice T j) + lsNumber K :=
+      fun T j => (hasLSTBound_lsNumber K).2.2 (M j) (hM j) (slice T j)
     let HN : Set E → ι → Model K.τ := fun T j => Classical.choose (hH T j)
     let Hf : ∀ (T : Set E) (j : ι), Language.Embedding K.τ (HN T j).carrier (M j).carrier :=
       fun T j => Classical.choose (Classical.choose_spec (hH T j))
     have Hspec : ∀ T j, K.Mem (HN T j) ∧ K.Strong (Hf T j) ∧
-        (∀ a ∈ slice T j, ∃ n, Hf T j n = a) ∧ Model.card (HN T j) ≤ #(slice T j) + ls K :=
+        (∀ a ∈ slice T j, ∃ n, Hf T j n = a) ∧ Model.card (HN T j) ≤ #(slice T j) + lsNumber K :=
       fun T j => Classical.choose_spec (Classical.choose_spec (hH T j))
     let rng : Set E → Set E := fun T => {x | ∃ y, Hf T x.1 y = x.2}
     let next : Set E → Set E := fun T => T ∪ rng T ∪ ⋃ z ∈ rng T, R z
@@ -1270,12 +1270,12 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         have := (Hspec (T k) j).2.2.2
         simp only [Model.card] at this
         exact this.trans ((add_le_add ((hslice _ j).trans (hTc k)) hls).trans (add_eq_self hχ).le)
-  have infra_14_2_su_small (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+  have infra_14_2_su_small (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) {n : ℕ}
       {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
       (A : CardinalAssignment n L γ)
       (X : GeometricSystem K n L) (PX : X.IsPointed D)
-      (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+      (hγ : aleph0 ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
       (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
         ∀ Q : Set M.M.carrier,
           (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
@@ -1332,7 +1332,7 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     exact ⟨⟨⟨s, hst, hs⟩, z, hz⟩, rfl⟩
   classical
   have hχ0 : aleph0 ≤ χ := hγ.trans hχ
-  have hlsχ : ls K ≤ χ := hls0.trans (hγ0.le.trans hχ)
+  have hlsχ : lsNumber K ≤ χ := hls0.trans (hγ0.le.trans hχ)
   have hlam : D.lam0 ≤ χ := hγ0.le.trans hχ
   have hsmX := infra_14_2_su_small K D hD γ χ κ A X PX hγ hls0 hγ0 hγbasis hχ hχκ hsmall
     HX (fun s hs => (hcard s hs).1) hspanX hbasX

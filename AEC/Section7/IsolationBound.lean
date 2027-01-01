@@ -47,7 +47,7 @@ variable {K : AbstractElementaryClass.{u}}
 
 /-- Testing / approximation cardinal used to size the uniform fragment. -/
 noncomputable def infra_73_chi (P : SingleModelData K) (σ : Cardinal.{u}) : Cardinal.{u} :=
-  max (testCardinal (max (ls K) ℵ₀) P.g σ) (P.g σ + max (ls K) ℵ₀)
+  max (testCardinal (max (lsNumber K) ℵ₀) P.g σ) (P.g σ + max (lsNumber K) ℵ₀)
 
 /-- `h(σ)` dominates the approximation-family enumeration used as `Z₀`. -/
 noncomputable def infra_73_h (P : SingleModelData K) (σ : Cardinal.{u}) : Cardinal.{u} :=
@@ -88,7 +88,7 @@ def infra_73_isMove
     {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    {q : TupleOver K S W hμ A}
+    {q : GaloisTypeRep K S W hμ A}
     (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B))
     (Z0 : ι → Occurrence K S (W.asSystem hμ A)) : Prop :=
@@ -114,8 +114,8 @@ def IsTiedFree
     {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (q : TupleOver K S W hμ A)
-    (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hμ A)
+    (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) : Prop :=
   ∀ (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B))
@@ -136,11 +136,11 @@ set_option maxHeartbeats 800000 in
 theorem infra_73_competitor
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
     (hι : #ι < μ) (hnot : ¬ IsIsolatingFragment q e Z) :
-    ∃ (q' : TupleOver K oneVertexShape P.scheme hμ A) (e' : q'.idx ≃ uIdx ⊕ cIdx),
+    ∃ (q' : GaloisTypeRep K oneVertexShape P.scheme hμ A) (e' : q'.idx ≃ uIdx ⊕ cIdx),
       q'.ν = μ ∧
       SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) ∧
       P.scheme.DiagramEq (X := q.host) (Y := q'.host)
@@ -148,7 +148,7 @@ theorem infra_73_competitor
         (alignJoint e' (typeJoint (p := q') Z)) ∧
       ¬ SameGaloisType q q' e e' := by
   classical
-  have hforall : ¬ ∀ (q' : TupleOver K oneVertexShape P.scheme hμ A)
+  have hforall : ¬ ∀ (q' : GaloisTypeRep K oneVertexShape P.scheme hμ A)
       (e' : q'.idx ≃ uIdx ⊕ cIdx),
         q'.ν = μ →
         SameGaloisType (q.marginal e) (q'.marginal e') (Equiv.refl uIdx) (Equiv.refl uIdx) →
@@ -172,19 +172,19 @@ theorem infra_73_sequence_rec
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ) :
     ∃ seq : ApproximationSequence q,
       seq.τ = max σ (infra_73_chi P σ) ∧
       #(seq.κIndex) = infra_73_h P σ ∧
-      P.g σ + ls K ≤ seq.τ ∧
+      P.g σ + lsNumber K ≤ seq.τ ∧
       seq.τ + ℵ₀ < #(seq.κIndex) := by
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
   let τ : Cardinal.{u} := max σ (infra_73_chi P σ)
   have hτ : ℵ₀ ≤ τ := le_trans hσ (le_max_left _ _)
   have hτμ : τ < μ := by
     have hχμ : infra_73_chi P σ < μ := by
-      let b : Cardinal.{u} := max (ls K) ℵ₀
+      let b : Cardinal.{u} := max (lsNumber K) ℵ₀
       have hg : P.g σ < μ :=
         (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
       have hb : b < μ := max_lt (P.ls_lt hμ) (P.aleph0_lt hμ)
@@ -194,7 +194,7 @@ theorem infra_73_sequence_rec
         exact add_lt_of_lt (P.aleph0_le hμ) h2 (P.aleph0_lt hμ)
       have htest : testCardinal b P.g σ < μ :=
         hμ.1.working.strongLimit.isStrongPrelimit hexp
-      have hgls : P.g σ + max (ls K) ℵ₀ < μ := add_lt_of_lt (P.aleph0_le hμ) hg hb
+      have hgls : P.g σ + max (lsNumber K) ℵ₀ < μ := add_lt_of_lt (P.aleph0_le hμ) hg hb
       exact max_lt htest hgls
     exact max_lt hσlt hχμ
   let κ : Cardinal.{u} := infra_73_h P σ
@@ -212,9 +212,9 @@ theorem infra_73_sequence_rec
         exact (le_max_left _ _).trans (Order.le_succ _)
       exact Cardinal.mul_eq_left hκ hσle (aleph0_pos.trans_le hσ).ne'
     exact hmul.trans_lt (by rw [hκσ]; exact hκμ)
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ := by
-    have hβ : max (max σ τ) (max (ls K) ℵ₀) < μ :=
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ := by
+    have hβ : max (max σ τ) (max (lsNumber K) ℵ₀) < μ :=
       max_lt (max_lt hσlt hτμ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
     exact hrec.2 _ hβ
   obtain ⟨seq, hseqτ, hseqκ⟩ :=
@@ -222,8 +222,8 @@ theorem infra_73_sequence_rec
   refine ⟨seq, hseqτ, hseqκ, ?_, ?_⟩
   · rw [hseqτ]
     calc
-      P.g σ + ls K ≤ P.g σ + max (ls K) ℵ₀ :=
-        add_le_add_right (le_max_left (ls K) ℵ₀) (P.g σ)
+      P.g σ + lsNumber K ≤ P.g σ + max (lsNumber K) ℵ₀ :=
+        add_le_add_right (le_max_left (lsNumber K) ℵ₀) (P.g σ)
       _ ≤ infra_73_chi P σ := le_max_right _ _
       _ ≤ max σ (infra_73_chi P σ) := le_max_right _ _
   · rw [hseqκ, hseqτ, hκeq, add_eq_left hτ hτ]
@@ -233,12 +233,12 @@ theorem infra_73_sequence
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hμT : μ ∈ infra_73_tailSet P σ)
     {A : P.scheme.Object μ hμ}
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hqν : q.ν = μ) (hidx : #q.idx ≤ σ) :
     ∃ seq : ApproximationSequence q,
       seq.τ = max σ (infra_73_chi P σ) ∧
       #(seq.κIndex) = infra_73_h P σ ∧
-      P.g σ + ls K ≤ seq.τ ∧
+      P.g σ + lsNumber K ≤ seq.τ ∧
       seq.τ + ℵ₀ < #(seq.κIndex) :=
   infra_73_sequence_rec P σ hσ hμ (infra_73_tail_rec hμT) (infra_73_tail_succ hμT) q hqν hidx
 
@@ -246,7 +246,7 @@ theorem infra_73_sequence
 def infra_73_family
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (seq : ApproximationSequence q) :
     seq.κIndex × q.idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
   fun ij => seq.family ij.1 ij.2
@@ -254,7 +254,7 @@ def infra_73_family
 theorem infra_73_family_card
     {P : SingleModelData K} {σ μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (seq : ApproximationSequence q) (hσ : ℵ₀ ≤ σ) (hidx : #q.idx ≤ σ)
     (hκ : #(seq.κIndex) = infra_73_h P σ) :
     #(seq.κIndex × q.idx) ≤ infra_73_h P σ := by
@@ -277,20 +277,20 @@ theorem infra_73_differing_test
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (q q' : TupleOver K oneVertexShape P.scheme hμ A) {ι : Type u}
+    (q q' : GaloisTypeRep K oneVertexShape P.scheme hμ A) {ι : Type u}
     (e : q.idx ≃ ι) (e' : q'.idx ≃ ι)
     (hqν : q.ν = μ) (hq'ν : q'.ν = μ)
     (hidx : #q.idx ≤ σ) (hidxμ : #q.idx < μ)
     (hneq : ¬ SameGaloisType q q' e e') :
     ∃ (β : Type u) (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
-      #β ≤ P.g σ + ls K ∧
+      #β ≤ P.g σ + lsNumber K ∧
       ¬ P.scheme.DiagramEq (X := q.host) (Y := q'.host)
         (alignJoint e (typeJoint (p := q) Z))
         (alignJoint e' (typeJoint (p := q') Z)) := by
   have infra_73_sgt_restrict_refl
       {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
       {A : P.scheme.Object μ hμ}
-      {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A}
+      {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A}
       (e : t1.idx ≃ t2.idx)
       (h : SameGaloisType t1
         (t2.restrict (SystemArrow.refl (P.scheme.asSystem hμ A)) trivial) e (Equiv.refl t2.idx)) :
@@ -300,17 +300,17 @@ theorem infra_73_differing_test
     · intro v
       ext x
       have hc := DFunLike.congr_fun (hcomm v) x
-      simp only [TupleOver.restrict, SystemArrow.comp, SystemArrow.refl,
+      simp only [GaloisTypeRep.restrict, SystemArrow.comp, SystemArrow.refl,
         Language.Embedding.comp_apply, Language.Embedding.refl_apply] at hc
       exact hc
     · intro i
       have hv := hval i
-      simp only [TupleOver.restrict, Equiv.refl_apply] at hv
+      simp only [GaloisTypeRep.restrict, Equiv.refl_apply] at hv
       exact hv
   have infra_73_sgt_common
       {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
       {A : P.scheme.Object μ hμ}
-      {q q' : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+      {q q' : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
       (e : q.idx ≃ ι) (e' : q'.idx ≃ ι)
       (h : SameGaloisType q q' (e.trans e'.symm) (Equiv.refl q'.idx)) :
       SameGaloisType q q' e e' := by
@@ -361,10 +361,10 @@ theorem infra_73_differing_test
         cases c with
         | inl i =>
           simp only [Sum.map_inl, alignJoint, typeJoint, Equiv.symm_apply_apply,
-            TupleOver.restrict, Sum.elim_inl]
+            GaloisTypeRep.restrict, Sum.elim_inl]
           rfl
         | inr b =>
-          simp only [Sum.map_inr, alignJoint, typeJoint, Z, TupleOver.restrict,
+          simp only [Sum.map_inr, alignJoint, typeJoint, Z, GaloisTypeRep.restrict,
             SystemArrow.comp, SystemArrow.refl, fA, Language.Embedding.comp_apply,
             Language.Embedding.refl_apply, SMObject.val, oneVertexVal, SMObject.occ,
             Sum.elim_inr]
@@ -400,7 +400,7 @@ theorem infra_73_moves_agree
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
     (Z0 Z1 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
@@ -575,8 +575,8 @@ theorem infra_73_tied_answer
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : q.idx ≃ qB.idx)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hBν : qB.ν = μ)
@@ -600,7 +600,7 @@ theorem infra_73_tied_answer
   have hκadd : #ι + ℵ₀ < #(seq.κIndex) :=
     (add_le_add hιτ le_rfl).trans_lt hlong
   -- A long approximation sequence for the `u`-marginal, used as tied tests.
-  let qu : TupleOver K oneVertexShape P.scheme hμ A := q.marginal e
+  let qu : GaloisTypeRep K oneVertexShape P.scheme hμ A := q.marginal e
   have huidx : #uIdx ≤ #q.idx :=
     Cardinal.mk_le_of_injective (f := fun i : uIdx => e.symm (Sum.inl i))
       (fun a b h => Sum.inl.inj (e.symm.injective h))
@@ -630,7 +630,7 @@ theorem infra_73_tied_answer
       ⟨(seqU.family i j).1, f.onVertex _ (seqU.family i j).2⟩ :=
     fun i j => hψxs (Sum.inr (Sum.inr (i, j)))
   -- The competitor: `qB` read over `A` along `ψ`.
-  let q' : TupleOver K oneVertexShape P.scheme hμ A := qB.restrict ψ hψ
+  let q' : GaloisTypeRep K oneVertexShape P.scheme hμ A := qB.restrict ψ hψ
   let e' : q'.idx ≃ uIdx ⊕ cIdx := eB.symm.trans e
   -- (1) Same `u`-marginal, by tied freeness on `ψ`-moved tests.
   have hMarg : SameGaloisType (q.marginal e) (q'.marginal e')
@@ -643,7 +643,7 @@ theorem infra_73_tied_answer
     apply hnot
     have hβτ : #β ≤ seqU.τ := hβ.trans hτU
     have hβμ : #β < μ := by
-      have hgls : P.g σ + ls K < μ := by
+      have hgls : P.g σ + lsNumber K < μ := by
         have hg : P.g σ < μ :=
           (hμ.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσlt
         exact add_lt_of_lt (P.aleph0_le hμ) hg (P.ls_lt hμ)
@@ -734,12 +734,12 @@ theorem infra_73_tied_answer
       | inl k =>
         simp only [eq, e', alignJoint, typeJoint, infra_612_anchored, Equiv.sumCongr_symm,
           Equiv.sumCongr_apply, Sum.map_inl, Equiv.symm_symm, Equiv.symm_trans_apply,
-          Equiv.symm_apply_apply, q', TupleOver.restrict]
+          Equiv.symm_apply_apply, q', GaloisTypeRep.restrict]
         exact congrArg qB.val (hkey k)
       | inr j =>
         simp only [eq, alignJoint, typeJoint, infra_612_anchored, Equiv.sumCongr_symm,
           Equiv.sumCongr_apply, Sum.map_inr, Equiv.refl_symm, Equiv.refl_apply, q',
-          TupleOver.restrict, SystemArrow.comp, Language.Embedding.comp_apply]
+          GaloisTypeRep.restrict, SystemArrow.comp, Language.Embedding.comp_apply]
         rw [hψZ j]
         rfl
     exact infra_73_diagramEq_of_eq h1 (congrFun hL) (congrFun hR)
@@ -772,8 +772,8 @@ theorem infra_73_tied_of_isolated
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : q.idx ≃ qB.idx)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hBν : qB.ν = μ)
@@ -799,7 +799,7 @@ over `B` by the pushed fragment.
 theorem infra_73_sgt_equiv_trans
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {t1 t2 : TupleOver K oneVertexShape P.scheme hμ A} {ι ι' : Type u}
+    {t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι ι' : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2) (g : ι ≃ ι') :
     SameGaloisType t1 t2 (e1.trans g) (e2.trans g) := by
@@ -809,7 +809,7 @@ theorem infra_73_sgt_equiv_trans
 theorem infra_73_sgt_uncommon
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {q q' : TupleOver K oneVertexShape P.scheme hμ A} {ι : Type u}
+    {q q' : GaloisTypeRep K oneVertexShape P.scheme hμ A} {ι : Type u}
     {e : q.idx ≃ ι} {e' : q'.idx ≃ ι}
     (h : SameGaloisType q q' e e') :
     SameGaloisType q q' (e.trans e'.symm) (Equiv.refl q'.idx) := by
@@ -829,10 +829,10 @@ theorem infra_73_tied_move
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hpν : p.ν = μ) (hidx : #p.idx ≤ σ)
     {β : Type u} (Y : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
-    (hβ : #β ≤ P.g σ + ls K) :
+    (hβ : #β ≤ P.g σ + lsNumber K) :
     ∃ (seq : ApproximationSequence p)
       (Y0 : β → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
       seq.τ + ℵ₀ < #(seq.κIndex) ∧ #β ≤ seq.τ ∧ #β < μ ∧ infra_73_isMove f seq Y Y0 := by
@@ -874,9 +874,9 @@ theorem infra_73_tied_unique
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hpν : p.ν = μ) (hidx : #p.idx ≤ σ)
-    (pB1 pB2 : TupleOver K oneVertexShape P.scheme hμ B)
+    (pB1 pB2 : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB1 : p.idx ≃ pB1.idx) (eB2 : p.idx ≃ pB2.idx)
     (h1ν : pB1.ν = μ) (h2ν : pB2.ν = μ)
     (hT1 : IsTiedFree f p pB1 eB1) (hT2 : IsTiedFree f p pB2 eB2) :
@@ -903,8 +903,8 @@ theorem infra_73_ext_align
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : q.idx ≃ qB.idx)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hBν : qB.ν = μ) (hidxμ : #q.idx < μ)
@@ -946,8 +946,8 @@ theorem infra_72_over_B_isolation
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : q.idx ≃ qB.idx)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hBν : qB.ν = μ)
@@ -966,7 +966,7 @@ theorem infra_72_over_B_isolation
   have huμ : #uIdx < μ := huidx.trans_lt hidxμ
   refine ⟨hW.1, ?_⟩
   intro q'' e'' hν'' hMargB hDEW
-  let qA : TupleOver K oneVertexShape P.scheme hμ A := q''.restrict f hf
+  let qA : GaloisTypeRep K oneVertexShape P.scheme hμ A := q''.restrict f hf
   -- (a) Same `u`-marginal over `A`.
   have hMargA : SameGaloisType (q.marginal e) (qA.marginal e'')
       (Equiv.refl uIdx) (Equiv.refl uIdx) := by
@@ -1055,8 +1055,8 @@ theorem infra_72_over_B_isRelativelyIsolated
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eB : q.idx ≃ qB.idx)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (hqν : q.ν = μ) (hBν : qB.ν = μ)
@@ -1078,7 +1078,7 @@ free lift on every sequence-move) and is relatively isolated over `B`. -/
 theorem infra_72_lemma_tied (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ) :
     ∃ T, ∃ hT : Tail P.eligible T,
       ∀ μ (hμ : μ ∈ T) (A : P.scheme.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) A)
+        (q : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) A)
         {uIdx c0Idx c1Idx : Type u}
         (e : q.idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)),
         q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
@@ -1090,7 +1090,7 @@ theorem infra_72_lemma_tied (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : �
               (P.scheme.asSystem (Tail.mem hT hμ) A)
               (P.scheme.asSystem (Tail.mem hT hμ) B))
             (hf : P.scheme.permitted (X := A) (Y := B) f)
-            (qB : TupleOver K oneVertexShape P.scheme (Tail.mem hT hμ) B)
+            (qB : GaloisTypeRep K oneVertexShape P.scheme (Tail.mem hT hμ) B)
             (eB : q.idx ≃ qB.idx),
             qB.ν = μ →
             SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →

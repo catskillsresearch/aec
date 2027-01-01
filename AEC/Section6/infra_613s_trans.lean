@@ -46,7 +46,7 @@ theorem infra_613s_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (hg : W.permitted (X := X) (Y := A) g)
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hμ B)
     (hXA : General.IsTiedFree g ((q.restrict f hf).restrict g hg) (q.restrict f hf)
       (Equiv.refl _))
     (hAB : General.IsTiedFree f (q.restrict f hf) q (Equiv.refl _)) :

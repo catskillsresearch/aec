@@ -62,7 +62,7 @@ structure ExpWit83 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   chart2 : ∀ x, Language.Structure.RelMap (SL.isChart 2) ![x] ↔ x ∈ Set.range cL
   lt0 : ∀ a b, Language.Structure.RelMap (SL.chartLt 0) ![cJ a, cJ b] ↔ a < b
   lt2 : ∀ a b, Language.Structure.RelMap (SL.chartLt 2) ![cL a, cL b] ↔ a < b
-  repL : ∀ v y, ∃ t : SupportTerm (SL.fs.Lab v) (SL.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α),
+  repL : ∀ v y, ∃ t : EMTerm (SL.fs.Lab v) (SL.fs.arity v) (Sm.J.α ⊕ₗ Sm.Wo.α),
     Language.Structure.RelMap (SL.repTag 2 v t.label) ![occ ⟨v, y⟩] ∧
     (∀ l, Language.Structure.RelMap (SL.repTag 2 v l) ![occ ⟨v, y⟩] → l = t.label) ∧
     (∀ k : Fin (SL.fs.arity v t.label),

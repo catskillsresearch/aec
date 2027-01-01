@@ -32,8 +32,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The specified complementary pieces `C_{s^Y} = Q_s \ f(H_{s^X})` (aec.tex 4538). -/
 def targetComplement (Gd : GLSchemeData W D n L) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}

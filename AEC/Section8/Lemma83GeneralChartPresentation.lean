@@ -23,7 +23,7 @@ private theorem chPullPointPattern {K : AbstractElementaryClass.{u}} {S : System
     (fs : W.template.FiniteSupport) {I J : Type u} [LinearOrder I] [LinearOrder J]
     [Nonempty I] [Nonempty J] {α : Type u}
     (v : α → S.Vertex)
-    (t : ∀ i, SupportTerm (ChPullLabel Hc fs (v i))
+    (t : ∀ i, EMTerm (ChPullLabel Hc fs (v i))
       (fun a => a.stage + 1) I)
     (U : Set I) (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J)
     {i j : α}
@@ -239,7 +239,7 @@ noncomputable def chPullNaturalPresentation
     have hupos (i : α) : StrictMono (upos i) := by
       intro k l h
       exact (t i).increasing h
-    let moved (i : α) : SupportTerm (ChPullLabel Hc fs (v i))
+    let moved (i : α) : EMTerm (ChPullLabel Hc fs (v i))
         (fun a => a.stage + 1) J :=
       ⟨(t i).label, ρ ∘ upos i, ρ.strictMono.comp (hupos i)⟩
     let src (z : β) : CI :=
@@ -271,7 +271,7 @@ noncomputable def chPullNaturalPresentation
       exact (hpatEq (choose ⟨src z, ⟨z, rfl⟩⟩) z).1
         (hchoose ⟨src z, ⟨z, rfl⟩⟩)
     let mappedTerms : (i : α) →
-        SupportTerm (fs.Lab (v i)) (fs.arity (v i)) (Charts83G.Ch Hc 0 J) :=
+        EMTerm (fs.Lab (v i)) (fs.arity (v i)) (Charts83G.Ch Hc 0 J) :=
       fun i =>
         ⟨(chPullTerm Hc fs (v i) (t i)).label,
           (fun a => γ ⟨(chPullTerm Hc fs (v i) (t i)).pos a,
@@ -281,7 +281,7 @@ noncomputable def chPullNaturalPresentation
         (fun i => chPullTerm Hc fs (v i) (moved i)) =
         mappedTerms := by
       funext i
-      exact SupportTerm.ext_of_label_eq rfl
+      exact EMTerm.ext_of_label_eq rfl
         (fun a => by
           change tgt ⟨i, a⟩ = γ ⟨src ⟨i, a⟩, _⟩
           exact (hγ ⟨i, a⟩).symm)

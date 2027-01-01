@@ -377,7 +377,7 @@ set_option linter.unusedVariables false
 `infra_713s_wu_good` at the last stage `⊤`: "The final common ambient identifies every mark"
 (aec.tex 3058). -/
 theorem infra_713s_wu_recursion {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -445,25 +445,25 @@ theorem infra_713s_isProductTied_incl_congr {W : WorkingScheme K S} {μ : Cardin
     {hi : W.permitted (X := A) (Y := H) incl}
     {hi' : W.permitted (X := A) (Y := H) incl'} {idx : Type u}
     {val : idx → Occurrence K S (W.asSystem hν H)}
-    (q : TupleOver K S W hμ A)
+    (q : GaloisTypeRep K S W hμ A)
     {val2 : idx ⊕ q.idx → Occurrence K S (W.asSystem hν H)}
     (h1 : incl = incl')
-    (h : General.IsProductTied (⟨ν, hν, H, incl, hi, idx, val⟩ : TupleOver K S W hμ A)
-      q (⟨ν, hν, H, incl, hi, idx ⊕ q.idx, val2⟩ : TupleOver K S W hμ A) (Equiv.refl _)) :
-    General.IsProductTied (⟨ν, hν, H, incl', hi', idx, val⟩ : TupleOver K S W hμ A)
-      q (⟨ν, hν, H, incl', hi', idx ⊕ q.idx, val2⟩ : TupleOver K S W hμ A)
+    (h : General.IsProductTied (⟨ν, hν, H, incl, hi, idx, val⟩ : GaloisTypeRep K S W hμ A)
+      q (⟨ν, hν, H, incl, hi, idx ⊕ q.idx, val2⟩ : GaloisTypeRep K S W hμ A) (Equiv.refl _)) :
+    General.IsProductTied (⟨ν, hν, H, incl', hi', idx, val⟩ : GaloisTypeRep K S W hμ A)
+      q (⟨ν, hν, H, incl', hi', idx ⊕ q.idx, val2⟩ : GaloisTypeRep K S W hμ A)
       (Equiv.refl _) := by
   subst h1; exact h
 
 /-- **Lemma 7.11, successor: free base change (scheme).** -/
-theorem infra_713s_wf_sc_bc (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wf_sc_bc (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
         (L : TupleList W hμ X) [LinearOrder L.δ] [L.FiniteEach] [WellFoundedLT L.δ] (C : General.TiedListPreChain L),
         C.AllDominatedIncrement →
         ∀ (i0 : L.δ) (j : WithTop L.δ) (h : (i0 : WithTop L.δ) ⋖ j), C.FreeAt i0 →
-          ∀ x : TupleOver K S W hμ (C.stage ⊤), Finite x.idx → x.ν = μ → C.prodBelow x j →
+          ∀ x : GaloisTypeRep K S W hμ (C.stage ⊤), Finite x.idx → x.ν = μ → C.prodBelow x j →
             C.freeAt x (i0 : WithTop L.δ) →
             C.freeAt (infra_713s_pairUp C x i0) (i0 : WithTop L.δ) →
             General.IsProductTied
@@ -487,7 +487,7 @@ theorem infra_713s_wf_sc_bc (W : WorkingScheme K S) (hW : IsWorkingPackage W) [C
   have hfinx : Finite idx := hfin
   have hlt' : ∀ (α : Type u), Finite α → #α < ν := fun α _ =>
     (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite _ hμ)
-  set x : TupleOver K S W hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩
+  set x : GaloisTypeRep K S W hμ (C.stage ⊤) := ⟨ν, hν, H, xi, hxi, idx, val⟩
     with hxdef
   let ix1 : Fin 1 → L.δ := fun _ => i0
   have hinj : Function.Injective ix1 := fun a b _ => Subsingleton.elim a b
@@ -513,7 +513,7 @@ theorem infra_713s_wf_sc_bc (W : WorkingScheme K S) (hW : IsWorkingPackage W) [C
   have hIμ : #(L.indexAt i0) < ν := hlt' _ inferInstance
   have hpush := infra_75s_target_push (C.into (i0 : WithTop L.δ))
     (bT.restrict (C.into i0) (C.into_arrow _)) hIμ bT (Equiv.refl _) rfl xi hxi hfree
-  let qB0 : TupleOver K S W hμ (C.stage (i0 : WithTop L.δ)) :=
+  let qB0 : GaloisTypeRep K S W hμ (C.stage (i0 : WithTop L.δ)) :=
     ⟨ν, hμ, H, SystemArrow.comp s0 xi, W.comp s0 xi (C.step_arrow _) hxi,
       L.indexAt i0, fun k => xi.mapOcc (C.mark i0 ⊤ (WithTop.coe_lt_top i0) k)⟩
   have hpush' : General.IsTiedFreeMixed (C.into (i0 : WithTop L.δ))
@@ -656,7 +656,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **7.12(1) products below a mark (scheme).** -/
-theorem infra_713s_wf_products (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wf_products (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -715,7 +715,7 @@ open FirstOrder Cardinal
 
 /-- **Lemma 7.12(2), the common object, chains longer than the level (arbitrary scheme).** -/
 theorem infra_713s_wu_long {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -763,7 +763,7 @@ open FirstOrder Cardinal
 
 /-- **Lemma 7.12(2), the common object, chains of length at most the level (arbitrary scheme).** -/
 theorem infra_713s_wu_short {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -812,7 +812,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Lemma 7.11, successor: the product over `Mᵢ` (scheme).** -/
-theorem infra_713s_wf_sc_prod (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wf_sc_prod (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -820,7 +820,7 @@ theorem infra_713s_wf_sc_prod (W : WorkingScheme K S) (hW : IsWorkingPackage W) 
         C.AllDominatedIncrement →
         ∀ (i0 : L.δ) (j : WithTop L.δ) (h : (i0 : WithTop L.δ) ⋖ j),
           C.FreeAt i0 → C.Claim (i0 : WithTop L.δ) →
-          ∀ x : TupleOver K S W hμ (C.stage ⊤), Finite x.idx → x.ν = μ → C.prodBelow x j →
+          ∀ x : GaloisTypeRep K S W hμ (C.stage ⊤), Finite x.idx → x.ν = μ → C.prodBelow x j →
             General.IsProductTied
               ((x.restrict (C.step (le_top : j ≤ ⊤)) (C.step_arrow _)).restrict
                 (C.step h.le) (C.step_arrow h.le))
@@ -872,7 +872,7 @@ open FirstOrder Cardinal
 the same successive marginal types over `A` have a common level-`μ` object receiving both last
 stages compatibly over `A` and identifying corresponding marks. -/
 theorem infra_713s_wu_common {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -924,7 +924,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Lemma 7.11, successor stage (scheme).** -/
-theorem infra_713s_wf_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wf_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -992,7 +992,7 @@ open FirstOrder Cardinal
 def General.TiedListWitnessingChain.marksWhole {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {A : W.Object μ hμ} {L : TupleList W hμ A} [LinearOrder L.δ]
-    (C : General.TiedListWitnessingChain L) : TupleOver K S W hμ A where
+    (C : General.TiedListWitnessingChain L) : GaloisTypeRep K S W hμ A where
   ν := μ
   hν := hμ
   host := C.stage ⊤
@@ -1003,7 +1003,7 @@ def General.TiedListWitnessingChain.marksWhole {K : AbstractElementaryClass.{u}}
 
 /-- **Lemma 7.12 (uniqueness, arbitrary scheme).** -/
 theorem infra_713s_witness_unique {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -1071,7 +1071,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Lemma 7.11 (scheme, pre-chain form).** -/
-theorem infra_713s_wf_claim (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wf_claim (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -1124,7 +1124,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **7.12(1) one freeness step (scheme).** -/
-theorem infra_713s_wf_step (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wf_step (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)
@@ -1167,7 +1167,7 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **7.12(1) freeness of the marks (scheme).** -/
-theorem infra_713s_wt_free (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_713s_wt_free (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ)

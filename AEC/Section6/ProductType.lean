@@ -13,8 +13,8 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingSch
   {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
 
 /-- The concatenation of a tuple `x` over `A` with a tuple `y` over the host of `x`. -/
-def TupleOver.join (x : TupleOver K S W hμ A) (y : TupleOver K S W x.hν x.host) :
-    TupleOver K S W hμ A where
+def GaloisTypeRep.join (x : GaloisTypeRep K S W hμ A) (y : GaloisTypeRep K S W x.hν x.host) :
+    GaloisTypeRep K S W hμ A where
   ν := y.ν
   hν := y.hν
   host := y.host

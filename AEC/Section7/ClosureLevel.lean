@@ -57,18 +57,18 @@ theorem infra_78_le_hBound (P : SingleModelData K) {σ x : Cardinal.{u}} (h : σ
 /-- The `ω`-tower of the closure level. -/
 noncomputable def infra_78_closedTower (P : SingleModelData K) (κ : Cardinal.{u}) :
     ℕ → Cardinal.{u}
-  | 0 => max κ (Order.succ (max (ls K) ℵ₀))
+  | 0 => max κ (Order.succ (max (lsNumber K) ℵ₀))
   | n + 1 =>
       let prev := infra_78_closedTower P κ n
       Order.succ (max
         (max ((2 : Cardinal.{u}) ^ prev ⊔ closureBound P.D.t P.g prev)
-          (infra_69_pad_recursion prev (max (ls K) ℵ₀) prev (Order.succ prev).ord))
+          (infra_69_pad_recursion prev (max (lsNumber K) ℵ₀) prev (Order.succ prev).ord))
         (max (infra_78_hBound P prev) (infra_78_nextElig P prev)))
 
 theorem infra_78_closedTower_succ_gt (P : SingleModelData K) (κ : Cardinal.{u}) (n : ℕ) :
     max (max ((2 : Cardinal.{u}) ^ infra_78_closedTower P κ n ⊔
         closureBound P.D.t P.g (infra_78_closedTower P κ n))
-      (infra_69_pad_recursion (infra_78_closedTower P κ n) (max (ls K) ℵ₀)
+      (infra_69_pad_recursion (infra_78_closedTower P κ n) (max (lsNumber K) ℵ₀)
         (infra_78_closedTower P κ n) (Order.succ (infra_78_closedTower P κ n)).ord))
       (max (infra_78_hBound P (infra_78_closedTower P κ n))
         (infra_78_nextElig P (infra_78_closedTower P κ n))) <
@@ -103,7 +103,7 @@ theorem infra_78_closedTower_sup_mem (P : SingleModelData K) (κ : Cardinal.{u})
   have infra_78_closedTower_le_iSup (P : SingleModelData K) (κ : Cardinal.{u}) (n : ℕ) :
       infra_78_closedTower P κ n ≤ ⨆ n, infra_78_closedTower P κ n :=
     le_ciSup (f := infra_78_closedTower P κ) bddAbove_of_small n
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let t := P.D.t
   let g := P.g
   let tower := infra_78_closedTower P κ
@@ -112,8 +112,8 @@ theorem infra_78_closedTower_sup_mem (P : SingleModelData K) (κ : Cardinal.{u})
   have hgt := infra_78_closedTower_succ_gt P κ
   have hμge : κ ≤ μ := le_trans (le_max_left _ _) (hle 0)
   have hinf : ℵ₀ ≤ μ :=
-    le_trans (le_max_right (ls K) ℵ₀)
-      (le_trans (le_of_lt (Order.lt_succ (max (ls K) ℵ₀)))
+    le_trans (le_max_right (lsNumber K) ℵ₀)
+      (le_trans (le_of_lt (Order.lt_succ (max (lsNumber K) ℵ₀)))
         (le_trans (le_max_right κ _) (hle 0)))
   have hbelow : ∀ x, x < μ → ∃ n, x < tower n := fun x hx =>
     (lt_ciSup_iff' (f := tower) bddAbove_of_small).mp hx
@@ -140,10 +140,10 @@ theorem infra_78_closedTower_sup_mem (P : SingleModelData K) (κ : Cardinal.{u})
     · rw [Set.mem_singleton_iff] at hu
       subst hu
       exact (le_sup_right.trans hbound).trans_lt hstep
-  have hls : ls K < μ := by
-    refine (Order.lt_succ (ls K)).trans_le ?_
+  have hls : lsNumber K < μ := by
+    refine (Order.lt_succ (lsNumber K)).trans_le ?_
     refine le_trans ?_ (hle 0)
-    exact le_trans (Order.succ_le_succ (le_max_left (ls K) ℵ₀)) (le_max_right κ _)
+    exact le_trans (Order.succ_le_succ (le_max_left (lsNumber K) ℵ₀)) (le_max_right κ _)
   have hel : μ ∈ P.eligible := ⟨hclosedFun, hls⟩
   have hrec : ∀ σ, ℵ₀ ≤ σ → σ < μ → ∀ β₀, β₀ < μ →
       infra_69_pad_recursion_closed σ b β₀ μ := by

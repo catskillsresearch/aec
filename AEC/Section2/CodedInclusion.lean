@@ -14,7 +14,7 @@ open FirstOrder
 /-- A decoded strong inclusion: a coded presentation of the large model, a directed
 subfamily presenting the small model, and the direct-limit embedding between them. -/
 @[ext]
-structure CodedInclusion {τ : Tau.{u}} {lam : Cardinal.{u}} (c : SmallCode τ lam) where
+structure CodedInclusion {τ : Vocabulary.{u}} {lam : Cardinal.{u}} (c : SmallCode τ lam) where
   big : CodedPresentation c
   small : CodedPresentation c
   bigLimit : DirectLimit big.system

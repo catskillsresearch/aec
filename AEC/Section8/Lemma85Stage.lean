@@ -43,7 +43,7 @@ theorem Represents.carries {hν : ν ∈ W.eligible} {L : U.OldComparison B j b}
 /-- Build the initial comparison in a specified stage, or extend an existing
 one there. Both requested sets are measured in the union, with explicit stage
 availability; the resulting comparison has no extra entries outside that stage. -/
-theorem infra_85_requested_stage [CategoricalUnbounded K]
+theorem infra_85_requested_stage [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
@@ -109,7 +109,7 @@ theorem infra_85_requested_stage [CategoricalUnbounded K]
       let g := (U.legX i).comp j
       have hg := W.comp _ _ (U.legX_arrow i) hj
       have hm : SameGaloisType (asTuple D.incl D.incl_arrow D.b)
-          (⟨μ, C.eligible, B, g, hg, D.bIdx, b ∘ C.markEquiv i⟩ : TupleOver K S W D.hμ D.X)
+          (⟨μ, C.eligible, B, g, hg, D.bIdx, b ∘ C.markEquiv i⟩ : GaloisTypeRep K S W D.hμ D.X)
           (Equiv.refl _) (Equiv.refl _) := by
         obtain ⟨ρ, hρ, H, l, r, hl, hr', hbase, hval⟩ := hb
         change ObjectArrow U.Y H at l

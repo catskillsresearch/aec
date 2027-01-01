@@ -12,14 +12,16 @@ universe u
 open FirstOrder Cardinal
 open scoped FirstOrder
 
-/-- **Definition 1.1.** An abstract elementary class `K = (𝒞, ≤K)` in a fixed language `τ`.
+/-- **Definition 1.1.** An abstract elementary class `K = (K, ≤_K)` in a fixed finitary
+vocabulary `τ = τ(K)` (Shelah, Grossberg, Baldwin).
 
-`Mem` is membership in `𝒞`. `Strong f` means that the `τ`-embedding `f` is a strong
-inclusion `M ≤K N`. The fields are isomorphism closure, the partial-order laws,
-coherence, ordinal chain unions with the common-upper-bound clause, and a
-Löwenheim–Skolem bound. No intersection axiom is included. -/
+`Mem` is class membership `M ∈ K`. `Strong f` means that `f : M → N` is a `K`-embedding
+(strong embedding, i.e. `f[M] ≤_K N`). The axioms are isomorphism closure, partial-order
+laws for `≤_K`, the coherence axiom, the Tarski–Vaught chain axioms (union and upper bound),
+and the Löwenheim–Skolem–Tarski (LST) axiom. No amalgamation, joint embedding, no maximal
+models, tameness, or intersection axiom is assumed. -/
 structure AbstractElementaryClass where
-  τ : Tau.{u}
+  τ : Vocabulary.{u}
   Mem : Model τ → Prop
   Strong : ∀ {M N : Model τ}, Language.Embedding τ M.carrier N.carrier → Prop
   strong_mem_dom : ∀ {M N : Model τ} (f : Language.Embedding τ M.carrier N.carrier),

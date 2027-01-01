@@ -27,7 +27,7 @@ variable {K : AbstractElementaryClass.{u}}
 /-- Pointwise congruence of the coordinate identification of a tied product. -/
 theorem infra_713_productTied_congr_e {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ}
-    {p q j : TupleOver K oneVertexShape P.scheme hμ A} {e e' : p.idx ⊕ q.idx ≃ j.idx}
+    {p q j : GaloisTypeRep K oneVertexShape P.scheme hμ A} {e e' : p.idx ⊕ q.idx ≃ j.idx}
     (h : IsProductTied p q j e) (he : ∀ x, e x = e' x) : IsProductTied p q j e' :=
   Equiv.ext he ▸ h
 
@@ -36,7 +36,7 @@ theorem infra_713_productTied_congr_joint {P : SingleModelData K} (σ : Cardinal
     (hσ : ℵ₀ ≤ σ) {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    {p q j j' : TupleOver K oneVertexShape P.scheme hμ A} (e' : p.idx ⊕ q.idx ≃ j'.idx)
+    {p q j j' : GaloisTypeRep K oneVertexShape P.scheme hμ A} (e' : p.idx ⊕ q.idx ≃ j'.idx)
     (g : j.idx ≃ j'.idx) (hj : SameGaloisType j j' g (Equiv.refl _))
     (hjν : j.ν = μ) (hj'ν : j'.ν = μ) (hidx : #j.idx ≤ σ)
     (h : IsProductTied p q j' e') : IsProductTied p q j (e'.trans g.symm) := by
@@ -56,14 +56,14 @@ theorem infra_713_tied_exists_level (P : SingleModelData K) (σ : Cardinal.{u}) 
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
     {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
+    (p q : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hqσ : #q.idx ≤ σ) :
-    ∃ joint : TupleOver K oneVertexShape P.scheme hμ A,
+    ∃ joint : GaloisTypeRep K oneVertexShape P.scheme hμ A,
       ∃ e : p.idx ⊕ q.idx ≃ joint.idx, IsProductTied p q joint e ∧ joint.ν = μ := by
   obtain ⟨ν, hν, host, incl, hincl, idx, val⟩ := p
   dsimp only at hνp
   subst hνp
-  let x : TupleOver K oneVertexShape P.scheme hμ A := ⟨ν, hν, host, incl, hincl, idx, val⟩
+  let x : GaloisTypeRep K oneVertexShape P.scheme hμ A := ⟨ν, hν, host, incl, hincl, idx, val⟩
   obtain ⟨y, ey, hyν, -, hT⟩ :=
     infra_610_tied_free_lift P σ hσ hν hrec hσμ incl hincl q hνq hqσ
   refine ⟨x.join y, Equiv.sumCongr (Equiv.refl idx) ey, ⟨x, Equiv.refl _,
@@ -82,9 +82,9 @@ theorem infra_713_productTied_base_change (P : SingleModelData K) (σ : Cardinal
     {X B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := X) (Y := B) f)
-    (p q joint : TupleOver K oneVertexShape P.scheme hμ X) (e : p.idx ⊕ q.idx ≃ joint.idx)
+    (p q joint : GaloisTypeRep K oneVertexShape P.scheme hμ X) (e : p.idx ⊕ q.idx ≃ joint.idx)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hjν : joint.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (pB qB jB : TupleOver K oneVertexShape P.scheme hμ B)
+    (pB qB jB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx) (eJ : joint.idx ≃ jB.idx)
     (hpBν : pB.ν = μ) (hqBν : qB.ν = μ) (hjBν : jB.ν = μ)
     (hprod : IsProductTied p q joint e)
@@ -125,14 +125,14 @@ theorem infra_713_finite_base_change (P : SingleModelData K) (σ : Cardinal.{u})
     {X B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := X) (Y := B) f) :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K oneVertexShape P.scheme hμ X)
+    ∀ (n : ℕ) (b : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ X)
       (_hb : ∀ i, (b i).ν = μ ∧ #(b i).idx ≤ σ)
-      (j : TupleOver K oneVertexShape P.scheme hμ X) (E : (Σ i, (b i).idx) ≃ j.idx)
+      (j : GaloisTypeRep K oneVertexShape P.scheme hμ X) (E : (Σ i, (b i).idx) ≃ j.idx)
       (_hj : j.ν = μ), IsFiniteProductTiedLevel n b j E →
-      ∀ (bB : Fin n → TupleOver K oneVertexShape P.scheme hμ B)
+      ∀ (bB : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ B)
         (eB : ∀ i, (b i).idx ≃ (bB i).idx) (_hbB : ∀ i, (bB i).ν = μ)
         (_hT : ∀ i, IsTiedFree f (b i) (bB i) (eB i))
-        (jB : TupleOver K oneVertexShape P.scheme hμ B) (eJ : j.idx ≃ jB.idx)
+        (jB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eJ : j.idx ≃ jB.idx)
         (_hjB : jB.ν = μ) (_hJ : IsTiedFree f j jB eJ),
         IsFiniteProductTiedLevel n bB jB ((Equiv.sigmaCongrRight eB).symm.trans (E.trans eJ))
   | 0, b, hb, j, E, hj, h, bB, eB, hbB, hT, jB, eJ, hjB, hJ => by
@@ -167,9 +167,9 @@ theorem infra_713_productTied_base_change_mixed (P : SingleModelData K) (σ : Ca
     {X : P.scheme.Object μ hμ} {B : P.scheme.Object μ' hμ'}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ' B))
     (hf : P.scheme.permitted (X := X) (Y := B) f)
-    (p q joint : TupleOver K oneVertexShape P.scheme hμ X) (e : p.idx ⊕ q.idx ≃ joint.idx)
+    (p q joint : GaloisTypeRep K oneVertexShape P.scheme hμ X) (e : p.idx ⊕ q.idx ≃ joint.idx)
     (hνp : p.ν = μ) (hνq : q.ν = μ) (hjν : joint.ν = μ) (hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (pB qB jB : TupleOver K oneVertexShape P.scheme hμ' B)
+    (pB qB jB : GaloisTypeRep K oneVertexShape P.scheme hμ' B)
     (eP : p.idx ≃ pB.idx) (eQ : q.idx ≃ qB.idx) (eJ : joint.idx ≃ jB.idx)
     (hpBν : pB.ν = μ') (hqBν : qB.ν = μ') (hjBν : jB.ν = μ')
     (hprod : IsProductTied p q joint e)
@@ -212,14 +212,14 @@ theorem infra_713_finite_base_change_mixed (P : SingleModelData K) (σ : Cardina
     {X : P.scheme.Object μ hμ} {B : P.scheme.Object μ' hμ'}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ' B))
     (hf : P.scheme.permitted (X := X) (Y := B) f) :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K oneVertexShape P.scheme hμ X)
+    ∀ (n : ℕ) (b : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ X)
       (_hb : ∀ i, (b i).ν = μ ∧ #(b i).idx ≤ σ)
-      (j : TupleOver K oneVertexShape P.scheme hμ X) (E : (Σ i, (b i).idx) ≃ j.idx)
+      (j : GaloisTypeRep K oneVertexShape P.scheme hμ X) (E : (Σ i, (b i).idx) ≃ j.idx)
       (_hj : j.ν = μ), IsFiniteProductTiedLevel n b j E →
-      ∀ (bB : Fin n → TupleOver K oneVertexShape P.scheme hμ' B)
+      ∀ (bB : Fin n → GaloisTypeRep K oneVertexShape P.scheme hμ' B)
         (eB : ∀ i, (b i).idx ≃ (bB i).idx) (_hbB : ∀ i, (bB i).ν = μ')
         (_hT : ∀ i, IsTiedFreeMixed f (b i) (bB i) (eB i))
-        (jB : TupleOver K oneVertexShape P.scheme hμ' B) (eJ : j.idx ≃ jB.idx)
+        (jB : GaloisTypeRep K oneVertexShape P.scheme hμ' B) (eJ : j.idx ≃ jB.idx)
         (_hjB : jB.ν = μ') (_hJ : IsTiedFreeMixed f j jB eJ),
         IsFiniteProductTiedLevel n bB jB ((Equiv.sigmaCongrRight eB).symm.trans (E.trans eJ))
   | 0, b, hb, j, E, hj, h, bB, eB, hbB, hT, jB, eJ, hjB, hJ => by

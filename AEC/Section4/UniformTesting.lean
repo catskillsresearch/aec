@@ -90,17 +90,17 @@ theorem exists_linearOrder_amalgam {X I J : Type u} [LinearOrder X] [LinearOrder
 
 section Along
 
-variable {K : AbstractElementaryClass.{u}} {E : OrderPresentation K} {D : StableDiagram K}
+variable {K : AbstractElementaryClass.{u}} {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
   {X X' I I' : Type u} [LinearOrder X] [LinearOrder X'] [LinearOrder I] [LinearOrder I']
   [Nonempty X] [Nonempty X'] [Nonempty I] [Nonempty I']
   {α : Type u} {σ : Cardinal.{u}} {hσ : #α ≤ σ}
-  {t : α → SupportTerm E.lab E.arity X} {s : α → SupportTerm E.lab E.arity X'}
+  {t : α → EMTerm E.lab E.arity X} {s : α → EMTerm E.lab E.arity X'}
 
 /-- Natural diagrams that agree after extending the index orders already agree before:
 compose the witnessing embeddings with the extensions. -/
 theorem sameNaturalDiagram_of_along (e : X ↪o I) (e' : X' ↪o I')
     (h : SameNaturalDiagram K E D σ hσ
-      (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a))) :
+      (fun a => EMTerm.along e (t a)) (fun a => EMTerm.along e' (s a))) :
     SameNaturalDiagram K E D σ hσ t s := by
   obtain ⟨J, linJ, nonJ, f, g, hcard, hM, hsame⟩ := h
   exact ⟨J, linJ, nonJ, e.trans f, e'.trans g, hcard, hM, hsame⟩
@@ -108,11 +108,11 @@ theorem sameNaturalDiagram_of_along (e : X ↪o I) (e' : X' ↪o I')
 /-- Natural diagrams that agree keep agreeing after the index orders are extended: the
 extensions amalgamate with the witnessing order over the original index orders, and strong
 order maps preserve diagrams. This is the "independent of the extension used" clause of
-Definition 4.4; like every operational clause of `StableDiagram`, it needs `σ` infinite. -/
+Definition 4.4; like every operational clause of `StabilizedTypeDiagram`, it needs `σ` infinite. -/
 theorem SameNaturalDiagram.along (hσinf : aleph0 ≤ σ)
     (h : SameNaturalDiagram K E D σ hσ t s) (e : X ↪o I) (e' : X' ↪o I') :
     SameNaturalDiagram K E D σ hσ
-      (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a)) := by
+      (fun a => EMTerm.along e (t a)) (fun a => EMTerm.along e' (s a)) := by
   obtain ⟨J, linJ, nonJ, f, g, hcard, hM, hsame⟩ := h
   obtain ⟨L₁, linL₁, F₁, h₁, hF₁⟩ := exists_linearOrder_amalgam e f
   obtain ⟨L₂, linL₂, G, h₂, hG⟩ := exists_linearOrder_amalgam e' (g.trans h₁)
@@ -121,19 +121,19 @@ theorem SameNaturalDiagram.along (hσinf : aleph0 ≤ σ)
   have hM' : K.Mem (E.obj L₂) := orderPresentation_obj_mem E L₂
   have hcard' : D.t σ ≤ Model.card (E.obj L₂) :=
     hcard.trans (mk_le_of_injective (E.map H).injective)
-  have hx : ∀ a, E.map H (E.realize (SupportTerm.along f (t a))) =
-      E.realize (SupportTerm.along (F₁.trans h₂) (SupportTerm.along e (t a))) := by
+  have hx : ∀ a, E.map H (E.realize (EMTerm.along f (t a))) =
+      E.realize (EMTerm.along (F₁.trans h₂) (EMTerm.along e (t a))) := by
     intro a
     rw [E.realize_along]
     congr 1
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    refine EMTerm.ext_of_label_eq rfl fun k => ?_
     exact (congrArg h₂ (hF₁ ((t a).pos k))).symm
-  have hy : ∀ a, E.map H (E.realize (SupportTerm.along g (s a))) =
-      E.realize (SupportTerm.along G (SupportTerm.along e' (s a))) := by
+  have hy : ∀ a, E.map H (E.realize (EMTerm.along g (s a))) =
+      E.realize (EMTerm.along G (EMTerm.along e' (s a))) := by
     intro a
     rw [E.realize_along]
     congr 1
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+    refine EMTerm.ext_of_label_eq rfl fun k => ?_
     exact (hG ((s a).pos k)).symm
   refine ⟨L₂, linL₂, inferInstance, F₁.trans h₂, G, hcard', hM', ?_⟩
   have h1 := D.of_strong hσ hM hM' hcard hcard' _ _ (E.map H) hσinf (E.map_strong H) hx
@@ -146,7 +146,7 @@ theorem SameNaturalDiagram.along (hσinf : aleph0 ≤ σ)
 by extending the index orders. -/
 theorem sameNaturalDiagram_along_iff (hσinf : aleph0 ≤ σ) (e : X ↪o I) (e' : X' ↪o I') :
     SameNaturalDiagram K E D σ hσ
-        (fun a => SupportTerm.along e (t a)) (fun a => SupportTerm.along e' (s a)) ↔
+        (fun a => EMTerm.along e (t a)) (fun a => EMTerm.along e' (s a)) ↔
       SameNaturalDiagram K E D σ hσ t s :=
   ⟨sameNaturalDiagram_of_along e e', fun h => h.along hσinf e e'⟩
 
@@ -159,23 +159,23 @@ section Support
 variable {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I]
 
 /-- The finite set of positions used by a term. -/
-def termSupport (t : SupportTerm lab arity I) : Set I :=
+def termSupport (t : EMTerm lab arity I) : Set I :=
   Set.range t.pos
 
 /-- The set of positions used by a list of terms. -/
-def tupleSupport {α : Type u} (t : α → SupportTerm lab arity I) : Set I :=
+def tupleSupport {α : Type u} (t : α → EMTerm lab arity I) : Set I :=
   ⋃ a, termSupport (t a)
 
-theorem termSupport_subset_tupleSupport {α : Type u} (t : α → SupportTerm lab arity I) (a : α) :
+theorem termSupport_subset_tupleSupport {α : Type u} (t : α → EMTerm lab arity I) (a : α) :
     termSupport (t a) ⊆ tupleSupport t :=
   Set.subset_iUnion (fun a => termSupport (t a)) a
 
-theorem mk_termSupport_lt_aleph0 (t : SupportTerm lab arity I) : #(termSupport t) < aleph0 :=
+theorem mk_termSupport_lt_aleph0 (t : EMTerm lab arity I) : #(termSupport t) < aleph0 :=
   (Set.finite_range t.pos).lt_aleph0
 
 /-- A list of at most `σ` terms uses at most `max ℵ₀ σ` positions. -/
 theorem mk_tupleSupport_le {α : Type u} {σ : Cardinal.{u}} (hσ : #α ≤ σ)
-    (t : α → SupportTerm lab arity I) : #(tupleSupport t) ≤ max aleph0 σ := by
+    (t : α → EMTerm lab arity I) : #(tupleSupport t) ≤ max aleph0 σ := by
   have hsup : (⨆ a, #(termSupport (t a))) ≤ aleph0 :=
     ciSup_le' fun a => (mk_termSupport_lt_aleph0 (t a)).le
   calc #(tupleSupport t) ≤ #α * ⨆ a, #(termSupport (t a)) := mk_iUnion_le _
@@ -184,8 +184,8 @@ theorem mk_tupleSupport_le {α : Type u} {σ : Cardinal.{u}} (hσ : #α ≤ σ)
     _ = max aleph0 σ := by rw [max_assoc, max_self, max_comm]
 
 /-- Read a term over the induced suborder on a set `X` containing all its positions. -/
-def SupportTerm.restrict (t : SupportTerm lab arity I) (X : Set I) (h : termSupport t ⊆ X) :
-    SupportTerm lab arity ↥X where
+def EMTerm.restrict (t : EMTerm lab arity I) (X : Set I) (h : termSupport t ⊆ X) :
+    EMTerm lab arity ↥X where
   label := t.label
   pos := fun k => ⟨t.pos k, h (Set.mem_range_self k)⟩
   increasing := fun _ _ hab => t.increasing hab
@@ -193,9 +193,9 @@ def SupportTerm.restrict (t : SupportTerm lab arity I) (X : Set I) (h : termSupp
 
 /-- Pushing a restricted term back along the inclusion `X ↪o I` recovers the term. -/
 @[simp]
-theorem SupportTerm.along_restrict (t : SupportTerm lab arity I) (X : Set I)
+theorem EMTerm.along_restrict (t : EMTerm lab arity I) (X : Set I)
     (h : termSupport t ⊆ X) :
-    SupportTerm.along (OrderEmbedding.subtype (· ∈ X)) (t.restrict X h) = t :=
+    EMTerm.along (OrderEmbedding.subtype (· ∈ X)) (t.restrict X h) = t :=
   rfl
 
 end Support
@@ -204,13 +204,13 @@ end Support
 
 section Testing
 
-variable {K : AbstractElementaryClass.{u}} (E : OrderPresentation K) (D : StableDiagram K)
+variable {K : AbstractElementaryClass.{u}} (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
   {I : Type u} [LinearOrder I] [Nonempty I] {α : Type u} {σ : Cardinal.{u}}
 
 /-- For lists of length at most an infinite `σ`, the natural diagram comparison of two
 placements over `I` can be tested on any induced suborder containing their positions. -/
 theorem sameNaturalDiagram_restrict_iff (hσinf : aleph0 ≤ σ) (hσ : #α ≤ σ)
-    (t s : α → SupportTerm E.lab E.arity I) (X : Set I) [Nonempty ↥X]
+    (t s : α → EMTerm E.lab E.arity I) (X : Set I) [Nonempty ↥X]
     (ht : ∀ a, termSupport (t a) ⊆ X) (hs : ∀ a, termSupport (s a) ⊆ X) :
     SameNaturalDiagram K E D σ hσ
         (fun a => (t a).restrict X (ht a)) (fun a => (s a).restrict X (hs a)) ↔
@@ -220,24 +220,24 @@ theorem sameNaturalDiagram_restrict_iff (hσinf : aleph0 ≤ σ) (hσ : #α ≤ 
     (OrderEmbedding.subtype (· ∈ X)) (OrderEmbedding.subtype (· ∈ X))).symm
 
 /-- The joint support of two placements, with one extra point so that it is nonempty. -/
-noncomputable def testingSet (t s : α → SupportTerm E.lab E.arity I) : Set I :=
+noncomputable def testingSet (t s : α → EMTerm E.lab E.arity I) : Set I :=
   tupleSupport t ∪ tupleSupport s ∪ {Classical.arbitrary I}
 
-theorem testingSet_nonempty (t s : α → SupportTerm E.lab E.arity I) :
+theorem testingSet_nonempty (t s : α → EMTerm E.lab E.arity I) :
     (testingSet E t s).Nonempty :=
   ⟨Classical.arbitrary I, Or.inr rfl⟩
 
-theorem termSupport_subset_testingSet_left (t s : α → SupportTerm E.lab E.arity I) (a : α) :
+theorem termSupport_subset_testingSet_left (t s : α → EMTerm E.lab E.arity I) (a : α) :
     termSupport (t a) ⊆ testingSet E t s :=
   fun _ hx => Or.inl (Or.inl (termSupport_subset_tupleSupport t a hx))
 
-theorem termSupport_subset_testingSet_right (t s : α → SupportTerm E.lab E.arity I) (a : α) :
+theorem termSupport_subset_testingSet_right (t s : α → EMTerm E.lab E.arity I) (a : α) :
     termSupport (s a) ⊆ testingSet E t s :=
   fun _ hx => Or.inl (Or.inr (termSupport_subset_tupleSupport s a hx))
 
 /-- The testing set of two placements of length at most `σ` has size at most `max ℵ₀ σ`,
 independently of `|I|`. -/
-theorem mk_testingSet_le (hσ : #α ≤ σ) (t s : α → SupportTerm E.lab E.arity I) :
+theorem mk_testingSet_le (hσ : #α ≤ σ) (t s : α → EMTerm E.lab E.arity I) :
     #(testingSet E t s) ≤ max aleph0 σ := by
   have hinf : aleph0 ≤ max aleph0 σ := le_max_left _ _
   refine (mk_union_le _ _).trans (add_le_of_le hinf ((mk_union_le _ _).trans
@@ -249,7 +249,7 @@ theorem mk_testingSet_le (hσ : #α ≤ σ) (t s : α → SupportTerm E.lab E.ar
 length at most an infinite `σ` with different natural diagrams over `I` already have
 different natural diagrams over their testing set, which has size at most `max ℵ₀ σ`. -/
 theorem not_sameNaturalDiagram_restrict_testingSet (hσinf : aleph0 ≤ σ) (hσ : #α ≤ σ)
-    (t s : α → SupportTerm E.lab E.arity I)
+    (t s : α → EMTerm E.lab E.arity I)
     (h : ¬ SameNaturalDiagram K E D σ hσ t s) :
     haveI : Nonempty ↥(testingSet E t s) := (testingSet_nonempty E t s).to_subtype
     ¬ SameNaturalDiagram K E D σ hσ

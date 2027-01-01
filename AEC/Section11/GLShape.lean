@@ -158,7 +158,7 @@ theorem exists_inverse {X Y : GeometricSystem K n L} (φ : GeometricArrow K X Y)
   simp [hψl]
 
 /-- The inverse of a pointed arrow is pointed. -/
-theorem isPointed_of_leftInverse {D : MinimalData K} {X Y : GeometricSystem K n L}
+theorem isPointed_of_leftInverse {D : MinimalTypeData K} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {φ : GeometricArrow K X Y}
     {ψ : GeometricArrow K Y X} (hφ : φ.IsPointed PX PY)
     (hl : ∀ t x, ψ.onVertex t (φ.onVertex t x) = x) : ψ.IsPointed PY PX := by
@@ -194,7 +194,7 @@ end GeometricArrow
 
 namespace PointedSystemMap
 
-variable {D : MinimalData K}
+variable {D : MinimalTypeData K}
 
 /-- An arrow of Definition 11.1 followed by an isomorphism of systems is an arrow. -/
 theorem exists_comp_iso {X Y Z : GeometricSystem K n L} {PX : X.IsPointed D}
@@ -254,7 +254,7 @@ end PointedSystemMap
 
 namespace GeometricArrow
 
-variable {D : MinimalData K}
+variable {D : MinimalTypeData K}
 
 /-- An arrow `X → Y` read through isomorphisms `X ≅ X'` and `Y → Y'` (aec.tex 4428 "every object
 at an input level is isomorphic to its presentation"). -/

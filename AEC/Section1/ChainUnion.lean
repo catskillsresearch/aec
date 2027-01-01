@@ -13,7 +13,7 @@ open FirstOrder
 
 /-- A union of an ordinal chain: one `τ`-structure, a compatible embedding from each
 stage, and a joint cover of the carrier. -/
-structure ChainUnion {τ : Tau.{u}} (C : OrdinalChain τ) where
+structure ChainUnion {τ : Vocabulary.{u}} (C : OrdinalChain τ) where
   obj : Model τ
   incl : (i : _root_.Ordinal.{u}) → (hi : i < C.δ) →
     Language.Embedding τ (C.obj i hi).carrier obj.carrier

@@ -56,7 +56,7 @@ structure CubeChain (W : WorkingScheme K oneVertexShape) (r : StationaryPrescrip
 
 namespace CubeChain
 
-variable [CategoricalUnbounded K] {W : WorkingScheme K oneVertexShape}
+variable [CategoricalInUnboundedlyMany K] {W : WorkingScheme K oneVertexShape}
   {r : StationaryPrescription K _ W}
 
 open CubeScheme

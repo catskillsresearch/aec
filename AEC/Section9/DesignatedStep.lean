@@ -42,10 +42,10 @@ theorem General.NaturalPresentation.occ_along (N : NaturalPresentation W fs Adm)
     (arr : SystemArrow K S (W.asSystem hμ (N.pres hμ I hI)) (W.asSystem hν (N.pres hν M hM)))
     (hspec : ∀ v x, arr.onVertex v (N.e hμ I hI v x) =
       N.e hν M hM v ((W.template.onOrder e).onVertex v x))
-    (t : SupportTerm (SigLab fs) (sigArity fs) I) :
-    N.occ hν M hM (SupportTerm.along e t) = arr.mapOcc (N.occ hμ I hI t) := by
+    (t : EMTerm (SigLab fs) (sigArity fs) I) :
+    N.occ hν M hM (EMTerm.along e t) = arr.mapOcc (N.occ hμ I hI t) := by
   show (⟨t.label.1, N.e hν M hM t.label.1
-      (fs.realize t.label.1 (sigTerm (SupportTerm.along e t)))⟩ :
+      (fs.realize t.label.1 (sigTerm (EMTerm.along e t)))⟩ :
         Occurrence K S (W.asSystem hν (N.pres hν M hM))) =
     ⟨t.label.1, arr.onVertex t.label.1
       (N.e hμ I hI t.label.1 (fs.realize t.label.1 (sigTerm t)))⟩
@@ -57,19 +57,19 @@ size: entries pushed from the base may be replaced by other terms naming the sam
 theorem General.NaturalPresentation.natDiag_congr_occ (N : NaturalPresentation W fs Adm)
     {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) {I : Type u} [LinearOrder I] [Nonempty I]
     [Fact (Adm I)] (hI : #I = μ) {L : Type u} [LinearOrder L] (f : I ↪o L) {γ : Type u}
-    (t t' : γ → SupportTerm (SigLab fs) (sigArity fs) L)
-    (h : ∀ c, t c = t' c ∨ ∃ s s' : SupportTerm (SigLab fs) (sigArity fs) I,
-      t c = SupportTerm.along f s ∧ t' c = SupportTerm.along f s' ∧
+    (t t' : γ → EMTerm (SigLab fs) (sigArity fs) L)
+    (h : ∀ c, t c = t' c ∨ ∃ s s' : EMTerm (SigLab fs) (sigArity fs) I,
+      t c = EMTerm.along f s ∧ t' c = EMTerm.along f s' ∧
         N.occ hμ I hI s = N.occ hμ I hI s') :
     N.NatDiag t t' := by
   intro κ κ' hκ hκ' M M' _ _ _ _ _ _ hM hM' h1 h2 e e'
-  have heq : (fun a => N.occ hκ M hM (SupportTerm.along e (t a))) =
-      fun a => N.occ hκ M hM (SupportTerm.along e (t' a)) := by
+  have heq : (fun a => N.occ hκ M hM (EMTerm.along e (t a))) =
+      fun a => N.occ hκ M hM (EMTerm.along e (t' a)) := by
     funext c
     rcases h c with hc | ⟨s, s', hs, hs', ho⟩
     · rw [hc]
     · obtain ⟨arr, -, hspec⟩ := N.arrow hμ hκ I M (f.trans e) hI hM
-      rw [hs, hs', SupportTerm.along_trans, SupportTerm.along_trans,
+      rw [hs, hs', EMTerm.along_trans, EMTerm.along_trans,
         N.occ_along hμ hκ I M hI hM (f.trans e) arr hspec s,
         N.occ_along hμ hκ I M hI hM (f.trans e) arr hspec s', ho]
   rw [heq]
@@ -157,9 +157,9 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
       W.DiagramEq (X := Kf) (Y := Jp) xs (fun i => θK.mapOcc (xs i)) := fun xs h =>
     (W.diagram_iso _ _ _ _ h).2 ⟨θK, hθK, fun _ => rfl⟩
   choose repP hrepP using N.exists_termRep hμ I hI
-  let repJ : Occurrence K S (W.asSystem hμ J) → SupportTerm (SigLab fs) (sigArity fs) I :=
+  let repJ : Occurrence K S (W.asSystem hμ J) → EMTerm (SigLab fs) (sigArity fs) I :=
     fun o => repP (θJ.mapOcc o)
-  let repK : Occurrence K S (W.asSystem hμ Kf) → SupportTerm (SigLab fs) (sigArity fs) I :=
+  let repK : Occurrence K S (W.asSystem hμ Kf) → EMTerm (SigLab fs) (sigArity fs) I :=
     fun o => repP (θK.mapOcc o)
   let refl : I ↪o I := (OrderIso.refl I).toOrderEmbedding
   -- cardinals
@@ -187,8 +187,8 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
   let A := α ⊕ P
   let srcA : A → Occurrence K S (W.asSystem hμ J) := Sum.elim d pJ
   let tgtA : A → Occurrence K S (W.asSystem hμ Kf) := Sum.elim d' pK
-  let rep : A → SupportTerm (SigLab fs) (sigArity fs) I := fun x => repK (tgtA x)
-  let q : ∀ {β : Type u}, #β ≤ χ → (β → A) → γ ⊕ β → SupportTerm (SigLab fs) (sigArity fs) I :=
+  let rep : A → EMTerm (SigLab fs) (sigArity fs) I := fun x => repK (tgtA x)
+  let q : ∀ {β : Type u}, #β ≤ χ → (β → A) → γ ⊕ β → EMTerm (SigLab fs) (sigArity fs) I :=
     fun _ p => Sum.elim (fun a => repJ (c a)) (fun b => repJ (srcA (p b)))
   have hlen : ∀ {β : Type u}, #β ≤ χ → #(γ ⊕ β) < μ := fun hβ => hsum hγ (hβ.trans_lt hχμ)
   have hcoh : ∀ {β β' : Type u} (hβ : #β ≤ χ) (hβ' : #β' ≤ χ) (p : β → A) (ι : β' → β),
@@ -215,24 +215,24 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
     refine ⟨{ J := I, f := refl, z := fun a => repK (z0 a) }, ?_⟩
     show N.NatDiag _ _
     refine N.natDiag_of_diagramEq _ _ hμ hμ I I hI hI (hlen hβ) (hlen hβ) refl refl ?_
-    have hj : (fun i => N.occ hμ I hI (SupportTerm.along refl
+    have hj : (fun i => N.occ hμ I hI (EMTerm.along refl
         (Placement.joint { J := I, f := refl, z := fun a => repK (z0 a) }
           (fun b => rep (p b)) i))) =
         fun i => θK.mapOcc (Sum.elim z0 (fun b => tgtA (p b)) i) := by
       funext i
       rcases i with a | b
-      · show N.occ hμ I hI (SupportTerm.along refl (repK (z0 a))) = _
-        rw [SupportTerm.along_refl]; exact hrepP _
-      · show N.occ hμ I hI (SupportTerm.along refl (SupportTerm.along refl (rep (p b)))) = _
-        rw [SupportTerm.along_refl, SupportTerm.along_refl]; exact hrepP _
-    have hq : (fun i => N.occ hμ I hI (SupportTerm.along refl (q hβ p i))) =
+      · show N.occ hμ I hI (EMTerm.along refl (repK (z0 a))) = _
+        rw [EMTerm.along_refl]; exact hrepP _
+      · show N.occ hμ I hI (EMTerm.along refl (EMTerm.along refl (rep (p b)))) = _
+        rw [EMTerm.along_refl, EMTerm.along_refl]; exact hrepP _
+    have hq : (fun i => N.occ hμ I hI (EMTerm.along refl (q hβ p i))) =
         fun i => θJ.mapOcc (Sum.elim c (fun b => srcA (p b)) i) := by
       funext i
       rcases i with a | b
-      · show N.occ hμ I hI (SupportTerm.along refl (repJ (c a))) = _
-        rw [SupportTerm.along_refl]; exact hrepP _
-      · show N.occ hμ I hI (SupportTerm.along refl (repJ (srcA (p b)))) = _
-        rw [SupportTerm.along_refl]; exact hrepP _
+      · show N.occ hμ I hI (EMTerm.along refl (repJ (c a))) = _
+        rw [EMTerm.along_refl]; exact hrepP _
+      · show N.occ hμ I hI (EMTerm.along refl (repJ (srcA (p b)))) = _
+        rw [EMTerm.along_refl]; exact hrepP _
     rw [hj, hq]
     exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ (hKd _ (hlen hβ)))
       (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ hz) (hJd _ (hlen hβ)))
@@ -244,32 +244,32 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
   have hk : W.permitted (X := Kf) (Y := K') k :=
     W.comp θK kp (W.structural_iso _ _ θK hθK) hkp
   let c' : γ → Occurrence K S (W.asSystem hμ K') := fun a => N.occ hμ J' hJ' (z' a)
-  have hocc : ∀ t, N.occ hμ J' hJ' (SupportTerm.along slot t) = kp.mapOcc (N.occ hμ I hI t) :=
+  have hocc : ∀ t, N.occ hμ J' hJ' (EMTerm.along slot t) = kp.mapOcc (N.occ hμ I hI t) :=
     fun t => N.occ_along hμ hμ I J' hI hJ' slot kp hkspec t
   have hCχ : ∀ {β : Type u} (hβ : #β ≤ χ) (p : β → A),
       W.DiagramEq (X := J) (Y := K') (Sum.elim c (fun b => srcA (p b)))
         (Sum.elim c' (fun b => k.mapOcc (tgtA (p b)))) := by
     intro β hβ p
     have hPβ : N.NatDiag (Pl.joint (fun b => rep (p b))) (q hβ p) := hP hβ p
-    let jt : γ ⊕ β → SupportTerm (SigLab fs) (sigArity fs) J' :=
-      Sum.elim z' (fun b => SupportTerm.along slot (rep (p b)))
-    have hjt : Pl.joint (fun b => rep (p b)) = fun i => SupportTerm.along incl (jt i) := by
+    let jt : γ ⊕ β → EMTerm (SigLab fs) (sigArity fs) J' :=
+      Sum.elim z' (fun b => EMTerm.along slot (rep (p b)))
+    have hjt : Pl.joint (fun b => rep (p b)) = fun i => EMTerm.along incl (jt i) := by
       funext i
       rcases i with a | b
       · exact (hz' a).symm
-      · exact SupportTerm.ext_of_label_eq rfl fun k => (hslot _).symm
-    have hq' : q hβ p = fun i => SupportTerm.along refl (q hβ p i) := by
-      funext i; exact (SupportTerm.along_refl _).symm
+      · exact EMTerm.ext_of_label_eq rfl fun k => (hslot _).symm
+    have hq' : q hβ p = fun i => EMTerm.along refl (q hβ p i) := by
+      funext i; exact (EMTerm.along_refl _).symm
     rw [hjt, hq'] at hPβ
     have H := N.natDiag_of_along jt (q hβ p) incl refl hPβ hμ hμ J' I hJ' hI (hlen hβ) (hlen hβ)
       (OrderIso.refl J').toOrderEmbedding refl
-    simp only [refl, SupportTerm.along_refl] at H
+    simp only [refl, EMTerm.along_refl] at H
     have h1 : (fun i => N.occ hμ J' hJ' (jt i)) =
         Sum.elim c' (fun b => k.mapOcc (tgtA (p b))) := by
       funext i
       rcases i with a | b
       · rfl
-      · show N.occ hμ J' hJ' (SupportTerm.along slot (repK (tgtA (p b)))) = _
+      · show N.occ hμ J' hJ' (EMTerm.along slot (repK (tgtA (p b)))) = _
         rw [hocc, hrepP]; rfl
     have h2 : (fun i => N.occ hμ I hI (q hβ p i)) =
         fun i => θJ.mapOcc (Sum.elim c (fun b => srcA (p b)) i) := by
@@ -314,7 +314,7 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
     exact W.diagram_trans _ _ _ _ _ _ h2 (W.diagram_preserved Kf K' k hk _ hβ hβ)
   choose repQ hrepQ using N.exists_termRep hμ J' hJ'
   let reflJ' : J' ↪o J' := (OrderIso.refl J').toOrderEmbedding
-  let rep₂ : P → SupportTerm (SigLab fs) (sigArity fs) I := fun p => repJ (pJ p)
+  let rep₂ : P → EMTerm (SigLab fs) (sigArity fs) I := fun p => repJ (pJ p)
   let Ps : Placement (SigLab fs) (sigArity fs) I (α ⊕ γ) :=
     { J := I, f := refl, z := fun a => repJ (w a) }
   let κ : I → Fin 1 := fun _ => 0
@@ -330,7 +330,7 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
   have hχχ' : χ ≤ χ' := (le_max_left _ _).trans hκχ'
   have hβχ' : #β ≤ χ' := (le_max_right _ _).trans hκχ'
   let q₂ : ∀ {β : Type u}, #β ≤ χ' → (β → P) →
-      (α ⊕ γ) ⊕ β → SupportTerm (SigLab fs) (sigArity fs) J' :=
+      (α ⊕ γ) ⊕ β → EMTerm (SigLab fs) (sigArity fs) J' :=
     fun _ p => Sum.elim (fun a => repQ (w' a)) (fun b => repQ (k.mapOcc (pK (p b))))
   have hlen₂ : ∀ {β : Type u}, #β ≤ χ' → #((α ⊕ γ) ⊕ β) < μ :=
     fun hβ => hsum hαγ (hβ.trans_lt hχ'μ)
@@ -349,11 +349,11 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
       N.NatDiag (fun i => repJ (xs i)) (fun i => repQ (ys i)) := by
     intro δ hδ xs ys h
     refine N.natDiag_of_diagramEq _ _ hμ hμ I J' hI hJ' hδ hδ refl reflJ' ?_
-    have e1 : (fun i => N.occ hμ I hI (SupportTerm.along refl (repJ (xs i)))) =
+    have e1 : (fun i => N.occ hμ I hI (EMTerm.along refl (repJ (xs i)))) =
         fun i => θJ.mapOcc (xs i) := by
-      funext i; rw [SupportTerm.along_refl]; exact hrepP _
-    have e2 : (fun i => N.occ hμ J' hJ' (SupportTerm.along reflJ' (repQ (ys i)))) = ys := by
-      funext i; rw [SupportTerm.along_refl]; exact hrepQ _
+      funext i; rw [EMTerm.along_refl]; exact hrepP _
+    have e2 : (fun i => N.occ hμ J' hJ' (EMTerm.along reflJ' (repQ (ys i)))) = ys := by
+      funext i; rw [EMTerm.along_refl]; exact hrepQ _
     rw [e1, e2]
     exact W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ (hJd _ hδ)) h
   have hnat' : ∀ {δ : Type u} (hδ : #δ < μ) (xs : δ → Occurrence K S (W.asSystem hμ J))
@@ -362,11 +362,11 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
       W.DiagramEq (X := J) (Y := K') xs ys := by
     intro δ hδ xs ys h
     have H := h hμ hμ I J' hI hJ' hδ hδ refl reflJ'
-    have e1 : (fun i => N.occ hμ I hI (SupportTerm.along refl (repJ (xs i)))) =
+    have e1 : (fun i => N.occ hμ I hI (EMTerm.along refl (repJ (xs i)))) =
         fun i => θJ.mapOcc (xs i) := by
-      funext i; rw [SupportTerm.along_refl]; exact hrepP _
-    have e2 : (fun i => N.occ hμ J' hJ' (SupportTerm.along reflJ' (repQ (ys i)))) = ys := by
-      funext i; rw [SupportTerm.along_refl]; exact hrepQ _
+      funext i; rw [EMTerm.along_refl]; exact hrepP _
+    have e2 : (fun i => N.occ hμ J' hJ' (EMTerm.along reflJ' (repQ (ys i)))) = ys := by
+      funext i; rw [EMTerm.along_refl]; exact hrepQ _
     rw [e1, e2] at H
     exact W.diagram_trans _ _ _ _ _ _ (hJd _ hδ) H
   have hPs : ∀ {β : Type u} (p : β → P),
@@ -376,8 +376,8 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
     funext i
     rcases i with a | b
     · rfl
-    · show SupportTerm.along refl (rep₂ (p b)) = _
-      rw [SupportTerm.along_refl]
+    · show EMTerm.along refl (rep₂ (p b)) = _
+      rw [EMTerm.along_refl]
       rfl
   have hq₂ : ∀ {β : Type u} (hβ : #β ≤ χ') (p : β → P),
       q₂ hβ p = fun i => repQ (Sum.elim w' (fun b => k.mapOcc (pK (p b))) i) := by
@@ -406,14 +406,14 @@ theorem designated_step_core (N : NaturalPresentation W fs (fun J _ => IsPadded 
       funext i
       rcases i with a | b
       · rfl
-      · show SupportTerm.along refl (rep₂ (p b)) = _
-        rw [SupportTerm.along_refl]
+      · show EMTerm.along refl (rep₂ (p b)) = _
+        rw [EMTerm.along_refl]
         rfl
     rw [e, hq₂ hβ p]
     exact @hnat _ (hlen₂ hβ) _ _ (W.diagram_symm _ _ _ _ hz)
   obtain ⟨P', hP'⟩ := N.placementRel.compact_placement rep₂ σ χ' hσ hαγσ hσχ'
     (hlabχ.trans hχχ') hpow' q₂ hcoh₂ hloc₂
-  have hsmall : ∀ Y : Set (SupportTerm (SigLab fs) (sigArity fs) I),
+  have hsmall : ∀ Y : Set (EMTerm (SigLab fs) (sigArity fs) I),
       (∀ t ∈ Y, Designated (designatedParts fs 𝒱) κ t) → #Y ≤ g σ →
       N.natRel.AgreeOnTerms Ps P' Y := by
     intro Y hY hYcard β₀ par hpar
@@ -477,7 +477,7 @@ placement in a well-ordered chart of the target, then uniform testing over the d
 term sorts of a well-ordered chart of the source (`designated_step_core`). The levels are
 those closed under the designated testing bound and exponentiation, above the label set. -/
 theorem designated_step {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (hE : EligibleSubclass W.eligible W.eligible) (𝒱 : Set S.Vertex) :
     ∃ T, EligibleSubclass W.eligible T ∧
       ∀ μ (hμ : μ ∈ W.eligible), μ ∈ T → DesignatedStepAt W 𝒱 hμ := by

@@ -40,8 +40,8 @@ open FirstOrder Cardinal
 /-- **Pointed categoricity at a sufficiently closed level (Theorem 10.9, last step).** Two
 pointed models of one single-model level `μ > λ₀` joined by a strong copy-preserving map are
 isomorphic over `M₀`. -/
-theorem infra_10_9_compare (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) {μ : Cardinal.{u}}
+theorem infra_10_9_compare (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) {μ : Cardinal.{u}}
     (hμ : μ ∈ (singleModelData_of_categorical K).eligible) (hlμ : D.lam0 < μ)
     (N M : PointedModel K D) (hN : Model.card N.M = μ) (hM : Model.card M.M = μ)
     (g : Language.Embedding K.τ N.M.carrier M.M.carrier) (hg : K.Strong g)
@@ -98,7 +98,7 @@ component of `e_{n,u} : J_m ≅ P_u J_n` followed by the inclusion of that face 
   `J_0`).
 * `marks`: the marks of a two-axis object are distinct. The mark of `J_1` is sent by the two faces
   of `J_2` to its old and its new mark. -/
-structure PointedFaceSystem (K : AbstractElementaryClass.{u}) (D : MinimalData K) where
+structure PointedFaceSystem (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) where
   obj : ℕ → PointedModel K D
   map : ∀ {m n : ℕ}, (Fin m ↪o Fin n) →
     Language.Embedding K.τ (obj m).M.carrier (obj n).M.carrier
@@ -134,7 +134,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_10_9_iso_preserves_points (K : AbstractElementaryClass.{u})
-    (D : MinimalData K) (pN pM : PointedModel K D)
+    (D : MinimalTypeData K) (pN pM : PointedModel K D)
     (e : pN.M.carrier ≃[K.τ] pM.M.carrier)
     (hS : K.Strong e.toEmbedding) (hcopy : e.toEmbedding.comp pN.copy = pM.copy) :
     #{x | InPointSet D pN.M pN.copy x} = #{x | InPointSet D pM.M pM.copy x} := by
@@ -223,8 +223,8 @@ open FirstOrder Cardinal
   one-step increment it lies outside the base ("the old mark is the nonalgebraic mark of that layer
   and is outside its root").
 * `one_step`: "Every one-step all-dominated increment of this scheme has no new P-points." -/
-structure NamedChainAt (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (lam : Cardinal.{u}) where
+structure NamedChainAt (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (lam : Cardinal.{u}) where
   W : WorkingScheme K oneVertexShape
   r : StationaryPrescription K _ W
   ch : CubeChain W r
@@ -255,8 +255,8 @@ structure NamedChainAt (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K
       InPointSet D (((ch.C 0).W.asSystem M.hμ M.Y).obj ⟨∅⟩) (copy M.Y) y →
       ∃ z, M.incl.onVertex ⟨∅⟩ z = y
 
-private theorem chainAt_of_seed {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} {L : NamedChain.Levels D} {d : NamedChain.Descriptor D L.κ}
+private theorem chainAt_of_seed {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} {L : NamedChain.Levels D} {d : NamedChain.Descriptor D L.κ}
     (s : NamedChain.Seed L d) {μ : Cardinal.{u}}
     (ex : ∀ n, ∃ hμ : μ ∈ (s.chain.C n).W.eligible, NamedChain.Exact (s.chain.C n) μ hμ)
     (step : NamedChain.OneStep s μ) : Nonempty (NamedChainAt K D μ) := by
@@ -275,9 +275,9 @@ private theorem chainAt_of_seed {K : AbstractElementaryClass.{u}} [CategoricalUn
 /-- **The named marked constructions at a uniform level (Theorem 10.9).** There is `λ > λ₀`,
 chosen uniformly before any pair, such that every proper strong pointed pair of size `λ` with
 unchanged points yields the named marked constructions `C_n` at `λ`. -/
-theorem infra_10_9_named_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+theorem infra_10_9_named_chain (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ lsNumber K ≤ lam ∧
       ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy →
         Model.card A.M = lam → Model.card B.M = lam →
@@ -327,11 +327,11 @@ open FirstOrder Cardinal
 
 namespace Tower109
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {μ : Cardinal.{u}}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {μ : Cardinal.{u}}
 
 /-- A stage of the tower: a structure on the fixed carrier of size `μ` and the carried copy of
 `M₀`. -/
-abbrev Stage (K : AbstractElementaryClass.{u}) (D : MinimalData K) (μ : Cardinal.{u}) : Type u :=
+abbrev Stage (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) (μ : Cardinal.{u}) : Type u :=
   K.τ.Structure (TCar μ) × (D.M0.carrier → TCar μ)
 
 /-- The stage is a model of `K` and its carried copy is a strong embedding of `M₀`. -/
@@ -355,7 +355,7 @@ theorem map_id {s : Stage K D μ} (hs : Valid s) : Map s s id :=
 
 /-- Limit stage: the union of the models (Definition 1.1), carrying the copy of the first
 stage. -/
-theorem stage_limit [CategoricalUnbounded K] (hL : LamClosedLevel K μ) (κ : Ordinal.{u})
+theorem stage_limit [CategoricalInUnboundedlyMany K] (hL : LamClosedLevel K μ) (κ : Ordinal.{u})
     (hκ0 : κ ≠ 0) (hκ : κ ≤ μ.ord) (G : ∀ i, i < κ → Stage K D μ)
     (Mf : ∀ i j, i < κ → j < κ → TCar μ → TCar μ) (hV : ∀ i hi, Valid (G i hi))
     (hM : ∀ i j hi hj, i ≤ j → Map (G i hi) (G j hj) (Mf i j hi hj))
@@ -420,8 +420,8 @@ end Tower109
 
 /-- Transfinite construction of a continuous chain of length `δ ≤ μ` of models of size `μ`
 carrying a copy of `M₀`: any successor rule `step`, unions at limits. -/
-theorem infra_10_9_tower_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) {μ : Cardinal.{u}} (hL : LamClosedLevel K μ)
+theorem infra_10_9_tower_chain (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) {μ : Cardinal.{u}} (hL : LamClosedLevel K μ)
     (δ : Ordinal.{u}) (hδ : δ ≤ μ.ord) (F0 : Tower109.Stage K D μ) (h0 : Tower109.Valid F0)
     (Good : Ordinal.{u} → Tower109.Stage K D μ → Tower109.Stage K D μ → (TCar μ → TCar μ) → Prop)
     (step : ∀ j, j < δ → ∀ F : Tower109.Stage K D μ, Tower109.Valid F →
@@ -594,8 +594,8 @@ theorem infra_10_9_tower_chain (K : AbstractElementaryClass.{u}) [CategoricalUnb
 
 /-- A realization of `p₀` over the copy is a point of `P`: a Löwenheim–Skolem hull of size `λ₀`
 of the copy and the point is a witnessing section. -/
-theorem infra_10_9_point_of_realizes {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hinf0 : ℵ₀ ≤ D.lam0)
+theorem infra_10_9_point_of_realizes {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hinf0 : ℵ₀ ≤ D.lam0)
     (A : PointedModel K D) {x : A.M.carrier} (hrealA : D.realizes A.M A.copy x) :
     InPointSet D A.M A.copy x := by
   classical
@@ -637,8 +637,8 @@ theorem infra_10_9_point_of_realizes {K : AbstractElementaryClass.{u}} {D : Mini
 closed level above `λ`) there is a strong copy-preserving extension of size `μ` whose point set
 has more than `λ` elements: a continuous chain of length `λ⁺ ≤ μ` realizing `p₀` anew over the
 carried copy of `M₀` at every successor step. -/
-theorem infra_10_9_tower (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) {lam μ : Cardinal.{u}}
+theorem infra_10_9_tower (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) {lam μ : Cardinal.{u}}
     (hlam : D.lam0 < lam) (hμ : LamClosedLevel K μ) (hlamμ : lam < μ)
     (N : PointedModel K D) (hN : Model.card N.M = μ) :
     ∃ (M : PointedModel K D) (g : Language.Embedding K.τ N.M.carrier M.M.carrier),
@@ -646,7 +646,7 @@ theorem infra_10_9_tower (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       lam < #{x | InPointSet D M.M M.copy x} := by
   classical
   have hinf0 : ℵ₀ ≤ D.lam0 := hD0.1.le
-  have hls0 : ls K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
+  have hls0 : lsNumber K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
   have hlμ : D.lam0 < μ := hlam.trans hlamμ
   have hlinf : ℵ₀ ≤ lam := hinf0.trans hlam.le
   have hcardT : ∀ s : K.τ.Structure (TCar μ), Model.card (TM K s) = μ := fun s =>
@@ -809,7 +809,7 @@ about the objects of `C_n` at `λ` that the construction of the coherent systems
   two-axis object the marks of axes `0` and `1` are different in the top: "its new mark lies in the
   root of its upper one-axis layer, whereas the old mark is the nonalgebraic mark of that layer and
   is outside its root." -/
-structure CubeLevel (K : AbstractElementaryClass.{u}) (D : MinimalData K) (lam : Cardinal.{u}) where
+structure CubeLevel (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) (lam : Cardinal.{u}) where
   Obj : ℕ → Type u
   faces : ∀ {n : ℕ}, Obj n → FaceFamily K n
   nonempty : ∀ n, Nonempty (Obj n)
@@ -912,7 +912,7 @@ def pairEmb {n : ℕ} (a b : Fin n) (hab : a < b) : Fin 2 ↪o Fin n :=
 
 /-- The marks of the distinct one-axis faces of every `J_n` are distinct ("face isomorphisms
 preserve the marks, so the distinction persists"): factor both faces through a two-axis face. -/
-theorem marks_ne {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem marks_ne {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     (F : PointedFaceSystem K D) {x : (F.obj 1).M.carrier}
     (hx : ∀ u v : Fin 1 ↪o Fin 2, u ≠ v → F.map u x ≠ F.map v x)
     {n : ℕ} {u v : Fin 1 ↪o Fin n} (huv : u ≠ v) : F.map u x ≠ F.map v x := by
@@ -981,7 +981,7 @@ theorem pos_posOf (s t : Finset I) (h : s ⊆ t) (i : I) (hi : i ∈ s) :
   (t.orderEmbOfFin rfl).injective (by
     rw [orderEmbOfFin_pos, orderEmbOfFin_posOf, orderEmbOfFin_posOf])
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
 
 /-- The directed system of Theorem 10.9 over the finite subsets of `I`. -/
 noncomputable def system (F : PointedFaceSystem K D) (I : Type u) [LinearOrder I] :
@@ -1006,8 +1006,8 @@ open FaceColimit in
 subsets of `I` has an AEC direct limit `N`. Its distinguished copy of `M₀` is that of the root
 `J_0`; `P(N)` lies in the image of the root, so it has at most `λ` elements; the marks of the
 indices of `I` are distinct, and every element comes from one finite vertex, so `|N| = |I|`. -/
-theorem infra_10_9_direct_limit {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (F : PointedFaceSystem K D)
+theorem infra_10_9_direct_limit {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (F : PointedFaceSystem K D)
     {lam : Cardinal.{u}} (hlam : ℵ₀ ≤ lam) (hcard : ∀ n, Model.card (F.obj n).M ≤ lam)
     (I : Type u) [LinearOrder I] (hI : lam < #I) :
     ∃ N : PointedModel K D, Model.card N.M = #I ∧
@@ -1123,7 +1123,7 @@ open FirstOrder Cardinal
 
 namespace NamedChainAt
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
   {lam : Cardinal.{u}} (N : NamedChainAt K D lam)
 
 /-- The `C_n` objects at `λ`. -/
@@ -1343,7 +1343,7 @@ theorem _root_.AEC.FaceFamily.occ_ext {K : AbstractElementaryClass.{u}} {n : ℕ
   have : x = x' := (F.incl (Set.subset_univ s)).injective h2
   rw [this]
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {lam : Cardinal.{u}}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {lam : Cardinal.{u}}
   (M : CubeLevel K D lam) (J : ∀ n, M.Obj n)
 
 /-- The top vertex of the chosen `J_n`. -/
@@ -1844,7 +1844,7 @@ end CubeLevel
 152).** Choose `J_n ∈ C_n` at `λ` for every `n`. The maps `e_{n,s}` are built by induction on `n` and
 `|s|`: on a proper face the earlier maps give a mark-preserving boundary isomorphism, and
 Theorem 9.8 extends it. Their top components are a `PointedFaceSystem` of models of size `≤ λ`. -/
-theorem infra_10_9_faces {K : AbstractElementaryClass.{u}} {D : MinimalData K} {lam : Cardinal.{u}}
+theorem infra_10_9_faces {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {lam : Cardinal.{u}}
     (M : CubeLevel K D lam) : ∃ F : PointedFaceSystem K D, ∀ n, Model.card (F.obj n).M ≤ lam :=
   ⟨M.toSystem (fun n => Classical.choice (M.nonempty n)), fun _ => M.card_top _⟩
 

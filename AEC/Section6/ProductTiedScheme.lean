@@ -41,7 +41,7 @@ abbrev infra_612s_swap3' := @AEC.infra_612_swap3'
 below the level of `A`; any scheme, port of `infra_612_dEq_of_sameGalois`). -/
 theorem infra_612s_dEq_of_sameGalois {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ A} {ι : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
+    {t1 t2 : GaloisTypeRep K S W hμ A} {ι : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2) {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ A))
     (hι : #ι < μ) (hβ : #β < μ) :
     W.DiagramEq (X := t1.host) (Y := t2.host)
@@ -78,7 +78,7 @@ theorem infra_612s_move {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    {p : TupleOver K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
+    {p : GaloisTypeRep K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B)) (hι : #ι < ν) :
     ∃ Z0 : ι → Occurrence K S (W.asSystem hν A), General.infra_78_isMoveMixed f seq Z Z0 := by
   by_cases hv : Nonempty S.Vertex

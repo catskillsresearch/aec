@@ -69,7 +69,7 @@ private theorem coverPlacements {ν : Cardinal.{u}} {hν : ν ∈ W.eligible}
 /-- Glue the placements in the actual comparison object. A single level-`ν`
 subobject of `B` contains the countable exhaustion and the base arrow. Restrict
 each whole-base witness to this square and use the strong exhaustions of 7.5. -/
-theorem infra_85_successor_arrow [CategoricalUnbounded K]
+theorem infra_85_successor_arrow [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)

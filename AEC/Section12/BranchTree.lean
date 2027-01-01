@@ -38,7 +38,7 @@ noncomputable def branchSnoc {i : Ordinal.{u}} (η : Set.Iio i → Bool) (c : Bo
 /-- **The tree of branch worlds and the reference chain** (aec.tex 4698–4706, invariant (14)), for
 a list `f` of the top of `X`, upper tests indexed by `β`, in the shape `L` on `n` axes, steps of
 shape `Q`, level `μ` and height `ϵ`. -/
-structure BranchTree (K : AbstractElementaryClass.{u}) (D : MinimalData K) {n : ℕ}
+structure BranchTree (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) {n : ℕ}
     (L Q : Set (Finset (Fin n))) (μ : Cardinal.{u}) (ϵ : Ordinal.{u}) {α : Type u} (β : Type u)
     (X : GeometricSystem K n L) (f : α → (X.vertex Finset.univ).carrier) where
   /-- The branch world `C_η` at a node `η` of length `i ≤ ϵ`. -/

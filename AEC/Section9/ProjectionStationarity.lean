@@ -18,7 +18,7 @@ variable {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
 retained representatives. The type clause is exact-position: the same index equivalence is used
 on both sides. The restricted projected tuple is the projection of the retained tuple restricted
 along the source arrow. -/
-theorem tiedAlongArrow_iff_toProj [CategoricalUnbounded K]
+theorem tiedAlongArrow_iff_toProj [CategoricalInUnboundedlyMany K]
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D) (hP : P.Comparison)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail C.eligible T,
@@ -33,7 +33,7 @@ theorem tiedAlongArrow_iff_toProj [CategoricalUnbounded K]
           ((SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ∧
               General.IsTiedFreeMixed f p.toFull q.toFull e) ↔
             (SameGaloisType p.toProj
-                (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
+                (GaloisTypeRep.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
                 e (Equiv.refl _) ∧
               General.IsTiedFreeMixed (P.arr X Y f hf) p.toProj q.toProj e)) := by
   obtain ⟨T, hT5', hTail, _, _, hRestriction, hFree, _⟩ :=

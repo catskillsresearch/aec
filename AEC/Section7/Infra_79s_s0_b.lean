@@ -59,13 +59,13 @@ theorem infra_79s_seq_section {K : AbstractElementaryClass.{u}} {S : SystemShape
 level-`ν` object `X`, hosted at level `l` and restricted along a permitted `ι : X → B`, has
 approximation sequences inside `X` of every bounded size `τ ≥ τ0` with length above `τ + ℵ₀`. -/
 theorem infra_79s_id_seq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ {X : W.Object ν hν} {B : W.Object l hl}
         (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
-        (hι : W.permitted (X := X) (Y := B) ι) (q : TupleOver K S W hl B),
+        (hι : W.permitted (X := X) (Y := B) ι) (q : GaloisTypeRep K S W hl B),
         q.ν = l → #q.idx < ν → ∀ τ0, τ0 < ν →
         ∃ seq : ApproximationSequence (q.restrict ι hι),
           τ0 ≤ seq.τ ∧ seq.τ + ℵ₀ < #seq.κIndex := by
@@ -143,7 +143,7 @@ theorem infra_79s_testing_level {K : AbstractElementaryClass.{u}} {S : SystemSha
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
     (tail : Infra72TestingTail W R)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
-    {base : W.Object μ hμ} (q q' : TupleOver K S W hμ base) (e : q.idx ≃ q'.idx)
+    {base : W.Object μ hμ} (q q' : GaloisTypeRep K S W hμ base) (e : q.idx ≃ q'.idx)
     (hq : q.ν = μ) (hq' : q'.ν = μ) {ρ : Cardinal.{u}} (hρ : ℵ₀ ≤ ρ) (hρμ : ρ < μ)
     (hι : #q.idx ≤ ρ)
     (hagree : ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ base)), #β ≤ tail.g ρ →
@@ -196,8 +196,8 @@ theorem infra_79s_testing_level {K : AbstractElementaryClass.{u}} {S : SystemSha
     intro β c hc
     let Z : β → Occurrence K S (W.asSystem hlevel base) := fun j => General.occMap φ (c j)
     have hDE := hagree Z hc
-    let p : TupleOver K S W hlevel base := ⟨μ, hlevel, host, incl, hincl, idx, val⟩
-    let p' : TupleOver K S W hlevel base := ⟨μ, hlevel, host', incl', hincl', idx', val'⟩
+    let p : GaloisTypeRep K S W hlevel base := ⟨μ, hlevel, host, incl, hincl, idx, val⟩
+    let p' : GaloisTypeRep K S W hlevel base := ⟨μ, hlevel, host', incl', hincl', idx', val'⟩
     have hL : alignJoint e (typeJoint (p := p) Z) =
         Sum.elim d0 (fun j => General.occMap f0 (c j)) := by
       funext t
@@ -264,12 +264,12 @@ amalgam into the host of `r1` over the section. Interpretation, not a repair: on
 above the base level, as in Corollary 6.7; no amalgamation of hosts above the base level is used
 (aec.tex 457). -/
 theorem infra_79s_id_testing {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ σ, σ < ν → ∃ τ0, τ0 < ν ∧
-      ∀ (X : W.Object ν hν) (r1 r2 : TupleOver K S W hν X) (e : r1.idx ≃ r2.idx),
+      ∀ (X : W.Object ν hν) (r1 r2 : GaloisTypeRep K S W hν X) (e : r1.idx ≃ r2.idx),
         r1.ν = l → r2.ν = ν → #r1.idx ≤ σ →
         (∀ {β : Type u} (Z0 : β → Occurrence K S (W.asSystem hν X)), #β ≤ τ0 →
           W.DiagramEq (X := r1.host) (Y := r2.host)
@@ -287,7 +287,7 @@ theorem infra_79s_id_testing {K : AbstractElementaryClass.{u}} {S : SystemShape.
   have hσ2 : #r2.idx ≤ σ := (mk_congr e).symm.le.trans hσ
   obtain ⟨C1, j1, inc1, val1, hj1, hinc1, hc1, hv1⟩ := infra_79s_tuple_section hW r1.host r1.incl
     r1.incl_arrow r1.val (le_of_le_of_eq hνl h1.symm) (hσ.trans hσν.le)
-  let s1 : TupleOver K S W hν X := ⟨ν, hν, C1, inc1, hinc1, r1.idx, val1⟩
+  let s1 : GaloisTypeRep K S W hν X := ⟨ν, hν, C1, inc1, hinc1, r1.idx, val1⟩
   have hνinf := W.eligible_infinite ν hν
   have hagree : ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν X)),
       #β ≤ tail.g (max σ ℵ₀) →
@@ -378,13 +378,13 @@ theorem infra_79s_m76_majority {K : AbstractElementaryClass.{u}} {S : SystemShap
     {A : W.Object ν hν} {B : W.Object l hl}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (qA : TupleOver K S W hν A) (qB : TupleOver K S W hl B) (e : qA.idx ≃ qB.idx)
+    (qA : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hl B) (e : qA.idx ≃ qB.idx)
     (hT : General.IsTiedFreeMixed f qA qB e)
     (seq : ApproximationSequence qA) (hlong : seq.τ + ℵ₀ < #seq.κIndex)
     {β : Type u} (Y : β → Occurrence K S (W.asSystem hl B)) (hβτ : #β ≤ seq.τ) (hβν : #β < ν)
     (Sq : ApproximationSequence ((⟨l, hl, B, SystemArrow.refl _,
       W.structural_iso B B (SystemArrow.refl _) (W.isStructIso_refl B), β, Y⟩ :
-        TupleOver K S W hl B).restrict f hf))
+        GaloisTypeRep K S W hl B).restrict f hf))
     (hS : #(seq.κIndex × qA.idx) ≤ Sq.τ) :
     ∃ E : Set Sq.κIndex, #E ≤ #(seq.κIndex × qA.idx) + ℵ₀ ∧
       ∀ k, k ∉ E →
@@ -392,7 +392,7 @@ theorem infra_79s_m76_majority {K : AbstractElementaryClass.{u}} {S : SystemShap
           (typeJoint (p := qA) (Sq.family k))
           (infra_612_anchored e qB.incl qB.val Y) := by
   classical
-  let Q : TupleOver K S W hl B := ⟨l, hl, B, SystemArrow.refl _,
+  let Q : GaloisTypeRep K S W hl B := ⟨l, hl, B, SystemArrow.refl _,
     W.structural_iso B B (SystemArrow.refl _) (W.isStructIso_refl B), β, Y⟩
   let FAM : seq.κIndex × qA.idx → Occurrence K S (W.asSystem hν A) :=
     fun x => seq.family x.1 x.2
@@ -451,7 +451,7 @@ theorem infra_79s_sameGalois_restrict {K : AbstractElementaryClass.{u}} {S : Sys
     {A : W.Object ν hν} {B : W.Object l hl}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
     (hf : W.permitted (X := A) (Y := B) f)
-    {t1 t2 : TupleOver K S W hl B} {I : Type u} {e1 : t1.idx ≃ I} {e2 : t2.idx ≃ I}
+    {t1 t2 : GaloisTypeRep K S W hl B} {I : Type u} {e1 : t1.idx ≃ I} {e2 : t2.idx ≃ I}
     (h : SameGaloisType t1 t2 e1 e2) :
     SameGaloisType (t1.restrict f hf) (t2.restrict f hf) e1 e2 := by
   obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩ := h
@@ -462,7 +462,7 @@ theorem infra_79s_sameGalois_restrict {K : AbstractElementaryClass.{u}} {S : Sys
 /-- Reindex both sides of a Galois identification along an equivalence of the common index. -/
 theorem infra_79s_sameGalois_reindex {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {ν : Cardinal.{u}} {hν : ν ∈ W.eligible} {A : W.Object ν hν}
-    {t1 t2 : TupleOver K S W hν A} {I J : Type u} {e1 : t1.idx ≃ I} {e2 : t2.idx ≃ I}
+    {t1 t2 : GaloisTypeRep K S W hν A} {I J : Type u} {e1 : t1.idx ≃ I} {e2 : t2.idx ≃ I}
     (h : SameGaloisType t1 t2 e1 e2) (σ : I ≃ J) (e1' : t1.idx ≃ J) (e2' : t2.idx ≃ J)
     (h1 : ∀ j, e1'.symm j = e1.symm (σ.symm j)) (h2 : ∀ j, e2'.symm j = e2.symm (σ.symm j)) :
     SameGaloisType t1 t2 e1' e2' := by
@@ -473,14 +473,14 @@ theorem infra_79s_sameGalois_reindex {K : AbstractElementaryClass.{u}} {S : Syst
 
 /-- If two lifts along `f` have the same type over `B`, the types over `A` they extend are equal. -/
 theorem infra_79s_m76_restrict {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ {A : W.Object ν hν} {B : W.Object l hl}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (qA qA' : TupleOver K S W hν A) (qB qB' : TupleOver K S W hl B)
+        (qA qA' : GaloisTypeRep K S W hν A) (qB qB' : GaloisTypeRep K S W hl B)
         (e : qA.idx ≃ qB.idx) (e' : qA'.idx ≃ qB'.idx) {uIdx cIdx : Type u}
         (eA : qA.idx ≃ uIdx ⊕ cIdx) (eA' : qA'.idx ≃ uIdx ⊕ cIdx),
         qA.ν = ν → qA'.ν = ν → qB.ν = l → qB'.ν = l → #qA.idx < ν →
@@ -534,7 +534,7 @@ open FirstOrder Cardinal
 
 /-- Corollary 6.16 at the larger level, restricted to `ν` indices. -/
 theorem infra_79s_rp_family {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
@@ -596,7 +596,7 @@ theorem infra_79s_tied_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (hg : W.permitted (X := X) (Y := A) g)
     (f : SystemArrow K S (W.asSystem hl A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (p : TupleOver K S W hν X) (m : TupleOver K S W hl A) (r : TupleOver K S W hμ B)
+    (p : GaloisTypeRep K S W hν X) (m : GaloisTypeRep K S W hl A) (r : GaloisTypeRep K S W hμ B)
     (e1 : p.idx ≃ m.idx) (e2 : m.idx ≃ r.idx) (hνl : ν ≤ l) (hlμ : l ≤ μ)
     (hXA : General.IsTiedFreeMixed g p m e1) (hAB : General.IsTiedFreeMixed f m r e2) :
     General.IsTiedFreeMixed (SystemArrow.comp g f) p r (e1.trans e2) := by
@@ -702,8 +702,8 @@ theorem infra_79s_tiedFreeMixed_right_congr {K : AbstractElementaryClass.{u}}
     {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    {q : TupleOver K S W hν A}
-    {qB qB' : TupleOver K S W hμ B} (eB : q.idx ≃ qB.idx)
+    {q : GaloisTypeRep K S W hν A}
+    {qB qB' : GaloisTypeRep K S W hμ B} (eB : q.idx ≃ qB.idx)
     (e' : qB.idx ≃ qB'.idx) (H : General.IsTiedFreeMixed f q qB eB)
     (hS : SameGaloisType qB qB' e' (Equiv.refl _))
     (hidx : #q.idx < ν) (hν1 : ν ≤ qB.ν) (hν2 : ν ≤ qB'.ν) :
@@ -730,14 +730,14 @@ theorem infra_79s_tiedFreeMixed_right_congr {K : AbstractElementaryClass.{u}}
 /-- If a tuple over `B` is tied free over its restriction to `X`, so is every tuple with the same
 type over `B`. -/
 theorem infra_79s_tied_type {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ {X : W.Object ν hν} {B : W.Object l hl}
         (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
         (hι : W.permitted (X := X) (Y := B) ι)
-        (t1 t2 : TupleOver K S W hl B) (e : t1.idx ≃ t2.idx),
+        (t1 t2 : GaloisTypeRep K S W hl B) (e : t1.idx ≃ t2.idx),
         t1.ν = l → t2.ν = l → #t1.idx < ν →
         SameGaloisType t1 t2 e (Equiv.refl _) →
         General.IsTiedFreeMixed ι (t1.restrict ι hι) t1 (Equiv.refl _) →
@@ -817,11 +817,11 @@ the tied-free lift along `ι : X → B` of a bounded `p` over `X` (level `ν ≤
 closed), and let `A' ≤ U'` at level `ν` sit in `B ≤ U` with `A' ⊇ ι[X]` and the mark `b'` in
 `U'`. Then a structural isomorphism `φ : X ≅ A'` carries `p` to `tp(b'/A')`. -/
 theorem infra_79s_identify {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
-      ∀ (X : W.Object ν hν) (p : TupleOver K S W hν X), #p.idx < ν → p.ν = ν →
+      ∀ (X : W.Object ν hν) (p : GaloisTypeRep K S W hν X), #p.idx < ν → p.ν = ν →
       ∀ {B U : W.Object l hl}
         (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
         (hι : W.permitted (X := X) (Y := B) ι)
@@ -854,7 +854,7 @@ theorem infra_79s_identify {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   rintro ν l ⟨⟨n1, n2⟩, n3⟩ ⟨⟨l1, l2⟩, l3⟩ hν hl hνl X p hidx hpν B U ι hι f hf bU hgal hT
     A' U' toA toU incl' htoA htoU hincl' hsq b' hbU hX
   have hpl : p.ν ≤ l := hpν.le.trans hνl
-  let q : TupleOver K S W hl B := asTuple f hf bU
+  let q : GaloisTypeRep K S W hl B := asTuple f hf bU
   obtain ⟨τ0, hτ0, htest⟩ := Htest ν l n2 l2 hν hl hνl #p.idx hidx
   obtain ⟨seq, hτ, hlen⟩ := Hseq ν l n1 l1 hν hl hνl ι hι q rfl hidx τ0 hτ0
   obtain ⟨φ, hφ, hans⟩ :=
@@ -914,7 +914,7 @@ open FirstOrder Cardinal
 
 /-- For a list `w` from `B` of size below `ν`, a list `Z` from `A` of size below `ν` such that tied-free lifts of types agreeing over `Z` agree over `w`. -/
 theorem infra_79s_m76_approx {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
@@ -924,7 +924,7 @@ theorem infra_79s_m76_approx {K : AbstractElementaryClass.{u}} {S : SystemShape.
         {ιW : Type u} (w : ιW → Occurrence K S (W.asSystem hl B)), #ιW < ν →
         ∀ σ, σ < ν →
         ∃ (ιZ : Type u) (Z : ιZ → Occurrence K S (W.asSystem hν A)), #ιZ < ν ∧
-          ∀ (qA qA' : TupleOver K S W hν A) (qB qB' : TupleOver K S W hl B)
+          ∀ (qA qA' : GaloisTypeRep K S W hν A) (qB qB' : GaloisTypeRep K S W hl B)
             (e : qA.idx ≃ qB.idx) (e' : qA'.idx ≃ qB'.idx) {uIdx cIdx : Type u}
             (eA : qA.idx ≃ uIdx ⊕ cIdx) (eA' : qA'.idx ≃ uIdx ⊕ cIdx),
             qA.ν = ν → qA'.ν = ν → qB.ν = l → qB'.ν = l → #qA.idx ≤ σ →
@@ -949,7 +949,7 @@ theorem infra_79s_m76_approx {K : AbstractElementaryClass.{u}} {S : SystemShape.
   have hsucc : Order.succ lam < ν := by
     obtain ⟨ℓ, -, hℓ, hℓν⟩ := (tail.mem hνT).1.2.2 lam hlam
     exact (Order.succ_le_of_lt hℓ).trans_lt hℓν
-  let Q : TupleOver K S W hl B := ⟨l, hl, B, SystemArrow.refl _,
+  let Q : GaloisTypeRep K S W hl B := ⟨l, hl, B, SystemArrow.refl _,
     W.structural_iso B B (SystemArrow.refl _) (W.isStructIso_refl B), ιW, w⟩
   obtain ⟨Sq, hSτ, hSl⟩ := Hid ν l ni li hν hl hνl f hf Q rfl hw _ hsucc
   refine ⟨Sq.κIndex × ιW, fun x => Sq.family x.1 x.2, Sq.concat_bounded, ?_⟩
@@ -958,7 +958,7 @@ theorem infra_79s_m76_approx {K : AbstractElementaryClass.{u}} {S : SystemShape.
   have hwl : #ιW ≤ lam := (le_max_right _ _).trans (le_max_left _ _)
   have hσl : σ ≤ lam := (le_max_left _ _).trans (le_max_left _ _)
   -- approximation sequences of `q_A`, `q_A'` of length `(lam)⁺`
-  have hshort : ∀ (q : TupleOver K S W hν A), q.ν = ν → #q.idx ≤ σ →
+  have hshort : ∀ (q : GaloisTypeRep K S W hν A), q.ν = ν → #q.idx ≤ σ →
       ∃ s : ApproximationSequence q, #ιW ≤ s.τ ∧ s.τ + ℵ₀ < #s.κIndex ∧
         #(s.κIndex × q.idx) ≤ Order.succ lam := by
     intro q hq hqσ
@@ -1041,7 +1041,7 @@ a level-`ν` pair `A' ≤ U'` with a commuting square into `B ≤ U`, `A' ⊇ ι
 and `ν` permitted arrows `r_j : U → B` (Corollary 6.16), each fixing all but finitely many
 indices on every `a ∈ B`, with `r_j[U'] ⊆ A'` (display (6)). -/
 theorem infra_79s_retraction_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
@@ -1102,7 +1102,7 @@ open FirstOrder Cardinal
 
 /-- The continuity condition of Definition 7.7 passes from `p` to its tied-free lift at a larger level. -/
 theorem infra_79s_lift_continuity {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
@@ -1112,7 +1112,7 @@ theorem infra_79s_lift_continuity {K : AbstractElementaryClass.{u}} {S : SystemS
         (hι : W.permitted (X := X) (Y := B) ι)
         (g : SystemArrow K S (W.asSystem hl B) (W.asSystem hl Y))
         (hg : W.permitted (X := B) (Y := Y) g)
-        (p : TupleOver K S W hν X) (bq : p.idx → Occurrence K S (W.asSystem hl Y)),
+        (p : GaloisTypeRep K S W hν X) (bq : p.idx → Occurrence K S (W.asSystem hl Y)),
         #p.idx < ν → General.SatisfiesContinuityTied Cl p →
         SameGaloisType p ((asTuple g hg bq).restrict ι hι) (Equiv.refl _) (Equiv.refl _) →
         General.IsTiedFreeMixed ι p (asTuple g hg bq) (Equiv.refl _) →
@@ -1154,11 +1154,11 @@ open FirstOrder Cardinal
 
 /-- **Theorem 7.9, transport to Proposition 7.8's realization (arbitrary scheme).** -/
 theorem infra_79s_transport {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →
-      ∀ (X : W.Object ν hν) (p : TupleOver K S W hν X), #p.idx < ν → p.ν ≤ l →
+      ∀ (X : W.Object ν hν) (p : GaloisTypeRep K S W hν X), #p.idx < ν → p.ν ≤ l →
       ∀ {B Y U : W.Object l hl}
         (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
         (hι : W.permitted (X := X) (Y := B) ι)

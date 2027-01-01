@@ -33,20 +33,20 @@ open FirstOrder Cardinal
 theorem infra_75s_base_congr {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (p : TupleOver K S W hμ A)
+    (p : GaloisTypeRep K S W hμ A)
     {ν' : Cardinal.{u}} {hν' : ν' ∈ W.eligible} {H' : W.Object ν' hν'}
     {incl' : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν' H')}
     (hincl' : W.permitted (X := A) (Y := H') incl')
     (val' : p.idx → Occurrence K S (W.asSystem hν' H'))
-    (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx)
+    (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx)
     (hD : ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ A)),
       #ι < μ → W.DiagramEq (X := H') (Y := p.host)
         (typeJoint (p := (⟨ν', hν', H', incl', hincl', p.idx, val'⟩ :
-          TupleOver K S W hμ A)) Z) (typeJoint (p := p) Z))
+          GaloisTypeRep K S W hμ A)) Z) (typeJoint (p := p) Z))
     (hT : General.IsTiedFreeMixed f p qB eB) :
     General.IsTiedFreeMixed f (⟨ν', hν', H', incl', hincl', p.idx, val'⟩ :
-      TupleOver K S W hμ A) qB eB := by
-  let p' : TupleOver K S W hμ A := ⟨ν', hν', H', incl', hincl', p.idx, val'⟩
+      GaloisTypeRep K S W hμ A) qB eB := by
+  let p' : GaloisTypeRep K S W hμ A := ⟨ν', hν', H', incl', hincl', p.idx, val'⟩
   intro seq' ι Z Z0 hlong hι hιμ hmv
   let seq : ApproximationSequence p :=
     { τ := #ι
@@ -99,14 +99,14 @@ for each bounded arity `σ < μ` there is a bounded test size `τ0 < μ`: a tupl
 answers every bounded test of size `≤ τ0` as every tied free lift of `q ↾ A` does is tied free
 from `A`. -/
 theorem infra_75s_pf_tests {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (σ : Cardinal.{u}), σ < μ → ∃ τ0, τ0 < μ ∧
       ∀ {A B : W.Object μ hμ} (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-        (hf : W.permitted (X := A) (Y := B) f) (q : TupleOver K S W hμ B),
+        (hf : W.permitted (X := A) (Y := B) f) (q : GaloisTypeRep K S W hμ B),
         q.ν = μ → #q.idx ≤ σ →
-        (∀ (qB : TupleOver K S W hμ B) (eB : (q.restrict f hf).idx ≃ qB.idx), qB.ν = μ →
+        (∀ (qB : GaloisTypeRep K S W hμ B) (eB : (q.restrict f hf).idx ≃ qB.idx), qB.ν = μ →
           General.IsTiedFreeMixed f (q.restrict f hf) qB eB →
           ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ B)), #β ≤ τ0 →
             W.DiagramEq (X := qB.host) (Y := q.host)
@@ -178,15 +178,15 @@ open FirstOrder Cardinal
 theorem infra_75s_target_push {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (p : TupleOver K S W hμ A) (hpμ : #p.idx < μ)
-    (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx) (hqBν : qB.ν = μ)
+    (p : GaloisTypeRep K S W hμ A) (hpμ : #p.idx < μ)
+    (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx) (hqBν : qB.ν = μ)
     {T : W.Object μ hμ}
     (g : SystemArrow K S (W.asSystem qB.hν qB.host) (W.asSystem hμ T))
     (hg : W.permitted (X := qB.host) (Y := T) g)
     (hT : General.IsTiedFreeMixed f p qB eB) :
     General.IsTiedFreeMixed f p (⟨μ, hμ, T, SystemArrow.comp qB.incl g,
         W.comp qB.incl g qB.incl_arrow hg, p.idx,
-        fun k => g.mapOcc (qB.val (eB k))⟩ : TupleOver K S W hμ B) (Equiv.refl _) := by
+        fun k => g.mapOcc (qB.val (eB k))⟩ : GaloisTypeRep K S W hμ B) (Equiv.refl _) := by
   intro seq ι Z Z0 hlong hι hιμ hmv
   have T0 := hT seq Z Z0 hlong hι hιμ hmv
   have hα : #(p.idx ⊕ ι) < μ := by
@@ -232,7 +232,7 @@ level `κ` of `A` with the same Galois type have a level-`κ` amalgam identifyin
 theorem infra_75s_type_amalgam {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {κ : Cardinal.{u}} {hκ : κ ∈ W.eligible}
     {A : W.Object κ hκ} {idx : Type u}
-    (t1 t2 : TupleOver K S W hκ A) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx)
+    (t1 t2 : GaloisTypeRep K S W hκ A) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx)
     (h1 : t1.ν = κ) (h2 : t2.ν = κ) (hS : SameGaloisType t1 t2 e1 e2) :
     ∃ (top : W.Object κ hκ)
       (f1 : SystemArrow K S (W.asSystem t1.hν t1.host) (W.asSystem hκ top))
@@ -335,7 +335,7 @@ theorem infra_75s_deq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Steps (i)–(iii) of Proposition 7.5(3) (any scheme).** -/
 theorem infra_75s_pf_product {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {X Y : W.Object μ hμ}
@@ -343,7 +343,7 @@ theorem infra_75s_pf_product {K : AbstractElementaryClass.{u}} {S : SystemShape.
         (hf : W.permitted (X := X) (Y := Y) f) {bIdx : Type u}
         (b : bIdx → Occurrence K S (W.asSystem hμ Y)),
         #bIdx < μ → AllDominated f hf bIdx b →
-      ∀ x : TupleOver K S W hμ Y, x.ν = μ → #x.idx < μ →
+      ∀ x : GaloisTypeRep K S W hμ Y, x.ν = μ → #x.idx < μ →
         General.IsProductTied (x.restrict f hf) (General.infra_75_markOver f hf x b)
           (General.infra_75_jointOver f hf x b) (Equiv.refl _) →
         (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ Y)), #β < μ →
@@ -358,7 +358,7 @@ theorem infra_75s_pf_product {K : AbstractElementaryClass.{u}} {S : SystemShape.
   rcases x0 with ⟨ν, hν, H, xi, hxi, idx, val⟩
   simp only at hxν
   subst hxν
-  let x : TupleOver K S W hμ Y := ⟨ν, hν, H, xi, hxi, idx, val⟩
+  let x : GaloisTypeRep K S W hμ Y := ⟨ν, hν, H, xi, hxi, idx, val⟩
   let q := x.restrict f hf
   let pb := General.infra_75_markOver f hf x b
   obtain ⟨yb, eyb, hybν, -, hybT⟩ :=
@@ -375,7 +375,7 @@ theorem infra_75s_pf_product {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (SameGaloisType.refl _) (SameGaloisType.refl _) rfl hybν
   obtain ⟨T, g1, g2, hg1, hg2, hcomm, hval⟩ :=
     infra_75s_type_amalgam hW (General.infra_75_jointOver f hf x b) (q.join yb) _ _ rfl hybν S0
-  let qB : TupleOver K S W hν H :=
+  let qB : GaloisTypeRep K S W hν H :=
     ⟨ν, hμ, T, SystemArrow.comp yb.incl g2, W.comp yb.incl g2 yb.incl_arrow hg2,
       bIdx ⊕ β, Sum.elim (fun t => g2.mapOcc (yb.val (eyb t)))
         (fun d => g1.mapOcc (xi.mapOcc (Z d)))⟩
@@ -405,13 +405,13 @@ theorem infra_75s_pf_product {K : AbstractElementaryClass.{u}} {S : SystemShape.
   have hDm : ∀ {ι : Type u} (Z' : ι → Occurrence K S (W.asSystem hμ X)),
       #ι < ν → W.DiagramEq (X := Y) (Y := H)
         (typeJoint (p := (⟨ν, hμ, Y, f, hf, bIdx, fun t => b t⟩ :
-          TupleOver K S W hμ X)) Z') (typeJoint (p := pb) Z') := by
+          GaloisTypeRep K S W hμ X)) Z') (typeJoint (p := pb) Z') := by
     intro ι Z' hι
     have d := W.diagram_preserved Y H xi hxi
       (typeJoint (p := (⟨ν, hμ, Y, f, hf, bIdx, fun t => b t⟩ :
-          TupleOver K S W hμ X)) Z') (hα hι) (hα hι)
+          GaloisTypeRep K S W hμ X)) Z') (hα hι) (hα hι)
     exact infra_75s_deq d rfl (by funext t; cases t <;> rfl)
-  let ybT : TupleOver K S W hν H :=
+  let ybT : GaloisTypeRep K S W hν H :=
     ⟨ν, hμ, T, SystemArrow.comp yb.incl g2, W.comp yb.incl g2 yb.incl_arrow hg2, bIdx,
       fun k => g2.mapOcc (yb.val (eyb k))⟩
   have hM1' : General.IsTiedFreeMixed pb.incl pb ybT (Equiv.refl _) := hM1
@@ -422,7 +422,7 @@ theorem infra_75s_pf_product {K : AbstractElementaryClass.{u}} {S : SystemShape.
   have hDc : ∀ {ι : Type u} (Z' : ι → Occurrence K S (W.asSystem hμ X)),
       #ι < ν → W.DiagramEq (X := H) (Y := Y)
         (typeJoint (p := (⟨ν, hν, H, pb.incl, pb.incl_arrow, bIdx ⊕ β,
-          fun t => xi.mapOcc (Sum.elim b Z t)⟩ : TupleOver K S W hμ X)) Z')
+          fun t => xi.mapOcc (Sum.elim b Z t)⟩ : GaloisTypeRep K S W hμ X)) Z')
         (typeJoint (p := qL) Z') := by
     intro ι Z' hι
     have d := W.diagram_preserved Y H xi hxi (typeJoint (p := qL) Z') (hα' hι) (hα' hι)
@@ -466,7 +466,7 @@ open FirstOrder Cardinal
 
 /-- **Step (iv) of Proposition 7.5(3) (any scheme).** -/
 theorem infra_75s_pf_project {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) {X Y : W.Object μ hμ}
@@ -474,13 +474,13 @@ theorem infra_75s_pf_project {K : AbstractElementaryClass.{u}} {S : SystemShape.
         (hf : W.permitted (X := X) (Y := Y) f) {bIdx : Type u}
         (b : bIdx → Occurrence K S (W.asSystem hμ Y)),
         #bIdx < μ → AllDominated f hf bIdx b →
-      ∀ x : TupleOver K S W hμ Y, x.ν = μ → #x.idx < μ →
+      ∀ x : GaloisTypeRep K S W hμ Y, x.ν = μ → #x.idx < μ →
         General.IsProductTied (x.restrict f hf) (General.infra_75_markOver f hf x b)
           (General.infra_75_jointOver f hf x b) (Equiv.refl _) →
         (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ Y)), #β < μ →
           General.IsProductTied (x.restrict f hf) (General.infra_75_markOver f hf x (Sum.elim b Z))
             (General.infra_75_jointOver f hf x (Sum.elim b Z)) (Equiv.refl _)) →
-        (∀ (qB : TupleOver K S W hμ Y) (eB : (x.restrict f hf).idx ≃ qB.idx), qB.ν = μ →
+        (∀ (qB : GaloisTypeRep K S W hμ Y) (eB : (x.restrict f hf).idx ≃ qB.idx), qB.ν = μ →
           General.IsTiedFreeMixed f (x.restrict f hf) qB eB →
           ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ Y)), #β < μ →
             W.DiagramEq (X := qB.host) (Y := x.host)
@@ -496,7 +496,7 @@ theorem infra_75s_pf_project {K : AbstractElementaryClass.{u}} {S : SystemShape.
   rcases x0 with ⟨ν, hν, H, xi, hxi, idx, val⟩
   simp only at hxν
   subst hxν
-  let x : TupleOver K S W hμ Y := ⟨ν, hν, H, xi, hxi, idx, val⟩
+  let x : GaloisTypeRep K S W hμ Y := ⟨ν, hν, H, xi, hxi, idx, val⟩
   let q := x.restrict f hf
   let pc := General.infra_75_markOver f hf x (Sum.elim b Z)
   have hcμ : #(bIdx ⊕ β) < ν := by

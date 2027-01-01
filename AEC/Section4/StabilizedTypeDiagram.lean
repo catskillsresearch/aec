@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section1.Categorical
 
 @[expose] public section
@@ -12,7 +12,9 @@ universe u
 
 open FirstOrder Cardinal
 
-/-- A stable-diagram function in the sense of Proposition 4.2. `t` is a nondecreasing
+/-- A **stabilized (level-invariant) type-diagram system** in the sense of Proposition 4.2
+(called a *stable diagram* in the source preprint; renamed here to avoid confusion with
+Galois `λ`-stability in the AEC literature). `t` is a nondecreasing
 cardinal function, `t(σ)` is a categoricity cardinal above `ℓ + σ`, and `same σ xs ys`
 is equality of the canonical diagrams `D(xs; M) = D(ys; N)` for tuples of length at most `σ`.
 
@@ -21,7 +23,7 @@ Lean conjuncts (1)–(3); `to_strong` is the realize API needed by Prop 4.3
 (`infra_stable_diagram_realize`). `trans` records that `same` is an equality of diagrams
 (Prop 4.2 (2)); it does not follow from the other clauses, which relate models of different
 sizes only through `of_strong`. -/
-structure StableDiagram (K : AbstractElementaryClass.{u}) where
+structure StabilizedTypeDiagram (K : AbstractElementaryClass.{u}) where
   t : Cardinal.{u} → Cardinal.{u}
   mono : ∀ σ τ, σ ≤ τ → t σ ≤ t τ
   above : ∀ σ, aleph0 ≤ σ → K.τ.card + σ < t σ
@@ -82,7 +84,7 @@ structure StableDiagram (K : AbstractElementaryClass.{u}) where
       same hαγ hM hQ hMcard hQcard ac (Sum.elim (fun i => f (a i)) c)
 
 /-- Convenience alias for the Prop 4.3 realize step. -/
-theorem StableDiagram.same_to_strong {K : AbstractElementaryClass.{u}} (D : StableDiagram K)
+theorem StabilizedTypeDiagram.same_to_strong {K : AbstractElementaryClass.{u}} (D : StabilizedTypeDiagram K)
     {σ : Cardinal.{u}} {α : Type u} {M N : Model K.τ} (hα : #α ≤ σ)
     (hM : K.Mem M) (hN : K.Mem N)
     (xs : α → M.carrier) (ys : α → N.carrier)

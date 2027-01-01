@@ -16,7 +16,7 @@ open FirstOrder Cardinal
 /-- **Definition 10.3, product clauses.** The paper defines `productCopies` semantically: a list
 has, over `M₀`, the product type of the corresponding copies of `p₀`, i.e. each entry realizes
 the unique nonalgebraic extension of `p₀` over a model containing `M₀` and the earlier entries.
-`MinimalData.productCopies` is abstract, so these are the facts of that definition used in the
+`MinimalTypeData.productCopies` is abstract, so these are the facts of that definition used in the
 paper (Definition 10.3 and the remarks after it):
 
 * `nodup`: a product of copies of a nonalgebraic type has distinct entries;
@@ -35,7 +35,7 @@ paper (Definition 10.3 and the remarks after it):
 
 They exclude the abstract counterexamples `AEC.Audit.lemma_10_4_false` / `theorem_10_5_false`
 (`noPairs`, violates `step`) and `AEC.Audit.proposition_10_7_false` (violates `nodup`). -/
-structure MinimalData.ProductAxioms {K : AbstractElementaryClass.{u}} (D : MinimalData K) :
+structure MinimalTypeData.ProductAxioms {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) :
     Prop where
   nodup : ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
     (xs : List M.carrier), D.productCopies M f xs → xs.Nodup
@@ -72,13 +72,13 @@ structure MinimalData.ProductAxioms {K : AbstractElementaryClass.{u}} (D : Minim
       (∀ y ∈ xs, ∃ d, dW d = h y) ∧ ∀ d, dW d ≠ h x
 
 /-- Finite independence on `P(M)` read as a predicate on sets (Definition 10.3). -/
-def pointIndep {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
+def pointIndep {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) : Set M.carrier → Prop :=
   fun s => ∃ ys : List M.carrier, FiniteIndependent D M incl ys ∧ ∀ z, z ∈ s ↔ z ∈ ys
 
 /-- The pregeometry closure on points: `x ∈ cl_M(F)` for a point `x ∈ P(M)`. Non-points are
 excluded (the bare `InClosure` contains every non-point, which cannot independently extend). -/
-def pointClosure {K : AbstractElementaryClass.{u}} (D : MinimalData K) (M : Model K.τ)
+def pointClosure {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (M : Model K.τ)
     (incl : Language.Embedding K.τ D.M0.carrier M.carrier) (F : Set M.carrier) : Set M.carrier :=
   {x | InPointSet D M incl x ∧ InClosure (pointIndep D M incl) F x}
 

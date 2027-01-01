@@ -144,7 +144,7 @@ end TiledOrders
 
 namespace TiledPresentation
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {T : PointedOrderTemplate D} {n : ℕ} {L : Set (Finset (Fin n))}
   {σ : ActiveLabel L ↪ ℕ} {d d' : TiledOrders T.J₀ σ} {X Y : GeometricSystem K n L}
   {PX : X.IsPointed D} {PY : Y.IsPointed D}
@@ -178,7 +178,7 @@ end TiledPresentation
 
 section
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
   {L : Set (Finset (Fin n))}
 
 /-- A pointed system re-pieced by a witnessing partition is pointed with the same copies
@@ -202,8 +202,8 @@ def GeometricSystem.IsPointed.repiece {Z : GeometricSystem K n L} (PZ : Z.IsPoin
 /-- A componentwise embedding of pointed systems carrying the pieces into the pieces is a
 piece-carrying arrow: independence is the point independence of the vertices, preserved and
 reflected by strong pointed maps (Theorem 10.5). -/
-def PointedSystemEmb.toGeometricArrow [CategoricalUnbounded K] (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) {X Y : GeometricSystem K n L} {PX : X.IsPointed D}
+def PointedSystemEmb.toGeometricArrow [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms)
+    (hls0 : lsNumber K ≤ D.lam0) {X Y : GeometricSystem K n L} {PX : X.IsPointed D}
     {PY : Y.IsPointed D} (f : PointedSystemEmb PX PY) (hX : X.LargeVertices D)
     (hpiece : ∀ s hs, f.onVertex s '' X.piece s hs ⊆ Y.piece s hs) : GeometricArrow K X Y where
   onVertex := f.onVertex

@@ -412,7 +412,7 @@ open FirstOrder Cardinal
 `ν < μ`, arrows `f : A → B` of level-`ν` objects and `i : A → N` into a level-`μ` object have an
 amalgam `Z` at level `μ`: permitted `k : B → Z`, `c : N → Z` with `f ≫ k = i ≫ c`. -/
 theorem infra_67s_amalgam_at_mu {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν < μ →
@@ -519,7 +519,7 @@ levels `ν < μ` (an eligible subclass of the Convention 5.3 class `T5`), an arr
 level-`ν` objects and an arrow `i : A → N` into a level-`μ` object give an arrow `g : B → N`
 with `f ≫ g = i`. -/
 theorem infra_67s_realize_larger {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν < μ →

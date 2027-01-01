@@ -40,7 +40,7 @@ theorem infra_72s_mixed_answer {K : AbstractElementaryClass.{u}} {S : SystemShap
     {W : WorkingScheme K S} {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
     {A B₀ C : W.Object ν hν} {B : W.Object μ hμ}
     (j : SystemArrow K S (W.asSystem hν B₀) (W.asSystem hμ B))
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (eB : q.idx ≃ qB.idx)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B) (eB : q.idx ≃ qB.idx)
     (hidx : #q.idx < ν) (hBν : ν ≤ qB.ν)
     (jC : SystemArrow K S (W.asSystem hν C) (W.asSystem qB.hν qB.host))
     (hjC : W.permitted (X := C) (Y := qB.host) jC)
@@ -113,7 +113,7 @@ theorem infra_72s_mixed_ext {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     (hf₀ : W.permitted (X := A) (Y := B₀) f₀)
     (j : SystemArrow K S (W.asSystem hν B₀) (W.asSystem hμ B))
     (hcomp : f₀.comp j = f)
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (eB : q.idx ≃ qB.idx)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B) (eB : q.idx ≃ qB.idx)
     (jC : SystemArrow K S (W.asSystem hν C) (W.asSystem qB.hν qB.host))
     (hjC : W.permitted (X := C) (Y := qB.host) jC)
     (inc' : SystemArrow K S (W.asSystem hν B₀) (W.asSystem hν C))
@@ -123,14 +123,14 @@ theorem infra_72s_mixed_ext {K : AbstractElementaryClass.{u}} {S : SystemShape.{
     (hval : ∀ k, jC.mapOcc (val' k) = qB.val k)
     (hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx)) :
     SameGaloisType q
-      ((⟨ν, hν, C, inc', hinc', qB.idx, val'⟩ : TupleOver K S W hν B₀).restrict f₀ hf₀)
+      ((⟨ν, hν, C, inc', hinc', qB.idx, val'⟩ : GaloisTypeRep K S W hν B₀).restrict f₀ hf₀)
       eB (Equiv.refl qB.idx) := by
   rcases hExt with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
   refine ⟨ρ, hρ, top, f1, jC.comp f2, hf1, W.comp jC f2 hjC hf2, fun v => ?_, fun k => ?_⟩
   · have h1 := hc v
     have hs := congrArg (fun g => g.onVertex v) hsq
     have hj := congrArg (fun g => g.onVertex v) hcomp
-    simp only [SystemArrow.comp, TupleOver.restrict] at h1 hs hj ⊢
+    simp only [SystemArrow.comp, GaloisTypeRep.restrict] at h1 hs hj ⊢
     rw [h1, ← hj]
     ext x
     have := DFunLike.congr_fun hs (f₀.onVertex v x)
@@ -177,7 +177,7 @@ theorem infra_72s_mixed_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (j : SystemArrow K S (W.asSystem hν B₀) (W.asSystem hμ B))
     (hj : W.permitted (X := B₀) (Y := B) j)
     (hcomp : f₀.comp j = f)
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (eB : q.idx ≃ qB.idx)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B) (eB : q.idx ≃ qB.idx)
     {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     (huν : #uIdx < ν) (hBν : ν ≤ qB.ν)
     (jC : SystemArrow K S (W.asSystem hν C) (W.asSystem qB.hν qB.host))
@@ -190,7 +190,7 @@ theorem infra_72s_mixed_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (hMarg : General.IsTiedFreeMixed f (q.marginal e)
       (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx)) :
     General.IsTiedFreeMixed f₀ (q.marginal e)
-      ((⟨ν, hν, C, inc', hinc', qB.idx, val'⟩ : TupleOver K S W hν B₀).marginal
+      ((⟨ν, hν, C, inc', hinc', qB.idx, val'⟩ : GaloisTypeRep K S W hν B₀).marginal
         (eB.symm.trans e)) (Equiv.refl uIdx) := by
   intro seq ι Z Z0 hlong hιτ hιν hmv
   have hcard : #(uIdx ⊕ ι) < ν := by
@@ -267,7 +267,7 @@ theorem infra_72s_mixed_move {K : AbstractElementaryClass.{u}} {S : SystemShape.
     (j : SystemArrow K S (W.asSystem hν B₀) (W.asSystem hμ B))
     (hj : W.permitted (X := B₀) (Y := B) j)
     (hcomp : f₀.comp j = f)
-    {q : TupleOver K S W hν A} (hidx : #q.idx < ν) (seq : ApproximationSequence q)
+    {q : GaloisTypeRep K S W hν A} (hidx : #q.idx < ν) (seq : ApproximationSequence q)
     {ι : Type u} (hι : #ι < ν)
     (Z : ι → Occurrence K S (W.asSystem hμ B))
     (Z₁ : ι → Occurrence K S (W.asSystem hν B₀))
@@ -325,7 +325,7 @@ levels, C has amalgamation." `retAmalgamationTail` returns a `Tail`. Its set is 
 `EligibleSubclass.tail` keeps the label cut. The levelwise amalgam and retraction clauses are
 those of `retAmalgamationTail`, whose statement is unchanged. -/
 theorem infra_72s_ret_subclass {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hE : EligibleSubclass W.eligible T, T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T), General.AmalgamationAt W (hE.1 hμ) ∧
@@ -405,7 +405,7 @@ theorem infra_72s_ret_subclass {K : AbstractElementaryClass.{u}} {S : SystemShap
     exact (hlf v z).trans (hrg v z).symm
   intro A B incl hincl
   obtain ⟨ψ, hψ, -⟩ := (W.diagram_iso Pobj A _ _ h0).1 (W.diagram_empty Pobj A)
-  let val (v : S.Vertex) (t : SupportTerm (fs.Lab v) (fs.arity v) (RetWell μ)) :=
+  let val (v : S.Vertex) (t : EMTerm (fs.Lab v) (fs.arity v) (RetWell μ)) :=
     ψ.onVertex v (G.e hel (RetWell μ) hR v (fs.realize v t))
   have one (i : lvlOrder μ) : ∃ r : SystemArrow K S (W.asSystem hel B) (W.asSystem hel A),
       W.permitted (X := B) (Y := A) r ∧
@@ -488,7 +488,7 @@ theorem infra_72s_tiedFree_restrict_factor {K : AbstractElementaryClass.{u}}
     (j : SystemArrow K S (W.asSystem hν' A') (W.asSystem hμ B))
     (hj : W.permitted (X := A') (Y := B) j)
     (hcomp : SystemArrow.comp f₀ j = f)
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) (hidx : #q.idx < ν)
     (hT : General.IsTiedFreeMixed f q qB eB) :
     General.IsTiedFreeMixed f₀ q (qB.restrict j hj) eB := by
@@ -574,7 +574,7 @@ open FirstOrder Cardinal
 closed, the tuple below the smaller level ("provided (u, c) and the required uniform bounds are
 below the level of A"). -/
 theorem infra_72s_tied_of_isolated_mixed {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
@@ -582,7 +582,7 @@ theorem infra_72s_tied_of_isolated_mixed {K : AbstractElementaryClass.{u}}
         (A : W.Object ν hν) (B : W.Object μ hμ)
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+        (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
         (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
         ν ≤ μ → ν ∈ T → μ ∈ T →
         #q.idx < ν → q.ν = ν → qB.ν = μ →
@@ -606,7 +606,7 @@ theorem infra_72s_tied_of_isolated_mixed {K : AbstractElementaryClass.{u}}
   obtain ⟨C, jC, inc', val', hjC, hinc', hsq, hval⟩ :=
     infra_79s_tuple_section hW qB.host (j.comp qB.incl) (W.comp j qB.incl hj qB.incl_arrow)
       qB.val hBν hqBidx.le
-  let r' : TupleOver K S W hν B₀ := ⟨ν, hν, C, inc', hinc', qB.idx, val'⟩
+  let r' : GaloisTypeRep K S W hν B₀ := ⟨ν, hν, C, inc', hinc', qB.idx, val'⟩
   have hExt' := infra_72s_mixed_ext f hf f₀ hf₀ j hcomp q qB eB jC hjC inc' hinc' hsq val'
     hval hExt
   have hMarg' := infra_72s_mixed_marg hνμ f f₀ j hj hcomp q qB eB e huν hBν jC hjC inc'
@@ -650,7 +650,7 @@ open FirstOrder Cardinal
 /-- Marginals of a Galois identification (any scheme; single-model `infra_72_sgt_marginal`). -/
 theorem infra_72s_sgt_marginal {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {ν : Cardinal.{u}} {hν : ν ∈ W.eligible} {A : W.Object ν hν}
-    {t1 t2 : TupleOver K S W hν A} {ι : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
+    {t1 t2 : GaloisTypeRep K S W hν A} {ι : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2) {uIdx cIdx : Type u} (E : ι ≃ uIdx ⊕ cIdx) :
     SameGaloisType (t1.marginal (e1.trans E)) (t2.marginal (e2.trans E))
       (Equiv.refl uIdx) (Equiv.refl uIdx) := by
@@ -663,7 +663,7 @@ theorem infra_72s_sgt_restrict {K : AbstractElementaryClass.{u}} {S : SystemShap
     {A : W.Object μ hμ} {B : W.Object ν hν}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
     (hf : W.permitted (X := A) (Y := B) f)
-    {t1 t2 : TupleOver K S W hν B} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K S W hν B} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι} (h : SameGaloisType t1 t2 e1 e2) :
     SameGaloisType (t1.restrict f hf) (t2.restrict f hf) e1 e2 := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
@@ -724,7 +724,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_72s_mixed_isolated {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
@@ -732,7 +732,7 @@ theorem infra_72s_mixed_isolated {K : AbstractElementaryClass.{u}}
         (A : W.Object ν hν) (B : W.Object μ hμ)
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+        (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
         (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
         {wι : Type u} (Z : wι → Occurrence K S (W.asSystem hν A)),
         ν ≤ μ → ν ∈ T → μ ∈ T →
@@ -743,7 +743,7 @@ theorem infra_72s_mixed_isolated {K : AbstractElementaryClass.{u}}
           (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
         IsIsolatingFragment qB (eB.symm.trans e) (General.pushParams f Z) := by
   have infra_72s_mi_over_A {K : AbstractElementaryClass.{u}}
-      {S : SystemShape.{u}} [CategoricalUnbounded K]
+      {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
       (W : WorkingScheme K S) (hW : IsWorkingPackage W)
       (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
       ∃ T, ∃ _hT : EligibleSubclass R T,
@@ -751,14 +751,14 @@ theorem infra_72s_mixed_isolated {K : AbstractElementaryClass.{u}}
           (A : W.Object ν hν) (B : W.Object μ hμ)
           (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
           (hf : W.permitted (X := A) (Y := B) f)
-          (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+          (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
           (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
           {wι : Type u} (Z : wι → Occurrence K S (W.asSystem hν A)),
           ν ≤ μ → ν ∈ T → μ ∈ T →
           #q.idx < ν → q.ν = ν → qB.ν = μ →
           IsIsolatingFragment q e Z →
           SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
-          ∀ (q'' : TupleOver K S W hμ B) (e'' : q''.idx ≃ uIdx ⊕ cIdx), q''.ν = μ →
+          ∀ (q'' : GaloisTypeRep K S W hμ B) (e'' : q''.idx ≃ uIdx ⊕ cIdx), q''.ν = μ →
             SameGaloisType (qB.marginal (eB.symm.trans e)) (q''.marginal e'')
               (Equiv.refl uIdx) (Equiv.refl uIdx) →
             W.DiagramEq (X := qB.host) (Y := q''.host)
@@ -774,7 +774,7 @@ theorem infra_72s_mixed_isolated {K : AbstractElementaryClass.{u}}
       q'' e'' hν'' hMargB hDEW
     have hν1 : ν ∈ T1 := hT2.1 hνT
     have hμ1 : μ ∈ T1 := hT2.1 hμT
-    let qA : TupleOver K S W hν A := q''.restrict f hf
+    let qA : GaloisTypeRep K S W hν A := q''.restrict f hf
     have hνinf : ℵ₀ ≤ ν := W.eligible_infinite ν hν
     have hUC : #(uIdx ⊕ cIdx) < ν := by rw [← Cardinal.mk_congr e]; exact hidx
     have huν : #uIdx < ν := by
@@ -955,14 +955,14 @@ REPAIR OF STUB DECOMPOSITION (not of the paper): the conclusion is the pair
 def Lemma72SameLevel {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (σ μ : Cardinal.{u}) : Prop :=
   ∀ (hμ : μ ∈ W.eligible) (A : W.Object μ hμ)
-    (q : TupleOver K S W hμ A) {uIdx cIdx : Type u}
+    (q : GaloisTypeRep K S W hμ A) {uIdx cIdx : Type u}
     (e : q.idx ≃ uIdx ⊕ cIdx),
     q.ν = μ → #q.idx ≤ σ → #q.idx < μ →
     IsRelativelyIsolated q e →
     ∀ (B : W.Object μ hμ)
       (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
       (hf : W.permitted (X := A) (Y := B) f)
-      (qB : TupleOver K S W hμ B) (eB : q.idx ≃ qB.idx),
+      (qB : GaloisTypeRep K S W hμ B) (eB : q.idx ≃ qB.idx),
       qB.ν = μ →
       SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
       IsFreeLift (q.marginal e) (qB.marginal (eB.symm.trans e)) f hf (Equiv.refl uIdx) →
@@ -980,7 +980,7 @@ def Lemma72Mixed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (A : W.Object ν hν) (B : W.Object μ hμ)
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
     (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
     {wι : Type u} (Z : wι → Occurrence K S (W.asSystem hν A)),
     ν ≤ μ → #q.idx ≤ σ → #q.idx < ν → q.ν = ν → qB.ν = μ →

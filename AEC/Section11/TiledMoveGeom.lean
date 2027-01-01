@@ -26,7 +26,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {T : PointedOrderTemplate D} {n : ℕ} {L : Set (Finset (Fin n))}
   {σ : ActiveLabel L ↪ ℕ} {d d' : TiledOrders T.J₀ σ}
   {Y : GeometricSystem K n L} {PY : Y.IsPointed D}
@@ -81,7 +81,7 @@ theorem zModel_card (dz : TiledOrders T.J₀ σ) (t : Finset (Fin n)) :
   exact this
 
 /-- The point matroid of `E(I^z_t)`, with the copy of `M₀` through the initial order. -/
-noncomputable def zMat [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+noncomputable def zMat [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (pY : TiledPresentation T d' PY) {dz : TiledOrders T.J₀ σ} (t : Finset (Fin n))
     (g : dz.Vertex t ↪o d'.Vertex t) : Matroid (T.E.obj (dz.Vertex t)).carrier :=
   pointMatroid K D hD (T.E.obj (dz.Vertex t)) (zCopy dz t) (zModel_mem pY t g)
@@ -89,7 +89,7 @@ noncomputable def zMat [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : l
 
 /-- Along an order embedding fixing the initial order, the point matroid of `E(I^z_t)` is the
 comap of the point matroid of `Y_t`. -/
-theorem zMat_comap [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem zMat_comap [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (pY : TiledPresentation T d' PY) (hY : Y.LargeVertices D) {dz : TiledOrders T.J₀ σ}
     (t : Finset (Fin n)) (g g' : dz.Vertex t ↪o d'.Vertex t)
     (hg : (dz.initIncl t).trans g = d'.initIncl t) (hg' : (dz.initIncl t).trans g' = d'.initIncl t) :
@@ -101,38 +101,38 @@ theorem zMat_comap [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K 
   exact h
 
 /-- Push a support term forward along an order embedding. -/
-def SupportTerm.mapTerm {lab : Type u} {arity : lab → ℕ} {I J : Type u} [LinearOrder I]
-    [LinearOrder J] (g : I ↪o J) (τ : SupportTerm lab arity I) : SupportTerm lab arity J :=
+def EMTerm.mapTerm {lab : Type u} {arity : lab → ℕ} {I J : Type u} [LinearOrder I]
+    [LinearOrder J] (g : I ↪o J) (τ : EMTerm lab arity I) : EMTerm lab arity J :=
   ⟨τ.label, g ∘ τ.pos, g.strictMono.comp τ.increasing⟩
 
 /-- Lift a support term whose positions all lie in the range of an order embedding. -/
-noncomputable def SupportTerm.liftTerm {lab : Type u} {arity : lab → ℕ} {I J : Type u}
-    [LinearOrder I] [LinearOrder J] (g : I ↪o J) (τ : SupportTerm lab arity J)
-    (h : ∀ k, τ.pos k ∈ Set.range g) : SupportTerm lab arity I where
+noncomputable def EMTerm.liftTerm {lab : Type u} {arity : lab → ℕ} {I J : Type u}
+    [LinearOrder I] [LinearOrder J] (g : I ↪o J) (τ : EMTerm lab arity J)
+    (h : ∀ k, τ.pos k ∈ Set.range g) : EMTerm lab arity I where
   label := τ.label
   pos := fun k => Classical.choose (h k)
   increasing := fun a b hab => g.lt_iff_lt.mp (by
     rw [Classical.choose_spec (h a), Classical.choose_spec (h b)]
     exact τ.increasing hab)
 
-theorem SupportTerm.liftTerm_pos {lab : Type u} {arity : lab → ℕ} {I J : Type u}
-    [LinearOrder I] [LinearOrder J] (g : I ↪o J) (τ : SupportTerm lab arity J)
+theorem EMTerm.liftTerm_pos {lab : Type u} {arity : lab → ℕ} {I J : Type u}
+    [LinearOrder I] [LinearOrder J] (g : I ↪o J) (τ : EMTerm lab arity J)
     (h : ∀ k, τ.pos k ∈ Set.range g) (k : Fin (arity τ.label)) :
-    g ((SupportTerm.liftTerm g τ h).pos k) = τ.pos k :=
+    g ((EMTerm.liftTerm g τ h).pos k) = τ.pos k :=
   Classical.choose_spec (h k)
 
-theorem SupportTerm.mapTerm_liftTerm {lab : Type u} {arity : lab → ℕ} {I J : Type u}
-    [LinearOrder I] [LinearOrder J] (g : I ↪o J) (τ : SupportTerm lab arity J)
+theorem EMTerm.mapTerm_liftTerm {lab : Type u} {arity : lab → ℕ} {I J : Type u}
+    [LinearOrder I] [LinearOrder J] (g : I ↪o J) (τ : EMTerm lab arity J)
     (h : ∀ k, τ.pos k ∈ Set.range g) :
-    SupportTerm.mapTerm g (SupportTerm.liftTerm g τ h) = τ :=
-  SupportTerm.ext_of_label_eq rfl (fun a => by
-    have := SupportTerm.liftTerm_pos g τ h a
+    EMTerm.mapTerm g (EMTerm.liftTerm g τ h) = τ :=
+  EMTerm.ext_of_label_eq rfl (fun a => by
+    have := EMTerm.liftTerm_pos g τ h a
     exact this)
 
-theorem OrderPresentation.realize_mapTerm (E : OrderPresentation K) {I J : Type u}
+theorem EMBlueprint.realize_mapTerm (E : EMBlueprint K) {I J : Type u}
     [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J] (g : I ↪o J)
-    (τ : SupportTerm E.lab E.arity I) :
-    E.map g (E.realize τ) = E.realize (SupportTerm.mapTerm g τ) :=
+    (τ : EMTerm E.lab E.arity I) :
+    E.map g (E.realize τ) = E.realize (EMTerm.mapTerm g τ) :=
   E.realize_map g τ
 
 variable {X : GeometricSystem K n L} {PX : X.IsPointed D}
@@ -142,7 +142,7 @@ finite `Λ ⊆ Y_t` of points coming from proper lower vertices of `Y`, there ar
 embeddings `ε, ε'` of a model `M = E(I^z_t)` into `Y_t` over `M₀` inducing the same independence
 on subsets of `M`, which agree with `f` on `G`, and send `Λ` to points `f(x'')` with `x''` a point
 coming from a proper lower vertex of `X`. -/
-theorem tiled_move [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem tiled_move [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (pX : TiledPresentation T d PX) (pY : TiledPresentation T d' PY)
     (e : TiledOrders.Embedding d d') (hX : X.LargeVertices D) (hY : Y.LargeVertices D)
@@ -180,25 +180,25 @@ theorem tiled_move [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K 
   have memy : ∀ (y : ↥Λ) k, ((τy y).pos k).1 ∈ P₀ := fun y k =>
     Finset.mem_union.mpr (Or.inr (Finset.mem_biUnion.mpr
       ⟨y, Finset.mem_univ _, Finset.mem_image.mpr ⟨k, Finset.mem_univ _, rfl⟩⟩))
-  have key_x : ∀ x : ↥G, ∃ τ' : SupportTerm T.E.lab T.E.arity (dz.Vertex t),
-      SupportTerm.mapTerm g1 τ' = SupportTerm.mapTerm (e.vertexMap t) (τx x) ∧
-      SupportTerm.mapTerm (eφ.vertexMap t) τ' = τx x := by
+  have key_x : ∀ x : ↥G, ∃ τ' : EMTerm T.E.lab T.E.arity (dz.Vertex t),
+      EMTerm.mapTerm g1 τ' = EMTerm.mapTerm (e.vertexMap t) (τx x) ∧
+      EMTerm.mapTerm (eφ.vertexMap t) τ' = τx x := by
     intro x
-    have hmem : ∀ k, (SupportTerm.mapTerm (e.vertexMap t) (τx x)).pos k ∈ Set.range g1 := by
+    have hmem : ∀ k, (EMTerm.mapTerm (e.vertexMap t) (τx x)).pos k ∈ Set.range g1 := by
       intro k
       obtain ⟨q', hq'⟩ := hits t (e.vertexMap t ((τx x).pos k)) (memx x k)
       exact ⟨q', hq'⟩
-    refine ⟨SupportTerm.liftTerm g1 _ hmem, SupportTerm.mapTerm_liftTerm g1 _ hmem, ?_⟩
-    refine SupportTerm.ext_of_label_eq rfl (fun a => ?_)
-    exact hfix t _ _ (SupportTerm.liftTerm_pos g1 _ hmem a)
-  have key_y : ∀ y : ↥Λ, ∃ τ' : SupportTerm T.E.lab T.E.arity (dz.Vertex (r y)),
-      SupportTerm.mapTerm (eι.vertexMap (r y)) τ' = τy y := by
+    refine ⟨EMTerm.liftTerm g1 _ hmem, EMTerm.mapTerm_liftTerm g1 _ hmem, ?_⟩
+    refine EMTerm.ext_of_label_eq rfl (fun a => ?_)
+    exact hfix t _ _ (EMTerm.liftTerm_pos g1 _ hmem a)
+  have key_y : ∀ y : ↥Λ, ∃ τ' : EMTerm T.E.lab T.E.arity (dz.Vertex (r y)),
+      EMTerm.mapTerm (eι.vertexMap (r y)) τ' = τy y := by
     intro y
     have hmem : ∀ k, (τy y).pos k ∈ Set.range (eι.vertexMap (r y)) := by
       intro k
       obtain ⟨q', hq'⟩ := hits (r y) ((τy y).pos k) (memy y k)
       exact ⟨q', hq'⟩
-    exact ⟨SupportTerm.liftTerm _ _ hmem, SupportTerm.mapTerm_liftTerm _ _ hmem⟩
+    exact ⟨EMTerm.liftTerm _ _ hmem, EMTerm.mapTerm_liftTerm _ _ hmem⟩
   have hmatE := zMat_comap hD hls0 pY hY t g1 g1 hg1 hg1
   have hmatE' := zMat_comap hD hls0 pY hY t g1 g2 hg1 hg2
   refine ⟨T.E.obj (dz.Vertex t), vtxEmb pY t g1, vtxEmb pY t g2, ?_, ?_, ?_⟩
@@ -208,29 +208,29 @@ theorem tiled_move [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K 
   · intro x hx
     obtain ⟨τ', h1, h2⟩ := key_x ⟨x, hx⟩
     have hE : T.E.map (e.vertexMap t) (T.E.realize (τx ⟨x, hx⟩)) =
-        T.E.realize (SupportTerm.mapTerm (e.vertexMap t) (τx ⟨x, hx⟩)) :=
-      OrderPresentation.realize_mapTerm T.E _ _
+        T.E.realize (EMTerm.mapTerm (e.vertexMap t) (τx ⟨x, hx⟩)) :=
+      EMBlueprint.realize_mapTerm T.E _ _
     refine ⟨T.E.realize τ', ?_, ?_⟩
     · apply (pY.iso t).injective
       rw [iso_vtxEmb, iso_tiledMap, ← hτx ⟨x, hx⟩]
       change T.E.map g1 (T.E.realize τ') = _
-      rw [OrderPresentation.realize_mapTerm, h1, ← hE]
+      rw [EMBlueprint.realize_mapTerm, h1, ← hE]
     · apply (pY.iso t).injective
       rw [iso_vtxEmb, iso_tiledMap, ← hτx ⟨x, hx⟩]
       change T.E.map ((eφ.vertexMap t).trans (e.vertexMap t)) (T.E.realize τ') = _
       rw [T.E.map_comp]
       change T.E.map (e.vertexMap t) (T.E.map (eφ.vertexMap t) (T.E.realize τ')) = _
-      rw [OrderPresentation.realize_mapTerm, h2]
+      rw [EMBlueprint.realize_mapTerm, h2]
   · intro y hy
     let yy : ↥Λ := ⟨y, hy⟩
     obtain ⟨τ', h1⟩ := key_y yy
     have hsub : r yy ⊆ t := (hr yy).subset
     let ρ := T.E.realize τ'
     have hσ : T.E.map (eφ.vertexMap (r yy)) ρ =
-        T.E.realize (SupportTerm.mapTerm (eφ.vertexMap (r yy)) τ') :=
-      OrderPresentation.realize_mapTerm T.E _ _
+        T.E.realize (EMTerm.mapTerm (eφ.vertexMap (r yy)) τ') :=
+      EMBlueprint.realize_mapTerm T.E _ _
     set x' : (X.vertex (r yy)).carrier :=
-      (pX.iso (r yy)).symm (T.E.realize (SupportTerm.mapTerm (eφ.vertexMap (r yy)) τ')) with hx'
+      (pX.iso (r yy)).symm (T.E.realize (EMTerm.mapTerm (eφ.vertexMap (r yy)) τ')) with hx'
     have hA : vtxEmb pY t g1 (T.E.map (dz.incl hsub) ρ) = y := by
       apply (pY.iso t).injective
       rw [iso_vtxEmb]
@@ -243,12 +243,12 @@ theorem tiled_move [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K 
         _ = T.E.map (d'.incl hsub) (T.E.map (eι.vertexMap (r yy)) ρ) := by
           rw [T.E.map_comp]; rfl
         _ = T.E.map (d'.incl hsub) (pY.iso (r yy) (z yy)) := by
-          rw [OrderPresentation.realize_mapTerm, h1, hτy yy]
+          rw [EMBlueprint.realize_mapTerm, h1, hτy yy]
         _ = pY.iso t (Y.le hsub (z yy)) := (pY.comm hsub (z yy)).symm
         _ = pY.iso t y := by rw [hzy yy]
 
     have hC : vtxEmb pY t g2 (T.E.map (dz.incl hsub) ρ) = tiledMap pX pY e t (X.le hsub
-        ((pX.iso (r yy)).symm (T.E.realize (SupportTerm.mapTerm (eφ.vertexMap (r yy)) τ')))) := by
+        ((pX.iso (r yy)).symm (T.E.realize (EMTerm.mapTerm (eφ.vertexMap (r yy)) τ')))) := by
       apply (pY.iso t).injective
       rw [iso_vtxEmb, iso_tiledMap, pX.comm hsub, (pX.iso (r yy)).apply_symm_apply]
       change T.E.map g2 (T.E.map (dz.incl hsub) ρ) = _
@@ -265,14 +265,14 @@ theorem tiled_move [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K 
           rw [T.E.map_comp ((eφ.vertexMap (r yy)).trans (e.vertexMap (r yy))) (d'.incl hsub),
             T.E.map_comp (eφ.vertexMap (r yy)) (e.vertexMap (r yy))]; rfl
         _ = T.E.map (d'.incl hsub) (T.E.map (e.vertexMap (r yy))
-              (T.E.realize (SupportTerm.mapTerm (eφ.vertexMap (r yy)) τ'))) := by rw [hσ]
+              (T.E.realize (EMTerm.mapTerm (eφ.vertexMap (r yy)) τ'))) := by rw [hσ]
         _ = T.E.map ((e.vertexMap (r yy)).trans (d'.incl hsub))
-              (T.E.realize (SupportTerm.mapTerm (eφ.vertexMap (r yy)) τ')) := by
+              (T.E.realize (EMTerm.mapTerm (eφ.vertexMap (r yy)) τ')) := by
           rw [T.E.map_comp (e.vertexMap (r yy)) (d'.incl hsub)]; rfl
         _ = T.E.map ((d.incl hsub).trans (e.vertexMap t))
-              (T.E.realize (SupportTerm.mapTerm (eφ.vertexMap (r yy)) τ')) := by rw [← hc3]
+              (T.E.realize (EMTerm.mapTerm (eφ.vertexMap (r yy)) τ')) := by rw [← hc3]
         _ = T.E.map (e.vertexMap t) (T.E.map (d.incl hsub)
-              (T.E.realize (SupportTerm.mapTerm (eφ.vertexMap (r yy)) τ'))) := by
+              (T.E.realize (EMTerm.mapTerm (eφ.vertexMap (r yy)) τ'))) := by
           rw [T.E.map_comp (d.incl hsub) (e.vertexMap t)]; rfl
 
     refine ⟨T.E.map (dz.incl hsub) ρ, hA, r yy, hr yy, x', ?_, hC⟩
@@ -306,7 +306,7 @@ def GeometricSystem.lowerPts (X : GeometricSystem K n L) (t : Finset (Fin n)) :
 /-- **Transfer of independence over the lower points** (aec.tex 4418). For finite `G ⊆ X_t` and a
 finite set `Λ` of lower points of `Y_t`, independence of `f(S) ∪ Λ` in `Y_t` (`S ⊆ G`) is
 independence of `S ∪ Λ''` in `X_t`, for a finite set `Λ''` of lower points of `X_t`. -/
-theorem tiled_transfer [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem tiled_transfer [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (pX : TiledPresentation T d PX) (pY : TiledPresentation T d' PY)
     (e : TiledOrders.Embedding d d') (hX : X.LargeVertices D) (hY : Y.LargeVertices D)
@@ -365,23 +365,23 @@ theorem tiled_transfer [CategoricalUnbounded K] (hD : D.ProductAxioms) (hls0 : l
       exact h3
     exact ⟨y, (hf this).symm⟩
 
-theorem GeometricSystem.lowerPts_subset_inP [CategoricalUnbounded K] (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
+theorem GeometricSystem.lowerPts_subset_inP [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms)
+    (hls0 : lsNumber K ≤ D.lam0) (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
     (hZ : Z.LargeVertices D) (t : Finset (Fin n)) : Z.lowerPts t ⊆ Z.inP t := by
   rintro _ ⟨r, hr, z, hz, rfl⟩
   have h1 : z ∈ (PZ.mat hD hls0 hZ r).E := by rw [PZ.mat_E hD hls0 hZ]; exact hz
   rw [PZ.mat_le hD hls0 hZ (le_of_lt hr), Matroid.comap_ground_eq] at h1
   exact (PZ.mat_E hD hls0 hZ t) ▸ h1
 
-theorem GeometricSystem.relativeSpan_eq_closure [CategoricalUnbounded K] (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
+theorem GeometricSystem.relativeSpan_eq_closure [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms)
+    (hls0 : lsNumber K ≤ D.lam0) (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
     (hZ : Z.LargeVertices D) (t : Finset (Fin n)) :
     RelativeSpan K Z t = (PZ.mat hD hls0 hZ t).closure (Z.lowerPts t) :=
   PZ.pcl_eq hD hls0 hZ t (Z.lowerPts_subset_inP hD hls0 PZ hZ t)
 
 /-- **Relative independence is preserved by an embedding of tiled orders** (aec.tex 4418). -/
-theorem tiledEmb_preservesRelIndep [CategoricalUnbounded K] (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
+theorem tiledEmb_preservesRelIndep [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms)
+    (hls0 : lsNumber K ≤ D.lam0) {μ : Cardinal.{u}} (hd : d.IsAt μ) (hμ : ℵ₀ ≤ μ)
     (pX : TiledPresentation T d PX) (pY : TiledPresentation T d' PY)
     (e : TiledOrders.Embedding d d') (hX : X.LargeVertices D) (hY : Y.LargeVertices D) :
     (tiledEmb pX pY e).PreservesRelIndep := by

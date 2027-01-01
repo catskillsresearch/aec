@@ -68,7 +68,7 @@ structure RLayout {lab : Type u} {arity : lab → ℕ} {σ : Cardinal.{u}} {m : 
 
 /-- The class of ordinal vectors of valid tiled configurations with frozen record `F` in which
 the two candidate comparisons differ on some designated parameter query. -/
-def rBadVector {K : AbstractElementaryClass.{u}} (E : OrderPresentation K) (D : StableDiagram K)
+def rBadVector {K : AbstractElementaryClass.{u}} (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
     (F : CFrozen E.lab E.arity σ m) (v : LowerSet ↥F.F.T × Fin m → Ordinal.{u}) : Prop :=
   ∃ W : RLayout F v, ¬ W.plc.AgreeOnTerms E D W.plc' {t | Designated 𝒜 W.κ t}

@@ -62,7 +62,7 @@ type of `(v, b⁻)` over `X⁻` equals the restriction along `e : X⁻ → X⁺`
 `(v', b⁺)` (marks matched by position), then for every bounded tuple `a` of `X⁻` some
 isomorphism `e' : X⁻ ≃ X⁺` agreeing with `e` on `a` carries the same type equality. -/
 theorem infra_9_5_base_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, EligibleSubclass R T ∧
@@ -102,7 +102,7 @@ theorem infra_9_5_base_iso {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   obtain ⟨e', he', hbij, hagree⟩ := infra_9_5_iso_extending hlev e he (Sum.elim a Z) hβγ
   refine ⟨e', he', hbij, fun j => hagree (Sum.inl j), ?_⟩
   -- the competitor `(b⁺, v')`, read over `X⁻` along `e'`
-  let q' : TupleOver K S W M.hμ M.X :=
+  let q' : GaloisTypeRep K S W M.hμ M.X :=
     ⟨N.μ, N.hμ, N.Y, SystemArrow.comp e' N.incl, W.comp e' N.incl he' N.incl_arrow,
       M.bIdx ⊕ ι, seqJoint (fun j => N.b (σ j)) t'⟩
   -- the mark marginal along `e'` is the prescribed one

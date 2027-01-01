@@ -149,7 +149,7 @@ def markedJointOver {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W} (M N : MarkedPair K S W P)
     (e : SystemArrow K S (W.asSystem M.hμ M.X) (W.asSystem N.hμ N.X))
     (he : W.permitted (X := M.X) (Y := N.X) e) (σ : M.bIdx ≃ N.bIdx) {ι : Type u}
-    (t : ι → Occurrence K S (W.asSystem N.hμ N.Y)) : TupleOver K S W M.hμ M.X :=
+    (t : ι → Occurrence K S (W.asSystem N.hμ N.Y)) : GaloisTypeRep K S W M.hμ M.X :=
   ⟨N.μ, N.hμ, N.Y, SystemArrow.comp e N.incl, W.comp e N.incl he N.incl_arrow, ι ⊕ M.bIdx,
     Sum.elim t (fun j => N.b (σ j))⟩
 

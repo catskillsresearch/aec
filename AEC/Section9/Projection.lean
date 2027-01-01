@@ -90,12 +90,12 @@ structure RetainedOver {μ : Cardinal.{u}} (hμ : μ ∈ C.eligible) (X : C.Obje
 
 /-- The `C`-type it determines (parameters: all of `X`, forgotten components included). -/
 def RetainedOver.toFull {μ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {X : C.Object μ hμ}
-    (p : P.RetainedOver hμ X) : TupleOver K S C hμ X :=
+    (p : P.RetainedOver hμ X) : GaloisTypeRep K S C hμ X :=
   ⟨p.ν, p.hν, p.host, p.incl, p.incl_arrow, p.idx, P.full p.val⟩
 
 /-- Its projection: a `D`-type over `P X`. -/
 def RetainedOver.toProj {μ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {X : C.Object μ hμ}
-    (p : P.RetainedOver hμ X) : TupleOver K S' D (P.levels hμ) (P.obj X) :=
+    (p : P.RetainedOver hμ X) : GaloisTypeRep K S' D (P.levels hμ) (P.obj X) :=
   ⟨p.ν, P.levels p.hν, P.obj p.host, P.arr X p.host p.incl p.incl_arrow,
     P.arr_permitted X p.host p.incl p.incl_arrow, p.idx, P.proj p.val⟩
 
@@ -139,27 +139,27 @@ theorem sameGaloisType_toFull_restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ C.el
     {hν : ν ∈ C.eligible} {X : C.Object μ hμ} {Y : C.Object ν hν}
     (f : SystemArrow K S (C.asSystem hμ X) (C.asSystem hν Y))
     (hf : C.permitted (X := X) (Y := Y) f) (q : P.RetainedOver hν Y)
-    {t : TupleOver K S C hμ X} {idx : Type u}
+    {t : GaloisTypeRep K S C hμ X} {idx : Type u}
     (e₁ : t.idx ≃ idx) (e₂ : q.idx ≃ idx) :
     SameGaloisType t (RetainedOver.restrict P f hf q).toFull e₁ e₂ ↔
-      SameGaloisType t (AEC.TupleOver.restrict f hf q.toFull) e₁ e₂ := by
+      SameGaloisType t (AEC.GaloisTypeRep.restrict f hf q.toFull) e₁ e₂ := by
   simp only [SameGaloisType, RetainedOver.toFull, RetainedOver.restrict,
-    AEC.TupleOver.restrict]
+    AEC.GaloisTypeRep.restrict]
   exact Iff.rfl
 
 theorem sameGaloisType_toProj_restrict {μ ν : Cardinal.{u}} {hμ : μ ∈ C.eligible}
     {hν : ν ∈ C.eligible} {X : C.Object μ hμ} {Y : C.Object ν hν}
     (f : SystemArrow K S (C.asSystem hμ X) (C.asSystem hν Y))
     (hf : C.permitted (X := X) (Y := Y) f) (q : P.RetainedOver hν Y)
-    {t : TupleOver K S' D (P.levels hμ) (P.obj X)} {idx : Type u}
+    {t : GaloisTypeRep K S' D (P.levels hμ) (P.obj X)} {idx : Type u}
     (e₁ : t.idx ≃ idx) (e₂ : q.idx ≃ idx) :
     SameGaloisType t (RetainedOver.restrict P f hf q).toProj e₁ e₂ ↔
       SameGaloisType t
-        (AEC.TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
+        (AEC.GaloisTypeRep.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
         e₁ e₂ := by
   have h := P.arr_comp X Y q.host f q.incl hf q.incl_arrow
   simp only [SameGaloisType, RetainedOver.toProj, RetainedOver.restrict,
-    AEC.TupleOver.restrict, h]
+    AEC.GaloisTypeRep.restrict, h]
   exact Iff.rfl
 
 end SchemeProjection

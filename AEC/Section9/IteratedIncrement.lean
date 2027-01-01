@@ -32,7 +32,7 @@ def SchemeProjection.LiftsPrescription {S S' : SystemShape.{u}}
 theorem sameGaloisType_vertex {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {base : W.Object μ hμ} {ι : Type u}
-    {t q : TupleOver K S W hμ base} (e : t.idx ≃ ι) (d : q.idx ≃ ι)
+    {t q : GaloisTypeRep K S W hμ base} (e : t.idx ≃ ι) (d : q.idx ≃ ι)
     (h : SameGaloisType t q e d) (i : ι) :
     (t.val (e.symm i)).1 = (q.val (d.symm i)).1 := by
   obtain ⟨ρ, hρ, top, f, g, hf, hg, hbase, hval⟩ := h

@@ -12,7 +12,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
   (L : Levels D) (d : Descriptor D L.κ)
 
 theorem names_lt : #(d.S ⊕ D.M0.carrier) < L.κ := by

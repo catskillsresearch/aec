@@ -18,7 +18,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingSch
 def asTuple {X Y : W.Object μ hμ}
     (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
     (hincl : W.permitted (X := X) (Y := Y) incl) {idx : Type u}
-    (val : idx → Occurrence K S (W.asSystem hμ Y)) : TupleOver K S W hμ X where
+    (val : idx → Occurrence K S (W.asSystem hμ Y)) : GaloisTypeRep K S W hμ X where
   ν := μ
   hν := hμ
   host := Y

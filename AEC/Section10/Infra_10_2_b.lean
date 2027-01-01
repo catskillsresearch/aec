@@ -14,7 +14,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:70-73
 - step: Freely extend each of the two split types to that base. Their restrictions to the splitting model are different, so they remain different, and Lemma 10.1 keeps them nonalgebraic.
 - note: `infra_10_6_pB_seed_lift` stated for any sufficiently closed single-model level λ₀ in place of the
-  level of a `MinimalData` (its proof uses only `D.lam0` and `D.LamClosed`). The mixed free extension
+  level of a `MinimalTypeData` (its proof uses only `D.lam0` and `D.LamClosed`). The mixed free extension
   of a nonalgebraic singleton `tp(a/A)` over a λ₀-model `A` strong in `Bm` at a larger sufficiently
   closed level µ, realized outside `Bm`, with the joint diagrams of `a` over `A` below λ₀.
 -/
@@ -29,7 +29,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_2_seed_at (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_seed_at (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     (lam0 : Cardinal.{u}) (hD0 : LamClosedLevel K lam0)
     (μ : Cardinal.{u}) (hμ : LamClosedLevel K μ) (hlμ : lam0 < μ)
     (Bm : Model K.τ) (hBm : K.Mem Bm) (hBc : Model.card Bm = μ)
@@ -53,7 +53,7 @@ theorem infra_10_2_seed_at (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   have hm : μ ∈ (singleModelData_of_categorical K).eligible := hrecm.1
   have hσl : Order.succ aleph0 ≤ lam0 :=
     (Order.succ_le_succ (le_max_left _ _)).trans (hD0.2.2.1 aleph0 le_rfl hD0.1).2
-  have hlsl : ls K < lam0 := hD0.closedLevel.ls_lt
+  have hlsl : lsNumber K < lam0 := hD0.closedLevel.ls_lt
   -- the single-model objects coding `A`, `Bm`, `N₀`
   let Ao : SMObject K lam0 := SMObject.ofModel A hA hAc
   let eA := SMObject.ofModelEquiv A hA hAc
@@ -73,7 +73,7 @@ theorem infra_10_2_seed_at (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   let f : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hl Ao)
       ((singleModelData_of_categorical K).scheme.asSystem hm Bo) := oneVertexArrow fE hfE
   -- `tp(a/A)` as a tuple over `A` at level λ₀
-  let p : TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hl Ao :=
+  let p : GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hl Ao :=
     { ν := lam0, hν := hl, host := No, incl := oneVertexArrow gE hgE, incl_arrow := trivial,
       idx := PUnit.{u + 1}, val := fun _ => No.occ (eN a) }
   -- its mixed tied free extension to `Bm` (Theorem 6.10, mixed levels)
@@ -176,24 +176,24 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Composite of a countable chain of embeddings, `A n → A m` for `n ≤ m`. -/
-noncomputable def chainMap102 {τ : Tau.{u}} (A : ℕ → Model τ)
+noncomputable def chainMap102 {τ : Vocabulary.{u}} (A : ℕ → Model τ)
     (e : ∀ n, Language.Embedding τ (A n).carrier (A (n + 1)).carrier) (n : ℕ) :
     ∀ {m : ℕ}, n ≤ m → Language.Embedding τ (A n).carrier (A m).carrier :=
   fun h => Nat.leRec (motive := fun m _ => Language.Embedding τ (A n).carrier (A m).carrier)
     (Language.Embedding.refl τ _) (fun k _ f => (e k).comp f) h
 
-theorem chainMap102_self {τ : Tau.{u}} (A : ℕ → Model τ)
+theorem chainMap102_self {τ : Vocabulary.{u}} (A : ℕ → Model τ)
     (e : ∀ n, Language.Embedding τ (A n).carrier (A (n + 1)).carrier) (n : ℕ) (h : n ≤ n) (x) :
     chainMap102 A e n h x = x := by
   unfold chainMap102; rw [Nat.leRec_self]; rfl
 
-theorem chainMap102_succ {τ : Tau.{u}} (A : ℕ → Model τ)
+theorem chainMap102_succ {τ : Vocabulary.{u}} (A : ℕ → Model τ)
     (e : ∀ n, Language.Embedding τ (A n).carrier (A (n + 1)).carrier) (n m : ℕ) (h : n ≤ m)
     (h' : n ≤ m + 1) (x) : chainMap102 A e n h' x = e m (chainMap102 A e n h x) := by
   unfold chainMap102; rw [Nat.leRec_succ _ _ h]; rfl
 
 /-- A cocone of the chain commutes with every composite. -/
-theorem chainMap102_cocone {τ : Tau.{u}} (A : ℕ → Model τ)
+theorem chainMap102_cocone {τ : Vocabulary.{u}} (A : ℕ → Model τ)
     (e : ∀ n, Language.Embedding τ (A n).carrier (A (n + 1)).carrier) {N : Model τ}
     (g : ∀ n, Language.Embedding τ (A n).carrier N.carrier)
     (hg : ∀ n x, g (n + 1) (e n x) = g n x) (n : ℕ) :
@@ -203,7 +203,7 @@ theorem chainMap102_cocone {τ : Tau.{u}} (A : ℕ → Model τ)
   | base => intro x; rw [chainMap102_self]
   | succ k hk ih => intro x; rw [chainMap102_succ A e n k hk, hg, ih]
 
-theorem chainMap102_trans {τ : Tau.{u}} (A : ℕ → Model τ)
+theorem chainMap102_trans {τ : Vocabulary.{u}} (A : ℕ → Model τ)
     (e : ∀ n, Language.Embedding τ (A n).carrier (A (n + 1)).carrier) (n m : ℕ) (hnm : n ≤ m) :
     ∀ k (hmk : m ≤ k) (hnk : n ≤ k) x,
       chainMap102 A e n hnk x = chainMap102 A e m hmk (chainMap102 A e n hnm x) := by
@@ -286,14 +286,14 @@ theorem chainLimit102 (K : AbstractElementaryClass.{u}) {lam0 : Cardinal.{u}}
 
 /-- The union of a countable chain of λ₀-models, and the union type of every branch of witnessed
 extensions along it. -/
-theorem infra_10_2_union (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_union (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hL : LamClosedLevel K lam0) (A : ℕ → Model K.τ)
     (hA : ∀ n, K.Mem (A n)) (hAc : ∀ n, Model.card (A n) = lam0)
     (e : ∀ n, Language.Embedding K.τ (A n).carrier (A (n + 1)).carrier) (he : ∀ n, K.Strong (e n)) :
     ∃ (Aw : Model K.τ) (a : ∀ n, Language.Embedding K.τ (A n).carrier Aw.carrier),
       K.Mem Aw ∧ Model.card Aw = lam0 ∧ (∀ n, K.Strong (a n)) ∧ (∀ n x, a (n + 1) (e n x) = a n x) ∧
-      ∀ (r : ∀ n, LamType K lam0 (A n)), (∀ n, LamType.WExt (e n) (r n) (r (n + 1))) →
-        ∃ rw : LamType K lam0 Aw, ∀ n, LamType.WExt (a n) (r n) rw := by
+      ∀ (r : ∀ n, SingletonGaloisType K lam0 (A n)), (∀ n, SingletonGaloisType.WExt (e n) (r n) (r (n + 1))) →
+        ∃ rw : SingletonGaloisType K lam0 Aw, ∀ n, SingletonGaloisType.WExt (a n) (r n) rw := by
   classical
   have hinf : aleph0 ≤ lam0 := hL.1.le
   obtain ⟨Aw, a, hAw, hAwc, ha, hac, hcov, hu⟩ := chainLimit102 K hinf A hA hAc e he
@@ -346,15 +346,15 @@ open FirstOrder Cardinal
 
 /-- Every nonalgebraic λ₀-type over `A` has a nonalgebraic extension over any strong λ₀-extension
 `B` of `A`, witnessed by a map of realizing models. -/
-theorem infra_10_2_free_ext (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_free_ext (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hL : LamClosedLevel K lam0) {A B : Model K.τ} (hA : K.Mem A)
     (hB : K.Mem B) (hAc : Model.card A = lam0) (hBc : Model.card B = lam0)
-    (e : Language.Embedding K.τ A.carrier B.carrier) (he : K.Strong e) (p : LamType K lam0 A) :
-    ∃ q : LamType K lam0 B, LamType.WExt e p q := by
+    (e : Language.Embedding K.τ A.carrier B.carrier) (he : K.Strong e) (p : SingletonGaloisType K lam0 A) :
+    ∃ q : SingletonGaloisType K lam0 B, SingletonGaloisType.WExt e p q := by
   classical
   have hCL := hL.closedLevel
   have hinf : aleph0 ≤ lam0 := hL.1.le
-  have hls0 : ls K ≤ lam0 := hCL.ls_lt.le
+  have hls0 : lsNumber K ≤ lam0 := hCL.ls_lt.le
   obtain ⟨μ, hμle, hμ⟩ := exists_lamClosedLevel K (Order.succ lam0)
   have hlμ : lam0 < μ := (Order.lt_succ lam0).trans_le hμle
   obtain ⟨Bm, ι, hBm, hι, hBmc⟩ := exists_extend_to_card K (singleModelData_of_categorical K).E
@@ -373,10 +373,10 @@ theorem infra_10_2_free_ext (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have hks : K.Strong k := strongFactorEmbedding (g.comp ι) t (K.strong_trans _ _ hι hg) ht hk
   have htk : ∀ y, t (k y) = g (ι y) := fun y =>
     congrArg (fun f => f y) (factorEmbedding_comp (g.comp ι) t hk)
-  let q : LamType K lam0 B := ⟨S, k, b', hS, hks, hSc, fun y hy => hout (ι y) (by
+  let q : SingletonGaloisType K lam0 B := ⟨S, k, b', hS, hks, hSc, fun y hy => hout (ι y) (by
     rw [← htk, hy, hb'])⟩
   -- bounded testing at λ₀ identifies the realizations over `A`
-  have hsmall : (singleModelData_of_categorical K).g aleph0 + ls K < lam0 :=
+  have hsmall : (singleModelData_of_categorical K).g aleph0 + lsNumber K < lam0 :=
     Cardinal.add_lt_of_lt hinf (hCL.g_lt le_rfl hL.1) hCL.ls_lt
   obtain ⟨P, h, h₀, hP, hh, hh₀, -, hcomm, hc⟩ := infra_10_2_testing_at K lam0 hL lam0 hCL A S p.N
     hAc hSc p.card hA (k.comp e) p.g hS p.mem (K.strong_trans _ _ he hks) p.strong 1
@@ -387,7 +387,7 @@ theorem infra_10_2_free_ext (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           simp only [Function.comp_apply, Language.Embedding.comp_apply]; exact htk _)
       exact JA.trans hH (fun ρ h0 hρ => by rw [hHc]; exact (hCL.t_lt h0 hρ).le.trans hlμ.le)
         (hJ β (lt_of_le_of_lt hβ hsmall) Z))
-  have hext : LamType.Extends e p q :=
+  have hext : SingletonGaloisType.Extends e p q :=
     ⟨P, h₀, h, hP, hh₀, hh, fun x => (hcomm x).symm, (hc 0).symm⟩
   obtain ⟨q', hq', -⟩ := hext.toWExt hL
   exact ⟨q', hq'⟩
@@ -427,7 +427,7 @@ variable {K : AbstractElementaryClass.{u}} {lam0 : Cardinal.{u}}
 
 /-- The λ₀-type of a valid type on the fixed carrier. -/
 noncomputable def lam {sA : K.τ.Structure (TCar lam0)} (t : TType K lam0) (hv : t.Valid sA) :
-    LamType K lam0 (TM K sA) :=
+    SingletonGaloisType K lam0 (TM K sA) :=
   ⟨TM K t.s, Classical.choose hv.2.1, t.c, hv.1, (Classical.choose_spec hv.2.1).2,
     Cardinal.mk_ord_toType lam0, fun y => by
       rw [show (Classical.choose hv.2.1) y = t.g y from
@@ -446,41 +446,41 @@ theorem carrier_iso (B : Model K.τ) (hB : K.Mem B) (hBc : Model.card B = lam0) 
 
 /-- Rebase a type along an isomorphism of bases. -/
 noncomputable def rebase {B B' : Model K.τ} (ψ : B.carrier ≃[K.τ] B'.carrier) (hB' : K.Mem B')
-    (q : LamType K lam0 B) : LamType K lam0 B' :=
+    (q : SingletonGaloisType K lam0 B) : SingletonGaloisType K lam0 B' :=
   ⟨q.N, q.g.comp ψ.symm.toEmbedding, q.c, q.mem,
     K.strong_trans _ _ (strong_of_equiv K ψ.symm hB') q.strong, q.card, fun y => q.out _⟩
 
 theorem rebase_g {B B' : Model K.τ} (ψ : B.carrier ≃[K.τ] B'.carrier) (hB' : K.Mem B')
-    (q : LamType K lam0 B) (x : B.carrier) : (rebase ψ hB' q).g (ψ x) = q.g x := by
+    (q : SingletonGaloisType K lam0 B) (x : B.carrier) : (rebase ψ hB' q).g (ψ x) = q.g x := by
   show q.g (ψ.symm (ψ x)) = q.g x
   rw [ψ.symm_apply_apply]
 
 /-- A λ₀-type over a carrier model, moved onto the fixed carrier. -/
-theorem to_carrier [CategoricalUnbounded K] {sA : K.τ.Structure (TCar lam0)}
-    (r : LamType K lam0 (TM K sA)) :
+theorem to_carrier [CategoricalInUnboundedlyMany K] {sA : K.τ.Structure (TCar lam0)}
+    (r : SingletonGaloisType K lam0 (TM K sA)) :
     ∃ (t : TType K lam0) (hv : t.Valid sA) (φ : Language.Embedding K.τ r.N.carrier (TM K t.s).carrier),
-      K.Strong φ ∧ (∀ x, φ (r.g x) = t.g x) ∧ φ r.c = t.c ∧ LamType.Same r (lam t hv) := by
+      K.Strong φ ∧ (∀ x, φ (r.g x) = t.g x) ∧ φ r.c = t.c ∧ SingletonGaloisType.Same r (lam t hv) := by
   obtain ⟨s, hs, ⟨φ⟩⟩ := carrier_iso r.N r.mem r.card
   let t : TType K lam0 := ⟨s, φ ∘ r.g, φ r.c⟩
   have hv : t.Valid sA := ⟨hs, ⟨φ.toEmbedding.comp r.g, rfl, K.transport_strong _ φ r.strong⟩,
     fun y h => r.out y (φ.injective h)⟩
   refine ⟨t, hv, φ.toEmbedding, strong_of_equiv K φ r.mem, fun x => rfl, rfl, ?_⟩
-  exact LamType.WExt.toExtends ⟨φ.toEmbedding, strong_of_equiv K φ r.mem,
+  exact SingletonGaloisType.WExt.toExtends ⟨φ.toEmbedding, strong_of_equiv K φ r.mem,
     fun x => (lam_g t hv x).symm, rfl⟩
 
 end Level102
 
 /-- Successor level of the splitting tree: over one strong λ₀-extension of the base, every node
 gets λ₀ pairwise different nonalgebraic extensions, each witnessed from the node. -/
-theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hL : LamClosedLevel K lam0)
-    (hno : ∀ (A' : Model K.τ) (p' : LamType K lam0 A'), K.Mem A' → Model.card A' = lam0 →
+    (hno : ∀ (A' : Model K.τ) (p' : SingletonGaloisType K lam0 A'), K.Mem A' → Model.card A' = lam0 →
       ¬ p'.Minimal)
     {A : Model K.τ} (hA : K.Mem A) (hAc : Model.card A = lam0) {Λ : Type u} [Nonempty Λ]
-    (hΛ : #Λ ≤ lam0) (p : Λ → LamType K lam0 A) :
+    (hΛ : #Λ ≤ lam0) (p : Λ → SingletonGaloisType K lam0 A) :
     ∃ (B : Model K.τ) (e : Language.Embedding K.τ A.carrier B.carrier)
-      (q : Λ → TCar lam0 → LamType K lam0 B),
-      K.Mem B ∧ K.Strong e ∧ Model.card B = lam0 ∧ (∀ η t, LamType.WExt e (p η) (q η t)) ∧
+      (q : Λ → TCar lam0 → SingletonGaloisType K lam0 B),
+      K.Mem B ∧ K.Strong e ∧ Model.card B = lam0 ∧ (∀ η t, SingletonGaloisType.WExt e (p η) (q η t)) ∧
       ∀ η t t', t ≠ t' → ¬ (q η t).Same (q η t') := by
   classical
   have hinf : aleph0 ≤ lam0 := hL.1.le
@@ -505,12 +505,12 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   let Good : Ordinal.{u} → TFan K lam0 Λ → TFan K lam0 Λ → (TCar lam0 → TCar lam0) →
       (Λ → TCar lam0 → TCar lam0) → Prop := fun j F F' e m =>
     ∀ (hv : (F.ty (ηj j)).Valid F.sA) (hv' : (F'.ty (ηj j)).Valid F'.sA) (hE : SR K F.sA F'.sA e),
-      ∃ off : LamType K lam0 (TM K F'.sA),
-        LamType.Extends (Classical.choose hE) (Level102.lam _ hv) off ∧
+      ∃ off : SingletonGaloisType K lam0 (TM K F'.sA),
+        SingletonGaloisType.Extends (Classical.choose hE) (Level102.lam _ hv) off ∧
         ¬ (Level102.lam _ hv').Same off
   -- the initial fan: the given types on the fixed carrier
   have hty0 : ∀ η, ∃ (t : TType K lam0) (hv : t.Valid sA0),
-      LamType.Same (Level102.rebase ψA hsA0 (p η)) (Level102.lam t hv) := fun η => by
+      SingletonGaloisType.Same (Level102.rebase ψA hsA0 (p η)) (Level102.lam t hv) := fun η => by
     obtain ⟨t, hv, -, -, -, -, hS⟩ := Level102.to_carrier (Level102.rebase ψA hsA0 (p η))
     exact ⟨t, hv, hS⟩
   choose t0 hv0 hS0 using hty0
@@ -523,13 +523,13 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     let η := ηj j
     let P := Level102.lam (F.ty η) (hF.2 η)
     have hnm := hno _ P hF.1 (Cardinal.mk_ord_toType lam0)
-    unfold LamType.Minimal at hnm
+    unfold SingletonGaloisType.Minimal at hnm
     push Not at hnm
     obtain ⟨B, e', hB, he', hBc, q1, q2, hq1, hq2, hne⟩ := hnm
     obtain ⟨s', hs', ⟨ψ⟩⟩ := Level102.carrier_iso B hB hBc
     let E := ψ.toEmbedding.comp e'
     have hE : K.Strong E := K.transport_strong _ ψ he'
-    have hreb : ∀ q, LamType.Extends e' P q → LamType.Extends E P (Level102.rebase ψ hs' q) := by
+    have hreb : ∀ q, SingletonGaloisType.Extends e' P q → SingletonGaloisType.Extends E P (Level102.rebase ψ hs' q) := by
       rintro q ⟨Q, k1, k2, hQ, hk1, hk2, hcomm, hc⟩
       exact ⟨Q, k1, k2, hQ, hk1, hk2, fun x => by
         rw [hcomm]; exact (congrArg k2 (Level102.rebase_g ψ hs' q (e' x))).symm, hc⟩
@@ -541,7 +541,7 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       exact this.trans (congrArg k2 (Level102.rebase_g ψ hs' q2 x))
     obtain ⟨r1, hr1, hSr1⟩ := (hreb q1 hq1).toWExt hL
     -- every spine gets a witnessed extension; the split spine gets `q₁`
-    have hr : ∀ η', ∃ r : LamType K lam0 (TM K s'), LamType.WExt E (Level102.lam (F.ty η') (hF.2 η')) r ∧
+    have hr : ∀ η', ∃ r : SingletonGaloisType K lam0 (TM K s'), SingletonGaloisType.WExt E (Level102.lam (F.ty η') (hF.2 η')) r ∧
         (η' = η → r = r1) := by
       intro η'
       by_cases h : η' = η
@@ -553,7 +553,7 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     have hc : ∀ η', ∃ (t : TType K lam0) (hv : t.Valid s')
         (φ : Language.Embedding K.τ (r η').N.carrier (TM K t.s).carrier),
         K.Strong φ ∧ (∀ x, φ ((r η').g x) = t.g x) ∧ φ (r η').c = t.c ∧
-          LamType.Same (r η') (Level102.lam t hv) := fun η' => Level102.to_carrier (r η')
+          SingletonGaloisType.Same (r η') (Level102.lam t hv) := fun η' => Level102.to_carrier (r η')
     choose t hv φ hφ hφg hφc hφS using hc
     choose wm hwm hwmg hwmc using hrW
     refine ⟨⟨s', t⟩, ⇑E, fun η' => ⇑(φ η') ∘ ⇑(wm η'), ⟨hs', hv⟩,
@@ -567,15 +567,15 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     · show φ η' (wm η' (F.ty η').c) = (t η').c
       exact (congrArg (φ η') (hwmc η')).trans (hφc η')
     · intro hv1 hv2 hEs
-      refine ⟨Level102.rebase ψ hs' q2, LamType.Extends.congr (fun x => ?_) (hreb q2 hq2), ?_⟩
+      refine ⟨Level102.rebase ψ hs' q2, SingletonGaloisType.Extends.congr (fun x => ?_) (hreb q2 hq2), ?_⟩
       · exact (congrFun (Classical.choose_spec hEs).1 x).symm
       · intro hS
         apply hne'
         have h1 : (Level102.lam (t η) (hv η)).Same (Level102.rebase ψ hs' q2) := hS
         have h2 : r η = r1 := hrη η rfl
-        have h3 := LamType.Same.trans hL (hφS η) h1
+        have h3 := SingletonGaloisType.Same.trans hL (hφS η) h1
         rw [h2] at h3
-        exact LamType.Same.trans hL hSr1 h3
+        exact SingletonGaloisType.Same.trans hL hSr1 h3
   obtain ⟨F, e, m, hFz, hV, hMap, hcoh, hGood⟩ := infra_10_2_chain K hL lam0.ord le_rfl F0 hF0 Good step
   have hδ : lam0.ord ≤ lam0.ord := le_rfl
   let eI : Ordinal.{u} → Ordinal.{u} → TCar lam0 → TCar lam0 := fun i k => if i < k then e i k else id
@@ -597,14 +597,14 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     congrFun (Classical.choose_spec (hSR i k h1 h2)).1 x
   have hEms : ∀ i k h1 h2, K.Strong (Em i k h1 h2) := fun i k h1 h2 =>
     (Classical.choose_spec (hSR i k h1 h2)).2
-  let L : ∀ i, i ≤ lam0.ord → Λ → LamType K lam0 (TM K (F i).sA) := fun i hi η =>
+  let L : ∀ i, i ≤ lam0.ord → Λ → SingletonGaloisType K lam0 (TM K (F i).sA) := fun i hi η =>
     Level102.lam ((F i).ty η) ((hV i hi).2 η)
   have hExt : ∀ i k (h1 : i ≤ k) (h2 : k ≤ lam0.ord) η,
-      LamType.Extends (Em i k h1 h2) (L i (h1.trans h2) η) (L k h2 η) := by
+      SingletonGaloisType.Extends (Em i k h1 h2) (L i (h1.trans h2) η) (L k h2 η) := by
     intro i k h1 h2 η
     rcases h1.lt_or_eq with hlt | rfl
     · obtain ⟨⟨M, hM, hMs⟩, hmg, hmc⟩ := (hMap i k hlt h2).2 η
-      refine LamType.WExt.toExtends ⟨M, hMs, fun x => ?_, ?_⟩
+      refine SingletonGaloisType.WExt.toExtends ⟨M, hMs, fun x => ?_, ?_⟩
       · show M ((L i (h1.trans h2) η).g x) = (L k h2 η).g (Em i k h1 h2 x)
         rw [show (L i (h1.trans h2) η).g x = ((F i).ty η).g x from Level102.lam_g _ _ x,
           show (L k h2 η).g (Em i k h1 h2 x) = ((F k).ty η).g (Em i k h1 h2 x) from
@@ -613,7 +613,7 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         simp only [eI, ite_eq_left hlt]; exact hmg x
       · show M ((F i).ty η).c = ((F k).ty η).c
         exact (congrFun hM _).trans hmc
-    · refine LamType.WExt.toExtends ⟨Language.Embedding.refl K.τ _, K.strong_refl _ ((hV i h2).2 η).1,
+    · refine SingletonGaloisType.WExt.toExtends ⟨Language.Embedding.refl K.τ _, K.strong_refl _ ((hV i h2).2 η).1,
         fun x => ?_, rfl⟩
       show (L i (h1.trans h2) η).g x = (L i h2 η).g (Em i i h1 h2 x)
       congr 1
@@ -621,20 +621,20 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   -- the given types sit over stage 0
   have key0 : ∀ G : TFan K lam0 Λ, G = F0 → ∀ hG : G.Valid,
       ∃ ψ0 : Language.Embedding K.τ A.carrier (TM K G.sA).carrier, K.Strong ψ0 ∧
-        ∀ η, LamType.Extends ψ0 (p η) (Level102.lam (G.ty η) (hG.2 η)) := by
+        ∀ η, SingletonGaloisType.Extends ψ0 (p η) (Level102.lam (G.ty η) (hG.2 η)) := by
     rintro G rfl hG
     refine ⟨ψA.toEmbedding, strong_of_equiv K ψA hA, fun η => ?_⟩
-    have h1 : LamType.Extends ψA.toEmbedding (p η) (Level102.rebase ψA hsA0 (p η)) :=
-      LamType.WExt.toExtends ⟨Language.Embedding.refl K.τ _, K.strong_refl _ (p η).mem,
+    have h1 : SingletonGaloisType.Extends ψA.toEmbedding (p η) (Level102.rebase ψA hsA0 (p η)) :=
+      SingletonGaloisType.WExt.toExtends ⟨Language.Embedding.refl K.τ _, K.strong_refl _ (p η).mem,
         fun x => (Level102.rebase_g ψA hsA0 (p η) x).symm, rfl⟩
-    exact LamType.Extends.congr (fun x => rfl) (LamType.Extends.trans hL h1 (hS0 η))
+    exact SingletonGaloisType.Extends.congr (fun x => rfl) (SingletonGaloisType.Extends.trans hL h1 (hS0 η))
   obtain ⟨ψ0, hψ0, hψ0E⟩ := key0 (F 0) hFz (hV 0 (zero_le : (0 : Ordinal.{u}) ≤ _))
   -- every pair `(η, t)` gives one witnessed extension over the top base
-  have hx : ∀ x : Λ × TCar lam0, ∃ q : LamType K lam0 (TM K (F lam0.ord).sA),
-      (∀ i (hi : i ≤ stage x), LamType.Extends (Em i lam0.ord (hi.trans (hstage x).le) le_rfl)
+  have hx : ∀ x : Λ × TCar lam0, ∃ q : SingletonGaloisType K lam0 (TM K (F lam0.ord).sA),
+      (∀ i (hi : i ≤ stage x), SingletonGaloisType.Extends (Em i lam0.ord (hi.trans (hstage x).le) le_rfl)
         (L i (hi.trans (hstage x).le) x.1) q) ∧
-      ∃ off : LamType K lam0 (TM K (F (stage x + 1)).sA),
-        LamType.Extends (Em (stage x + 1) lam0.ord (Order.add_one_le_of_lt (hstage x)) le_rfl) off q ∧
+      ∃ off : SingletonGaloisType K lam0 (TM K (F (stage x + 1)).sA),
+        SingletonGaloisType.Extends (Em (stage x + 1) lam0.ord (Order.add_one_le_of_lt (hstage x)) le_rfl) off q ∧
         ¬ (L (stage x + 1) (Order.add_one_le_of_lt (hstage x)) x.1).Same off := by
     intro x
     set j := stage x with hjdef
@@ -649,9 +649,9 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
       (Cardinal.mk_ord_toType lam0) (Cardinal.mk_ord_toType lam0) (Em (j + 1) lam0.ord hj1 le_rfl)
       (hEms (j + 1) lam0.ord hj1 le_rfl) off
     refine ⟨q, fun i hi => ?_, off, hq.toExtends, hoff2⟩
-    have h3 := LamType.Extends.trans hL (LamType.Extends.trans hL (hExt i j hi hj.le x.1) hoff1)
+    have h3 := SingletonGaloisType.Extends.trans hL (SingletonGaloisType.Extends.trans hL (hExt i j hi hj.le x.1) hoff1)
       hq.toExtends
-    refine LamType.Extends.congr (fun y => ?_) h3
+    refine SingletonGaloisType.Extends.congr (fun y => ?_) h3
     show Em (j + 1) lam0.ord hj1 le_rfl (Classical.choose (hMap j (j + 1) hjlt hj1).1
       (Em i j hi hj.le y)) = Em i lam0.ord (hi.trans hj.le) le_rfl y
     rw [hEm (j + 1) lam0.ord hj1 le_rfl, hEm i j hi hj.le, hEm i lam0.ord (hi.trans hj.le) le_rfl, show (Classical.choose (hMap j (j + 1) hjlt hj1).1) (eI i j y) =
@@ -663,16 +663,16 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
   choose qx hqx1 hqx2 using hx
   let eF := (Em 0 lam0.ord (zero_le : (0 : Ordinal.{u}) ≤ _) le_rfl).comp ψ0
   have heF : K.Strong eF := K.strong_trans _ _ hψ0 (hEms 0 lam0.ord (zero_le : (0 : Ordinal.{u}) ≤ _) le_rfl)
-  have hfin : ∀ x : Λ × TCar lam0, ∃ q : LamType K lam0 (TM K (F lam0.ord).sA),
-      LamType.WExt eF (p x.1) q ∧ (qx x).Same q := by
+  have hfin : ∀ x : Λ × TCar lam0, ∃ q : SingletonGaloisType K lam0 (TM K (F lam0.ord).sA),
+      SingletonGaloisType.WExt eF (p x.1) q ∧ (qx x).Same q := by
     intro x
-    have h := LamType.Extends.trans hL (hψ0E x.1) (hqx1 x 0 (zero_le : (0 : Ordinal.{u}) ≤ _))
-    exact (LamType.Extends.congr (fun y => rfl) h).toWExt hL
+    have h := SingletonGaloisType.Extends.trans hL (hψ0E x.1) (hqx1 x 0 (zero_le : (0 : Ordinal.{u}) ≤ _))
+    exact (SingletonGaloisType.Extends.congr (fun y => rfl) h).toWExt hL
   choose qf hqfW hqfS using hfin
   refine ⟨TM K (F lam0.ord).sA, eF, fun η t => qf (η, t), (hV _ le_rfl).1, heF,
     Cardinal.mk_ord_toType lam0, fun η t => hqfW (η, t), fun η t t' htt hS => ?_⟩
   have hS' : (qx (η, t)).Same (qx (η, t')) :=
-    LamType.Same.trans hL (hqfS (η, t)) (LamType.Same.trans hL hS (hqfS (η, t')).symm)
+    SingletonGaloisType.Same.trans hL (hqfS (η, t)) (SingletonGaloisType.Same.trans hL hS (hqfS (η, t')).symm)
   have hne : stage (η, t) ≠ stage (η, t') := fun h => htt (congrArg Prod.snd (hstinj h))
   have aux : ∀ x y : Λ × TCar lam0, x.1 = y.1 → stage x < stage y → ¬ (qx x).Same (qx y) := by
     rintro ⟨η1, t1⟩ ⟨η2, t2⟩ h12 hlt hS
@@ -680,7 +680,7 @@ theorem infra_10_2_level (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
     subst h12
     obtain ⟨off, hoff, hne⟩ := hqx2 (η1, t1)
     have hy := hqx1 (η1, t2) (stage (η1, t1) + 1) (Order.add_one_le_of_lt hlt)
-    exact hne (LamType.Same.symm (LamType.same_of_extends hL hoff hy hS))
+    exact hne (SingletonGaloisType.Same.symm (SingletonGaloisType.same_of_extends hL hoff hy hS))
   rcases lt_or_gt_of_ne hne with h | h
   · exact aux (η, t) (η, t') rfl h hS'
   · exact aux (η, t') (η, t) rfl h hS'.symm
@@ -715,9 +715,9 @@ open FirstOrder Cardinal
 
 /-- A minimal λ₀-type over some λ₀-model gives the realization predicate of Proposition 10.2 over
 any λ₀-model `M₀`. -/
-theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hlam0 : LamClosedLevel K lam0) {As : Model K.τ} (hAs : K.Mem As)
-    (hAsc : Model.card As = lam0) (ps : LamType K lam0 As) (hmin : ps.Minimal)
+    (hAsc : Model.card As = lam0) (ps : SingletonGaloisType K lam0 As) (hmin : ps.Minimal)
     {M0 : Model K.τ} (hM : K.Mem M0) (hcard : Model.card M0 = lam0) :
     ∃ realizes : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → M.carrier → Prop,
       (∀ a : M0.carrier, ¬ realizes M0 (Language.Embedding.refl K.τ M0.carrier) a) ∧
@@ -753,11 +753,11 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   obtain ⟨φ⟩ := hlam0.closedLevel.cat.unique_model M0 As hM hAs hcard hAsc
   have hφ : K.Strong φ.toEmbedding := strong_of_equiv K φ hM
   have hφs : K.Strong φ.symm.toEmbedding := strong_of_equiv K φ.symm hAs
-  let p0 : LamType K lam0 M0 := ⟨ps.N, ps.g.comp φ.toEmbedding, ps.c, ps.mem,
+  let p0 : SingletonGaloisType K lam0 M0 := ⟨ps.N, ps.g.comp φ.toEmbedding, ps.c, ps.mem,
     K.strong_trans _ _ hφ ps.strong, ps.card, fun y => ps.out (φ y)⟩
   have hmin0 : p0.Minimal := by
     intro B e hB he hBc q1 q2 h1 h2
-    have conv : ∀ q, LamType.Extends e p0 q → LamType.Extends (e.comp φ.symm.toEmbedding) ps q := by
+    have conv : ∀ q, SingletonGaloisType.Extends e p0 q → SingletonGaloisType.Extends (e.comp φ.symm.toEmbedding) ps q := by
       rintro q ⟨P, k1, k2, hP, hk1, hk2, hcomm, hc⟩
       refine ⟨P, k1, k2, hP, hk1, hk2, fun y => ?_, hc⟩
       have := hcomm (φ.symm y)
@@ -767,19 +767,19 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   -- Definition 10.3: `a` realizes `p₀` over `M₀` (via `h`) when a λ₀-model of `M₀` and `a`, strong
   -- in `M`, carries a type equal to `p₀`
   let realizes : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → M.carrier → Prop :=
-    fun M h a => ∃ (q : LamType K lam0 M0) (t : Language.Embedding K.τ q.N.carrier M.carrier),
+    fun M h a => ∃ (q : SingletonGaloisType K lam0 M0) (t : Language.Embedding K.τ q.N.carrier M.carrier),
       K.Strong t ∧ (∀ x, t (q.g x) = h x) ∧ t q.c = a ∧ p0.Same q
   have toExt : ∀ (A : Model K.τ) (f : Language.Embedding K.τ M0.carrier A.carrier)
       (N1 : Model K.τ) (g1 : Language.Embedding K.τ A.carrier N1.carrier) (a1 : N1.carrier)
       (hN1 : K.Mem N1) (hg1 : K.Strong g1) (hN1c : Model.card N1 = lam0) (ho : ∀ b, g1 b ≠ a1),
       K.Strong f → realizes N1 (g1.comp f) a1 →
-      LamType.Extends f p0 ⟨N1, g1, a1, hN1, hg1, hN1c, ho⟩ := by
+      SingletonGaloisType.Extends f p0 ⟨N1, g1, a1, hN1, hg1, hN1c, ho⟩ := by
     intro A f N1 g1 a1 hN1 hg1 hN1c ho hf ⟨q, t, ht, htg, htc, hS⟩
-    let R : LamType K lam0 M0 := ⟨N1, g1.comp f, a1, hN1, K.strong_trans _ _ hf hg1, hN1c,
+    let R : SingletonGaloisType K lam0 M0 := ⟨N1, g1.comp f, a1, hN1, K.strong_trans _ _ hf hg1, hN1c,
       fun y => ho (f y)⟩
-    have hW : LamType.WExt (Language.Embedding.refl K.τ M0.carrier) q R :=
+    have hW : SingletonGaloisType.WExt (Language.Embedding.refl K.τ M0.carrier) q R :=
       ⟨t, ht, fun x => htg x, htc⟩
-    have h2 := LamType.Extends.trans hlam0 hS hW.toExtends
+    have h2 := SingletonGaloisType.Extends.trans hlam0 hS hW.toExtends
     obtain ⟨P, k1, k2, hP, hk1, hk2, hcomm, hc⟩ := h2
     exact ⟨P, k1, k2, hP, hk1, hk2, fun x => hcomm x, hc⟩
   refine ⟨realizes, ?_, ?_, ?_, ?_, ?_⟩
@@ -790,10 +790,10 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   · intro A f hA hf hAc
     obtain ⟨q, m, hm, hmg, hmc⟩ := infra_10_2_free_ext K hlam0 hM hA hcard hAc f hf p0
     refine ⟨q.N, q.g, q.c, q.mem, q.strong, q.card, ?_, q.out⟩
-    let R : LamType K lam0 M0 := ⟨q.N, q.g.comp f, q.c, q.mem, K.strong_trans _ _ hf q.strong,
+    let R : SingletonGaloisType K lam0 M0 := ⟨q.N, q.g.comp f, q.c, q.mem, K.strong_trans _ _ hf q.strong,
       q.card, fun y => q.out (f y)⟩
     refine ⟨R, Language.Embedding.refl K.τ q.N.carrier, K.strong_refl _ q.mem, fun x => rfl, rfl, ?_⟩
-    exact (show LamType.WExt (Language.Embedding.refl K.τ M0.carrier) p0 R from
+    exact (show SingletonGaloisType.WExt (Language.Embedding.refl K.τ M0.carrier) p0 R from
       ⟨m, hm, fun x => hmg x, hmc⟩).toExtends
   · intro A f N1 N2 g1 g2 a1 a2 hA hf hAc hN1 hN2 hN1c hN2c hg1 hg2 hr1 hr2 ho1 ho2
     obtain ⟨P, k1, k2, hP, hk1, hk2, hcomm, hc⟩ := hmin0 A f hA hf hAc _ _
@@ -824,17 +824,17 @@ theorem infra_10_2_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       obtain ⟨a', ha'⟩ := hcov a (Or.inr (Set.mem_singleton a))
       have hf' : ∀ x, s (factorEmbedding f s c1 x) = f x :=
         fun x => congrArg (fun e => e x) (factorEmbedding_comp f s c1)
-      let q' : LamType K lam0 M0 := ⟨S, factorEmbedding f s c1, a', hS',
+      let q' : SingletonGaloisType K lam0 M0 := ⟨S, factorEmbedding f s c1, a', hS',
         strongFactorEmbedding f s hf hs c1, hSc, fun y h => hne y (by rw [← hf' y, h, ha'])⟩
       refine ⟨q', s, hs, hf', ha', ?_⟩
-      have hSame : LamType.Same q q' := ⟨N, t, g.comp s, hN, ht, K.strong_trans _ _ hs hg,
+      have hSame : SingletonGaloisType.Same q q' := ⟨N, t, g.comp s, hN, ht, K.strong_trans _ _ hs hg,
         fun x => by
           show t (q.g x) = g (s (factorEmbedding f s c1 x))
           rw [htg, hf']; rfl,
         by
           show t q.c = g (s a')
           rw [htc, ha']⟩
-      exact LamType.Same.trans hlam0 hS hSame
+      exact SingletonGaloisType.Same.trans hlam0 hS hSame
   · rintro M f a ⟨q, t, ht, htg, htc, hS⟩
     exact ⟨q.N, t, q.g, q.c, q.mem, ht, q.strong, q.card, htg, htc,
       ⟨q, Language.Embedding.refl K.τ q.N.carrier, K.strong_refl _ q.mem, fun x => rfl, rfl, hS⟩⟩
@@ -852,7 +852,7 @@ section
 - excerpt: Suppose that no nonalgebraic singleton type at this level is minimal in the stated sense. ... Consequently every such type has two distinct nonalgebraic extensions over some model of size \(λ_{0}\) extending its base. ... This gives more than \(λ_{0}\) singleton types over $ A_{ϵ},$ contrary to the type bound. A minimal $ p_{0}$ therefore exists.
 - note: the splitting tree has height ω and λ₀-fold branching (`infra_10_2_level`); branches are
   `ℕ → λ₀.ord.ToType`, unions along branches by `infra_10_2_union`, and distinct branches stay
-  different at the top (they differ at their first splitting level, `LamType.same_of_extends`), contrary
+  different at the top (they differ at their first splitting level, `SingletonGaloisType.same_of_extends`), contrary
   to `infra_10_2_count`.
 -/
 
@@ -871,16 +871,16 @@ structure Lvl102 (K : AbstractElementaryClass.{u}) (lam0 : Cardinal.{u}) (n : �
   A : Model K.τ
   mem : K.Mem A
   card : Model.card A = lam0
-  q : (Fin n → TCar lam0) → LamType K lam0 A
+  q : (Fin n → TCar lam0) → SingletonGaloisType K lam0 A
 
 /-- By contradiction with the splitting tree, some λ₀-model carries a minimal nonalgebraic type. -/
-theorem infra_10_2_minimal (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_minimal (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hL : LamClosedLevel K lam0) {M0 : Model K.τ} (hM : K.Mem M0)
     (hcard : Model.card M0 = lam0) :
-    ∃ (As : Model K.τ) (ps : LamType K lam0 As), K.Mem As ∧ Model.card As = lam0 ∧ ps.Minimal := by
+    ∃ (As : Model K.τ) (ps : SingletonGaloisType K lam0 As), K.Mem As ∧ Model.card As = lam0 ∧ ps.Minimal := by
   classical
   by_contra hcon
-  have hno : ∀ (A' : Model K.τ) (p' : LamType K lam0 A'), K.Mem A' → Model.card A' = lam0 →
+  have hno : ∀ (A' : Model K.τ) (p' : SingletonGaloisType K lam0 A'), K.Mem A' → Model.card A' = lam0 →
       ¬ p'.Minimal := fun A' p' h1 h2 h3 => hcon ⟨A', p', h1, h2, h3⟩
   have hpos : lam0 ≠ 0 := by
     have := hL.1; intro h; rw [h] at this; simp at this
@@ -896,7 +896,7 @@ theorem infra_10_2_minimal (K : AbstractElementaryClass.{u}) [CategoricalUnbound
     exact Cardinal.power_nat_le (le_of_lt hL.1)
   have hstep : ∀ n (L : Lvl102 K lam0 n), ∃ (L' : Lvl102 K lam0 (n + 1))
       (e : Language.Embedding K.τ L.A.carrier L'.A.carrier), K.Strong e ∧
-      (∀ s, LamType.WExt e (L.q (Fin.init s)) (L'.q s)) ∧
+      (∀ s, SingletonGaloisType.WExt e (L.q (Fin.init s)) (L'.q s)) ∧
       ∀ s s', Fin.init s = Fin.init s' → s (Fin.last n) ≠ s' (Fin.last n) →
         ¬ (L'.q s).Same (L'.q s') := by
     intro n L
@@ -916,17 +916,17 @@ theorem infra_10_2_minimal (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   let e : ∀ n, Language.Embedding K.τ (L n).A.carrier (L (n + 1)).A.carrier := fun n =>
     Classical.choose (Classical.choose_spec (hstep n (L n)))
   have he : ∀ n, K.Strong (e n) ∧
-      (∀ s, LamType.WExt (e n) ((L n).q (Fin.init s)) ((L (n + 1)).q s)) ∧
+      (∀ s, SingletonGaloisType.WExt (e n) ((L n).q (Fin.init s)) ((L (n + 1)).q s)) ∧
       ∀ s s', Fin.init s = Fin.init s' → s (Fin.last n) ≠ s' (Fin.last n) →
         ¬ ((L (n + 1)).q s).Same ((L (n + 1)).q s') := fun n =>
     Classical.choose_spec (Classical.choose_spec (hstep n (L n)))
   obtain ⟨Aw, a, hAw, hAwc, ha, hac, hrw⟩ :=
     infra_10_2_union K hL (fun n => (L n).A) (fun n => (L n).mem) (fun n => (L n).card) e
       (fun n => (he n).1)
-  let r : (ℕ → TCar lam0) → ∀ n, LamType K lam0 (L n).A := fun b n => (L n).q (fun i => b i)
-  have hr : ∀ b n, LamType.WExt (e n) (r b n) (r b (n + 1)) := fun b n => (he n).2.1 (fun i : Fin (n + 1) => b i)
-  let R : (ℕ → TCar lam0) → LamType K lam0 Aw := fun b => Classical.choose (hrw (r b) (hr b))
-  have hR : ∀ b n, LamType.WExt (a n) (r b n) (R b) := fun b =>
+  let r : (ℕ → TCar lam0) → ∀ n, SingletonGaloisType K lam0 (L n).A := fun b n => (L n).q (fun i => b i)
+  have hr : ∀ b n, SingletonGaloisType.WExt (e n) (r b n) (r b (n + 1)) := fun b n => (he n).2.1 (fun i : Fin (n + 1) => b i)
+  let R : (ℕ → TCar lam0) → SingletonGaloisType K lam0 Aw := fun b => Classical.choose (hrw (r b) (hr b))
+  have hR : ∀ b n, SingletonGaloisType.WExt (a n) (r b n) (R b) := fun b =>
     Classical.choose_spec (hrw (r b) (hr b))
   refine infra_10_2_count K hL hAw hAwc R ?_
   intro b b' hbb hS
@@ -936,7 +936,7 @@ theorem infra_10_2_minimal (K : AbstractElementaryClass.{u}) [CategoricalUnbound
   have hn : b n ≠ b' n := Nat.find_spec hex
   have hlt : ∀ m < n, b m = b' m := fun m hm => not_not.1 (Nat.find_min hex hm)
   have hSn : (r b (n + 1)).Same (r b' (n + 1)) :=
-    LamType.same_of_extends hL (hR b (n + 1)).toExtends (hR b' (n + 1)).toExtends hS
+    SingletonGaloisType.same_of_extends hL (hR b (n + 1)).toExtends (hR b' (n + 1)).toExtends hS
   refine (he n).2.2 (fun i : Fin (n + 1) => b i) (fun i : Fin (n + 1) => b' i) ?_ hn hSn
   funext i
   exact hlt i i.isLt
@@ -966,7 +966,7 @@ open FirstOrder Cardinal
 
 /-- The splitting construction: some nonalgebraic type over `M₀` has exactly one nonalgebraic
 extension to every model of size `λ₀`, and that extension is realized by a fresh element. -/
-theorem infra_10_2_type (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_10_2_type (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {lam0 : Cardinal.{u}} (hlam0 : LamClosedLevel K lam0) {M0 : Model K.τ} (hM : K.Mem M0)
     (hcard : Model.card M0 = lam0) :
     ∃ realizes : (M : Model K.τ) → Language.Embedding K.τ M0.carrier M.carrier → M.carrier → Prop,

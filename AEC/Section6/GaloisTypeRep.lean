@@ -11,10 +11,11 @@ universe u
 
 open FirstOrder
 
-/-- A tuple in an extension of a scheme object `base`. The extension may sit at another
-eligible level. This is the data of an actual type `tp(v/A)` before identifying two such
-presentations. -/
-structure TupleOver (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+/-- A **Galois (orbital) type representative** over a base object in a working scheme:
+a tuple in a `K`-extension of `base`, representing `ga-tp(v/base; ext)` prior to quotienting
+by orbital equivalence `SameGaloisType` (Grossberg–VanDieren, Baldwin Ch. 8).
+(The source preprint calls this an *actual type* or *tuple over* a base.) -/
+structure GaloisTypeRep (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
     (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible)
     (base : W.Object μ hμ) where
   ν : Cardinal.{u}
@@ -31,7 +32,7 @@ of the base. -/
 def SameGaloisType {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
     {base : W.Object μ hμ} {idx : Type u}
-    (t1 t2 : TupleOver K S W hμ base) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx) : Prop :=
+    (t1 t2 : GaloisTypeRep K S W hμ base) (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx) : Prop :=
   ∃ (ρ : Cardinal.{u}) (hρ : ρ ∈ W.eligible) (top : W.Object ρ hρ)
     (f1 : SystemArrow K S (W.asSystem t1.hν t1.host) (W.asSystem hρ top))
     (f2 : SystemArrow K S (W.asSystem t2.hν t2.host) (W.asSystem hρ top)),
@@ -48,7 +49,7 @@ def SameGaloisType {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- An increasing chain of objects at one eligible level, indexed by a nonzero limit
 ordinal, together with a cocone whose legs jointly cover the union. -/
-structure SameLevelChain {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+structure LevelKChain {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) where
   δ : Ordinal.{u}
   hlim : (0 : Ordinal.{u}) < δ ∧ Order.IsSuccLimit δ

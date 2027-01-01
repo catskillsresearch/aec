@@ -27,7 +27,7 @@ def nodeCast {a b : Ordinal.{u}} (h : a = b) (η : Set.Iio a → Bool) : Set.Iio
 
 /-- **A coherent stage of strict height ℓ** of the tree of branch worlds and the reference chain
 (aec.tex 4698–4716): all levels `i < ℓ`. -/
-structure StrictTree (K : AbstractElementaryClass.{u}) (D : MinimalData K) (SD : StableDiagram K)
+structure StrictTree (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K)
     {n : ℕ} (L Q : Set (Finset (Fin n))) (μ : Cardinal.{u}) (ℓ : Ordinal.{u}) {α : Type u}
     (β : Type u) (X : GeometricSystem K n L) (PX : X.IsPointed D)
     (f : α → (X.vertex Finset.univ).carrier) where
@@ -91,7 +91,7 @@ structure StrictTree (K : AbstractElementaryClass.{u}) (D : MinimalData K) (SD :
   b_root : ∀ (h : 0 < ℓ) η (s : Finset (Fin n)) (hs : s ≠ Finset.univ)
     (x : ((C 0 h η).vertex s).carrier), HEq ((b 0 h η).onFace s hs x) x
 
-variable {D : MinimalData K} {SD : StableDiagram K} {L Q : Set (Finset (Fin n))}
+variable {D : MinimalTypeData K} {SD : StabilizedTypeDiagram K} {L Q : Set (Finset (Fin n))}
   {μ : Cardinal.{u}} {α β : Type u} {X : GeometricSystem K n L} {PX : X.IsPointed D}
   {f : α → (X.vertex Finset.univ).carrier}
 

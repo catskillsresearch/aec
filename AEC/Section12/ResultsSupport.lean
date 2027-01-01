@@ -1,10 +1,10 @@
 module
 
 public import AEC.Section12.PrescribedBoundaryIso
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section4.NaturalDiagram
 public import AEC.Section11.PointedSystem
-public import AEC.Section1.UnboundedCategoricity
+public import AEC.Section1.CategoricalInUnboundedlyMany
 public import Mathlib.Order.Sigma
 
 @[expose] public section
@@ -39,8 +39,8 @@ g_𝒜(σ, τ), with c retained as fixed data." Here `B` is the union of the des
 candidates are placed in one common enlargement `incl : J ↪o Istar` (two enlargements amalgamate
 over `J`, as in the proof). "Sufficiently closed" is an eligible subclass `T` of levels (unbounded and closed under
 strictly increasing countable suprema, aec.tex 2773), as in Lemma 12.6. -/
-def Lemma125Conclusion (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) : Prop :=
+def Lemma125Conclusion (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) : Prop :=
   ∀ (J₀ : Type u) [LinearOrder J₀] [Nonempty J₀],
   ∃ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
     (∀ σ τ σ' τ', σ ≤ σ' → τ ≤ τ' → g σ τ ≤ g σ' τ') ∧
@@ -51,27 +51,27 @@ def Lemma125Conclusion (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
       ∀ {Istar : Type u} [LinearOrder Istar] [Nonempty Istar] (incl : TiledOrder J₀ H ↪o Istar)
         {α β : Type u} (σ τ : Cardinal.{u}) (hσ : #α ≤ σ) (hτ : #β ≤ τ),
         aleph0 ≤ σ → σ < μ → τ < μ → #J₀ < μ → g σ τ < μ →
-      ∀ (t s : α → SupportTerm E.lab E.arity Istar)
-        (c : β → SupportTerm E.lab E.arity (TiledOrder J₀ H)),
+      ∀ (t s : α → EMTerm E.lab E.arity Istar)
+        (c : β → EMTerm E.lab E.arity (TiledOrder J₀ H)),
       (∀ (ι : Type u)
-          (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
+          (q : ι → Σ A : 𝒜, EMTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
           (hq : #ι ≤ g σ τ) (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + g σ τ),
         SameNaturalDiagram K E D (σ + τ + g σ τ) hquery
-          (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-            (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
-          (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-            (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))) →
+          (Sum.elim (Sum.elim t (fun b => EMTerm.along incl (c b)))
+            (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
+          (Sum.elim (Sum.elim s (fun b => EMTerm.along incl (c b)))
+            (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))) →
       ∀ (κ : Cardinal.{u}) (ι : Type u)
-        (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
+        (q : ι → Σ A : 𝒜, EMTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
         (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ), κ < μ →
         SameNaturalDiagram K E D (σ + τ + κ) hquery
-          (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-            (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
-          (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-            (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
+          (Sum.elim (Sum.elim t (fun b => EMTerm.along incl (c b)))
+            (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
+          (Sum.elim (Sum.elim s (fun b => EMTerm.along incl (c b)))
+            (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
 
 /-- A prescribed boundary isomorphism of pointed systems preserves the copies of `M₀`. -/
-def PrescribedBoundaryIso.IsPointed {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+def PrescribedBoundaryIso.IsPointed {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     (PX : X.IsPointed D) (PY : Y.IsPointed D) (h : PrescribedBoundaryIso K X Y) : Prop :=
   ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (a : D.M0.carrier),
@@ -80,7 +80,7 @@ def PrescribedBoundaryIso.IsPointed {K : AbstractElementaryClass.{u}} {D : Minim
 /-- Exact geometric boundary lifting (the conclusion of Theorem 12.2) for pointed systems of one
 shape at level `μ`: every pointed prescribed boundary isomorphism extends to a pointed
 isomorphism of all vertices commuting with the inclusions. -/
-def ExactBoundaryLiftingAt {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+def ExactBoundaryLiftingAt {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (n : ℕ)
     (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
   ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
     X.UniformAt μ → Y.UniformAt μ →

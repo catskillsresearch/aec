@@ -23,7 +23,7 @@ open FirstOrder Cardinal
 
 /-- Chain unions, including their common-upper-bound factorization, on a subclass of a
 prescribed eligible class. -/
-theorem infra_85_unions_subclass {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+theorem infra_85_unions_subclass {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}}
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)

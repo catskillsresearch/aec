@@ -24,7 +24,7 @@ section
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: invariant (5) at a limit stage for a finite mark — local character in the union, then transitivity
 - excerpt: aec.tex 2973 "At limits use the working scheme's unions; Definition 7.7 preserves the marginal invariant." For a finite mark (Proposition 7.8 proper) this is local character (Proposition 6.13) and transitivity, cf. 3077 "Each finite sublist of the fixed mark is a finite tuple. Its actual free evaluations at the proper stages persist at the union by local character and transitivity."
-- note: piece of `infra_78s_el_inv5`; general-scheme counterpart of `infra_78_limit_invariant5_finite` (LimitStep.lean). Proved (Dec 8): the stages below the limit as a `SameLevelChain` over X_∞ (ordinal indexing by the Bookkeeping lemmas `infra_78_stg`, `_lt`, `_mono`, `_surj`, `_ord_limit`), Proposition 6.13 (`infra_613s_local`, a finite mark is shorter than the cofinality), the stage's invariant (5) read in Y_∞ (`infra_79s_tiedFreeMixed_right_congr`), and transitivity (`infra_79s_tied_trans`). Not a repair.
+- note: piece of `infra_78s_el_inv5`; general-scheme counterpart of `infra_78_limit_invariant5_finite` (LimitStep.lean). Proved (Dec 8): the stages below the limit as a `LevelKChain` over X_∞ (ordinal indexing by the Bookkeeping lemmas `infra_78_stg`, `_lt`, `_mono`, `_surj`, `_ord_limit`), Proposition 6.13 (`infra_613s_local`, a finite mark is shorter than the cofinality), the stage's invariant (5) read in Y_∞ (`infra_79s_tiedFreeMixed_right_congr`), and transitivity (`infra_79s_tied_trans`). Not a repair.
 -/
 
 
@@ -40,13 +40,13 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Invariant (5) at a union, finite mark.** -/
-theorem infra_78s_el_inv5_fin (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_el_inv5_fin (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         Finite p.idx → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (k : (Order.succ ρ).ord.ToType), Order.IsSuccLimit k →
         ∀ (C : General.StageChain78 W hμ hκ X p seq ρ {a // a < k}) (Xu Yu : W.Object κ hκ)
@@ -91,7 +91,7 @@ theorem infra_78s_el_inv5_fin (W : WorkingScheme K S) (hW : IsWorkingPackage W) 
   obtain ⟨hδ0, hδlim⟩ := infra_78_stg_ord_limit (ρ := ρ) k hk
   let st : ∀ α, α < (Ordinal.ToType.toOrd k).1 → {a // a < k} := fun α hα =>
     ⟨infra_78_stg (ρ := ρ) k α hα, infra_78_stg_lt k α hα⟩
-  let C' : General.SameLevelChain W hκ :=
+  let C' : General.LevelKChain W hκ :=
     { δ := (Ordinal.ToType.toOrd k).1
       hlim := ⟨hδ0, hδlim⟩
       obj := fun α hα => (C.st (st α hα)).Xo
@@ -108,7 +108,7 @@ theorem infra_78s_el_inv5_fin (W : WorkingScheme K S) (hW : IsWorkingPackage W) 
         have ha : st α hα = a := Subtype.ext he
         subst ha
         exact ⟨α, hα, y, hy⟩ }
-  let q : TupleOver K S W hκ C'.unionObj := asTuple ju hju ((lY a0).mapOcc ∘ (C.st a0).b)
+  let q : GaloisTypeRep K S W hκ C'.unionObj := asTuple ju hju ((lY a0).mapOcc ∘ (C.st a0).b)
   have hqκ : #q.idx < κ := (hpfin.trans_le hκ0 : #p.idx < κ)
   have hcof : #q.idx < C'.δ.cof :=
     (hpfin.trans_le (Ordinal.aleph0_le_cof_iff.2 (Ordinal.one_lt_cof_iff.2 hδlim)) : #p.idx < _)
@@ -163,13 +163,13 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Invariant (5) at a union, bounded mark with Definition 7.7.** -/
-theorem infra_78s_el_inv5_tied (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_el_inv5_tied (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (k : (Order.succ ρ).ord.ToType), Order.IsSuccLimit k →
         ∀ (C : General.StageChain78 W hμ hκ X p seq ρ {a // a < k}) (Xu Yu : W.Object κ hκ)
@@ -214,7 +214,7 @@ theorem infra_78s_el_inv5_tied (W : WorkingScheme K S) (hW : IsWorkingPackage W)
   obtain ⟨hδ0, hδlim⟩ := infra_78_stg_ord_limit (ρ := ρ) k hk
   let st : ∀ α, α < (Ordinal.ToType.toOrd k).1 → {a // a < k} := fun α hα =>
     ⟨infra_78_stg (ρ := ρ) k α hα, infra_78_stg_lt k α hα⟩
-  let C' : General.SameLevelChain W hκ :=
+  let C' : General.LevelKChain W hκ :=
     { δ := (Ordinal.ToType.toOrd k).1
       hlim := ⟨hδ0, hδlim⟩
       obj := fun α hα => (C.st (st α hα)).Xo
@@ -231,8 +231,8 @@ theorem infra_78s_el_inv5_tied (W : WorkingScheme K S) (hW : IsWorkingPackage W)
         have ha : st α hα = a := Subtype.ext he
         subst ha
         exact ⟨α, hα, y, hy⟩ }
-  let q : TupleOver K S W hκ C'.unionObj := asTuple ju hju ((lY a0).mapOcc ∘ (C.st a0).b)
-  let q : TupleOver K S W hκ C'.unionObj := asTuple ju hju ((lY a0).mapOcc ∘ (C.st a0).b)
+  let q : GaloisTypeRep K S W hκ C'.unionObj := asTuple ju hju ((lY a0).mapOcc ∘ (C.st a0).b)
+  let q : GaloisTypeRep K S W hκ C'.unionObj := asTuple ju hju ((lY a0).mapOcc ∘ (C.st a0).b)
   have hpμ : #p.idx < μ := hp.1.trans_lt hθμ
   have hpκ : #p.idx < κ := hpμ.trans hμκ
   -- each stage's invariant (5), read in `Y_∞`
@@ -327,11 +327,11 @@ open FirstOrder Cardinal
 level-`λ` object `X`, hosted at level `κ`, whose diagrams over queries of size `< λ` agree with
 those of `p` (hosted at `λ`), has the Galois type of `p`. -/
 theorem infra_78s_es_galois {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ, μ ∈ T → κ ∈ T → μ < κ → ∀ (hμ : μ ∈ W.eligible) {X : W.Object μ hμ}
-        (p r : TupleOver K S W hμ X) (e : p.idx ≃ r.idx), p.ν = μ → r.ν = κ → #p.idx < μ →
+        (p r : GaloisTypeRep K S W hμ X) (e : p.idx ≃ r.idx), p.ν = μ → r.ν = κ → #p.idx < μ →
         (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hμ X)), #β < μ →
           W.DiagramEq (X := p.host) (Y := r.host) (typeJoint (p := p) Z)
             (alignJoint e.symm (typeJoint (p := r) Z))) →
@@ -592,7 +592,7 @@ open FirstOrder Cardinal
 from its restriction to `A`. -/
 theorem infra_78s_tied_base_mono {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
+    (Hseq : ∀ {A : W.Object μ hμ} (q : GaloisTypeRep K S W hμ A),
         q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
         ∃ seq : ApproximationSequence q,
           lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
@@ -601,7 +601,7 @@ theorem infra_78s_tied_base_mono {K : AbstractElementaryClass.{u}} {S : SystemSh
     (hg : W.permitted (X := X) (Y := A) g)
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hμ B) (hνμ : q.ν = μ) (hidx : #q.idx < μ)
+    (q : GaloisTypeRep K S W hμ B) (hνμ : q.ν = μ) (hidx : #q.idx < μ)
     (h : General.IsTiedFree (SystemArrow.comp g f)
       (q.restrict (SystemArrow.comp g f) (W.comp g f hg hf)) q (Equiv.refl _)) :
     General.IsTiedFree f (q.restrict f hf) q (Equiv.refl _) := by
@@ -691,13 +691,13 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **Invariant (5) at a union.** -/
-theorem infra_78s_el_inv5 (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_el_inv5 (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (k : (Order.succ ρ).ord.ToType), Order.IsSuccLimit k →
         ∀ (C : General.StageChain78 W hμ hκ X p seq ρ {a // a < k}) (Xu Yu : W.Object κ hκ)
@@ -747,11 +747,11 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **The mark type at a union.** -/
-theorem infra_78s_el_galois (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_el_galois (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ, μ ∈ T → κ ∈ T → μ < κ → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible)
-        {X : W.Object μ hμ} (p : TupleOver K S W hμ X), p.ν = μ → #p.idx < μ →
+        {X : W.Object μ hμ} (p : GaloisTypeRep K S W hμ X), p.ν = μ → #p.idx < μ →
         ∀ {X0 Y0 Xu Yu : W.Object κ hκ}
           (ι0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hκ X0))
           (hι0 : W.permitted (X := X) (Y := X0) ι0)
@@ -819,11 +819,11 @@ open FirstOrder Cardinal
 `X → X_0` to a level-`κ` object and `X_0 ≤ Y_0` containing a realization `b` of the tied free lift
 of `p`. -/
 theorem infra_78s_en_seed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ, μ ∈ T → κ ∈ T → μ < κ → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible)
-        (X : W.Object μ hμ) (p : TupleOver K S W hμ X), #p.idx < μ → p.ν = μ →
+        (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X), #p.idx < μ → p.ν = μ →
         ∃ (X0 Y0 : W.Object κ hκ)
           (ι0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hκ X0))
           (hι0 : W.permitted (X := X) (Y := X0) ι0)
@@ -889,13 +889,13 @@ open FirstOrder Cardinal
 
 /-- **Shrink.** -/
 theorem infra_78s_shrink {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (κ ρ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         #p.idx ≤ θ →
         ∀ (seq : ApproximationSequence p) (M : General.Matrix78 W hμ hκ X p seq ρ) i,
           μ < General.stageCof78 i → M.Req1 i → M.Req2 i → M.Isolated i →
@@ -956,7 +956,7 @@ section
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: eventual freeness of a fixed list along the matrix (local character in the final union)
 - excerpt: aec.tex 2983 "In the final union, the tuple (b, d) has length at most λ < ρ^+. Local character makes its type free from some X_j. Its restrictions at every later successor are then free from their preceding base"
-- note: piece of `infra_78s_stage`; general-scheme counterpart of `infra_78_matrix_eventually_free` (IsolatedStage.lean): Proposition 6.13 (`infra_613s_local`) on the whole ρ⁺-chain, then base monotonicity and restriction. The level κ is drawn from an eligible subclass (local character and Lemma 6.9 at κ). Proved (Dec 8): the final union (`infra_78s_st_union`) as a `SameLevelChain`, `infra_613s_local`, `infra_78s_tied_base_mono`, `infra_78s_tied_restrict`, and the reading of the type over `X_k` in `Y_k` (right/left congruence, `infra_79s_tiedFreeMixed_*_congr`). Not a repair.
+- note: piece of `infra_78s_stage`; general-scheme counterpart of `infra_78_matrix_eventually_free` (IsolatedStage.lean): Proposition 6.13 (`infra_613s_local`) on the whole ρ⁺-chain, then base monotonicity and restriction. The level κ is drawn from an eligible subclass (local character and Lemma 6.9 at κ). Proved (Dec 8): the final union (`infra_78s_st_union`) as a `LevelKChain`, `infra_613s_local`, `infra_78s_tied_base_mono`, `infra_78s_tied_restrict`, and the reading of the type over `X_k` in `Y_k` (right/left congruence, `infra_79s_tiedFreeMixed_*_congr`). Not a repair.
 -/
 
 
@@ -974,7 +974,7 @@ theorem infra_78s_tied_arrow_congr {K : AbstractElementaryClass.{u}} {S : System
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
     {f f' : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B)}
     (hf : W.permitted (X := A) (Y := B) f) (hf' : W.permitted (X := A) (Y := B) f')
-    (q : TupleOver K S W hμ B) (heq : f = f')
+    (q : GaloisTypeRep K S W hμ B) (heq : f = f')
     (h : General.IsTiedFree f (q.restrict f hf) q (Equiv.refl _)) :
     General.IsTiedFree f' (q.restrict f' hf') q (Equiv.refl _) := by
   subst heq; exact h
@@ -1046,12 +1046,12 @@ theorem infra_78s_tied_host_pull {K : AbstractElementaryClass.{u}} {S : SystemSh
 /-- **Eventual freeness along the matrix.** A list `v` of length `≤ λ` in `Y_j`, joined with the
 mark and moved to `Y_k`, is tied free over `X_i → X_k` for all `j* ≤ i ≤ k` (some `j*`). -/
 theorem infra_78s_st_free {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ (μ κ ρ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible), κ ∈ T →
         ℵ₀ ≤ μ → μ < ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (seq : ApproximationSequence p)
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (seq : ApproximationSequence p)
           (M : General.Matrix78 W hμ hκ X p seq ρ), #p.idx < μ →
         ∀ (j : (Order.succ ρ).ord.ToType) {I : Type u}
           (v : I → Occurrence K S (W.asSystem hκ (M.Ys j))), #I ≤ μ →
@@ -1074,7 +1074,7 @@ theorem infra_78s_st_free {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   obtain ⟨Xu, Yu, lX, lY, ju, hlX, hlY, hju, hlXc, hlYc, hsq, hcov⟩ :=
     infra_78s_st_union hW hρ hρκ M
   -- the whole `ρ⁺`-chain of bases, with union `X_∞`
-  let C : General.SameLevelChain W hκ :=
+  let C : General.LevelKChain W hκ :=
     { δ := (Order.succ ρ).ord
       hlim := ⟨by simp, Cardinal.isSuccLimit_ord (hρ.trans (Order.le_succ ρ))⟩
       obj := fun α hα => M.Xs (Ordinal.ToType.mk ⟨α, hα⟩)
@@ -1091,7 +1091,7 @@ theorem infra_78s_st_free {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
         obtain ⟨⟨α, hα⟩, rfl⟩ := Ordinal.ToType.mk.surjective i
         exact ⟨α, hα, y, hy⟩ }
   -- "In the final union, the tuple (b, d) has length at most λ < ρ^+."
-  let q : TupleOver K S W hκ C.unionObj := asTuple ju hju ((lY j).mapOcc ∘ seqJoint (M.b j) v)
+  let q : GaloisTypeRep K S W hκ C.unionObj := asTuple ju hju ((lY j).mapOcc ∘ seqJoint (M.b j) v)
   have hqμ : #q.idx ≤ μ := by
     show #(p.idx ⊕ I) ≤ μ
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
@@ -1109,7 +1109,7 @@ theorem infra_78s_st_free {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
   obtain ⟨⟨ko, hko⟩, rfl⟩ := Ordinal.ToType.mk.surjective k
   have hjoi : jo ≤ io := Ordinal.ToType.mk.le_iff_le.1 hsi
   have hiok : io ≤ ko := Ordinal.ToType.mk.le_iff_le.1 hik
-  have hS : ∀ {A : W.Object κ hκ} (q' : TupleOver K S W hκ A),
+  have hS : ∀ {A : W.Object κ hκ} (q' : GaloisTypeRep K S W hκ A),
       q'.ν = κ → #q'.idx < κ → ∀ lam, lam < κ →
       ∃ seq : ApproximationSequence q',
         lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < κ ∧ seq.τ = max lam ℵ₀ :=
@@ -1163,13 +1163,13 @@ open FirstOrder Cardinal
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- **The limit step.** -/
-theorem infra_78s_eb_limit (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_eb_limit (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (k : (Order.succ ρ).ord.ToType), Order.IsSuccLimit k →
         ∀ C : General.StageChain78 W hμ hκ X p seq ρ {a // a < k},
@@ -1284,17 +1284,17 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   {W : WorkingScheme K S} {μ κ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : TupleOver K S W hμ X}
+  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X}
   {seq : ApproximationSequence p} {ρ : Cardinal.{u}}
 
 /-- **The successor extension and the dichotomy.** -/
-theorem infra_78s_sc_dich (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_sc_dich (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (s : General.Stage78 W hμ hκ X p seq ρ),
           ∃ t, ∃ f : General.StageArr78 s t, General.DichS78 s t f := by
@@ -1325,7 +1325,7 @@ theorem infra_78s_sc_dich (W : WorkingScheme K S) (hW : IsWorkingPackage W) [Cat
   -- the b-marginal staying free
   obtain ⟨B, f, hf, qB, eB, hqBν, hS, hmarg, hnf⟩ : ∃ (B : W.Object κ hκ)
       (f : SystemArrow K S (W.asSystem hκ s.Xo) (W.asSystem hκ B))
-      (hf : W.permitted (X := s.Xo) (Y := B) f) (qB : TupleOver K S W hκ B)
+      (hf : W.permitted (X := s.Xo) (Y := B) f) (qB : GaloisTypeRep K S W hκ B)
       (eB : q.idx ≃ qB.idx),
       qB.ν = κ ∧ SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) ∧
       General.IsTiedFreeMixed f (q.marginal (Equiv.refl _))
@@ -1450,13 +1450,13 @@ open FirstOrder Cardinal
 
 /-- **Stage choice.** -/
 theorem infra_78s_stage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ (μ κ ρ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible), κ ∈ T →
         ℵ₀ ≤ μ → μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X), #p.idx < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X), #p.idx < μ →
         ∀ (seq : ApproximationSequence p) (M : General.Matrix78 W hμ hκ X p seq ρ),
           (∀ i, μ < General.stageCof78 i → M.Dich i) →
           ∃ i, μ < General.stageCof78 i ∧ M.Isolated i := by
@@ -1533,17 +1533,17 @@ open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   {W : WorkingScheme K S} {μ κ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : TupleOver K S W hμ X}
+  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X}
   {seq : ApproximationSequence p} {ρ : Cardinal.{u}}
 
 /-- **The successor step.** -/
-theorem infra_78s_eb_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+theorem infra_78s_eb_succ (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (s : General.Stage78 W hμ hκ X p seq ρ),
           ∃ t, ∃ f : General.StageArr78 s t,
@@ -1584,7 +1584,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 namespace General.Matrix78
 
 variable {W : WorkingScheme K S} {μ κ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : TupleOver K S W hμ X}
+  {hκ : κ ∈ W.eligible} {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X}
   {seq : ApproximationSequence p} {ρ : Cardinal.{u}}
 
 /-- **Successor bookkeeping, pairs** (aec.tex 2969 "At successor stages, process all at-most-λ lists
@@ -1625,13 +1625,13 @@ end General.Matrix78
 /-- **The recursion proper.** From the seed, a matrix whose successor stages serve the requests of
 the preceding stage and carry the successor dichotomy. -/
 theorem infra_78s_eb_matrix {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (X0 Y0 : W.Object κ hκ)
           (ι0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hκ X0))
@@ -1708,7 +1708,7 @@ theorem infra_78s_eb_req1_bound {o : Ordinal.{u}} {ι : Type u} (i : o.ToType) (
 /-- **Closure requirement 1 at the indicated limits.** -/
 theorem infra_78s_eb_req1 {W : WorkingScheme K S} {μ κ ρ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hκ : κ ∈ W.eligible} {X : W.Object μ hμ}
-    {p : TupleOver K S W hμ X} {seq : ApproximationSequence p}
+    {p : GaloisTypeRep K S W hμ X} {seq : ApproximationSequence p}
     (M : General.Matrix78 W hμ hκ X p seq ρ) (hbk : ∀ i, M.BkSucc1 i)
     (i : (Order.succ ρ).ord.ToType) (hi : μ < General.stageCof78 i) : M.Req1 i := by
   classical
@@ -1835,7 +1835,7 @@ section
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: local character at a matrix stage of cofinality > λ: a list of length at most λ from an earlier top has its actual type over X_i free from some earlier stage, and from every later stage up to i
 - excerpt: aec.tex 2969 "At a limit i of cofinality greater than λ, every requested list was contained at an earlier stage. Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage."
-- note: piece of `infra_78s_eb_req2`; the stage-`i` counterpart of `infra_78s_st_free` (which works over the final union): Proposition 6.13 (`infra_613s_local`) on the chain below `i` (continuous by `contX`), then base monotonicity (`infra_78s_tied_base_mono`). The level κ is drawn from an eligible subclass (local character at κ). Proved (Dec 8): the bases below `i` form a `SameLevelChain` with union `X_i` (`contX`), Proposition 6.13 gives `j_o`, and `infra_78s_tied_base_mono` moves freeness up to every `k < i`. REPAIR OF STUB DECOMPOSITION: the conclusion is stated for `k < i` (the stub had `k ≤ i`); the only use (`infra_78s_eb_req2`) takes `k` the cover of `j1 < i`, which is `< i` since `i` is a limit.
+- note: piece of `infra_78s_eb_req2`; the stage-`i` counterpart of `infra_78s_st_free` (which works over the final union): Proposition 6.13 (`infra_613s_local`) on the chain below `i` (continuous by `contX`), then base monotonicity (`infra_78s_tied_base_mono`). The level κ is drawn from an eligible subclass (local character at κ). Proved (Dec 8): the bases below `i` form a `LevelKChain` with union `X_i` (`contX`), Proposition 6.13 gives `j_o`, and `infra_78s_tied_base_mono` moves freeness up to every `k < i`. REPAIR OF STUB DECOMPOSITION: the conclusion is stated for `k < i` (the stub had `k ≤ i`); the only use (`infra_78s_eb_req2`) takes `k` the cover of `j1 < i`, which is `< i` since `i` is a limit.
 -/
 
 
@@ -1850,12 +1850,12 @@ open FirstOrder Cardinal
 
 /-- **Local character at a stage of cofinality `> λ`.** -/
 theorem infra_78s_er_local {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → Order.succ ρ < κ →
-        ∀ {X : W.Object μ hμ} {p : TupleOver K S W hμ X} {seq : ApproximationSequence p}
+        ∀ {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X} {seq : ApproximationSequence p}
           (M : General.Matrix78 W hμ hκ X p seq ρ) (i : (Order.succ ρ).ord.ToType),
           μ < General.stageCof78 i → ∀ (j0 : (Order.succ ρ).ord.ToType) (hj0 : j0 < i)
           {J : Type u} (v : J → Occurrence K S (W.asSystem hκ (M.Ys j0))), #J ≤ μ →
@@ -1905,7 +1905,7 @@ theorem infra_78s_er_local {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   have hmk : ∀ α (hα : α < oi), Ordinal.ToType.mk ⟨α, hα.trans hoi⟩ < i := fun α hα => by
     rw [hlt, hval]; exact hα
   -- the bases below `i`, with union `X_i`
-  let C : General.SameLevelChain W hκ :=
+  let C : General.LevelKChain W hκ :=
     { δ := oi
       hlim := ⟨pos_iff_ne_zero.2 (Ordinal.isSuccLimit_iff.1 hL).1, hL⟩
       obj := fun α hα => M.Xs (Ordinal.ToType.mk ⟨α, hα.trans hoi⟩)
@@ -1924,13 +1924,13 @@ theorem infra_78s_er_local {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           have := (hlt _ _).1 hk
           rwa [hval] at this
         exact ⟨α, hαi, y, hy⟩ }
-  let q : TupleOver K S W hκ C.unionObj :=
+  let q : GaloisTypeRep K S W hκ C.unionObj :=
     asTuple (M.j i) (M.j_arrow i) ((M.stY j0 i hj0.le).mapOcc ∘ v)
   have hqκ : #q.idx < κ := hJ.trans_lt hμκ
   have hqc : #q.idx < C.δ.cof := hJ.trans_lt hcof
   -- "Local character ... says that its actual type over X_i is free from some earlier stage."
   obtain ⟨jo, hjo, hF⟩ := Hloc κ hκ1 hκ C q rfl hqκ hqc
-  have hS : ∀ {A : W.Object κ hκ} (q' : TupleOver K S W hκ A),
+  have hS : ∀ {A : W.Object κ hκ} (q' : GaloisTypeRep K S W hκ A),
       q'.ν = κ → #q'.idx < κ → ∀ lam, lam < κ →
       ∃ seq : ApproximationSequence q',
         lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < κ ∧ seq.τ = max lam ℵ₀ :=
@@ -2054,7 +2054,7 @@ section
 - result: Proposition 7.8 (isolated realizations), arbitrary working scheme
 - step: closure requirement 2 at every stage of cofinality > λ, from the successor bookkeeping, local character and the free-extension theorem
 - excerpt: aec.tex 2969 "At a limit i of cofinality greater than λ, every requested list was contained at an earlier stage. Local character applied to that list, whose length is at most λ < cf(i), says that its actual type over X_i is free from some earlier stage. Approximations placed in a later intervening successor base still compute it over X_i by the free-extension theorem. Their copies lie in R_i. ... This proves both requirements at the indicated limits."
-- note: piece of `infra_78s_en_build`; general-scheme counterpart of `infra_78_bookkeeping_req2_high_cof` / `infra_78_bookkeeping_req2_list_high_cof` (Bookkeeping.lean). The level κ is drawn from an eligible subclass (local character, Proposition 6.13, and the free-extension theorem at κ). Planned proof: continuity puts the list in `S_j`, `j < i`; local character (`infra_613s_local`) gives freeness from some `X_{j'}`, `j' < i`; the copies at the successor of `max j j'` (`BkSucc2`) moved to `X_i` compute the type over `X_i` (free-extension / majority characterization), and lie in `R_i` by `R_mono`. Pre-decomposed (Dec 8) into `infra_78s_er_local` (local character at stage i) and `infra_78s_er_transfer` (free-extension transfer of the copies); assembled sorry-free: continuity and `infra_78s_eb_req1_bound` put the list in `S_{j0}`, local character gives `j1`, the copies at the cover of `j1` (`BkSucc2`) are moved to `X_i` (in `R_i` by `R_mono`). For λ = 0 the list is empty and no copies are needed. REPAIR OF STUB DECOMPOSITION: `[CategoricalUnbounded K]` added (a standing assumption of `infra_78s_en_build`, needed by Proposition 6.13).
+- note: piece of `infra_78s_en_build`; general-scheme counterpart of `infra_78_bookkeeping_req2_high_cof` / `infra_78_bookkeeping_req2_list_high_cof` (Bookkeeping.lean). The level κ is drawn from an eligible subclass (local character, Proposition 6.13, and the free-extension theorem at κ). Planned proof: continuity puts the list in `S_j`, `j < i`; local character (`infra_613s_local`) gives freeness from some `X_{j'}`, `j' < i`; the copies at the successor of `max j j'` (`BkSucc2`) moved to `X_i` compute the type over `X_i` (free-extension / majority characterization), and lie in `R_i` by `R_mono`. Pre-decomposed (Dec 8) into `infra_78s_er_local` (local character at stage i) and `infra_78s_er_transfer` (free-extension transfer of the copies); assembled sorry-free: continuity and `infra_78s_eb_req1_bound` put the list in `S_{j0}`, local character gives `j1`, the copies at the cover of `j1` (`BkSucc2`) are moved to `X_i` (in `R_i` by `R_mono`). For λ = 0 the list is empty and no copies are needed. REPAIR OF STUB DECOMPOSITION: `[CategoricalInUnboundedlyMany K]` added (a standing assumption of `infra_78s_en_build`, needed by Proposition 6.13).
 -/
 
 
@@ -2069,12 +2069,12 @@ open FirstOrder Cardinal
 
 /-- **Closure requirement 2 at the indicated limits.** -/
 theorem infra_78s_eb_req2 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → Order.succ ρ < κ →
-        ∀ {X : W.Object μ hμ} {p : TupleOver K S W hμ X} {seq : ApproximationSequence p}
+        ∀ {X : W.Object μ hμ} {p : GaloisTypeRep K S W hμ X} {seq : ApproximationSequence p}
           (M : General.Matrix78 W hμ hκ X p seq ρ), (∀ i, M.BkSucc2 i) →
           ∀ i, μ < General.stageCof78 i → M.Req2 i := by
   obtain ⟨T, hT, Hloc⟩ := infra_78s_er_local W hW T5 hT5
@@ -2189,13 +2189,13 @@ open FirstOrder Cardinal
 /-- **The recursion.** From the seed, the matrix exists with closure requirements 1, 2 and the
 successor dichotomy at every stage of cofinality `> λ`. -/
 theorem infra_78s_en_build {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ κ ρ, μ ∈ T → κ ∈ T → ∀ (hμ : μ ∈ W.eligible) (hκ : κ ∈ W.eligible),
         μ < ρ → ρ ^ μ = ρ → Order.succ ρ < κ →
-        ∀ (X : W.Object μ hμ) (p : TupleOver K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
+        ∀ (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X) (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.ContinuityTiedAt p hκ)) → p.ν = μ →
         ∀ (seq : ApproximationSequence p) (X0 Y0 : W.Object κ hκ)
           (ι0 : SystemArrow K S (W.asSystem hμ X) (W.asSystem hκ X0))
@@ -2256,12 +2256,12 @@ open FirstOrder Cardinal
 /-- **Engine instantiation.** The matrix exists, with closure requirements 1, 2 and the successor
 dichotomy at every stage of cofinality `> λ`. -/
 theorem infra_78s_engine {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ T' : Set Cardinal.{u}, EligibleSubclass T5 T' →
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X)
         (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = μ →
         ∀ seq : ApproximationSequence p,
@@ -2334,12 +2334,12 @@ open FirstOrder Cardinal
 unbounded class, `X_i ≤ Y_i`, and a level-`λ` pair `A ≤ U` inside it with `X ≃ A` carrying `p` to
 `tp(b/A)`; every `(b, c)` with `|c| ≤ θ` from `U` has an isolated tied-free lift to `X_i`. -/
 theorem infra_78s_pair {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ T' : Set Cardinal.{u}, EligibleSubclass T5 T' →
-      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : TupleOver K S W hμ X)
+      ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible) (X : W.Object μ hμ) (p : GaloisTypeRep K S W hμ X)
         (θ : Cardinal.{u}), ℵ₀ ≤ θ → θ < μ →
         (Finite p.idx ∨ (#p.idx ≤ θ ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = μ →
         ∃ (κ : Cardinal.{u}) (hκ : κ ∈ W.eligible), κ ∈ T' ∧ μ ≤ κ ∧

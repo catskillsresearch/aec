@@ -50,12 +50,12 @@ open FirstOrder Cardinal
 /-- The existence clauses of Theorem 7.9 on an arbitrary working scheme, assembled from the
 lift-and-isolate, retraction-pair, descent, identification and transport steps. -/
 theorem general_theorem_7_9_scheme_exists {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hE : EligibleSubclass T5 T,
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
-        (p : TupleOver K S W ((EligibleSubclass.trans hE hT5).1 hμ) X), p.ν = μ →
+        (p : GaloisTypeRep K S W ((EligibleSubclass.trans hE hT5).1 hμ) X), p.ν = μ →
         (Finite p.idx ∨ (#p.idx < μ ∧ General.SatisfiesContinuityTied Cl p)) →
         ∃ (Y : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
           (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
@@ -99,12 +99,12 @@ Definition 7.7, has a same-level all-dominated realization; and every bounded al
 realization embeds over `X, b` into any extension of `X` at an eligible `ν ≥ μ` containing a
 realization of that type (Proposition 7.5 (1)). -/
 theorem general_theorem_7_9_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, ∃ hE : EligibleSubclass T5 T,
       ∀ μ (hμ : μ ∈ T) (X : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
-        (p : TupleOver K S W ((EligibleSubclass.trans hE hT5).1 hμ) X),
+        (p : GaloisTypeRep K S W ((EligibleSubclass.trans hE hT5).1 hμ) X),
         (p.ν = μ → Finite p.idx →
           ∃ (Y : W.Object μ ((EligibleSubclass.trans hE hT5).1 hμ))
             (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
@@ -135,7 +135,7 @@ theorem general_theorem_7_9_scheme {K : AbstractElementaryClass.{u}} {S : System
               (b' : p.idx → Occurrence K S (W.asSystem hν N)),
               μ ≤ ν →
               SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ :
-                TupleOver K S W ((EligibleSubclass.trans hE hT5).1 hμ) X)
+                GaloisTypeRep K S W ((EligibleSubclass.trans hE hT5).1 hμ) X)
                 (Equiv.refl p.idx) (Equiv.refl p.idx) →
               ∃ h : SystemArrow K S (W.asSystem _ Y) (W.asSystem hν N),
                 W.permitted (X := Y) (Y := N) h ∧

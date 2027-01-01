@@ -51,7 +51,7 @@ section
   testing arity τ = `prescriptionArity K` (the singleton comparison size). The names are a
   Lemma 6.9 approximation list of `r` (`infra_10_8_extract`); a larger matching `B` receives the
   mixed free lift of `r` along a name-preserving strong map (bounded-diagram homogeneity,
-  `StableDiagram.exists_named_embedding`), a smaller one the restriction of `r`; nonalgebraicity
+  `StabilizedTypeDiagram.exists_named_embedding`), a smaller one the restriction of `r`; nonalgebraicity
   is Lemma 10.1 through the countable fibres of the names; uniqueness is the singleton comparison
   bound (`infra_10_7_st_testing_level`) fed by query matching over the names.
 -/
@@ -66,8 +66,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (SD : StableDiagram K)
+theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (SD : StabilizedTypeDiagram K)
     {β lam : Cardinal.{u}} (hβ : aleph0 ≤ β) (hβ0 : D.lam0 ≤ β) (hlam : SD.t β ≤ lam) :
     ∃ τ : Cardinal.{u}, aleph0 ≤ τ ∧ τ < D.lam0 ∧ ∃ T : Set Cardinal.{u},
     (∀ κ : Cardinal.{u}, ∃ μ, κ ≤ μ ∧ μ ∈ T) ∧ CountablySupClosed T ∧ (∀ μ ∈ T, lam ≤ μ) ∧
@@ -124,7 +124,7 @@ theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUn
           Model.card B.M ∈ T ∧ κ ≤ Model.card B.M ∧
           SD.same hι hA hB (hlam.trans hAcard) (hlam.trans hBcard)
             (Sum.elim c A.copy) (Sum.elim cB B.copy) := by
-  have infra_10_8_extract (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+  have infra_10_8_extract (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
       (lam0 : Cardinal.{u}) (hD0 : LamClosedLevel K lam0)
       (M : Model K.τ) (hM : K.Mem M) (μ : Cardinal.{u}) (hMc : Model.card M = μ)
       (hMl : LamClosedLevel K μ) (hlt : lam0 < μ)
@@ -143,8 +143,8 @@ theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUn
     have hrecm : μ ∈ recursionClosedLevels (singleModelData_of_categorical K) aleph0 :=
       (hMl.2.2.1 aleph0 le_rfl hMl.1).1
     have hm : μ ∈ (singleModelData_of_categorical K).eligible := hrecm.1
-    have hlsμ : ls K < μ := hMl.closedLevel.ls_lt
-    have hlsl : ls K < lam0 := hD0.closedLevel.ls_lt
+    have hlsμ : lsNumber K < μ := hMl.closedLevel.ls_lt
+    have hlsl : lsNumber K < lam0 := hD0.closedLevel.ls_lt
     have hσ₀inf : aleph0 ≤ prescriptionArity K := prescriptionArity_aleph0_le K
     have hσ₀l : prescriptionArity K < lam0 := hD0.prescriptionArity_lt
     have hσ₀μ : prescriptionArity K < μ := hσ₀l.trans hlt
@@ -181,7 +181,7 @@ theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUn
     let inclE : Language.Embedding K.τ XA.model.carrier HA.model.carrier :=
       (eH.toEmbedding.comp gN).comp eX.symm.toEmbedding
     have hinclE : K.Strong inclE := K.strong_trans _ _ heX' (K.strong_trans _ _ hgN heH)
-    let p : TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hm XA :=
+    let p : GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hm XA :=
       { ν := μ, hν := hm, host := HA, incl := oneVertexArrow inclE hinclE, incl_arrow := trivial,
         idx := PUnit.{u + 1}, val := fun _ => HA.occ (eH a') }
     -- Lemma 6.9: an approximation sequence of `r` at query size τ with `τ⁺` entries
@@ -317,7 +317,7 @@ theorem infra_10_8_prescription (K : AbstractElementaryClass.{u}) [CategoricalUn
     intro B cB hB hBcard hBT hsame
     have hLB : LamClosedLevel K (Model.card B.M) := hBT.1
     have hBl0 : D.lam0 ≤ Model.card B.M := hl0lam.le.trans hBcard
-    have hfibB := StableDiagram.fiber_le_of_same SD hι hA hB _ _ c cB A.copy B.copy hsame hfibA
+    have hfibB := StabilizedTypeDiagram.fiber_le_of_same SD hι hA hB _ _ c cB A.copy B.copy hsame hfibA
     have hnonalg : ∀ (N : Model K.τ) (g : Language.Embedding K.τ B.M.carrier N.carrier)
         (b : N.carrier), K.Mem N → MajorityPrescribed K D.lam0 (prescriptionArity K) cB g b →
         ∀ x, g x ≠ b := fun N g b hN hp =>

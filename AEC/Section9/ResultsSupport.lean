@@ -7,7 +7,7 @@ public import AEC.Section9.IteratedIncrement
 public import AEC.Section9.Projection
 public import AEC.Section6.Results
 public import AEC.Section5.Results
-public import AEC.Section4.StableDiagram
+public import AEC.Section4.StabilizedTypeDiagram
 
 @[expose] public section
 

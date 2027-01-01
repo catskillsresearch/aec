@@ -188,7 +188,7 @@ Objects of `G_L` at `µ` are pointed systems uniform at `µ` (4332); arrows are 
 (4338). -/
 
 /-- "Arrows compose" (aec.tex 4362). -/
-def Lemma115Comp (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
+def Lemma115Comp (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
     Prop :=
   ∀ (X Y Z : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (PZ : Z.IsPointed D), X.UniformAt μ →
@@ -198,7 +198,7 @@ def Lemma115Comp (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : 
 /-- "and satisfy coherence" (aec.tex 4362; proof 4366 "suppose X ⊆ Y, and both embed by arrows in
 Z. Independence over D_t(X) implies independence over D_t(Z), and hence over its subset D_t(Y).
 Componentwise coherence is the AEC coherence axiom"). -/
-def Lemma115Coherence (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n)))
+def Lemma115Coherence (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n)))
     (μ : Cardinal.{u}) : Prop :=
   ∀ (X Y Z : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (PZ : Z.IsPointed D), X.UniformAt μ →
@@ -213,7 +213,7 @@ def Lemma115Coherence (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n)))
 clause also for arrows into a larger eligible level" (aec.tex 4362; proof 4368–4370). The chain is
 indexed by a well-order of size at most `µ`; the union is uniform at `µ`, covered by the stages,
 and maps by an arrow into any common upper bound, also at a larger level `ν ≥ µ`. -/
-def Lemma115Union (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
+def Lemma115Union (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
     Prop :=
   ∀ (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I], #I ≤ μ →
     ∀ (X : I → GeometricSystem K n L) (P : ∀ i, (X i).IsPointed D), (∀ i, (X i).UniformAt μ) →
@@ -243,7 +243,7 @@ basis of P(X_B) and satisfy the required span identities. For a retained vertex 
 subsets are still retained; its relative independence test is therefore exactly the old test").
 The subset `B` of the axes is the image of an order embedding `ι`, with the inherited order
 (Lemma 11.2). -/
-def Lemma115Restrict (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
+def Lemma115Restrict (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
     Prop :=
   ∀ {m : ℕ} (ι : Fin m ↪o Fin n), Admissible m (restrictFamily ι L) ∧
     ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ →
@@ -261,7 +261,7 @@ that the complementary piece at s has size µ for s ∈ Q and is empty for s ∉
 the direction system ↦ arrow (proof 4372 "put X_s = Z_s and Y_s = Z_{s∪{k}}. A partition for Y is
 obtained by combining H_s with H_{s∪{k}} when s ∈ Q, and using H_s alone otherwise. These choices
 extend the pieces of X, and their complements have the asserted sizes"). -/
-def Lemma115Split (D : MinimalData K) (hL : Admissible n L) (hQ : Q ⊆ L) (μ : Cardinal.{u}) :
+def Lemma115Split (D : MinimalTypeData K) (hL : Admissible n L) (hQ : Q ⊆ L) (μ : Cardinal.{u}) :
     Prop :=
   ∀ (Z : GeometricSystem K (n + 1) (extendFamily n L Q)) (PZ : Z.IsPointed D), Z.UniformAt μ →
     ∃ (PX : (Z.lowerLayer hL).IsPointed D) (PY : (Z.upperLayer hL hQ).IsPointed D),
@@ -278,7 +278,7 @@ of Y along such an arrow, give the old pieces labels s and their complements lab
 use X and Y as the two layers. The span identities give a system of shape L'"): the layers of the
 glued system are identified with `X` and `Y` by vertexwise isomorphisms respecting inclusions,
 copies, the arrow, the old pieces and the complements. -/
-def Lemma115Glue (D : MinimalData K) (hL : Admissible n L) (hQ : Q ⊆ L) (μ : Cardinal.{u}) :
+def Lemma115Glue (D : MinimalTypeData K) (hL : Admissible n L) (hQ : Q ⊆ L) (μ : Cardinal.{u}) :
     Prop :=
   ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
     X.UniformAt μ → Y.UniformAt μ →

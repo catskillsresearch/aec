@@ -129,7 +129,7 @@ noncomputable def stagePrefix (U : C.RawUnion) (i : I) : U.MarkedPrefix :=
 /-- Convert a limit square to the old marked comparison required at the next
 successor. Only the *source* retractions are needed at a proper limit: the
 target mark is already retained, and the completed square gives equation (9). -/
-theorem infra_85_mark_limit_square [CategoricalUnbounded K]
+theorem infra_85_mark_limit_square [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧

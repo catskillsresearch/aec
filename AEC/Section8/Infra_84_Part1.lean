@@ -58,19 +58,19 @@ is the Galois witness. The arrow is returned so a same-level amalgam can be push
 by Corollary 6.7.
 The second conjunct is the `T'` reading through `iso`. Not the joint with a tuple `z`. -/
 theorem infra_84_T_section {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    [CategoricalInUnboundedlyMany K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) {F : Infra84Frame W P} (B : Infra84Built F)
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (_hu : #ι < F.ν) :
     let qT :=
       (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
           Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
-        TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH
+        GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH
     let qT' :=
       (⟨F.μ, F.hμ, F.Tt', F.cT', F.hcT', F.M.bIdx ⊕ ι,
           Sum.elim (fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j)))
             (fun i => F.uT'.mapOcc (F.iso.onY.mapOcc (u i)))⟩ :
-        TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH
+        GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH
     ∃ (hostS hostS' : W.Object B.base.μ B.base.hμ)
       (incl : SystemArrow K S (W.asSystem B.base.hμ B.AH) (W.asSystem B.base.hμ hostS))
       (incl' : SystemArrow K S (W.asSystem B.base.hμ B.AH) (W.asSystem B.base.hμ hostS'))
@@ -88,11 +88,11 @@ theorem infra_84_T_section {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
       (∀ i, jS'.mapOcc (val' i) = qT'.val i) ∧
       SameGaloisType qT
         (⟨B.base.μ, B.base.hμ, hostS, incl, hincl, F.M.bIdx ⊕ ι, val⟩ :
-          TupleOver K S W B.base.hμ B.AH)
+          GaloisTypeRep K S W B.base.hμ B.AH)
         (Equiv.refl (F.M.bIdx ⊕ ι)) (Equiv.refl (F.M.bIdx ⊕ ι)) ∧
       SameGaloisType qT'
         (⟨B.base.μ, B.base.hμ, hostS', incl', hincl', F.M.bIdx ⊕ ι, val'⟩ :
-          TupleOver K S W B.base.hμ B.AH)
+          GaloisTypeRep K S W B.base.hμ B.AH)
         (Equiv.refl (F.M.bIdx ⊕ ι)) (Equiv.refl (F.M.bIdx ⊕ ι)) := by
   classical
   have hlev : B.base.μ = F.ν := B.hlev'.trans F.hM
@@ -109,12 +109,12 @@ theorem infra_84_T_section {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   let qT :=
     (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
-      TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH
+      GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH
   let qT' :=
     (⟨F.μ, F.hμ, F.Tt', F.cT', F.hcT', F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j)))
           (fun i => F.uT'.mapOcc (F.iso.onY.mapOcc (u i)))⟩ :
-      TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH
+      GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH
   have hidxT : #qT.idx ≤ B.base.μ := by
     change #(F.M.bIdx ⊕ ι) ≤ B.base.μ
     exact hidx
@@ -248,7 +248,7 @@ open FirstOrder Cardinal
 candidate arity and the fixed template, not on H, H' or V." aec.tex 3417: "Close ν under the
 testing and placement costs for this fixed layout." -/
 theorem infra_84_bound_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) [CategoricalUnbounded K] :
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] :
     Infra84Bound W := by
   intro T5 hT5
   obtain ⟨TT⟩ := infra_72_testing_tail W _hW T5 hT5
@@ -344,14 +344,14 @@ theorem infra_84_built_marg {K : AbstractElementaryClass.{u}} {S : SystemShape.{
       (val : F.M.bIdx → Occurrence K S (W.asSystem F.hμ Tt))
       (e : F.M.bIdx ≃ (P.assign F.hμ F.C).idx)
       (hb : SameGaloisType
-        (⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩ : TupleOver K S W F.hμ F.C)
+        (⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩ : GaloisTypeRep K S W F.hμ F.C)
         (P.assign F.hμ F.C) e (Equiv.refl _)) :
       ∃ e1 : F.M.bIdx ≃ (P.assign B.base.hμ B.AH).idx,
         SameGaloisType
-          ((⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩ : TupleOver K S W F.hμ F.C).restrict
+          ((⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩ : GaloisTypeRep K S W F.hμ F.C).restrict
             B.jAH B.hjAH)
           (P.assign B.base.hμ B.AH) e1 (Equiv.refl _) := by
-    let bC : TupleOver K S W F.hμ F.C := ⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩
+    let bC : GaloisTypeRep K S W F.hμ F.C := ⟨F.μ, F.hμ, Tt, cT, hcT, F.M.bIdx, val⟩
     let r1 := (P.assign F.hμ F.C).restrict B.jAH B.hjAH
     have hr1 : r1.ν = F.μ := by
       show (P.assign F.hμ F.C).ν = F.μ
@@ -579,7 +579,7 @@ copy of V." aec.tex 2664: "Let ν < µ be sufficiently closed eligible levels. I
 and A → N is an arrow into a µ-object, then there is an arrow B → N extending the given arrow
 on A." -/
 theorem infra_84_cor67_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) [CategoricalUnbounded K] :
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] :
     Infra84Cor67 W :=
   fun T5 hT5 => infra_67s_realize_larger W _hW T5 hT5
 
@@ -608,7 +608,7 @@ open FirstOrder Cardinal
 /-- English (Lemma 8.4 proof, aec.tex 3407): "The presentation-invariant universal-strip result
 embeds V over A into A_{H'}." That result is Proposition 6.15 (aec.tex 2761). -/
 theorem infra_84_embed_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) [CategoricalUnbounded K] :
+    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] :
     Infra84Embed W := by
   intro T5 hT5
   obtain ⟨TT⟩ := infra_72_testing_tail W _hW T5 hT5
@@ -684,7 +684,7 @@ theorem infra_84_joint_C_marg {K : AbstractElementaryClass.{u}} {S : SystemShape
     General.IsTiedFreeMixed F.aC
       (asTuple F.M.incl F.M.incl_arrow F.M.b)
       (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx, fun j => F.uT.mapOcc (F.M.b j)⟩ :
-        TupleOver K S W F.hμ F.C)
+        GaloisTypeRep K S W F.hμ F.C)
       (Equiv.refl F.M.bIdx) := by
   obtain ⟨e, hb⟩ := F.hb
   have hle : F.M.μ ≤ F.μ := F.hM.symm ▸ F.hνμ.le
@@ -728,7 +728,7 @@ theorem infra_84_joint_U_ext {K : AbstractElementaryClass.{u}} {S : SystemShape.
       (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
       ((⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
           Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩ :
-          TupleOver K S W B.base.hμ B.AH).restrict B.aAH B.haAH)
+          GaloisTypeRep K S W B.base.hμ B.AH).restrict B.aAH B.haAH)
       (Equiv.refl _) (Equiv.refl _) := by
   refine ⟨F.M.μ, F.M.hμ, B.UH, B.layU, SystemArrow.refl _, B.hlayU,
     W.structural_iso _ _ (SystemArrow.refl _) (W.isStructIso_refl _), ?_, ?_⟩
@@ -777,7 +777,7 @@ aec.tex 2710 "There is a specified actual type p_B over B, called its free lift"
 The class is then cut by `infra_610s_unique`'s tail (`EligibleSubclass.inter`), and the
 other clauses restrict along the inclusion. -/
 theorem infra_84_ready_subclass {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (hElig : EligibleSubclass W.eligible W.eligible) :
     ∃ E, EligibleSubclass W.eligible E ∧ Infra84Ready W W.eligible E := by
   classical
@@ -1055,7 +1055,7 @@ Lemma 7.2 at the ready levels. The extension along `uT` is the host transport, a
 rewrites `M.incl ≫ uT` to `aC ≫ cT` by `congrArg` on the whole inclusion. The marginal
 hypothesis is the mark. -/
 theorem infra_84_joint_C {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    [CategoricalInUnboundedlyMany K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) {F : Infra84Frame W P} (B : Infra84Built F)
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (hu : #ι < F.ν)
@@ -1064,18 +1064,18 @@ theorem infra_84_joint_C {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (hmarg : General.IsTiedFreeMixed F.aC
       (asTuple F.M.incl F.M.incl_arrow F.M.b)
       (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx, fun j => F.uT.mapOcc (F.M.b j)⟩ :
-        TupleOver K S W F.hμ F.C)
+        GaloisTypeRep K S W F.hμ F.C)
       (Equiv.refl F.M.bIdx)) :
     General.IsTiedFreeMixed F.aC
       (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
       (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
-        TupleOver K S W F.hμ F.C)
+        GaloisTypeRep K S W F.hμ F.C)
       (Equiv.refl (F.M.bIdx ⊕ ι)) := by
   classical
   obtain ⟨wι, Ziso, hfrag⟩ := IsIsolatingFragment.of_relativelyIsolated hiso
   let q := asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)
-  let qB : TupleOver K S W F.hμ F.C :=
+  let qB : GaloisTypeRep K S W F.hμ F.C :=
     ⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
       Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩
   have hExt : SameGaloisType q (qB.restrict F.aC F.haC)
@@ -1120,12 +1120,12 @@ theorem infra_84_joint_C {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (max ℵ₀ #q.idx) (le_max_left _ _)
   have hsrc : q.marginal (Equiv.refl (F.M.bIdx ⊕ ι)) =
       asTuple F.M.incl F.M.incl_arrow F.M.b := by
-    unfold TupleOver.marginal
+    unfold GaloisTypeRep.marginal
     congr
   have htgt : qB.marginal ((Equiv.refl (F.M.bIdx ⊕ ι)).symm.trans (Equiv.refl (F.M.bIdx ⊕ ι))) =
       (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx, fun j => F.uT.mapOcc (F.M.b j)⟩ :
-        TupleOver K S W F.hμ F.C) := by
-    unfold TupleOver.marginal
+        GaloisTypeRep K S W F.hμ F.C) := by
+    unfold GaloisTypeRep.marginal
     congr
   have hmarg' : General.IsTiedFreeMixed F.aC
       (q.marginal (Equiv.refl (F.M.bIdx ⊕ ι)))
@@ -1169,7 +1169,7 @@ of the prescribed extension, already assumed by `infra_84_built`. The mark is th
 `infra_84_joint_U_ext` is the extension of `(b, u)`, and `F.ready.mixed` is Lemma 7.2.
 It is not the joint with a tuple `z`. -/
 theorem infra_84_layout_tiedFree {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    [CategoricalInUnboundedlyMany K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     {F : Infra84Frame W P} (B : Infra84Built F)
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
@@ -1180,7 +1180,7 @@ theorem infra_84_layout_tiedFree {K : AbstractElementaryClass.{u}} {S : SystemSh
       (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
       (⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
           Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩ :
-        TupleOver K S W B.base.hμ B.AH)
+        GaloisTypeRep K S W B.base.hμ B.AH)
       (Equiv.refl (F.M.bIdx ⊕ ι)) := by
   classical
   have hext := infra_84_joint_U_ext B u hu
@@ -1203,7 +1203,7 @@ theorem infra_84_layout_tiedFree {K : AbstractElementaryClass.{u}} {S : SystemSh
           SameGaloisType (asTuple incl hincl b) (P.assign hκe X) eA (Equiv.refl _) →
           SameGaloisType
             (⟨κ, hκe, UH, layA, hlayA, F.M.bIdx, fun j => layU.mapOcc (b j)⟩ :
-              TupleOver K S W B.base.hμ B.AH)
+              GaloisTypeRep K S W B.base.hμ B.AH)
             (P.assign B.base.hμ B.AH) e1 (Equiv.refl _) →
           IsRelativelyIsolated (uIdx := F.M.bIdx) (cIdx := ι)
             (asTuple incl hincl (seqJoint b u0)) (Equiv.refl (F.M.bIdx ⊕ ι)) →
@@ -1211,13 +1211,13 @@ theorem infra_84_layout_tiedFree {K : AbstractElementaryClass.{u}} {S : SystemSh
             (asTuple incl hincl (seqJoint b u0))
             ((⟨κ, hκe, UH, layA, hlayA, F.M.bIdx ⊕ ι,
                 Sum.elim (fun j => layU.mapOcc (b j)) (fun i => layU.mapOcc (u0 i))⟩ :
-              TupleOver K S W B.base.hμ B.AH).restrict aX haX)
+              GaloisTypeRep K S W B.base.hμ B.AH).restrict aX haX)
             (Equiv.refl _) (Equiv.refl _) →
           General.IsTiedFreeMixed aX
             (asTuple incl hincl (seqJoint b u0))
             (⟨κ, hκe, UH, layA, hlayA, F.M.bIdx ⊕ ι,
                 Sum.elim (fun j => layU.mapOcc (b j)) (fun i => layU.mapOcc (u0 i))⟩ :
-              TupleOver K S W B.base.hμ B.AH)
+              GaloisTypeRep K S W B.base.hμ B.AH)
             (Equiv.refl (F.M.bIdx ⊕ ι)) by
     exact key F.M.μ B.hlev'.symm F.M.hμ F.M.X F.M.Y B.UH F.M.incl F.M.incl_arrow
       B.layU B.hlayU B.aAH B.haAH B.layA B.hlayA B.hglue F.M.b u F.M.realEq F.M.realizes
@@ -1230,16 +1230,16 @@ theorem infra_84_layout_tiedFree {K : AbstractElementaryClass.{u}} {S : SystemSh
     aX haX layU hlayU hglue b (fun j => layU.mapOcc (b j)) (Equiv.refl F.M.bIdx) eA hA e1 hB
     (fun i => rfl)
   let q := asTuple incl hincl (seqJoint b u0)
-  let qB : TupleOver K S W B.base.hμ B.AH :=
+  let qB : GaloisTypeRep K S W B.base.hμ B.AH :=
     ⟨B.base.μ, B.base.hμ, UH, layA, hlayA, F.M.bIdx ⊕ ι,
       Sum.elim (fun j => layU.mapOcc (b j)) (fun i => layU.mapOcc (u0 i))⟩
   have hsrc : q.marginal (Equiv.refl (F.M.bIdx ⊕ ι)) = asTuple incl hincl b := by
-    unfold TupleOver.marginal
+    unfold GaloisTypeRep.marginal
     congr
   have htgt : qB.marginal
       ((Equiv.refl (F.M.bIdx ⊕ ι)).symm.trans (Equiv.refl (F.M.bIdx ⊕ ι))) =
       asTuple layA hlayA (fun j => layU.mapOcc (b j)) := by
-    unfold TupleOver.marginal
+    unfold GaloisTypeRep.marginal
     congr
   have hmarg' : General.IsTiedFreeMixed aX
       (q.marginal (Equiv.refl (F.M.bIdx ⊕ ι)))
@@ -1348,7 +1348,7 @@ on which `Infra84Ready` holds at every level. `D` is the Lemma 8.3 data of
 `infra_83_values_general` with that class as `R`, so `D.T ⊆ E`, and readiness restricts
 to `D.T`. Frame-level statements still take whatever `D` they are given. -/
 theorem infra_84_tail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     {P : StationaryPrescription K S W} (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
@@ -1541,7 +1541,7 @@ open FirstOrder Cardinal
 extension over `C` restricts along `A_{H'} → C` to a same-level tied-free extension over
 `A_{H'}`. The single-model form of this restriction is `infra_72_tiedFree_restrict_factor`. -/
 theorem infra_84_joint_restrict {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    [CategoricalInUnboundedlyMany K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     {F : Infra84Frame W P} (B : Infra84Built F)
     {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (hu : #ι < F.ν)
@@ -1549,14 +1549,14 @@ theorem infra_84_joint_restrict {K : AbstractElementaryClass.{u}} {S : SystemSha
       (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
       (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
-        TupleOver K S W F.hμ F.C)
+        GaloisTypeRep K S W F.hμ F.C)
       (Equiv.refl (F.M.bIdx ⊕ ι)))
     (hfact : SystemArrow.comp B.aAH B.jAH = F.aC) :
     General.IsTiedFreeMixed B.aAH
       (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
       ((⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
-        TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH)
+        GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH)
       (Equiv.refl (F.M.bIdx ⊕ ι)) := by
   have hlev : F.M.μ ≤ F.μ := F.hM.symm ▸ F.hνμ.le
   have hνν' : F.M.μ ≤ B.base.μ := le_of_eq B.hlev'.symm
@@ -1572,7 +1572,7 @@ theorem infra_84_joint_restrict {K : AbstractElementaryClass.{u}} {S : SystemSha
     B.jAH B.hjAH hfact (asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u))
     (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
       Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
-      TupleOver K S W F.hμ F.C)
+      GaloisTypeRep K S W F.hμ F.C)
     (Equiv.refl _) hidx hC
 
 end
@@ -1600,7 +1600,7 @@ abbrev stripArity (l : D.StripLabel fs) := fs.arity l.1 l.2
 /-- Evaluate both sorts in the *same* upper object. An X label is read across
 the specified inclusion; it is not an unrelated choice of a Y representative. -/
 def stripOcc {I : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-    (hI : #I ∈ D.T) (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I) :
+    (hI : #I ∈ D.T) (t : EMTerm (D.StripLabel fs) (D.stripArity fs) I) :
     Occurrence K S (W.asSystem (D.val I hI).hμ (D.val I hI).Y) := by
   obtain ⟨⟨v, l⟩, pos, inc⟩ := t
   cases v with
@@ -1625,9 +1625,9 @@ theorem stripOcc_along {I J : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempt
       D.eX J hJ v ((D.template.onOrder f).onVertex (Sum.inl v) x))
     (hY : ∀ v x, a.onY.onVertex v (D.eY I hI v x) =
       D.eY J hJ v ((D.template.onOrder f).onVertex (Sum.inr v) x))
-    (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I) :
+    (t : EMTerm (D.StripLabel fs) (D.stripArity fs) I) :
     a.onY.mapOcc (D.stripOcc fs hI t) =
-      D.stripOcc fs hJ (SupportTerm.along f t) := by
+      D.stripOcc fs hJ (EMTerm.along f t) := by
   obtain ⟨⟨v, l⟩, pos, inc⟩ := t
   cases v with
   | inl v =>
@@ -1656,10 +1656,10 @@ theorem stripOcc_along {I J : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempt
 order embedding between eligible well-orders. -/
 theorem stripDiagram_along {I J : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I ∈ D.T) (hJ : #J ∈ D.T)
-    (f : I ↪o J) {γ : Type u} (t : γ → SupportTerm (D.StripLabel fs) (D.stripArity fs) I)
+    (f : I ↪o J) {γ : Type u} (t : γ → EMTerm (D.StripLabel fs) (D.stripArity fs) I)
     (hγI : #γ < #I) (hγJ : #γ < #J) :
     W.DiagramEq (X := (D.val I hI).Y) (Y := (D.val J hJ).Y)
-      (D.stripOcc fs hI ∘ t) (D.stripOcc fs hJ ∘ fun i => SupportTerm.along f (t i)) := by
+      (D.stripOcc fs hI ∘ t) (D.stripOcc fs hJ ∘ fun i => EMTerm.along f (t i)) := by
   obtain ⟨a, hX, hY⟩ := D.arrows I J f hI hJ
   have h := W.diagram_preserved (D.val I hI).Y (D.val J hJ).Y a.onY a.onY_arrow
     (D.stripOcc fs hI ∘ t) (by simpa [(D.values I hI).1] using hγI)
@@ -1680,8 +1680,8 @@ structure StripLanguage (D : Lemma83Data W P) where
   rel : NatRel (D.StripLabel fs) (D.stripArity fs)
   diagram : ∀ {I J : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     [LinearOrder J] [WellFoundedLT J] [Nonempty J] (hI : #I ∈ D.T) (hJ : #J ∈ D.T)
-    {γ : Type u} (t : γ → SupportTerm _ (D.stripArity fs) I)
-    (s : γ → SupportTerm _ (D.stripArity fs) J), #γ < #I → #γ < #J →
+    {γ : Type u} (t : γ → EMTerm _ (D.stripArity fs) I)
+    (s : γ → EMTerm _ (D.stripArity fs) J), #γ < #I → #γ < #J →
       (rel.R t s ↔ W.DiagramEq (X := (D.val I hI).Y) (Y := (D.val J hJ).Y)
         (D.stripOcc fs hI ∘ t) (D.stripOcc fs hJ ∘ s))
 
@@ -1700,13 +1700,13 @@ private theorem fbT_positiveFiniteSupport {R : Set Cardinal.{u}} {SL : SampleLan
   let Lab (v : S.doubled.Vertex) := Charts83G.ChPullLabelT Hc (kind v) SL.fs (vertex v)
   let ar (v) (l : Lab v) := l.stage + 1
   let read {I : Type u} [LinearOrder I] [Nonempty I] (v : S.doubled.Vertex) :
-      SupportTerm (Lab v) (ar v) I → ((F.present I).obj v).carrier := by
+      EMTerm (Lab v) (ar v) I → ((F.present I).obj v).carrier := by
     cases v with
     | inl v => exact Charts83G.chPullRealizeT Hc 0 SL.fs v
     | inr v => exact Charts83G.chPullRealizeT Hc 1 SL.fs v
   have move {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
-      (f : I ↪o J) (v) (t : SupportTerm (Lab v) (ar v) I) :
-      (F.onOrder f).onVertex v (read v t) = read v (SupportTerm.along f t) := by
+      (f : I ↪o J) (v) (t : EMTerm (Lab v) (ar v) I) :
+      (F.onOrder f).onVertex v (read v t) = read v (EMTerm.along f t) := by
     cases v with
     | inl v => exact Charts83G.chPullRealize_mapT Hc 0 SL.fs f v t
     | inr v => exact Charts83G.chPullRealize_mapT Hc 1 SL.fs f v t
@@ -1742,10 +1742,10 @@ private theorem fbT_positiveFiniteSupport {R : Set Cardinal.{u}} {SL : SampleLan
     let U := Finset.univ.image xs
     let coord (z) : ↥U := ⟨xs z, Finset.mem_image_of_mem xs (Finset.mem_univ z)⟩
     let : Nonempty ↥U := ⟨coord (.inl 0)⟩
-    let ta : SupportTerm (Lab i) (ar i) ↥U := ⟨a, fun k => coord (.inl k), fun _ _ hk => hp hk⟩
-    let tb : SupportTerm (Lab j) (ar j) ↥U := ⟨b, fun k => coord (.inr k), fun _ _ hk => hq hk⟩
+    let ta : EMTerm (Lab i) (ar i) ↥U := ⟨a, fun k => coord (.inl k), fun _ _ hk => hp hk⟩
+    let tb : EMTerm (Lab j) (ar j) ↥U := ⟨b, fun k => coord (.inr k), fun _ _ hk => hq hk⟩
     have placed (f : ↥U ↪o I) :
-        (F.present I).edge h (read i (SupportTerm.along f ta)) = read j (SupportTerm.along f tb) ↔
+        (F.present I).edge h (read i (EMTerm.along f ta)) = read j (EMTerm.along f tb) ↔
           (F.present ↥U).edge h (read i ta) = read j tb := by
       rw [← move f i ta, ← move f j tb]
       have hc := DFunLike.congr_fun ((F.onOrder f).comm h) (read i ta)
@@ -1753,17 +1753,17 @@ private theorem fbT_positiveFiniteSupport {R : Set Cardinal.{u}} {SL : SampleLan
       rw [← hc]
       exact ((F.onOrder f).onVertex j).injective.eq_iff
     let g := e.toOrderEmbedding.trans (OrderEmbedding.subtype (· ∈ Finset.univ.image ys))
-    have ha : SupportTerm.along g ta = ⟨a, p', hp'⟩ :=
-      SupportTerm.ext_of_label_eq rfl fun k => congrArg Subtype.val (he (.inl k))
-    have hb : SupportTerm.along g tb = ⟨b, q', hq'⟩ :=
-      SupportTerm.ext_of_label_eq rfl fun k => congrArg Subtype.val (he (.inr k))
+    have ha : EMTerm.along g ta = ⟨a, p', hp'⟩ :=
+      EMTerm.ext_of_label_eq rfl fun k => congrArg Subtype.val (he (.inl k))
+    have hb : EMTerm.along g tb = ⟨b, q', hq'⟩ :=
+      EMTerm.ext_of_label_eq rfl fun k => congrArg Subtype.val (he (.inr k))
     have hg := placed g
     rw [ha, hb] at hg
     exact (placed (OrderEmbedding.subtype (· ∈ U))).trans hg.symm
 
 /-- The retained template is the doubled chart construction, so its
 positive-arity finite support is available on arbitrary linear orders. -/
-theorem infra_84_source_strip_finite_support [CategoricalUnbounded K]
+theorem infra_84_source_strip_finite_support [CategoricalInUnboundedlyMany K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     ∃ fs : (source.toLemma83Data hpack harr hiso).template.FiniteSupport,
@@ -1784,12 +1784,12 @@ horizontal order. The X case must include the template's X-to-Y edge. -/
 structure Infra84StripTranslation (D : Lemma83Data W P) (fs : D.template.FiniteSupport)
     {Tm : TermTemplate K S} (ys : Tm.FiniteSupport) where
   term : ∀ {I : Type u} [LinearOrder I],
-    SupportTerm (D.StripLabel fs) (D.stripArity fs) I →
-      SupportTerm (General.SigLab (W := W.withTemplate Tm) ys)
+    EMTerm (D.StripLabel fs) (D.stripArity fs) I →
+      EMTerm (General.SigLab (W := W.withTemplate Tm) ys)
         (General.sigArity (W := W.withTemplate Tm) ys) I
   along : ∀ {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
-    (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I),
-    term (SupportTerm.along f t) = SupportTerm.along f (term t)
+    (t : EMTerm (D.StripLabel fs) (D.stripArity fs) I),
+    term (EMTerm.along f t) = EMTerm.along f (term t)
 
 /-- Pull a natural relation back along a natural translation of individual terms. -/
 def Infra84StripTranslation.pullRel {D : Lemma83Data W P} {fs : D.template.FiniteSupport}
@@ -1813,7 +1813,7 @@ theorem infra_84_wellOrder_padded (I : Type u) [LinearOrder I] [WellFoundedLT I]
 
 /-- On each eligible well-order the translation is realized by a permitted
 arrow from the actual upper object to the Y-chart presentation. -/
-def Infra84StripRealizes [CategoricalUnbounded K]
+def Infra84StripRealizes [CategoricalInUnboundedlyMany K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (fs : (source.toLemma83Data hpack harr hiso).template.FiniteSupport)
@@ -1832,7 +1832,7 @@ def Infra84StripRealizes [CategoricalUnbounded K]
 /-- Choose Y-chart representatives on each label's finite input order, then
 substitute positions. The retained upper-chart identification gives naturality
 and realizes the translation by a permitted arrow on eligible well-orders. -/
-theorem infra_84_source_strip_translation [CategoricalUnbounded K]
+theorem infra_84_source_strip_translation [CategoricalInUnboundedlyMany K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (fs : (source.toLemma83Data hpack harr hiso).template.FiniteSupport)
@@ -1846,7 +1846,7 @@ theorem infra_84_source_strip_translation [CategoricalUnbounded K]
   let ys := Charts83G.chPullFST source.source.hulls 1 source.source.samples.fs
   obtain ⟨chart⟩ := source.chart.upperTerms
   let read : ∀ {I : Type u} [LinearOrder I] [Nonempty I],
-      SupportTerm (D.StripLabel fs) (D.stripArity fs) I →
+      EMTerm (D.StripLabel fs) (D.stripArity fs) I →
         Occurrence K S (Tm.present I) := by
     intro I _ _
     rintro ⟨⟨v, l⟩, pos, inc⟩
@@ -1858,8 +1858,8 @@ theorem infra_84_source_strip_translation [CategoricalUnbounded K]
     | inr v => exact ⟨v, chart.upperTerm I v (fs.realize _ ⟨l, pos, inc⟩)⟩
   have read_along {I J : Type u} [LinearOrder I] [Nonempty I]
       [LinearOrder J] [Nonempty J] (f : I ↪o J)
-      (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I) :
-      read (SupportTerm.along f t) = (Tm.onOrder f).mapOcc (read t) := by
+      (t : EMTerm (D.StripLabel fs) (D.stripArity fs) I) :
+      read (EMTerm.along f t) = (Tm.onOrder f).mapOcc (read t) := by
     obtain ⟨⟨v, l⟩, pos, inc⟩ := t
     cases v with
     | inl v =>
@@ -1879,25 +1879,25 @@ theorem infra_84_source_strip_translation [CategoricalUnbounded K]
         (fs.realize_map f (Sum.inr v) ⟨l, pos, inc⟩).symm).trans
         (chart.upperTerm_natural I J f v _)
   let eval : ∀ {I : Type u} [LinearOrder I] [Nonempty I],
-      SupportTerm (General.SigLab (W := W.withTemplate Tm) ys)
+      EMTerm (General.SigLab (W := W.withTemplate Tm) ys)
         (General.sigArity (W := W.withTemplate Tm) ys) I →
         Occurrence K S (Tm.present I) :=
     fun t => ⟨t.label.1, ys.realize t.label.1 (General.sigTerm t)⟩
   have eval_along {I J : Type u} [LinearOrder I] [Nonempty I]
       [LinearOrder J] [Nonempty J] (f : I ↪o J)
-      (t : SupportTerm (General.SigLab (W := W.withTemplate Tm) ys)
+      (t : EMTerm (General.SigLab (W := W.withTemplate Tm) ys)
         (General.sigArity (W := W.withTemplate Tm) ys) I) :
-      eval (SupportTerm.along f t) = (Tm.onOrder f).mapOcc (eval t) := by
+      eval (EMTerm.along f t) = (Tm.onOrder f).mapOcc (eval t) := by
     exact congrArg (fun x => (⟨t.label.1, x⟩ : Occurrence K S (Tm.present J)))
       (ys.realize_map f t.label.1 (General.sigTerm t)).symm
   let seed (l : D.StripLabel fs) :
-      SupportTerm (D.StripLabel fs) (D.stripArity fs)
+      EMTerm (D.StripLabel fs) (D.stripArity fs)
         (ULift.{u} (Fin (D.stripArity fs l))) :=
     ⟨l, ULift.up, fun _ _ h => h⟩
   let (l : D.StripLabel fs) : Nonempty (ULift.{u} (Fin (D.stripArity fs l))) :=
     ⟨⟨⟨0, hpositive l.1 l.2⟩⟩⟩
   have hrep (l : D.StripLabel fs) :
-      ∃ s : SupportTerm (General.SigLab (W := W.withTemplate Tm) ys)
+      ∃ s : EMTerm (General.SigLab (W := W.withTemplate Tm) ys)
         (General.sigArity (W := W.withTemplate Tm) ys)
         (ULift.{u} (Fin (D.stripArity fs l))), eval s = read (seed l) := by
     obtain ⟨s, hs⟩ := ys.realize_surjective (read (seed l)).1 (read (seed l)).2
@@ -1906,16 +1906,16 @@ theorem infra_84_source_strip_translation [CategoricalUnbounded K]
       Occurrence K S (Tm.present (ULift.{u} (Fin (D.stripArity fs l)))))) hs
   choose rep hrep using hrep
   let posMap {I : Type u} [LinearOrder I]
-      (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I) :
+      (t : EMTerm (D.StripLabel fs) (D.stripArity fs) I) :
       ULift.{u} (Fin (D.stripArity fs t.label)) ↪o I :=
     OrderEmbedding.ofStrictMono (fun a => t.pos a.down) (fun _ _ h => t.increasing h)
   let tr : Infra84StripTranslation D fs ys := {
-    term := fun t => SupportTerm.along (posMap t) (rep t.label)
+    term := fun t => EMTerm.along (posMap t) (rep t.label)
     along := fun f t => rfl }
   have hterm {I : Type u} [LinearOrder I] [Nonempty I]
-      (t : SupportTerm (D.StripLabel fs) (D.stripArity fs) I) :
+      (t : EMTerm (D.StripLabel fs) (D.stripArity fs) I) :
       eval (tr.term t) = read t := by
-    change eval (SupportTerm.along (posMap t) (rep t.label)) = _
+    change eval (EMTerm.along (posMap t) (rep t.label)) = _
     exact (eval_along (posMap t) (rep t.label)).trans
       ((congrArg (Tm.onOrder (posMap t)).mapOcc (hrep t.label)).trans
         (read_along (posMap t) (seed t.label)).symm)
@@ -1948,7 +1948,7 @@ theorem infra_84_source_strip_translation [CategoricalUnbounded K]
 /-- Calibrate a bounded joint list in the actual upper object against the
 translated list in the concrete Y-chart presentation. This is a joint diagram
 statement, including X terms read through the inclusion. -/
-theorem infra_84_source_strip_reading [CategoricalUnbounded K]
+theorem infra_84_source_strip_reading [CategoricalInUnboundedlyMany K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (fs : (source.toLemma83Data hpack harr hiso).template.FiniteSupport)
@@ -1957,7 +1957,7 @@ theorem infra_84_source_strip_reading [CategoricalUnbounded K]
     (htr : Infra84StripRealizes source hpack harr hiso fs tr)
     {I : Type u} [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (hI : #I ∈ (source.toLemma83Data hpack harr hiso).T)
-    {γ : Type u} (t : γ → SupportTerm _ ((source.toLemma83Data hpack harr hiso).stripArity fs) I)
+    {γ : Type u} (t : γ → EMTerm _ ((source.toLemma83Data hpack harr hiso).stripArity fs) I)
     (hγ : #γ < #I) :
     let D := source.toLemma83Data hpack harr hiso
     let N := infra_84_source_strip_y_presentation source
@@ -1979,7 +1979,7 @@ theorem infra_84_source_strip_reading [CategoricalUnbounded K]
 
 /-- Calibration may be performed after moving the whole joint list along an
 order embedding, without changing its diagram in the actual upper object. -/
-theorem infra_84_source_strip_reading_along [CategoricalUnbounded K]
+theorem infra_84_source_strip_reading_along [CategoricalInUnboundedlyMany K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (fs : (source.toLemma83Data hpack harr hiso).template.FiniteSupport)
@@ -1990,23 +1990,23 @@ theorem infra_84_source_strip_reading_along [CategoricalUnbounded K]
     [LinearOrder J] [WellFoundedLT J] [Nonempty J]
     (hI : #I ∈ (source.toLemma83Data hpack harr hiso).T)
     (hJ : #J ∈ (source.toLemma83Data hpack harr hiso).T) (f : I ↪o J)
-    {γ : Type u} (t : γ → SupportTerm _ ((source.toLemma83Data hpack harr hiso).stripArity fs) I)
+    {γ : Type u} (t : γ → EMTerm _ ((source.toLemma83Data hpack harr hiso).stripArity fs) I)
     (hγI : #γ < #I) (hγJ : #γ < #J) :
     let D := source.toLemma83Data hpack harr hiso
     let N := infra_84_source_strip_y_presentation source
     letI : Fact (IsPadded J) := ⟨infra_84_wellOrder_padded J⟩
     W.DiagramEq (X := (D.val I hI).Y) (Y := N.pres hJ J rfl)
       (D.stripOcc fs hI ∘ t)
-      (fun i => N.occ hJ J rfl (SupportTerm.along f (tr.term (t i)))) := by
+      (fun i => N.occ hJ J rfl (EMTerm.along f (tr.term (t i)))) := by
   have hmove := (source.toLemma83Data hpack harr hiso).stripDiagram_along fs hI hJ f t hγI hγJ
   have hread := infra_84_source_strip_reading source hpack harr hiso fs tr htr hJ
-    (fun i => SupportTerm.along f (t i)) hγJ
+    (fun i => EMTerm.along f (t i)) hγJ
   simp only [tr.along] at hread
   exact W.diagram_trans _ _ _ _ _ _ hmove hread
 
 /-- Assemble the strip language from the source's finite support, natural
 translation into the Y chart, and bounded joint-diagram calibration. -/
-theorem infra_84_source_strip_language [CategoricalUnbounded K]
+theorem infra_84_source_strip_language [CategoricalInUnboundedlyMany K]
     {DD : DistinguishedData W} (source : Infra84TailData W P DD)
     (hpack : IsWorkingPackage W) (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) :
     Nonempty (source.toLemma83Data hpack harr hiso).StripLanguage := by
@@ -2022,13 +2022,13 @@ theorem infra_84_source_strip_language [CategoricalUnbounded K]
     hI hI (OrderIso.refl I).toOrderEmbedding t hγI hγI
   have hreadJ := infra_84_source_strip_reading_along source hpack harr hiso fs tr htr
     hJ hJ (OrderIso.refl J).toOrderEmbedding s hγJ hγJ
-  simp only [SupportTerm.along_refl] at hreadI hreadJ
+  simp only [EMTerm.along_refl] at hreadI hreadJ
   change N.NatDiag (fun i => tr.term (t i)) (fun i => tr.term (s i)) ↔ _
   constructor
   · intro hn
     have hn' := hn hI hJ I J rfl rfl hγI hγJ
       (OrderIso.refl I).toOrderEmbedding (OrderIso.refl J).toOrderEmbedding
-    simp only [SupportTerm.along_refl] at hn'
+    simp only [EMTerm.along_refl] at hn'
     exact W.diagram_trans _ _ _ _ _ _ hreadI
       (W.diagram_trans _ _ _ _ _ _ hn' (W.diagram_symm _ _ _ _ hreadJ))
   · intro hd
@@ -2037,7 +2037,7 @@ theorem infra_84_source_strip_language [CategoricalUnbounded K]
     apply N.natDiag_of_diagramEq (fun i => tr.term (t i)) (fun i => tr.term (s i))
       hI hJ I J rfl rfl hγI hγJ
       (OrderIso.refl I).toOrderEmbedding (OrderIso.refl J).toOrderEmbedding
-    simp only [SupportTerm.along_refl]
+    simp only [EMTerm.along_refl]
     change W.DiagramEq (X := N.pres hI I rfl) (Y := N.pres hJ J rfl)
       (fun i => N.occ hI I rfl (tr.term (t i)))
       (fun i => N.occ hJ J rfl (tr.term (s i)))
@@ -2074,7 +2074,7 @@ theorem infra84_marked_realizes_composite
       SameGaloisType
         (⟨L.μ, L.hμ, L.Y, L.incl, L.incl_arrow, M.bIdx,
           fun j => (SystemArrow.comp f.onY g.onY).mapOcc (M.b j)⟩ :
-            TupleOver K S W L.hμ L.X)
+            GaloisTypeRep K S W L.hμ L.X)
         (P.assign L.hμ L.X) e (Equiv.refl _) := by
   let σ := f.markMap.trans g.markMap
   have hmark (j : M.bIdx) :
@@ -2085,7 +2085,7 @@ theorem infra84_marked_realizes_composite
         congrArg g.onY.mapOcc (f.preserves_mark j)
       _ = L.b (g.markMap (f.markMap j)) := g.preserves_mark (f.markMap j)
       _ = L.b (σ j) := rfl
-  let t1 : TupleOver K S W L.hμ L.X :=
+  let t1 : GaloisTypeRep K S W L.hμ L.X :=
     ⟨L.μ, L.hμ, L.Y, L.incl, L.incl_arrow, M.bIdx,
       fun j => (SystemArrow.comp f.onY g.onY).mapOcc (M.b j)⟩
   let tbase := asTuple L.incl L.incl_arrow L.b
@@ -2115,7 +2115,7 @@ same cut `infra_83_values_general` takes from `infra_79s_amalgam_subclass`. The 
 exact base triangle must be transported through the natural chart presentations of the Lemma 8.3
 construction. -/
 theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W}
     (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
@@ -2489,7 +2489,7 @@ theorem infra_84_built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           SameGaloisType
             (⟨q.1.1, q.1.2, q.2, p.2.1, p.2.2, F.M.bIdx,
               fun j => p.1.1.mapOcc (F.M.b j)⟩ :
-              TupleOver K S W valI'.hμ valI'.X)
+              GaloisTypeRep K S W valI'.hμ valI'.X)
             (P.assign valI'.hμ valI'.X) e1 (Equiv.refl _))}
     let layUraw := SystemArrow.comp presIso.onY step.onY
     let layAraw := valI'.incl
@@ -2607,10 +2607,10 @@ theorem infra_84_joint_params {K : AbstractElementaryClass.{u}} {S : SystemShape
     (hTU : SameGaloisType
       ((⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
-        TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH)
+        GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH)
       (⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩ :
-        TupleOver K S W B.base.hμ B.AH)
+        GaloisTypeRep K S W B.base.hμ B.AH)
       (Equiv.refl _) (Equiv.refl _)) :
     SameGaloisType (B.jointT u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) := by
   classical
@@ -2641,10 +2641,10 @@ theorem infra_84_joint_params_prime {K : AbstractElementaryClass.{u}} {S : Syste
       ((⟨F.μ, F.hμ, F.Tt', F.cT', F.hcT', F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j)))
           (fun i => F.uT'.mapOcc (F.iso.onY.mapOcc (u i)))⟩ :
-        TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH)
+        GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH)
       (⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩ :
-        TupleOver K S W B.base.hμ B.AH)
+        GaloisTypeRep K S W B.base.hμ B.AH)
       (Equiv.refl _) (Equiv.refl _)) :
     SameGaloisType (B.jointT' u z) (B.jointUH u z) (Equiv.refl _) (Equiv.refl _) := by
   classical
@@ -2697,7 +2697,7 @@ arrow, which is the equality of the `T` reading with the layout. `infra_84_joint
 adjoins `z`. `hTA` is the hypothesis already on `infra_84_built`. One `SameGaloisType`,
 not the `T'` reading. -/
 theorem infra_84_joint_T {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    [CategoricalInUnboundedlyMany K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (_hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     {F : Infra84Frame W P} (B : Infra84Built F)
     (_hmarg : Infra84Marg B) {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
@@ -2725,9 +2725,9 @@ theorem infra_84_joint_T {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   obtain ⟨hostS, -, incl, -, hincl, -, jS, -, hjS, -, val, -, hcS, -, hvS, -, hgal, -⟩ :=
     infra_84_T_section _hpack B u hu
   let p := asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)
-  let qS : TupleOver K S W B.base.hμ B.AH :=
+  let qS : GaloisTypeRep K S W B.base.hμ B.AH :=
     ⟨B.base.μ, B.base.hμ, hostS, incl, hincl, F.M.bIdx ⊕ ι, val⟩
-  let qU : TupleOver K S W B.base.hμ B.AH :=
+  let qU : GaloisTypeRep K S W B.base.hμ B.AH :=
     ⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
       Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩
   have hidx : #p.idx < F.M.μ := by
@@ -2744,7 +2744,7 @@ theorem infra_84_joint_T {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   let qT0 :=
     (⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩ :
-      TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH
+      GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH
   have htiedS : General.IsTiedFreeMixed B.aAH p qS (Equiv.refl (F.M.bIdx ⊕ ι)) := by
     have hmove := infra_79s_tiedFreeMixed_right_congr (q := p) (qB := qT0) (qB' := qS)
       B.aAH (Equiv.refl p.idx) (Equiv.refl qT0.idx) hrest hgal hidx hleT hleS
@@ -2809,7 +2809,7 @@ diagram obtained by reading the same entries through the two raw strip arrows.
 The comparison uses tied-free uniqueness for the `(b, u)` part, then appends
 the common `AH` parameters. -/
 theorem infra_84_bounded_raw_layout_transfer {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     {F : Infra84Frame W P} (B : Infra84Built F)
@@ -2826,12 +2826,12 @@ theorem infra_84_bounded_raw_layout_transfer {K : AbstractElementaryClass.{u}}
       (B.jointUH u z).val := by
   classical
   let rawU := SystemArrow.comp B.presIso.onY B.step.onY
-  let p : TupleOver K S W F.M.hμ F.M.X :=
+  let p : GaloisTypeRep K S W F.M.hμ F.M.X :=
     asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)
-  let qRaw : TupleOver K S W B.base.hμ B.AH :=
+  let qRaw : GaloisTypeRep K S W B.base.hμ B.AH :=
     ⟨B.base.μ, B.base.hμ, B.base.Y, B.base.incl, B.base.incl_arrow,
       F.M.bIdx ⊕ ι, Sum.elim (fun j => rawU.mapOcc (F.M.b j)) (fun i => rawU.mapOcc (u i))⟩
-  let qLayout : TupleOver K S W B.base.hμ B.AH :=
+  let qLayout : GaloisTypeRep K S W B.base.hμ B.AH :=
     ⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA,
       F.M.bIdx ⊕ ι,
       Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩
@@ -2862,7 +2862,7 @@ theorem infra_84_bounded_raw_layout_transfer {K : AbstractElementaryClass.{u}}
   obtain ⟨eMark, hMarkRealizes⟩ :=
     infra84_marked_realizes_composite B.presIso B.step
   let rawMarkValues := fun j : F.M.bIdx => rawU.mapOcc (F.M.b j)
-  let rawMark : TupleOver K S W B.base.hμ B.AH :=
+  let rawMark : GaloisTypeRep K S W B.base.hμ B.AH :=
     ⟨B.base.μ, B.base.hμ, B.base.Y, B.base.incl, B.base.incl_arrow,
       F.M.bIdx, rawMarkValues⟩
   have hBaseMarkRealizes : SameGaloisType
@@ -2883,12 +2883,12 @@ theorem infra_84_bounded_raw_layout_transfer {K : AbstractElementaryClass.{u}}
       (Equiv.refl F.M.bIdx) := by
     have hsrc : p.marginal (Equiv.refl (F.M.bIdx ⊕ ι)) =
         asTuple F.M.incl F.M.incl_arrow F.M.b := by
-      unfold TupleOver.marginal
+      unfold GaloisTypeRep.marginal
       congr
     have htgt : qRaw.marginal
         ((Equiv.refl (F.M.bIdx ⊕ ι)).symm.trans (Equiv.refl (F.M.bIdx ⊕ ι))) =
         rawMark := by
-      unfold TupleOver.marginal
+      unfold GaloisTypeRep.marginal
       congr
     cases hsrc
     cases htgt
@@ -3033,7 +3033,7 @@ assembly is `infra_84_joint_T`: `infra_84_T_section` hosts the image at `B.base.
 (`F.ready.h67`) pushes the witness into `Tt'`. `infra_84_joint_params_prime` adjoins `z`.
 `hTA` is the hypothesis already on `infra_84_built`. One `SameGaloisType` for `T'`. -/
 theorem infra_84_joint_Tprime {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
+    [CategoricalInUnboundedlyMany K] {W : WorkingScheme K S} {P : StationaryPrescription K S W}
     (_hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     {F : Infra84Frame W P} (B : Infra84Built F)
     (_hmarg : Infra84Marg B) {ι : Type u} (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
@@ -3058,10 +3058,10 @@ theorem infra_84_joint_Tprime {K : AbstractElementaryClass.{u}} {S : SystemShape
   have hmargC := infra_84_joint_C_marg hTA F
   have hC := infra_84_joint_C _hpack B u hu _hiso hmargC
   let p := asTuple F.M.incl F.M.incl_arrow (seqJoint F.M.b u)
-  let qT : TupleOver K S W F.hμ F.C :=
+  let qT : GaloisTypeRep K S W F.hμ F.C :=
     ⟨F.μ, F.hμ, F.Tt, F.cT, F.hcT, F.M.bIdx ⊕ ι,
       Sum.elim (fun j => F.uT.mapOcc (F.M.b j)) (fun i => F.uT.mapOcc (u i))⟩
-  let qImg : TupleOver K S W F.hμ F.C :=
+  let qImg : GaloisTypeRep K S W F.hμ F.C :=
     ⟨F.μ, F.hμ, F.Tt', F.cT', F.hcT', F.M.bIdx ⊕ ι,
       Sum.elim (fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j)))
         (fun i => F.uT'.mapOcc (F.iso.onY.mapOcc (u i)))⟩
@@ -3095,16 +3095,16 @@ theorem infra_84_joint_Tprime {K : AbstractElementaryClass.{u}} {S : SystemShape
     B.jAH B.hjAH hfact p qImg (Equiv.refl _) hidx htiedImg
   obtain ⟨-, hostS, -, incl, -, hincl, -, jS, -, hjS, -, val, -, hcS, -, hvS, -, hgal⟩ :=
     infra_84_T_section _hpack B u hu
-  let qS : TupleOver K S W B.base.hμ B.AH :=
+  let qS : GaloisTypeRep K S W B.base.hμ B.AH :=
     ⟨B.base.μ, B.base.hμ, hostS, incl, hincl, F.M.bIdx ⊕ ι, val⟩
-  let qU : TupleOver K S W B.base.hμ B.AH :=
+  let qU : GaloisTypeRep K S W B.base.hμ B.AH :=
     ⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, F.M.bIdx ⊕ ι,
       Sum.elim (fun j => B.layU.mapOcc (F.M.b j)) (fun i => B.layU.mapOcc (u i))⟩
   let qT0 :=
     (⟨F.μ, F.hμ, F.Tt', F.cT', F.hcT', F.M.bIdx ⊕ ι,
         Sum.elim (fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j)))
           (fun i => F.uT'.mapOcc (F.iso.onY.mapOcc (u i)))⟩ :
-      TupleOver K S W F.hμ F.C).restrict B.jAH B.hjAH
+      GaloisTypeRep K S W F.hμ F.C).restrict B.jAH B.hjAH
   have htiedS : General.IsTiedFreeMixed B.aAH p qS (Equiv.refl (F.M.bIdx ⊕ ι)) := by
     have hmove := infra_79s_tiedFreeMixed_right_congr (q := p) (qB := qT0) (qB' := qS)
       B.aAH (Equiv.refl p.idx) (Equiv.refl qT0.idx) hrest hgal hidx hleT hleS
@@ -3188,7 +3188,7 @@ open FirstOrder Cardinal
 
 /-- A layout tail together with the built-layout comparison available at every frame on it. -/
 structure Infra84LayoutTail {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     {DD : DistinguishedData W} (source : Infra84TailData W P DD) where
   T : Set Cardinal.{u}
   hT : Tail W.eligible T
@@ -3215,7 +3215,7 @@ frame. The paper claims this at sufficiently closed levels where Lemma 8.3 holds
 `infra_84_built` and the three comparison steps; it is the only stub that states all four
 conjuncts together. -/
 theorem infra_84_layout_type_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W}
     (harr : Section8Arrows W DD) (hfix : DDFixedPres W DD)
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)

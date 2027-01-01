@@ -56,10 +56,10 @@ theorem sectionContaining {μ l : Cardinal.{u}} {hμ : μ ∈ C.eligible}
 performs the compact placement in a larger object. Cutting down there in `C` keeps the
 whole small `D`-section, not just the requested entries. A second use of 6.7 returns the
 projection of that section to a host of the original type, fixing the section pointwise. -/
-theorem surjectiveOnTypes [CategoricalUnbounded K] (hC : IsWorkingPackage C)
+theorem surjectiveOnTypes [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C)
     (hD : IsWorkingPackage D) (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ C.eligible) (X : C.Object μ hμ)
-      (q : TupleOver K S' D (P.levels hμ) (P.obj X)), #q.idx < μ →
+      (q : GaloisTypeRep K S' D (P.levels hμ) (P.obj X)), #q.idx < μ →
       ∃ (p : P.RetainedOver hμ X) (e : p.idx ≃ q.idx), p.ν = μ ∧
         SameGaloisType p.toProj q e (Equiv.refl _) := by
   classical

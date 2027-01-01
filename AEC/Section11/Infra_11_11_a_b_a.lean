@@ -71,8 +71,8 @@ theorem infra_11_11_occ_map {K : AbstractElementaryClass.{u}} {S : SystemShape.{
 
 /-- Claim 11.10's pointed type identification, read in the scheme `G_L`. -/
 theorem infra_11_11_type_bridge (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
     (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (X Y0 Y1 : W.Object μ hμ)
     (sf0 : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y0))
     (hf0 : W.permitted (X := X) (Y := Y0) sf0)
@@ -154,8 +154,8 @@ open FirstOrder Cardinal
 
 /-- Two fresh singletons over `X` with the same active label have the same type over `X`. -/
 theorem infra_11_11_fresh_one (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
     (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (X Y0 Y1 : W.Object μ hμ)
     (sf0 : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y0))
     (hf0 : W.permitted (X := X) (Y := Y0) sf0)
@@ -210,8 +210,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_11_pp_prod_extend (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (X Y Y' Y'' : W.Object μ hμ)
     (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
     (hsf : W.permitted (X := X) (Y := Y) sf)
@@ -304,8 +304,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_11_pp_transfer (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
     (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (X Y0 Y1 : W.Object μ hμ)
     (sf0 : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y0))
     (hf0 : W.permitted (X := X) (Y := Y0) sf0)

@@ -44,7 +44,7 @@ private theorem diagram_vertices' (hC : IsWorkingPackage C)
   exact (congrArg Sigma.fst (hi i)).symm
 
 /-- The successor hypothesis of the branch recursion holds on a refined class. -/
-theorem succHyp_exists [CategoricalUnbounded K] (hC : IsWorkingPackage C)
+theorem succHyp_exists [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ U, EligibleSubclass T5 U ∧ ∀ μ l, μ ∈ U → l ∈ U → μ < l →
       ∀ (hμ : μ ∈ C.eligible) (hl : l ∈ C.eligible) (N : C.Object l hl) (X : C.Object μ hμ)
@@ -76,16 +76,16 @@ theorem succHyp_exists [CategoricalUnbounded K] (hC : IsWorkingPackage C)
   · rw [hb]
     obtain ⟨τ0, hτ0, test⟩ := idt ν ν mF mF hμ hμ le_rfl (#(T i).idx) (hTi i)
     refine test X (T i).toFull (⟨ν, hμ, H, SystemArrow.comp g inc, C.comp g inc hg hinc, α,
-      fun a => val (eB ((E i).symm a))⟩ : TupleOver K S C hμ X) (E i) (hTν i) rfl le_rfl ?_
+      fun a => val (eB ((E i).symm a))⟩ : GaloisTypeRep K S C hμ X) (E i) (hTν i) rfl le_rfl ?_
     intro β Z0 hβ
     have d := agree Z0 (hβ.trans_lt hτ0)
     exact infra_79s_dEq_transport d (Equiv.sumCongr (E i).symm (Equiv.refl β))
       (fun t => by rcases t with a | j <;> rfl) (fun t => by rcases t with a | j <;> rfl)
   · rw [hb]
     let e' : idx ≃ α := eB.symm.trans (E i)
-    have hS : SameGaloisType (⟨ν, hμ, H, inc, hinc, idx, val⟩ : TupleOver K S C hμ s.1)
+    have hS : SameGaloisType (⟨ν, hμ, H, inc, hinc, idx, val⟩ : GaloisTypeRep K S C hμ s.1)
         ⟨ν, hμ, H, inc, hinc, α, fun a => val (eB ((E i).symm a))⟩ e' (Equiv.refl _) := by
-      refine sameGalois_of_arrow (⟨ν, hμ, H, inc, hinc, idx, val⟩ : TupleOver K S C hμ s.1)
+      refine sameGalois_of_arrow (⟨ν, hμ, H, inc, hinc, idx, val⟩ : GaloisTypeRep K S C hμ s.1)
         ⟨ν, hμ, H, inc, hinc, α, fun a => val (eB ((E i).symm a))⟩ (SystemArrow.refl _)
         (C.structural_iso H H (SystemArrow.refl _) (C.isStructIso_refl H)) (fun _ => rfl) e' ?_
       intro j

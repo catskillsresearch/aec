@@ -26,7 +26,7 @@ open FirstOrder Cardinal
 
 /-- Upward absoluteness of `P`. A `λ₀`-section witnessing `x ∈ P(A)` remains a section in `B`
 after composing with a strong pointed map. -/
-theorem infra_10_10_inPoint_up {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem infra_10_10_inPoint_up {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {A B : PointedModel K D} (f : Language.Embedding K.τ A.M.carrier B.M.carrier)
     (hf : K.Strong f) (hcopy : f.comp A.copy = B.copy) {x : A.M.carrier}
     (hx : InPointSet D A.M A.copy x) : InPointSet D B.M B.copy (f x) := by
@@ -37,8 +37,8 @@ theorem infra_10_10_inPoint_up {K : AbstractElementaryClass.{u}} {D : MinimalDat
 
 /-- `P(B) = f⟦P(A)⟧` once every point of `B` lies in the image. Upward is composition of
 sections; downward rebuilds the witness in `A`. -/
-theorem infra_10_10_points_iff {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem infra_10_10_points_iff {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {A B : PointedModel K D} (f : Language.Embedding K.τ A.M.carrier B.M.carrier)
     (hf : K.Strong f) (hcopy : f.comp A.copy = B.copy)
     (hcover : ∀ y, InPointSet D B.M B.copy y → ∃ x, f x = y) :
@@ -53,9 +53,9 @@ theorem infra_10_10_points_iff {K : AbstractElementaryClass.{u}} {D : MinimalDat
 
 /-- Cut a bad pair down to cardinality `λ`, with the point-set hypothesis restored by
 downward absoluteness. -/
-theorem infra_10_10_cut_to_level {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
-    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : ls K ≤ lam) {A B : PointedModel K D}
+theorem infra_10_10_cut_to_level {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
+    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : lsNumber K ≤ lam) {A B : PointedModel K D}
     (f : Language.Embedding K.τ A.M.carrier B.M.carrier) (hf : K.Strong f)
     (hcopy : f.comp A.copy = B.copy) (hcard : lam ≤ Model.card A.M)
     (hP : ∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y)
@@ -74,9 +74,9 @@ theorem infra_10_10_cut_to_level {K : AbstractElementaryClass.{u}} {D : MinimalD
 /-- No-growth above `λ`. Surjectivity at models of size exactly `λ` (Theorem 10.9) extends to
 every strong pointed map with `‖A‖ ≥ λ` and `P(B) = f⟦P(A)⟧`, because a non-surjective map
 cuts down to a non-surjective map of size `λ`. -/
-theorem infra_10_10_nogrowth {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
-    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : ls K ≤ lam) (hΔ : DiagramRestricts D)
+theorem infra_10_10_nogrowth {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
+    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : lsNumber K ≤ lam) (hΔ : DiagramRestricts D)
     (hlevel : ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
       K.Strong f → f.comp A.copy = B.copy → Model.card A.M = lam → Model.card B.M = lam →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
@@ -93,9 +93,9 @@ theorem infra_10_10_nogrowth {K : AbstractElementaryClass.{u}} {D : MinimalData 
 /-- `|P(M)| = ‖M‖` for `‖M‖ > λ`, from no-growth. `P(M)` injects into `M`. If the cardinal
 were smaller, the hull would be a non-surjective strong pointed map fixing the copy of `M₀`
 and preserving `P`, contradicting no-growth. -/
-theorem infra_10_10_point_card {K : AbstractElementaryClass.{u}} {D : MinimalData K}
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
-    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : ls K ≤ lam) (hΔ : DiagramRestricts D)
+theorem infra_10_10_point_card {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
+    {lam : Cardinal.{u}} (hlam : D.lam0 < lam) (hls : lsNumber K ≤ lam) (hΔ : DiagramRestricts D)
     (hNoGrowth : ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
       K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
@@ -113,8 +113,8 @@ theorem infra_10_10_point_card {K : AbstractElementaryClass.{u}} {D : MinimalDat
   · exact le_antisymm hle hge
 
 /-- No-growth on the tail, and `|P(M)| = ‖M‖` above the threshold from Theorem 10.9. -/
-theorem infra_10_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (hΔ : DiagramRestricts D) :
+theorem infra_10_10_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (hΔ : DiagramRestricts D) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       (∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
         K.Strong f → f.comp A.copy = B.copy → lam ≤ Model.card A.M →

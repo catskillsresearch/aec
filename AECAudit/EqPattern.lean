@@ -11,11 +11,11 @@ public import Aesop.BuiltinRules
 @[expose] public section
 
 /-!
-# An order presentation and a stable diagram on the AEC of all sets (statement audit)
+# An Ehrenfeucht–Mostowski blueprint and stabilized type diagram on the AEC of all sets (statement audit)
 
 `setsPresentation`: `E(I) = I` (bare set), one label of arity `1`, `realize t = t.pos 0`.
 `eqDiagram`: `t σ = σ⁺`, and `same xs ys` is equality of equality patterns. Every field of
-`OrderPresentation` and `StableDiagram` holds. Used to refute Lemma 12.6 as formalized
+`EMBlueprint` and `StabilizedTypeDiagram` holds. Used to refute Lemma 12.6 as formalized
 (the unoccupied strip `V` of the paper was dropped from the statement).
 -/
 
@@ -38,13 +38,13 @@ theorem fin_one_strictMono {β : Type u} [Preorder β] (p : Fin 1 → β) : Stri
   fun a b h => absurd h (by rw [Subsingleton.elim a b]; exact lt_irrefl b)
 
 /-- The order presentation `E(I) = I` on `allSetsAEC`. -/
-noncomputable abbrev setsPresentation : OrderPresentation allSetsAEC.{u} where
-  ell := ls allSetsAEC.{u}
+noncomputable abbrev setsPresentation : EMBlueprint allSetsAEC.{u} where
+  ell := lsNumber allSetsAEC.{u}
   ell_eq := rfl
   lab := PUnit.{u + 1}
   lab_small := by
     rw [Cardinal.mk_punit]
-    exact one_le_aleph0.trans (isLSBound_ls _).1
+    exact one_le_aleph0.trans (hasLSTBound_lsNumber _).1
   arity _ := 1
   arity_pos _ := Nat.one_pos
   obj I _ _ := bareModel I
@@ -64,7 +64,7 @@ noncomputable abbrev setsPresentation : OrderPresentation allSetsAEC.{u} where
   sub s := bareModel {x // x ∈ s}
   sub_incl s _ := embOf (M := bareModel _) (N := bareModel _) Subtype.val Subtype.val_injective
   sub_strong _ _ := trivial
-  sub_card s _ := (Cardinal.lt_aleph0_of_finite {x // x ∈ s}).le.trans (isLSBound_ls _).1
+  sub_card s _ := (Cardinal.lt_aleph0_of_finite {x // x ∈ s}).le.trans (hasLSTBound_lsNumber _).1
   sub_mono s t _ _ hst :=
     ⟨embOf (M := bareModel {x // x ∈ s}) (N := bareModel {x // x ∈ t})
       (fun x => ⟨x.1, hst x.2⟩) (fun a b h => Subtype.ext (by have := congrArg Subtype.val h; exact this)),
@@ -149,7 +149,7 @@ theorem setsCategorical (κ : Cardinal.{u}) : Categorical allSetsAEC.{u} κ wher
       fun {_} r => isEmptyElim (α := eL.{u}.Relations _) r⟩⟩
 
 /-- Equality-pattern stable diagram on `allSetsAEC`. -/
-noncomputable def eqDiagram : StableDiagram allSetsAEC.{u} where
+noncomputable def eqDiagram : StabilizedTypeDiagram allSetsAEC.{u} where
   t σ := Order.succ σ
   mono _ _ h := Order.succ_le_succ h
   above σ _ := by
@@ -188,21 +188,21 @@ noncomputable def eqDiagram : StableDiagram allSetsAEC.{u} where
 
 /-- The single term over `J` sitting at `j`. -/
 def ptTerm {J : Type u} [LinearOrder J] (j : J) :
-    SupportTerm setsPresentation.{u}.lab setsPresentation.{u}.arity J :=
+    EMTerm setsPresentation.{u}.lab setsPresentation.{u}.arity J :=
   ⟨PUnit.unit, fun _ => j, fin_one_strictMono _⟩
 
 /-- **Lemma 12.6 is false as formalized.** Without the paper's unoccupied strip, `J` may be a
 single point: two distinct new terms over `Jstar` have no realization over `J` with the same
 natural diagram. -/
 theorem lemma_12_6_false :
-    ¬ ∀ (K : AbstractElementaryClass.{u}) (E : OrderPresentation K) (D : StableDiagram K)
+    ¬ ∀ (K : AbstractElementaryClass.{u}) (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
       {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar] [Nonempty J] [Nonempty Jstar]
       (incl : J ↪o Jstar) {α : Type u} (σ : Cardinal.{u}) (hσ : #α ≤ σ)
-      (zStar : α → SupportTerm E.lab E.arity Jstar) (old : Set α),
-      (∀ i ∈ old, ∃ t : SupportTerm E.lab E.arity J, zStar i = SupportTerm.along incl t) →
-      ∃ z : α → SupportTerm E.lab E.arity J,
+      (zStar : α → EMTerm E.lab E.arity Jstar) (old : Set α),
+      (∀ i ∈ old, ∃ t : EMTerm E.lab E.arity J, zStar i = EMTerm.along incl t) →
+      ∃ z : α → EMTerm E.lab E.arity J,
         SameNaturalDiagram K E D σ hσ z zStar ∧
-        ∀ i ∈ old, zStar i = SupportTerm.along incl (z i) := by
+        ∀ i ∈ old, zStar i = EMTerm.along incl (z i) := by
   intro H
   let incl : PUnit.{u + 1} ↪o ULift.{u} Bool :=
     OrderEmbedding.ofStrictMono (fun _ => ⟨false⟩) (fun a b h => absurd h (by
@@ -219,14 +219,14 @@ theorem lemma_12_6_false :
 /-- The original form of Lemma 12.5 (query index type `ι` fixed outside the hypothesis) is
 false: a query type of size `> g σ τ` makes the hypothesis vacuous. -/
 theorem lemma_12_5_original_false :
-    ¬ ∀ (K : AbstractElementaryClass.{u}) (E : OrderPresentation K) (D : StableDiagram K),
+    ¬ ∀ (K : AbstractElementaryClass.{u}) (E : EMBlueprint K) (D : StabilizedTypeDiagram K),
     ∃ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u},
       (∀ σ τ σ' τ', σ ≤ σ' → τ ≤ τ' → g σ τ ≤ g σ' τ') ∧
       ∀ {I : Type u} [LinearOrder I] [Nonempty I] {α β ι : Type u}
         (σ τ : Cardinal.{u}) (_hσ : #α ≤ σ) (_hτ : #β ≤ τ)
         (hsum : #(α ⊕ β) ≤ σ + τ)
-        (t s : α → SupportTerm E.lab E.arity I) (c : β → SupportTerm E.lab E.arity I),
-        (∀ (q : ι → SupportTerm E.lab E.arity I) (_hq : #ι ≤ g σ τ)
+        (t s : α → EMTerm E.lab E.arity I) (c : β → EMTerm E.lab E.arity I),
+        (∀ (q : ι → EMTerm E.lab E.arity I) (_hq : #ι ≤ g σ τ)
             (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + g σ τ),
           SameNaturalDiagram K E D (σ + τ + g σ τ) hquery
             (Sum.elim (Sum.elim t c) q) (Sum.elim (Sum.elim s c) q)) →

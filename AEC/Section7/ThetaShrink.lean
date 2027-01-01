@@ -165,7 +165,7 @@ theorem infra_78_refl_comp {S : SystemShape.{u}} {A B : SystemObject K S}
 /-- Restriction of an approximation sequence to a subtuple and to a subfamily of its copies:
 the subtuple bound (`ApproximationSequence.subtuple_uniform`) survives on any subfamily. -/
 noncomputable def infra_78_seq_sub {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {base : P.scheme.Object μ hμ} {p : TupleOver K oneVertexShape P.scheme hμ base}
+    {base : P.scheme.Object μ hμ} {p : GaloisTypeRep K oneVertexShape P.scheme hμ base}
     (seq : ApproximationSequence p) (κ' : Set seq.κIndex) {ι : Type u} (ρ : ι → p.idx)
     (hρ : Function.Injective ρ) : ApproximationSequence (p.reindex ρ) where
   τ := seq.τ
@@ -579,7 +579,7 @@ theorem infra_78_theta_free_identity {ℓ κ : Cardinal.{u}} {hℓ : ℓ ∈ P.e
     {hκ : κ ∈ P.eligible} {A : P.scheme.Object ℓ hℓ} {X : P.scheme.Object κ hκ}
     (jA : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ A) (P.scheme.asSystem hκ X))
     (hjA : P.scheme.permitted (X := A) (Y := X) jA) (hℓκ : ℓ ≤ κ)
-    (q : TupleOver K oneVertexShape P.scheme hκ X)
+    (q : GaloisTypeRep K oneVertexShape P.scheme hκ X)
     (seqX : ApproximationSequence q) (hτX : ℓ ≤ seqX.τ) (hlen : ℓ ≤ #seqX.κIndex)
     (hin : ∀ a k, ∃ c : Occurrence K oneVertexShape (P.scheme.asSystem hℓ A),
       pushOcc jA c = seqX.family a k) :

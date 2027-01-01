@@ -23,7 +23,7 @@ open FirstOrder Cardinal Ordinal Function Set
 
 theorem infra_613s_toUnion_le_apply {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    (C : General.SameLevelChain W hμ)
+    (C : General.LevelKChain W hμ)
     {i j : Ordinal.{u}} (hi : i < C.δ) (hj : j < C.δ) (hij : i ≤ j)
     (y : Occurrence K S (W.asSystem hμ (C.obj i hi))) :
     (C.toUnion j hj).mapOcc ((C.le hi hj hij).mapOcc y) = (C.toUnion i hi).mapOcc y := by
@@ -33,7 +33,7 @@ theorem infra_613s_toUnion_le_apply {K : AbstractElementaryClass.{u}} {S : Syste
 /-- Fewer than `cf(δ)` union elements lie in a single stage (any scheme). -/
 theorem infra_613s_bounded_in_stage {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    (C : General.SameLevelChain W hμ) {ι : Type u}
+    (C : General.LevelKChain W hμ) {ι : Type u}
     (t : ι → Occurrence K S (W.asSystem hμ C.unionObj))
     (hι : #ι < C.δ.cof) :
     ∃ i : Ordinal.{u}, ∃ hi : i < C.δ,
@@ -56,7 +56,7 @@ theorem infra_613s_pull_exceptions {K : AbstractElementaryClass.{u}} {S : System
     {A B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f)
-    (p : TupleOver K S W hμ B)
+    (p : GaloisTypeRep K S W hμ B)
     (seq : ApproximationSequence p)
     {T : Set seq.κIndex}
     (family' : ↥T → p.idx → Occurrence K S (W.asSystem hμ A))
@@ -118,8 +118,8 @@ theorem infra_613s_pull_exceptions {K : AbstractElementaryClass.{u}} {S : System
 /-- **Trap in a stage (any scheme).** -/
 theorem infra_613s_trap {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    (C : General.SameLevelChain W hμ)
-    (p : TupleOver K S W hμ C.unionObj)
+    (C : General.LevelKChain W hμ)
+    (p : GaloisTypeRep K S W hμ C.unionObj)
     (seq : ApproximationSequence p)
     (hidxCof : #p.idx < C.δ.cof) (hidxμ : #p.idx < μ) (hτμ : seq.τ < μ)
     (hprod : #seq.κIndex * #p.idx < μ) (hlen : seq.τ + aleph0 < #seq.κIndex)

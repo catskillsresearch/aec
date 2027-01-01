@@ -105,15 +105,15 @@ open FirstOrder Cardinal
 theorem no_proper_zero (s : Finset (Fin 0)) (hs : s ≠ Finset.univ) : False :=
   hs (Subsingleton.elim s _)
 
-theorem infra_14_4_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+theorem infra_14_4_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, ∀ κ, γ ≤ κ →
       ∀ M N : PointedModel K D, D.HasDiagram M.M M.copy → D.HasDiagram N.M N.copy →
         Model.card M.M = κ → Model.card N.M = κ →
         ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp M.copy = N.copy := by
-  have infra_14_4_basis (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+  have infra_14_4_basis (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
       (M : PointedModel K D) (hcard : D.lam0 ≤ Model.card M.M) :
       ∃ Q : Set M.M.carrier,
         (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) ∧
@@ -126,7 +126,7 @@ theorem infra_14_4_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     rw [pointClosureOf_pointIndep D hD M.M M.copy hM B,
       ← infra_pm_closure K D hD M.M M.copy hM M.copy_strong hcard hls0 hBi.1, hB.closure_eq]
     rfl
-  have infra_14_4_zero_system (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+  have infra_14_4_zero_system (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
       (M : PointedModel K D) (Q : Set M.M.carrier)
       (hQ : ∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F)
       (hspan : {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q)
@@ -175,8 +175,8 @@ theorem infra_14_4_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
           obtain ⟨s, hs, z, hz, rfl⟩ := hFsub hy
           exact hz) }
     exact ⟨X, PX, rfl, HEq.rfl, fun _ => rfl⟩
-  have infra_14_4_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+  have infra_14_4_zero (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
       ∃ lam : Cardinal.{u}, ∀ M : PointedModel K D, D.HasDiagram M.M M.copy → lam < Model.card M.M →
       ∃ (X : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0)))) (PX : X.IsPointed D),
         X.vertex Finset.univ = M.M ∧

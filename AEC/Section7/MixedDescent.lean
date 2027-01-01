@@ -39,8 +39,8 @@ theorem infra_78_tied_descent_mixed
     {B : P.scheme.Object μ (Tail.mem (infra_73_tail P σ hσ) hμT)}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem _ A) (P.scheme.asSystem _ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (qA : TupleOver K oneVertexShape P.scheme _ A)
-    (qB : TupleOver K oneVertexShape P.scheme _ B)
+    (qA : GaloisTypeRep K oneVertexShape P.scheme _ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme _ B)
     (e : qA.idx ≃ qB.idx) {uIdx cIdx : Type u} (eA : qA.idx ≃ uIdx ⊕ cIdx)
     (hqAν : qA.ν = ν) (hqBν : qB.ν = μ) (hidx : #qA.idx ≤ σ)
     (hExt : SameGaloisType qA (qB.restrict f hf) e (Equiv.refl qB.idx))
@@ -155,7 +155,7 @@ theorem infra_78_tied_descent_mixed
     refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, ?_, ?_⟩
     · intro v
       ext x
-      simp only [TupleOver.restrict, SystemArrow.comp]
+      simp only [GaloisTypeRep.restrict, SystemArrow.comp]
       exact DFunLike.congr_fun (hcomm v) (f.onVertex v x)
     · intro j
       exact hval j
@@ -172,16 +172,16 @@ theorem infra_78_tied_descent_mixed
   -- chain of diagrams through the two restrictions (no same-level transitivity needed)
   let E' : qB'.idx ≃ qB.idx := e''.trans eb.symm
   let G : qA'.idx ≃ qB.idx := eB'.trans E'
-  have hgσ : P.g σ + ls K < ν :=
+  have hgσ : P.g σ + lsNumber K < ν :=
     (le_trans (add_le_add le_rfl (le_max_left _ _)) (le_max_right _ _) |>.trans
       (le_max_right σ (infra_73_chi P σ))).trans_lt
       ((Order.lt_succ_of_not_isMax (not_isMax _)).trans (infra_73_h_lt hν hT0))
-  have hbd : ∀ {ι β : Type u}, #ι ≤ σ → #β ≤ P.g σ + ls K → #(ι ⊕ β) < ν := by
+  have hbd : ∀ {ι β : Type u}, #ι ≤ σ → #β ≤ P.g σ + lsNumber K → #(ι ⊕ β) < ν := by
     intro ι β hι hβ
     rw [mk_sum, lift_id, lift_id]
     exact add_lt_of_lt (P.aleph0_le hν) (hι.trans_lt hσlt) (hβ.trans_lt hgσ)
-  have hRν : (qB.restrict f hf).ν = μ := by simpa [TupleOver.restrict] using hqBν
-  have hR'ν : (qB'.restrict f hf).ν = μ := by simpa [TupleOver.restrict] using hB'ν
+  have hRν : (qB.restrict f hf).ν = μ := by simpa [GaloisTypeRep.restrict] using hqBν
+  have hR'ν : (qB'.restrict f hf).ν = μ := by simpa [GaloisTypeRep.restrict] using hB'ν
   have hSGT : SameGaloisType qA qA' (e.trans G.symm) (Equiv.refl qA'.idx) := by
     refine infra_78_sameGalois_of_diagramEq P σ hσ hν hrec hσlt qA qA' (e.trans G.symm)
       hidx hqAν hqA'ν ?_

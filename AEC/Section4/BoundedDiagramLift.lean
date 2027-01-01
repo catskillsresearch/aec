@@ -46,9 +46,9 @@ variable {K : AbstractElementaryClass.{u}}
 /-- Diagram equality passes to sublists and reindexings, and is compatible with a change of
 the bound, in models above the larger threshold: the match is carried by a common strong hull
 of size `t(σ')` (Proposition 4.2). -/
-theorem StableDiagram.same_relevel (D : StableDiagram K) {σ τ σ' : Cardinal.{u}}
+theorem StabilizedTypeDiagram.same_relevel (D : StabilizedTypeDiagram K) {σ τ σ' : Cardinal.{u}}
     {α γ : Type u} {M N : Model K.τ} (hα : #α ≤ σ) (hσ : aleph0 ≤ σ) (hτ : aleph0 ≤ τ)
-    (hσσ' : σ ≤ σ') (hτσ' : τ ≤ σ') (hls : ls K ≤ σ') (hM : K.Mem M) (hN : K.Mem N)
+    (hσσ' : σ ≤ σ') (hτσ' : τ ≤ σ') (hls : lsNumber K ≤ σ') (hM : K.Mem M) (hN : K.Mem N)
     (hMc : D.t σ ≤ Model.card M) (hNc : D.t σ ≤ Model.card N)
     (hMc' : D.t σ' ≤ Model.card M) (hNc' : D.t σ' ≤ Model.card N)
     (hMcτ : D.t τ ≤ Model.card M) (hNcτ : D.t τ ≤ Model.card N)
@@ -78,7 +78,7 @@ theorem exists_power_fixed_below {μ σ κ : Cardinal.{u}} (hμ : μ.IsStrongLim
 
 section Lift
 
-variable {E : OrderPresentation K} {D : StableDiagram K}
+variable {E : EMBlueprint K} {D : StabilizedTypeDiagram K}
   {I : Type u} [LinearOrder I] [Nonempty I]
   {B : Model K.τ} (hB : K.Mem B)
   (incl : Language.Embedding K.τ (E.obj I).carrier B.carrier)
@@ -110,7 +110,7 @@ theorem Placement.realize_joint_eq (P : Placement E.lab E.arity I α) {β : Type
   funext c
   rcases c with a | b
   · rfl
-  · change E.realize (SupportTerm.along P.f (supportTermOf E (p b))) = E.map P.f (p b)
+  · change E.realize (EMTerm.along P.f (supportTermOf E (p b))) = E.map P.f (p b)
     rw [← E.realize_along, realize_supportTermOf]
 
 variable {hB incl d}
@@ -119,7 +119,7 @@ variable {hB incl d}
 theorem Placement.Lifts.along {P Q : Placement E.lab E.arity I α} {ρ : Cardinal.{u}}
     {β : Type u} {hj : #(α ⊕ β) ≤ ρ} {p : β → (E.obj I).carrier}
     (hl : P.Lifts E D hB incl d ρ hj p) (hρinf : aleph0 ≤ ρ) (h : P.J ↪o Q.J)
-    (hf : ∀ i, h (P.f i) = Q.f i) (hz : ∀ a, SupportTerm.along h (P.z a) = Q.z a)
+    (hf : ∀ i, h (P.f i) = Q.f i) (hz : ∀ a, EMTerm.along h (P.z a) = Q.z a)
     (hPc : D.t ρ ≤ Model.card (E.obj P.J)) :
     Q.Lifts E D hB incl d ρ hj p := by
   intro hBc hQc
@@ -133,7 +133,7 @@ theorem Placement.Lifts.along {P Q : Placement E.lab E.arity I α} {ρ : Cardina
       congr 1
       rcases c with a | b
       · exact hz a
-      · exact SupportTerm.ext_of_label_eq rfl fun k => hf _)
+      · exact EMTerm.ext_of_label_eq rfl fun k => hf _)
   exact D.trans hj hB _ _ hBc hPc hQc _ _ _ h1 h2
 
 /-- Realizing a test realizes its restrictions and reindexings, at any other bound, when
@@ -141,7 +141,7 @@ theorem Placement.Lifts.along {P Q : Placement E.lab E.arity I α} {ρ : Cardina
 theorem Placement.Lifts.relevel {P : Placement E.lab E.arity I α} {ρ ρ' σ' : Cardinal.{u}}
     {β β' : Type u} {hj : #(α ⊕ β) ≤ ρ} {p : β → (E.obj I).carrier}
     (hl : P.Lifts E D hB incl d ρ hj p) (hρinf : aleph0 ≤ ρ) (hρ'inf : aleph0 ≤ ρ')
-    (hρσ' : ρ ≤ σ') (hρ'σ' : ρ' ≤ σ') (hls : ls K ≤ σ')
+    (hρσ' : ρ ≤ σ') (hρ'σ' : ρ' ≤ σ') (hls : lsNumber K ≤ σ')
     (hBc : D.t σ' ≤ Model.card B) (hJc : D.t σ' ≤ Model.card (E.obj P.J))
     (hj' : #(α ⊕ β') ≤ ρ') (ι : β' → β) :
     P.Lifts E D hB incl d ρ' hj' (fun b => p (ι b)) := by
@@ -184,10 +184,10 @@ theorem exists_paramFixing {μ ρ : Cardinal.{u}} (hstrong : K.Strong incl)
 
 /-- **Proposition 4.9 on the diagrams of `d`.** For `χ > ℓ + σ` with `χ ^ σ = χ` and
 `t(σ + χ) ≤ μ`, one placement realizes the tests of size at most `χ`. -/
-theorem exists_placement_lifting [CategoricalUnbounded K] [WellFoundedLT I]
+theorem exists_placement_lifting [CategoricalInUnboundedlyMany K] [WellFoundedLT I]
     {μ σ χ : Cardinal.{u}} (hstrong : K.Strong incl) (hcat : Categorical K μ)
     (hBc : Model.card B = μ) (hIc : Model.card (E.obj I) = μ)
-    (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ) (hχ : ls K + σ < χ) (hpow : χ ^ σ = χ)
+    (hσinf : aleph0 ≤ σ) (hα : #α ≤ σ) (hχ : lsNumber K + σ < χ) (hpow : χ ^ σ = χ)
     (hρ : D.t (σ + χ) ≤ μ) :
     ∃ P : Placement E.lab E.arity I α,
       ∀ {β : Type u} (_ : #β ≤ χ) (p : β → (E.obj I).carrier) (hj : #(α ⊕ β) ≤ σ + χ),
@@ -236,7 +236,7 @@ theorem exists_placement_lifting [CategoricalUnbounded K] [WellFoundedLT I]
 
 /-- Two placements realizing the tests of size at most `χ` agree on every set `X` of
 positions whose terms give at most `χ` parameters. -/
-theorem agreeOn_of_lifts [CategoricalUnbounded K] {P P' : Placement E.lab E.arity I α}
+theorem agreeOn_of_lifts [CategoricalInUnboundedlyMany K] {P P' : Placement E.lab E.arity I α}
     {ρ χ : Cardinal.{u}} (hρinf : aleph0 ≤ ρ) (hBc : D.t ρ ≤ Model.card B)
     (hIc : D.t ρ ≤ Model.card (E.obj I))
     (hαχ : ∀ {β : Type u}, #β ≤ χ → #(α ⊕ β) ≤ ρ)
@@ -244,7 +244,7 @@ theorem agreeOn_of_lifts [CategoricalUnbounded K] {P P' : Placement E.lab E.arit
       P.Lifts E D hB incl d ρ hj p)
     (hP' : ∀ {β : Type u} (_ : #β ≤ χ) (p : β → (E.obj I).carrier) (hj : #(α ⊕ β) ≤ ρ),
       P'.Lifts E D hB incl d ρ hj p)
-    (X : Set I) (hX : #X + 1 + ls K ≤ χ) : P.AgreeOn E D P' X := by
+    (X : Set I) (hX : #X + 1 + lsNumber K ≤ χ) : P.AgreeOn E D P' X := by
   classical
   intro β par τ hτ hj hpar
   -- the parameters are images of elements of `E(X ∪ {i₀})`
@@ -262,7 +262,7 @@ theorem agreeOn_of_lifts [CategoricalUnbounded K] {P P' : Placement E.lab E.arit
     calc #Y ≤ #(Set.range (E.map iX)) := mk_le_mk_of_subset hYsub
       _ ≤ Model.card (E.obj ↥X') := mk_range_le
       _ ≤ #↥X' + E.ell := E.card_upper
-      _ ≤ #X + 1 + ls K := by rw [E.ell_eq]; exact add_le_add hX'card le_rfl
+      _ ≤ #X + 1 + lsNumber K := by rw [E.ell_eq]; exact add_le_add hX'card le_rfl
       _ ≤ χ := hX
   have hjY : #(α ⊕ ↥Y) ≤ ρ := hαχ hYcard
   have hJc : D.t ρ ≤ Model.card (E.obj P.J) :=
@@ -285,17 +285,17 @@ theorem agreeOn_of_lifts [CategoricalUnbounded K] {P P' : Placement E.lab E.arit
     refine sameNaturalDiagram_of_realize_eq _ _ ?_
     rintro (a | b)
     · rfl
-    · change E.realize (SupportTerm.along Q.f (par b)) =
-        E.realize (SupportTerm.along Q.f (supportTermOf E (E.realize (par b))))
+    · change E.realize (EMTerm.along Q.f (par b)) =
+        E.realize (EMTerm.along Q.f (supportTermOf E (E.realize (par b))))
       rw [← E.realize_along, ← E.realize_along, realize_supportTermOf]
   exact ((e1 P).trans hτ h5).trans hτ (sameNaturalDiagram_symm E D (e1 P'))
 
 /-- **Proposition 4.8 for lifts.** Once `χ ≥ g(σ)`, two placements realizing the tests of
 size at most `χ` have the same full comparison over `A`. -/
-theorem agreeOn_univ_of_lifts [CategoricalUnbounded K] [WellFoundedLT I]
+theorem agreeOn_univ_of_lifts [CategoricalInUnboundedlyMany K] [WellFoundedLT I]
     {g : Cardinal.{u} → Cardinal.{u}} (hg : PlacedTester K E D g)
     {P P' : Placement E.lab E.arity I α} {σ χ : Cardinal.{u}} (hσinf : aleph0 ≤ σ)
-    (hα : #α ≤ σ) (hgχ : g σ ≤ χ) (hlsχ : ls K ≤ χ) (hσχ : σ ≤ χ)
+    (hα : #α ≤ σ) (hgχ : g σ ≤ χ) (hlsχ : lsNumber K ≤ χ) (hσχ : σ ≤ χ)
     (hBc : D.t (σ + χ) ≤ Model.card B) (hIc : D.t (σ + χ) ≤ Model.card (E.obj I))
     (hP : ∀ {β : Type u} (_ : #β ≤ χ) (p : β → (E.obj I).carrier)
       (hj : #(α ⊕ β) ≤ σ + χ), P.Lifts E D hB incl d (σ + χ) hj p)
@@ -315,13 +315,13 @@ theorem agreeOn_univ_of_lifts [CategoricalUnbounded K] [WellFoundedLT I]
 
 section Closure
 
-variable [CategoricalUnbounded K] [WellFoundedLT I] {g : Cardinal.{u} → Cardinal.{u}}
+variable [CategoricalInUnboundedlyMany K] [WellFoundedLT I] {g : Cardinal.{u} → Cardinal.{u}}
   {μ σ : Cardinal.{u}}
 
 /-- **Uniqueness of the lift.** Two placements lifting the bounded diagrams of `d` have the
 same placed comparison over all of `A`. -/
 theorem Placement.LiftsBounded.agreeOn_univ (hg : PlacedTester K E D g)
-    (hμ : IsClosurePoint {D.t, g} μ) (hσinf : aleph0 ≤ σ) (hσ : σ < μ) (hℓ : ls K < μ)
+    (hμ : IsClosurePoint {D.t, g} μ) (hσinf : aleph0 ≤ σ) (hσ : σ < μ) (hℓ : lsNumber K < μ)
     (hI : #I = μ) (hcard : Model.card B = μ) (hα : #α ≤ σ)
     {P P' : Placement E.lab E.arity I α}
     (h : P.LiftsBounded E D hB incl d μ) (h' : P'.LiftsBounded E D hB incl d μ) :
@@ -330,10 +330,10 @@ theorem Placement.LiftsBounded.agreeOn_univ (hg : PlacedTester K E D g)
   have hIc : Model.card (E.obj I) = μ := orderPresentation_obj_card E hI hℓ.le hμinf
   have hgσ : g σ < μ :=
     (hμ.closed g (Set.mem_insert_of_mem _ rfl)).below σ hσinf hσ
-  have hχμ : g σ ⊔ ls K ⊔ σ < μ := max_lt (max_lt hgσ hℓ) hσ
-  have hρμ : σ + (g σ ⊔ ls K ⊔ σ) < μ := add_lt_of_lt hμinf hσ hχμ
-  have hρinf : aleph0 ≤ σ + (g σ ⊔ ls K ⊔ σ) := hσinf.trans (self_le_add_right _ _)
-  have ht : D.t (σ + (g σ ⊔ ls K ⊔ σ)) ≤ μ :=
+  have hχμ : g σ ⊔ lsNumber K ⊔ σ < μ := max_lt (max_lt hgσ hℓ) hσ
+  have hρμ : σ + (g σ ⊔ lsNumber K ⊔ σ) < μ := add_lt_of_lt hμinf hσ hχμ
+  have hρinf : aleph0 ≤ σ + (g σ ⊔ lsNumber K ⊔ σ) := hσinf.trans (self_le_add_right _ _)
+  have ht : D.t (σ + (g σ ⊔ lsNumber K ⊔ σ)) ≤ μ :=
     ((hμ.closed D.t (Set.mem_insert _ _)).below _ hρinf hρμ).le
   exact agreeOn_univ_of_lifts hg hσinf hα (le_sup_left.trans le_sup_left)
     (le_sup_right.trans le_sup_left) le_sup_right (ht.trans hcard.ge) (ht.trans hIc.ge)
@@ -342,7 +342,7 @@ theorem Placement.LiftsBounded.agreeOn_univ (hg : PlacedTester K E D g)
 /-- **Lemma 4.10, in placement form.** The bounded diagrams of `d` lift to one placement over
 `A = E(I)`, and any two lifts have the same placed comparison over all of `A`. -/
 theorem exists_boundedDiagramLift (hg : PlacedTester K E D g)
-    (hμ : IsClosurePoint {D.t, g} μ) (hσinf : aleph0 ≤ σ) (hσ : σ < μ) (hℓ : ls K < μ)
+    (hμ : IsClosurePoint {D.t, g} μ) (hσinf : aleph0 ≤ σ) (hσ : σ < μ) (hℓ : lsNumber K < μ)
     (hcat : Categorical K μ) (hI : #I = μ) (hstrong : K.Strong incl)
     (hcard : Model.card B = μ) (hα : #α ≤ σ) :
     ∃ P : Placement E.lab E.arity I α, P.LiftsBounded E D hB incl d μ ∧
@@ -361,9 +361,9 @@ theorem exists_boundedDiagramLift (hg : PlacedTester K E D g)
   -- one `χ₀ ≥ g(σ)` and its placement
   obtain ⟨χ₀, hχ₀, hχ₀μ, hpow₀⟩ := exists_power_fixed_below hμ.working.strongLimit hσinf hσ
     (max_lt hgσ (add_lt_of_lt hμinf hℓ hσ))
-  have hlsσ₀ : ls K + σ < χ₀ := le_sup_right.trans_lt hχ₀
-  have hσχ₀ : σ ≤ χ₀ := (self_le_add_left σ (ls K)).trans hlsσ₀.le
-  have hlsχ₀ : ls K ≤ χ₀ := (self_le_add_right (ls K) σ).trans hlsσ₀.le
+  have hlsσ₀ : lsNumber K + σ < χ₀ := le_sup_right.trans_lt hχ₀
+  have hσχ₀ : σ ≤ χ₀ := (self_le_add_left σ (lsNumber K)).trans hlsσ₀.le
+  have hlsχ₀ : lsNumber K ≤ χ₀ := (self_le_add_right (lsNumber K) σ).trans hlsσ₀.le
   have hρ₀inf : aleph0 ≤ σ + χ₀ := hσinf.trans (self_le_add_right σ χ₀)
   have hρ₀μ : σ + χ₀ < μ := add_lt_of_lt hμinf hσ hχ₀μ
   obtain ⟨P₀, hP₀⟩ := exists_placement_lifting (hB := hB) (d := d) hstrong hcat hcard hIc
@@ -375,10 +375,10 @@ theorem exists_boundedDiagramLift (hg : PlacedTester K E D g)
       (max_lt hχ₀μ hρ)
     have hχ₀χ : χ₀ ≤ χ := le_sup_left.trans hχ.le
     have hρχ : ρ ≤ χ := le_sup_right.trans hχ.le
-    have hlsσ : ls K + σ < χ := hlsσ₀.trans_le hχ₀χ
+    have hlsσ : lsNumber K + σ < χ := hlsσ₀.trans_le hχ₀χ
     have hρ₁inf : aleph0 ≤ σ + χ := hσinf.trans (self_le_add_right σ χ)
     have hρ₁μ : σ + χ < μ := add_lt_of_lt hμinf hσ hχμ
-    have hls₁ : ls K ≤ σ + χ := (hlsχ₀.trans hχ₀χ).trans (self_le_add_left χ σ)
+    have hls₁ : lsNumber K ≤ σ + χ := (hlsχ₀.trans hχ₀χ).trans (self_le_add_left χ σ)
     have hBc₁ : D.t (σ + χ) ≤ Model.card B := (ht _ hρ₁inf hρ₁μ).trans hcard.ge
     obtain ⟨P₁, hP₁⟩ := exists_placement_lifting (hB := hB) (d := d) hstrong hcat hcard hIc
       hσinf hα hlsσ hpow (ht _ hρ₁inf hρ₁μ)
@@ -423,7 +423,7 @@ where `E(J)` is above the threshold for diagrams of length `μ`; and any other s
 the same diagram with every parameter tuple of length at most `μ`, i.e. the same placed
 comparison over all of `A`. -/
 theorem boundedDiagramLift (hg : PlacedTester K E D g)
-    (hμ : IsClosurePoint {D.t, g} μ) (hσinf : aleph0 ≤ σ) (hσ : σ < μ) (hℓ : ls K < μ)
+    (hμ : IsClosurePoint {D.t, g} μ) (hσinf : aleph0 ≤ σ) (hσ : σ < μ) (hℓ : lsNumber K < μ)
     (hcat : Categorical K μ) (hI : #I = μ) (hstrong : K.Strong incl)
     (hcard : Model.card B = μ) (hα : #α ≤ σ) :
     ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J) (f : I ↪o J)
@@ -458,12 +458,12 @@ theorem boundedDiagramLift (hg : PlacedTester K E D g)
     ((hμ.closed D.t (Set.mem_insert _ _)).below ρ h1 h2).le
   -- extend the order of the lift above the threshold for diagrams of length `μ`
   obtain ⟨L, linL, nonL, F, hL⟩ := exists_large_extension E P₀.J (D.t μ)
-  have hQ : ({ J := L, f := P₀.f.trans F, z := fun a => SupportTerm.along F (P₀.z a) } :
+  have hQ : ({ J := L, f := P₀.f.trans F, z := fun a => EMTerm.along F (P₀.z a) } :
       Placement E.lab E.arity I α).LiftsBounded E D hB incl d μ := by
     intro β ρ hρinf hρ p hj
     exact (hP₀ ρ hρinf hρ p hj).along hρinf F (fun i => rfl) (fun a => rfl)
       (((ht ρ hρinf hρ).trans hIc.ge).trans (mk_le_of_injective (E.map P₀.f).injective))
-  refine ⟨L, linL, nonL, P₀.f.trans F, fun a => E.realize (SupportTerm.along F (P₀.z a)),
+  refine ⟨L, linL, nonL, P₀.f.trans F, fun a => E.realize (EMTerm.along F (P₀.z a)),
     orderPresentation_obj_mem E L, hL, ?_, ?_⟩
   · intro β ρ hρinf hρ p hjoint hBcard hJcard
     have h := hQ ρ hρinf hρ p hjoint hBcard hJcard

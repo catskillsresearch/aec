@@ -390,7 +390,7 @@ theorem exact_back_and_forth_at (hW : IsWorkingPackage W) {T5 : Set Cardinal.{u}
 countable cofinality at which both objects are exhausted by countably many bounded lists
 containing strong submodel enumerations. -/
 theorem exact_back_and_forth (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    [CategoricalUnbounded K] (hE : EligibleSubclass W.eligible W.eligible) :
+    [CategoricalInUnboundedlyMany K] (hE : EligibleSubclass W.eligible W.eligible) :
     ∃ T, EligibleSubclass W.eligible T ∧
       ∀ μ (hμ : μ ∈ W.eligible), μ ∈ T →
         ∀ (J Kf : W.Object μ hμ) {P : Type u}

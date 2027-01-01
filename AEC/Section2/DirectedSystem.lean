@@ -13,7 +13,7 @@ open FirstOrder
 
 /-- A nonempty directed diagram of `τ`-embeddings. The index is a preorder in which
 every two indices have a common upper bound, and the transition maps compose. -/
-structure DirectedSystem (τ : Tau.{u}) where
+structure DirectedSystem (τ : Vocabulary.{u}) where
   ι : Type u
   nonempty : Nonempty ι
   rel : ι → ι → Prop

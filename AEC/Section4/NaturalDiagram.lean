@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section4.StableDiagram
+public import AEC.Section4.StabilizedTypeDiagram
 public import AEC.Section3.UniformOrbitBound
 
 @[expose] public section
@@ -13,63 +13,63 @@ universe u
 open FirstOrder Cardinal
 
 /-- Push a support term along an order embedding by substituting positions. -/
-def SupportTerm.along {lab : Type u} {arity : lab → ℕ} {I J : Type u}
-    [LinearOrder I] [LinearOrder J] (f : I ↪o J) (t : SupportTerm lab arity I) :
-    SupportTerm lab arity J where
+def EMTerm.along {lab : Type u} {arity : lab → ℕ} {I J : Type u}
+    [LinearOrder I] [LinearOrder J] (f : I ↪o J) (t : EMTerm lab arity I) :
+    EMTerm lab arity J where
   label := t.label
   pos := fun a => f (t.pos a)
   increasing := f.strictMono.comp t.increasing
 
 @[simp]
-theorem SupportTerm.along_label {lab : Type u} {arity : lab → ℕ} {I J : Type u}
-    [LinearOrder I] [LinearOrder J] (f : I ↪o J) (t : SupportTerm lab arity I) :
-    (SupportTerm.along f t).label = t.label :=
+theorem EMTerm.along_label {lab : Type u} {arity : lab → ℕ} {I J : Type u}
+    [LinearOrder I] [LinearOrder J] (f : I ↪o J) (t : EMTerm lab arity I) :
+    (EMTerm.along f t).label = t.label :=
   rfl
 
-theorem SupportTerm.along_trans {lab : Type u} {arity : lab → ℕ} {I J K : Type u}
+theorem EMTerm.along_trans {lab : Type u} {arity : lab → ℕ} {I J K : Type u}
     [LinearOrder I] [LinearOrder J] [LinearOrder K]
-    (f : I ↪o J) (g : J ↪o K) (t : SupportTerm lab arity I) :
-    SupportTerm.along g (SupportTerm.along f t) = SupportTerm.along (f.trans g) t :=
+    (f : I ↪o J) (g : J ↪o K) (t : EMTerm lab arity I) :
+    EMTerm.along g (EMTerm.along f t) = EMTerm.along (f.trans g) t :=
   rfl
 
-theorem SupportTerm.along_refl {lab : Type u} {arity : lab → ℕ} {I : Type u}
-    [LinearOrder I] (t : SupportTerm lab arity I) :
-    SupportTerm.along (OrderIso.refl I).toOrderEmbedding t = t := by
+theorem EMTerm.along_refl {lab : Type u} {arity : lab → ℕ} {I : Type u}
+    [LinearOrder I] (t : EMTerm lab arity I) :
+    EMTerm.along (OrderIso.refl I).toOrderEmbedding t = t := by
   cases t with
   | mk label pos increasing =>
-    change SupportTerm.mk label (fun a => (OrderIso.refl I) (pos a))
+    change EMTerm.mk label (fun a => (OrderIso.refl I) (pos a))
         ((OrderIso.refl I).toOrderEmbedding.strictMono.comp increasing) =
-      SupportTerm.mk label pos increasing
+      EMTerm.mk label pos increasing
     simp [OrderIso.refl_apply]
 
-/-- Realization is natural for `SupportTerm.along`. -/
-theorem OrderPresentation.realize_along {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) {I J : Type u}
+/-- Realization is natural for `EMTerm.along`. -/
+theorem EMBlueprint.realize_along {K : AbstractElementaryClass.{u}}
+    (E : EMBlueprint K) {I J : Type u}
     [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
-    (f : I ↪o J) (t : SupportTerm E.lab E.arity I) :
-    E.map f (E.realize t) = E.realize (SupportTerm.along f t) :=
+    (f : I ↪o J) (t : EMTerm E.lab E.arity I) :
+    E.map f (E.realize t) = E.realize (EMTerm.along f t) :=
   E.realize_map f t
 
 /-- **Definition 4.4.** Two term lists have the same natural diagram when their
 realizations have the same stable diagram in some common extension of the index orders
 past the diagram threshold. -/
-def SameNaturalDiagram (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) {I I' : Type u} [LinearOrder I] [LinearOrder I']
+def SameNaturalDiagram (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) {I I' : Type u} [LinearOrder I] [LinearOrder I']
     [Nonempty I] [Nonempty I'] {α : Type u} (σ : Cardinal.{u}) (hσ : #α ≤ σ)
-    (t : α → SupportTerm E.lab E.arity I) (s : α → SupportTerm E.lab E.arity I') : Prop :=
+    (t : α → EMTerm E.lab E.arity I) (s : α → EMTerm E.lab E.arity I') : Prop :=
   ∃ (J : Type u) (_ : LinearOrder J) (_ : Nonempty J) (f : I ↪o J) (g : I' ↪o J)
     (hcard : D.t σ ≤ Model.card (E.obj J)) (hM : K.Mem (E.obj J)),
     D.same hσ (M := E.obj J) (N := E.obj J) hM hM hcard hcard
-      (fun a => E.realize (SupportTerm.along f (t a)))
-      (fun a => E.realize (SupportTerm.along g (s a)))
+      (fun a => E.realize (EMTerm.along f (t a)))
+      (fun a => E.realize (EMTerm.along g (s a)))
 
 /-- Bridge: equal realized `D.same` lists on a common large presentation yield
 `SameNaturalDiagram` (identity embeddings of the shared index). -/
 theorem sameNaturalDiagram_of_D_same {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (D : StableDiagram K)
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I : Type u} [LinearOrder I] [Nonempty I] {α : Type u} {σ : Cardinal.{u}}
     (hσ : #α ≤ σ)
-    (t s : α → SupportTerm E.lab E.arity I)
+    (t s : α → EMTerm E.lab E.arity I)
     (hcard : D.t σ ≤ Model.card (E.obj I))
     (hM : K.Mem (E.obj I))
     (hsame : D.same hσ hM hM hcard hcard
@@ -77,21 +77,21 @@ theorem sameNaturalDiagram_of_D_same {K : AbstractElementaryClass.{u}}
     SameNaturalDiagram K E D σ hσ t s := by
   refine ⟨I, inferInstance, inferInstance,
     (OrderIso.refl I).toOrderEmbedding, (OrderIso.refl I).toOrderEmbedding, hcard, hM, ?_⟩
-  have ht : (fun a => E.realize (SupportTerm.along (OrderIso.refl I).toOrderEmbedding (t a))) =
+  have ht : (fun a => E.realize (EMTerm.along (OrderIso.refl I).toOrderEmbedding (t a))) =
       fun a => E.realize (t a) := by
-    funext a; simp [SupportTerm.along_refl]
-  have hs : (fun a => E.realize (SupportTerm.along (OrderIso.refl I).toOrderEmbedding (s a))) =
+    funext a; simp [EMTerm.along_refl]
+  have hs : (fun a => E.realize (EMTerm.along (OrderIso.refl I).toOrderEmbedding (s a))) =
       fun a => E.realize (s a) := by
-    funext a; simp [SupportTerm.along_refl]
+    funext a; simp [EMTerm.along_refl]
   rw [ht, hs]
   exact hsame
 
 
 theorem sameNaturalDiagram_symm {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (D : StableDiagram K)
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I I' : Type u} [LinearOrder I] [LinearOrder I'] [Nonempty I] [Nonempty I']
     {α : Type u} {σ : Cardinal.{u}} {hσ : #α ≤ σ}
-    {t : α → SupportTerm E.lab E.arity I} {s : α → SupportTerm E.lab E.arity I'}
+    {t : α → EMTerm E.lab E.arity I} {s : α → EMTerm E.lab E.arity I'}
     (h : SameNaturalDiagram K E D σ hσ t s) :
     SameNaturalDiagram K E D σ hσ s t := by
   obtain ⟨J, linJ, nonJ, f, g, hcard, hM, hsame⟩ := h
@@ -100,10 +100,10 @@ theorem sameNaturalDiagram_symm {K : AbstractElementaryClass.{u}}
 /-- On a large enough presentation, a strong endomorphism matching the realized lists
 witnesses `SameNaturalDiagram` via identity embeddings of the index. -/
 theorem sameNaturalDiagram_of_strong_endomorphism {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (D : StableDiagram K)
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I : Type u} [LinearOrder I] [Nonempty I] {α : Type u} {σ : Cardinal.{u}}
     (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
-    (t s : α → SupportTerm E.lab E.arity I)
+    (t s : α → EMTerm E.lab E.arity I)
     (hcard : D.t σ ≤ Model.card (E.obj I))
     (φ : Language.Embedding K.τ (E.obj I).carrier (E.obj I).carrier)
     (hφ : K.Strong φ)
@@ -116,16 +116,16 @@ theorem sameNaturalDiagram_of_strong_endomorphism {K : AbstractElementaryClass.{
 
 /-- Package a `D.same` comparison of realized lists along embeddings as `SameNaturalDiagram`. -/
 theorem sameNaturalDiagram_along {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (D : StableDiagram K)
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I I' J : Type u} [LinearOrder I] [LinearOrder I'] [LinearOrder J]
     [Nonempty I] [Nonempty I'] [Nonempty J]
     {α : Type u} {σ : Cardinal.{u}} {hσ : #α ≤ σ}
-    (t : α → SupportTerm E.lab E.arity I) (s : α → SupportTerm E.lab E.arity I')
+    (t : α → EMTerm E.lab E.arity I) (s : α → EMTerm E.lab E.arity I')
     (f : I ↪o J) (g : I' ↪o J) (hcard : D.t σ ≤ Model.card (E.obj J))
     (hM : K.Mem (E.obj J))
     (hsame : D.same hσ hM hM hcard hcard
-      (fun a => E.realize (SupportTerm.along f (t a)))
-      (fun a => E.realize (SupportTerm.along g (s a)))) :
+      (fun a => E.realize (EMTerm.along f (t a)))
+      (fun a => E.realize (EMTerm.along g (s a)))) :
     SameNaturalDiagram K E D σ hσ t s :=
   ⟨J, inferInstance, inferInstance, f, g, hcard, hM, hsame⟩
 

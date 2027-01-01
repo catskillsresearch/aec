@@ -19,7 +19,7 @@ section
 universe u
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))}
 
 def GeometricSystem.asSystem (G : GeometricSystem K n L) : SystemObject K (glShape n) where
@@ -36,7 +36,7 @@ def PointedSystemMap.toSystemArrow {X Y : GeometricSystem K n L}
   comm h := f.comm h
 
 /-- Small representatives for pointed uniform systems, with Lemma 11.5's structural laws. -/
-structure GLPreScheme (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) where
+structure GLPreScheme (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) where
   eligible : Set Cardinal.{u}
   eligible_unbounded : ∀ κ, ∃ μ, κ ≤ μ ∧ μ ∈ eligible
   eligible_infinite : ∀ μ ∈ eligible, ℵ₀ ≤ μ

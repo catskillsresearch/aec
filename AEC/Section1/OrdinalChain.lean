@@ -14,7 +14,7 @@ open FirstOrder
 
 /-- An increasing chain `(Mᵢ : i < δ)` of `τ`-structures, indexed by a nonzero ordinal,
 with a transition embedding whenever `i < j`. -/
-structure OrdinalChain (τ : Tau.{u}) where
+structure OrdinalChain (τ : Vocabulary.{u}) where
   δ : _root_.Ordinal.{u}
   nonzero : δ ≠ 0
   obj : (i : _root_.Ordinal.{u}) → i < δ → Model τ
@@ -22,7 +22,7 @@ structure OrdinalChain (τ : Tau.{u}) where
     Language.Embedding τ (obj i hi).carrier (obj j hj).carrier
 
 /-- Transition embeddings compose along `i < j < k`. -/
-def OrdinalChain.map_comp_prop (τ : Tau.{u}) (C : OrdinalChain τ) : Prop :=
+def OrdinalChain.map_comp_prop (τ : Vocabulary.{u}) (C : OrdinalChain τ) : Prop :=
   ∀ (i j k : _root_.Ordinal.{u}) (hi : i < C.δ) (hj : j < C.δ) (hk : k < C.δ)
     (hij : i < j) (hjk : j < k),
     Language.Embedding.comp (C.map j k hj hk hjk) (C.map i j hi hj hij) =

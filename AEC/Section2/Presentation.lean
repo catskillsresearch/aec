@@ -2,7 +2,7 @@ module
 
 public import AEC.Section2.CoherentColor
 public import AEC.Section2.DirectedLimit
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.Linter.HaveILetI
 import Mathlib.Tactic.Linter.Style
@@ -81,10 +81,10 @@ theorem subsetEnumerated_of_eq {M : Model K.τ} (hM : K.Mem M) {n : ℕ}
   subst h
   rfl
 
-variable [ArbitrarilyLarge K]
+variable [HasArbitrarilyLargeModels K]
 
 /-- A realized sample of the standard color `dₙ`. -/
-structure ColorWitness (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K]
+structure ColorWitness (K : AbstractElementaryClass.{u}) [HasArbitrarilyLargeModels K]
     (n : ℕ) (hn : 0 < n) where
   model : Model K.τ
   mem : K.Mem model
@@ -827,22 +827,22 @@ def emArity (K : AbstractElementaryClass.{u}) (l : EMLab K) : ℕ :=
 theorem emArity_pos (K : AbstractElementaryClass.{u}) (l : EMLab K) : 0 < emArity K l :=
   l.1.down.2
 
-theorem emLab_small : #(EMLab K) ≤ ls K := by
+theorem emLab_small : #(EMLab K) ≤ lsNumber K := by
   rw [EMLab, mk_prod, lift_id, lift_id, enum_card]
   have hpos : #{n : ℕ // 0 < n} ≤ aleph0 := (mk_subtype_le _).trans_eq mk_nat
   have hlift : lift.{u, 0} #{n : ℕ // 0 < n} ≤ aleph0 := by
     rw [← lift_aleph0.{u, 0}]
     exact lift_le.mpr hpos
-  have hinf : aleph0 ≤ ls K := (isLSBound_ls K).1
+  have hinf : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
   calc
-    lift.{u, 0} #{n : ℕ // 0 < n} * ls K ≤ aleph0 * ls K :=
+    lift.{u, 0} #{n : ℕ // 0 < n} * lsNumber K ≤ aleph0 * lsNumber K :=
       mul_le_mul' hlift (le_refl _)
-    _ = max aleph0 (ls K) := mul_eq_max (le_refl _) hinf
-    _ = ls K := max_eq_right hinf
+    _ = max aleph0 (lsNumber K) := mul_eq_max (le_refl _) hinf
+    _ = lsNumber K := max_eq_right hinf
 
 /-- The finite set of indices supporting a term. -/
 def termIndex {I : Type u} [LinearOrder I] [Nonempty I]
-    (t : SupportTerm (EMLab K) (emArity K) I) : (emSystem (K := K) I).ι :=
+    (t : EMTerm (EMLab K) (emArity K) I) : (emSystem (K := K) I).ι :=
   haveI : Nonempty (Fin (emArity K t.label)) := ⟨⟨0, emArity_pos K t.label⟩⟩
   ⟨Finset.univ.map ⟨t.pos, t.increasing.injective⟩,
    Finset.map_nonempty.mpr Finset.univ_nonempty⟩
@@ -850,17 +850,17 @@ def termIndex {I : Type u} [LinearOrder I] [Nonempty I]
 
 /-- The element of the small model named by the term's label. -/
 noncomputable def termElem {I : Type u} [LinearOrder I] [Nonempty I]
-    (t : SupportTerm (EMLab K) (emArity K) I) :
+    (t : EMTerm (EMLab K) (emArity K) I) :
     ((emSystem (K := K) I).obj (termIndex (K := K) t)).carrier :=
   (pieceEnum ((termIndex (K := K) t).1.card.pred + 1)
     (Nat.succ_pos (termIndex (K := K) t).1.card.pred)).enum t.label.2
 
 /-- The realization of a support term in the direct limit. -/
 noncomputable def emRealize {I : Type u} [LinearOrder I] [Nonempty I]
-    (t : SupportTerm (EMLab K) (emArity K) I) : (emLimit (K := K) I).obj.carrier :=
+    (t : EMTerm (EMLab K) (emArity K) I) : (emLimit (K := K) I).obj.carrier :=
   (emLimit (K := K) I).canon (termIndex (K := K) t) (termElem (K := K) t)
 
-lemma canon_congr {τ : Tau.{u}} {S : DirectedSystem τ} (L : DirectLimit S)
+lemma canon_congr {τ : Vocabulary.{u}} {S : DirectedSystem τ} (L : DirectLimit S)
     {i j : S.ι} (h : i = j) (x : (S.obj i).carrier) (y : (S.obj j).carrier)
     (hxy : HEq x y) : L.canon i x = L.canon j y := by
   subst h
@@ -887,7 +887,7 @@ theorem emRealize_surjective {I : Type u} [LinearOrder I] [Nonempty I] :
   have hmono : StrictMono pos := fun a b hab =>
     (s.1.orderEmbOfFin rfl).strictMono ((Fin.castOrderIso hcard).strictMono hab)
   let lab : EMLab K := ⟨ULift.up ⟨k + 1, hpos⟩, η⟩
-  let t : SupportTerm (EMLab K) (emArity K) I := ⟨lab, pos, hmono⟩
+  let t : EMTerm (EMLab K) (emArity K) I := ⟨lab, pos, hmono⟩
   have hrange : Finset.univ.map ⟨pos, hmono.injective⟩ = s.1 := by
     ext a
     simp only [Finset.mem_map, Finset.mem_univ, true_and, Function.Embedding.coeFn_mk, pos]
@@ -923,10 +923,10 @@ noncomputable def emSubIncl {I : Type u} [LinearOrder I] [Nonempty I] (s : Finse
     (hs : s.Nonempty) : Language.Embedding K.τ (emSub (K := K) s).carrier (emLimit (K := K) I).obj.carrier :=
   ((emLimit (K := K) I).canon ⟨s, hs⟩).comp (embeddingOfEq (emSub_eq s hs))
 
-theorem pieceModel_card (n : ℕ) (hn : 0 < n) : Model.card (pieceModel (K := K) n hn) ≤ ls K :=
+theorem pieceModel_card (n : ℕ) (hn : 0 < n) : Model.card (pieceModel (K := K) n hn) ≤ lsNumber K :=
   subModel_card (colorWitness (K := K) n hn).mem (colorWitness (K := K) n hn).base (fullSet n hn)
 
-theorem pieceSucc_card (k : ℕ) : Model.card (pieceSucc (K := K) k) ≤ ls K :=
+theorem pieceSucc_card (k : ℕ) : Model.card (pieceSucc (K := K) k) ≤ lsNumber K :=
   pieceModel_card (k + 1) (Nat.succ_pos k)
 
 theorem emSubStrong {I : Type u} [LinearOrder I] [Nonempty I] (s : Finset I)
@@ -940,11 +940,11 @@ theorem emSubStrong {I : Type u} [LinearOrder I] [Nonempty I] (s : Finset I)
     hequiv ((emLimit_spec (K := K) I).2.1 ⟨s, hs⟩)
 
 theorem emSubCard {I : Type u} [LinearOrder I] [Nonempty I] (s : Finset I)
-    (hs : s.Nonempty) : Model.card (emSub (K := K) s) ≤ ls K := by
+    (hs : s.Nonempty) : Model.card (emSub (K := K) s) ≤ lsNumber K := by
   rw [emSub_eq s hs]
   exact pieceSucc_card s.card.pred
 
-lemma embeddingOfEq_cancel {τ : Tau.{u}} {M N : Model τ} (h : M = N) (y : N.carrier) :
+lemma embeddingOfEq_cancel {τ : Vocabulary.{u}} {M N : Model τ} (h : M = N) (y : N.carrier) :
     embeddingOfEq h (embeddingOfEq h.symm y) = y := by
   subst h
   rfl
@@ -991,14 +991,14 @@ theorem emSubCover {I : Type u} [LinearOrder I] [Nonempty I]
 
 /-- An order embedding transports a support term by substituting indices. -/
 def mapTerm {I J : Type u} [LinearOrder I] [LinearOrder J] (f : I ↪o J)
-    (t : SupportTerm (EMLab K) (emArity K) I) :
-    SupportTerm (EMLab K) (emArity K) J where
+    (t : EMTerm (EMLab K) (emArity K) I) :
+    EMTerm (EMLab K) (emArity K) J where
   label := t.label
   pos := f ∘ t.pos
   increasing := f.strictMono.comp t.increasing
 
 theorem termIndex_mapTerm {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
-    (f : I ↪o J) (t : SupportTerm (EMLab K) (emArity K) I) :
+    (f : I ↪o J) (t : EMTerm (EMLab K) (emArity K) I) :
     termIndex (K := K) (mapTerm f t) = systemImage (K := K) f (termIndex (K := K) t) := by
   apply Subtype.ext
   simp only [termIndex, mapTerm, systemImage, Finset.map_map]
@@ -1009,7 +1009,7 @@ lemma eqMp_heq {α β : Sort _} (h : α = β) (x : α) : HEq (Eq.mp h x) x := by
   rfl
 
 theorem emRealize_mapTerm {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
-    (f : I ↪o J) (t : SupportTerm (EMLab K) (emArity K) I) :
+    (f : I ↪o J) (t : EMTerm (EMLab K) (emArity K) I) :
     emMap (K := K) f (emRealize (K := K) t) = emRealize (K := K) (mapTerm f t) := by
   have hcanon := congrFun (congrArg (⇑) (emMap_canon (K := K) f (termIndex (K := K) t)))
     (termElem (K := K) t)
@@ -1047,7 +1047,7 @@ noncomputable def emSkeletonFun
 
 /-- The singleton support term. -/
 noncomputable def skeletonTerm {I : Type u} [LinearOrder I] (i : I) :
-    SupportTerm (EMLab K) (emArity K) I where
+    EMTerm (EMLab K) (emArity K) I where
   label := ⟨ULift.up ⟨1, Nat.succ_pos 0⟩, slot K 1 ⟨0, Nat.succ_pos 0⟩⟩
   pos := fun _ => i
   increasing := fun a b hab => by
@@ -1085,7 +1085,7 @@ theorem emSkeleton_natural {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonem
     (f : I ↪o J) (i : I) :
     emMap (K := K) f (emSkeletonFun (K := K) i) = emSkeletonFun (K := K) (f i) := by
   have hmap : mapTerm (K := K) f (skeletonTerm i) = skeletonTerm (f i) := by
-    apply SupportTerm.ext_of_label_eq (h := rfl)
+    apply EMTerm.ext_of_label_eq (h := rfl)
     intro a; rfl
   have h0 : emSkeletonFun (K := K) i = emRealize (K := K) (skeletonTerm i) :=
     (emRealize_skeletonTerm (I := I) i).symm
@@ -1171,7 +1171,7 @@ lemma subIncl_subsetEnum_slot0 {n : ℕ} (hn : 0 < n) {m : ℕ} (hm : 0 < m) (e 
     exact hstep0.trans (hstep1.trans (hstep2.trans (hstep3.trans hstep4)))
   rw [hpos]
 
-theorem emSkeletonFun_fin2_distinct (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K] :
+theorem emSkeletonFun_fin2_distinct (K : AbstractElementaryClass.{u}) [HasArbitrarilyLargeModels K] :
     emSkeletonFun (K := K) (I := ULift.{u, 0} (Fin 2)) (ULift.up 0) ≠
     emSkeletonFun (K := K) (I := ULift.{u, 0} (Fin 2)) (ULift.up 1) := by
   intro h
@@ -1226,7 +1226,7 @@ theorem emSkeletonFun_fin2_distinct (K : AbstractElementaryClass.{u}) [Arbitrari
   have h01_nat : (0 : ℕ) = 1 := congrArg Fin.val h01
   exact Nat.zero_ne_one h01_nat
 
-theorem emSkeletonFun_injective (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K]
+theorem emSkeletonFun_injective (K : AbstractElementaryClass.{u}) [HasArbitrarilyLargeModels K]
     {I : Type u} [LinearOrder I] [Nonempty I] :
     Function.Injective (emSkeletonFun (K := K) (I := I)) := by
   intro i j hij
@@ -1249,7 +1249,7 @@ theorem emSkeletonFun_injective (K : AbstractElementaryClass.{u}) [ArbitrarilyLa
     have h_dis := (emMap (K := K) (embFin2 j i hgt)).injective h_eq
     exact emSkeletonFun_fin2_distinct K h_dis
 
-noncomputable def emSkeleton (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K]
+noncomputable def emSkeleton (K : AbstractElementaryClass.{u}) [HasArbitrarilyLargeModels K]
     {I : Type u} [LinearOrder I] [Nonempty I] : I ↪ (emLimit (K := K) I).obj.carrier where
   toFun := emSkeletonFun
   inj' := emSkeletonFun_injective K
@@ -1260,7 +1260,7 @@ theorem emCardLower {I : Type u} [LinearOrder I] [Nonempty I] :
 
 /-- Injecting support terms into pairs of a label and a finite support set. -/
 def supportTermToProd {I : Type u} [LinearOrder I]
-    (t : SupportTerm (EMLab K) (emArity K) I) : EMLab K × Finset I :=
+    (t : EMTerm (EMLab K) (emArity K) I) : EMLab K × Finset I :=
   (t.label, Finset.univ.map ⟨t.pos, t.increasing.injective⟩)
 
 theorem supportTermToProd_injective {I : Type u} [LinearOrder I] :
@@ -1276,50 +1276,50 @@ theorem supportTermToProd_injective {I : Type u} [LinearOrder I] :
       Finset.orderEmbOfFin_unique (hset ▸ hs) (fun j => Finset.mem_map.mpr ⟨j, Finset.mem_univ _, rfl⟩) m₂
     rw [h1, h2]
     congr
-  have : (⟨l₁, p₁, m₁⟩ : SupportTerm (EMLab K) (emArity K) I) = ⟨l₁, p₂, m₂⟩ := by
+  have : (⟨l₁, p₁, m₁⟩ : EMTerm (EMLab K) (emArity K) I) = ⟨l₁, p₂, m₂⟩ := by
     subst hp; rfl
   exact this
 
 /-- The upper bound on the cardinality of the model. -/
 theorem emCardUpper {I : Type u} [LinearOrder I] [Nonempty I] :
-    Model.card (emLimit (K := K) I).obj ≤ #I + ls K := by
-  have h_surj : Model.card (emLimit (K := K) I).obj ≤ #(SupportTerm (EMLab K) (emArity K) I) :=
+    Model.card (emLimit (K := K) I).obj ≤ #I + lsNumber K := by
+  have h_surj : Model.card (emLimit (K := K) I).obj ≤ #(EMTerm (EMLab K) (emArity K) I) :=
     Cardinal.mk_le_of_surjective emRealize_surjective
-  have h_inj : #(SupportTerm (EMLab K) (emArity K) I) ≤ #(EMLab K × Finset I) :=
+  have h_inj : #(EMTerm (EMLab K) (emArity K) I) ≤ #(EMLab K × Finset I) :=
     Cardinal.mk_le_of_injective supportTermToProd_injective
   have h_prod : #(EMLab K × Finset I) = #(EMLab K) * #(Finset I) := by
     rw [mk_prod, lift_id, lift_id]
   have h_lab := emLab_small (K := K)
-  have h_ls : aleph0 ≤ ls K := (isLSBound_ls K).1
+  have h_ls : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
   by_cases hI : Infinite I
   · have h_fin : #(Finset I) = #I := mk_finset_of_infinite I
     have h_I_inf : aleph0 ≤ #I := Cardinal.aleph0_le_mk I
-    have h_mul : ls K * #I = max (ls K) #I := mul_eq_max h_ls h_I_inf
+    have h_mul : lsNumber K * #I = max (lsNumber K) #I := mul_eq_max h_ls h_I_inf
     calc
       Model.card (emLimit (K := K) I).obj ≤ #(EMLab K × Finset I) := h_surj.trans h_inj
       _ = #(EMLab K) * #(Finset I) := h_prod
-      _ ≤ ls K * #I := mul_le_mul' h_lab (le_of_eq h_fin)
-      _ = max (ls K) #I := h_mul
-      _ = max #I (ls K) := max_comm _ _
-      _ ≤ #I + ls K := max_le le_self_add le_add_self
+      _ ≤ lsNumber K * #I := mul_le_mul' h_lab (le_of_eq h_fin)
+      _ = max (lsNumber K) #I := h_mul
+      _ = max #I (lsNumber K) := max_comm _ _
+      _ ≤ #I + lsNumber K := max_le le_self_add le_add_self
   · have h_fin : ¬ Infinite I := hI
     haveI : Finite I := not_infinite_iff_finite.mp h_fin
     haveI : Fintype I := Fintype.ofFinite I
     have h_finset : #(Finset I) < aleph0 := Cardinal.lt_aleph0_of_finite (Finset I)
     have h_finset_le : #(Finset I) ≤ aleph0 := le_of_lt h_finset
-    have h_mul : ls K * aleph0 = max (ls K) aleph0 := mul_eq_max h_ls (le_refl _)
+    have h_mul : lsNumber K * aleph0 = max (lsNumber K) aleph0 := mul_eq_max h_ls (le_refl _)
     calc
       Model.card (emLimit (K := K) I).obj ≤ #(EMLab K × Finset I) := h_surj.trans h_inj
       _ = #(EMLab K) * #(Finset I) := h_prod
-      _ ≤ ls K * aleph0 := mul_le_mul' h_lab h_finset_le
-      _ = max (ls K) aleph0 := h_mul
-      _ = ls K := max_eq_left h_ls
-      _ ≤ #I + ls K := le_add_self
+      _ ≤ lsNumber K * aleph0 := mul_le_mul' h_lab h_finset_le
+      _ = max (lsNumber K) aleph0 := h_mul
+      _ = lsNumber K := max_eq_left h_ls
+      _ ≤ #I + lsNumber K := le_add_self
 
 theorem pattern_equiv_of_embeddings {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (f_t : J ↪o I) (f_s : J ↪o I) {n : ℕ}
-    (u : Fin n → SupportTerm (EMLab K) (emArity K) J)
-    (t s : Fin n → SupportTerm (EMLab K) (emArity K) I)
+    (u : Fin n → EMTerm (EMLab K) (emArity K) J)
+    (t s : Fin n → EMTerm (EMLab K) (emArity K) I)
     (ht : ∀ i, mapTerm f_t (u i) = t i)
     (hs : ∀ i, mapTerm f_s (u i) = s i) :
     (∀ i j, emRealize (K := K) (t i) = emRealize (K := K) (t j) ↔
@@ -1375,7 +1375,7 @@ theorem pattern_equiv_of_embeddings {I J : Type u} [LinearOrder I] [LinearOrder 
 
 /-- Equality, function values, and relations on realized terms are determined by the order pattern. -/
 theorem emPatternDetermines {I : Type u} [LinearOrder I] [Nonempty I] {n : ℕ}
-    (t s : Fin n → SupportTerm (EMLab K) (emArity K) I)
+    (t s : Fin n → EMTerm (EMLab K) (emArity K) I)
     (hlabel : ∀ i, (t i).label = (s i).label)
     (heq : ∀ i j (a : Fin (emArity K (t i).label)) (b : Fin (emArity K (t j).label)),
       (t i).pos a = (t j).pos b ↔
@@ -1462,24 +1462,24 @@ theorem emPatternDetermines {I : Type u} [LinearOrder I] [Nonempty I] {n : ℕ}
         rw [hpk] at hspec
         exact hspec
       exact (heq j i b a).mp h_eq
-    let u (i : Fin n) : SupportTerm (EMLab K) (emArity K) J := {
+    let u (i : Fin n) : EMTerm (EMLab K) (emArity K) J := {
       label := (t i).label
       pos := fun a => ⟨(t i).pos a, Finset.mem_image.mpr ⟨⟨i, a⟩, Finset.mem_univ _, rfl⟩⟩
       increasing := fun a b hab => Subtype.mk_lt_mk.mpr ((t i).increasing hab)
     }
     have ht (i : Fin n) : @mapTerm K J I linJ _ f_t (u i) = t i := by
-      apply SupportTerm.ext_of_label_eq (t := @mapTerm K J I linJ _ f_t (u i)) (s := t i) rfl
+      apply EMTerm.ext_of_label_eq (t := @mapTerm K J I linJ _ f_t (u i)) (s := t i) rfl
       intro a; rfl
     have hs (i : Fin n) : @mapTerm K J I linJ _ f_s (u i) = s i := by
-      apply SupportTerm.ext_of_label_eq (t := @mapTerm K J I linJ _ f_s (u i)) (s := s i) (hlabel i)
+      apply EMTerm.ext_of_label_eq (t := @mapTerm K J I linJ _ f_s (u i)) (s := s i) (hlabel i)
       intro a
       exact f_s_apply ⟨i, a⟩
     exact @pattern_equiv_of_embeddings K _ I J _ linJ _ _ f_t f_s n u t s ht hs
 
 /-- The Ehrenfeucht–Mostowski order presentation for an AEC with arbitrarily large models. -/
-noncomputable def emOrderPresentation (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K] :
-    OrderPresentation K where
-  ell := ls K
+noncomputable def emOrderPresentation (K : AbstractElementaryClass.{u}) [HasArbitrarilyLargeModels K] :
+    EMBlueprint K where
+  ell := lsNumber K
   ell_eq := rfl
   lab := EMLab K
   lab_small := emLab_small

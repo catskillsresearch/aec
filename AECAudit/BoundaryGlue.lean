@@ -112,7 +112,7 @@ set_option linter.unusedVariables false in
 theorem lemma_12_3_false :
     ¬ ∀ (K : AbstractElementaryClass.{u}) {n : ℕ}
     {L : Set (Finset (Fin n))} (X Y : GeometricSystem K n L)
-    (h : PrescribedBoundaryIso K X Y) (D : StableDiagram K) {α : Type u}
+    (h : PrescribedBoundaryIso K X Y) (D : StabilizedTypeDiagram K) {α : Type u}
     (xs : α → (X.vertex Finset.univ).carrier)
     (hfrom : ∀ i, ∃ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (x : (X.vertex s).carrier),
       xs i = X.le (Finset.subset_univ s) x)

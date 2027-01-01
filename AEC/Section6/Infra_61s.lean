@@ -171,8 +171,8 @@ occurrence. -/
 theorem orb_moved_occ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (Pd : TermPresentationData W) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-    (hI : #I = μ) {v v' : S.Vertex} (t : SupportTerm (Pd.fs.Lab v) (Pd.fs.arity v) I)
-    (t' : SupportTerm (Pd.fs.Lab v') (Pd.fs.arity v') I)
+    (hI : #I = μ) {v v' : S.Vertex} (t : EMTerm (Pd.fs.Lab v) (Pd.fs.arity v) I)
+    (t' : EMTerm (Pd.fs.Lab v') (Pd.fs.arity v') I)
     (hl : (⟨v, t.label⟩ : Σ w, Pd.fs.Lab w) = ⟨v', t'.label⟩)
     (pos : Fin (Pd.fs.arity v t.label) → I) (hmono : StrictMono pos)
     (hp : ∀ a, pos a = orbPosN Pd.fs ⟨v', t'⟩ a.val) :
@@ -193,15 +193,15 @@ theorem infra_61s_same_profile_diag {K : AbstractElementaryClass.{u}} {S : Syste
     (W : WorkingScheme K S) (Pd : TermPresentationData W) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (hI : #I = μ) {ι ρ : Type u} (hα : #(ι ⊕ ρ) < μ)
-    (tx ty : ι → Σ v, SupportTerm (Pd.fs.Lab v) (Pd.fs.arity v) I)
-    (tc : ρ → Σ v, SupportTerm (Pd.fs.Lab v) (Pd.fs.arity v) I)
+    (tx ty : ι → Σ v, EMTerm (Pd.fs.Lab v) (Pd.fs.arity v) I)
+    (tc : ρ → Σ v, EMTerm (Pd.fs.Lab v) (Pd.fs.arity v) I)
     (h : orbTermProfile Pd.fs (orbTermSupport tc) tx = orbTermProfile Pd.fs (orbTermSupport tc) ty) :
     W.DiagramEq (X := Pd.pres hμ I hI) (Y := Pd.pres hμ I hI)
       (orbTermList Pd hμ I hI (Sum.elim tx tc)) (orbTermList Pd hμ I hI (Sum.elim ty tc)) := by
   have infra_61s_profile_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       {F : TermTemplate K S} (fs : F.FiniteSupport) {ι I : Type u} [LinearOrder I]
       [WellFoundedLT I] [Nonempty I] (P : Set I)
-      (tx ty : ι → Σ v, SupportTerm (fs.Lab v) (fs.arity v) I)
+      (tx ty : ι → Σ v, EMTerm (fs.Lab v) (fs.arity v) I)
       (h : orbTermProfile fs P tx = orbTermProfile fs P ty) :
       ∃ ρ : ↥(P ∪ orbTermPositions tx) ↪o I, (∀ p (hp : p ∈ P), ρ ⟨p, Or.inl hp⟩ = p) ∧
         ∀ i a, ρ ⟨(tx i).2.pos a, Or.inr ⟨i, a, rfl⟩⟩ = orbPosN fs (ty i) a.val := by
@@ -295,7 +295,7 @@ theorem infra_61s_same_profile_diag {K : AbstractElementaryClass.{u}} {S : Syste
   · simp only [orbTermList, Sum.elim_inr]
     congr 2
     refine congrArg (Pd.fs.realize (tc k).1)
-      (SupportTerm.ext_of_label_eq (t := (tc k).2) rfl (fun b => ?_))
+      (EMTerm.ext_of_label_eq (t := (tc k).2) rfl (fun b => ?_))
     exact (hfixP _ ⟨k, b, rfl⟩).symm
 
 end

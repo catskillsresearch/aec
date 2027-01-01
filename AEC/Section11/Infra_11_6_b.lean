@@ -29,8 +29,8 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false in
 /-- Proposition 11.6(1): every relative basis at an active label has cardinality `μ`. -/
-theorem infra_11_6_rank (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+theorem infra_11_6_rank (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∀ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →
       Prop116Rank T n L μ := by
   classical
@@ -105,8 +105,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Every tiled datum at a sufficiently large `µ` presents a pointed system uniform at `µ`. -/
-theorem infra_11_6_presents (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+theorem infra_11_6_presents (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∀ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →
       Prop116Presents T n L μ := by
   /- aec.tex 4406-4410, via `TiledSystem.lean`: the vertices `X_s = E(I_s)` with their
@@ -158,8 +158,8 @@ open FirstOrder Cardinal
 tiles, the image of the old piece at `s` extends to a basis over the relative span with at least
 `µ` further points: the strict-growth argument of clause (1), begun over the cut keeping the old
 `t`-tile, adjoins the `µ` fresh points of the tile one at a time. -/
-theorem rich_label_gain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+theorem rich_label_gain (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {T : PointedOrderTemplate D} {n : ℕ} {L : Set (Finset (Fin n))} {σ : ActiveLabel L ↪ ℕ}
     {d : TiledOrders T.J₀ σ} {lam μ : Cardinal.{u}} (hlam : lam ≤ μ) (hinf : ℵ₀ ≤ μ)
     (noPair : ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
@@ -236,8 +236,8 @@ theorem rich_label_gain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
       ⟨hsub (Or.inl hy), Set.disjoint_left.1 hdisj hy⟩
 
 /-- Proposition 11.6(3). -/
-theorem infra_11_6_rich (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+theorem infra_11_6_rich (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∀ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u}, ∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →
       Prop116Rich T n L μ := by
   /- aec.tex 4420: enlarge every tile by `µ` fresh points (`TiledOrders.enlarge`, buffers

@@ -17,7 +17,7 @@ public import AEC.Section3.ReversalKill
 public import AEC.Section3.RenamingKill
 public import AEC.Section3.OrbitName
 public import AEC.Section3.OrbitRecord
-public import AEC.Section2.SupportTerm
+public import AEC.Section2.EMTerm
 public import AEC.Section3.Cut
 public import AEC.Section3.Segment
 public import AEC.Section3.ShortOrbit
@@ -26,7 +26,7 @@ public import AEC.Section3.IndecomposableSegment
 public import AEC.Section3.UniformOrbitBound
 public import AEC.Section3.Profile
 public import AEC.Section3.Alignment
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section2.DirectedLimit
 public import AEC.Section2.Results
 public import Mathlib.SetTheory.Cardinal.Regular
@@ -110,17 +110,17 @@ records, depending only on `ℓ` and `θ`, with `|Rθ| ≤ B(ℓ, θ) := 2^{2^{�
 categoricity cardinal `κ ≥ max(ℓ, θ⁺)`, the set of automorphism orbits of `θ`-tuples in its
 model has cardinality at most `B(ℓ, θ)`. This applies also when `κ` is singular. If `|δ| = κ`
 and `cf(δ) > θ`, each realized record in `E(H(δ))` determines exactly one such model orbit. -/
-theorem lemma_3_6 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem lemma_3_6 (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ : Cardinal.{u}) (hθ : aleph0 ≤ θ) :
     ∃ (R : Type u) (decode : R → OrbitRecord E.lab E.arity),
-      #R ≤ orbitRecordBound (ls K) θ ∧
+      #R ≤ orbitRecordBound (lsNumber K) θ ∧
       (∀ r, #(decode r).index ≤ θ ∧ #(decode r).slot ≤ θ) ∧
       (∀ rec : OrbitRecord E.lab E.arity, #rec.index ≤ θ → #rec.slot ≤ θ →
         ∃ r, OrbitRecord.Same rec (decode r)) ∧
-      ∀ (κ : Cardinal.{u}), max (ls K) (Order.succ θ) ≤ κ → Categorical K κ →
+      ∀ (κ : Cardinal.{u}), max (lsNumber K) (Order.succ θ) ≤ κ → Categorical K κ →
         (∀ (M : Model K.τ) {ι : Type u}, K.Mem M → Model.card M = κ → #ι ≤ θ →
           ∃ code : (ι → M.carrier) → R,
-            ∀ xs ys, code xs = code ys ↔ SameAutOrbit K M xs ys) ∧
+            ∀ xs ys, code xs = code ys ↔ SameAutomorphismOrbit K M xs ys) ∧
         ∀ (δ : _root_.Ordinal.{u}), δ.card = κ → θ < Ordinal.cof δ →
           ∃ (I : Type u) (_ : LinearOrder I) (_ : Nonempty I) (e : HOrder δ ≃o I),
             Model.card (E.obj I) = κ ∧
@@ -130,18 +130,18 @@ theorem lemma_3_6 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
                 (xs ys : rec.index → (E.obj I).carrier),
                 RealizesOrbitRecord (I := I) E rec place₁ xs →
                 RealizesOrbitRecord (I := I) E rec place₂ ys →
-                SameAutOrbit K (E.obj I) xs ys := by
+                SameAutomorphismOrbit K (E.obj I) xs ys := by
   classical
   let R := CanonicalRecord E.lab E.arity θ
   let decode : R → OrbitRecord E.lab E.arity := CanonicalRecord.toOrbitRecord
-  have hell : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have hlab : #E.lab ≤ ls K := by simpa [E.ell_eq] using E.lab_small
+  have hell : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have hlab : #E.lab ≤ lsNumber K := by simpa [E.ell_eq] using E.lab_small
   refine ⟨R, decode,
-    mk_canonicalRecord_le_orbitRecordBound (arity := E.arity) θ (ls K) hlab hθ hell,
+    mk_canonicalRecord_le_orbitRecordBound (arity := E.arity) θ (lsNumber K) hlab hθ hell,
     fun r => ⟨canonical_record_card_index r, canonical_record_card_slot r⟩,
     fun rec hidx hslt => canonical_record_covers rec hidx hslt, ?_⟩
   intro κ hκle hcat
-  have hlsκ : ls K ≤ κ := le_trans (le_max_left _ _) hκle
+  have hlsκ : lsNumber K ≤ κ := le_trans (le_max_left _ _) hκle
   have hsuccκ : Order.succ θ ≤ κ := le_trans (le_max_right _ _) hκle
   have hκinf : aleph0 ≤ κ := le_trans hell hlsκ
   refine ⟨?coding, ?orbits⟩
@@ -247,9 +247,9 @@ theorem lemma_3_8 (θ a : Cardinal.{u}) (β δ : _root_.Ordinal.{u})
 `μ` and a cofinal family of presentations of the model of size `a` share one profile, every
 set of size at most `a` in a copy of the large model sits in a strong submodel of size `a`
 whose `θ`-tuple orbit names agree with the names computed in the large model. -/
-theorem proposition_3_9 (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+theorem proposition_3_9 (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
     (θ a μ : Cardinal.{u}) (N : OrbitNaming K θ)
-    (hθ : aleph0 ≤ θ) (ha : max (ls K) (Order.succ θ) ≤ a) (hμ : a < μ)
+    (hθ : aleph0 ≤ θ) (ha : max (lsNumber K) (Order.succ θ) ≤ a) (hμ : a < μ)
     (hcatA : Categorical K a) (hcatμ : Categorical K μ)
     (P : CommonProfileSetup K E θ a μ N hθ) :
     ∀ (M : Model K.τ) (hM : K.Mem M), Model.card M = μ →
@@ -262,14 +262,14 @@ theorem proposition_3_9 (K : AbstractElementaryClass.{u}) (E : OrderPresentation
               N.name (M := M) (ι := ι) hM (fun i => f (xs i)) hι := by
   classical
   intro M hM hMcard S hS
-  have hls : ls K ≤ a := (le_max_left _ _).trans ha
+  have hls : lsNumber K ≤ a := (le_max_left _ _).trans ha
   have hsucc : Order.succ θ ≤ a := (le_max_right _ _).trans ha
   have haleph_a : aleph0 ≤ a := hθ.trans ((Order.lt_succ θ).le.trans hsucc)
   have hβlim : Order.IsSuccLimit P.β :=
     Ordinal.one_lt_cof_iff.1 (lt_of_le_of_lt (one_le_aleph0.trans haleph_a) P.β_cof_a)
   obtain ⟨I, _, _, eI, hIcard⟩ := horderSmallCopy hβlim P.β_card
   have hImem := orderPresentation_obj_mem E I
-  have hlsμ : ls K ≤ μ := hls.trans hμ.le
+  have hlsμ : lsNumber K ≤ μ := hls.trans hμ.le
   have hEμ := orderPresentation_obj_card E hIcard hlsμ (haleph_a.trans hμ.le)
   obtain ⟨φ⟩ := hcatμ.unique_model M (E.obj I) hM hImem hMcard hEμ
   let S' : Set (E.obj I).carrier := φ '' S
@@ -363,10 +363,10 @@ theorem proposition_3_9 (K : AbstractElementaryClass.{u}) (E : OrderPresentation
     have hy : embIJ y = x' := by
       dsimp [embIJ, y]
       rw [E.realize_map]
-      have hterm : SupportTerm.mk t.label
+      have hterm : EMTerm.mk t.label
           (softPush eJ eI φH ∘ posJ)
           ((softPush eJ eI φH).strictMono.comp hinc) = t := by
-        refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+        refine EMTerm.ext_of_label_eq rfl fun k => ?_
         change eI (φH (eJ.symm (eJ (Classical.choose (hpos_range k))))) = t.pos k
         rw [OrderIso.symm_apply_apply, Classical.choose_spec (hpos_range k),
           OrderIso.apply_symm_apply]
@@ -418,7 +418,7 @@ theorem theorem_3_11 (K : AbstractElementaryClass.{u}) (θ : Cardinal.{u}) (hθ 
   · -- Unbounded failures: eliminate via profiles + Prop 3.9 renaming (text.md 180–202).
     push Not at hB
     have hUnb : ∀ B : Cardinal.{u}, ∃ κ, FailsReversal K θ κ ∧ B < κ := hB
-    have : ArbitrarilyLarge K := arbitrarilyLarge_of_unbounded_fails K θ hUnb
+    have : HasArbitrarilyLargeModels K := arbitrarilyLarge_of_unbounded_fails K θ hUnb
     obtain ⟨E, _, _⟩ := @theorem_2_6 K this
     -- Index-normalized naming: tuples of every index type are named through index sets
     -- `S ⊆ θ`, so one record-to-name function computes all names (ReversalKill.lean).

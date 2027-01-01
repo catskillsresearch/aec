@@ -27,16 +27,16 @@ variable {P : SingleModelData K} {ℓ : Cardinal.{u}} {hℓ : ℓ ∈ P.eligible
 
 /-- A tuple over `A` re-based over `X` along an arrow into its host (same host and values). -/
 def infra_78_withIncl {X A : P.scheme.Object ℓ hℓ}
-    (t : TupleOver K oneVertexShape P.scheme hℓ A)
+    (t : GaloisTypeRep K oneVertexShape P.scheme hℓ A)
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ X) (P.scheme.asSystem t.hν t.host)) :
-    TupleOver K oneVertexShape P.scheme hℓ X :=
+    GaloisTypeRep K oneVertexShape P.scheme hℓ X :=
   ⟨t.ν, t.hν, t.host, g, trivial, t.idx, t.val⟩
 
 /-- **Galois types under base change (proved).** If `g_k = φ ≫ incl t_k` pointwise, a Galois
 type identity over `A` gives the same identity over `X`. -/
 theorem infra_78_sgt_base_change {X A : P.scheme.Object ℓ hℓ}
     (φ : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ X) (P.scheme.asSystem hℓ A))
-    (t1 t2 : TupleOver K oneVertexShape P.scheme hℓ A) {idx : Type u}
+    (t1 t2 : GaloisTypeRep K oneVertexShape P.scheme hℓ A) {idx : Type u}
     (e1 : t1.idx ≃ idx) (e2 : t2.idx ≃ idx)
     (g1 : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ X) (P.scheme.asSystem t1.hν t1.host))
     (g2 : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ X) (P.scheme.asSystem t2.hν t2.host))
@@ -79,7 +79,7 @@ inclusion `g` agreeing pointwise with `φ ≫ incl t`. -/
 theorem infra_78_iso_rename_gen {X A : P.scheme.Object ℓ hℓ}
     (φ : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ X) (P.scheme.asSystem hℓ A))
     (hφ : P.scheme.IsStructIso (X := X) (Y := A) φ)
-    (t : TupleOver K oneVertexShape P.scheme hℓ A) {uIdx cIdx : Type u}
+    (t : GaloisTypeRep K oneVertexShape P.scheme hℓ A) {uIdx cIdx : Type u}
     (e : t.idx ≃ uIdx ⊕ cIdx)
     (g : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ X) (P.scheme.asSystem t.hν t.host))
     (hg : ∀ x, g.onVertex PUnit.unit x =
@@ -93,7 +93,7 @@ theorem infra_78_iso_rename_gen {X A : P.scheme.Object ℓ hℓ}
     fun j => ⟨(Z j).1, ψ.onVertex (Z j).1 (Z j).2⟩
   refine ⟨ι, Z', hι, ?_⟩
   intro q e' hqν hsg hdeq
-  let qA : TupleOver K oneVertexShape P.scheme hℓ A :=
+  let qA : GaloisTypeRep K oneVertexShape P.scheme hℓ A :=
     infra_78_withIncl q (SystemArrow.comp ψ q.incl)
   have hsgA : SameGaloisType (t.marginal e) (qA.marginal e') (Equiv.refl uIdx)
       (Equiv.refl uIdx) :=
@@ -129,7 +129,7 @@ with inclusion `φ ≫ incl t` is relatively isolated iff `t` is. -/
 theorem infra_78_iso_rename {X A : P.scheme.Object ℓ hℓ}
     (φ : SystemArrow K oneVertexShape (P.scheme.asSystem hℓ X) (P.scheme.asSystem hℓ A))
     (hφ : P.scheme.IsStructIso (X := X) (Y := A) φ)
-    (t : TupleOver K oneVertexShape P.scheme hℓ A) {uIdx cIdx : Type u}
+    (t : GaloisTypeRep K oneVertexShape P.scheme hℓ A) {uIdx cIdx : Type u}
     (e : t.idx ≃ uIdx ⊕ cIdx) :
     IsRelativelyIsolated (infra_78_withIncl t (SystemArrow.comp φ t.incl)) e ↔
       IsRelativelyIsolated t e := by
@@ -159,7 +159,7 @@ theorem infra_78_iso_rename_asTuple {X A U : P.scheme.Object ℓ hℓ}
     (c : J → Occurrence K oneVertexShape (P.scheme.asSystem hℓ U))
     (hiso : IsRelativelyIsolated
       (⟨ℓ, hℓ, U, gu, trivial, uIdx ⊕ J, Sum.elim bU c⟩ :
-        TupleOver K oneVertexShape P.scheme hℓ A) (Equiv.refl (uIdx ⊕ J))) :
+        GaloisTypeRep K oneVertexShape P.scheme hℓ A) (Equiv.refl (uIdx ⊕ J))) :
     IsRelativelyIsolated (asTuple (SystemArrow.comp φ gu) trivial (seqJoint bU c))
       (Equiv.refl (uIdx ⊕ J)) := by
   have h := (infra_78_iso_rename φ hφ _ _).2 hiso

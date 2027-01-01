@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section10.MinimalData
+public import AEC.Section10.MinimalTypeData
 
 /-!
 # Products of copies of the minimal type (Definition 10.3)
@@ -24,7 +24,7 @@ open FirstOrder Cardinal
 
 /-- **Definition 10.3** (products of copies of `p₀`) inside a model, by Proposition 6.12's
 construction. -/
-inductive MinimalData.SemProductIn {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+inductive MinimalTypeData.SemProductIn {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) :
     List M.carrier → Prop
   | nil : D.SemProductIn M f []
@@ -41,7 +41,7 @@ inductive MinimalData.SemProductIn {K : AbstractElementaryClass.{u}} (D : Minima
 /-- **Definition 10.3** (independence): the type over `M₀` of the list, computed in a strong
 section of size `λ₀` containing `M₀` and the entries, is the product of copies of `p₀`
 (aec.tex 3961). -/
-def MinimalData.SemProduct {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+def MinimalTypeData.SemProduct {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (xs : List M.carrier) :
     Prop :=
   xs = [] ∨ ∃ (S : Model K.τ) (s : Language.Embedding K.τ S.carrier M.carrier)
@@ -53,7 +53,7 @@ def MinimalData.SemProduct {K : AbstractElementaryClass.{u}} (D : MinimalData K)
 and reflects it (aec.tex 3963 "The embeddings into that section preserve their types over
 $ M_{0}.$ ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite
 independence"; 3963 "These definitions do not depend on the section"). -/
-def MinimalData.RealizesStrong {K : AbstractElementaryClass.{u}} (D : MinimalData K) : Prop :=
+def MinimalTypeData.RealizesStrong {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) : Prop :=
   ∀ (M N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
     (g : Language.Embedding K.τ M.carrier N.carrier) (a : M.carrier),
     K.Mem M → K.Mem N → K.Strong f → K.Strong g →
@@ -62,7 +62,7 @@ def MinimalData.RealizesStrong {K : AbstractElementaryClass.{u}} (D : MinimalDat
 /-- Realization of `p₀` is witnessed in a strong section of size `λ₀` (aec.tex 3961 "$ a \in P(M) $
 means that in a strong section $ N \le\_K M $ of size $\lambda\_0 $ containing $ M\_0 \cup \{a\}$, the
 type $\mathrm{tp}(a/M\_0) $ is $ p\_0 $"). -/
-def MinimalData.RealizesLocal {K : AbstractElementaryClass.{u}} (D : MinimalData K) : Prop :=
+def MinimalTypeData.RealizesLocal {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) : Prop :=
   ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (a : M.carrier),
     D.realizes M f a →
     ∃ (S : Model K.τ) (s : Language.Embedding K.τ S.carrier M.carrier)
@@ -70,9 +70,9 @@ def MinimalData.RealizesLocal {K : AbstractElementaryClass.{u}} (D : MinimalData
       K.Mem S ∧ K.Strong s ∧ K.Strong fS ∧ Model.card S = D.lam0 ∧ (∀ m, s (fS m) = f m) ∧
       s b = a ∧ D.realizes S fS b
 
-namespace MinimalData.SemProductIn
+namespace MinimalTypeData.SemProductIn
 
-variable {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+variable {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
 
 /-- A singleton product is a realization of `p₀`. -/
 theorem singleton_iff (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
@@ -92,11 +92,11 @@ theorem singleton_iff (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier
       · simp at hl
   · exact single a
 
-end MinimalData.SemProductIn
+end MinimalTypeData.SemProductIn
 
-namespace MinimalData.SemProduct
+namespace MinimalTypeData.SemProduct
 
-variable {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+variable {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
 
 /-- A singleton list is independent exactly when its entry realizes `p₀`. -/
 theorem singleton_iff (hreal : D.RealizesStrong) (hloc : D.RealizesLocal) (M : Model K.τ)
@@ -109,7 +109,7 @@ theorem singleton_iff (hreal : D.RealizesStrong) (hloc : D.RealizesLocal) (M : M
       · simp at hys
       · simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at hys
         subst hys
-        have hb := (MinimalData.SemProductIn.singleton_iff D S fS b).mp hp
+        have hb := (MinimalTypeData.SemProductIn.singleton_iff D S fS b).mp hp
         have h2 := (hreal S M fS s b hS (K.strong_mem_cod _ hs) hfS hs).mp hb
         have he : s.comp fS = f := by
           ext m
@@ -119,14 +119,14 @@ theorem singleton_iff (hreal : D.RealizesStrong) (hloc : D.RealizesLocal) (M : M
   · intro ha
     obtain ⟨S, s, fS, b, hS, hs, hfS, hSc, hsf, hb, hr⟩ := hloc M f a ha
     exact Or.inr ⟨S, s, fS, [b], hS, hs, hfS, hSc, hsf,
-      (MinimalData.SemProductIn.singleton_iff D S fS b).mpr hr, by simp [hb]⟩
+      (MinimalTypeData.SemProductIn.singleton_iff D S fS b).mpr hr, by simp [hb]⟩
 
 /-- The empty list is independent. -/
 theorem nil (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) :
     D.SemProduct M f [] :=
   Or.inl rfl
 
-end MinimalData.SemProduct
+end MinimalTypeData.SemProduct
 
 end
 end AEC

@@ -39,8 +39,8 @@ private theorem preimageList_map {α β : Type u} (g : α → β) (l : List β)
 
 /-- If `S` does not force `x`, the type of `x` over a model containing `S` is the free lift of
 `p₀` (Proposition 10.2), hence `x` has product type with `S` over `M₀` (Proposition 6.12). -/
-theorem infra_10_4_omit_to_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_4_omit_to_indep (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hincl : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
     (xs : List M.carrier) (x : M.carrier) (hI : FiniteIndependent D M incl xs)
@@ -180,8 +180,8 @@ private theorem mem_of_map_inj {α β : Type u} {g : α → β} (hg : Function.I
     obtain ⟨a', ha', he⟩ := List.mem_map.mp h
     exact hg he ▸ ha'
 
-theorem infra_10_4_pair_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
+theorem infra_10_4_pair_product (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (xs : List M.carrier) (x : M.carrier) (hI : FiniteIndependent D M incl xs)
     (hindep : IndependentlyExtends (pointIndep D M incl) x {y | y ∈ xs})
@@ -243,17 +243,17 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_4_section (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K)
+theorem infra_10_4_section (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K)
     (M : Model K.τ) (incl : Language.Embedding K.τ D.M0.carrier M.carrier)
     (hM : K.Mem M) (hstrong : K.Strong incl) (hcard : D.lam0 ≤ Model.card M)
-    (hls0 : ls K ≤ D.lam0) (F : Set M.carrier) (hF : F.Finite) (x : M.carrier) :
+    (hls0 : lsNumber K ≤ D.lam0) (F : Set M.carrier) (hF : F.Finite) (x : M.carrier) :
     ∃ (N : Model K.τ) (g : Language.Embedding K.τ N.carrier M.carrier)
       (f0 : Language.Embedding K.τ D.M0.carrier N.carrier) (b : N.carrier),
       K.Mem N ∧ K.Strong g ∧ K.Strong f0 ∧ Model.card N = D.lam0 ∧
       g.comp f0 = incl ∧ g b = x ∧ ∀ a ∈ F, ∃ c, g c = a := by
   classical
-  have hinf : ℵ₀ ≤ D.lam0 := (isLSBound_ls K).1.trans hls0
+  have hinf : ℵ₀ ≤ D.lam0 := (hasLSTBound_lsNumber K).1.trans hls0
   let covered : Set M.carrier := Set.range incl ∪ (F ∪ {x})
   have hrange : #(Set.range (⇑incl)) ≤ D.lam0 := by
     calc

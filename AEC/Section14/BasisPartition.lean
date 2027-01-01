@@ -24,7 +24,7 @@ open FirstOrder Cardinal
 /-- The pieces `H` are pairwise disjoint in the top and their union there is independent in the
 sense of Definition 10.3 (every finite subset is finitely independent). -/
 def GeometricSystem.IsPointed.IsBasisPartition {K : AbstractElementaryClass.{u}}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L}
     (PX : X.IsPointed D) (H : ∀ s, s ∈ L → Set (X.vertex s).carrier) : Prop :=
   (∀ s (hs : s ∈ L) t (ht : t ∈ L), s ≠ t →
     Disjoint (X.le (Finset.subset_univ s) '' H s hs) (X.le (Finset.subset_univ t) '' H t ht)) ∧

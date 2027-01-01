@@ -82,7 +82,7 @@ REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): new stub carrying the sm
 that `infra_82_mixed_reflect_types` hands to the small pair isomorphism test; the second
 approximation list `Z₂` and the joint copy are threaded from `infra_82_mixed_reflect_above`. -/
 theorem infra_82_reflect_small_type {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W) (hpack : IsWorkingPackage W)
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
@@ -224,7 +224,7 @@ section
 - REPAIR OF STUB DECOMPOSITION (not of the paper): returns an eligible subclass `T` of `R`
   instead of a threshold `θ` (the Lemma 7.2 closure refinement, 2816 "at sufficiently closed
   eligible levels", is a refinement, as in `infra_82_mixed_preserve_lift_list`), and threads
-  `[CategoricalUnbounded K]` and `hTA : P.TiedAlongGeneral` (Definition 8.1, as in `lemma_8_2`).
+  `[CategoricalInUnboundedlyMany K]` and `hTA : P.TiedAlongGeneral` (Definition 8.1, as in `lemma_8_2`).
 -/
 
 
@@ -304,7 +304,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W)
@@ -321,7 +321,7 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i))) := by
   have infra_82_mixed_preserve_compute_type {K : AbstractElementaryClass.{u}}
-      {S : SystemShape.{u}} [CategoricalUnbounded K]
+      {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
       (W : WorkingScheme K S) (P : StationaryPrescription K S W)
       (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
       (hTA : P.TiedAlongGeneral)
@@ -363,7 +363,7 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
                       (fun i => f₂.onY.mapOcc (t₂ i)))
                     (Equiv.refl (ι ⊕ N₁.bIdx)) (Equiv.refl (ι ⊕ N₁.bIdx)) := by
     have infra_82_mixed_compute_marg {K : AbstractElementaryClass.{u}}
-        {S : SystemShape.{u}} [CategoricalUnbounded K]
+        {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
         (W : WorkingScheme K S) (P : StationaryPrescription K S W)
         (hpack : IsWorkingPackage W) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
         (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
@@ -376,10 +376,10 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
               (∀ v, Function.Bijective (e.onVertex v)) →
               SameGaloisType
                 (⟨N₁.μ, N₁.hμ, N₁.Y, N₁.incl, N₁.incl_arrow, M₁.bIdx,
-                  fun k => N₁.b (f₁.markMap k)⟩ : TupleOver K S W N₁.hμ N₁.X)
+                  fun k => N₁.b (f₁.markMap k)⟩ : GaloisTypeRep K S W N₁.hμ N₁.X)
                 (⟨N₂.μ, N₂.hμ, N₂.Y, SystemArrow.comp e N₂.incl,
                   W.comp e N₂.incl he N₂.incl_arrow, M₁.bIdx,
-                  fun k => N₂.b (f₂.markMap (α.markMap k))⟩ : TupleOver K S W N₁.hμ N₁.X)
+                  fun k => N₂.b (f₂.markMap (α.markMap k))⟩ : GaloisTypeRep K S W N₁.hμ N₁.X)
                 (Equiv.refl _) (Equiv.refl _) := by
       obtain ⟨T1, hT1, hpos⟩ := infra_82_mark_positional_general W P hpack hTA R hR
       have hR1 : EligibleSubclass W.eligible T1 := EligibleSubclass.trans hT1 hR
@@ -443,7 +443,7 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
       (Equiv.refl _) (Equiv.refl _) Z hlt.le hMA hNA hidx rfl rfl hZ
       (infra_82_joint_ext f₁ t₁) hMark
     -- the competitor, read over `N₁.X` along `e`
-    let q' : TupleOver K S W N₁.hμ N₁.X :=
+    let q' : GaloisTypeRep K S W N₁.hμ N₁.X :=
       ⟨N₂.μ, N₂.hμ, N₂.Y, SystemArrow.comp e N₂.incl, W.comp e N₂.incl he N₂.incl_arrow,
         M₁.bIdx ⊕ ι,
         seqJoint (fun k => N₂.b (f₂.markMap (α.markMap k))) (fun i => f₂.onY.mapOcc (t₂ i))⟩
@@ -486,7 +486,7 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
       rw [Equiv.apply_symm_apply] at h
       exact h
   have infra_82_mixed_preserve_compute {K : AbstractElementaryClass.{u}}
-      {S : SystemShape.{u}} [CategoricalUnbounded K]
+      {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
       (W : WorkingScheme K S) (P : StationaryPrescription K S W)
       (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
       (hTA : P.TiedAlongGeneral)
@@ -631,7 +631,7 @@ second small approximation list `Z₂` of `(b₂, t₂)` (3331 "realize a copy o
 second small approximation list"). Those are now hypotheses, with the large pair isomorphism `β` of
 the orbit hypothesis given by its components (`PairOrbitEq`), exactly as the caller
 `infra_82_mixed_reflect_above` has them. The levels are those of an eligible subclass `T` of `R`;
-`[CategoricalUnbounded K]` and the Definition 8.1 hypothesis `hTA` (3303) are threaded as in
+`[CategoricalInUnboundedlyMany K]` and the Definition 8.1 hypothesis `hTA` (3303) are threaded as in
 `infra_82_mixed_preserve_lift_list`.
 REPAIR OF STUB DECOMPOSITION (Dec 8, second): "Apply the small pair isomorphism test" is
 `infra_82_mixed_preserve_test` (via `infra_82_pointed_eligible`), which needs `hcompIso : IsOrdinaryScheme W`
@@ -644,7 +644,7 @@ intersections or on bases" (no extra isomorphism condition, i.e. `IsOrdinarySche
 (`hElig`). Proof: the small-level type match is `infra_82_reflect_small_type`; the base entries follow
 from it (as at the end of `infra_82_mixed_preserve_compute`); then the small pair isomorphism test. -/
 theorem infra_82_mixed_reflect_types {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
@@ -730,7 +730,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_82_mixed_preserve_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W)
@@ -772,7 +772,7 @@ open FirstOrder Cardinal
 
 /-- Assembly of the reflection paragraph of Lemma 8.2 (aec.tex 3331, 3333).
 REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): returns an eligible subclass of `R` (the
-types step `infra_82_mixed_reflect_types` now does), with `[CategoricalUnbounded K]` and `hTA`; the
+types step `infra_82_mixed_reflect_types` now does), with `[CategoricalInUnboundedlyMany K]` and `hTA`; the
 types step receives the matched lists and the small isomorphism built here.
 REPAIR OF STUB DECOMPOSITION (Dec 8, second; not of the paper): the copy is realized over the second
 small approximation list `Z₂` (3331 "realize a copy of this list over the second small approximation
@@ -780,7 +780,7 @@ list"), taken from all-domination of the second pair, and `hcompIso`, `hElig` (s
 Section 8, aec.tex 3301; see `infra_82_mixed_reflect_types`) are threaded to the small pair
 isomorphism test. -/
 theorem infra_82_mixed_reflect_above {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
@@ -863,7 +863,7 @@ open FirstOrder Cardinal
 preserved and reflected"). REPAIR OF STUB DECOMPOSITION (Dec 8): takes the Section 8 standing
 assumptions `hcompIso`, `hElig` (aec.tex 3301), needed by the small pair isomorphism test. -/
 theorem infra_82_mixed_reflect_general {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
     (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)

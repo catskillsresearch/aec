@@ -31,14 +31,14 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 stage: an isolating fragment at the smaller base pushes to the larger base once
 the marginal is tied free and the actual extension has the same small-base type. -/
 theorem infra_85_isolating_fragment_of_mixed
-    [CategoricalUnbounded K] (hW : IsWorkingPackage W)
+    [CategoricalInUnboundedlyMany K] (hW : IsWorkingPackage W)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
       ∀ {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
         {A : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+        (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B)
         (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u}
         (e : q.idx ≃ uIdx ⊕ cIdx) {wι : Type u}
         (Z : wι → Occurrence K S (W.asSystem hν A)),
@@ -98,12 +98,12 @@ private theorem cofinal_ordinal (I : Type u) [LinearOrder I] [Nonempty I] :
 
 /-- Finite stationary continuity for the prescribed mark on an ordinal chain.
 The tuple is read in the actual union host, not in a chosen proper stage. -/
-theorem infra_85_mark_at_limit [CategoricalUnbounded K]
+theorem infra_85_mark_at_limit [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
-      ∀ μ, μ ∈ R → ∀ (hμ : μ ∈ W.eligible) (C : General.SameLevelChain W hμ)
-        (q : TupleOver K S W hμ C.unionObj), q.ν = μ → Finite q.idx →
+      ∀ μ, μ ∈ R → ∀ (hμ : μ ∈ W.eligible) (C : General.LevelKChain W hμ)
+        (q : GaloisTypeRep K S W hμ C.unionObj), q.ν = μ → Finite q.idx →
         (∀ i (hi : i < C.δ), ∃ e,
           SameGaloisType (q.restrict (C.toUnion i hi) (C.toUnion_arrow i hi))
             (P.assign hμ (C.obj i hi)) e (Equiv.refl _)) →
@@ -128,9 +128,9 @@ theorem infra_85_mark_at_limit [CategoricalUnbounded K]
       have hs' : #((P.assign hμ (C.obj i hi)).idx ⊕ β) < μ := by
         rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id,
           ← Cardinal.mk_congr e]
-        simpa only [Cardinal.mk_sum, Cardinal.lift_id, TupleOver.restrict] using hs
+        simpa only [Cardinal.mk_sum, Cardinal.lift_id, GaloisTypeRep.restrict] using hs
       have d := infra_79s_diagramEq_of_sameGalois he Z
-        (by simpa only [TupleOver.restrict, hq] using hs')
+        (by simpa only [GaloisTypeRep.restrict, hq] using hs')
         (by simpa only [P.assign_level] using hs')
       refine infra_79s_dEq_transport d (Equiv.sumCongr e (Equiv.refl β)) ?_ ?_
       · rintro (j | j)
@@ -145,7 +145,7 @@ theorem infra_85_mark_at_limit [CategoricalUnbounded K]
 
 /-- Finite stationary continuity also applies to a nonempty linear-order chain.
 Only the base cocone must cover; the index set need not be bounded by the level. -/
-theorem infra_85_mark_on_chain [CategoricalUnbounded K]
+theorem infra_85_mark_on_chain [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
@@ -162,7 +162,7 @@ theorem infra_85_mark_on_chain [CategoricalUnbounded K]
           (hleg : ∀ i, W.permitted (X := obj i) (Y := X) (leg i)),
         (∀ i j (h : i ≤ j), SystemArrow.comp (step i j h) (leg j) = leg i) →
         (∀ v (x : ((W.asSystem hμ X).obj v).carrier), ∃ i y, (leg i).onVertex v y = x) →
-        ∀ q : TupleOver K S W hμ X, q.ν = μ → Finite q.idx →
+        ∀ q : GaloisTypeRep K S W hμ X, q.ν = μ → Finite q.idx →
         (∀ i, ∃ e, SameGaloisType (q.restrict (leg i) (hleg i))
           (P.assign (eligible i) (obj i)) e (Equiv.refl _)) →
         ∃ e, SameGaloisType q (P.assign hμ X) e (Equiv.refl _) := by
@@ -173,7 +173,7 @@ theorem infra_85_mark_on_chain [CategoricalUnbounded K]
   have heq : level = fun _ => μ := funext hlevel
   subst level
   obtain ⟨δ, hδ, hlim, f, hf, hcof⟩ := cofinal_ordinal I
-  let D : General.SameLevelChain W hμ :=
+  let D : General.LevelKChain W hμ :=
     { δ := δ
       hlim := ⟨hδ, hlim⟩
       obj := fun i hi => obj (f i hi)
@@ -195,7 +195,7 @@ theorem infra_85_mark_on_chain [CategoricalUnbounded K]
 
 private theorem isolated_of_same_type (hW : IsWorkingPackage W)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hap : General.AmalgamationAt W hμ)
-    {A : W.Object μ hμ} {q r : TupleOver K S W hμ A} {β γ : Type u}
+    {A : W.Object μ hμ} {q r : GaloisTypeRep K S W hμ A} {β γ : Type u}
     (e : q.idx ≃ β ⊕ γ) (f : r.idx ≃ β ⊕ γ)
     (hq : q.ν = μ) (hr : r.ν = μ) (hlen : #(β ⊕ γ) < μ)
     (h : SameGaloisType q r e f) (hi : IsRelativelyIsolated r f) :
@@ -298,7 +298,7 @@ theorem dominated_of_transfer (hW : IsWorkingPackage W)
 end MarkedChain85.RawUnion
 
 /-- Finite mark continuity on a subclass chosen before induction on the chain. -/
-theorem infra_85_union_mark_subclass [CategoricalUnbounded K]
+theorem infra_85_union_mark_subclass [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
@@ -331,7 +331,7 @@ theorem infra_85_union_mark_subclass [CategoricalUnbounded K]
 
 /-- Theorem 7.9 supplies the all-dominated comparison object with the same finite
 mark type as the raw union. It does not yet identify tuples extending the mark. -/
-theorem infra_85_comparison_object [CategoricalUnbounded K]
+theorem infra_85_comparison_object [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (T5 : Set Cardinal.{u})
     (hT5 : EligibleSubclass W.eligible T5) (Cl : General.LevelClosure W T5) :
     ∃ R, EligibleSubclass T5 R ∧
@@ -388,7 +388,7 @@ structure RetractedComparison85 {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible}
 
 /-- Equation (9) at a retraction-closed limit follows from the two applications
 of Lemma 6.17 and uniqueness of the mixed tied-free lift. -/
-theorem infra_85_types_of_retractions [CategoricalUnbounded K]
+theorem infra_85_types_of_retractions [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (T5 : Set Cardinal.{u})
     (hT5 : EligibleSubclass W.eligible T5) (Cl : General.LevelClosure W T5) :
     ∃ R, EligibleSubclass T5 R ∧
@@ -426,7 +426,7 @@ namespace MarkedChain85.RawUnion
 fragment to the union base because the carried mark is tied free. The
 realization step of Proposition 7.5 then extends the matching mark in `B`
 to a realization of the isolated joint type over that whole base. -/
-theorem infra_85_stage_transfer [CategoricalUnbounded K]
+theorem infra_85_stage_transfer [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧

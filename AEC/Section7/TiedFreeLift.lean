@@ -18,7 +18,7 @@ host of `qB`, and every bounded query `Z` of `B` is answered by the majority pre
   carrying `Z'` onto `Z` makes `Z'` a sequence-move of `Z`.
 * `infra_610_tied_of_majority`: majority answers on one long sequence give the tied answer on
   every move along every long sequence (move `Z` over both sequences at once).
-* `infra_610_tied_placement`: the Prop 4.9 placement as a `TupleOver` over `B` with majority
+* `infra_610_tied_placement`: the Prop 4.9 placement as a `GaloisTypeRep` over `B` with majority
   answers at the chart arity.
 * `infra_610_tied_free_lift`: existence of a tied free extension at every query size, by
   comparing placements at two arities on the test size (Theorem 6.6, `infra_73_differing_test`).
@@ -44,7 +44,7 @@ theorem infra_610_isMove_of_iso
     {A B : P.scheme.Object μ hμ}
     (f ψ : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hψ : P.scheme.permitted (X := A) (Y := B) ψ)
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (seq : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
     (Z' : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
@@ -71,7 +71,7 @@ theorem infra_610_common_move
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (seq seq' : ApproximationSequence q) {ι : Type u}
     (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B))
     (hidxμ : #q.idx < μ) (hιμ : #ι < μ) :
@@ -96,7 +96,7 @@ theorem infra_610_common_move
 theorem infra_610_type_eq_majority
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {q : TupleOver K oneVertexShape P.scheme hμ A}
+    {q : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     (seq : ApproximationSequence q) {ι : Type u}
     (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
     {ν : Cardinal.{u}} {hν : ν ∈ P.eligible} {R : P.scheme.Object ν hν}
@@ -151,8 +151,8 @@ theorem infra_610_tied_of_majority
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ A)
-    (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A)
+    (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx)
     (hidxμ : #p.idx < μ)
     (seq : ApproximationSequence p) (hlong : seq.τ + ℵ₀ < #(seq.κIndex))
     (χ : Cardinal.{u}) (hχ : χ ≤ seq.τ)
@@ -191,10 +191,10 @@ theorem infra_610_tied_placement
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ A) (hidx : #p.idx ≤ σ)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hidx : #p.idx ≤ σ)
     (seq : ApproximationSequence p)
     (data : Infra610ChartSupport (hμ := hμ) P σ f hf p seq) :
-    ∃ (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
+    ∃ (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
       ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
         #ι ≤ seq.τ → ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A),
           infra_73_isMove f seq Z Z0 ∧
@@ -203,10 +203,10 @@ theorem infra_610_tied_placement
   letI := data.linOrder
   letI := data.nonempty
   haveI := data.wf
-  haveI : CategoricalUnbounded K := P.D.categoricalUnbounded
+  haveI : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
   obtain ⟨J, linJ, nonJ, fIJ, z, hJ, hPlace⟩ :=
     @proposition_4_9 K _ P.E P.D data.I data.linOrder data.nonempty data.wf
-      p.idx σ data.χ hσ hidx data.hχls data.hpow data.hImem data.qPres data.hnat data.hcoh
+      p.idx σ data.χ hσ hidx data.hχlsNumber data.hpow data.hImem data.qPres data.hnat data.hcoh
   letI := linJ
   letI := nonJ
   obtain ⟨N, i, j, zN, hN, hcN, hi, hj, hij, hiz⟩ :=
@@ -219,7 +219,7 @@ theorem infra_610_tied_placement
   let embB : Language.Embedding K.τ B.model.carrier top.model.carrier :=
     φ.toEmbedding.comp (j.comp data.eB.symm.toEmbedding)
   have hembB : K.Strong embB := K.strong_trans _ _ (K.strong_trans _ _ hsB hj) hφ
-  let qB : TupleOver K oneVertexShape P.scheme hμ B :=
+  let qB : GaloisTypeRep K oneVertexShape P.scheme hμ B :=
     { ν := μ
       hν := hμ
       host := top
@@ -256,9 +256,9 @@ theorem infra_610_tied_placement
   have hjoint : #(p.idx ⊕ ι) ≤ ρ := by
     rw [mk_sum, lift_id, lift_id]
     exact add_le_add hidx hιχ
-  have hls : ls K ≤ ρ := by
-    have h1 : ls K ≤ ls K + σ := le_self_add
-    have h2 : ls K + σ < data.χ := data.hχls
+  have hls : lsNumber K ≤ ρ := by
+    have h1 : lsNumber K ≤ lsNumber K + σ := le_self_add
+    have h2 : lsNumber K + σ < data.χ := data.hχlsNumber
     exact h1.trans (h2.le.trans le_add_self)
   have hIc : Model.card (P.E.obj data.I) = μ :=
     SingleModelData.card_obj_eq (P := P) hμ data.I data.hIcard
@@ -347,17 +347,17 @@ theorem infra_610_tied_at
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (lam : Cardinal.{u}) (hlam : lam < μ) :
-    ∃ (seq : ApproximationSequence p) (qB : TupleOver K oneVertexShape P.scheme hμ B)
-      (eB : p.idx ≃ qB.idx), qB.ν = μ ∧ lam ≤ seq.τ ∧ P.g σ + ls K ≤ seq.τ ∧
+    ∃ (seq : ApproximationSequence p) (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B)
+      (eB : p.idx ≃ qB.idx), qB.ν = μ ∧ lam ≤ seq.τ ∧ P.g σ + lsNumber K ≤ seq.τ ∧
       seq.τ + ℵ₀ < #(seq.κIndex) ∧
       ∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
         #ι ≤ seq.τ → ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A),
           infra_73_isMove f seq Z Z0 ∧
           IsMajorityValue seq Z0 qB.hν qB.host (infra_612_anchored eB qB.incl qB.val Z) := by
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσμ
-  let b : Cardinal.{u} := max (ls K) ℵ₀
+  let b : Cardinal.{u} := max (lsNumber K) ℵ₀
   let τ0 : Cardinal.{u} := testCardinal b P.g σ
   have hτ0 : ℵ₀ ≤ τ0 := by
     change ℵ₀ ≤ (2 : Cardinal.{u}) ^ (P.g σ + b + σ + aleph0)
@@ -373,7 +373,7 @@ theorem infra_610_tied_at
     exact add_lt_of_lt (P.aleph0_le hμ) h2 (P.aleph0_lt hμ)
   have hτ0μ : τ0 < μ :=
     hμ.1.working.strongLimit.isStrongPrelimit hexp0
-  obtain ⟨χ, hχls, hχμ, hpow, hτ0χ', htestχ⟩ :=
+  obtain ⟨χ, hχlsNumber, hχμ, hpow, hτ0χ', htestχ⟩ :=
     infra_610_choose_chi P σ hσ hμ hσlt (max τ0 lam) (max_lt hτ0μ hlam)
   have hτ0χ : τ0 ≤ χ := (le_max_left _ _).trans hτ0χ'
   have hlamχ : lam ≤ χ := (le_max_right _ _).trans hτ0χ'
@@ -396,9 +396,9 @@ theorem infra_610_tied_at
               (le_self_add : (P.g σ + b) + σ ≤ ((P.g σ + b) + σ) + aleph0)))).trans_le hτ0χ
       exact hστ.le.trans (Order.le_succ _)
     exact hmul.trans_lt (by rw [hκσ]; exact hκμ)
-  have hclosed : infra_69_pad_recursion_closed σ (max (ls K) ℵ₀)
-      (max (max σ τ) (max (ls K) ℵ₀)) μ := by
-    have hβ : max (max σ τ) (max (ls K) ℵ₀) < μ :=
+  have hclosed : infra_69_pad_recursion_closed σ (max (lsNumber K) ℵ₀)
+      (max (max σ τ) (max (lsNumber K) ℵ₀)) μ := by
+    have hβ : max (max σ τ) (max (lsNumber K) ℵ₀) < μ :=
       max_lt (max_lt hσlt hτμ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
     exact hrec.2 _ hβ
   obtain ⟨seq, hseqτ, hseqκ⟩ :=
@@ -407,9 +407,9 @@ theorem infra_610_tied_at
   have hκIndex : seq.τ + aleph0 < #seq.κIndex := by
     rw [hseqκ, hseqτ, add_eq_left hτ hτ]
     exact Order.lt_succ τ
-  have hχls' : ls K + σ < seq.τ := hseqτ ▸ hχls
+  have hχls' : lsNumber K + σ < seq.τ := hseqτ ▸ hχlsNumber
   have hpow' : seq.τ ^ σ = seq.τ := by rw [hseqτ]; exact hpow
-  have htestχ' : P.g σ + ls K ≤ seq.τ := hseqτ ▸ htestχ
+  have htestχ' : P.g σ + lsNumber K ≤ seq.τ := hseqτ ▸ htestχ
   obtain ⟨data⟩ :=
     infra_610_chart_support P σ hσ hμ hσμ f hf p hidx seq hseqτμ hκIndex hχls' hpow' htestχ'
   obtain ⟨qB, eB, hqν, hmaj⟩ := infra_610_tied_placement P σ hσ hμ hσlt f hf p hidx seq data
@@ -434,15 +434,15 @@ theorem infra_610_tied_free_lift
     {A B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
     (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (p : TupleOver K oneVertexShape P.scheme hμ A)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ A)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) :
-    ∃ (qB : TupleOver K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
+    ∃ (qB : GaloisTypeRep K oneVertexShape P.scheme hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
       SameGaloisType p (qB.restrict f hf) eB (Equiv.refl qB.idx) ∧ IsTiedFree f p qB eB := by
   classical
   have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσμ
   have hidxμ : #p.idx < μ := hidx.trans_lt hσlt
   -- placements answer every bounded query they cover by the type of `p`
-  have hanswer : ∀ (seqX : ApproximationSequence p) (qX : TupleOver K oneVertexShape P.scheme hμ B)
+  have hanswer : ∀ (seqX : ApproximationSequence p) (qX : GaloisTypeRep K oneVertexShape P.scheme hμ B)
       (eX : p.idx ≃ qX.idx), seqX.τ + ℵ₀ < #(seqX.κIndex) →
       (∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
         #ι ≤ seqX.τ → ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A),
@@ -460,9 +460,9 @@ theorem infra_610_tied_free_lift
       (fun Z hZ => hmajX Z hZ) seq' Z Z0' hlong' hι' hιX hιμ hmv
   -- two placements covering the test size have one Galois type over `B`
   have hsame : ∀ (seq1 seq2 : ApproximationSequence p)
-      (q1 q2 : TupleOver K oneVertexShape P.scheme hμ B) (e1 : p.idx ≃ q1.idx)
+      (q1 q2 : GaloisTypeRep K oneVertexShape P.scheme hμ B) (e1 : p.idx ≃ q1.idx)
       (e2 : p.idx ≃ q2.idx), q1.ν = μ → q2.ν = μ →
-      P.g σ + ls K ≤ seq1.τ → P.g σ + ls K ≤ seq2.τ →
+      P.g σ + lsNumber K ≤ seq1.τ → P.g σ + lsNumber K ≤ seq2.τ →
       seq1.τ + ℵ₀ < #(seq1.κIndex) → seq2.τ + ℵ₀ < #(seq2.κIndex) →
       (∀ {ι : Type u} (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)),
         #ι ≤ seq1.τ → ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A),

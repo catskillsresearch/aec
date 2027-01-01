@@ -18,7 +18,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:108-112
 - step: the minimal type of Proposition 10.2, whose realizations do not depend on the section: strong maps over M₀ preserve and reflect them, and each is witnessed in a strong section of size λ₀.
 - excerpt: aec.tex 3963 "These definitions do not depend on the section. Two sections lie in a third section of size \(λ_{0},\) by the Löwenheim--Skolem axiom and coherence. The embeddings into that section preserve their types over $ M_{0}.$ ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): `proposition_10_2` hides how `realizes` was built (`infra_10_2_transport`: a size-λ₀ strong section carrying a type equal to p₀). The product clauses need that realization is preserved and reflected by strong maps, which is false for arbitrary `MinimalData` (its `realizes` field is unconstrained), so the data of Proposition 10.2 is rebuilt here with that property. Proof route: run the construction of `infra_10_2_remaining` and prove invariance for `infra_10_2_transport`'s `realizes`: forward by composing the section with the strong map; backward by an LS section of M and coherence (aec.tex 3963).
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): `proposition_10_2` hides how `realizes` was built (`infra_10_2_transport`: a size-λ₀ strong section carrying a type equal to p₀). The product clauses need that realization is preserved and reflected by strong maps, which is false for arbitrary `MinimalTypeData` (its `realizes` field is unconstrained), so the data of Proposition 10.2 is rebuilt here with that property. Proof route: run the construction of `infra_10_2_remaining` and prove invariance for `infra_10_2_transport`'s `realizes`: forward by composing the section with the strong map; backward by an LS section of M and coherence (aec.tex 3963).
 -/
 
 
@@ -31,8 +31,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_data (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
-    ∃ D : MinimalData K, ℵ₀ ≤ D.lam0 ∧ D.LamClosed ∧ D.RealizesStrong ∧
+theorem infra_10_3_data (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] :
+    ∃ D : MinimalTypeData K, ℵ₀ ≤ D.lam0 ∧ D.LamClosed ∧ D.RealizesStrong ∧
       D.RealizesLocal := by
   obtain ⟨lam0, hlam, hcl, M0, hM, hcard⟩ := infra_10_2_base K
   obtain ⟨realizes, hnon, hex, huniq, hinv, hloc⟩ := infra_10_2_type K hcl hM hcard
@@ -67,7 +67,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:103-105
 - step: product clause (nodup): a product of copies of p₀ has distinct entries.
 - excerpt: aec.tex 3961 "A finite ordered list of distinct points in $ P(M) $ is independent if its type over $ M\_0 $ ... is the product of the corresponding copies of $ p\_0 $."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalTypeData.ProductAxioms`), proved for the products `MinimalTypeData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
 -/
 
 
@@ -80,8 +80,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_sem_nodup (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) :
+theorem infra_10_3_sem_nodup (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) :
     ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (xs : List M.carrier),
       D.SemProduct M f xs → xs.Nodup := by
   intro M f xs h
@@ -114,7 +114,7 @@ section
 - source: source/openai-tex/build/sections/06-calculus.tex:577-578
 - step: product clause (sublist): a sublist of a product is a product (coordinate projection).
 - excerpt: aec.tex 2688 (Proposition 6.12) "Finite products associate, are permutation invariant, and commute with coordinate projections."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalTypeData.ProductAxioms`), proved for the products `MinimalTypeData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
 - note: proof (Dec 15): in the same section, by induction on the product: dropping entries keeps every later witness base, which still contains the remaining entries (the projection clause of Proposition 6.12, aec.tex 2688 "commute with coordinate projections").
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): takes `hreal : D.RealizesStrong` (realization of p₀ does not depend on the section, aec.tex 3963), supplied by `infra_10_3_data`; without it the clause fails for arbitrary minimal data.
 -/
@@ -129,8 +129,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_sem_sublist (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+theorem infra_10_3_sem_sublist (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (xs ys : List M.carrier),
       xs.Sublist ys → D.SemProduct M f ys → D.SemProduct M f xs := by
   intro M f xs ys hsub hp
@@ -211,8 +211,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_sem_transfer_fwd (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+theorem infra_10_3_sem_transfer_fwd (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (S T : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
       (a : Language.Embedding K.τ S.carrier T.carrier) (ys : List S.carrier),
       K.Mem S → K.Mem T → K.Strong fS → K.Strong a → Model.card S = D.lam0 →
@@ -281,8 +281,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_swap_code (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) :
+theorem infra_10_3_swap_code (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) :
     ∀ (M N : Model K.τ) (hM : K.Mem M) (hN : K.Mem N) (hMc : Model.card M = D.lam0)
       (hNc : Model.card N = D.lam0) (g : Language.Embedding K.τ M.carrier N.carrier),
       K.Strong g →
@@ -329,8 +329,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_swap_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+theorem infra_10_3_swap_free (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (H : Model K.τ) (hH : K.Mem H) (hHc : Model.card H = D.lam0)
       (fH : Language.Embedding K.τ D.M0.carrier H.carrier) (b : H.carrier)
       (iH : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel H hH hHc))),
@@ -357,7 +357,7 @@ theorem infra_10_3_swap_free (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have hμ : D.lam0 ∈ P.eligible := hD0.2.1
   have h0 : ℵ₀ < D.lam0 := hD0.1
   have hrec : D.lam0 ∈ recursionClosedLevels P ℵ₀ := lamClosed_rec0 K D hD0
-  have hls : ls K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
+  have hls : lsNumber K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
   let X : SMObject K D.lam0 := SMObject.ofModel D.M0 D.inM0 D.card_eq
   let Y : SMObject K D.lam0 := SMObject.ofModel A hA hAc
   let Hp : SMObject K D.lam0 := SMObject.ofModel H hH hHc
@@ -404,7 +404,7 @@ theorem infra_10_3_swap_free (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     rw [show (SMObject.ofModelEquiv A hA hAc) (eA.symm y) = y from eA.apply_symm_apply y] at h1
     rw [h1] at hy
     exact hnaN _ (eN.injective hy)
-  let p : TupleOver K oneVertexShape P.scheme hμ X := pointOver K D hD0 iH aH
+  let p : GaloisTypeRep K oneVertexShape P.scheme hμ X := pointOver K D hD0 iH aH
   have hpidx : #p.idx ≤ ℵ₀ := by
     show #(PUnit.{u + 1}) ≤ ℵ₀
     exact Cardinal.mk_le_aleph0
@@ -413,7 +413,7 @@ theorem infra_10_3_swap_free (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   rcases y with ⟨ν', hν', Hy, iy, hiy, idx, val⟩
   dsimp only at hyν
   subst hyν
-  let y : TupleOver K oneVertexShape P.scheme hμ Y := ⟨D.lam0, hν', Hy, iy, hiy, idx, val⟩
+  let y : GaloisTypeRep K oneVertexShape P.scheme hμ Y := ⟨D.lam0, hν', Hy, iy, hiy, idx, val⟩
   let c : Hy.model.carrier := (val (ey PUnit.unit)).2
   have hval : ∀ i : idx, val i = Hy.occ c := by
     intro i
@@ -610,14 +610,14 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_swap_symm (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) :
+theorem infra_10_3_swap_symm (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) :
     ∀ (S : Model K.τ) (hS : K.Mem S) (hSc : Model.card S = D.lam0)
       (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
       (iS : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel S hS hSc))),
       K.Strong fS → (∀ m, iS.onVertex PUnit.unit ((SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq) m) = (SMObject.ofModelEquiv S hS hSc) (fS m)) →
     ∀ (k : ℕ) (v : Fin k → S.carrier) (y z : S.carrier)
-      (p : TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)), p.ν = D.lam0 → #p.idx ≤ ℵ₀ →
+      (p : GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)), p.ν = D.lam0 → #p.idx ≤ ℵ₀ →
     ∀ (E1 : ULift.{u} (Fin k) ⊕ p.idx ≃ ULift.{u} (Fin (k + 1)))
       (E2 : ULift.{u} (Fin (k + 1)) ⊕ p.idx ≃ ULift.{u} (Fin (k + 1 + 1))),
       (∀ i, E1 (Sum.inl i) = ⟨i.down.castSucc⟩) → (∀ j, E1 (Sum.inr j) = ⟨Fin.last k⟩) →
@@ -779,7 +779,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:112-113
 - step: product clause (map_strong): strong embeddings over M₀ preserve and reflect products.
 - excerpt: aec.tex 3963 "The embeddings into that section preserve their types over $ M_{0}.$ ... Strong embeddings over $ M_{0}$ preserve and reflect both membership in P and finite independence."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalTypeData.ProductAxioms`), proved for the products `MinimalTypeData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
 - note: proof: preservation reads the same section inside the larger model; reflection takes a Löwenheim-Skolem section of the smaller model around M₀ and the entries, puts both sections in a third section of size λ₀ (aec.tex 3963 "Two sections lie in a third section of size \(λ_{0},\) by the Löwenheim--Skolem axiom and coherence"), and moves the product through it (`infra_10_3_sem_transfer_fwd`, `infra_10_3_sem_transfer_bwd`).
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): takes `hreal : D.RealizesStrong` (realization of p₀ does not depend on the section, aec.tex 3963), supplied by `infra_10_3_data`; without it the clause fails for arbitrary minimal data.
 -/
@@ -794,14 +794,14 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_sem_map_strong (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+theorem infra_10_3_sem_map_strong (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (M N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
       (g : Language.Embedding K.τ M.carrier N.carrier) (xs : List M.carrier),
       K.Mem M → K.Mem N → K.Strong f → K.Strong g →
       (D.SemProduct M f xs ↔ D.SemProduct N (g.comp f) (xs.map g)) := by
-  have infra_10_3_sem_transfer_bwd (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+  have infra_10_3_sem_transfer_bwd (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
       ∀ (S T : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
         (a : Language.Embedding K.τ S.carrier T.carrier) (ys : List S.carrier),
         K.Mem S → K.Mem T → K.Strong fS → K.Strong a →
@@ -917,7 +917,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:108-113
 - step: product clause (step): a realization of p₀ outside a size-λ₀ section extends a product there.
 - excerpt: aec.tex 2688 (Proposition 6.12) "realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension"; 3941 (Proposition 10.2) "there is exactly one nonalgebraic extension of $ p_{0}.$ This extension is its free lift."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalTypeData.ProductAxioms`), proved for the products `MinimalTypeData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
 - note: proof (Dec 15): move the product into N (`infra_10_3_sem_transfer_fwd`), take a Löwenheim-Skolem section T of N' around N and the new point, carry the product to T, and extend it there with witness amalgam T itself and base N.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): takes `hreal : D.RealizesStrong` (realization of p₀ does not depend on the section, aec.tex 3963), supplied by `infra_10_3_data`; without it the clause fails for arbitrary minimal data.
 -/
@@ -932,8 +932,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_sem_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+theorem infra_10_3_sem_step (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (N N' : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier N.carrier)
       (g : Language.Embedding K.τ N.carrier N'.carrier) (xs : List N.carrier) (x : N'.carrier),
       K.Mem N → K.Mem N' → K.Strong f → K.Strong g → Model.card N = D.lam0 →
@@ -995,7 +995,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:126-127
 - step: product clause (tower): a product xs ++ [x] in a size-λ₀ section is realized with x outside a size-λ₀ model holding M₀ and xs, inside an amalgam of size λ₀.
 - excerpt: aec.tex 3967 "an identification of two copies of that type is witnessed in an amalgam"; 2688 (Proposition 6.12) "realize $ p $ in an extension $ B \ge A $ and then realize $ q^{B} $ in a further extension. The joint type of $ (x, y) $ over $ A $, denoted $ p \otimes q $, is independent of all choices."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalTypeData.ProductAxioms`), proved for the products `MinimalTypeData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
 - note: proof (Dec 15): move the product into N (`infra_10_3_sem_transfer_fwd`); the last snoc step gives an amalgam, cut to size λ₀ around the images of N and B by Löwenheim-Skolem (`exists_section_two`); a singleton uses B = M₀, the new point lying outside M₀ by nonalgebraicity.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): takes `hreal : D.RealizesStrong` (realization of p₀ does not depend on the section, aec.tex 3963), supplied by `infra_10_3_data`; without it the clause fails for arbitrary minimal data.
 -/
@@ -1010,8 +1010,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_sem_tower (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+theorem infra_10_3_sem_tower (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (N : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier N.carrier)
       (xs : List N.carrier) (x : N.carrier),
       K.Mem N → K.Strong f → Model.card N = D.lam0 → D.SemProduct N f (xs ++ [x]) →
@@ -1122,8 +1122,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_swap_realize (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+theorem infra_10_3_swap_realize (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (S : Model K.τ) (hS : K.Mem S) (hSc : Model.card S = D.lam0)
       (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
       (iS : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel S hS hSc))),
@@ -1134,7 +1134,7 @@ theorem infra_10_3_swap_realize (K : AbstractElementaryClass.{u}) [CategoricalUn
       (iH : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel H hH hHc))),
       K.Strong fH → D.realizes H fH b →
       (∀ m, iH.onVertex PUnit.unit ((SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq) m) = (SMObject.ofModelEquiv H hH hHc) (fH m)) →
-    ∀ (t j : TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq))
+    ∀ (t j : GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq))
       (E : t.idx ⊕ PUnit.{u+1} ≃ j.idx) (r : ULift.{u} (Fin (k + 1)) ≃ j.idx),
       t.ν = D.lam0 → j.ν = D.lam0 → #t.idx ≤ ℵ₀ →
       IsProductTied t (pointsOver K D hD0 iH trivial (idx := PUnit.{u+1}) (fun _ => (SMObject.ofModelEquiv H hH hHc) b)) j E → r ⟨Fin.last k⟩ = E (Sum.inr PUnit.unit) →
@@ -1145,8 +1145,8 @@ theorem infra_10_3_swap_realize (K : AbstractElementaryClass.{u}) [CategoricalUn
         K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
         Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
         (∀ i : Fin (k), ∃ d, dW d = h ((fun i => w i.castSucc) i)) ∧ ∀ d, dW d ≠ h (w (Fin.last k))) := by
-  have infra_10_3_swap_free_out (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+  have infra_10_3_swap_free_out (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
       ∀ (H : Model K.τ) (hH : K.Mem H) (hHc : Model.card H = D.lam0)
         (fH : Language.Embedding K.τ D.M0.carrier H.carrier) (b : H.carrier)
         (iH : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel H hH hHc))),
@@ -1154,7 +1154,7 @@ theorem infra_10_3_swap_realize (K : AbstractElementaryClass.{u}) [CategoricalUn
         (∀ m, iH.onVertex PUnit.unit ((SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq) m) = (SMObject.ofModelEquiv H hH hHc) (fH m)) →
       ∀ (μ : Cardinal.{u}) (hμ : μ ∈ (singleModelData_of_categorical K).eligible)
         (B : (singleModelData_of_categorical K).scheme.Object μ hμ) (f : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hμ B))
-        (qB : TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hμ B) (eB : PUnit.{u+1} ≃ qB.idx),
+        (qB : GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hμ B) (eB : PUnit.{u+1} ≃ qB.idx),
         IsTiedFreeMixed f (pointsOver K D hD0 iH trivial (idx := PUnit.{u+1}) (fun _ => (SMObject.ofModelEquiv H hH hHc) b)) qB eB →
         ∀ x, qB.incl.onVertex PUnit.unit x ≠ (qB.val (eB PUnit.unit)).2 := by
     classical
@@ -1201,7 +1201,7 @@ theorem infra_10_3_swap_realize (K : AbstractElementaryClass.{u}) [CategoricalUn
     lamClosed_rec0 K D hD0
   have hσμ : Order.succ ℵ₀ ≤ D.lam0 := Order.succ_le_of_lt hD0.1
   have hqσ : #(PUnit.{u+1}) ≤ ℵ₀ := Cardinal.mk_le_aleph0
-  let q : TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1
+  let q : GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hD0.2.1
       (SMObject.ofModel D.M0 D.inM0 D.card_eq) :=
     pointsOver K D hD0 iH trivial (idx := PUnit.{u+1}) (fun _ => (SMObject.ofModelEquiv H hH hHc) b)
   have hqν : q.ν = D.lam0 := rfl
@@ -1292,7 +1292,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:111-112
 - step: symmetry for the last two entries: if `y` is freely realized over the earlier entries `l`, and `z` is outside a size-λ₀ model holding the copy of M₀, `l` and `y`, then `y` is outside some size-λ₀ model holding the copy of M₀, `l` and `z` (in an amalgam with the section).
 - excerpt: aec.tex 3963 "Products are permutation invariant, so independence is a property of the underlying finite set."; 2688 (Proposition 6.12) "Binary products are symmetric, with the indicated permutation of coordinates."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): the only non-formal content of `infra_10_3_sem_perm_swap`. Open: it is the binary symmetry clause of Proposition 6.12 (with associativity, to pass the earlier entries `l`), proved in the single-model scheme (`proposition_6_12`, clauses 3 and 4, AEC/Section6/ProductTied.lean). It does not follow from the fields of `MinimalData` with `RealizesStrong` alone: those give one Galois type for each nonalgebraic extension of p₀ over each size-λ₀ model (`unique_ext`), but the witnessing model for `z` need not contain the witnessing model for `y`, so comparing the two orders needs Proposition 6.12's independence of choices and symmetry. Bridge plan (to be split once its statements are fixed): (a) code the section and the copy of M₀ as level-λ₀ objects of `(singleModelData_of_categorical K).scheme` (`SMObject.ofModel`, λ₀ eligible by `hD0`; tuples by `pointsOver`); (b) Proposition 10.2's last sentence, "This extension is its free lift": a realization of p₀ outside a size-λ₀ model is a tied free lift of p₀ (`IsTiedFreeMixed`), by Lemma 10.1 and `unique_ext`; (c) the two configurations are tied products `(tp(l) ⊗ p₀) ⊗ p₀` (`IsProductTied`); (d) clauses 3 and 4 of `proposition_6_12` at level λ₀ (`lamClosed_wide_lt` places λ₀ in its tail for σ = ℵ₀) give the same Galois type with the last two coordinates exchanged; (e) a tied product realizes the swapped configuration (Lemma 10.1), and the Galois identification gives the amalgam with the section.
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): the only non-formal content of `infra_10_3_sem_perm_swap`. Open: it is the binary symmetry clause of Proposition 6.12 (with associativity, to pass the earlier entries `l`), proved in the single-model scheme (`proposition_6_12`, clauses 3 and 4, AEC/Section6/ProductTied.lean). It does not follow from the fields of `MinimalTypeData` with `RealizesStrong` alone: those give one Galois type for each nonalgebraic extension of p₀ over each size-λ₀ model (`unique_ext`), but the witnessing model for `z` need not contain the witnessing model for `y`, so comparing the two orders needs Proposition 6.12's independence of choices and symmetry. Bridge plan (to be split once its statements are fixed): (a) code the section and the copy of M₀ as level-λ₀ objects of `(singleModelData_of_categorical K).scheme` (`SMObject.ofModel`, λ₀ eligible by `hD0`; tuples by `pointsOver`); (b) Proposition 10.2's last sentence, "This extension is its free lift": a realization of p₀ outside a size-λ₀ model is a tied free lift of p₀ (`IsTiedFreeMixed`), by Lemma 10.1 and `unique_ext`; (c) the two configurations are tied products `(tp(l) ⊗ p₀) ⊗ p₀` (`IsProductTied`); (d) clauses 3 and 4 of `proposition_6_12` at level λ₀ (`lamClosed_wide_lt` places λ₀ in its tail for σ = ℵ₀) give the same Galois type with the last two coordinates exchanged; (e) a tied product realizes the swapped configuration (Lemma 10.1), and the Galois identification gives the amalgam with the section.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15, split): now the assembly of the bridge (a)–(e): `infra_10_3_swap_code` (a), `infra_10_3_swap_free` (b) and `infra_10_3_swap_free_out` (b'), `infra_10_3_swap_product` (c), `infra_10_3_swap_symm` (d), `infra_10_3_swap_realize` (e). The configuration (l, y, z) is the tied product (tp(l) ⊗ p₀) ⊗ p₀ by (c) twice, (d) exchanges y and z, and (e) reads the exchanged tuple back as a configuration. The first step's witness comes from the `snoc` case of `SemProductIn` (for l = [], the copy of M₀ itself, by nonalgebraicity).
 -/
 
@@ -1344,7 +1344,7 @@ section
 - source: source/openai-tex/build/sections/10-geometry.tex:111-112
 - step: product clause (perm): products are permutation invariant.
 - excerpt: aec.tex 3963 "Products are permutation invariant, so independence is a property of the underlying finite set."; 2688 (Proposition 6.12) "Finite products associate, are permutation invariant, and commute with coordinate projections."
-- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalData.ProductAxioms`), proved for the products `MinimalData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
+- note: REPAIR OF STUB DECOMPOSITION (Dec 15): one of the six product clauses of Definition 10.3 (`MinimalTypeData.ProductAxioms`), proved for the products `MinimalTypeData.SemProduct` built as in Proposition 6.12, so that Theorem 14.5 has minimal data with the product clauses (`infra_14_5_point_data`).
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): assembled from the binary swap of the last two entries (`infra_10_3_sem_perm_swap`, the symmetry clause of Proposition 6.12); permutations of earlier entries pass through because a snoc witness depends only on the set of earlier entries; lifted from the section by injectivity of the section map.
 - note: REPAIR OF STUB DECOMPOSITION (Dec 15): takes `hreal : D.RealizesStrong` (realization of p₀ does not depend on the section, aec.tex 3963), supplied by `infra_10_3_data`; without it the clause fails for arbitrary minimal data.
 -/
@@ -1359,11 +1359,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (xs ys : List M.carrier),
       xs.Perm ys → D.SemProduct M f xs → D.SemProduct M f ys := by
-  have infra_10_3_swap_head (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+  have infra_10_3_swap_head (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
       (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
       (xs : List M.carrier) (y z : M.carrier) :
       D.SemProductIn M f xs → D.realizes M f z →
@@ -1376,10 +1376,10 @@ theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         D.SemProductIn M f (xs ++ [z]) := by
     intro hxs hz hw
     obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, hmem, hout⟩ := hw
-    exact MinimalData.SemProductIn.snoc xs z hxs hz
+    exact MinimalTypeData.SemProductIn.snoc xs z hxs hz
       ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc,
         fun w hw' => hmem w (List.mem_append_left _ hw'), hout⟩
-  have infra_10_3_swap_inv (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+  have infra_10_3_swap_inv (K : AbstractElementaryClass.{u}) (D : MinimalTypeData K)
       (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
       (xs : List M.carrier) (x : M.carrier) :
       D.SemProductIn M f (xs ++ [x]) →
@@ -1398,7 +1398,7 @@ theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       rcases xs with _ | ⟨b, t⟩
       · simp only [List.nil_append, List.cons.injEq, and_true] at hl
         subst hl
-        exact ⟨MinimalData.SemProductIn.nil, ha, fun hne => absurd rfl hne⟩
+        exact ⟨MinimalTypeData.SemProductIn.nil, ha, fun hne => absurd rfl hne⟩
       · simp at hl
     | snoc ys y hys hy hw =>
       obtain ⟨h1, h2⟩ := List.append_inj' hl rfl
@@ -1406,8 +1406,8 @@ theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       subst h1
       subst h2
       exact ⟨hys, hy, fun _ => hw⟩
-  have infra_10_3_swap_tail (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+  have infra_10_3_swap_tail (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
       ∀ (S : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
         (l : List S.carrier) (y z : S.carrier),
         K.Mem S → K.Strong fS → Model.card S = D.lam0 →
@@ -1424,8 +1424,8 @@ theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
           Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
           (∀ w ∈ (l ++ [z]), ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h y := by
-    have infra_10_3_swap_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-        (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+    have infra_10_3_swap_product (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+        (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
         ∀ (S : Model K.τ) (hS : K.Mem S) (hSc : Model.card S = D.lam0)
           (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
           (iS : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel S hS hSc))),
@@ -1448,7 +1448,7 @@ theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       classical
       intro S hS hSc fS iS hfS hiS k v x hx hamal H hH hHc fH b iH hfH hb hiH E hEl hEr
       obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hcomm, hv, hxout⟩ := hamal
-      have hls : ls K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
+      have hls : lsNumber K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
       obtain ⟨W', s, gS, gB, hW', hs, hgS, hgB, hW'c, hsS, hsB⟩ :=
         exists_section_two K D.lam0 hls hD0.1.le hW h dW hh hdW hSc hBc
       choose d hd using hv
@@ -1597,8 +1597,8 @@ theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnboun
         subst hw
         simpa using hin (Fin.last k)
     · simpa using hout
-  have infra_10_3_sem_perm_swap (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+  have infra_10_3_sem_perm_swap (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
       ∀ (S : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
         (l : List S.carrier) (y z : S.carrier),
         K.Mem S → K.Strong fS → Model.card S = D.lam0 →
@@ -1611,7 +1611,7 @@ theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     have hlz := infra_10_3_swap_head K D S fS l y z hl hz hw'
     have hw2 := infra_10_3_swap_tail K D hD0 hreal S fS l y z hS hfS hSc hly hz hw'
     have h2 : D.SemProductIn S fS ((l ++ [z]) ++ [y]) :=
-      MinimalData.SemProductIn.snoc _ _ hlz hy hw2
+      MinimalTypeData.SemProductIn.snoc _ _ hlz hy hw2
     simpa using h2
   intro M f xs ys hperm hp
   have key : ∀ (S : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier),

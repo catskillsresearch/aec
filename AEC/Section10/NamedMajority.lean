@@ -19,7 +19,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
 
 local notation "P" => singleModelData_of_categorical K
 
@@ -27,7 +27,7 @@ local notation "P" => singleModelData_of_categorical K
 abbrev Idx := ULift.{u} (Fin 1)
 
 /-- Fixed names and the eligible subclass on which the prescription is used. -/
-structure Frame (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] where
+structure Frame (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] where
   κ : Cardinal.{u}
   hκ : κ ∈ (singleModelData_of_categorical K).scheme.eligible
   G : SMObject K κ
@@ -52,14 +52,14 @@ noncomputable abbrev W : WorkingScheme K oneVertexShape :=
 variable {ι : Type u}
 
 /-- The existence and nonalgebraicity part of the levelwise input from 10.8. -/
-def Supply (D : MinimalData K) (τ : Cardinal.{u}) (ix : ι → C.η) : Prop :=
+def Supply (D : MinimalTypeData K) (τ : Cardinal.{u}) (ix : ι → C.η) : Prop :=
   ∀ μ (hμ : μ ∈ C.T) (X : C.W.Object μ hμ),
     ∃ (N : Model K.τ) (g : X.base.model.carrier ↪[K.τ] N.carrier) (b : N.carrier),
       K.Mem N ∧ Model.card N = μ ∧ K.Strong g ∧ (∀ x, g x ≠ b) ∧
       MajorityPrescribed K D.lam0 τ (fun i => (X.names (ix i)).2) g b
 
 /-- The levelwise uniqueness input, in the strong-amalgam form of 10.8. -/
-def Unique (D : MinimalData K) (τ : Cardinal.{u}) (ix : ι → C.η) : Prop :=
+def Unique (D : MinimalTypeData K) (τ : Cardinal.{u}) (ix : ι → C.η) : Prop :=
   ∀ μ (hμ : μ ∈ C.T) (X : C.W.Object μ hμ) (N₁ N₂ : Model K.τ)
     (g₁ : X.base.model.carrier ↪[K.τ] N₁.carrier) (g₂ : X.base.model.carrier ↪[K.τ] N₂.carrier)
     (b₁ : N₁.carrier) (b₂ : N₂.carrier),
@@ -86,7 +86,7 @@ The host chart is `SMObject.ofModelEquiv B hB hc`; the inclusion is that chart a
 noncomputable def tuple {μ : Cardinal.{u}} (hμ : μ ∈ C.T) (X : C.W.Object μ hμ)
     (B : Model K.τ) (hB : K.Mem B) (hc : Model.card B = μ)
     (g : X.base.model.carrier ↪[K.τ] B.carrier) (hg : K.Strong g) (b : B.carrier) :
-    TupleOver K oneVertexShape C.W hμ X :=
+    GaloisTypeRep K oneVertexShape C.W hμ X :=
   let Y := SMObject.ofModel B hB hc
   let e := SMObject.ofModelEquiv B hB hc
   let f : SystemArrow K oneVertexShape X.base.system Y.system :=
@@ -94,14 +94,14 @@ noncomputable def tuple {μ : Cardinal.{u}} (hμ : μ ∈ C.T) (X : C.W.Object �
   ⟨μ, hμ, C.image hμ X Y f, f, ⟨trivial, fun _ => rfl⟩, Idx, fun _ => Y.occ (e b)⟩
 
 private def forget {μ : Cardinal.{u}} {hμ : μ ∈ C.T} {X : C.W.Object μ hμ}
-    (t : TupleOver K oneVertexShape C.W hμ X) :
-    TupleOver K oneVertexShape (P).scheme (C.hT.1 hμ) X.base :=
+    (t : GaloisTypeRep K oneVertexShape C.W hμ X) :
+    GaloisTypeRep K oneVertexShape (P).scheme (C.hT.1 hμ) X.base :=
   ⟨t.ν, C.hT.1 t.hν, t.host.base, t.incl, trivial, t.idx, t.val⟩
 
 /-- An unnamed amalgam can be enlarged to `T` and named from either leg: the two
 choices agree because the legs commute on the base, which contains all the names. -/
 private theorem reflect {μ : Cardinal.{u}} {hμ : μ ∈ C.T} {X : C.W.Object μ hμ}
-    {a b : TupleOver K oneVertexShape C.W hμ X} {α : Type u} (ea : a.idx ≃ α) (eb : b.idx ≃ α)
+    {a b : GaloisTypeRep K oneVertexShape C.W hμ X} {α : Type u} (ea : a.idx ≃ α) (eb : b.idx ≃ α)
     (h : SameGaloisType (C.forget a) (C.forget b) ea eb) : SameGaloisType a b ea eb := by
   obtain ⟨ρ, hρ, Z, i, j, _, _, comm, vals⟩ := h
   obtain ⟨l, hlt, hl⟩ := C.hT.2.1 (Order.succ ρ)
@@ -124,7 +124,7 @@ private theorem reflect {μ : Cardinal.{u}} {hμ : μ ∈ C.T} {X : C.W.Object �
 private noncomputable def raw {μ ν : Cardinal.{u}} {hμ : μ ∈ (P).eligible} (hν : ν ∈ (P).eligible)
     (X : SMObject K μ) (B : Model K.τ) (hB : K.Mem B) (hc : Model.card B = ν)
     (g : X.model.carrier ↪[K.τ] B.carrier) (hg : K.Strong g) (b : B.carrier) :
-    TupleOver K oneVertexShape (P).scheme hμ X :=
+    GaloisTypeRep K oneVertexShape (P).scheme hμ X :=
   let Y := SMObject.ofModel B hB hc
   let e := SMObject.ofModelEquiv B hB hc
   ⟨ν, hν, Y, oneVertexArrow (e.toEmbedding.comp g) (K.strong_trans _ _ hg (strong_of_equiv K e hB)),
@@ -166,7 +166,7 @@ private theorem raw_amalgam {μ ν₁ ν₂ ρ : Cardinal.{u}} {hμ : μ ∈ (P)
     change c (j₁ (c₁.symm (c₁ b₁))) = c (j₂ (c₂.symm (c₂ b₂)))
     simp only [Language.Equiv.symm_apply_apply, hv]
 
-variable {D : MinimalData K} {τ : Cardinal.{u}} {ix : ι → C.η}
+variable {D : MinimalTypeData K} {τ : Cardinal.{u}} {ix : ι → C.η}
 
 /-- Restrict the large host to a section of size `μ` containing the base image and
 the point. Apply levelwise uniqueness there, then compose *unnamed* Galois types. -/
@@ -210,14 +210,14 @@ private theorem raw_mixed (hD0 : D.LamClosed) (hbase : D.lam0 ≤ C.κ)
   exact infra_612_galois_trans_cross_level_left_base h₁S hS₂ ℵ₀ le_rfl cl.1
     (Cardinal.mk_le_aleph0 (α := Idx)) (cl.2.2.1 ℵ₀ le_rfl cl.1).1 rfl rfl
 
-omit [CategoricalUnbounded K] in
+omit [CategoricalInUnboundedlyMany K] in
 /-- A moved query admits *some* arrow carrying it entry by entry: take a small section
 through the query and use homogeneity at the source level. Restriction along that arrow
 compares the two joint diagrams, even if the original arrow did not carry the query. -/
 private theorem tied_of_along {S : SystemShape.{u}} {W : WorkingScheme K S}
     (v : S.Vertex) (down : HasMixedDownward W) {μ ν : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible} {X : W.Object μ hμ} {Y : W.Object ν hν}
-    {a : TupleOver K S W hμ X} {b : TupleOver K S W hν Y} (e : a.idx ≃ b.idx)
+    {a : GaloisTypeRep K S W hμ X} {b : GaloisTypeRep K S W hν Y} (e : a.idx ≃ b.idx)
     (ha : a.ν = μ) (hb : b.ν = ν) (hidx : #a.idx < μ)
     (along : ∀ (g : SystemArrow K S (W.asSystem hμ X) (W.asSystem hν Y))
       (hg : W.permitted X Y g), SameGaloisType a (b.restrict g hg) e (Equiv.refl _))
@@ -252,7 +252,7 @@ private theorem tied_of_along {S : SystemShape.{u}} {W : WorkingScheme K S}
   · exact congrArg b.incl.mapOcc (hz t)
 
 /-- The bundled output retains a concrete representative for every prescribed realization. -/
-structure Result (D : MinimalData K) (τ : Cardinal.{u}) (ix : ι → C.η) where
+structure Result (D : MinimalTypeData K) (τ : Cardinal.{u}) (ix : ι → C.η) where
   p : StationaryPrescription K oneVertexShape C.W
   one : p.n = 1
   commutes : p.CommutesWithIso

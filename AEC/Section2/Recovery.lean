@@ -128,7 +128,7 @@ structure SubmodelRep (K : AbstractElementaryClass.{u}) (lam : Cardinal.{u})
   incl : model.toModel.carrier ↪[K.τ] M.carrier
   strong : K.Strong incl
 
-theorem submodelRep_nonempty {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+theorem submodelRep_nonempty {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M : Model K.τ} (hM : K.Mem M) : Nonempty (SubmodelRep K lam M) := by
   have hall := hLS.2.2 M hM ∅
   obtain ⟨N, f, hN, hf, _, hcardN⟩ := hall
@@ -160,7 +160,7 @@ theorem submodelRel_trans {lam : Cardinal.{u}} {M : Model K.τ}
     SubmodelRel A C :=
   Set.Subset.trans hab hbc
 
-theorem submodelRel_directed {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+theorem submodelRel_directed {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M : Model K.τ} (hM : K.Mem M) (A B : SubmodelRep K lam M) :
     ∃ C : SubmodelRep K lam M, SubmodelRel A C ∧ SubmodelRel B C := by
   have hcardA : #(Set.range A.incl) ≤ lam := by
@@ -216,7 +216,7 @@ theorem submodelRel_directed {lam : Cardinal.{u}} (hLS : isLSBound K lam)
     obtain ⟨n, hn⟩ := hcov x (Or.inr hx)
     exact ⟨n, hn⟩
 
-theorem factorEmbedding_unique {L : Tau.{u}} {A B C : Type u}
+theorem factorEmbedding_unique {L : Vocabulary.{u}} {A B C : Type u}
     [L.Structure A] [L.Structure B] [L.Structure C]
     (f : A ↪[L] C) (g : B ↪[L] C) (h₁ h₂ : A ↪[L] B)
     (h_comp₁ : g.comp h₁ = f) (h_comp₂ : g.comp h₂ = f) : h₁ = h₂ := by
@@ -226,7 +226,7 @@ theorem factorEmbedding_unique {L : Tau.{u}} {A B C : Type u}
   simpa [Language.Embedding.comp_apply] using this
 
 /-- The directed system of small strong submodels covering `M`. -/
-noncomputable def submodelSystem {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+noncomputable def submodelSystem {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M : Model K.τ} (hM : K.Mem M) : DirectedSystem K.τ where
   ι := SubmodelRep K lam M
   nonempty := submodelRep_nonempty hLS hM
@@ -253,7 +253,7 @@ noncomputable def submodelSystem {lam : Cardinal.{u}} (hLS : isLSBound K lam)
       rw [h1, h2]
 
 /-- The presentation of `M` by its small strong submodels. -/
-noncomputable def submodelPresentation {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+noncomputable def submodelPresentation {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M : Model K.τ} (hM : K.Mem M) : CodedPresentation (aecCode K lam) where
   system := submodelSystem hLS hM
   rep A := A.model
@@ -274,7 +274,7 @@ noncomputable def submodelPresentation {lam : Cardinal.{u}} (hLS : isLSBound K l
     rfl
 
 /-- The structure equivalence between the direct limit of small submodels and `M`. -/
-noncomputable def submodelEquiv {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+noncomputable def submodelEquiv {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M : Model K.τ} (hM : K.Mem M) :
     (algebraicLimit (submodelSystem hLS hM)).obj.carrier ≃[K.τ] M.carrier := by
   let S := submodelSystem hLS hM
@@ -320,15 +320,15 @@ noncomputable def submodelEquiv {lam : Cardinal.{u}} (hLS : isLSBound K lam)
     rw [h_eval, hn]
   exact embeddingEquivOfSurjective induced hsurj
 
-theorem decodedMem_of_mem {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+theorem decodedMem_of_mem {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M : Model K.τ} (hM : K.Mem M) : DecodedMem (aecCode K lam) M :=
   ⟨submodelPresentation hLS hM, algebraicLimit (submodelSystem hLS hM), ⟨submodelEquiv hLS hM⟩⟩
 
-theorem mem_iff_decodedMem {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+theorem mem_iff_decodedMem {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     (M : Model K.τ) : K.Mem M ↔ DecodedMem (aecCode K lam) M :=
   ⟨decodedMem_of_mem hLS, mem_of_decodedMem⟩
 
-theorem submodelEquiv_canon {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+theorem submodelEquiv_canon {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M : Model K.τ} (hM : K.Mem M) (A : SubmodelRep K lam M)
     (y : (submodelSystem hLS hM).obj A |>.carrier) :
     submodelEquiv hLS hM ((algebraicLimit (submodelSystem hLS hM)).canon A y) = A.incl y := by
@@ -342,7 +342,7 @@ theorem submodelEquiv_canon {lam : Cardinal.{u}} (hLS : isLSBound K lam)
       exact congrFun (congrArg (⇑) hcomp) x)
     (i := A) y
 
-theorem decodedStrong_of_strong {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+theorem decodedStrong_of_strong {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M N : Model K.τ} (f : Language.Embedding K.τ M.carrier N.carrier)
     (hf : K.Strong f) : DecodedStrong (aecCode K lam) f := by
   have hM : K.Mem M := K.strong_mem_dom f hf
@@ -567,12 +567,12 @@ theorem strong_of_decodedStrong {lam : Cardinal.{u}} {M N : Model K.τ}
   rw [hf_eq]
   exact K.strong_trans eM.symm.toEmbedding (f.comp eM.toEmbedding) heM_symm_str hthrough
 
-theorem strong_iff_decodedStrong {lam : Cardinal.{u}} (hLS : isLSBound K lam)
+theorem strong_iff_decodedStrong {lam : Cardinal.{u}} (hLS : HasLSTBound K lam)
     {M N : Model K.τ} (f : Language.Embedding K.τ M.carrier N.carrier) :
     K.Strong f ↔ DecodedStrong (aecCode K lam) f :=
   ⟨decodedStrong_of_strong hLS f, strong_of_decodedStrong f⟩
 
-theorem aecCode_isValidCode {lam : Cardinal.{u}} (hLS : isLSBound K lam) :
+theorem aecCode_isValidCode {lam : Cardinal.{u}} (hLS : HasLSTBound K lam) :
     IsValidCode lam (aecCode K lam) := by
   refine ⟨K, rfl, hLS, ?_, ?_⟩
   · intro M; exact mem_iff_decodedMem hLS M
@@ -603,10 +603,10 @@ theorem categorical_of_mem_eq {K₁ K₂ : AbstractElementaryClass.{u}}
     · intro M N hM hN hκM hκN
       exact h.unique_model M N ((hmem' M).mp hM) ((hmem' N).mp hN) hκM hκN
 
-theorem SpectrumBounded.mem_eq {K₁ K₂ : AbstractElementaryClass.{u}}
+theorem HasBoundedCategoricitySpectrum.mem_eq {K₁ K₂ : AbstractElementaryClass.{u}}
     (hτ : K₁.τ = K₂.τ)
     (hmem : ∀ M : Model K₁.τ, K₁.Mem M ↔ K₂.Mem (hτ ▸ M)) :
-    SpectrumBounded K₁ ↔ SpectrumBounded K₂ := by
+    HasBoundedCategoricitySpectrum K₁ ↔ HasBoundedCategoricitySpectrum K₂ := by
   have hcat := categorical_of_mem_eq hτ hmem
   constructor
   · intro h
@@ -621,7 +621,7 @@ theorem spectrumBound_eq_of_mem_eq {K₁ K₂ : AbstractElementaryClass.{u}}
     (hmem : ∀ M : Model K₁.τ, K₁.Mem M ↔ K₂.Mem (hτ ▸ M)) :
     spectrumBound K₁ = spectrumBound K₂ := by
   have hcat := categorical_of_mem_eq hτ hmem
-  have hsb := SpectrumBounded.mem_eq hτ hmem
+  have hsb := HasBoundedCategoricitySpectrum.mem_eq hτ hmem
   have hspec : categoricitySpectrum K₁ = categoricitySpectrum K₂ := by
     ext μ; simp only [categoricitySpectrum, Set.mem_ofPred_eq]; exact hcat μ
   apply congrArg sInf
@@ -634,7 +634,7 @@ theorem spectrumBound_eq_of_mem_eq {K₁ K₂ : AbstractElementaryClass.{u}}
     constructor <;> intro h μ hμ <;> simpa [hcat] using h μ hμ
 
 /-- Decoding `aecCode K` recovers an AEC with the same spectrum bound as `K`. -/
-theorem spectrumBound_choose_aecCode {lam : Cardinal.{u}} (hLS : isLSBound K lam) :
+theorem spectrumBound_choose_aecCode {lam : Cardinal.{u}} (hLS : HasLSTBound K lam) :
     spectrumBound (Classical.choose (aecCode_isValidCode (K := K) hLS).decodes) =
       spectrumBound K := by
   let K' := Classical.choose (aecCode_isValidCode (K := K) hLS).decodes
@@ -646,25 +646,25 @@ theorem spectrumBound_choose_aecCode {lam : Cardinal.{u}} (hLS : isLSBound K lam
     have hK' := hmem (hτ ▸ M)
     have hcast : DecodedMem (aecCode K lam) M ↔
         DecodedMem (hτ ▸ aecCode K lam) (hτ ▸ M) :=
-      Eq.rec (motive := fun (τ' : Tau.{u}) (h : K.τ = τ') =>
+      Eq.rec (motive := fun (τ' : Vocabulary.{u}) (h : K.τ = τ') =>
         DecodedMem (aecCode K lam) M ↔ DecodedMem (h ▸ aecCode K lam) (h ▸ M))
         Iff.rfl hτ
     change K.Mem M ↔ K'.Mem (hτ ▸ M)
     rw [hiff, hcast, hK'])).symm
 
 /-- Language card bound from an LS bound. -/
-theorem card_le_of_isLSBound {lam : Cardinal.{u}} (hLS : isLSBound K lam) :
+theorem card_le_of_isLSBound {lam : Cardinal.{u}} (hLS : HasLSTBound K lam) :
     K.τ.card ≤ lam :=
   (le_self_add).trans hLS.2.1
 
 /-- The ordinal code of an AEC at bound `lam`, after renaming into ordinal symbols. -/
 noncomputable def aecOrdCode (K : AbstractElementaryClass.{u}) (lam : Cardinal.{u})
-    (hLS : isLSBound K lam) : OrdCode lam :=
+    (hLS : HasLSTBound K lam) : OrdCode lam :=
   let hcard := card_le_of_isLSBound (K := K) hLS
   let e := ordLangEquiv K.τ lam hcard
   ⟨ordLangOf K.τ lam hcard, aecCode (reindexAEC K e) lam⟩
 
-theorem aecOrdCode_isValidCode {lam : Cardinal.{u}} (hLS : isLSBound K lam) :
+theorem aecOrdCode_isValidCode {lam : Cardinal.{u}} (hLS : HasLSTBound K lam) :
     IsValidCode lam (aecOrdCode K lam hLS).2 := by
   let hcard := card_le_of_isLSBound (K := K) hLS
   let e := ordLangEquiv K.τ lam hcard
@@ -672,12 +672,12 @@ theorem aecOrdCode_isValidCode {lam : Cardinal.{u}} (hLS : isLSBound K lam) :
 
 /-- Replacement: every AEC with LS bound `lam` has `spectrumBound ≤ canBound lam`. -/
 theorem spectrumBound_le_canBound_of_isLSBound {lam : Cardinal.{u}}
-    (hLS : isLSBound K lam) :
+    (hLS : HasLSTBound K lam) :
     spectrumBound K ≤ canBound lam := by
   let hcard := card_le_of_isLSBound (K := K) hLS
   let e := ordLangEquiv K.τ lam hcard
   let K' := reindexAEC K e
-  have hLS' : isLSBound K' lam := reindexAEC_isLSBound K e hLS
+  have hLS' : HasLSTBound K' lam := reindexAEC_isLSBound K e hLS
   have : IsValidCode lam (aecOrdCode K lam hLS).2 := aecOrdCode_isValidCode hLS
   have hle : spectrumBound (Classical.choose
       (aecOrdCode_isValidCode (K := K) hLS).decodes) ≤ canBound lam :=

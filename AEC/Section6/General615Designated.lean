@@ -40,12 +40,12 @@ def DesignatedTestingClause {m : ℕ} (𝒜 : Set (Set (SigLab fs) × Set (Fin m
     W.permitted (X := N.pres hμ I hI) (Y := B₁) f₁ →
     ∀ {σ : Cardinal.{u}}, ℵ₀ ≤ σ → g σ < μ → ∀ {α : Type u}, #α ≤ σ →
       ∀ (d₀ : α → Occurrence K S (W.asSystem hμ B₀)) (d₁ : α → Occurrence K S (W.asSystem hμ B₁)),
-        (∀ {β : Type u} (t : β → SupportTerm (SigLab fs) (sigArity fs) I),
+        (∀ {β : Type u} (t : β → EMTerm (SigLab fs) (sigArity fs) I),
           (∀ b, Designated 𝒜 κ (t b)) → #β < μ →
           W.DiagramEq (X := B₀) (Y := B₁)
             (Sum.elim (fun i => occMap f₀ (N.occ hμ I hI (t i))) d₀)
             (Sum.elim (fun i => occMap f₁ (N.occ hμ I hI (t i))) d₁)) ↔
-        (∀ {β : Type u} (t : β → SupportTerm (SigLab fs) (sigArity fs) I),
+        (∀ {β : Type u} (t : β → EMTerm (SigLab fs) (sigArity fs) I),
           (∀ b, Designated 𝒜 κ (t b)) → #β ≤ g σ →
           W.DiagramEq (X := B₀) (Y := B₁)
             (Sum.elim (fun i => occMap f₀ (N.occ hμ I hI (t i))) d₀)
@@ -122,35 +122,35 @@ theorem general_65_testing_wellOrdered_designated (hW : IsWorkingPackageCore W)
   choose rep₁ hrep₁ using N.exists_termRep hμ J₁ hJ₁
   let P₀ : Placement (SigLab fs) (sigArity fs) I α := { J := J₀, f := slot₀, z := fun a => rep₀ (z₀ a) }
   let P₁ : Placement (SigLab fs) (sigArity fs) I α := { J := J₁, f := slot₁, z := fun a => rep₁ (z₁ a) }
-  have ev₀ : ∀ {γ : Type u} (par : γ → SupportTerm (SigLab fs) (sigArity fs) I),
-      (fun c => (N.occ hμ J₀ hJ₀ (SupportTerm.along (OrderIso.refl J₀).toOrderEmbedding (P₀.joint par c)) :
+  have ev₀ : ∀ {γ : Type u} (par : γ → EMTerm (SigLab fs) (sigArity fs) I),
+      (fun c => (N.occ hμ J₀ hJ₀ (EMTerm.along (OrderIso.refl J₀).toOrderEmbedding (P₀.joint par c)) :
         Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J₀ hJ₀)))) =
       Sum.elim z₀ (fun b => (N.atLevel hμ).pushOcc slot₀ hI hJ₀ (N.occ hμ I hI (par b))) := by
     intro γ par
     funext c
-    rw [SupportTerm.along_refl]
+    rw [EMTerm.along_refl]
     rcases c with a | b
     · exact hrep₀ (z₀ a)
-    · show N.occ hμ J₀ hJ₀ (SupportTerm.along slot₀ (par b)) =
+    · show N.occ hμ J₀ hJ₀ (EMTerm.along slot₀ (par b)) =
         (N.atLevel hμ).pushOcc slot₀ hI hJ₀ (N.occ hμ I hI (par b))
       exact ((N.atLevel hμ).pushOcc_term slot₀ hI hJ₀ (par b).label.1 (sigTerm (par b))).symm
-  have ev₁ : ∀ {γ : Type u} (par : γ → SupportTerm (SigLab fs) (sigArity fs) I),
-      (fun c => (N.occ hμ J₁ hJ₁ (SupportTerm.along (OrderIso.refl J₁).toOrderEmbedding (P₁.joint par c)) :
+  have ev₁ : ∀ {γ : Type u} (par : γ → EMTerm (SigLab fs) (sigArity fs) I),
+      (fun c => (N.occ hμ J₁ hJ₁ (EMTerm.along (OrderIso.refl J₁).toOrderEmbedding (P₁.joint par c)) :
         Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres J₁ hJ₁)))) =
       Sum.elim z₁ (fun b => (N.atLevel hμ).pushOcc slot₁ hI hJ₁ (N.occ hμ I hI (par b))) := by
     intro γ par
     funext c
-    rw [SupportTerm.along_refl]
+    rw [EMTerm.along_refl]
     rcases c with a | b
     · exact hrep₁ (z₁ a)
-    · show N.occ hμ J₁ hJ₁ (SupportTerm.along slot₁ (par b)) =
+    · show N.occ hμ J₁ hJ₁ (EMTerm.along slot₁ (par b)) =
         (N.atLevel hμ).pushOcc slot₁ hI hJ₁ (N.occ hμ I hI (par b))
       exact ((N.atLevel hμ).pushOcc_term slot₁ hI hJ₁ (par b).label.1 (sigTerm (par b))).symm
   -- the outputs of Lemma 6.4 agree over every set of at most `g σ` designated terms
-  have hagree : ∀ Y : Set (SupportTerm (SigLab fs) (sigArity fs) I),
+  have hagree : ∀ Y : Set (EMTerm (SigLab fs) (sigArity fs) I),
       (∀ t ∈ Y, Designated 𝒜 κ t) → #Y ≤ g σ → N.natRel.AgreeOnTerms P₀ P₁ Y := by
     intro Y hY hYcard
-    let tm : ↥Y → SupportTerm (SigLab fs) (sigArity fs) I := fun y => y.1
+    let tm : ↥Y → EMTerm (SigLab fs) (sigArity fs) I := fun y => y.1
     have hT : #↥Y ≤ Gσ := hYcard.trans hgG
     let c' : ↥Y → Occurrence K S (W.asSystem hμ ((N.atLevel hμ).pres I hI)) :=
       fun y => N.occ hμ I hI (tm y)

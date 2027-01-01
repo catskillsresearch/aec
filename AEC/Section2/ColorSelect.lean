@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section1.ArbitrarilyLarge
+public import AEC.Section1.ArbitrarilyLargeModels
 public import AEC.Section2.FamilyCode
 public import AEC.Section2.Partition
 public import Mathlib.Data.Set.Finite.Basic

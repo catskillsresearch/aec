@@ -51,7 +51,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
+theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S S' : SystemShape.{u}}
     (C : WorkingScheme K S) (D : WorkingScheme K S')
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
     (P : SchemeProjection C D) (hP : P.Comparison)
@@ -62,7 +62,7 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
         (SameGaloisType p.toFull q.toFull e (Equiv.refl _) ↔
           SameGaloisType p.toProj q.toProj e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
-        (q : TupleOver K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
+        (q : GaloisTypeRep K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
         ∃ (p : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx),
           SameGaloisType p.toProj q e (Equiv.refl _)) ∧
       (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T)
@@ -73,7 +73,7 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
         (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
           SameGaloisType p.toProj
-            (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
+            (GaloisTypeRep.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
             e (Equiv.refl _))) ∧
       (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
         ∀ (X : C.Object μ (Tail.mem hT hμ)) (Y : C.Object ν (Tail.mem hT hν))
@@ -89,7 +89,7 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
         #p.idx < μ → #q.idx < μ →
         (General.IsProductTied p.toFull q.toFull joint.toFull e ↔
           General.IsProductTied p.toProj q.toProj joint.toProj e)) := by
-  have infra_9_1_above {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S S' : SystemShape.{u}}
+  have infra_9_1_above {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S S' : SystemShape.{u}}
       (C : WorkingScheme K S) (D : WorkingScheme K S')
       (hC : IsWorkingPackage C) (hD : IsWorkingPackage D)
       (P : SchemeProjection C D) (hP : P.Comparison)
@@ -100,7 +100,7 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
           SameGaloisType p.toProj q.toProj e (Equiv.refl _) →
             SameGaloisType p.toFull q.toFull e (Equiv.refl _)) ∧
         (∀ μ (hμ : μ ∈ T) (X : C.Object μ (Tail.mem hT hμ))
-          (q : TupleOver K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
+          (q : GaloisTypeRep K S' D (P.levels (Tail.mem hT hμ)) (P.obj X)), #q.idx < μ →
           ∃ (p : P.RetainedOver (Tail.mem hT hμ) X) (e : p.idx ≃ q.idx),
             SameGaloisType p.toProj q e (Equiv.refl _)) ∧
         (∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
@@ -155,7 +155,7 @@ theorem infra_9_1_remaining {K : AbstractElementaryClass.{u}} [CategoricalUnboun
         (e : p.idx ≃ q.idx), p.ν = μ → #q.idx < μ →
         (SameGaloisType p.toFull (q.toFull.restrict f hf) e (Equiv.refl _) ↔
           SameGaloisType p.toProj
-            (TupleOver.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
+            (GaloisTypeRep.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf) q.toProj)
             e (Equiv.refl _)) := by
     intro μ hμ ν hν X Y f hf p q e hp hq
     have hType' :=

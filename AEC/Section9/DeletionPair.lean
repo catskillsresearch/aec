@@ -77,7 +77,7 @@ structure PairLevel {μ : Cardinal.{u}} (hμ : μ ∈ C.W.eligible) : Prop where
     {α β : Type u} (e : t.idx ≃ α ⊕ β), t.ν = μ → #t.idx < μ →
     IsRelativelyIsolated t.toFull e → IsRelativelyIsolated t.toProj e
 
-theorem pairLevels [CategoricalUnbounded K] (hC : IsWorkingPackage C.W) (hD : IsWorkingPackage D.W)
+theorem pairLevels [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C.W) (hD : IsWorkingPackage D.W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass C.W.eligible R) :
     ∃ T, EligibleSubclass R T ∧ ∀ μ ∈ T, ∀ hμ : μ ∈ C.W.eligible, P.PairLevel hμ := by
   have hRD : EligibleSubclass D.W.eligible R := ⟨fun _ h => P.levels (hR.1 h), hR.2⟩

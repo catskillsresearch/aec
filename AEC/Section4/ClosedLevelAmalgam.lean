@@ -46,26 +46,26 @@ variable {K : AbstractElementaryClass.{u}}
 /-- The standing hypotheses on a level of Theorem 4.11: `μ > ℓ` is a strong limit of
 countable cofinality strictly closed under `t` and the testing bound `g`; it is then a
 categoricity cardinal (Proposition 4.3, `categorical_of_closurePoint`). -/
-structure ClosedLevel (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) (g : Cardinal.{u} → Cardinal.{u}) (μ : Cardinal.{u}) : Prop where
+structure ClosedLevel (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) (g : Cardinal.{u} → Cardinal.{u}) (μ : Cardinal.{u}) : Prop where
   tester : PlacedTester K E D g
   closure : IsClosurePoint {D.t, g} μ
-  ls_lt : ls K < μ
+  ls_lt : lsNumber K < μ
   cat : Categorical K μ
 
 namespace ClosedLevel
 
-variable {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
+variable {E : EMBlueprint K} {D : StabilizedTypeDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
   {μ : Cardinal.{u}}
 
-theorem of_closurePoint [CategoricalUnbounded K] (hg : PlacedTester K E D g)
-    (hμ : IsClosurePoint {D.t, g} μ) (hℓ : ls K < μ) : ClosedLevel K E D g μ :=
+theorem of_closurePoint [CategoricalInUnboundedlyMany K] (hg : PlacedTester K E D g)
+    (hμ : IsClosurePoint {D.t, g} μ) (hℓ : lsNumber K < μ) : ClosedLevel K E D g μ :=
   ⟨hg, hμ, hℓ, categorical_of_closurePoint D hμ hℓ⟩
 
 theorem inf (h : ClosedLevel K E D g μ) : aleph0 ≤ μ := h.closure.working.infinite
 
 theorem aleph0_lt (h : ClosedLevel K E D g μ) : aleph0 < μ :=
-  (isLSBound_ls K).1.trans_lt h.ls_lt
+  (hasLSTBound_lsNumber K).1.trans_lt h.ls_lt
 
 theorem t_lt (h : ClosedLevel K E D g μ) {ρ : Cardinal.{u}} (hρ : aleph0 ≤ ρ) (hρμ : ρ < μ) :
     D.t ρ < μ :=
@@ -83,7 +83,7 @@ end ClosedLevel
 
 section Lift
 
-variable {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
+variable {E : EMBlueprint K} {D : StabilizedTypeDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
   {μ : Cardinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I]
   {B : Model K.τ} (hB : K.Mem B)
   (incl : Language.Embedding K.τ (E.obj I).carrier B.carrier)
@@ -125,7 +125,7 @@ theorem LiftsTuple.map {f : I ↪o J} {d : α → B.carrier} {z : α → (E.obj 
 
 /-- A sublist (or reindexing) of a lift lifts the corresponding sublist. -/
 theorem LiftsTuple.reindex {f : I ↪o J} {d : α → B.carrier} {z : α → (E.obj J).carrier}
-    (hz : LiftsTuple E D hB incl μ f d z) (hμinf : aleph0 ≤ μ) (hℓ : ls K < μ)
+    (hz : LiftsTuple E D hB incl μ f d z) (hμinf : aleph0 ≤ μ) (hℓ : lsNumber K < μ)
     (hα : #α < μ) (hBμ : ∀ ρ, aleph0 ≤ ρ → ρ < μ → D.t ρ ≤ Model.card B)
     (hJμ : ∀ ρ, aleph0 ≤ ρ → ρ < μ → D.t ρ ≤ Model.card (E.obj J)) (ι : α' → α) :
     LiftsTuple E D hB incl μ f (fun a => d (ι a)) (fun a => z (ι a)) := by
@@ -136,8 +136,8 @@ theorem LiftsTuple.reindex {f : I ↪o J} {d : α → B.carrier} {z : α → (E.
     exact self_le_add_left _ _
   have hρ₀inf : aleph0 ≤ #α + ρ := hρinf.trans (self_le_add_left _ _)
   have hρ₀μ : #α + ρ < μ := add_lt_of_lt hμinf hα hρ
-  have hρ₁inf : aleph0 ≤ (#α + ρ) ⊔ ls K := hρ₀inf.trans le_sup_left
-  have hρ₁μ : (#α + ρ) ⊔ ls K < μ := max_lt hρ₀μ hℓ
+  have hρ₁inf : aleph0 ≤ (#α + ρ) ⊔ lsNumber K := hρ₀inf.trans le_sup_left
+  have hρ₁μ : (#α + ρ) ⊔ lsNumber K < μ := max_lt hρ₀μ hℓ
   have hj₀ : #(α ⊕ β) ≤ #α + ρ := by
     rw [mk_sum, lift_id, lift_id]
     exact add_le_add le_rfl hβ
@@ -198,7 +198,7 @@ theorem Placement.LiftsBounded.of_agreeOn {P P' : Placement E.lab E.arity I α}
 
 section Level
 
-variable [CategoricalUnbounded K] [WellFoundedLT I]
+variable [CategoricalInUnboundedlyMany K] [WellFoundedLT I]
 
 /-- **Lemma 4.10, existence.** The bounded diagrams of a bounded tuple lift to a tuple of a
 presentation `E(J)`, `J ⊇ I`, which can be taken above the threshold for diagrams of length
@@ -333,7 +333,7 @@ cofinality, `B` is the union of an increasing sequence of strong submodels of si
 `μ`, the first of which contains a given bounded tuple: apply LS along a countable exhaustion
 of `B`, containing the preceding submodel at each step. -/
 theorem exists_strong_tower {B : Model K.τ} (hB : K.Mem B) {μ : Cardinal.{u}}
-    (hμinf : aleph0 ≤ μ) (hcof : Ordinal.cof μ.ord = aleph0) (hℓ : ls K < μ)
+    (hμinf : aleph0 ≤ μ) (hcof : Ordinal.cof μ.ord = aleph0) (hℓ : lsNumber K < μ)
     (hcard : Model.card B = μ) {α : Type u} (d : α → B.carrier) (hα : #α < μ) :
     ∃ (M : ℕ → Model K.τ) (j : ∀ n, Language.Embedding K.τ (M n).carrier B.carrier),
       (∀ n, K.Strong (j n)) ∧ (∀ n, Model.card (M n) < μ) ∧
@@ -345,7 +345,7 @@ theorem exists_strong_tower {B : Model K.τ} (hB : K.Mem B) {μ : Cardinal.{u}}
   have hull : ∀ Y : Set B.carrier, #Y < μ →
       ∃ Q : SmallStrongSub K B μ, ∀ y ∈ Y, ∃ x, Q.incl x = y := by
     intro Y hY
-    obtain ⟨N, i, -, hi, hcov, hc⟩ := (isLSBound_ls K).2.2 B hB Y
+    obtain ⟨N, i, -, hi, hcov, hc⟩ := (hasLSTBound_lsNumber K).2.2 B hB Y
     exact ⟨⟨N, i, hi, hc.trans_lt (add_lt_of_lt hμinf hY hℓ)⟩, hcov⟩
   have hrange : ∀ P : SmallStrongSub K B μ, #(Set.range P.incl) < μ := fun P =>
     mk_range_le.trans_lt P.card_lt
@@ -377,7 +377,7 @@ theorem exists_strong_tower {B : Model K.τ} (hB : K.Mem B) {μ : Cardinal.{u}}
 
 section Embedding
 
-variable {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
+variable {E : EMBlueprint K} {D : StabilizedTypeDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
   {μ : Cardinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I]
   {B : Model K.τ} {hB : K.Mem B}
   {incl : Language.Embedding K.τ (E.obj I).carrier B.carrier}
@@ -396,14 +396,14 @@ theorem exists_strong_of_liftsTuple (hL : ClosedLevel K E D g μ) (hcard : Model
     ∃ h : Language.Embedding K.τ M.carrier (E.obj J).carrier,
       K.Strong h ∧ ∀ x, h x = z x := by
   classical
-  have hρinf : aleph0 ≤ Model.card M ⊔ ls K := (isLSBound_ls K).1.trans le_sup_right
-  have hρμ : Model.card M ⊔ ls K < μ := max_lt hM hL.ls_lt
-  have hjρ : #(M.carrier ⊕ PEmpty.{u + 1}) ≤ Model.card M ⊔ ls K := by
+  have hρinf : aleph0 ≤ Model.card M ⊔ lsNumber K := (hasLSTBound_lsNumber K).1.trans le_sup_right
+  have hρμ : Model.card M ⊔ lsNumber K < μ := max_lt hM hL.ls_lt
+  have hjρ : #(M.carrier ⊕ PEmpty.{u + 1}) ≤ Model.card M ⊔ lsNumber K := by
     rw [mk_sum, lift_id, lift_id, mk_pempty, add_zero]
     exact le_sup_left
-  have hBc : D.t (Model.card M ⊔ ls K) ≤ Model.card B :=
+  have hBc : D.t (Model.card M ⊔ lsNumber K) ≤ Model.card B :=
     (hL.t_lt hρinf hρμ).le.trans hcard.ge
-  have hGc : D.t (Model.card M ⊔ ls K) ≤ Model.card (E.obj J) :=
+  have hGc : D.t (Model.card M ⊔ lsNumber K) ≤ Model.card (E.obj J) :=
     (hL.t_lt hρinf hρμ).le.trans hJμ
   have h1 := hz _ hρinf hρμ (fun e : PEmpty.{u + 1} => e.elim) hjρ hBc hGc
   obtain ⟨A, i, r, hA, hAc, hi, hr, hhit, -⟩ := D.exists_common_hull hjρ hρinf le_rfl
@@ -417,7 +417,7 @@ theorem exists_strong_of_liftsTuple (hL : ClosedLevel K E D g μ) (hcard : Model
   rw [Language.Embedding.comp_apply, e]
   exact (ha (Sum.inl x)).2
 
-variable [CategoricalUnbounded K] [WellFoundedLT I]
+variable [CategoricalInUnboundedlyMany K] [WellFoundedLT I]
 
 /-- **Every `μ`-sized strong extension `B` of `A` embeds strongly into `G` over `A`**,
 extending any assigned lift `z` of a bounded tuple `d` of `B`. Here `G = E(J)`, `J ⊇ I`, and
@@ -497,7 +497,7 @@ end Embedding
 
 section Amalgam
 
-variable {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
+variable {E : EMBlueprint K} {D : StabilizedTypeDiagram K} {g : Cardinal.{u} → Cardinal.{u}}
   {μ : Cardinal.{u}} {I : Type u} [LinearOrder I] [Nonempty I] [WellFoundedLT I]
   {B₀ B₁ : Model K.τ} {hB₀ : K.Mem B₀} {hB₁ : K.Mem B₁}
   {incl₀ : Language.Embedding K.τ (E.obj I).carrier B₀.carrier}
@@ -507,7 +507,7 @@ variable {E : OrderPresentation K} {D : StableDiagram K} {g : Cardinal.{u} → C
 /-- **An amalgam identifying tuples with a common lift.** Embed both extensions into the same
 `G` over `A`, extending the common lift; LS supplies a strong `μ`-submodel of `G` containing
 both images, and coherence makes it a strong amalgam of the required size. -/
-theorem exists_amalgam_of_common_lift [CategoricalUnbounded K]
+theorem exists_amalgam_of_common_lift [CategoricalInUnboundedlyMany K]
     (hL : ClosedLevel K E D g μ) (hI : #I = μ)
     (hs₀ : K.Strong incl₀) (hs₁ : K.Strong incl₁)
     (hc₀ : Model.card B₀ = μ) (hc₁ : Model.card B₁ = μ)
@@ -544,7 +544,7 @@ theorem exists_amalgam_of_common_lift [CategoricalUnbounded K]
 
 /-- **An amalgam identifying tuples whose placed lifts have the same comparison over `A`.**
 Realize the common lift once in a presentation `G` of categoricity size at least `t(μ)`. -/
-theorem exists_amalgam_of_agreeOn [CategoricalUnbounded K]
+theorem exists_amalgam_of_agreeOn [CategoricalInUnboundedlyMany K]
     (hL : ClosedLevel K E D g μ) (hI : #I = μ)
     (hs₀ : K.Strong incl₀) (hs₁ : K.Strong incl₁)
     (hc₀ : Model.card B₀ = μ) (hc₁ : Model.card B₁ = μ)
@@ -570,34 +570,34 @@ theorem exists_amalgam_of_agreeOn [CategoricalUnbounded K]
 /-- **Proposition 4.8 identifies the placed lifts.** If the diagrams of `d₀` and `d₁` agree
 over the subsets of `A` of size at most `g(σ) + ℓ` (the elements of `A` given by at most
 `g(σ)` positions of `I`), their placed lifts have the same comparison over all of `A`. -/
-theorem agreeOn_univ_of_tests [CategoricalUnbounded K]
+theorem agreeOn_univ_of_tests [CategoricalInUnboundedlyMany K]
     (hL : ClosedLevel K E D g μ) (hI : #I = μ) (hc₀ : Model.card B₀ = μ)
     (hc₁ : Model.card B₁ = μ) {σ : Cardinal.{u}} (hσinf : aleph0 ≤ σ) (hσ : σ < μ)
     (hα : #α ≤ σ) (d₀ : α → B₀.carrier) (d₁ : α → B₁.carrier)
     {P₀ P₁ : Placement E.lab E.arity I α}
     (h₀ : P₀.LiftsBounded E D hB₀ incl₀ d₀ μ) (h₁ : P₁.LiftsBounded E D hB₁ incl₁ d₁ μ)
-    (htest : ∀ {β : Type u}, #β ≤ g σ + ls K → ∀ (ρ : Cardinal.{u}), aleph0 ≤ ρ → ρ < μ →
+    (htest : ∀ {β : Type u}, #β ≤ g σ + lsNumber K → ∀ (ρ : Cardinal.{u}), aleph0 ≤ ρ → ρ < μ →
       ∀ (p : β → (E.obj I).carrier) (hj : #(α ⊕ β) ≤ ρ)
         (hBc₀ : D.t ρ ≤ Model.card B₀) (hBc₁ : D.t ρ ≤ Model.card B₁),
         D.same hj hB₀ hB₁ hBc₀ hBc₁ (Sum.elim d₀ (fun b => incl₀ (p b)))
           (Sum.elim d₁ (fun b => incl₁ (p b)))) :
     P₀.AgreeOn E D P₁ Set.univ := by
   have hμinf := hL.inf
-  have hlsinf : aleph0 ≤ ls K := (isLSBound_ls K).1
+  have hlsinf : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
   have hIc : Model.card (E.obj I) = μ := orderPresentation_obj_card E hI hL.ls_lt.le hμinf
-  have hχμ : g σ + ls K < μ := add_lt_of_lt hμinf (hL.g_lt hσinf hσ) hL.ls_lt
-  have hρinf : aleph0 ≤ σ + (g σ + ls K) := hσinf.trans (self_le_add_right _ _)
-  have hρμ : σ + (g σ + ls K) < μ := add_lt_of_lt hμinf hσ hχμ
-  have ht : D.t (σ + (g σ + ls K)) ≤ μ := (hL.t_lt hρinf hρμ).le
+  have hχμ : g σ + lsNumber K < μ := add_lt_of_lt hμinf (hL.g_lt hσinf hσ) hL.ls_lt
+  have hρinf : aleph0 ≤ σ + (g σ + lsNumber K) := hσinf.trans (self_le_add_right _ _)
+  have hρμ : σ + (g σ + lsNumber K) < μ := add_lt_of_lt hμinf hσ hχμ
+  have ht : D.t (σ + (g σ + lsNumber K)) ≤ μ := (hL.t_lt hρinf hρμ).le
   refine hL.tester σ hσinf hα P₀ P₁ fun X hX => ?_
-  refine agreeOn_of_lifts (hB := hB₀) (incl := incl₀) (d := d₀) (χ := g σ + ls K) hρinf
+  refine agreeOn_of_lifts (hB := hB₀) (incl := incl₀) (d := d₀) (χ := g σ + lsNumber K) hρinf
     (ht.trans hc₀.ge)
     (ht.trans hIc.ge) (fun {β} hβ => ?_) (fun {β} _ p hj => h₀ _ hρinf hρμ p hj)
     (fun {β} hβ p hj => ?_) X ?_
   · rw [mk_sum, lift_id, lift_id]
     exact add_le_add hα hβ
   · intro hBc hJc
-    have hBc₁ : D.t (σ + (g σ + ls K)) ≤ Model.card B₁ := ht.trans hc₁.ge
+    have hBc₁ : D.t (σ + (g σ + lsNumber K)) ≤ Model.card B₁ := ht.trans hc₁.ge
     exact D.trans hj hB₀ hB₁ _ hBc hBc₁ hJc _ _ _ (htest hβ _ hρinf hρμ p hj hBc hBc₁)
       (h₁ _ hρinf hρμ p hj hBc₁ hJc)
   · rw [add_assoc, add_eq_right hlsinf (one_le_aleph0.trans hlsinf)]
@@ -605,7 +605,7 @@ theorem agreeOn_univ_of_tests [CategoricalUnbounded K]
 
 /-- Necessity: strong maps into a common model which identify two tuples give them the same
 diagram. -/
-theorem StableDiagram.same_of_amalgam (D : StableDiagram K) {M₀ M₁ P : Model K.τ}
+theorem StabilizedTypeDiagram.same_of_amalgam (D : StabilizedTypeDiagram K) {M₀ M₁ P : Model K.τ}
     (hM₀ : K.Mem M₀) (hM₁ : K.Mem M₁) (hP : K.Mem P)
     (g₀ : Language.Embedding K.τ M₀.carrier P.carrier)
     (g₁ : Language.Embedding K.τ M₁.carrier P.carrier) (hg₀ : K.Strong g₀)

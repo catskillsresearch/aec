@@ -33,12 +33,12 @@ finite (or bounded, Definition 7.7) marginal `p` over `X` at `ν`: a presentatio
 `p`, tied-free over `ι[X]`, such that every `tp(bU, c/B)` with `|c| ≤ ν` is isolated relative to
 `bU` (Proposition 7.8 at `λ` with `θ = ν`). -/
 theorem infra_79s_lift_isolate {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →
-      ∀ (X : W.Object ν hν) (p : TupleOver K S W hν X),
+      ∀ (X : W.Object ν hν) (p : GaloisTypeRep K S W hν X),
         (Finite p.idx ∨ (#p.idx < ν ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = ν →
         ∃ (B U : W.Object l hl)
           (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))

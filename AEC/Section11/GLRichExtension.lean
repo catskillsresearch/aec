@@ -34,7 +34,7 @@ theorem GeometricArrow.IsRichExtension.rootRich {X Y : GeometricSystem K n L}
 /-- Every pointed system uniform at `μ` has a rich extension at `μ` in `G_L` (aec.tex 4498 "present
 any system and make a rich extension, transporting it over X using categoricity"; Proposition
 11.6(3) for presentations). -/
-def RichExtensionsAt (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
+def RichExtensionsAt (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) :
     Prop :=
   ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ →
     ∃ (Y : GeometricSystem K n L) (PY : Y.IsPointed D) (g : GeometricArrow K X Y),

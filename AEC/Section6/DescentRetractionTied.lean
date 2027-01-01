@@ -76,10 +76,10 @@ theorem infra_617_tied_from_retractions
   have hrecμ : μ ∈ recursionClosedLevels P σ :=
     infra_615_recursionClosed P hμC hσ (hσν.trans_le hνμ)
   have hσSuccν : Order.succ σ ≤ ν := Order.succ_le_of_lt hσν
-  let χ : Cardinal.{u} := P.g σ + ls K
+  let χ : Cardinal.{u} := P.g σ + lsNumber K
   have hg : P.g σ < ν := (hν.1.closed P.g (Set.mem_insert_of_mem _ rfl)).below σ hσ hσν
   have hχν : χ < ν := add_lt_of_lt (P.aleph0_le hν) hg (P.ls_lt hν)
-  have hχinf : aleph0 ≤ χ := (isLSBound_ls K).1.trans le_add_self
+  have hχinf : aleph0 ≤ χ := (hasLSTBound_lsNumber K).1.trans le_add_self
   let κ : Cardinal.{u} := Order.succ χ
   have hκν : κ < ν :=
     (Order.succ_le_of_lt (cantor χ)).trans_lt (hν.1.working.strongLimit.isStrongPrelimit hχν)

@@ -47,7 +47,7 @@ noncomputable def orbPosCode {I : Type u} [LinearOrder I] [WellFoundedLT I] (P :
 
 /-- The `a`-th position of a term, or a fixed default past its arity. -/
 noncomputable def orbPosN {F : TermTemplate K S} (fs : F.FiniteSupport) {I : Type u} [LinearOrder I]
-    [Nonempty I] (t : Σ v, SupportTerm (fs.Lab v) (fs.arity v) I) (a : ℕ) : I := by
+    [Nonempty I] (t : Σ v, EMTerm (fs.Lab v) (fs.arity v) I) (a : ℕ) : I := by
   classical
   exact if h : a < fs.arity t.1 t.2.label then t.2.pos ⟨a, h⟩ else Classical.arbitrary I
 
@@ -60,25 +60,25 @@ abbrev OrbProfile {F : TermTemplate K S} (fs : F.FiniteSupport) (ι : Type u) {I
 /-- The profile of a term list over `P`. -/
 noncomputable def orbTermProfile {F : TermTemplate K S} (fs : F.FiniteSupport) {ι I : Type u}
     [LinearOrder I] [WellFoundedLT I] [Nonempty I] (P : Set I)
-    (tm : ι → Σ v, SupportTerm (fs.Lab v) (fs.arity v) I) : OrbProfile fs ι P := by
+    (tm : ι → Σ v, EMTerm (fs.Lab v) (fs.arity v) I) : OrbProfile fs ι P := by
   classical
   exact (fun i => ⟨(tm i).1, (tm i).2.label⟩, fun q => orbPosCode P (orbPosN fs (tm q.1) q.2),
     fun q r => decide (orbPosN fs (tm q.1) q.2 < orbPosN fs (tm r.1) r.2))
 
 /-- The positions used by a term list. -/
 def orbTermSupport {F : TermTemplate K S} {fs : F.FiniteSupport} {ρ I : Type u} [LinearOrder I]
-    (tc : ρ → Σ v, SupportTerm (fs.Lab v) (fs.arity v) I) : Set I :=
+    (tc : ρ → Σ v, EMTerm (fs.Lab v) (fs.arity v) I) : Set I :=
   {x | ∃ k a, (tc k).2.pos a = x}
 
 /-- The positions used by a term list, indexed. -/
 def orbTermPositions {F : TermTemplate K S} {fs : F.FiniteSupport} {ι I : Type u} [LinearOrder I]
-    (tx : ι → Σ v, SupportTerm (fs.Lab v) (fs.arity v) I) : Set I :=
+    (tx : ι → Σ v, EMTerm (fs.Lab v) (fs.arity v) I) : Set I :=
   {x | ∃ i a, (tx i).2.pos a = x}
 
 /-- The occurrences of a presentation named by a term list. -/
 def orbTermList {W : WorkingScheme K S} (Pd : TermPresentationData W) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
-    (hI : #I = μ) {α : Type u} (tm : α → Σ v, SupportTerm (Pd.fs.Lab v) (Pd.fs.arity v) I) :
+    (hI : #I = μ) {α : Type u} (tm : α → Σ v, EMTerm (Pd.fs.Lab v) (Pd.fs.arity v) I) :
     α → Occurrence K S (W.asSystem hμ (Pd.pres hμ I hI)) :=
   fun i => ⟨(tm i).1, Pd.e hμ I hI (tm i).1 (Pd.fs.realize (tm i).1 (tm i).2)⟩
 

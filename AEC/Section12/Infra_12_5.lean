@@ -11,7 +11,7 @@ section
 - source: source/openai-tex/build/sections/12-geometric-boundaries.tex:306-309
 - step: categoricity in unboundedly many cardinals, from the thresholds of the stabilized K-diagrams (needed to compare diagrams at different query sizes).
 - excerpt: aec.tex 4746 "Diagrams on any particular set-sized query can be evaluated in a sufficiently large eligible padded presentation, as in Proposition 4.8."
-- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; read off `StableDiagram.categoricity`/`above`; not a new hypothesis.
+- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_5_raw`; read off `StabilizedTypeDiagram.categoricity`/`above`; not a new hypothesis.
 -/
 
 
@@ -523,17 +523,17 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) : Lemma125Conclusion K E D := by
+theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) : Lemma125Conclusion K E D := by
   have infra_12_5_freeze {lab : Type u} {arity : lab → ℕ} {I L α : Type u} [LinearOrder I]
       [LinearOrder L] {ζ : Cardinal.{u}} {m : ℕ} (hζ : aleph0 ≤ ζ) (hα : #α ≤ ζ) (e : I ↪o L)
-      (κ : I → Fin m) (z z' : α → SupportTerm lab arity L) (X : Set L)
+      (κ : I → Fin m) (z z' : α → EMTerm lab arity L) (X : Set L)
       (hX : tupleSupport z ∪ tupleSupport z' ⊆ X) (hXc : #X ≤ ζ) :
       ∃ (F : CFrozen lab arity ζ m) (ιT : ↥F.F.T ↪o L) (ε : α ≃ ↥F.F.A),
         Set.range ιT = X ∧ (∀ t, ιT t ∈ Set.range e ↔ t ∈ F.F.base) ∧
         (∀ (i : I) (t : ↥F.F.T) (ht : t ∈ F.F.base), e i = ιT t → κ i = F.col ⟨t, ht⟩) ∧
-        (∀ a, SupportTerm.along ιT (F.F.z (ε a)) = z a) ∧
-        ∀ a, SupportTerm.along ιT (F.F.z' (ε a)) = z' a := by
+        (∀ a, EMTerm.along ιT (F.F.z (ε a)) = z a) ∧
+        ∀ a, EMTerm.along ιT (F.F.z' (ε a)) = z' a := by
     classical
     obtain ⟨j₀⟩ : Nonempty (↥X ↪ ζ.out) := by
       rw [← Cardinal.le_def, Cardinal.mk_out]
@@ -574,10 +574,10 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
     · intro i t ht h
       have h0 : e (Classical.choose ht) = ιT t := Classical.choose_spec ht
       exact congrArg κ (e.injective (h.trans h0.symm))
-    · change SupportTerm.along ιT ((z (ε.symm (ε a))).pullback ιT (hz _)) = z a
-      rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
-    · change SupportTerm.along ιT ((z' (ε.symm (ε a))).pullback ιT (hz' _)) = z' a
-      rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
+    · change EMTerm.along ιT ((z (ε.symm (ε a))).pullback ιT (hz _)) = z a
+      rw [EMTerm.along_pullback, Equiv.symm_apply_apply]
+    · change EMTerm.along ιT ((z' (ε.symm (ε a))).pullback ιT (hz' _)) = z' a
+      rw [EMTerm.along_pullback, Equiv.symm_apply_apply]
   have infra_12_5_freeze_card {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
       [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L) :
       #(TiledTesting.frozenSet e S) ≤ max (max #S #J₀) aleph0 := by
@@ -831,8 +831,8 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
           rw [OrderIso.symm_apply_apply]
           rfl
       exact (StrictMono.orderIsoOfSurjective g hg hgs).symm
-  have infra_12_5_small {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
-      (D : StableDiagram K) {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
+  have infra_12_5_small {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
+      (D : StabilizedTypeDiagram K) {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
       (F : CFrozen E.lab E.arity σ m) :
       ∃ b : Cardinal.{u}, ∀ {I L : Type u} [LinearOrder I] [Nonempty I] [LinearOrder L] (κ : I → Fin m),
         Monotone κ → ∀ (e : I ↪o L) (ιT : ↥F.F.T ↪o L),
@@ -841,16 +841,16 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
         (∀ (c : LowerSet ↥F.F.T) (col : Fin m), ∃ o : Ordinal.{u},
           Nonempty ({i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col} ≃o
             (o.ToType ×ₗ ULift.{u} ℚ))) →
-        ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z a) } :
+        ¬ ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.F.z a) } :
             Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
-          { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) } {t | Designated 𝒜 κ t} →
+          { J := L, f := e, z := fun a => EMTerm.along ιT (F.F.z' a) } {t | Designated 𝒜 κ t} →
         ∃ X : Set I, #X ≤ b ∧
-          ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z a) } :
+          ¬ ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.F.z a) } :
               Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
-            { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) }
+            { J := L, f := e, z := fun a => EMTerm.along ιT (F.F.z' a) }
             {t | Designated 𝒜 κ t ∧ termSupport t ⊆ X} := by
-    have infra_12_5_witness {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
-        (D : StableDiagram K) {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
+    have infra_12_5_witness {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
+        (D : StabilizedTypeDiagram K) {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
         (F : CFrozen E.lab E.arity σ m) :
         ∃ b : Cardinal.{u}, ∀ w, rBadVector E D 𝒜 F w →
           ∃ v, (∀ c, v c ≤ w c) ∧ ∃ W : RLayout F v,
@@ -923,12 +923,12 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
       rw [hcomm]
       rfl
     · intro a
-      refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+      refine EMTerm.ext_of_label_eq rfl fun k => ?_
       change incl (hL (W.ιT ((F.F.z a).pos k))) = ιT ((F.F.z a).pos k)
       rw [hT]
       rfl
     · intro a
-      refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+      refine EMTerm.ext_of_label_eq rfl fun k => ?_
       change incl (hL (W.ιT ((F.F.z' a).pos k))) = ιT ((F.F.z' a).pos k)
       rw [hT]
       rfl
@@ -936,8 +936,8 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
       refine ⟨Designated.along hI (fun i => hκI i) ht, ?_⟩
       rintro _ ⟨k, rfl⟩
       exact ⟨t.pos k, rfl⟩
-  have infra_12_5_cat (K : AbstractElementaryClass.{u}) (D : StableDiagram K) :
-      CategoricalUnbounded K := by
+  have infra_12_5_cat (K : AbstractElementaryClass.{u}) (D : StabilizedTypeDiagram K) :
+      CategoricalInUnboundedlyMany K := by
     refine ⟨fun κ => ⟨D.t (max κ aleph0), ?_, D.categoricity _ (le_max_right _ _)⟩⟩
     exact (le_max_left κ aleph0).trans
       (le_add_self.trans (D.above (max κ aleph0) (le_max_right _ _)).le)
@@ -958,26 +958,26 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
       rcases (Sigma.Lex.le_def.mp hxy) with h | ⟨h, -⟩
       · exact h.le
       · exact h.le
-  have infra_12_5_query_out (K : AbstractElementaryClass.{u}) (E : OrderPresentation K) (D : StableDiagram K)
+  have infra_12_5_query_out (K : AbstractElementaryClass.{u}) (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
       {J₀ : Type u} [LinearOrder J₀] [Nonempty J₀] {m : ℕ} (𝒜 : Finset (Finset (Fin m)))
       {H : Fin m → Type u} [∀ i, LinearOrder (H i)] {Istar : Type u} [LinearOrder Istar]
       [Nonempty Istar] (incl : TiledOrder J₀ H ↪o Istar) {α β : Type u} (σ τ : Cardinal.{u})
-      (hσ : #α ≤ σ) (hτ : #β ≤ τ) (hσinf : aleph0 ≤ σ) (t s : α → SupportTerm E.lab E.arity Istar)
-      (c : β → SupportTerm E.lab E.arity (TiledOrder J₀ H))
-      (hag : ({ J := Istar, f := incl, z := Sum.elim t (fun b => SupportTerm.along incl (c b)) } :
-          Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β)).AgreeOnTerms E D ({ J := Istar, f := incl, z := Sum.elim s (fun b => SupportTerm.along incl (c b)) } :
+      (hσ : #α ≤ σ) (hτ : #β ≤ τ) (hσinf : aleph0 ≤ σ) (t s : α → EMTerm E.lab E.arity Istar)
+      (c : β → EMTerm E.lab E.arity (TiledOrder J₀ H))
+      (hag : ({ J := Istar, f := incl, z := Sum.elim t (fun b => EMTerm.along incl (c b)) } :
+          Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β)).AgreeOnTerms E D ({ J := Istar, f := incl, z := Sum.elim s (fun b => EMTerm.along incl (c b)) } :
           Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β))
         {y | Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y}) :
-      ∀ (κ : Cardinal.{u}) (ι : Type u) (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
+      ∀ (κ : Cardinal.{u}) (ι : Type u) (q : ι → Σ A : 𝒜, EMTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1))
         (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ),
           SameNaturalDiagram K E D (σ + τ + κ) hquery
-            (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
-            (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2)) := by
+            (Sum.elim (Sum.elim t (fun b => EMTerm.along incl (c b)))
+              (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
+            (Sum.elim (Sum.elim s (fun b => EMTerm.along incl (c b)))
+              (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2)) := by
     intro κ ι q hquery
     have hτ : aleph0 ≤ σ + τ + κ := hσinf.trans (le_self_add.trans le_self_add)
-    refine hag (fun i => SupportTerm.along (OrderEmbedding.subtype _) (q i).2) (σ + τ + κ) hτ
+    refine hag (fun i => EMTerm.along (OrderEmbedding.subtype _) (q i).2) (σ + τ + κ) hτ
       hquery ?_
     intro i
     refine ⟨(Set.univ, insert 0 (Fin.succ '' (↑(q i).1.1 : Set (Fin m)))),
@@ -992,22 +992,22 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
     · simp [TiledTesting.tileCol, hxx]
     · have h1 := hk p hxx
       simp [TiledTesting.tileCol, hxx, h1]
-  have infra_12_5_query_in (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (E : OrderPresentation K) (D : StableDiagram K)
+  have infra_12_5_query_in (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
       {J₀ : Type u} [LinearOrder J₀] [Nonempty J₀] {m : ℕ} (𝒜 : Finset (Finset (Fin m)))
       {H : Fin m → Type u} [∀ i, LinearOrder (H i)] {Istar : Type u} [LinearOrder Istar]
       [Nonempty Istar] (incl : TiledOrder J₀ H ↪o Istar) {α β : Type u} (σ τ : Cardinal.{u})
-      (hσ : #α ≤ σ) (hτ : #β ≤ τ) (hσinf : aleph0 ≤ σ) (t s : α → SupportTerm E.lab E.arity Istar)
-      (c : β → SupportTerm E.lab E.arity (TiledOrder J₀ H)) (γ : Cardinal.{u})
-      (hyp : ∀ (ι : Type u) (q : ι → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1)) (hq : #ι ≤ γ) (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + γ),
+      (hσ : #α ≤ σ) (hτ : #β ≤ τ) (hσinf : aleph0 ≤ σ) (t s : α → EMTerm E.lab E.arity Istar)
+      (c : β → EMTerm E.lab E.arity (TiledOrder J₀ H)) (γ : Cardinal.{u})
+      (hyp : ∀ (ι : Type u) (q : ι → Σ A : 𝒜, EMTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1)) (hq : #ι ≤ γ) (hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + γ),
           SameNaturalDiagram K E D (σ + τ + γ) hquery
-            (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
-            (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-              (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2)))
-      (Y : Set (SupportTerm E.lab E.arity (TiledOrder J₀ H)))
+            (Sum.elim (Sum.elim t (fun b => EMTerm.along incl (c b)))
+              (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2))
+            (Sum.elim (Sum.elim s (fun b => EMTerm.along incl (c b)))
+              (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl : _ ↪o Istar)) (q i).2)))
+      (Y : Set (EMTerm E.lab E.arity (TiledOrder J₀ H)))
       (hY : ∀ y ∈ Y, Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y) (hYc : #Y ≤ γ) :
-      ({ J := Istar, f := incl, z := Sum.elim t (fun b => SupportTerm.along incl (c b)) } :
-          Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β)).AgreeOnTerms E D ({ J := Istar, f := incl, z := Sum.elim s (fun b => SupportTerm.along incl (c b)) } :
+      ({ J := Istar, f := incl, z := Sum.elim t (fun b => EMTerm.along incl (c b)) } :
+          Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β)).AgreeOnTerms E D ({ J := Istar, f := incl, z := Sum.elim s (fun b => EMTerm.along incl (c b)) } :
           Placement E.lab E.arity (TiledOrder J₀ H) (α ⊕ β)) Y := by
     classical
     have hpart : ∀ y ∈ Y, ∃ A : 𝒜, termSupport y ⊆ TiledOrder.part (J₀ := J₀) (H := H) A.1 := by
@@ -1023,11 +1023,11 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
       · exact absurd h1 (Fin.succ_ne_zero _)
       · rw [← Fin.succ_injective _ h2]
         exact ha
-    let rep : ↥Y → Σ A : 𝒜, SupportTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1) :=
+    let rep : ↥Y → Σ A : 𝒜, EMTerm E.lab E.arity ↥(TiledOrder.part (J₀ := J₀) (H := H) A.1) :=
       fun y => ⟨Classical.choose (hpart y.1 y.2), y.1.pullback (OrderEmbedding.subtype _)
         (fun x hx => ⟨⟨x, Classical.choose_spec (hpart y.1 y.2) hx⟩, rfl⟩)⟩
-    have hrep : ∀ y : ↥Y, SupportTerm.along (OrderEmbedding.subtype _) (rep y).2 = y.1 :=
-      fun y => SupportTerm.along_pullback _ _
+    have hrep : ∀ y : ↥Y, EMTerm.along (OrderEmbedding.subtype _) (rep y).2 = y.1 :=
+      fun y => EMTerm.along_pullback _ _
         (fun x hx => ⟨⟨x, Classical.choose_spec (hpart y.1 y.2) hx⟩, rfl⟩)
     have hinf : aleph0 ≤ σ + τ + γ := hσinf.trans (le_self_add.trans le_self_add)
     have hq0 : #((α ⊕ β) ⊕ ↥Y) ≤ σ + τ + γ := by
@@ -1038,13 +1038,13 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
     have h1 := h0.relevel hinf hτ' hj (Sum.map id (fun b => (⟨par b, hpar b⟩ : ↥Y)))
     convert h1 using 1 <;> funext c <;> rcases c with a | b
     · rfl
-    · exact (congrArg (SupportTerm.along incl) (hrep ⟨par b, hpar b⟩)).symm
+    · exact (congrArg (EMTerm.along incl) (hrep ⟨par b, hpar b⟩)).symm
     · rfl
-    · exact (congrArg (SupportTerm.along incl) (hrep ⟨par b, hpar b⟩)).symm
+    · exact (congrArg (EMTerm.along incl) (hrep ⟨par b, hpar b⟩)).symm
   have infra_12_5_reduce {lab : Type u} {arity : lab → ℕ} {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
       [∀ i, LinearOrder (H i)] [∀ i, WellFoundedLT (H i)]
       {α : Type u} {ζ : Cardinal.{u}} (hζ : aleph0 ≤ ζ) (hα : #α ≤ ζ) (hJ₀ : #J₀ ≤ ζ)
-      (e : TiledOrder J₀ H ↪o L) (z z' : α → SupportTerm lab arity L) :
+      (e : TiledOrder J₀ H ↪o L) (z z' : α → EMTerm lab arity L) :
       ∃ (F : CFrozen lab arity ζ (m + 1)) (ιT : ↥F.F.T ↪o L) (ε : α ≃ ↥F.F.A),
         (∀ t, ιT t ∈ Set.range e ↔ t ∈ F.F.base) ∧
         (∀ (x : TiledOrder J₀ H) (t : ↥F.F.T) (ht : t ∈ F.F.base), e x = ιT t →
@@ -1052,8 +1052,8 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
         (∀ (c : LowerSet ↥F.F.T) (col : Fin (m + 1)), ∃ o : Ordinal.{u},
           Nonempty ({x : TiledOrder J₀ H // e x ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e x) = c ∧
             TiledTesting.tileCol x = col} ≃o (o.ToType ×ₗ ULift.{u} ℚ))) ∧
-        (∀ a, SupportTerm.along ιT (F.F.z (ε a)) = z a) ∧
-        ∀ a, SupportTerm.along ιT (F.F.z' (ε a)) = z' a := by
+        (∀ a, EMTerm.along ιT (F.F.z (ε a)) = z a) ∧
+        ∀ a, EMTerm.along ιT (F.F.z' (ε a)) = z' a := by
     classical
     let S : Set L := tupleSupport z ∪ tupleSupport z'
     have hS : #S ≤ ζ := (mk_union_le _ _).trans (add_le_of_le hζ
@@ -1065,8 +1065,8 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
       infra_12_5_freeze hζ hα e TiledTesting.tileCol z z' (TiledTesting.frozenSet e S)
         (fun x hx => Or.inl hx) hX
     exact ⟨F, ιT, ε, hbase, hcol, fun c col => infra_12_5_slot e S ιT hrange c col, hz, hz'⟩
-  have infra_12_5_bound {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
-      (D : StableDiagram K) :
+  have infra_12_5_bound {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
+      (D : StabilizedTypeDiagram K) :
       ∃ G : Cardinal.{u} → Cardinal.{u}, Monotone G ∧ (∀ ζ, aleph0 ≤ G ζ) ∧ (∀ ζ, #E.lab ≤ G ζ) ∧
         ∀ (m : ℕ) (𝒜 : Finset (Finset (Fin m))) (ζ : Cardinal.{u})
           (F : CFrozen E.lab E.arity ζ (m + 1)),
@@ -1078,13 +1078,13 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
         (∀ (c : LowerSet ↥F.F.T) (col : Fin (m + 1)), ∃ o : Ordinal.{u},
           Nonempty ({i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col} ≃o
             (o.ToType ×ₗ ULift.{u} ℚ))) →
-        ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z a) } :
+        ¬ ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.F.z a) } :
             Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
-          { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) } {t | Designated 𝒜 κ t} →
+          { J := L, f := e, z := fun a => EMTerm.along ιT (F.F.z' a) } {t | Designated 𝒜 κ t} →
         ∃ X : Set I, #X ≤ G ζ ∧
-          ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z a) } :
+          ¬ ({ J := L, f := e, z := fun a => EMTerm.along ιT (F.F.z a) } :
               Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
-            { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) }
+            { J := L, f := e, z := fun a => EMTerm.along ιT (F.F.z' a) }
             {t | Designated 𝒜 κ t ∧ termSupport t ⊆ X} := by
     classical
     let bF : ∀ (m : ℕ) (𝒜 : Finset (Finset (Fin m))) (ζ : Cardinal.{u}),
@@ -1121,7 +1121,7 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
   -- and the conclusion (`infra_12_5_query_out`).
   classical
   intro J₀ _ _
-  haveI : CategoricalUnbounded K := infra_12_5_cat K D
+  haveI : CategoricalInUnboundedlyMany K := infra_12_5_cat K D
   obtain ⟨G, hGm, hG0, hGl, hG⟩ := infra_12_5_bound E D
   let ζ : Cardinal.{u} → Cardinal.{u} → Cardinal.{u} := fun σ τ => max (max (σ + τ) #J₀) aleph0
   refine ⟨fun σ τ => G (ζ σ τ), fun σ τ σ' τ' h1 h2 =>
@@ -1137,15 +1137,15 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
   have hJζ : #J₀ ≤ ζ σ τ := (le_max_right _ _).trans (le_max_left _ _)
   obtain ⟨F, ιT, ε, hbase, hcol, hcomp, hz, hz'⟩ :=
     infra_12_5_reduce (lab := E.lab) (arity := E.arity) hζ hαζ hJζ incl
-      (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-      (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-  have e1 : (fun a => SupportTerm.along ιT (F.F.z (ε a))) =
-      Sum.elim t (fun b => SupportTerm.along incl (c b)) := funext hz
-  have e2 : (fun a => SupportTerm.along ιT (F.F.z' (ε a))) =
-      Sum.elim s (fun b => SupportTerm.along incl (c b)) := funext hz'
-  have hQbad : ¬ ({ J := Istar, f := incl, z := fun a => SupportTerm.along ιT (F.F.z a) } :
+      (Sum.elim t (fun b => EMTerm.along incl (c b)))
+      (Sum.elim s (fun b => EMTerm.along incl (c b)))
+  have e1 : (fun a => EMTerm.along ιT (F.F.z (ε a))) =
+      Sum.elim t (fun b => EMTerm.along incl (c b)) := funext hz
+  have e2 : (fun a => EMTerm.along ιT (F.F.z' (ε a))) =
+      Sum.elim s (fun b => EMTerm.along incl (c b)) := funext hz'
+  have hQbad : ¬ ({ J := Istar, f := incl, z := fun a => EMTerm.along ιT (F.F.z a) } :
         Placement E.lab E.arity (TiledOrder J₀ H) ↥F.F.A).AgreeOnTerms E D
-      { J := Istar, f := incl, z := fun a => SupportTerm.along ιT (F.F.z' a) }
+      { J := Istar, f := incl, z := fun a => EMTerm.along ιT (F.F.z' a) }
       {y | Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y} := by
     intro hag
     have h := hag.reindex ε
@@ -1154,12 +1154,12 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
   obtain ⟨X, hXc, hXbad⟩ := hG m 𝒜 (ζ σ τ) F TiledTesting.tileCol infra_12_5_col_mono incl ιT
     hbase hcol hcomp hQbad
   apply hXbad
-  have hYc : #{y : SupportTerm E.lab E.arity (TiledOrder J₀ H) |
+  have hYc : #{y : EMTerm E.lab E.arity (TiledOrder J₀ H) |
       Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y ∧ termSupport y ⊆ X} ≤
       G (ζ σ τ) := by
-    let f : ↥{y : SupportTerm E.lab E.arity (TiledOrder J₀ H) |
+    let f : ↥{y : EMTerm E.lab E.arity (TiledOrder J₀ H) |
         Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y ∧ termSupport y ⊆ X} →
-        {y : SupportTerm E.lab E.arity (TiledOrder J₀ H) // termSupport y ⊆ X} :=
+        {y : EMTerm E.lab E.arity (TiledOrder J₀ H) // termSupport y ⊆ X} :=
       fun y => ⟨y.1, y.2.2⟩
     have hf : Function.Injective f := fun a b h => by
       have h1 : (f a).1 = (f b).1 := congrArg (fun x => x.1) h
@@ -1170,12 +1170,12 @@ theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation 
     {y | Designated (TiledTesting.designFam 𝒜) TiledTesting.tileCol y ∧ termSupport y ⊆ X}
     (fun y hy => hy.1) hYc
   have h := hY.reindex ε.symm
-  have e1' : (fun a => (Sum.elim t (fun b => SupportTerm.along incl (c b))) (ε.symm a)) =
-      fun a => SupportTerm.along ιT (F.F.z a) := by
+  have e1' : (fun a => (Sum.elim t (fun b => EMTerm.along incl (c b))) (ε.symm a)) =
+      fun a => EMTerm.along ιT (F.F.z a) := by
     funext a
     rw [← hz, Equiv.apply_symm_apply]
-  have e2' : (fun a => (Sum.elim s (fun b => SupportTerm.along incl (c b))) (ε.symm a)) =
-      fun a => SupportTerm.along ιT (F.F.z' a) := by
+  have e2' : (fun a => (Sum.elim s (fun b => EMTerm.along incl (c b))) (ε.symm a)) =
+      fun a => EMTerm.along ιT (F.F.z' a) := by
     funext a
     rw [← hz', Equiv.apply_symm_apply]
   simp only [Placement.reindex, e1', e2'] at h
@@ -1203,8 +1203,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_5_remaining (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) : Lemma125Conclusion K E D :=
+theorem infra_12_5_remaining (K : AbstractElementaryClass.{u}) (E : EMBlueprint K)
+    (D : StabilizedTypeDiagram K) : Lemma125Conclusion K E D :=
   infra_12_5_raw K E D
 
 end

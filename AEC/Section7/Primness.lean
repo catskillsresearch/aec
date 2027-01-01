@@ -315,12 +315,12 @@ theorem infra_75_place
   let tOld' := asTuple f hf (seqJoint b' (fun j => N.occ (c' j)))
   let zc : β → X.model.carrier := fun j => (Z j).2
   let κ : Cardinal.{u} :=
-    max (max (max #(bIdx ⊕ γ) #β) (max #δ ℵ₀)) (ls K)
+    max (max (max #(bIdx ⊕ γ) #β) (max #δ ℵ₀)) (lsNumber K)
   have hκinf : ℵ₀ ≤ κ :=
     (le_max_right (#δ) ℵ₀).trans ((le_max_right _ _).trans (le_max_left _ _))
   have hκμ : κ < μ :=
     max_lt (max_lt (max_lt hγ hβ) (max_lt hδ (P.aleph0_lt hμ))) (P.ls_lt hμ)
-  have hls : ls K ≤ κ := le_max_right _ _
+  have hls : lsNumber K ≤ κ := le_max_right _ _
   have hγle : #(bIdx ⊕ γ) ≤ κ :=
     (le_max_left (#(bIdx ⊕ γ)) #β).trans ((le_max_left _ _).trans (le_max_left _ _))
   have hβle : #β ≤ κ :=
@@ -487,7 +487,7 @@ theorem infra_75_place
     exact hDE
   have hMarg : SameGaloisType (qS.marginal (Equiv.refl (bIdx ⊕ δ)))
       (qS'.marginal (Equiv.refl (bIdx ⊕ δ))) (Equiv.refl bIdx) (Equiv.refl bIdx) := by
-    simpa [qS, qS', TupleOver.marginal, asTuple, seqJoint, Equiv.refl_symm] using hGalB
+    simpa [qS, qS', GaloisTypeRep.marginal, asTuple, seqJoint, Equiv.refl_symm] using hGalB
   have hGalS := hfrag qS' (Equiv.refl (bIdx ⊕ δ)) rfl hMarg hDiag
   refine ⟨s', hGalS, hover, A, ιA, ρA, hιA, hρA, ?_⟩
   intro i
@@ -797,7 +797,7 @@ theorem infra_75_baf_step
   have infra_75_galois_symm
       {S : SystemShape.{u}} {W : WorkingScheme K S}
       {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-      {t1 t2 : TupleOver K S W hμ base} {idx : Type u}
+      {t1 t2 : GaloisTypeRep K S W hμ base} {idx : Type u}
       {e1 : t1.idx ≃ idx} {e2 : t2.idx ≃ idx}
       (h : SameGaloisType t1 t2 e1 e2) :
       SameGaloisType t2 t1 e2 e1 := by

@@ -34,15 +34,15 @@ and any `lam < ν`: an approximation sequence for `p` at a size `τ` with `lam �
 than `τ + ℵ₀`, and a tuple `qB` over `B` hosted at `μ` whose answer on every query `Z` of size at
 most `τ` from `B` is the majority value of the sequence on a move of `Z` into `A`. -/
 theorem infra_610s_tied_at {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
       ∀ {A : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-        (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hν A),
+        (hf : W.permitted (X := A) (Y := B) f) (p : GaloisTypeRep K S W hν A),
         p.ν = ν → #p.idx < ν → ∀ lam, lam < ν →
-        ∃ (seq : ApproximationSequence p) (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx),
+        ∃ (seq : ApproximationSequence p) (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx),
           qB.ν = μ ∧ lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < ν ∧
           ∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B)), #ι ≤ seq.τ →
             ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
@@ -110,14 +110,14 @@ open FirstOrder Cardinal
 
 /-- **Theorem 6.10, uniqueness (any scheme, mixed levels).** -/
 theorem infra_610s_unique {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
       ∀ {A : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-        (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hν A)
-        (qB qB' : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx) (eB' : p.idx ≃ qB'.idx),
+        (hf : W.permitted (X := A) (Y := B) f) (p : GaloisTypeRep K S W hν A)
+        (qB qB' : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx) (eB' : p.idx ≃ qB'.idx),
         p.ν = ν → #p.idx < ν → qB.ν = μ → qB'.ν = μ →
         General.IsTiedFreeMixed f p qB eB → General.IsTiedFreeMixed f p qB' eB' →
         SameGaloisType qB qB' eB.symm eB'.symm := by
@@ -178,15 +178,15 @@ open FirstOrder Cardinal
 set_option maxHeartbeats 1600000 in
 /-- **Theorem 6.10, existence (any scheme, mixed levels).** -/
 theorem infra_610s_exist {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
       ∀ {A : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-        (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hν A),
+        (hf : W.permitted (X := A) (Y := B) f) (p : GaloisTypeRep K S W hν A),
         p.ν = ν → #p.idx < ν →
-        ∃ (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
+        ∃ (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
           (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν A)), #β < ν →
             W.DiagramEq (X := p.host) (Y := qB.host) (typeJoint (p := p) Z)
               (alignJoint eB.symm (typeJoint (p := qB.restrict f hf) Z))) ∧
@@ -227,7 +227,7 @@ theorem infra_610s_exist {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       have hpre := WorkingScheme.diagramEq_precomp (W := W) A B _ _ ρ hρ hZ1
       convert hpre using 1 <;> funext t <;> cases t <;> rfl
   -- a placement answers every covered query, on every move, as the type of `p`
-  have hanswer : ∀ (seqX : ApproximationSequence p) (qX : TupleOver K S W hμ B)
+  have hanswer : ∀ (seqX : ApproximationSequence p) (qX : GaloisTypeRep K S W hμ B)
       (eX : p.idx ≃ qX.idx), seqX.τ + ℵ₀ < #(seqX.κIndex) →
       (∀ {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B)),
         #ι ≤ seqX.τ → ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
@@ -253,7 +253,7 @@ theorem infra_610s_exist {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ h01) hans)
   -- two placements covering the testing size have one type over `B` (Theorem 6.6 at `μ`)
   have hsame : ∀ (seq1 seq2 : ApproximationSequence p)
-      (q1 q2 : TupleOver K S W hμ B) (e1 : p.idx ≃ q1.idx) (e2 : p.idx ≃ q2.idx),
+      (q1 q2 : GaloisTypeRep K S W hμ B) (e1 : p.idx ≃ q1.idx) (e2 : p.idx ≃ q2.idx),
       q1.ν = μ → q2.ν = μ →
       tail.g (max (#p.idx) ℵ₀) ≤ seq1.τ → tail.g (max (#p.idx) ℵ₀) ≤ seq2.τ →
       seq1.τ + ℵ₀ < #(seq1.κIndex) → seq2.τ + ℵ₀ < #(seq2.κIndex) →

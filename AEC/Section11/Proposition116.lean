@@ -22,8 +22,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_6_assemble (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u},
       (∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →
@@ -62,8 +62,8 @@ for a fixed pointed template `T` (Theorem 2.6 with `M₀` in the initial order) 
 `Prop116Rank` (1), `Prop116Arrows` (2, any two levels `µ, ν ≥ µ₀`), `Prop116Rich` (3) and
 `Prop116Strips` (4). No categoricity of `G_L` is assumed. The former statement (a pointed uniform
 system exists) is the first clause applied to any tiled datum. -/
-theorem proposition_11_6 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem proposition_11_6 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : PointedOrderTemplate D, ∃ μ0 : Cardinal.{u},
       (∀ μ, μ0 ≤ μ → ℵ₀ ≤ μ →

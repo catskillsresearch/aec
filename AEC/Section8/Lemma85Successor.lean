@@ -23,7 +23,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 on overlaps and matching every old test of size `≤ κ` over the entire union base.
 The input comparisons use only diagrams on lists shorter than `ν`, even when the
 old top has size exactly `ν`. The same levels work for every stage and test. -/
-theorem infra_85_successor_tests [CategoricalUnbounded K]
+theorem infra_85_successor_tests [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
@@ -115,7 +115,7 @@ theorem infra_85_successor_tests [CategoricalUnbounded K]
 /-- Equation (9) after gluing the new arrow. Even if `u` spans the countable
 exhaustion, it belongs to the completed small marked pair. Push its isolating
 fragment to `C` and compare the two readings through that pair. -/
-theorem infra_85_comparison_types [CategoricalUnbounded K]
+theorem infra_85_comparison_types [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ R, EligibleSubclass T5 R ∧
@@ -254,7 +254,7 @@ theorem OldComparison.Tests.local {L : U.OldComparison B j b}
 /-- The two-part testing upgrade at a successor. Entries already assigned (old
 top, earlier placements and fixed base entries) may be among the `O` parameters.
 All the `Tests` are for the *same* placement `w`. -/
-theorem infra_85_successor_place [CategoricalUnbounded K]
+theorem infra_85_successor_place [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)

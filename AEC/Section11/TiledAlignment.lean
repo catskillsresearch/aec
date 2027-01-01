@@ -195,7 +195,7 @@ theorem exists_aligned_embedding
 
 end TiledOrders
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {T : PointedOrderTemplate D} {n : ℕ} {L : Set (Finset (Fin n))}
   {σ : ActiveLabel L ↪ ℕ} {d d' : TiledOrders T.J₀ σ}
   {X Y : GeometricSystem K n L} {PX : X.IsPointed D} {PY : Y.IsPointed D}

@@ -24,15 +24,15 @@ open FirstOrder Cardinal
 subclass of `T5`, every bounded type over a level-`ν` object has a tied free lift along an arrow
 into a level-`μ ≥ ν` object, extending it, and any two tied free lifts have one type. -/
 theorem general_theorem_6_10_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       (∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
       ∀ {A : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-        (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hν A),
+        (hf : W.permitted (X := A) (Y := B) f) (p : GaloisTypeRep K S W hν A),
         p.ν = ν → #p.idx < ν →
-        ∃ (qB : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
+        ∃ (qB : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx), qB.ν = μ ∧
           (∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν A)), #β < ν →
             W.DiagramEq (X := p.host) (Y := qB.host) (typeJoint (p := p) Z)
               (alignJoint eB.symm (typeJoint (p := qB.restrict f hf) Z))) ∧
@@ -40,8 +40,8 @@ theorem general_theorem_6_10_scheme {K : AbstractElementaryClass.{u}} {S : Syste
       (∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
       ∀ {A : W.Object ν hν} {B : W.Object μ hμ}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-        (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hν A)
-        (qB qB' : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx) (eB' : p.idx ≃ qB'.idx),
+        (hf : W.permitted (X := A) (Y := B) f) (p : GaloisTypeRep K S W hν A)
+        (qB qB' : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx) (eB' : p.idx ≃ qB'.idx),
         p.ν = ν → #p.idx < ν → qB.ν = μ → qB'.ν = μ →
         General.IsTiedFreeMixed f p qB eB → General.IsTiedFreeMixed f p qB' eB' →
         SameGaloisType qB qB' eB.symm eB'.symm) := by

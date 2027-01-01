@@ -74,14 +74,14 @@ results are then available for G_L. The rest of the proof is given in four claim
 Proposition 11.7 data are `GLSchemeBase`; at its levels Claim 11.10 holds (the claims are proved
 in order on the refined levels; 4504 "For each active s, let p_{s^X} denote the unique fresh
 singleton type given by the claim"). -/
-structure GLSchemeData {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (D : MinimalData K) (n : ℕ)
+structure GLSchemeData {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    {S : SystemShape.{u}} (W : WorkingScheme K S) (D : MinimalTypeData K) (n : ℕ)
     (L : Set (Finset (Fin n))) extends GLSchemeBase W D n L where
   fresh : ∀ μ, μ ∈ W.eligible → FreshUniqueness K D (n := n) (L := L) μ
 
 namespace GLSchemeData
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The pointed geometric system of an object. -/
 abbrev G (Gd : GLSchemeData W D n L) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
@@ -95,8 +95,8 @@ abbrev P (Gd : GLSchemeData W D n L) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligibl
 
 end GLSchemeData
 
-variable (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (S : SystemShape.{u})
-  (W : WorkingScheme K S) {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (S : SystemShape.{u})
+  (W : WorkingScheme K S) {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
   (Gd : GLSchemeData W D n L)
 
 /-- The free lift of a fresh singleton at an active label stays fresh (in `G_L`): aec.tex 4637
@@ -117,8 +117,8 @@ abbrev FreeLiftFresh (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X V : W.Object μ (Tail.mem hT hμ))
     (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ V))
     (hf : W.permitted (X := X) (Y := V) f)
-    (p : TupleOver K S W (Tail.mem hT hμ) X)
-    (q : TupleOver K S W (Tail.mem hT hμ) V)
+    (p : GaloisTypeRep K S W (Tail.mem hT hμ) X)
+    (q : GaloisTypeRep K S W (Tail.mem hT hμ) V)
     (e : p.idx ≃ q.idx) (ep : p.idx ≃ PUnit.{u+1})
     (s : Finset (Fin n)) (hs : s ∈ L)
     (geoXV : GeometricArrow K (Gd.G X) (Gd.G V)) (geoXP : GeometricArrow K (Gd.G X) (Gd.G p.host))
@@ -153,7 +153,7 @@ abbrev FiniteFreshProduct (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop
     geo.IsPointed (Gd.P X) (Gd.P Y) →
     SchemeFacesAgree geo sf (Gd.F X) (Gd.F Y) →
     JointlyFreshIndexed geo labs hlabs b →
-    ∃ (joint : TupleOver K S W (Tail.mem hT hμ) X)
+    ∃ (joint : GaloisTypeRep K S W (Tail.mem hT hμ) X)
       (E : (Σ i : Fin k, ((freshList sf hsf (Gd.F Y) (fun j : ULift.{u} (Fin k) => labs j.down)
           (fun j => hlabs j.down) (fun j => b j.down)).one (ULift.up i)).idx) ≃ joint.idx),
       General.IsFiniteProductTied k (fun i => (freshList sf hsf (Gd.F Y)

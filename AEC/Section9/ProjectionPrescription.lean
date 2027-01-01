@@ -22,7 +22,7 @@ variable {K : AbstractElementaryClass.{u}} {S S' : SystemShape.{u}}
 their tuple hosts to have one common level. -/
 theorem infra_9_3_diagramEq_of_sameGalois_chain
     {μ : Cardinal.{u}} {hμ : μ ∈ D.eligible} {X : D.Object μ hμ}
-    {p q r s : TupleOver K S' D hμ X}
+    {p q r s : GaloisTypeRep K S' D hμ X}
     (e₁ : p.idx ≃ q.idx) (e₂ : q.idx ≃ r.idx) (e₃ : r.idx ≃ s.idx)
     (h₁ : SameGaloisType p q e₁ (Equiv.refl _))
     (h₂ : SameGaloisType q r e₂ (Equiv.refl _))
@@ -83,13 +83,13 @@ theorem infra_9_3_diagramEq_of_sameGalois_chain
 /-- Compose three exact-position Galois identifications over one base, including when the last
 two tuple hosts are at a larger level than the first two. The strict-level case uses only
 bounded-diagram recognition; the equal-level case uses same-level amalgamation. -/
-theorem infra_9_3_sameGalois_of_chain [CategoricalUnbounded K]
+theorem infra_9_3_sameGalois_of_chain [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S') (hW : IsWorkingPackage W)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∃ hT : Tail W.eligible T,
       ∀ μ (hμ : μ ∈ T) ν (hν : ν ∈ T), μ ≤ ν →
         ∀ (hμW : μ ∈ W.eligible) (X : W.Object μ hμW),
-          ∀ (p q r s : TupleOver K S' W hμW X)
+          ∀ (p q r s : GaloisTypeRep K S' W hμW X)
             (e₁ : p.idx ≃ q.idx) (e₂ : q.idx ≃ r.idx) (e₃ : r.idx ≃ s.idx),
             p.ν = μ → q.ν = μ → r.ν = ν → s.ν = ν → #p.idx < μ →
             SameGaloisType p q e₁ (Equiv.refl _) →
@@ -143,7 +143,7 @@ theorem infra_9_3_sameGalois_of_chain [CategoricalUnbounded K]
 
 /-- Same-level retained representatives of the prescribed positions already satisfy the
 two mixed stationarity laws. No prescription on the full scheme is assumed. -/
-theorem SchemeProjection.retainedPrescription_arrows [CategoricalUnbounded K]
+theorem SchemeProjection.retainedPrescription_arrows [CategoricalInUnboundedlyMany K]
     (hC : IsWorkingPackage C) (hD : IsWorkingPackage D) (hP : P.Comparison)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5)
     {r : StationaryPrescription K S' D} (hTied : r.TiedAlongGeneral) :
@@ -190,8 +190,8 @@ theorem SchemeProjection.retainedPrescription_arrows [CategoricalUnbounded K]
   let e := eX.trans (eR.trans eY.symm)
   let tP := t.toProj
   let qP := q.toProj
-  let qPR := TupleOver.restrict fD hfD qP
-  let rootYR := TupleOver.restrict fD hfD rootY
+  let qPR := GaloisTypeRep.restrict fD hfD qP
+  let rootYR := GaloisTypeRep.restrict fD hfD rootY
   have htLevel : tP.ν = μ := htν
   have hqLevel : qP.ν = ν := hqν
   have hrootXLevel : rootX.ν = μ := r.assign_level hμD PX
@@ -207,7 +207,7 @@ theorem SchemeProjection.retainedPrescription_arrows [CategoricalUnbounded K]
       (Equiv.refl qP.idx)
       (by intro i; change eY i = eY i; rfl)
       (by intro i; change i = eY.symm (eY i); exact (Equiv.symm_apply_apply eY i).symm)
-    simpa [rootYR, qPR, TupleOver.restrict] using h'
+    simpa [rootYR, qPR, GaloisTypeRep.restrict] using h'
   have eFin : e = et.trans eq.symm := by
     ext i
     simp [e, eX, eR, eY, Equiv.trans_apply, Equiv.symm_trans_apply,

@@ -90,8 +90,8 @@ theorem complementTotal_le_of_forall {K : AbstractElementaryClass.{u}} {n : ℕ}
   calc Cardinal.lift.{u} #{s : Finset (Fin n) // s ∈ L} * κ ≤ κ * κ := mul_le_mul_left hfin κ
     _ = κ := Cardinal.mul_eq_self hκ
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- A stage of the bounded construction: a subextension `X → U → Y` of `G_L` of the arrow
 `sf`/`f`, with its complementary pieces `extra` of `X → U` (aec.tex 4536 "with the preceding

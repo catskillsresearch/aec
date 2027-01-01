@@ -2,7 +2,7 @@ module
 
 public import AEC.Section2.SmallCode
 public import AEC.Section2.SpectrumBound
-public import AEC.Section1.Language
+public import AEC.Section1.Vocabulary
 public import AEC.Section1.ChainUnion
 public import AEC.Section1.Categorical
 public import AEC.Section1.LoewenheimSkolem
@@ -22,57 +22,57 @@ structure OrdLang (lam : Cardinal.{u}) : Type u where
   Functions : ℕ → Set (Below lam)
   Relations : ℕ → Set (Below lam)
 
-def OrdLang.toTau {lam : Cardinal.{u}} (L : OrdLang lam) : Tau.{u} where
+def OrdLang.toTau {lam : Cardinal.{u}} (L : OrdLang lam) : Vocabulary.{u} where
   Functions n := ↥(L.Functions n)
   Relations n := ↥(L.Relations n)
 
 def OrdCode (lam : Cardinal.{u}) : Type u :=
   Σ L : OrdLang lam, SmallCode L.toTau lam
 
-theorem card_functions_le_card (τ : Tau.{u}) (n : ℕ) :
+theorem card_functions_le_card (τ : Vocabulary.{u}) (n : ℕ) :
     #(τ.Functions n) ≤ τ.card := by
   let i : τ.Functions n ↪ τ.Symbols :=
     ⟨fun f => Sum.inl ⟨n, f⟩, fun _ _ h => by
       simpa [Language.Symbols] using Sum.inl_injective h⟩
   simpa [Language.card] using mk_le_of_injective i.injective
 
-theorem card_relations_le_card (τ : Tau.{u}) (n : ℕ) :
+theorem card_relations_le_card (τ : Vocabulary.{u}) (n : ℕ) :
     #(τ.Relations n) ≤ τ.card := by
   let i : τ.Relations n ↪ τ.Symbols :=
     ⟨fun r => Sum.inr ⟨n, r⟩, fun _ _ h => by
       simpa [Language.Symbols] using Sum.inr_injective h⟩
   simpa [Language.card] using mk_le_of_injective i.injective
 
-noncomputable def embedFunctions (τ : Tau.{u}) (lam : Cardinal.{u})
+noncomputable def embedFunctions (τ : Vocabulary.{u}) (lam : Cardinal.{u})
     (h : τ.card ≤ lam) (n : ℕ) : τ.Functions n ↪ Below lam := by
   have hle : #(τ.Functions n) ≤ #(Below lam) := by
     rw [mk_ord_toType lam]
     exact (card_functions_le_card τ n).trans h
   exact Classical.choice ((Cardinal.le_def _ _).mp hle)
 
-noncomputable def embedRelations (τ : Tau.{u}) (lam : Cardinal.{u})
+noncomputable def embedRelations (τ : Vocabulary.{u}) (lam : Cardinal.{u})
     (h : τ.card ≤ lam) (n : ℕ) : τ.Relations n ↪ Below lam := by
   have hle : #(τ.Relations n) ≤ #(Below lam) := by
     rw [mk_ord_toType lam]
     exact (card_relations_le_card τ n).trans h
   exact Classical.choice ((Cardinal.le_def _ _).mp hle)
 
-noncomputable def ordLangOf (τ : Tau.{u}) (lam : Cardinal.{u}) (h : τ.card ≤ lam) :
+noncomputable def ordLangOf (τ : Vocabulary.{u}) (lam : Cardinal.{u}) (h : τ.card ≤ lam) :
     OrdLang lam where
   Functions n := Set.range (embedFunctions τ lam h n)
   Relations n := Set.range (embedRelations τ lam h n)
 
-noncomputable def funRangeEquiv (τ : Tau.{u}) (lam : Cardinal.{u})
+noncomputable def funRangeEquiv (τ : Vocabulary.{u}) (lam : Cardinal.{u})
     (h : τ.card ≤ lam) (n : ℕ) :
     τ.Functions n ≃ ↥(Set.range (embedFunctions τ lam h n)) :=
   Equiv.ofInjective _ (embedFunctions τ lam h n).injective
 
-noncomputable def relRangeEquiv (τ : Tau.{u}) (lam : Cardinal.{u})
+noncomputable def relRangeEquiv (τ : Vocabulary.{u}) (lam : Cardinal.{u})
     (h : τ.card ≤ lam) (n : ℕ) :
     τ.Relations n ≃ ↥(Set.range (embedRelations τ lam h n)) :=
   Equiv.ofInjective _ (embedRelations τ lam h n).injective
 
-noncomputable def ordLangEquiv (τ : Tau.{u}) (lam : Cardinal.{u}) (h : τ.card ≤ lam) :
+noncomputable def ordLangEquiv (τ : Vocabulary.{u}) (lam : Cardinal.{u}) (h : τ.card ≤ lam) :
     τ ≃ᴸ (ordLangOf τ lam h).toTau where
   toLHom := {
     onFunction := fun {n} f => funRangeEquiv τ lam h n f
@@ -91,7 +91,7 @@ noncomputable def ordLangEquiv (τ : Tau.{u}) (lam : Cardinal.{u}) (h : τ.card 
     · ext n f; exact (funRangeEquiv τ lam h n).apply_symm_apply f
     · ext n r; exact (relRangeEquiv τ lam h n).apply_symm_apply r
 
-theorem LEquiv.onFunction_bijective {L L' : Tau.{u}} (e : L ≃ᴸ L') (n : ℕ) :
+theorem LEquiv.onFunction_bijective {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') (n : ℕ) :
     Function.Bijective (e.toLHom.onFunction (n := n)) := by
   refine ⟨fun f₁ f₂ hf => ?_, fun f' => ⟨e.invLHom.onFunction f', ?_⟩⟩
   · have := congrArg (e.invLHom.onFunction (n := n)) hf
@@ -102,7 +102,7 @@ theorem LEquiv.onFunction_bijective {L L' : Tau.{u}} (e : L ≃ᴸ L') (n : ℕ)
     exact h1.symm.trans (this.trans h2)
   · exact congrFun (congrFun (congrArg Language.LHom.onFunction e.right_inv) n) f'
 
-theorem LEquiv.onRelation_bijective {L L' : Tau.{u}} (e : L ≃ᴸ L') (n : ℕ) :
+theorem LEquiv.onRelation_bijective {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') (n : ℕ) :
     Function.Bijective (e.toLHom.onRelation (n := n)) := by
   refine ⟨fun r₁ r₂ hr => ?_, fun r' => ⟨e.invLHom.onRelation r', ?_⟩⟩
   · have := congrArg (e.invLHom.onRelation (n := n)) hr
@@ -113,7 +113,7 @@ theorem LEquiv.onRelation_bijective {L L' : Tau.{u}} (e : L ≃ᴸ L') (n : ℕ)
     exact h1.symm.trans (this.trans h2)
   · exact congrFun (congrFun (congrArg Language.LHom.onRelation e.right_inv) n) r'
 
-theorem LEquiv.card_eq {L L' : Tau.{u}} (e : L ≃ᴸ L') : L.card = L'.card := by
+theorem LEquiv.card_eq {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') : L.card = L'.card := by
   let φ : L.Symbols ≃ L'.Symbols :=
     Equiv.sumCongr
       (Equiv.sigmaCongrRight fun n => Equiv.ofBijective _ (LEquiv.onFunction_bijective e n))
@@ -121,23 +121,23 @@ theorem LEquiv.card_eq {L L' : Tau.{u}} (e : L ≃ᴸ L') : L.card = L'.card := 
   simpa [Language.card] using Cardinal.mk_congr φ
 
 /-- Pull a model of `L'` back to a model of `L` along a language map. -/
-abbrev Model.pull {L L' : Tau.{u}} (ϕ : L →ᴸ L') (M : Model L') : Model L where
+abbrev Model.pull {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') (M : Model L') : Model L where
   carrier := M.carrier
   str := ϕ.reduct M.carrier
 
 /-- Push an `L`-structure forward along a language equivalence. -/
 @[instance_reducible]
-def pushStructure {L L' : Tau.{u}} (e : L ≃ᴸ L') {α : Type u} (s : L.Structure α) :
+def pushStructure {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') {α : Type u} (s : L.Structure α) :
     L'.Structure α where
   funMap := fun {_n} f xs => s.funMap (e.invLHom.onFunction f) xs
   RelMap := fun {_n} r xs => s.RelMap (e.invLHom.onRelation r) xs
 
 /-- Push a model of `L` forward along a language equivalence. -/
-abbrev Model.push {L L' : Tau.{u}} (e : L ≃ᴸ L') (M : Model L) : Model L' where
+abbrev Model.push {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') (M : Model L) : Model L' where
   carrier := M.carrier
   str := pushStructure e M.str
 
-theorem pull_push {L L' : Tau.{u}} (e : L ≃ᴸ L') (M : Model L) :
+theorem pull_push {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') (M : Model L) :
     (M.push e).pull e.toLHom = M := by
   cases M with | mk carrier str =>
   refine congrArg (Model.mk carrier) ?_
@@ -153,7 +153,7 @@ theorem pull_push {L L' : Tau.{u}} (e : L ≃ᴸ L') (M : Model L) :
 
 
 /-- Cast an equivalence along equal structure instances. -/
-def castEquiv {L : Tau.{u}} {α β : Type u}
+def castEquiv {L : Vocabulary.{u}} {α β : Type u}
     {sα sα' : L.Structure α} {sβ sβ' : L.Structure β}
     (hα : sα = sα') (hβ : sβ = sβ')
     (f : @Language.Equiv L α β sα sβ) :
@@ -177,7 +177,7 @@ theorem strong_model_eq_cod (K : AbstractElementaryClass.{u})
   subst h; exact hf
 
 /-- Applying an embedding cast along a domain-model equality. -/
-theorem coe_model_eqRec_embedding_dom {L : Tau.{u}} {M M' N : Model L}
+theorem coe_model_eqRec_embedding_dom {L : Vocabulary.{u}} {M M' N : Model L}
     (h : M = M') (f : Language.Embedding L M.carrier N.carrier)
     (x : M'.carrier) :
     (h ▸ f : Language.Embedding L M'.carrier N.carrier) x =
@@ -185,7 +185,7 @@ theorem coe_model_eqRec_embedding_dom {L : Tau.{u}} {M M' N : Model L}
   subst h; rfl
 
 /-- Applying an embedding cast along a codomain-model equality. -/
-theorem coe_model_eqRec_embedding_cod {L : Tau.{u}} {M N N' : Model L}
+theorem coe_model_eqRec_embedding_cod {L : Vocabulary.{u}} {M N N' : Model L}
     (h : N = N') (f : Language.Embedding L M.carrier N.carrier)
     (x : M.carrier) :
     (h ▸ f : Language.Embedding L M.carrier N'.carrier) x =
@@ -193,7 +193,7 @@ theorem coe_model_eqRec_embedding_cod {L : Tau.{u}} {M N N' : Model L}
   subst h; rfl
 
 /-- An `L'`-embedding is an `L`-embedding of the reducts. -/
-def embedding_reduct {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Type u}
+def embedding_reduct {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') {M N : Type u}
     [sM : L'.Structure M] [sN : L'.Structure N]
     (f : Language.Embedding L' M N) :=
   let sM' : L.Structure M := ϕ.reduct M
@@ -205,24 +205,24 @@ def embedding_reduct {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Type u}
     @Language.Embedding L M N sM' sN')
 
 /-- Pull an `L'`-embedding to an embedding of pulled models. -/
-def pullEmbedding {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Model L'}
+def pullEmbedding {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') {M N : Model L'}
     (f : Language.Embedding L' M.carrier N.carrier) :
     Language.Embedding L (Model.pull ϕ M).carrier (Model.pull ϕ N).carrier :=
   embedding_reduct (sM := M.str) (sN := N.str) ϕ f
 
 
-theorem pullEmbedding_refl {L L' : Tau.{u}} (ϕ : L →ᴸ L') (M : Model L') :
+theorem pullEmbedding_refl {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') (M : Model L') :
     pullEmbedding ϕ (Language.Embedding.refl L' M.carrier) =
       Language.Embedding.refl L (Model.pull ϕ M).carrier := rfl
 
-theorem pullEmbedding_comp {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N P : Model L'}
+theorem pullEmbedding_comp {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') {M N P : Model L'}
     (f : Language.Embedding L' M.carrier N.carrier)
     (g : Language.Embedding L' N.carrier P.carrier) :
     pullEmbedding ϕ (g.comp f) =
       (pullEmbedding ϕ g).comp (pullEmbedding ϕ f) := rfl
 
 /-- An `L'`-equivalence induces an `L`-equivalence of reducts. -/
-def equiv_reduct {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Type u}
+def equiv_reduct {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') {M N : Type u}
     [sM : L'.Structure M] [sN : L'.Structure N]
     (f : Language.Equiv L' M N) :=
   let sM' : L.Structure M := ϕ.reduct M
@@ -233,17 +233,17 @@ def equiv_reduct {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Type u}
     @Language.Equiv L M N sM' sN')
 
 /-- Pull an `L'`-equivalence to an equivalence of pulled models. -/
-def pullEquiv {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Model L'}
+def pullEquiv {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') {M N : Model L'}
     (f : Language.Equiv L' M.carrier N.carrier) :
     Language.Equiv L (Model.pull ϕ M).carrier (Model.pull ϕ N).carrier :=
   equiv_reduct (sM := M.str) (sN := N.str) ϕ f
 
-theorem pullEquiv_toEmbedding {L L' : Tau.{u}} (ϕ : L →ᴸ L') {M N : Model L'}
+theorem pullEquiv_toEmbedding {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') {M N : Model L'}
     (f : Language.Equiv L' M.carrier N.carrier) :
     (pullEquiv ϕ f).toEmbedding = pullEmbedding ϕ f.toEmbedding := rfl
 
 /-- Rebuild an `L'`-equivalence from a reduct equivalence. -/
-def equiv_of_reduct {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Type u}
+def equiv_of_reduct {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') {M N : Type u}
     [sM : L'.Structure M] [sN : L'.Structure N]
     (f : @Language.Equiv L M N (e.toLHom.reduct M) (e.toLHom.reduct N)) :
     Language.Equiv L' M N where
@@ -266,7 +266,7 @@ def equiv_of_reduct {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Type u}
     exact h
 
 /-- View a reduct-embedding as an `L'`-embedding. -/
-def embedding_as_push {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Type u}
+def embedding_as_push {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') {M N : Type u}
     [sM : L'.Structure M] [sN : L'.Structure N]
     (f : @Language.Embedding L M N (e.toLHom.reduct M) (e.toLHom.reduct N)) :
     Language.Embedding L' M N where
@@ -293,32 +293,32 @@ def embedding_as_push {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Type u}
     exact h
 
 /-- Push an embedding of pulled models forward along a language equivalence. -/
-def pushEmbedding {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Model L'}
+def pushEmbedding {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') {M N : Model L'}
     (f : Language.Embedding L (Model.pull e.toLHom M).carrier
       (Model.pull e.toLHom N).carrier) :
     Language.Embedding L' M.carrier N.carrier :=
   embedding_as_push (sM := M.str) (sN := N.str) e f
 
-theorem pushEmbedding_apply {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Model L'}
+theorem pushEmbedding_apply {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') {M N : Model L'}
     (f : Language.Embedding L (Model.pull e.toLHom M).carrier
       (Model.pull e.toLHom N).carrier) (x : M.carrier) :
     pushEmbedding e f x = f x := rfl
 
 /-- Rebuild an `L'`-equivalence from an equivalence of pulled models. -/
-def pushEquiv {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Model L'}
+def pushEquiv {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') {M N : Model L'}
     (f : Language.Equiv L (Model.pull e.toLHom M).carrier
       (Model.pull e.toLHom N).carrier) :
     Language.Equiv L' M.carrier N.carrier :=
   equiv_of_reduct (sM := M.str) (sN := N.str) e f
 /-- Reindex an ordinal chain by taking reducts of stages and transitions. -/
-def OrdinalChain.pull {L L' : Tau.{u}} (ϕ : L →ᴸ L') (C : OrdinalChain L') :
+def OrdinalChain.pull {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L') (C : OrdinalChain L') :
     OrdinalChain L where
   δ := C.δ
   nonzero := C.nonzero
   obj := fun i hi => Model.pull ϕ (C.obj i hi)
   map := fun i j hi hj hij => pullEmbedding ϕ (C.map i j hi hj hij)
 
-theorem OrdinalChain.pull_map_comp {L L' : Tau.{u}} (ϕ : L →ᴸ L')
+theorem OrdinalChain.pull_map_comp {L L' : Vocabulary.{u}} (ϕ : L →ᴸ L')
     (C : OrdinalChain L') (h : OrdinalChain.map_comp_prop L' C) :
     OrdinalChain.map_comp_prop L (OrdinalChain.pull ϕ C) := by
   intro i j k hi hj hk hij hjk
@@ -326,14 +326,14 @@ theorem OrdinalChain.pull_map_comp {L L' : Tau.{u}} (ϕ : L →ᴸ L')
   exact congr_fun (congrArg DFunLike.coe (h i j k hi hj hk hij hjk)) x
 
 
-theorem pullEmbedding_pushEmbedding {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Model L'}
+theorem pullEmbedding_pushEmbedding {L L' : Vocabulary.{u}} (e : L ≃ᴸ L') {M N : Model L'}
     (f : Language.Embedding L (Model.pull e.toLHom M).carrier
       (Model.pull e.toLHom N).carrier) :
     pullEmbedding e.toLHom (pushEmbedding e f) = f := by
   ext x; rfl
 
 /-- The AEC obtained by renaming the language of `K` along a language equivalence. -/
-@[reducible] noncomputable def reindexAEC (K : AbstractElementaryClass.{u}) {L' : Tau.{u}}
+@[reducible] noncomputable def reindexAEC (K : AbstractElementaryClass.{u}) {L' : Vocabulary.{u}}
     (e : K.τ ≃ᴸ L') : AbstractElementaryClass.{u} where
   τ := L'
   Mem M := K.Mem (Model.pull e.toLHom M)
@@ -460,7 +460,7 @@ theorem pullEmbedding_pushEmbedding {L L' : Tau.{u}} (e : L ≃ᴸ L') {M N : Mo
       simpa [f0', cast_eq, hcoe] using hn
     · simpa [Model.card, Model.push] using hcard
 
-theorem reindexAEC_categorical_iff (K : AbstractElementaryClass.{u}) {L' : Tau.{u}}
+theorem reindexAEC_categorical_iff (K : AbstractElementaryClass.{u}) {L' : Vocabulary.{u}}
     (e : K.τ ≃ᴸ L') (κ : Cardinal.{u}) :
     Categorical (reindexAEC K e) κ ↔ Categorical K κ := by
   constructor
@@ -500,9 +500,9 @@ theorem reindexAEC_categorical_iff (K : AbstractElementaryClass.{u}) {L' : Tau.{
         (by simpa [Model.card, Model.pull] using hκN)
       exact ⟨pushEquiv e eMN⟩
 
-theorem SpectrumBounded.reindex_iff (K : AbstractElementaryClass.{u}) {L' : Tau.{u}}
+theorem HasBoundedCategoricitySpectrum.reindex_iff (K : AbstractElementaryClass.{u}) {L' : Vocabulary.{u}}
     (e : K.τ ≃ᴸ L') :
-    SpectrumBounded (reindexAEC K e) ↔ SpectrumBounded K := by
+    HasBoundedCategoricitySpectrum (reindexAEC K e) ↔ HasBoundedCategoricitySpectrum K := by
   constructor
   · intro h
     obtain ⟨b, hb⟩ := h.bound
@@ -511,12 +511,12 @@ theorem SpectrumBounded.reindex_iff (K : AbstractElementaryClass.{u}) {L' : Tau.
     obtain ⟨b, hb⟩ := h.bound
     exact ⟨b, fun μ hμ => hb μ ((reindexAEC_categorical_iff K e μ).mp hμ)⟩
 
-theorem reindexAEC_spectrumBound_eq (K : AbstractElementaryClass.{u}) {L' : Tau.{u}}
+theorem reindexAEC_spectrumBound_eq (K : AbstractElementaryClass.{u}) {L' : Vocabulary.{u}}
     (e : K.τ ≃ᴸ L') :
     spectrumBound (reindexAEC K e) = spectrumBound K := by
   have hcat : ∀ κ, Categorical (reindexAEC K e) κ ↔ Categorical K κ :=
     reindexAEC_categorical_iff K e
-  have hsb := SpectrumBounded.reindex_iff K e
+  have hsb := HasBoundedCategoricitySpectrum.reindex_iff K e
   have hspec : categoricitySpectrum (reindexAEC K e) = categoricitySpectrum K := by
     ext μ; simp only [categoricitySpectrum, Set.mem_ofPred_eq]; exact hcat μ
   apply congrArg sInf
@@ -528,9 +528,9 @@ theorem reindexAEC_spectrumBound_eq (K : AbstractElementaryClass.{u}) {L' : Tau.
   · refine and_congr_right' ?_
     constructor <;> intro h μ hμ <;> simpa [hcat] using h μ hμ
 
-theorem reindexAEC_isLSBound (K : AbstractElementaryClass.{u}) {L' : Tau.{u}}
-    (e : K.τ ≃ᴸ L') {lam : Cardinal.{u}} (hLS : isLSBound K lam) :
-    isLSBound (reindexAEC K e) lam := by
+theorem reindexAEC_isLSBound (K : AbstractElementaryClass.{u}) {L' : Vocabulary.{u}}
+    (e : K.τ ≃ᴸ L') {lam : Cardinal.{u}} (hLS : HasLSTBound K lam) :
+    HasLSTBound (reindexAEC K e) lam := by
   obtain ⟨hinf, hlang, hls⟩ := hLS
   refine ⟨hinf, ?_, ?_⟩
   · have : L'.card + aleph0 ≤ lam := by rw [← LEquiv.card_eq e]; exact hlang

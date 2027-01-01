@@ -34,7 +34,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 finite support on which that term is placed in the chart colimit. -/
 structure ChPullLabelT (fs : W.template.FiniteSupport) (v : S.Vertex) where
   stage : ℕ
-  term : SupportTerm (fs.Lab v) (fs.arity v) (G Hc kd stage)
+  term : EMTerm (fs.Lab v) (fs.arity v) (G Hc kd stage)
 
 /-- The base template after substituting the chart-colimit order. -/
 noncomputable def chPullTemplateT : TermTemplate K S where
@@ -58,7 +58,7 @@ noncomputable def chPullTemplateT : TermTemplate K S where
 /-- Realize a finite-stage term at the chart points selected by an increasing input list. -/
 noncomputable def chPullRealizeT (fs : W.template.FiniteSupport) (v : S.Vertex)
     {I : Type u} [LinearOrder I] [Nonempty I]
-    (t : SupportTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I) :
+    (t : EMTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I) :
     ((chPullTemplateT Hc kd).present I).obj v |>.carrier :=
   (W.template.onOrder (chPointMap Hc kd t.label.stage t.pos t.increasing)).onVertex v
     (fs.realize v t.label.term)
@@ -66,8 +66,8 @@ noncomputable def chPullRealizeT (fs : W.template.FiniteSupport) (v : S.Vertex)
 /-- The original template term obtained from a pulled-back label. -/
 noncomputable def chPullTermT (fs : W.template.FiniteSupport) (v : S.Vertex)
     {I : Type u} [LinearOrder I] [Nonempty I]
-    (t : SupportTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I) :
-    SupportTerm (fs.Lab v) (fs.arity v) (Ch Hc kd I) :=
+    (t : EMTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I) :
+    EMTerm (fs.Lab v) (fs.arity v) (Ch Hc kd I) :=
   ⟨t.label.term.label,
     fun a => chPointMap Hc kd t.label.stage t.pos t.increasing (t.label.term.pos a),
     (chPointMap Hc kd t.label.stage t.pos t.increasing).strictMono.comp
@@ -76,7 +76,7 @@ noncomputable def chPullTermT (fs : W.template.FiniteSupport) (v : S.Vertex)
 /-- Pulled-back realization is the original realization of the induced chart-order term. -/
 theorem chPullRealize_eqT (fs : W.template.FiniteSupport) (v : S.Vertex)
     {I : Type u} [LinearOrder I] [Nonempty I]
-    (t : SupportTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I) :
+    (t : EMTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I) :
     chPullRealizeT Hc kd fs v t = fs.realize v (chPullTermT Hc kd fs v t) := by
   change (W.template.onOrder (chPointMap Hc kd t.label.stage t.pos t.increasing)).onVertex v
       (fs.realize v t.label.term) = _
@@ -104,7 +104,7 @@ theorem chPullRealize_surjectiveT (fs : W.template.FiniteSupport)
       (OCol83.phiH_id (hG Hc kd) (hG_id Hc kd) I) U).lt_iff_lt.mp
         (by rw [hy a, hy b]; exact t.increasing hab)
   let label : ChPullLabelT Hc kd fs v := ⟨k, ⟨t.label, y, hmono⟩⟩
-  let pulled : SupportTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I :=
+  let pulled : EMTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I :=
     ⟨label, q, hq⟩
   refine ⟨pulled, ?_⟩
   change (W.template.onOrder (chPointMap Hc kd k q hq)).onVertex v
@@ -113,7 +113,7 @@ theorem chPullRealize_surjectiveT (fs : W.template.FiniteSupport)
   rw [fs.realize_map]
   congr 1
   dsimp [label]
-  apply SupportTerm.ext_of_label_eq (by rfl)
+  apply EMTerm.ext_of_label_eq (by rfl)
   intro a
   change chPoint Hc kd U.1.card.pred (y a)
     (U.1.orderEmbOfFin (chCardSuccPred U))
@@ -124,7 +124,7 @@ theorem chPullRealize_surjectiveT (fs : W.template.FiniteSupport)
 theorem chPullRealize_mapT (fs : W.template.FiniteSupport)
     {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
     (f : I ↪o J) (v : S.Vertex)
-    (t : SupportTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I) :
+    (t : EMTerm (ChPullLabelT Hc kd fs v) (fun a => a.stage + 1) I) :
     ((chPullTemplateT Hc kd).onOrder f).onVertex v (chPullRealizeT Hc kd fs v t) =
       chPullRealizeT Hc kd fs v ⟨t.label, f ∘ t.pos, f.strictMono.comp t.increasing⟩ := by
   change (W.template.onOrder (chMap Hc kd f)).onVertex v
@@ -491,13 +491,13 @@ noncomputable def chPullFST (fs : W.template.FiniteSupport) :
           | true =>
             change q k < q l ↔ q' k < q' l
             exact hq.lt_iff_lt.trans hq'.lt_iff_lt.symm
-      let ta : SupportTerm (ChPullLabelT Hc kd fs i) (fun x => x.stage + 1) I :=
+      let ta : EMTerm (ChPullLabelT Hc kd fs i) (fun x => x.stage + 1) I :=
         ⟨a, p, hp⟩
-      let ta' : SupportTerm (ChPullLabelT Hc kd fs i) (fun x => x.stage + 1) I :=
+      let ta' : EMTerm (ChPullLabelT Hc kd fs i) (fun x => x.stage + 1) I :=
         ⟨a, p', hp'⟩
-      let tb : SupportTerm (ChPullLabelT Hc kd fs j) (fun x => x.stage + 1) I :=
+      let tb : EMTerm (ChPullLabelT Hc kd fs j) (fun x => x.stage + 1) I :=
         ⟨b, q, hq⟩
-      let tb' : SupportTerm (ChPullLabelT Hc kd fs j) (fun x => x.stage + 1) I :=
+      let tb' : EMTerm (ChPullLabelT Hc kd fs j) (fun x => x.stage + 1) I :=
         ⟨b, q', hq'⟩
       have hposPattern : ∀ x y,
           ((chPullTermT Hc kd fs i ta).pos x = (chPullTermT Hc kd fs j tb).pos y ↔
@@ -535,7 +535,7 @@ private theorem chPullPointPatternT {K : AbstractElementaryClass.{u}} {S : Syste
     (fs : W.template.FiniteSupport) {I J : Type u} [LinearOrder I] [LinearOrder J]
     [Nonempty I] [Nonempty J] {α : Type u}
     (v : α → S.Vertex)
-    (t : ∀ i, SupportTerm (ChPullLabelT Hc kd fs (v i))
+    (t : ∀ i, EMTerm (ChPullLabelT Hc kd fs (v i))
       (fun a => a.stage + 1) I)
     (U : Set I) (hU : ∀ i a, (t i).pos a ∈ U) (ρ : ↥U ↪o J)
     {i j : α}
@@ -751,7 +751,7 @@ noncomputable def chPullNaturalPresentationT
     have hupos (i : α) : StrictMono (upos i) := by
       intro k l h
       exact (t i).increasing h
-    let moved (i : α) : SupportTerm (ChPullLabelT Hc kd fs (v i))
+    let moved (i : α) : EMTerm (ChPullLabelT Hc kd fs (v i))
         (fun a => a.stage + 1) J :=
       ⟨(t i).label, ρ ∘ upos i, ρ.strictMono.comp (hupos i)⟩
     let src (z : β) : CI :=
@@ -783,7 +783,7 @@ noncomputable def chPullNaturalPresentationT
       exact (hpatEq (choose ⟨src z, ⟨z, rfl⟩⟩) z).1
         (hchoose ⟨src z, ⟨z, rfl⟩⟩)
     let mappedTerms : (i : α) →
-        SupportTerm (fs.Lab (v i)) (fs.arity (v i)) (Charts83G.Ch Hc kd J) :=
+        EMTerm (fs.Lab (v i)) (fs.arity (v i)) (Charts83G.Ch Hc kd J) :=
       fun i =>
         ⟨(chPullTermT Hc kd fs (v i) (t i)).label,
           (fun a => γ ⟨(chPullTermT Hc kd fs (v i) (t i)).pos a,
@@ -793,7 +793,7 @@ noncomputable def chPullNaturalPresentationT
         (fun i => chPullTermT Hc kd fs (v i) (moved i)) =
         mappedTerms := by
       funext i
-      exact SupportTerm.ext_of_label_eq rfl
+      exact EMTerm.ext_of_label_eq rfl
         (fun a => by
           change tgt ⟨i, a⟩ = γ ⟨src ⟨i, a⟩, _⟩
           exact (hγ ⟨i, a⟩).symm)

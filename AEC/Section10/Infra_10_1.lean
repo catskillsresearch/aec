@@ -192,7 +192,7 @@ theorem infra_10_1_move_query {K : AbstractElementaryClass.{u}} {S : SystemShape
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    {p : TupleOver K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
+    {p : GaloisTypeRep K S W hν A} (seq : ApproximationSequence p) {ι : Type u}
     (Z : ι → Occurrence K S (W.asSystem hμ B)) (hιν : #ι < ν) :
     ∃ Z0 : ι → Occurrence K S (W.asSystem hν A),
       General.infra_78_isMoveMixed f seq Z Z0 := by
@@ -247,7 +247,7 @@ theorem infra_10_1_moved_realization {K : AbstractElementaryClass.{u}} {S : Syst
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    (p : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (e : p.idx ≃ qB.idx)
+    (p : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B) (e : p.idx ≃ qB.idx)
     (hsingle : Nonempty (p.idx ≃ PUnit.{u + 1}))
     (seq : ApproximationSequence p) (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hτ : 1 ≤ seq.τ)
     (hfree : General.IsTiedFreeMixed f p qB e)
@@ -312,7 +312,7 @@ theorem infra_10_1_remaining {K : AbstractElementaryClass.{u}} {S : SystemShape.
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hf : W.permitted (X := A) (Y := B) f) (hνμ : ν ≤ μ)
-    (p : TupleOver K S W hν A) (qB : TupleOver K S W hμ B) (e : p.idx ≃ qB.idx)
+    (p : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hμ B) (e : p.idx ≃ qB.idx)
     (hsingle : Nonempty (p.idx ≃ PUnit.{u + 1}))
     (hp : ∀ i (x : ((W.asSystem hν A).obj (p.val i).1).carrier),
       p.incl.onVertex (p.val i).1 x ≠ (p.val i).2)

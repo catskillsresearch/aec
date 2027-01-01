@@ -223,7 +223,7 @@ theorem truncate_allDominated (C : TiedListPreChain L) (hC : C.AllDominatedIncre
 
 /-- The tuple `bᵢ` over `Mᵢ`, hosted in the top stage. -/
 def markTuple (C : TiedListPreChain L) (i : L.δ) :
-    TupleOver K oneVertexShape P.scheme hμ (C.stage (i : WithTop L.δ)) :=
+    GaloisTypeRep K oneVertexShape P.scheme hμ (C.stage (i : WithTop L.δ)) :=
   asTuple (C.step (le_top : (i : WithTop L.δ) ≤ ⊤)) (C.step_arrow _)
     (C.mark i ⊤ (WithTop.coe_lt_top i))
 
@@ -267,7 +267,7 @@ theorem infra_712_succ (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ ∈
       (h : SystemArrow K oneVertexShape (P.scheme.asSystem hμ Y) (P.scheme.asSystem hμ N)),
       AllDominated f hf idx b ∧ P.scheme.permitted (X := Y) (Y := N) h ∧
         SystemArrow.comp f h = g ∧ ∀ k, h.onVertex (b k).1 (b k).2 = (b' k).2 := by
-  let p : TupleOver K oneVertexShape P.scheme hμ X := ⟨μ, hμ, N, g, hg, idx, b'⟩
+  let p : GaloisTypeRep K oneVertexShape P.scheme hμ X := ⟨μ, hμ, N, g, hg, idx, b'⟩
   have hfin : Finite p.idx := inferInstanceAs (Finite idx)
   obtain ⟨Y, f, hf, b, hAll, hS⟩ :=
     infra_79_existence_at P ⟨infra_79_tail P, infra_79_retraction_pair P⟩ (μ := μ) ⟨ht, hc⟩ X p hfin

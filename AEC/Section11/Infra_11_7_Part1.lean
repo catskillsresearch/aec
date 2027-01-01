@@ -48,7 +48,7 @@ section
 universe u
 open Cardinal
 
-theorem infra_11_7_aligned {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem infra_11_7_aligned {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     (T : PointedOrderTemplate D) {n : ℕ} {L : Set (Finset (Fin n))}
     (σ : ActiveLabel L ↪ ℕ) (θ a μ : Cardinal.{u}) (β : Ordinal.{u})
     (hθ : ℵ₀ ≤ θ) (ha : Order.succ θ ≤ a) (hμ : a < μ)
@@ -113,13 +113,13 @@ theorem infra_11_7_aligned {K : AbstractElementaryClass.{u}} {D : MinimalData K}
       apply (e.vertexMap (ys j).1).lt_iff_lt.mp
       rw [hpos, hpos]
       exact (terms j).increasing hkl
-    let t := SupportTerm.mk (terms j).label pos hinc
+    let t := EMTerm.mk (terms j).label pos hinc
     refine ⟨(pX.iso (ys j).1).symm (T.E.realize t), ?_⟩
     apply (pY.iso (ys j).1).injective
     rw [hf, FirstOrder.Language.Equiv.apply_symm_apply, T.E.realize_map]
-    have ht : SupportTerm.mk t.label ((e.vertexMap (ys j).1) ∘ t.pos)
+    have ht : EMTerm.mk t.label ((e.vertexMap (ys j).1) ∘ t.pos)
         ((e.vertexMap (ys j).1).strictMono.comp t.increasing) = terms j :=
-      SupportTerm.ext_of_label_eq rfl (fun k => hpos k)
+      EMTerm.ext_of_label_eq rfl (fun k => hpos k)
     rw [ht, hterms]
   · intro ι hι c xs hx
     exact hx.map hθ pX pY e hocc f hf hι c xs
@@ -710,7 +710,7 @@ section
 universe u
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))} {ι : Type u}
 
 /-- Pull back an orbit identification along an actual system isomorphism. -/
@@ -747,8 +747,8 @@ theorem SamePointedSystemOrbit.of_iso {μ : Cardinal.{u}}
 
 /-- At any fixed arity, all sufficiently large categorical levels have one set-sized orbit
 bound. In particular this does not restrict eligible cardinals to regular ones. -/
-theorem infra_11_7_orbit_bound (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : ls K ≤ D.lam0)
+theorem infra_11_7_orbit_bound (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (ι : Type u) :
     ∃ b B : Cardinal.{u}, ∀ μ, b ≤ μ → GLCategoricalAt D n L μ →
       ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ →
@@ -814,8 +814,8 @@ section
 universe u
 open FirstOrder Cardinal
 
-theorem infra_11_7_prescheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : ls K ≤ D.lam0)
+theorem infra_11_7_prescheme (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (E T : Set Cardinal.{u}) (hT : EligibleSubclass E T)
     (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
@@ -1239,11 +1239,11 @@ positions used: the two position lists are amalgamated, and `F` of the two embed
 def TermTemplate.FiniteSupport.ofSubstitution (F : TermTemplate K S)
     (Lab : S.Vertex → Type u) (arity : ∀ v, Lab v → ℕ)
     (realize : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (v : S.Vertex),
-      SupportTerm (Lab v) (arity v) I → ((F.present I).obj v).carrier)
+      EMTerm (Lab v) (arity v) I → ((F.present I).obj v).carrier)
     (realize_surjective : ∀ {I : Type u} [LinearOrder I] [Nonempty I] (v : S.Vertex),
       Function.Surjective (realize (I := I) v))
     (realize_map : ∀ {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J]
-      (f : I ↪o J) (v : S.Vertex) (t : SupportTerm (Lab v) (arity v) I),
+      (f : I ↪o J) (v : S.Vertex) (t : EMTerm (Lab v) (arity v) I),
       (F.onOrder f).onVertex v (realize v t) =
         realize v ⟨t.label, f ∘ t.pos, f.strictMono.comp t.increasing⟩) :
     F.FiniteSupport where
@@ -1267,7 +1267,7 @@ def TermTemplate.FiniteSupport.ofSubstitution (F : TermTemplate K S)
       change (F.onOrder A).onVertex v (realize v (t i)) = (F.onOrder B).onVertex v (realize v (s i))
       rw [realize_map, realize_map]
       congr 1
-      exact SupportTerm.ext_of_label_eq (hlabel i) (fun a => hAB ⟨i, a⟩)
+      exact EMTerm.ext_of_label_eq (hlabel i) (fun a => hAB ⟨i, a⟩)
     have hφf : ∀ {k} (f : K.τ.Functions k) (x : Fin k → ((F.present I).obj v).carrier),
         φ (Language.Structure.funMap f x) = Language.Structure.funMap f (fun a => φ (x a)) :=
       fun f x => φ.map_fun f x
@@ -1306,12 +1306,12 @@ def TermTemplate.FiniteSupport.ofSubstitution (F : TermTemplate K S)
       simp only [Language.Embedding.comp_apply] at hc
       rw [hc, realize_map]
     rw [h1 a p hp b q hq A, h1 a p' hp' b q' hq' B]
-    have e1 : (⟨a, A ∘ p, A.strictMono.comp hp⟩ : SupportTerm (Lab i) (arity i) Lo) =
+    have e1 : (⟨a, A ∘ p, A.strictMono.comp hp⟩ : EMTerm (Lab i) (arity i) Lo) =
         ⟨a, B ∘ p', B.strictMono.comp hp'⟩ :=
-      SupportTerm.ext_of_label_eq rfl (fun x => hAB (Sum.inl x))
-    have e2 : (⟨b, A ∘ q, A.strictMono.comp hq⟩ : SupportTerm (Lab j) (arity j) Lo) =
+      EMTerm.ext_of_label_eq rfl (fun x => hAB (Sum.inl x))
+    have e2 : (⟨b, A ∘ q, A.strictMono.comp hq⟩ : EMTerm (Lab j) (arity j) Lo) =
         ⟨b, B ∘ q', B.strictMono.comp hq'⟩ :=
-      SupportTerm.ext_of_label_eq rfl (fun x => hAB (Sum.inr x))
+      EMTerm.ext_of_label_eq rfl (fun x => hAB (Sum.inr x))
     rw [e1, e2]
 
 end
@@ -1537,7 +1537,7 @@ universe u
 open FirstOrder Cardinal
 
 /-- Convert a pointed geometric isomorphism to a Definition 11.1 arrow. -/
-def GeometricArrow.toPointedMap {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+def GeometricArrow.toPointedMap {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D}
     (f : GeometricArrow K X Y) (hf : f.IsPointed PX PY) : PointedSystemMap PX PY where
@@ -1554,9 +1554,9 @@ The coherence of the witnessing partitions is explicit: `PointedSystemMap` only 
 some witnessing partition extends for each arrow, and does not provide a globally compatible
 choice by itself. -/
 theorem GLPreScheme.exists_coded_union
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+    {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hL : Admissible n L)
     {μ : Cardinal.{u}}
     (hμ : μ ∈ P.eligible) (hμ0 : D.lam0 ≤ μ)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
@@ -1662,9 +1662,9 @@ theorem GLPreScheme.exists_coded_union
 /-- The chain-union clause under its total-cardinality hypothesis: a bounded set of representatives
 at every vertex, rather than a bound on the number of chain stages. -/
 theorem GLPreScheme.chain_union_of_cover
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+    {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hL : Admissible n L)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hμ0 : D.lam0 ≤ μ)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (obj : ∀ i, P.Object μ hμ)
@@ -1702,9 +1702,9 @@ theorem GLPreScheme.chain_union_of_cover
 /-- The chain-union construction with the system-arrow interface used by Definition 5.2.
 This is stated for well-founded index orders; the package clause itself has no such restriction. -/
 theorem GLPreScheme.chain_union_arrows_of_cover
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+    {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hL : Admissible n L)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hμ0 : D.lam0 ≤ μ)
     (I : Type u) [LinearOrder I] [WellFoundedLT I] [Nonempty I]
     (obj : ∀ i, P.Object μ hμ)
@@ -2171,7 +2171,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
   {n : ℕ} {L : Set (Finset (Fin n))} {ι Name : Type u}
 
 /-! ### Arrows of `G_L`: identity, composition, images of tuples -/
@@ -2253,8 +2253,8 @@ theorem PointedSystemMap.mapTuple_inverse {f : PointedSystemMap PX PY}
   funext fun j => congrArg (Sigma.mk (xs j).1) (hgf (xs j).1 (xs j).2)
 
 /-- A vertexwise bijective arrow has an inverse arrow, which is again vertexwise bijective. -/
-theorem PointedSystemMap.exists_inverse_iso [CategoricalUnbounded K] (hD : D.ProductAxioms)
-    (hls : ls K ≤ D.lam0) (large : X.LargeVertices D) (f : PointedSystemMap PX PY)
+theorem PointedSystemMap.exists_inverse_iso [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms)
+    (hls : lsNumber K ≤ D.lam0) (large : X.LargeVertices D) (f : PointedSystemMap PX PY)
     (bij : ∀ t, Function.Bijective (f.onVertex t)) :
     ∃ g : PointedSystemMap PY PX, (∀ t, Function.Bijective (g.onVertex t)) ∧
       (∀ t x, g.onVertex t (f.onVertex t x) = x) ∧
@@ -2272,8 +2272,8 @@ def SameSystemOrbitType (PX : X.IsPointed D) (PY : Y.IsPointed D)
   ∃ f : PointedSystemMap PX PY, (∀ t, Function.Bijective (f.onVertex t)) ∧ f.mapTuple xs = ys
 
 
-theorem SameSystemOrbitType.symm [CategoricalUnbounded K] (hD : D.ProductAxioms)
-    (hls : ls K ≤ D.lam0) (large : X.LargeVertices D)
+theorem SameSystemOrbitType.symm [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms)
+    (hls : lsNumber K ≤ D.lam0) (large : X.LargeVertices D)
     {xs : ι → Σ t, (X.vertex t).carrier} {ys : ι → Σ t, (Y.vertex t).carrier}
     (h : SameSystemOrbitType PX PY xs ys) : SameSystemOrbitType PY PX ys xs := by
   obtain ⟨f, bij, rfl⟩ := h
@@ -2302,7 +2302,7 @@ end Maps
 
 /-- A name for every labeled `ι`-tuple of every pointed system (`text.md:118`, "Number these
 orbits"). The requirement that it numbers the orbits of a level is `NumbersAt`. -/
-structure SystemNaming (D : MinimalData K) (n : ℕ) (L : Set (Finset (Fin n)))
+structure SystemNaming (D : MinimalTypeData K) (n : ℕ) (L : Set (Finset (Fin n)))
     (ι Name : Type u) where
   name : ∀ {X : GeometricSystem K n L} (_PX : X.IsPointed D),
     (ι → Σ t, (X.vertex t).carrier) → Name
@@ -2510,8 +2510,8 @@ structure TiledFacts (T : PointedOrderTemplate D) (n : ℕ) (L : Set (Finset (Fi
   coherence : ∀ μ, b ≤ μ → Lemma115Coherence D n L μ
   union : ∀ μ, b ≤ μ → Lemma115Union D n L μ
 
-theorem exists_tiledFacts (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : ls K ≤ D.lam0)
+theorem exists_tiledFacts (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ (T : PointedOrderTemplate D) (b : Cardinal.{u}), TiledFacts T n L b := by
   obtain ⟨T, b₀, hT, hmaps⟩ := proposition_11_6 K D hD hD0 hls hL
@@ -2535,8 +2535,8 @@ theorem exists_tiledFacts (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
 /-- `recordNaming` numbers the orbits of every sufficiently large categorical level. This is
 the uniform orbit bound of `text.md:116` in the form of an injection of the orbits into one
 set of names. -/
-theorem recordNaming_numbersAt [CategoricalUnbounded K] (hD : D.ProductAxioms)
-    (hls : ls K ≤ D.lam0) {T : PointedOrderTemplate D} {b : Cardinal.{u}}
+theorem recordNaming_numbersAt [CategoricalInUnboundedlyMany K] (hD : D.ProductAxioms)
+    (hls : lsNumber K ≤ D.lam0) {T : PointedOrderTemplate D} {b : Cardinal.{u}}
     (hT : TiledFacts T n L b) (σ : ActiveLabel L ↪ ℕ) {θ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ)
     (hι : #ι ≤ θ) {μ : Cardinal.{u}} (hb : b ≤ μ) (hθμ : Order.succ θ ≤ μ)
     (cat : GLCategoricalAt D n L μ) : (recordNaming T σ ι θ).NumbersAt μ := by
@@ -2717,7 +2717,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
   {L : Set (Finset (Fin n))}
 
 /-- **The term template of `G_L`** (Proposition 11.6, Definition 5.2(2)): `F(I)_s = E(I_s)` for
@@ -2761,7 +2761,7 @@ def glArity (T : PointedOrderTemplate D) (σ : ActiveLabel L ↪ ℕ) (v : (glSh
 under `E` of the substitution of the list. -/
 def glRealize (T : PointedOrderTemplate D) (σ : ActiveLabel L ↪ ℕ) {I : Type u} [LinearOrder I]
     [Nonempty I] (v : (glShape.{u} n).Vertex)
-    (t : SupportTerm (glLab T σ v) (glArity T σ v) I) :
+    (t : EMTerm (glLab T σ v) (glArity T σ v) I) :
     (((glTemplate T σ).present I).obj v).carrier :=
   T.E.map ((glTiledEmb T.J₀ σ (finUEmb (m := t.label.1) t.pos t.increasing)).vertexMap v.down)
     t.label.2
@@ -2784,12 +2784,12 @@ theorem glRealize_surjective (T : PointedOrderTemplate D) (σ : ActiveLabel L �
     (T.E.realize ⟨ℓ, q', hmono⟩) = _
   rw [T.E.realize_map]
   congr 1
-  exact SupportTerm.ext_of_label_eq rfl (fun a => hq' a)
+  exact EMTerm.ext_of_label_eq rfl (fun a => hq' a)
 
 /-- Substitution of positions along an order embedding is `F(f)`. -/
 theorem glRealize_map (T : PointedOrderTemplate D) (σ : ActiveLabel L ↪ ℕ) {I J : Type u}
     [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J] (f : I ↪o J)
-    (v : (glShape.{u} n).Vertex) (t : SupportTerm (glLab T σ v) (glArity T σ v) I) :
+    (v : (glShape.{u} n).Vertex) (t : EMTerm (glLab T σ v) (glArity T σ v) I) :
     ((glTemplate T σ).onOrder f).onVertex v (glRealize T σ v t) =
       glRealize T σ v ⟨t.label, f ∘ t.pos, f.strictMono.comp t.increasing⟩ := by
   have h1 := congrArg
@@ -2873,9 +2873,9 @@ The chain is restricted to a cofinal well-founded subchain `J`, where
 subchain, and the inclusion of a stage `i` is the chain map into a chosen stage `up i` of `J`
 followed by the inclusion of that stage. -/
 theorem GLPreScheme.chain_union_arrows_linear
-    {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {D : MinimalData K}
+    {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} (P : GLPreScheme D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (hL : Admissible n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) (hL : Admissible n L)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible) (hμ0 : D.lam0 ≤ μ)
     (I : Type u) [LinearOrder I] [Nonempty I]
     (obj : ∀ i, P.Object μ hμ)

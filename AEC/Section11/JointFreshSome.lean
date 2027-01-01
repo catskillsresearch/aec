@@ -43,7 +43,7 @@ def JointlyFreshSome {K : AbstractElementaryClass.{u}} {n : ℕ}
   Function.Injective (fun i => (⟨label i, val i⟩ : Σ t : Finset (Fin n), (Y.vertex t).carrier))
 
 /-- Freshness against the named pieces of a pointed system is freshness for some extension. -/
-theorem JointlyFreshIndexed.some {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem JointlyFreshIndexed.some {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PY : Y.IsPointed D)
     {f : GeometricArrow K X Y} {ι : Type v} {label : ι → Finset (Fin n)}
     {active : ∀ i, label i ∈ L} {val : ∀ i, (Y.vertex (label i)).carrier}

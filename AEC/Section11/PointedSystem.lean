@@ -28,11 +28,11 @@ Proposition 11.6 degenerate and Claims 11.10, 11.13 and Theorem 11.9 false
 
 INTERPRETATION (Dec 15), the fixed diagram: aec.tex 4017 "models with a distinguished strong copy
 of M₀ whose enumeration has diagram ∆"; 4015 "Fix the stabilized diagram ∆ of this entire
-enumeration". The field `root_diagram` (`MinimalData.HasDiagram`, `Section10/FixedDiagram.lean`)
-carries it. The older field `copy_delta` is the legacy invariant `MinimalData.Delta`, constructed as
+enumeration". The field `root_diagram` (`MinimalTypeData.HasDiagram`, `Section10/FixedDiagram.lean`)
+carries it. The older field `copy_delta` is the legacy invariant `MinimalTypeData.Delta`, constructed as
 `True` in Proposition 10.2; it is kept only for the Section 10 `PointedModel` interface and carries
 no content for the minimal data of Proposition 10.2. -/
-structure GeometricSystem.IsPointed {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+structure GeometricSystem.IsPointed {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     {n : ℕ} {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) where
   copy : ∀ t, Language.Embedding K.τ D.M0.carrier (X.vertex t).carrier
   copy_strong : ∀ t, K.Strong (copy t)
@@ -54,7 +54,7 @@ structure GeometricSystem.IsPointed {K : AbstractElementaryClass.{u}} (D : Minim
 
 /-- Every vertex of a pointed system has the fixed diagram ∆: the root carries it, and the
 inclusion of the root is strong over the copies. -/
-theorem GeometricSystem.IsPointed.diagram {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem GeometricSystem.IsPointed.diagram {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (t : Finset (Fin n)) : D.HasDiagram (X.vertex t) (PX.copy t) :=
   PX.root_diagram.of_strong_eq (X.le (Finset.empty_subset t)) (X.inK ∅) (X.inK t)
@@ -67,7 +67,7 @@ def GeometricSystem.UniformAt {K : AbstractElementaryClass.{u}} {n : ℕ}
   X.level = μ ∧ ∀ s (hs : s ∈ L), X.pieceRank s hs = μ
 
 /-- An arrow of pointed geometric systems preserves the copies of `M₀` pointwise. -/
-def GeometricArrow.IsPointed {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+def GeometricArrow.IsPointed {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     {n : ℕ} {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     (PX : X.IsPointed D) (PY : Y.IsPointed D) (f : GeometricArrow K X Y) : Prop :=
   ∀ t, (f.onVertex t).comp (PX.copy t) = PY.copy t
@@ -90,7 +90,7 @@ def GeometricSystem.IsWitnessingPartition {K : AbstractElementaryClass.{u}} {n :
 
 /-- The named pieces of a pointed system are a witnessing partition. -/
 theorem GeometricSystem.IsPointed.piece_witnessing {K : AbstractElementaryClass.{u}}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {X : GeometricSystem K n L}
     (PX : X.IsPointed D) : X.IsWitnessingPartition X.piece :=
   ⟨PX.piece_disjoint, fun F hF hsub => (PX.indep_eq _ F).mpr (PX.piece_indep F hF hsub),
     X.span⟩
@@ -101,7 +101,7 @@ partition for Y." The partitions are not the named pieces (aec.tex 4332). `Geome
 additionally carries the named pieces into the named pieces; it is the arrow used once pieces
 have been chosen ("Choose pieces of X, extend them to pieces of Y", Theorem 11.9(2)). Types
 over a base are computed with these maps. -/
-structure PointedSystemMap {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+structure PointedSystemMap {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     (PX : X.IsPointed D) (PY : Y.IsPointed D) where
   onVertex : ∀ t, Language.Embedding K.τ (X.vertex t).carrier (Y.vertex t).carrier
@@ -133,7 +133,7 @@ arbitrary and the proof replaces the target root basis instead (4480 "If an auxi
 has been chosen, replace the target root basis by its image under the prescribed root isomorphism;
 Lemma 11.4 permits that replacement"). The inverse of a vertex-bijective arrow is again an arrow
 (Lemma 11.4: the image of a witnessing partition is one), so this is the paper's isomorphism. -/
-def GLCategoricalAt {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+def GLCategoricalAt {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (n : ℕ)
     (L : Set (Finset (Fin n))) (μ : Cardinal.{u}) : Prop :=
   ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
     X.UniformAt μ → Y.UniformAt μ →
@@ -151,7 +151,7 @@ level µ we require |H_s| = µ for every s ∈ L. The resulting scheme is denote
 the levels using Proposition 11.7"; the proof works "at level µ", 4494 "Build a tree of extensions
 of X at level µ"). The former version allowed an arbitrary pointed system, which is not an
 object of the scheme, so the type could not be read in `G_L` (`infra_11_11_type_bridge`). -/
-def SamePointedGeometricType {K : AbstractElementaryClass.{u}} (D : MinimalData K)
+def SamePointedGeometricType {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K)
     (μ : Cardinal.{u}) {n : ℕ} {L : Set (Finset (Fin n))}
     {k : ℕ} {X Y0 Y1 : GeometricSystem K n L} (P0 : Y0.IsPointed D) (P1 : Y1.IsPointed D)
     (f0 : GeometricArrow K X Y0) (f1 : GeometricArrow K X Y1) (labs : Fin k → Finset (Fin n))

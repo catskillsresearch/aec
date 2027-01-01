@@ -138,22 +138,22 @@ def Lemma84TestingOn {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
           -- `b/C` and `b′/C` are the prescribed free extensions
           (∃ e, SameGaloisType
             (⟨μ, Tail.mem hT hμ, Tt, cT, hcT, M.bIdx, fun j => uT.mapOcc (M.b j)⟩ :
-              TupleOver K S W (Tail.mem hT hμ) C)
+              GaloisTypeRep K S W (Tail.mem hT hμ) C)
             (P.assign (Tail.mem hT hμ) C) e (Equiv.refl _)) →
           (∃ e, SameGaloisType
             (⟨μ, Tail.mem hT hμ, Tt', cT', hcT', M.bIdx,
-              fun j => uT'.mapOcc (iso.onY.mapOcc (M.b j))⟩ : TupleOver K S W (Tail.mem hT hμ) C)
+              fun j => uT'.mapOcc (iso.onY.mapOcc (M.b j))⟩ : GaloisTypeRep K S W (Tail.mem hT hμ) C)
             (P.assign (Tail.mem hT hμ) C) e (Equiv.refl _)) →
           -- corresponding bounded tuples of `U`, `U′`, with the marks, have equal types over `C`
           (∀ {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y)), #ι < ν →
             SameGaloisType
               (⟨μ, Tail.mem hT hμ, Tt, cT, hcT, ι ⊕ M.bIdx,
                 Sum.elim (fun i => uT.mapOcc (t i)) (fun j => uT.mapOcc (M.b j))⟩ :
-                TupleOver K S W (Tail.mem hT hμ) C)
+                GaloisTypeRep K S W (Tail.mem hT hμ) C)
               (⟨μ, Tail.mem hT hμ, Tt', cT', hcT', ι ⊕ M.bIdx,
                 Sum.elim (fun i => uT'.mapOcc (iso.onY.mapOcc (t i)))
                   (fun j => uT'.mapOcc (iso.onY.mapOcc (M.b j)))⟩ :
-                TupleOver K S W (Tail.mem hT hμ) C)
+                GaloisTypeRep K S W (Tail.mem hT hμ) C)
               (Equiv.refl _) (Equiv.refl _)) →
           ∀ {α : Type u} (v : α → Occurrence K S (W.asSystem _ Tt))
             (v' : α → Occurrence K S (W.asSystem _ Tt')), #α ≤ σ →

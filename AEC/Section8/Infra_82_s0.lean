@@ -34,7 +34,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_82_amalgam_eligible {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, ∃ hE : EligibleSubclass W.eligible T, T ⊆ T5 ∧
       ∀ μ (hμ : μ ∈ T), General.AmalgamationAt W (hE.1 hμ) := by
@@ -96,17 +96,17 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Existence is the finite clause of Theorem 7.9 (`general_theorem_7_9_scheme`) for the
-working scheme `W`, on the eligible subclass `R`. `CategoricalUnbounded K` is the paper's standing
+working scheme `W`, on the eligible subclass `R`. `CategoricalInUnboundedlyMany K` is the paper's standing
 hypothesis (aec.tex 489: "it suffices to fix one AEC K categorical in unboundedly many cardinals"),
 already carried by `lemma_8_2`. -/
 theorem infra_82_finite_realization {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
       ∀ μ (hμ : μ ∈ T)
         (X : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ))
-        (p : TupleOver K S W ((EligibleSubclass.trans hE hR).1 hμ) X), p.ν = μ → Finite p.idx →
+        (p : GaloisTypeRep K S W ((EligibleSubclass.trans hE hR).1 hμ) X), p.ν = μ → Finite p.idx →
         ∃ (Y : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ))
           (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
           (hf : W.permitted (X := X) (Y := Y) f)
@@ -161,7 +161,7 @@ theorem infra_82_joint_ext {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
     | inl k =>
       have h := f.preserves_mark k
       simp only [Equiv.refl_symm, Equiv.refl_apply, asTuple, seqJoint,
-        TupleOver.restrict, SystemArrow.refl, Language.Embedding.refl_apply] at h ⊢
+        GaloisTypeRep.restrict, SystemArrow.refl, Language.Embedding.refl_apply] at h ⊢
       exact h
     | inr j =>
       change (f.onY.mapOcc (t j)) =
@@ -322,7 +322,7 @@ open FirstOrder Cardinal
 /-- Reindex both matchings of a Galois equality by one further equivalence. -/
 theorem infra_82_sgt_reindex_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ A} {ι κ : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
+    {t1 t2 : GaloisTypeRep K S W hμ A} {ι κ : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2) (Y : ι ≃ κ) :
     SameGaloisType t1 t2 (e1.trans Y) (e2.trans Y) := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
@@ -331,7 +331,7 @@ theorem infra_82_sgt_reindex_general {K : AbstractElementaryClass.{u}} {S : Syst
 /-- Move the second matching of a Galois equality onto the first. -/
 theorem infra_82_sgt_uncommon_iso_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {q q' : TupleOver K S W hμ A} {ι : Type u} {e : q.idx ≃ ι} {e' : q'.idx ≃ ι}
+    {q q' : GaloisTypeRep K S W hμ A} {ι : Type u} {e : q.idx ≃ ι} {e' : q'.idx ≃ ι}
     (h : SameGaloisType q q' e e') :
     SameGaloisType q q' (e.trans e'.symm) (Equiv.refl q'.idx) := by
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hc, hv⟩
@@ -917,7 +917,7 @@ Specializes the pointed test at the empty extra tuple (`PEmpty`), after matching
 along the free-extension identification from `P.along`. Prop 7.5(2) enters through
 `infra_82_pointed_general`. -/
 theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K]
+    [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (hcompIso : ComponentwiseIso W)
@@ -991,7 +991,7 @@ theorem infra_82_iso_extend_general {K : AbstractElementaryClass.{u}} {S : Syste
 
 /-- Base isomorphism extends to a pair isomorphism on an eligible subclass of `R`. -/
 theorem infra_82_iso_extend_eligible {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K]
+    [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
     (hcompIso : ComponentwiseIso W)
@@ -1086,7 +1086,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_82_exists_eligible {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T,
@@ -1179,12 +1179,12 @@ form of Lemma 7.2." REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): the 
 threshold shape (`∃ θ`, levels in the given `R` above `θ`), which cannot absorb the further closure
 refinement that Lemma 7.2 needs ("at sufficiently closed eligible levels", 2816); it now returns an
 eligible subclass `T` of `R` (as `infra_82_orbit_same_level_joint_pos`, the same-level analogue),
-and takes `[CategoricalUnbounded K]` and the Definition 8.1 hypothesis `hTA` (3303) for the mark
+and takes `[CategoricalInUnboundedlyMany K]` and the Definition 8.1 hypothesis `hTA` (3303) for the mark
 marginal. Assembly: Lemma 7.2 mixed (`infra_72s_tied_of_isolated_mixed`) applied to the joint
 `(b, t)` (isolated relative to `b` by all-domination, Definition 7.4) with the marginal from
 `infra_82_mark_tied_general`, then reindexed to `N.b` by the mark matching. -/
 theorem infra_82_mixed_preserve_lift_list {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
@@ -1300,7 +1300,7 @@ actual type" (Theorem 6.10, 2710), `infra_610s_unique`.
 REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): the levels are those of an eligible
 subclass `T` of `R` on which `infra_610s_unique` holds ("at a sufficiently closed level", 2710). -/
 theorem infra_82_mark_positional_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+    [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ _hT : EligibleSubclass R T,
@@ -1387,7 +1387,7 @@ REPAIR OF STUB DECOMPOSITION (Dec 8; not of the paper): new stub isolating the "
 sentence of 3333 for the second approximation list; the classes are the closure refinements of
 Lemma 7.2 (2816 "at sufficiently closed eligible levels") and Theorem 6.6 amalgamation (2643). -/
 theorem infra_82_reflect_large_swap {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K] (W : WorkingScheme K S)
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K] (W : WorkingScheme K S)
     (P : StationaryPrescription K S W) (hpack : IsWorkingPackage W)
     (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
@@ -1546,7 +1546,7 @@ open FirstOrder Cardinal
 instead of a threshold, so that Lemma 7.2's closure refinement (mixed form, via
 `infra_82_mixed_preserve_lift_list`) can be absorbed; see HOLES-NOTES. -/
 theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
@@ -1868,7 +1868,7 @@ open FirstOrder Cardinal
 instead of a threshold, so that Lemma 7.2's closure refinement (mixed form, via
 `infra_82_mixed_preserve_lift_list`) can be absorbed; see HOLES-NOTES. -/
 theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
+    {S : SystemShape.{u}} [CategoricalInUnboundedlyMany K]
     (W : WorkingScheme K S) (P : StationaryPrescription K S W)
     (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :

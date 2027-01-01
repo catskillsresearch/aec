@@ -34,14 +34,14 @@ theorem infra_78_full_ord_limit (hρ : ℵ₀ ≤ ρ) :
   have h := Cardinal.isSuccLimit_ord (hρ.trans (Order.le_succ ρ))
   exact ⟨by simp, h⟩
 
-/-- The whole `ρ⁺`-chain of `X`-stages of a matrix as a `SameLevelChain` over a covering
+/-- The whole `ρ⁺`-chain of `X`-stages of a matrix as a `LevelKChain` over a covering
 cocone. -/
 noncomputable def infra_78_fullChain (hρ : ℵ₀ ≤ ρ) (M : Infra78Matrix P ρ hκ) (hM : M.CompLaw)
     (U : P.scheme.Object κ hκ)
     (l : ∀ j, SystemArrow K oneVertexShape (P.scheme.asSystem hκ (M.X j)) (P.scheme.asSystem hκ U))
     (hl : ∀ {a b : (Order.succ ρ).ord.ToType} (h : a ≤ b), SystemArrow.comp (M.stepX h) (l b) = l a)
     (hcov : ∀ x : U.model.carrier, ∃ j y, (l j).onVertex PUnit.unit y = x) :
-    SameLevelChain P.scheme hκ where
+    LevelKChain P.scheme hκ where
   δ := (Order.succ ρ).ord
   hlim := infra_78_full_ord_limit hρ
   obj α hα := M.X (Ordinal.ToType.mk ⟨α, hα⟩)
@@ -83,7 +83,7 @@ theorem infra_78_matrix_eventually_free (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ
   obtain ⟨Xδ, Yδ, lX, lY, pδ, -, -, -, hcX, hcY, hsq, hcovX, -⟩ :=
     infra_78_limit_pair_gen hι M.X M.Y M.pair M.stepX M.stepY hI.1 hI.2 hM.1 hM.2 M.comm
   let C := infra_78_fullChain hρ M hM Xδ lX hcX hcovX
-  let p : TupleOver K oneVertexShape P.scheme hκ C.unionObj :=
+  let p : GaloisTypeRep K oneVertexShape P.scheme hκ C.unionObj :=
     infra_78_markTuple pδ (fun x => pushOcc (lY j) (v x))
   have hcofC : #p.idx < C.δ.cof := by
     show #I < (Order.succ ρ).ord.cof
@@ -426,9 +426,9 @@ variable {S : SystemShape.{u}} {W : WorkingScheme K S}
 
 /-- Padding a tuple `(u, c)` (coordinates `uIdx ⊕ J`) to `(u, d)` with coordinates `uIdx ⊕ cIdx`,
 `cIdx ≃ J ⊕ Kp`: the `J`-part is `c`, the `Kp`-part is the image of a fixed base point `w`. -/
-def infra_78_padTuple (q : TupleOver K S W hμ base) {uIdx J cIdx Kp : Type u}
+def infra_78_padTuple (q : GaloisTypeRep K S W hμ base) {uIdx J cIdx Kp : Type u}
     (e : q.idx ≃ uIdx ⊕ J) (eK : cIdx ≃ J ⊕ Kp) (w : Occurrence K S (W.asSystem hμ base)) :
-    TupleOver K S W hμ base where
+    GaloisTypeRep K S W hμ base where
   ν := q.ν
   hν := q.hν
   host := q.host
@@ -454,7 +454,7 @@ reindexing). If the padded tuple `(u, d)` is relatively isolated over `u` (fragm
 pads to `(u', d')` with the same point; the diagram hypothesis transfers along the injective
 coordinate map `infra_78_padMap` (`WorkingScheme.diagramEq_precomp`: `diagram_reindex` +
 forward `diagram_restrict`), and the Galois-type conclusion restricts to the `J`-coordinates. -/
-theorem infra_78_isolated_of_pad (q : TupleOver K S W hμ base) {uIdx J cIdx Kp : Type u}
+theorem infra_78_isolated_of_pad (q : GaloisTypeRep K S W hμ base) {uIdx J cIdx Kp : Type u}
     (e : q.idx ≃ uIdx ⊕ J) (eK : cIdx ≃ J ⊕ Kp) (w : Occurrence K S (W.asSystem hμ base))
     (hμ0 : ℵ₀ ≤ μ) (hKp : #Kp < μ)
     (h : IsRelativelyIsolated (infra_78_padTuple q e eK w) (Equiv.refl (uIdx ⊕ cIdx))) :

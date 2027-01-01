@@ -89,8 +89,8 @@ theorem exists_mem_iInter_eligible (T : ℕ → Set Cardinal.{u})
           (le_csSup bddAbove_of_small ⟨n, rfl⟩)
     exact hUT j (hUanti j j le_rfl (hsame ▸ hsup))
 
-theorem infra_14_3_base (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_14_3_base (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (κ0 : Cardinal.{u}) :
     ∃ γ : Cardinal.{u}, κ0 ≤ γ ∧ aleph0 ≤ γ ∧
       ∀ {n : ℕ} {L : Set (Finset (Fin n))} (_hL : Admissible n L)
@@ -380,7 +380,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_ch_cover {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem infra_14_3_st_ch_cover {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
     {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier} {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}
@@ -535,9 +535,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_ch_vert (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_ch_vert (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -574,7 +574,7 @@ theorem infra_14_3_st_ch_vert (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       ∀ t, ∃ e : κ.ord.ToType → (Y.vertex t).carrier, Function.Surjective e := by
   classical
   have hM0 : Nonempty D.M0.carrier := by
-    have h1 : ℵ₀ ≤ Model.card D.M0 := D.card_eq ▸ ((isLSBound_ls K).1.trans hls0)
+    have h1 : ℵ₀ ≤ Model.card D.M0 := D.card_eq ▸ ((hasLSTBound_lsNumber K).1.trans hls0)
     exact Cardinal.mk_ne_zero_iff.mp (lt_of_lt_of_le aleph0_pos h1).ne'
   have key : ∀ (Z : GeometricSystem K n L) (PZ : Z.IsPointed D)
       (HZ : ∀ s, s ∈ L → Set (Z.vertex s).carrier)
@@ -649,9 +649,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_cubes (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_cubes (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -793,7 +793,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_final {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem infra_14_3_st_final {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
     {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier} {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}
@@ -918,8 +918,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_glue (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_14_3_st_glue (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (Q : Set (Finset (Fin n))) (hQ : Q ⊆ L)
     (hQu : UpwardClosed L Q)
     (X0 Y0 : GeometricSystem K n L) (P0 : X0.IsPointed D) (P1 : Y0.IsPointed D)
@@ -1027,9 +1027,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_inactive (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -1181,8 +1181,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_layer_bdry {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} {n : ℕ} {L Q : Set (Finset (Fin n))}
+theorem infra_14_3_st_layer_bdry {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} {n : ℕ} {L Q : Set (Finset (Fin n))}
     {Z Z' : GeometricSystem K (n + 1) (extendFamily n L Q)} (PZ : Z.IsPointed D) (PZ' : Z'.IsPointed D)
     (φ : ∀ s : Finset (Fin n), (Z.vertex (castUp n s)).carrier ≃[K.τ] (Z'.vertex (castUp n s)).carrier)
     (ψ : ∀ s : Finset (Fin n), s ≠ Finset.univ →
@@ -1284,8 +1284,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_lim_support {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
+theorem infra_14_3_st_lim_support {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) {n : ℕ} {L : Set (Finset (Fin n))}
     {X U : GeometricSystem K n L} (PU : U.IsPointed D)
     (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier) (ι : GeometricArrow K U (X.repiece HX))
     (t : Finset (Fin n)) (z : (U.vertex t).carrier) (hz : ι.onVertex t z ∈ X.inP t) :
@@ -1333,7 +1333,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_lim_top {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem infra_14_3_st_lim_top {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
     {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier} {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}
@@ -1546,7 +1546,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_restrict {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem infra_14_3_st_restrict {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
     {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier} {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}
@@ -1630,9 +1630,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_succ_cubes (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_succ_cubes (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -1792,8 +1792,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_lim_cube (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {γ : Cardinal.{u}} (hls0 : ls K ≤ D.lam0)
+theorem infra_14_3_st_lim_cube (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) {γ : Cardinal.{u}} (hls0 : lsNumber K ≤ D.lam0)
     (hγΔ : D.diagramBound ≤ γ) {κ : Cardinal.{u}}
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (A : CardinalAssignment n L γ)
@@ -2048,7 +2048,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_full {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+theorem infra_14_3_st_full {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L}
     {PX : X.IsPointed D} {PY : Y.IsPointed D} {h : PrescribedBoundaryIso K X Y}
     {HX : ∀ s, s ∈ L → Set (X.vertex s).carrier} {HY : ∀ s, s ∈ L → Set (Y.vertex s).carrier}
@@ -2126,9 +2126,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_initial (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_initial (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -2225,9 +2225,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_limit (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_limit (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -2295,9 +2295,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_succ (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -2593,9 +2593,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_ch_init (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_ch_init (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -2691,9 +2691,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_ch_limit (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_ch_limit (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -2807,9 +2807,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_ch_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_ch_succ (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -2916,9 +2916,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_st_chain (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_st_chain (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -3067,9 +3067,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms)
-    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+theorem infra_14_3_step (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms)
+    {γ : Cardinal.{u}} (hγ : ℵ₀ ≤ γ) (hls0 : lsNumber K ≤ D.lam0) (hγ0 : D.lam0 < γ)
     (hγΔ : D.diagramBound ≤ γ)
     (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
       ∀ Q : Set M.M.carrier,
@@ -3134,8 +3134,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+theorem infra_14_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
     ∃ γ : Cardinal.{u}, aleph0 ≤ γ ∧
       ∀ {n : ℕ} {L : Set (Finset (Fin n))}, Admissible n L →
       ∀ (A : CardinalAssignment n L γ)

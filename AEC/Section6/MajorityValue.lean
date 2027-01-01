@@ -13,7 +13,7 @@ open Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
   {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-  {p : TupleOver K S W hμ base}
+  {p : GaloisTypeRep K S W hμ base}
 
 /-- **Definition 6.8.** A diagram is the majority value of an approximation sequence on `Z`
 when it disagrees with the sequence on at most `|Z| + ℵ₀` indices. Whenever the index is

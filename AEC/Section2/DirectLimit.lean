@@ -13,7 +13,7 @@ open FirstOrder
 
 /-- A direct limit of a directed system: compatible canonical embeddings that jointly
 cover the limit carrier. -/
-structure DirectLimit {τ : Tau.{u}} (S : DirectedSystem τ) where
+structure DirectLimit {τ : Vocabulary.{u}} (S : DirectedSystem τ) where
   obj : Model τ
   canon : ∀ i, Language.Embedding τ (S.obj i).carrier obj.carrier
   compat : ∀ {i j} (hij : S.rel i j), (canon j).comp (S.map hij) = canon i

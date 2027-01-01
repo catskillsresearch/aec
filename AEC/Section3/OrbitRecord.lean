@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section3.Occupancy
 
 @[expose] public section
@@ -39,7 +39,7 @@ def OrbitRecord.Same {lab : Type u} {arity : lab → ℕ}
 /-- `xs` realizes `rec` in `E(I)` when the entries are the values of the record's terms,
 the placement of the flattened positions is an order embedding into `I`, and `rec.occupied`
 is the occupancy of those positions in `I`. -/
-def RealizesOrbitRecord {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+def RealizesOrbitRecord {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] (rec : OrbitRecord E.lab E.arity)
     (place : rec.slot → I) (xs : rec.index → (E.obj I).carrier) : Prop :=
   Function.Injective place ∧
@@ -50,7 +50,7 @@ def RealizesOrbitRecord {K : AbstractElementaryClass.{u}} (E : OrderPresentation
   ∀ lower upper, rec.occupied lower upper ↔ Occupied (place '' lower) (place '' upper)
 
 /-- The record occurs as the presentation record of some tuple in `E(I)`. -/
-def OrbitRecordRealized {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+def OrbitRecordRealized {K : AbstractElementaryClass.{u}} (E : EMBlueprint K)
     {I : Type u} [LinearOrder I] [Nonempty I] (rec : OrbitRecord E.lab E.arity) : Prop :=
   ∃ (place : rec.slot → I) (xs : rec.index → (E.obj I).carrier),
     RealizesOrbitRecord E rec place xs

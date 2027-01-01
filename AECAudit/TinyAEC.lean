@@ -20,8 +20,8 @@ universe u
 
 open FirstOrder Cardinal
 
-/-- The empty language in universe `u`. -/
-def eL : Tau.{u} := ⟨fun _ => PEmpty, fun _ => PEmpty⟩
+/-- The empty vocabulary in universe `u`. -/
+def eL : Vocabulary.{u} := ⟨fun _ => PEmpty, fun _ => PEmpty⟩
 
 instance (n : ℕ) : IsEmpty (eL.{u}.Functions n) := inferInstanceAs (IsEmpty PEmpty)
 instance (n : ℕ) : IsEmpty (eL.{u}.Relations n) := inferInstanceAs (IsEmpty PEmpty)

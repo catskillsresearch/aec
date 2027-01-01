@@ -36,7 +36,7 @@ private def TransferAtCof (W : WorkingScheme K S) (P : StationaryPrescription K 
 hypothesis marks the actual raw union of each nonempty proper prefix. The
 small comparison chain keeps a permitted arrow at level `ν`; the final
 retractions compare only the mark and the requested tuple, of total size `< ν`. -/
-theorem infra_85_uncountable_transfer [CategoricalUnbounded K]
+theorem infra_85_uncountable_transfer [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
@@ -142,7 +142,7 @@ theorem infra_85_uncountable_transfer [CategoricalUnbounded K]
 
 /-- Transfer for a tuple not contained in any stage: split on whether the chain
 has a cofinal `ω`-sequence of stages. -/
-theorem infra_85_spanning_transfer [CategoricalUnbounded K]
+theorem infra_85_spanning_transfer [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible)
@@ -171,7 +171,7 @@ theorem infra_85_spanning_transfer [CategoricalUnbounded K]
 
 /-- Choose the transfer levels before the chain; both cases then use the same
 comparison object and the same realization of the prescribed mark. -/
-theorem infra_85_transfers_to_by_cases [CategoricalUnbounded K]
+theorem infra_85_transfers_to_by_cases [CategoricalInUnboundedlyMany K]
     (hW : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
     (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
     (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :

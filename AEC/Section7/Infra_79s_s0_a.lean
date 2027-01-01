@@ -33,7 +33,7 @@ theorem infra_79s_anchor_answers {K : AbstractElementaryClass.{u}} {S : SystemSh
     {X : W.Object ν hν} {B : W.Object μ hμ}
     (ι j : SystemArrow K S (W.asSystem hν X) (W.asSystem hμ B))
     (hι : W.permitted (X := X) (Y := B) ι) (hj : W.permitted (X := X) (Y := B) j)
-    (q : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hμ B)
     (hT : General.IsTiedFreeMixed ι (q.restrict ι hι) q (Equiv.refl _))
     (seq : ApproximationSequence (q.restrict ι hι))
     (hagree : ∀ i k, (⟨(seq.family i k).1, ι.onVertex (seq.family i k).1 (seq.family i k).2⟩ :
@@ -139,7 +139,7 @@ open FirstOrder Cardinal
 levels, C has amalgamation"): the testing-closed tail of Convention 5.3 (`infra_72_testing_tail`);
 same argument as `infra_82_amalgam_eligible`. -/
 theorem infra_79s_amalgam_subclass {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ W.eligible), General.AmalgamationAt W hμ := by
@@ -250,7 +250,7 @@ bounds the levels of the two end hosts. -/
 theorem infra_79s_trans_at {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} (hW : IsWorkingPackage W) {ν l : Cardinal.{u}}
     {hν : ν ∈ W.eligible} {hl : l ∈ W.eligible} (hap : General.AmalgamationAt W hl)
-    {X : W.Object ν hν} {p r1 r2 : TupleOver K S W hν X} {I : Type u}
+    {X : W.Object ν hν} {p r1 r2 : GaloisTypeRep K S W hν X} {I : Type u}
     {e0 : p.idx ≃ I} {e1 : r1.idx ≃ I} {e2 : r2.idx ≃ I}
     (hr1 : r1.ν = l) (hp : p.ν ≤ l) (hr2 : r2.ν ≤ l)
     (h1 : SameGaloisType p r1 e0 e1) (h2 : SameGaloisType r1 r2 e1 e2) :
@@ -289,11 +289,11 @@ theorem infra_79s_trans_at {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
 
 /-- Transitivity of types over `X` through a middle tuple hosted at a larger level of the tail. -/
 theorem infra_79s_galois_trans {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
-      ∀ (X : W.Object ν hν) (p r1 r2 : TupleOver K S W hν X) {I : Type u}
+      ∀ (X : W.Object ν hν) (p r1 r2 : GaloisTypeRep K S W hν X) {I : Type u}
         (e0 : p.idx ≃ I) (e1 : r1.idx ≃ I) (e2 : r2.idx ≃ I),
         r1.ν = l → p.ν ≤ l → r2.ν ≤ l → #I < ν →
         SameGaloisType p r1 e0 e1 → SameGaloisType r1 r2 e1 e2 → SameGaloisType p r2 e0 e2 := by
@@ -353,7 +353,7 @@ theorem infra_79s_id_section {K : AbstractElementaryClass.{u}} {S : SystemShape.
     W.structural_iso U U _ (W.isStructIso_refl U), fun v => ?_, fun k => ?_⟩
   · ext x
     have := DFunLike.congr_fun (hsq v) (φ.onVertex v x)
-    simp only [SystemArrow.comp, TupleOver.restrict, asTuple, SystemArrow.refl,
+    simp only [SystemArrow.comp, GaloisTypeRep.restrict, asTuple, SystemArrow.refl,
       Language.Embedding.comp_apply] at this ⊢
     exact this.symm
   · exact (hb k).symm
@@ -441,7 +441,7 @@ theorem infra_79s_sameGalois_unrestrict {K : AbstractElementaryClass.{u}} {S : S
     (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ X))
     (hψ : W.permitted (X := A) (Y := X) ψ)
     (hφψ : ∀ v y, φ.onVertex v (ψ.onVertex v y) = y) {idx : Type u}
-    {t1 : TupleOver K S W hμ A} {t2 : TupleOver K S W hμ X}
+    {t1 : GaloisTypeRep K S W hμ A} {t2 : GaloisTypeRep K S W hμ X}
     {e1 : t1.idx ≃ idx} {e2 : t2.idx ≃ idx}
     (h : SameGaloisType (t1.restrict φ hφ) t2 e1 e2) :
     SameGaloisType t1 (t2.restrict ψ hψ) e1 e2 := by
@@ -467,7 +467,7 @@ theorem infra_79s_sameGalois_restrict_cancel {K : AbstractElementaryClass.{u}}
     (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ X))
     (hψ : W.permitted (X := A) (Y := X) ψ)
     (hψφ : ∀ v x, ψ.onVertex v (φ.onVertex v x) = x) {idx : Type u}
-    {t1 : TupleOver K S W hμ A} {t2 : TupleOver K S W hμ X}
+    {t1 : GaloisTypeRep K S W hμ A} {t2 : GaloisTypeRep K S W hμ X}
     {e1 : t1.idx ≃ idx} {e2 : t2.idx ≃ idx}
     (h : SameGaloisType t1 (t2.restrict ψ hψ) e1 e2) :
     SameGaloisType (t1.restrict φ hφ) t2 e1 e2 := by
@@ -560,13 +560,13 @@ theorem infra_79s_restrict_type {K : AbstractElementaryClass.{u}} {S : SystemSha
     {X : W.Object ν hν} {B : W.Object l hl}
     (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
     (hι : W.permitted (X := X) (Y := B) ι)
-    {t1 t2 : TupleOver K S W hl B} {I : Type u} {e1 : t1.idx ≃ I} {e2 : t2.idx ≃ I}
+    {t1 t2 : GaloisTypeRep K S W hl B} {I : Type u} {e1 : t1.idx ≃ I} {e2 : t2.idx ≃ I}
     (h : SameGaloisType t1 t2 e1 e2) :
     SameGaloisType (t1.restrict ι hι) (t2.restrict ι hι) e1 e2 := by
   obtain ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩ := h
   refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, fun v => ?_, hval⟩
   ext x
-  simp only [TupleOver.restrict, SystemArrow.comp]
+  simp only [GaloisTypeRep.restrict, SystemArrow.comp]
   exact DFunLike.congr_fun (hcomm v) (ι.onVertex v x)
 
 end
@@ -594,7 +594,7 @@ open FirstOrder Cardinal
 
 /-- The closure construction of (6) for a given family of `ν` maps `U → B`. -/
 theorem infra_79s_rp_closure {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
@@ -672,7 +672,7 @@ open FirstOrder Cardinal
 length exactly `(τ + ℵ₀)⁺`, still an approximation sequence at the same query size. -/
 theorem infra_79s_seq_shrink {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {p : TupleOver K S W hμ A} (seq : ApproximationSequence p)
+    {p : GaloisTypeRep K S W hμ A} (seq : ApproximationSequence p)
     (hlong : seq.τ + ℵ₀ < #seq.κIndex) :
     ∃ s : ApproximationSequence p, s.τ = seq.τ ∧ s.τ + ℵ₀ < #s.κIndex ∧
       #s.κIndex = Order.succ (seq.τ + ℵ₀) := by
@@ -739,7 +739,7 @@ theorem infra_79s_lt_of_arrow {K : AbstractElementaryClass.{u}} {S : SystemShape
 /-- The level of a tuple's host is at least the level of its base, as seen by bounded lists. -/
 theorem infra_79s_lt_host {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    (t : TupleOver K S W hμ A) {α : Type u}
+    (t : GaloisTypeRep K S W hμ A) {α : Type u}
     (xs : α → Occurrence K S (W.asSystem t.hν t.host)) (hα : #α < μ) : #α < t.ν := by
   by_cases hv : Nonempty S.Vertex
   · obtain ⟨v⟩ := hv
@@ -778,7 +778,7 @@ theorem infra_79s_dEq_transport {K : AbstractElementaryClass.{u}} {S : SystemSha
 theorem infra_79s_diagramEq_of_sameGalois {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {ν : Cardinal.{u}} {hν : ν ∈ W.eligible}
     {A : W.Object ν hν}
-    {t1 t2 : TupleOver K S W hν A} {ι : Type u}
+    {t1 t2 : GaloisTypeRep K S W hν A} {ι : Type u}
     {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
     (h : SameGaloisType t1 t2 e1 e2)
     {β : Type u} (Z : β → Occurrence K S (W.asSystem hν A))
@@ -823,7 +823,7 @@ single-model form is `infra_78_seq_diagram_transfer`). -/
 noncomputable def infra_79s_seq_diagram_transfer {K : AbstractElementaryClass.{u}}
     {S : SystemShape.{u}} {W : WorkingScheme K S} {ν : Cardinal.{u}}
     {hν : ν ∈ W.eligible} {X : W.Object ν hν}
-    {t1 t2 : TupleOver K S W hν X} (e : t1.idx ≃ t2.idx)
+    {t1 t2 : GaloisTypeRep K S W hν X} (e : t1.idx ≃ t2.idx)
     (seq : ApproximationSequence t1)
     (hD : ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν X)),
       #β ≤ seq.τ →
@@ -861,8 +861,8 @@ theorem infra_79s_tiedFreeMixed_left_congr {K : AbstractElementaryClass.{u}}
     {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
     {A : W.Object ν hν} {B : W.Object μ hμ}
     (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    {q q' : TupleOver K S W hν A}
-    {qB : TupleOver K S W hμ B} (eB : q.idx ≃ qB.idx) (e : q'.idx ≃ q.idx)
+    {q q' : GaloisTypeRep K S W hν A}
+    {qB : GaloisTypeRep K S W hμ B} (eB : q.idx ≃ qB.idx) (e : q'.idx ≃ q.idx)
     (H : General.IsTiedFreeMixed f q qB eB)
     (hD : ∀ {β : Type u} (Z : β → Occurrence K S (W.asSystem hν A)),
       #β < ν →
@@ -894,14 +894,14 @@ theorem infra_79s_tiedFreeMixed_left_congr {K : AbstractElementaryClass.{u}}
 
 /-- Tied freeness over `A` is a property of the type over `A`: a lift tied free over `q` is tied free over its own restriction to `A`. -/
 theorem infra_79s_tied_congr {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ {A : W.Object ν hν} {B : W.Object l hl}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (q : TupleOver K S W hν A) (qB : TupleOver K S W hl B) (e : q.idx ≃ qB.idx),
+        (q : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hl B) (e : q.idx ≃ qB.idx),
         qB.ν = l → #q.idx < ν →
         SameGaloisType q (qB.restrict f hf) e (Equiv.refl _) →
         General.IsTiedFreeMixed f q qB e →
@@ -963,7 +963,7 @@ theorem infra_79s_anchor_transport {K : AbstractElementaryClass.{u}} {S : System
     (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hμ B))
     (toA : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
     (hι : W.permitted (X := X) (Y := B) ι) (htoA : W.permitted (X := A) (Y := B) toA)
-    (q : TupleOver K S W hμ B)
+    (q : GaloisTypeRep K S W hμ B)
     (hT : General.IsTiedFreeMixed ι (q.restrict ι hι) q (Equiv.refl _))
     (seq : ApproximationSequence (q.restrict ι hι))
     (hanch : ∀ v x, ∃ y, toA.onVertex v y = ι.onVertex v x)
@@ -1060,7 +1060,7 @@ theorem WorkingScheme.liftBase {K : AbstractElementaryClass.{u}} {S : SystemShap
 
 /-- An object at level `ν` has a permitted arrow into an object at any larger level of the tail. -/
 theorem infra_79s_lift_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →

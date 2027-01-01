@@ -19,8 +19,8 @@ would presuppose what categoricity at `ζ` is meant to deliver). A stage is a pa
 `R ⊆ |M| × |N|` of size `< ζ` carried by one *common hull*: a model `A` of size `t(σ)` with
 strong embeddings into both `M` and `N` (`HullMatch`).
 
-* `StableDiagram.same_of_common_hull`: a common hull yields `D.same` in the ambient models.
-* `StableDiagram.exists_common_hull`: `D.same` in the ambient models yields a common hull at
+* `StabilizedTypeDiagram.same_of_common_hull`: a common hull yields `D.same` in the ambient models.
+* `StabilizedTypeDiagram.exists_common_hull`: `D.same` in the ambient models yields a common hull at
   any larger bound, containing any prescribed further small set (hulls + `D.to_strong`).
 * `HullMatch.forth` / `HullMatch.back`: the extension steps.
 * `exists_equiv_of_commonDomain_chain`: the union of a countable chain of common-domain
@@ -92,7 +92,7 @@ theorem exists_countable_set_exhaustion {X : Type u} {ζ : Cardinal.{u}}
 
 /-! ### Language equivalence from common-domain partial embeddings -/
 
-theorem map_fun_of_common_domain_embeddings {L : Tau.{u}} {M N : Type u}
+theorem map_fun_of_common_domain_embeddings {L : Vocabulary.{u}} {M N : Type u}
     [L.Structure M] [L.Structure N] (f : M → N)
     (H : ∀ s : Finset M,
       ∃ (A : Type u) (_ : L.Structure A) (ι : A ↪[L] M) (ρ : A ↪[L] N),
@@ -124,7 +124,7 @@ theorem map_fun_of_common_domain_embeddings {L : Tau.{u}} {M N : Type u}
     _ = ρ (Language.Structure.funMap F a) := by rw [hb_eq]
     _ = Language.Structure.funMap F (f ∘ x) := hρF
 
-theorem map_rel_of_common_domain_embeddings {L : Tau.{u}} {M N : Type u}
+theorem map_rel_of_common_domain_embeddings {L : Vocabulary.{u}} {M N : Type u}
     [L.Structure M] [L.Structure N] (f : M → N)
     (H : ∀ s : Finset M,
       ∃ (A : Type u) (_ : L.Structure A) (ι : A ↪[L] M) (ρ : A ↪[L] N),
@@ -149,7 +149,7 @@ theorem map_rel_of_common_domain_embeddings {L : Tau.{u}} {M N : Type u}
 
 /-- A bijection that agrees, on every finite set, with a pair of embeddings out of a common
 domain is a `Language.Equiv`. No embedding of the full ambient structures is required. -/
-noncomputable def languageEquiv_of_bijective_common_domain {L : Tau.{u}} {M N : Type u}
+noncomputable def languageEquiv_of_bijective_common_domain {L : Vocabulary.{u}} {M N : Type u}
     [L.Structure M] [L.Structure N] (f : M → N)
     (hinj : Injective f) (hsurj : Surjective f)
     (H : ∀ s : Finset M,
@@ -162,7 +162,7 @@ noncomputable def languageEquiv_of_bijective_common_domain {L : Tau.{u}} {M N : 
       fun {_} R x => map_rel_of_common_domain_embeddings f H R x⟩
     hsurj
 
-theorem languageEquiv_of_bijective_common_domain_apply {L : Tau.{u}} {M N : Type u}
+theorem languageEquiv_of_bijective_common_domain_apply {L : Vocabulary.{u}} {M N : Type u}
     [L.Structure M] [L.Structure N] (f : M → N)
     (hinj : Injective f) (hsurj : Surjective f)
     (H : ∀ s : Finset M,
@@ -173,7 +173,7 @@ theorem languageEquiv_of_bijective_common_domain_apply {L : Tau.{u}} {M N : Type
 
 /-- A partial match all of whose pairs are carried by one pair of embeddings out of a
 common domain. -/
-def CommonDomain (L : Tau.{u}) {X Y : Type u} [L.Structure X] [L.Structure Y]
+def CommonDomain (L : Vocabulary.{u}) {X Y : Type u} [L.Structure X] [L.Structure Y]
     (R : Set (X × Y)) : Prop :=
   ∃ (A : Type u) (_ : L.Structure A) (ι : A ↪[L] X) (ρ : A ↪[L] Y),
     ∀ p ∈ R, ∃ a, ι a = p.1 ∧ ρ a = p.2
@@ -181,7 +181,7 @@ def CommonDomain (L : Tau.{u}) {X Y : Type u} [L.Structure X] [L.Structure Y]
 /-- **Countable union of partial matches.** An increasing `ω`-chain of common-domain partial
 matches whose domains exhaust `X` and whose ranges exhaust `Y` unions to a structure
 isomorphism extending every stage. -/
-theorem exists_equiv_of_commonDomain_chain {L : Tau.{u}} {X Y : Type u}
+theorem exists_equiv_of_commonDomain_chain {L : Vocabulary.{u}} {X Y : Type u}
     [L.Structure X] [L.Structure Y] (R : ℕ → Set (X × Y))
     (hmono : ∀ n, R n ⊆ R (n + 1))
     (hcd : ∀ n, CommonDomain L (R n))
@@ -233,21 +233,21 @@ theorem exists_equiv_of_commonDomain_chain {L : Tau.{u}} {X Y : Type u}
 
 /-- A common infinite bound `σ' < ζ` above `LS(K)`, a length `c`, and an old bound `σ`. -/
 theorem exists_stage_bound (K : AbstractElementaryClass.{u}) {ζ : Cardinal.{u}}
-    (hζ : ls K < ζ) {c σ : Cardinal.{u}} (hc : c < ζ) (hσζ : σ < ζ) (hσ : aleph0 ≤ σ) :
-    ∃ σ' : Cardinal.{u}, aleph0 ≤ σ' ∧ ls K ≤ σ' ∧ c ≤ σ' ∧ σ ≤ σ' ∧ σ' < ζ :=
-  ⟨max (max c σ) (ls K),
+    (hζ : lsNumber K < ζ) {c σ : Cardinal.{u}} (hc : c < ζ) (hσζ : σ < ζ) (hσ : aleph0 ≤ σ) :
+    ∃ σ' : Cardinal.{u}, aleph0 ≤ σ' ∧ lsNumber K ≤ σ' ∧ c ≤ σ' ∧ σ ≤ σ' ∧ σ' < ζ :=
+  ⟨max (max c σ) (lsNumber K),
     hσ.trans ((le_max_right c σ).trans (le_max_left _ _)),
     le_max_right _ _,
     (le_max_left c σ).trans (le_max_left _ _),
     (le_max_right c σ).trans (le_max_left _ _),
     max_lt (max_lt hc hσζ) hζ⟩
 
-theorem ls_le_t_of_bound {K : AbstractElementaryClass.{u}} (D : StableDiagram K)
-    {σ : Cardinal.{u}} (hσ : aleph0 ≤ σ) (hls : ls K ≤ σ) :
-    ls K ≤ D.t σ :=
+theorem ls_le_t_of_bound {K : AbstractElementaryClass.{u}} (D : StabilizedTypeDiagram K)
+    {σ : Cardinal.{u}} (hσ : aleph0 ≤ σ) (hls : lsNumber K ≤ σ) :
+    lsNumber K ≤ D.t σ :=
   (hls.trans (self_le_add_left σ K.τ.card)).trans (D.above σ hσ).le
 
-theorem sigma_lt_t {K : AbstractElementaryClass.{u}} (D : StableDiagram K)
+theorem sigma_lt_t {K : AbstractElementaryClass.{u}} (D : StabilizedTypeDiagram K)
     {σ : Cardinal.{u}} (hσ : aleph0 ≤ σ) : σ < D.t σ :=
   (self_le_add_left σ K.τ.card).trans_lt (D.above σ hσ)
 
@@ -256,8 +256,8 @@ theorem sigma_lt_t {K : AbstractElementaryClass.{u}} (D : StableDiagram K)
 /-- **Common hull ⇒ diagram equality.** If one model `A` of size at least `t(σ)` embeds
 strongly in both `M` and `N`, the two images of any tuple of `A` of length at most `σ` have
 the same diagram. -/
-theorem StableDiagram.same_of_common_hull {K : AbstractElementaryClass.{u}}
-    (D : StableDiagram K) {σ : Cardinal.{u}} {β : Type u} {A M N : Model K.τ}
+theorem StabilizedTypeDiagram.same_of_common_hull {K : AbstractElementaryClass.{u}}
+    (D : StabilizedTypeDiagram K) {σ : Cardinal.{u}} {β : Type u} {A M N : Model K.τ}
     (hβ : #β ≤ σ) (hσ : aleph0 ≤ σ)
     (hA : K.Mem A) (hM : K.Mem M) (hN : K.Mem N)
     (hAc : D.t σ ≤ Model.card A) (hMc : D.t σ ≤ Model.card M) (hNc : D.t σ ≤ Model.card N)
@@ -278,9 +278,9 @@ chosen to contain any further set `S ⊆ |M|` of size at most `t(σ')`.
 Put `xs ∪ S` and `ys` inside strong `t(σ')`-submodels; their tuples still have the same
 diagram, and `D.to_strong` at the categoricity cardinal `t(σ')` matches them by a strong map
 between the submodels. -/
-theorem StableDiagram.exists_common_hull {K : AbstractElementaryClass.{u}}
-    (D : StableDiagram K) {σ σ' : Cardinal.{u}} {α : Type u} {M N : Model K.τ}
-    (hα : #α ≤ σ) (hσ : aleph0 ≤ σ) (hσσ' : σ ≤ σ') (hls : ls K ≤ σ')
+theorem StabilizedTypeDiagram.exists_common_hull {K : AbstractElementaryClass.{u}}
+    (D : StabilizedTypeDiagram K) {σ σ' : Cardinal.{u}} {α : Type u} {M N : Model K.τ}
+    (hα : #α ≤ σ) (hσ : aleph0 ≤ σ) (hσσ' : σ ≤ σ') (hls : lsNumber K ≤ σ')
     (hM : K.Mem M) (hN : K.Mem N)
     (hMc : D.t σ ≤ Model.card M) (hNc : D.t σ ≤ Model.card N)
     (hMc' : D.t σ' ≤ Model.card M) (hNc' : D.t σ' ≤ Model.card N)
@@ -293,8 +293,8 @@ theorem StableDiagram.exists_common_hull {K : AbstractElementaryClass.{u}}
       (∀ i, ∃ a, ι a = xs i ∧ ρ a = ys i) ∧ ∀ s ∈ S, ∃ a, ι a = s := by
   classical
   have hσ' : aleph0 ≤ σ' := hσ.trans hσσ'
-  have hlsκ : ls K ≤ D.t σ' := ls_le_t_of_bound D hσ' hls
-  have hκinf : aleph0 ≤ D.t σ' := (isLSBound_ls K).1.trans hlsκ
+  have hlsκ : lsNumber K ≤ D.t σ' := ls_le_t_of_bound D hσ' hls
+  have hκinf : aleph0 ≤ D.t σ' := (hasLSTBound_lsNumber K).1.trans hlsκ
   have hακ : #α ≤ D.t σ' := (hα.trans hσσ').trans (sigma_lt_t D hσ').le
   have htt : D.t σ ≤ D.t σ' := D.mono σ σ' hσσ'
   have hT : #(↥(Set.range xs ∪ S)) ≤ D.t σ' := by
@@ -333,7 +333,7 @@ theorem StableDiagram.exists_common_hull {K : AbstractElementaryClass.{u}}
 /-- Stage invariant: the partial match `R ⊆ |M| × |N|` has size at most some infinite
 `σ < ζ` and is carried by a single model of size at least `t(σ)` strongly embedded in both
 `M` and `N`. -/
-def HullMatch (K : AbstractElementaryClass.{u}) (D : StableDiagram K) (ζ : Cardinal.{u})
+def HullMatch (K : AbstractElementaryClass.{u}) (D : StabilizedTypeDiagram K) (ζ : Cardinal.{u})
     (M N : Model K.τ) (R : Set (M.carrier × N.carrier)) : Prop :=
   ∃ σ : Cardinal.{u}, aleph0 ≤ σ ∧ σ < ζ ∧ #R ≤ σ ∧
     ∃ (A : Model K.τ) (ι : Language.Embedding K.τ A.carrier M.carrier)
@@ -343,7 +343,7 @@ def HullMatch (K : AbstractElementaryClass.{u}) (D : StableDiagram K) (ζ : Card
 
 namespace HullMatch
 
-variable {K : AbstractElementaryClass.{u}} {D : StableDiagram K} {ζ : Cardinal.{u}}
+variable {K : AbstractElementaryClass.{u}} {D : StabilizedTypeDiagram K} {ζ : Cardinal.{u}}
   {M N : Model K.τ}
 
 /-- Interchange the two sides of a stage. -/
@@ -363,28 +363,28 @@ theorem commonDomain {R : Set (M.carrier × N.carrier)} (h : HullMatch K D ζ M 
 
 /-- The empty match between two `ζ`-models is a stage: any two strong hulls of the
 categoricity size `t(LS(K))` are isomorphic. -/
-theorem empty (hζ : ls K < ζ)
+theorem empty (hζ : lsNumber K < ζ)
     (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ)
     (hM : K.Mem M) (hN : K.Mem N)
     (hcM : Model.card M = ζ) (hcN : Model.card N = ζ) :
     HullMatch K D ζ M N ∅ := by
-  have hσ : aleph0 ≤ ls K := (isLSBound_ls K).1
-  have ht : D.t (ls K) < ζ := hclosed _ hσ hζ
-  have hlsκ : ls K ≤ D.t (ls K) := ls_le_t_of_bound D hσ le_rfl
-  have hκinf : aleph0 ≤ D.t (ls K) := hσ.trans hlsκ
-  have hMc : D.t (ls K) ≤ Model.card M := by rw [hcM]; exact ht.le
-  have hNc : D.t (ls K) ≤ Model.card N := by rw [hcN]; exact ht.le
+  have hσ : aleph0 ≤ lsNumber K := (hasLSTBound_lsNumber K).1
+  have ht : D.t (lsNumber K) < ζ := hclosed _ hσ hζ
+  have hlsκ : lsNumber K ≤ D.t (lsNumber K) := ls_le_t_of_bound D hσ le_rfl
+  have hκinf : aleph0 ≤ D.t (lsNumber K) := hσ.trans hlsκ
+  have hMc : D.t (lsNumber K) ≤ Model.card M := by rw [hcM]; exact ht.le
+  have hNc : D.t (lsNumber K) ≤ Model.card N := by rw [hcN]; exact ht.le
   obtain ⟨M₀, f₀, hM₀, hf₀, hcM₀, -⟩ :=
     exists_strong_hull_exact_card K _ hlsκ hκinf M hM hMc ∅ (by simp)
   obtain ⟨N₀, g₀, hN₀, hg₀, hcN₀, -⟩ :=
     exists_strong_hull_exact_card K _ hlsκ hκinf N hN hNc ∅ (by simp)
   obtain ⟨φ⟩ := (D.categoricity _ hσ).unique_model M₀ N₀ hM₀ hN₀ hcM₀ hcN₀
-  exact ⟨ls K, hσ, hζ, by simp, M₀, f₀, g₀.comp φ.toEmbedding, hM₀, hcM₀.ge, hf₀,
+  exact ⟨lsNumber K, hσ, hζ, by simp, M₀, f₀, g₀.comp φ.toEmbedding, hM₀, hcM₀.ge, hf₀,
     K.strong_trans φ.toEmbedding g₀ (strong_of_equiv K φ hM₀) hg₀,
     fun p hp => absurd hp (Set.notMem_empty p)⟩
 
 /-- A diagram match of bounded tuples in two `ζ`-models is a stage. -/
-theorem of_same (hζ : ls K < ζ)
+theorem of_same (hζ : lsNumber K < ζ)
     (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ)
     (hM : K.Mem M) (hN : K.Mem N)
     (hcM : Model.card M = ζ) (hcN : Model.card N = ζ)
@@ -406,7 +406,7 @@ theorem of_same (hζ : ls K < ζ)
 
 /-- **Forward step.** Extend a stage so that its domain contains a given set `S ⊆ |M|` of
 size `< ζ`. -/
-theorem forth (hζ : ls K < ζ)
+theorem forth (hζ : lsNumber K < ζ)
     (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ)
     (hM : K.Mem M) (hN : K.Mem N)
     (hcM : Model.card M = ζ) (hcN : Model.card N = ζ)
@@ -452,7 +452,7 @@ theorem forth (hζ : ls K < ζ)
 
 /-- **Backward step.** Extend a stage so that its range contains a given set `T ⊆ |N|` of
 size `< ζ` (the forward step with `M`, `N` interchanged). -/
-theorem back (hζ : ls K < ζ)
+theorem back (hζ : lsNumber K < ζ)
     (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ)
     (hM : K.Mem M) (hN : K.Mem N)
     (hcM : Model.card M = ζ) (hcN : Model.card N = ζ)
@@ -476,15 +476,15 @@ end HullMatch
 
 /-- Countable alternating back-and-forth: every stage between two `ζ`-models extends to an
 isomorphism. -/
-theorem exists_equiv_of_hullMatch (K : AbstractElementaryClass.{u}) (D : StableDiagram K)
-    (ζ : Cardinal.{u}) (hζ : ls K < ζ) (hcof : Ordinal.cof ζ.ord = aleph0)
+theorem exists_equiv_of_hullMatch (K : AbstractElementaryClass.{u}) (D : StabilizedTypeDiagram K)
+    (ζ : Cardinal.{u}) (hζ : lsNumber K < ζ) (hcof : Ordinal.cof ζ.ord = aleph0)
     (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ)
     {M N : Model K.τ} (hM : K.Mem M) (hN : K.Mem N)
     (hcM : Model.card M = ζ) (hcN : Model.card N = ζ)
     {R₀ : Set (M.carrier × N.carrier)} (h₀ : HullMatch K D ζ M N R₀) :
     ∃ e : M.carrier ≃[K.τ] N.carrier, ∀ p ∈ R₀, e p.1 = p.2 := by
   classical
-  have hζinf : aleph0 ≤ ζ := (isLSBound_ls K).1.trans hζ.le
+  have hζinf : aleph0 ≤ ζ := (hasLSTBound_lsNumber K).1.trans hζ.le
   obtain ⟨SA, hSA, -, hSAcov⟩ :=
     exists_countable_set_exhaustion (X := M.carrier) hcM hζinf hcof
   obtain ⟨SB, hSB, -, hSBcov⟩ :=
@@ -519,9 +519,9 @@ theorem exists_equiv_of_hullMatch (K : AbstractElementaryClass.{u}) (D : StableD
   exact ⟨e, fun p hp => he 0 p hp⟩
 
 /-- **Proposition 4.3**, hull back-and-forth form. -/
-theorem prop43_hull_back_and_forth (K : AbstractElementaryClass.{u}) [ArbitrarilyLarge K]
-    (D : StableDiagram K)
-    (ζ : Cardinal.{u}) (hζ : ls K < ζ) (hcof : Ordinal.cof ζ.ord = aleph0)
+theorem prop43_hull_back_and_forth (K : AbstractElementaryClass.{u}) [HasArbitrarilyLargeModels K]
+    (D : StabilizedTypeDiagram K)
+    (ζ : Cardinal.{u}) (hζ : lsNumber K < ζ) (hcof : Ordinal.cof ζ.ord = aleph0)
     (hclosed : ∀ σ, aleph0 ≤ σ → σ < ζ → D.t σ < ζ) :
     Categorical K ζ ∧
     ∀ {α : Type u} (M N : Model K.τ) (xs : α → M.carrier) (ys : α → N.carrier)

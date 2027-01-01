@@ -74,7 +74,7 @@ theorem template_cover (x : ((F.present (ColH h hcomp I)).obj v).carrier) :
   refine ⟨s, fs.realize v ⟨t.label, p, hmono⟩, ?_⟩
   rw [fs.realize_map]
   congr 1
-  exact SupportTerm.ext rfl (heq_of_eq (funext fun a => hp a))
+  exact EMTerm.ext rfl (heq_of_eq (funext fun a => hp a))
 
 /-- Moving a finite-level point to a bigger support. -/
 theorem template_lift {s t : Idx I} (hst : s.1 ⊆ t.1)

@@ -57,7 +57,7 @@ def infra_78_bkStep {j i : (Order.succ ρ).ord.ToType} (h : j < i) :
 
 /-- The tuple of top points of `s` over the base `X_i` (realized in `Y_i`). -/
 def infra_78_bkTuple (i : (Order.succ ρ).ord.ToType) (s : Set (infra_78_bkCarrier M i)) :
-    TupleOver K oneVertexShape P.scheme hκ (M.X i) :=
+    GaloisTypeRep K oneVertexShape P.scheme hκ (M.X i) :=
   ⟨κ, hκ, M.Y i, M.pair i, M.pair_permitted i, (Sum.inr ⁻¹' s : Set _),
     fun k => (M.Y i).occ k.1⟩
 
@@ -214,7 +214,7 @@ that of `p₂` (along `e`), every approximation sequence of `p₁` (with bounded
 `p₂`, with the same test size, index and copies. -/
 noncomputable def infra_78_seq_host_transfer {P : SingleModelData K} {μ : Cardinal.{u}}
     {hμ : μ ∈ P.eligible} {B : P.scheme.Object μ hμ}
-    (p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ B)
+    (p₁ p₂ : GaloisTypeRep K oneVertexShape P.scheme hμ B)
     (h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
       (P.scheme.asSystem p₂.hν p₂.host))
     (hh : P.scheme.permitted (X := p₁.host) (Y := p₂.host) h) (e : p₁.idx ≃ p₂.idx)
@@ -318,10 +318,10 @@ theorem infra_78_stg_ord_limit (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSu
     Ordinal.ToType.mk.symm.lt_iff_lt.2 hci
   exact hb.2 h1 h2
 
-/-- The stages below a limit `i` as a `SameLevelChain` with union `X_i` (needs the composition
+/-- The stages below a limit `i` as a `LevelKChain` with union `X_i` (needs the composition
 law and continuity at limits). -/
 noncomputable def infra_78_stageChain (hM : M.CompLaw) (hC : M.ContAtLimits)
-    (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) : SameLevelChain P.scheme hκ where
+    (i : (Order.succ ρ).ord.ToType) (hi : Order.IsSuccLimit i) : LevelKChain P.scheme hκ where
   δ := (Ordinal.ToType.toOrd i).1
   hlim := infra_78_stg_ord_limit i hi
   obj α hα := M.X (infra_78_stg i α hα)
@@ -526,7 +526,7 @@ variable {P : SingleModelData K} {κ : Cardinal.{u}} {hκ : κ ∈ P.eligible}
 
 /-- The tuple of top points of `s ⊆ |X| ⊕ |Y|` over `X` (realized in `Y` along `f`). -/
 def infra_78_pairTuple (s : Set (X.model.carrier ⊕ Y.model.carrier)) :
-    TupleOver K oneVertexShape P.scheme hκ X :=
+    GaloisTypeRep K oneVertexShape P.scheme hκ X :=
   ⟨κ, hκ, Y, f, hf, (Sum.inr ⁻¹' s : Set _), fun k => Y.occ k.1⟩
 
 /-- Pair-local closure requirement 1 request. -/
@@ -556,7 +556,7 @@ def infra_78_pairCopyReq (ℓ : Cardinal.{u}) (s T : Set (X.model.carrier ⊕ Y.
 /-- The tuple of a LIST `d` of top points over `X` (realized in `Y` along `f`); entries may
 repeat. -/
 def infra_78_pairListTuple {I : Type u} (d : I → Y.model.carrier) :
-    TupleOver K oneVertexShape P.scheme hκ X :=
+    GaloisTypeRep K oneVertexShape P.scheme hκ X :=
   ⟨κ, hκ, Y, f, hf, I, fun k => Y.occ (d k)⟩
 
 /-- The `λ`-fold repetition list of the top points of `s`: every point of `s` occurs `λ` times,
@@ -758,7 +758,7 @@ variable {P : SingleModelData K} {ρ κ : Cardinal.{u}} {hκ : κ ∈ P.eligible
 
 /-- The tuple of a LIST of top points of stage `i` over `X_i` (entries may repeat). -/
 abbrev infra_78_bkListTuple (i : (Order.succ ρ).ord.ToType) {I : Type u}
-    (d : I → (M.Y i).model.carrier) : TupleOver K oneVertexShape P.scheme hκ (M.X i) :=
+    (d : I → (M.Y i).model.carrier) : GaloisTypeRep K oneVertexShape P.scheme hκ (M.X i) :=
   infra_78_pairListTuple (M.pair i) (M.pair_permitted i) d
 
 /-- **List-indexed closure requirement 2 at stages of cofinality `> λ`.** As

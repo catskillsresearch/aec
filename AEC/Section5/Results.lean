@@ -14,7 +14,7 @@ public import AEC.Section5.SingleModelScheme
 public import AEC.Section5.SingleModelPackage
 public import AEC.Section5.SingleModelPresentation
 public import AEC.Section4.CountableClosure
-public import AEC.Section4.StableDiagram
+public import AEC.Section4.StabilizedTypeDiagram
 public import Mathlib.Order.WellFoundedSet
 
 @[expose] public section

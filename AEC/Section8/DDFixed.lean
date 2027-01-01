@@ -27,8 +27,8 @@ universe u
 open FirstOrder Cardinal
 
 /-- A label of arity `0` applied to the empty list. -/
-def SupportTerm.ofArityZero {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I]
-    (l : lab) (h : arity l = 0) : SupportTerm lab arity I :=
+def EMTerm.ofArityZero {lab : Type u} {arity : lab → ℕ} {I : Type u} [LinearOrder I]
+    (l : lab) (h : arity l = 0) : EMTerm lab arity I :=
   ⟨l, fun a => (Fin.cast h a).elim0, fun a => (Fin.cast h a).elim0⟩
 
 /-- Fixed `0`-ary labels: the label `lab0 j` at vertex `vtx j`, `j : ι`. -/
@@ -42,14 +42,14 @@ structure FixedTerms {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {F 
 /-- The term `lab0 j` on the empty list. -/
 def FixedTerms.term {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {F : TermTemplate K S}
     {fs : F.FiniteSupport} (ft : FixedTerms fs) (j : ft.ι) {I : Type u} [LinearOrder I] :
-    SupportTerm (fs.Lab (ft.vtx j)) (fs.arity (ft.vtx j)) I :=
-  SupportTerm.ofArityZero (ft.lab0 j) (ft.arity0 j)
+    EMTerm (fs.Lab (ft.vtx j)) (fs.arity (ft.vtx j)) I :=
+  EMTerm.ofArityZero (ft.lab0 j) (ft.arity0 j)
 
 theorem FixedTerms.eq_term {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {F : TermTemplate K S}
     {fs : F.FiniteSupport} (ft : FixedTerms fs) (j : ft.ι) {I : Type u} [LinearOrder I]
-    (t : SupportTerm (fs.Lab (ft.vtx j)) (fs.arity (ft.vtx j)) I) (h : t.label = ft.lab0 j) :
+    (t : EMTerm (fs.Lab (ft.vtx j)) (fs.arity (ft.vtx j)) I) (h : t.label = ft.lab0 j) :
     t = ft.term j :=
-  SupportTerm.ext_of_label_eq h fun a => (Fin.cast ((congrArg _ h).trans (ft.arity0 j)) a).elim0
+  EMTerm.ext_of_label_eq h fun a => (Fin.cast ((congrArg _ h).trans (ft.arity0 j)) a).elim0
 
 /-- **Fixed distinguished data of a presentation** (Definition 5.2(2), aec.tex 2103, 4072): the data
 of every `N.pres I` are the realizations of the fixed terms `ft.term j`, `j : ft.ι` (independent of

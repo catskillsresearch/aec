@@ -45,7 +45,7 @@ private theorem diagram_vertices (hC : IsWorkingPackage C)
 
 /-- The extension clause of 6.10 on the empty query already fixes every vertex.
 Consequently one may take its actual lift in the retained sorts, even across levels. -/
-private theorem retainedLift [CategoricalUnbounded K] (hC : IsWorkingPackage C)
+private theorem retainedLift [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧ ∀ μ ν, μ ∈ T → ν ∈ T → ∀ (hμ : μ ∈ C.eligible)
       (hν : ν ∈ C.eligible), μ ≤ ν → ∀ (X : C.Object μ hμ) (Y : C.Object ν hν)
@@ -83,7 +83,7 @@ private theorem same_of_fields {W : WorkingScheme K S} {μ ν : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible} {X : W.Object μ hμ} {Y : W.Object ν hν}
     {f g : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y)}
     {hf : W.permitted X Y f} {hg : W.permitted X Y g} {α : Type u}
-    {xs ys : α → Occurrence K S (W.asSystem _ Y)} (t : TupleOver K S W hμ X) (e : t.idx ≃ α)
+    {xs ys : α → Occurrence K S (W.asSystem _ Y)} (t : GaloisTypeRep K S W hμ X) (e : t.idx ≃ α)
     (hfg : f = g) (hxy : xs = ys) :
     SameGaloisType t ⟨ν, hν, Y, f, hf, α, xs⟩ e (Equiv.refl _) ↔
       SameGaloisType t ⟨ν, hν, Y, g, hg, α, ys⟩ e (Equiv.refl _) := by
@@ -112,7 +112,7 @@ private theorem same_join_proj {μ : Cardinal.{u}} {hμ : μ ∈ C.eligible} {X 
 
 /-- On one refinement, products and mixed free lifts are reflected as soon as the
 type map is injective at the target. Their forward directions need no injectivity. -/
-theorem compatOnTypes [CategoricalUnbounded K] (hC : IsWorkingPackage C)
+theorem compatOnTypes [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C)
     (hD : IsWorkingPackage D) (hP : P.Comparison)
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass C.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧

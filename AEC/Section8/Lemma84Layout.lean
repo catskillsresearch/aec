@@ -44,8 +44,8 @@ structure Infra84Ready {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   unique : ∀ ν μ, ν ∈ T → μ ∈ T → ∀ (hν : ν ∈ W.eligible) (hμ : μ ∈ W.eligible), ν ≤ μ →
     ∀ {A : W.Object ν hν} {B : W.Object μ hμ}
       (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-      (hf : W.permitted (X := A) (Y := B) f) (p : TupleOver K S W hν A)
-      (qB qB' : TupleOver K S W hμ B) (eB : p.idx ≃ qB.idx) (eB' : p.idx ≃ qB'.idx),
+      (hf : W.permitted (X := A) (Y := B) f) (p : GaloisTypeRep K S W hν A)
+      (qB qB' : GaloisTypeRep K S W hμ B) (eB : p.idx ≃ qB.idx) (eB' : p.idx ≃ qB'.idx),
       p.ν = ν → #p.idx < ν → qB.ν = μ → qB'.ν = μ →
       General.IsTiedFreeMixed f p qB eB → General.IsTiedFreeMixed f p qB' eB' →
       SameGaloisType qB qB' eB.symm eB'.symm
@@ -110,21 +110,21 @@ structure Infra84Frame {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
   hsq : SystemArrow.comp M.incl uT = SystemArrow.comp aC cT
   hsq' : SystemArrow.comp M'.incl uT' = SystemArrow.comp aC' cT'
   hb : ∃ e, SameGaloisType
-    (⟨μ, hμ, Tt, cT, hcT, M.bIdx, fun j => uT.mapOcc (M.b j)⟩ : TupleOver K S W hμ C)
+    (⟨μ, hμ, Tt, cT, hcT, M.bIdx, fun j => uT.mapOcc (M.b j)⟩ : GaloisTypeRep K S W hμ C)
     (P.assign hμ C) e (Equiv.refl _)
   hb' : ∃ e, SameGaloisType
     (⟨μ, hμ, Tt', cT', hcT', M.bIdx, fun j => uT'.mapOcc (iso.onY.mapOcc (M.b j))⟩ :
-      TupleOver K S W hμ C)
+      GaloisTypeRep K S W hμ C)
     (P.assign hμ C) e (Equiv.refl _)
   htypes : ∀ {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y)), #ι < ν →
     SameGaloisType
       (⟨μ, hμ, Tt, cT, hcT, ι ⊕ M.bIdx,
         Sum.elim (fun i => uT.mapOcc (t i)) (fun j => uT.mapOcc (M.b j))⟩ :
-        TupleOver K S W hμ C)
+        GaloisTypeRep K S W hμ C)
       (⟨μ, hμ, Tt', cT', hcT', ι ⊕ M.bIdx,
         Sum.elim (fun i => uT'.mapOcc (iso.onY.mapOcc (t i)))
           (fun j => uT'.mapOcc (iso.onY.mapOcc (M.b j)))⟩ :
-        TupleOver K S W hμ C)
+        GaloisTypeRep K S W hμ C)
       (Equiv.refl _) (Equiv.refl _)
   questU : Type u
   questC : Type u
@@ -279,7 +279,7 @@ structure Infra84Built {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
       (P.assign (D.valOf H' linH' wfH' neH' hH').hμ (D.valOf H' linH' wfH' neH' hH').X).idx,
     SameGaloisType
       (⟨F.M.μ, F.M.hμ, UH, layA, hlayA, F.M.bIdx, fun j => layU.mapOcc (F.M.b j)⟩ :
-        TupleOver K S W (D.valOf H' linH' wfH' neH' hH').hμ
+        GaloisTypeRep K S W (D.valOf H' linH' wfH' neH' hH').hμ
           (D.valOf H' linH' wfH' neH' hH').X)
       (P.assign (D.valOf H' linH' wfH' neH' hH').hμ (D.valOf H' linH' wfH' neH' hH').X)
       e1 (Equiv.refl _)
@@ -337,7 +337,7 @@ def Infra84Built.jointT {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {F : Infra84Frame W P} (B : Infra84Built F) {ι β : Type u}
     (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) :
-    TupleOver K S W B.base.hμ B.AH :=
+    GaloisTypeRep K S W B.base.hμ B.AH :=
   ⟨F.μ, F.hμ, F.Tt, SystemArrow.comp B.jAH F.cT, W.comp B.jAH F.cT B.hjAH F.hcT,
     (ι ⊕ F.M.bIdx) ⊕ β,
     Sum.elim
@@ -350,7 +350,7 @@ def Infra84Built.jointT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {F : Infra84Frame W P} (B : Infra84Built F) {ι β : Type u}
     (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) :
-    TupleOver K S W B.base.hμ B.AH :=
+    GaloisTypeRep K S W B.base.hμ B.AH :=
   ⟨F.μ, F.hμ, F.Tt', SystemArrow.comp B.jAH F.cT', W.comp B.jAH F.cT' B.hjAH F.hcT',
     (ι ⊕ F.M.bIdx) ⊕ β,
     Sum.elim
@@ -361,14 +361,14 @@ def Infra84Built.jointT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 /-- The mark `b` read in `T` over `A_{H'}`. -/
 def Infra84Built.markT {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W B.base.hμ B.AH :=
+    {F : Infra84Frame W P} (B : Infra84Built F) : GaloisTypeRep K S W B.base.hμ B.AH :=
   ⟨F.μ, F.hμ, F.Tt, SystemArrow.comp B.jAH F.cT, W.comp B.jAH F.cT B.hjAH F.hcT,
     F.M.bIdx, fun j => F.uT.mapOcc (F.M.b j)⟩
 
 /-- The mark `b'` read in `T'` over `A_{H'}`, through `U ≃ U'`. -/
 def Infra84Built.markT' {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    {F : Infra84Frame W P} (B : Infra84Built F) : TupleOver K S W B.base.hμ B.AH :=
+    {F : Infra84Frame W P} (B : Infra84Built F) : GaloisTypeRep K S W B.base.hμ B.AH :=
   ⟨F.μ, F.hμ, F.Tt', SystemArrow.comp B.jAH F.cT', W.comp B.jAH F.cT' B.hjAH F.hcT',
     F.M.bIdx, fun j => F.uT'.mapOcc (F.iso.onY.mapOcc (F.M.b j))⟩
 
@@ -402,7 +402,7 @@ def Infra84Built.jointUH {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {F : Infra84Frame W P} (B : Infra84Built F) {ι β : Type u}
     (u : ι → Occurrence K S (W.asSystem F.M.hμ F.M.Y))
     (z : β → Occurrence K S (W.asSystem B.base.hμ B.AH)) :
-    TupleOver K S W B.base.hμ B.AH :=
+    GaloisTypeRep K S W B.base.hμ B.AH :=
   ⟨F.M.μ, F.M.hμ, B.UH, B.layA, B.hlayA, (ι ⊕ F.M.bIdx) ⊕ β,
     Sum.elim
       (Sum.elim (fun i => B.layU.mapOcc (u i)) (fun j => B.layU.mapOcc (F.M.b j)))

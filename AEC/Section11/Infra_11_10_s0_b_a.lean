@@ -32,9 +32,9 @@ open FirstOrder Cardinal
 /-- Leaf isomorphism (aec.tex 4500). Two root-rich extensions `V`, `U` of `X` at `μ` with
 jointly fresh lists `mV`, `mU` of fewer than `μ` coordinates with the same labels: some permitted
 scheme arrow `V → U` carries `mV` to `mU`. -/
-theorem infra_11_10_tb_leaf_iso (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+theorem infra_11_10_tb_leaf_iso (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
     {S : SystemShape.{u}} (W : WorkingScheme K S) (hpack : IsWorkingPackage W)
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))}
     (hL : Admissible n L) (hn : n ≠ 0) (Gb : GLSchemeBase W D n L) {μ : Cardinal.{u}}
     (hμ : μ ∈ W.eligible) (hSL : μ.IsStrongLimit) (hext : ClassifyExtend D n L μ)
@@ -135,7 +135,7 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-  {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+  {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The two witness extensions of Claim 11.10 (aec.tex 4494 "the two witness extensions"),
 indexed by `Bool`: `m c` is a jointly fresh tuple of labels `labs` in `Y c` over `X`. -/
@@ -227,18 +227,18 @@ open FirstOrder Cardinal
 
 /-- The root stage (aec.tex 4494): `X` with the identity arrows and no marked level. -/
 theorem infra_11_10_tb_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} (w : TbWitness Gb hμ X labs hlabs) {β : Type u}
     (f : β → Occurrence K S (W.asSystem hμ X)) {J : Type u} (b : J → Bool)
-    (hls0 : ls K ≤ D.lam0) :
+    (hls0 : lsNumber K ≤ D.lam0) :
     ∃ a : TbStage w f b, a.done = ∅ := by
   classical
   have hne : Nonempty D.M0.carrier := by
     refine Cardinal.mk_ne_zero_iff.mp ?_
     have h1 : #D.M0.carrier = D.lam0 := by simpa [Model.card] using D.card_eq
     rw [h1]
-    exact (lt_of_lt_of_le Cardinal.aleph0_pos ((isLSBound_ls K).1.trans hls0)).ne'
+    exact (lt_of_lt_of_le Cardinal.aleph0_pos ((hasLSTBound_lsNumber K).1.trans hls0)).ne'
   obtain ⟨x0⟩ := hne
   refine ⟨{ V := X
             sf := SystemArrow.refl (W.asSystem hμ X)
@@ -338,7 +338,7 @@ open FirstOrder Cardinal
 
 /-- The identity of a stage is an arrow of stages. -/
 theorem infra_11_10_tb_le_refl {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
+    {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))} {Gb : GLSchemeBase W D n L}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X : W.Object μ hμ} {k : ℕ}
     {labs : Fin k → Finset (Fin n)} {hlabs : ∀ i, labs i ∈ L} {w : TbWitness Gb hμ X labs hlabs} {β : Type u} {f : β → Occurrence K S (W.asSystem hμ X)}
     {J : Type u} {b : J → Bool} (a : TbStage w f b) :

@@ -73,8 +73,8 @@ open FirstOrder Cardinal
 chosen one at a time, each a point outside the relative closure of the earlier ones, rather than
 as one approximating tuple of a jointly fresh `m`-tuple (see HOLES-NOTES "infra_11_11_fl_approx
 split"). -/
-theorem infra_11_11_fl_choose (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_choose (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
     (s : Finset (Fin n)) {I : Type u} (r : I → (X.vertex s).carrier) (hI : ℵ₀ < #I)
     (B : Set I) (hB : #B ≤ ℵ₀)
@@ -154,8 +154,8 @@ open FirstOrder Cardinal
 
 /-- A coordinate fresh over `X` at the active label `s` (in a complementary piece) is a point of
 `Y_s` outside `cl(g[A] ∪ D_s(Y))` for every set `A` of points of `X_s` (aec.tex 4454, 4608). -/
-theorem infra_11_11_fl_fresh_free (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_fresh_free (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (g : GeometricArrow K X Y) (hg : g.IsPointed PX PY)
     (s : Finset (Fin n)) (hs : s ∈ L) (x : (Y.vertex s).carrier)
@@ -262,8 +262,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- A pointed system map carries points of a vertex to points (aec.tex 4456). -/
-theorem infra_11_11_fl_point_map (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_point_map (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {Y V : GeometricSystem K n L} (PY : Y.IsPointed D)
     (PV : V.IsPointed D) (E : PointedSystemMap PY PV) (t : Finset (Fin n))
     (x : (Y.vertex t).carrier) (hx : x ∈ Y.inP t) : E.onVertex t x ∈ V.inP t := by
@@ -307,8 +307,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Independence modulo the lower span moves along an arrow (aec.tex 4454, Definition 11.1). -/
-theorem infra_11_11_fl_push_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_push_indep (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X V : GeometricSystem K n L} (PX : X.IsPointed D)
     (PV : V.IsPointed D) (g : GeometricArrow K X V) (hg : g.IsPointed PX PV)
     (s : Finset (Fin n)) (F : Set (X.vertex s).carrier) (hF : F.Finite) (h : X.IndepOver s F) :
@@ -351,8 +351,8 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Single-label freshness gives Definition 11.8 freshness (aec.tex 4608, Lemma 11.4). -/
-theorem infra_11_11_fl_some_of_indep (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_some_of_indep (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
     (PY : Y.IsPointed D) (g : GeometricArrow K X Y) (hg : g.IsPointed PX PY)
     (s : Finset (Fin n)) (hs : s ∈ L) (x : (Y.vertex s).carrier) (hx : x ∈ Y.inP s)
@@ -445,9 +445,9 @@ open FirstOrder Cardinal
 /-- Re-presentation of the host of a permitted arrow so that the arrow carries the named pieces
 of its source into the named pieces of the new host (aec.tex 4462, Lemma 11.4). -/
 theorem infra_11_11_pp_present (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ} {L : Set (Finset (Fin n))}
-    {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (V H : W.Object μ hμ)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ} {L : Set (Finset (Fin n))}
+    {D : MinimalTypeData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms)
+    (hls0 : lsNumber K ≤ D.lam0) (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible) (V H : W.Object μ hμ)
     (s : SystemArrow K S (W.asSystem hμ V) (W.asSystem hμ H))
     (hs : W.permitted (X := V) (Y := H) s) :
     ∃ (H' : W.Object μ hμ) (k : SystemArrow K S (W.asSystem hμ H) (W.asSystem hμ H'))
@@ -573,8 +573,8 @@ open FirstOrder Cardinal
 /-- Re-present the host of a list fresh for some extension of the pieces, so that the list is
 fresh against the named pieces of the new host (aec.tex 4608, 4332). -/
 theorem infra_11_11_pp_refresh (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) [CategoricalUnbounded K] {n : ℕ} {L : Set (Finset (Fin n))}
-    {D : MinimalData K} (Gd : GLSchemeData W D n L) (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible)
+    (W : WorkingScheme K S) [CategoricalInUnboundedlyMany K] {n : ℕ} {L : Set (Finset (Fin n))}
+    {D : MinimalTypeData K} (Gd : GLSchemeData W D n L) (μ : Cardinal.{u}) (hμ : μ ∈ W.eligible)
     (V Y0 : W.Object μ hμ) (sk : SystemArrow K S (W.asSystem hμ V) (W.asSystem hμ Y0))
     (geo : GeometricArrow K (Gd.G V) (Gd.G Y0)) (hpt : geo.IsPointed (Gd.P V) (Gd.P Y0))
     (hface : SchemeFacesAgree geo sk (Gd.F V) (Gd.F Y0)) {ι : Type u}
@@ -702,8 +702,8 @@ open FirstOrder Cardinal
 
 /-- A vertexwise bijective pointed system map reflects membership in `cl(A ∪ D_s)`
 (aec.tex 4456: it carries lower vertices onto their counterparts, so `F[D_s(Y)] = D_s(V)`). -/
-theorem infra_11_11_fl_closure_reflect (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_11_fl_closure_reflect (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} {Y V : GeometricSystem K n L} (PY : Y.IsPointed D)
     (PV : V.IsPointed D) (E : PointedSystemMap PY PV) (hbij : ∀ t, Function.Bijective (E.onVertex t))
     (s : Finset (Fin n)) (A : Set (Y.vertex s).carrier) (x : (Y.vertex s).carrier)
@@ -779,9 +779,9 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_11_pp_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
@@ -1009,8 +1009,8 @@ theorem fla_geo_occ {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
 
 /-- `infra_11_11_fl_iso_of_diag` read on face occurrences, for a host whose level is equal to
 that of the target. -/
-theorem fla_iso {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {S : SystemShape.{u}} {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ}
+theorem fla_iso {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    {S : SystemShape.{u}} {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} (Gd : GLSchemeData W D n L) {μ ν : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible} (Y : W.Object ν hν) (V : W.Object μ hμ)
     (hνμ : ν = μ) {α : Type u}
@@ -1024,8 +1024,8 @@ theorem fla_iso {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
   rw [hys k, ← hy]
   exact fla_face_occ (Gd.F Y) (Gd.F V) sf (fun t => E.onVertex t) hag t y
 
-variable (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (S : SystemShape.{u})
-  (W : WorkingScheme K S) {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (S : SystemShape.{u})
+  (W : WorkingScheme K S) {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
   (Gd : GLSchemeData W D n L)
 
 /-- The comparison tuples of the proof of Claim 11.11 (aec.tex 4652-4656). -/
@@ -1033,8 +1033,8 @@ abbrev FreeLiftApprox (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X V : W.Object μ (Tail.mem hT hμ))
     (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ V))
     (hf : W.permitted (X := X) (Y := V) f)
-    (p : TupleOver K S W (Tail.mem hT hμ) X)
-    (q : TupleOver K S W (Tail.mem hT hμ) V)
+    (p : GaloisTypeRep K S W (Tail.mem hT hμ) X)
+    (q : GaloisTypeRep K S W (Tail.mem hT hμ) V)
     (e : p.idx ≃ q.idx) (ep : p.idx ≃ PUnit.{u+1})
     (s : Finset (Fin n)) (hs : s ∈ L)
     (geoXV : GeometricArrow K (Gd.G X) (Gd.G V)) (geoXP : GeometricArrow K (Gd.G X) (Gd.G p.host))
@@ -1066,7 +1066,7 @@ abbrev FreeLiftApprox (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
             ∀ l, E.onVertex s (geoVQ.onVertex s (c l)) = c l
 
 theorem infra_11_11_fl_approx (hpack : IsWorkingPackage W) (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0)
+    (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftApprox K S W Gd T hT := by
   obtain ⟨T5, hT5⟩ := hT5
@@ -1270,8 +1270,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (S : SystemShape.{u})
-  (W : WorkingScheme K S) {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K] (S : SystemShape.{u})
+  (W : WorkingScheme K S) {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
   (Gd : GLSchemeData W D n L)
 
 /-- Single-label freshness of the free lift (aec.tex 4608, 4650-4656). -/
@@ -1279,8 +1279,8 @@ abbrev FreeLiftIndep (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
   ∀ μ (hμ : μ ∈ T) (X V : W.Object μ (Tail.mem hT hμ))
     (f : SystemArrow K S (W.asSystem _ X) (W.asSystem _ V))
     (hf : W.permitted (X := X) (Y := V) f)
-    (p : TupleOver K S W (Tail.mem hT hμ) X)
-    (q : TupleOver K S W (Tail.mem hT hμ) V)
+    (p : GaloisTypeRep K S W (Tail.mem hT hμ) X)
+    (q : GaloisTypeRep K S W (Tail.mem hT hμ) V)
     (e : p.idx ≃ q.idx) (ep : p.idx ≃ PUnit.{u+1})
     (s : Finset (Fin n)) (hs : s ∈ L)
     (geoXV : GeometricArrow K (Gd.G X) (Gd.G V)) (geoXP : GeometricArrow K (Gd.G X) (Gd.G p.host))
@@ -1305,7 +1305,7 @@ abbrev FreeLiftIndep (T : Set Cardinal.{u}) (hT : Tail W.eligible T) : Prop :=
           ((q.val (e (ep.symm PUnit.unit))).2)))
 
 theorem infra_11_11_fl_indep (hpack : IsWorkingPackage W) (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0)
+    (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftIndep K S W Gd T hT := by
   obtain ⟨T, hTe, hT, hA⟩ := infra_11_11_fl_approx K S W Gd hpack hD hls0 hT5
@@ -1348,9 +1348,9 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_11_pp_chain (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
@@ -1364,9 +1364,9 @@ theorem infra_11_11_pp_chain (K : AbstractElementaryClass.{u}) (S : SystemShape.
       JointlyFreshIndexed geo labs hlabs b →
       infra_11_11_ppChain K S W Gd X Y sf hsf k labs hlabs b := by
   have infra_11_11_pp_step (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-      (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+      (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
       (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
       (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
       (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
@@ -1463,9 +1463,9 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 theorem infra_11_11_product_pos (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
     (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
@@ -1477,7 +1477,7 @@ theorem infra_11_11_product_pos (K : AbstractElementaryClass.{u}) (S : SystemSha
     (hpt : geo.IsPointed (Gd.P X) (Gd.P Y))
     (hface : SchemeFacesAgree geo sf (Gd.F X) (Gd.F Y))
     (hfr : JointlyFreshIndexed geo labs hlabs b) :
-    ∃ (joint : TupleOver K S W (Tail.mem hT hμ) X)
+    ∃ (joint : GaloisTypeRep K S W (Tail.mem hT hμ) X)
       (E : (Σ i : Fin k, ((freshList sf hsf (Gd.F Y) (fun j : ULift.{u} (Fin k) => labs j.down)
           (fun j => hlabs j.down) (fun j => b j.down)).one (ULift.up i)).idx) ≃ joint.idx),
       General.IsFiniteProductTied k (fun i => (freshList sf hsf (Gd.F Y)
@@ -1542,16 +1542,16 @@ open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_11_11_assemble`. -/
 theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT := by
   have infra_11_11_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T)
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L) (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T)
       (hT : Tail W.eligible T)
       (hprod : FiniteFreshProduct K S W Gd T hT) :
       ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
@@ -1592,8 +1592,8 @@ theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
       obtain ⟨ρ, hρ, top, f1, f2, p1, p2, hc, hv⟩ := hgal
       exact ⟨ρ, hρ, top, f1, f2, p1, p2, hc, fun i => hv ⟨i, PUnit.unit⟩⟩
   have infra_11_11_free_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
       (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
       ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftFresh K S W Gd T hT := by
     -- assembly (REPAIR OF STUB DECOMPOSITION, Dec 15): the coordinate of the free lift is
@@ -1606,9 +1606,9 @@ theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
       hind μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
     exact ⟨hvt, infra_11_11_fl_some_of_indep K hD hls0 (Gd.P V) (Gd.P q.host) geoVQ h3 s hs _ hx hncl⟩
   have infra_11_11_product (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-      (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+      (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
       (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
       (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T) :
       FiniteFreshProduct K S W Gd T hT := by

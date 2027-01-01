@@ -40,7 +40,7 @@ by `to_sameD` and `D.trans`; Theorem 6.6 (`infra_612_same_galois`) at `μ` concl
 theorem infra_612_galois_trans_mid_any
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A}
+    {t1 t2 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
     (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32)
@@ -48,7 +48,7 @@ theorem infra_612_galois_trans_mid_any
     (hidx : #t1.idx ≤ σ) (hν1 : t1.ν = μ) (hν3 : t3.ν = μ) :
     SameGaloisType t1 t3 (e12.trans e32.symm) (Equiv.refl t3.idx) := by
   have hL : ClosedLevel K P.E P.D P.g μ := by
-    have : CategoricalUnbounded K := P.D.categoricalUnbounded
+    have : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
     exact ClosedLevel.of_closurePoint P.tester hμ.1 hμ.2
   apply infra_612_same_galois t1 t3 (e12.trans e32.symm) σ hσ hσμ hidx hν1 hν3 hL
   intro β hβ ρ0 hρinf hρμ params hjnt h0 h1
@@ -68,13 +68,13 @@ theorem infra_612_galois_trans_mid_any
     (by simpa [Equiv.refl_symm] using hab) (by simpa [Equiv.refl_symm] using hbc)
   have hc1 : Model.card t1.host.model = μ := by simpa [hν1] using t1.host.card
   have hc3 : Model.card t3.host.model = μ := by simpa [hν3] using t3.host.card
-  let σ' : Cardinal.{u} := max ρ0 (ls K)
+  let σ' : Cardinal.{u} := max ρ0 (lsNumber K)
   have hσ'μ : σ' < μ := max_lt hρμ (P.ls_lt hμ)
   have hσ'inf : aleph0 ≤ σ' := hρinf.trans (le_max_left _ _)
   have ht' : P.D.t σ' ≤ μ := (P.t_lt hμ hσ'inf hσ'μ).le
   let hι : (t3.idx ⊕ β) → (t2.idx ⊕ β) := Sum.map e32 id
-  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (ls K)) (le_max_left ρ0 (ls K))
-    (le_max_right ρ0 (ls K)) t1.host.mem t3.host.mem h0 h1
+  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (lsNumber K)) (le_max_left ρ0 (lsNumber K))
+    (le_max_right ρ0 (lsNumber K)) t1.host.mem t3.host.mem h0 h1
     (ht'.trans hc1.ge) (ht'.trans hc3.ge) h0 h1 _ _ hmid hjnt hι
   convert hL1 using 1
   · funext c
@@ -100,7 +100,7 @@ all-dominated realization `(Y, b)` of a finite-tuple type `p` (hosted at any lev
 of `p`. -/
 theorem infra_79_primeness_same_level {P : SingleModelData K} {μ : Cardinal.{u}}
     (hμ : μ ∈ P.eligible) (X : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ X) (hfin : Finite p.idx)
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ X) (hfin : Finite p.idx)
     (Y : P.scheme.Object μ hμ)
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
     (hf : P.scheme.permitted (X := X) (Y := Y) f)
@@ -128,7 +128,7 @@ theorem infra_79_primeness_same_level {P : SingleModelData K} {μ : Cardinal.{u}
 form of Proposition 7.5 (1) for an all-dominated realization of a finite-tuple type. -/
 def infra_79_primeness_mixed_statement (P : SingleModelData K) : Prop :=
   ∀ μ (hμ : μ ∈ P.eligible) (X : P.scheme.Object μ hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ X),
+    (p : GaloisTypeRep K oneVertexShape P.scheme hμ X),
     Finite p.idx →
     ∀ (Y : P.scheme.Object μ hμ)
       (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
@@ -142,7 +142,7 @@ def infra_79_primeness_mixed_statement (P : SingleModelData K) : Prop :=
         (b' : p.idx → Occurrence K oneVertexShape (P.scheme.asSystem hν N)),
         μ < ν →
         SameGaloisType p (⟨ν, hν, N, g, hg, p.idx, b'⟩ :
-          TupleOver K oneVertexShape P.scheme hμ X) (Equiv.refl p.idx) (Equiv.refl p.idx) →
+          GaloisTypeRep K oneVertexShape P.scheme hμ X) (Equiv.refl p.idx) (Equiv.refl p.idx) →
         ∃ h : SystemArrow K oneVertexShape (P.scheme.asSystem hμ Y) (P.scheme.asSystem hν N),
           P.scheme.permitted (X := Y) (Y := N) h ∧
           SystemArrow.comp f h = g ∧
@@ -154,7 +154,7 @@ arrow `r : copy host → t.host` over the base that carries the copied tuple ont
 theorem infra_612_exists_level_copy_arrow
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    (t : TupleOver K oneVertexShape P.scheme hμ A) (hidx : #t.idx ≤ μ) :
+    (t : GaloisTypeRep K oneVertexShape P.scheme hμ A) (hidx : #t.idx ≤ μ) :
     ∃ (host : P.scheme.Object μ hμ)
       (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ host))
       (hincl : P.scheme.permitted (X := A) (Y := host) incl)
@@ -246,7 +246,7 @@ hosts at any eligible levels; tests pass through the middle host (`to_sameD`, `D
 theorem infra_612_galois_trans_last_base
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object μ hμ}
-    {t1 t2 t3 : TupleOver K oneVertexShape P.scheme hμ A}
+    {t1 t2 t3 : GaloisTypeRep K oneVertexShape P.scheme hμ A}
     {e12 : t1.idx ≃ t2.idx} {e32 : t3.idx ≃ t2.idx}
     (h12 : SameGaloisType t1 t2 e12 (Equiv.refl t2.idx))
     (h32 : SameGaloisType t2 t3 (Equiv.refl t2.idx) e32)
@@ -254,7 +254,7 @@ theorem infra_612_galois_trans_last_base
     (hidx : #t1.idx ≤ σ) (hν3 : t3.ν = μ) :
     SameGaloisType t1 t3 (e12.trans e32.symm) (Equiv.refl t3.idx) := by
   have hL : ClosedLevel K P.E P.D P.g μ := by
-    have : CategoricalUnbounded K := P.D.categoricalUnbounded
+    have : CategoricalInUnboundedlyMany K := P.D.categoricalUnbounded
     exact ClosedLevel.of_closurePoint P.tester hμ.1 hμ.2
   apply infra_612_same_galois_left_large t1 t3 (e12.trans e32.symm) σ hσ hσμ hidx hν3 hL
   intro β hβ ρ0 hρinf hρμ params hjnt h0 h1
@@ -279,13 +279,13 @@ theorem infra_612_galois_trans_last_base
   have hmid := P.D.trans hj2 t1.host.mem t2.host.mem t3.host.mem h0 h2 h1 _ _ _
     (by simpa [Equiv.refl_symm] using hab) (by simpa [Equiv.refl_symm] using hbc)
   have hc3 : Model.card t3.host.model = μ := by simpa [hν3] using t3.host.card
-  let σ' : Cardinal.{u} := max ρ0 (ls K)
+  let σ' : Cardinal.{u} := max ρ0 (lsNumber K)
   have hσ'μ : σ' < μ := max_lt hρμ (P.ls_lt hμ)
   have hσ'inf : aleph0 ≤ σ' := hρinf.trans (le_max_left _ _)
   have ht' : P.D.t σ' ≤ μ := (P.t_lt hμ hσ'inf hσ'μ).le
   let hι : (t3.idx ⊕ β) → (t2.idx ⊕ β) := Sum.map e32 id
-  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (ls K)) (le_max_left ρ0 (ls K))
-    (le_max_right ρ0 (ls K)) t1.host.mem t3.host.mem h0 h1
+  have hL1 := P.D.same_relevel hj2 hρinf hρinf (le_max_left ρ0 (lsNumber K)) (le_max_left ρ0 (lsNumber K))
+    (le_max_right ρ0 (lsNumber K)) t1.host.mem t3.host.mem h0 h1
     (ht'.trans hμ1) (ht'.trans hc3.ge) h0 h1 _ _ hmid hjnt hι
   convert hL1 using 1
   · funext c
@@ -315,10 +315,10 @@ theorem infra_79_primeness_mixed (P : SingleModelData K) :
   intro μ hμ X p hfin Y f hf b hAll hp ν hν N g hg b' _hμν hN
   have hlt : ℵ₀ < μ := P.aleph0_lt hμ
   have hidx : #p.idx ≤ ℵ₀ := (Cardinal.lt_aleph0_of_finite p.idx).le
-  let t : TupleOver K oneVertexShape P.scheme hμ X := ⟨ν, hν, N, g, hg, p.idx, b'⟩
+  let t : GaloisTypeRep K oneVertexShape P.scheme hμ X := ⟨ν, hν, N, g, hg, p.idx, b'⟩
   obtain ⟨N0, incl0, hincl0, val0, r, _hr, hcomp, hval⟩ :=
     infra_612_exists_level_copy_arrow t (hidx.trans (P.aleph0_le hμ))
-  let c : TupleOver K oneVertexShape P.scheme hμ X := ⟨μ, hμ, N0, incl0, hincl0, p.idx, val0⟩
+  let c : GaloisTypeRep K oneVertexShape P.scheme hμ X := ⟨μ, hμ, N0, incl0, hincl0, p.idx, val0⟩
   have hct : SameGaloisType c t (Equiv.refl p.idx) (Equiv.refl p.idx) := by
     refine ⟨ν, hν, N, r, SystemArrow.refl _, trivial, trivial, ?_, ?_⟩
     · intro v

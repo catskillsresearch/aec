@@ -23,7 +23,7 @@ def RetainedOver.marginal {μ} {hμ : μ ∈ C.eligible} {X : C.Object μ hμ}
   { t with idx := α, val := fun j => t.val (e.symm (.inl j)) }
 
 private theorem same_marginal {μ} {hμ : μ ∈ D.eligible} {X : D.Object μ hμ}
-    {t s : TupleOver K S' D hμ X} {I α β : Type u} {a : t.idx ≃ I} {b : s.idx ≃ I}
+    {t s : GaloisTypeRep K S' D hμ X} {I α β : Type u} {a : t.idx ≃ I} {b : s.idx ≃ I}
     (h : SameGaloisType t s a b) (e : I ≃ α ⊕ β) :
     SameGaloisType (t.marginal (a.trans e)) (s.marginal (b.trans e)) (Equiv.refl α) (Equiv.refl α) := by
   obtain ⟨l, hl, H, f, g, hf, hg, comm, val⟩ := h
@@ -31,12 +31,12 @@ private theorem same_marginal {μ} {hμ : μ ∈ D.eligible} {X : D.Object μ h�
 
 /-- For an extension along the image of a full arrow, a free marginal forces the joint
 extension to be free: lift its type and apply same-level Lemma 7.2 before projecting back. -/
-theorem isolated_on_image [CategoricalUnbounded K] (hC : IsWorkingPackage C)
+theorem isolated_on_image [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C)
     (hD : IsWorkingPackage D) (cmp : P.Comparison)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass C.eligible R) :
     ∃ T, EligibleSubclass R T ∧ ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ C.eligible) (X Y : C.Object μ hμ)
       (f : SystemArrow K S (C.asSystem hμ X) (C.asSystem hμ Y)) (hf : C.permitted X Y f)
-      (p : P.RetainedOver hμ X) (s : TupleOver K S' D (P.levels hμ) (P.obj Y))
+      (p : P.RetainedOver hμ X) (s : GaloisTypeRep K S' D (P.levels hμ) (P.obj Y))
       (a : p.idx ≃ s.idx) {α β : Type u} (e : p.idx ≃ α ⊕ β),
       p.ν = μ → s.ν = μ → #p.idx < μ → IsRelativelyIsolated p.toFull e →
       SameGaloisType p.toProj (s.restrict (P.arr X Y f hf) (P.arr_permitted X Y f hf)) a (Equiv.refl _) →
@@ -79,7 +79,7 @@ theorem isolated_on_image [CategoricalUnbounded K] (hC : IsWorkingPackage C)
 /-- At sufficiently closed levels a comparison projection preserves relative isolation of a
 bounded retained joint tuple. Corollary 9.2 embeds the bad extension into a projected base;
 free extension along this embedding preserves its free marginal and its nonfree joint. -/
-theorem projects_isolation [CategoricalUnbounded K] (hC : IsWorkingPackage C)
+theorem projects_isolation [CategoricalInUnboundedlyMany K] (hC : IsWorkingPackage C)
     (hD : IsWorkingPackage D) (cmp : P.Comparison)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass C.eligible R) :
     ∃ T, EligibleSubclass R T ∧ ∀ μ, μ ∈ T → ∀ (hμ : μ ∈ C.eligible) (X : C.Object μ hμ)

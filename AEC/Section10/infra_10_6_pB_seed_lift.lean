@@ -31,8 +31,8 @@ open FirstOrder Cardinal
 
 /-- Diagram equality of a joint list (Proposition 4.2, `SameD`) gives agreement of the joint
 diagrams at every test size below a level `lam` above `LS(K)` (moved by `same_relevel`). -/
-theorem infra_10_6_jointAgree_of_sameD {K : AbstractElementaryClass.{u}} (SD : StableDiagram K)
-    (lam : Cardinal.{u}) (hls : ls K < lam) {n : ℕ} {β α : Type u} {M N : Model K.τ}
+theorem infra_10_6_jointAgree_of_sameD {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K)
+    (lam : Cardinal.{u}) (hls : lsNumber K < lam) {n : ℕ} {β α : Type u} {M N : Model K.τ}
     (u : Fin n → M.carrier) (v : Fin n → N.carrier) (Zm : β → M.carrier) (Zn : β → N.carrier)
     (xs : α → M.carrier) (ys : α → N.carrier) (ι : Fin n ⊕ β → α)
     (hx : ∀ i, xs (ι i) = Sum.elim u Zm i) (hy : ∀ i, ys (ι i) = Sum.elim v Zn i)
@@ -42,9 +42,9 @@ theorem infra_10_6_jointAgree_of_sameD {K : AbstractElementaryClass.{u}} (SD : S
     (h : SD.SameD M N xs ys) : JointAgree SD lam u v Zm Zn := by
   intro ρ h0 hρ hj hM hN h1 h2
   obtain ⟨hM', hN', hMc0, hNc0, hs⟩ := h
-  have hσ' : max (max (max #α aleph0) ρ) (ls K) < lam :=
+  have hσ' : max (max (max #α aleph0) ρ) (lsNumber K) < lam :=
     max_lt (max_lt (max_lt hα (h0.trans_lt hρ)) hρ) hls
-  have hσinf : aleph0 ≤ max (max (max #α aleph0) ρ) (ls K) :=
+  have hσinf : aleph0 ≤ max (max (max #α aleph0) ρ) (lsNumber K) :=
     (le_max_right _ _).trans ((le_max_left _ _).trans (le_max_left _ _))
   have hr := SD.same_relevel (le_max_left #α aleph0) (le_max_right _ _) h0
     ((le_max_left _ _).trans (le_max_left _ _)) ((le_max_right _ _).trans (le_max_left _ _))
@@ -54,8 +54,8 @@ theorem infra_10_6_jointAgree_of_sameD {K : AbstractElementaryClass.{u}} (SD : S
   rw [ex, ey] at hr
   exact hr
 
-theorem infra_10_6_pB_seed_lift (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed)
+theorem infra_10_6_pB_seed_lift (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD0 : D.LamClosed)
     (μ : Cardinal.{u}) (hμ : LamClosedLevel K μ) (hlμ : D.lam0 < μ)
     (Bm : Model K.τ) (hBm : K.Mem Bm) (hBc : Model.card Bm = μ)
     (A : Model K.τ) (sA : Language.Embedding K.τ A.carrier Bm.carrier) (hA : K.Mem A)
@@ -78,7 +78,7 @@ theorem infra_10_6_pB_seed_lift (K : AbstractElementaryClass.{u}) [CategoricalUn
   have hm : μ ∈ (singleModelData_of_categorical K).eligible := hrecm.1
   have hσl : Order.succ aleph0 ≤ D.lam0 :=
     (Order.succ_le_succ (le_max_left _ _)).trans (hD0.2.2.1 aleph0 le_rfl hD0.1).2
-  have hlsl : ls K < D.lam0 := hD0.closedLevel.ls_lt
+  have hlsl : lsNumber K < D.lam0 := hD0.closedLevel.ls_lt
   -- the single-model objects coding `A`, `Bm`, `N₀`
   let Ao : SMObject K D.lam0 := SMObject.ofModel A hA hAc
   let eA := SMObject.ofModelEquiv A hA hAc
@@ -98,7 +98,7 @@ theorem infra_10_6_pB_seed_lift (K : AbstractElementaryClass.{u}) [CategoricalUn
   let f : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hl Ao)
       ((singleModelData_of_categorical K).scheme.asSystem hm Bo) := oneVertexArrow fE hfE
   -- `tp(a/A)` as a tuple over `A` at level λ₀
-  let p : TupleOver K oneVertexShape (singleModelData_of_categorical K).scheme hl Ao :=
+  let p : GaloisTypeRep K oneVertexShape (singleModelData_of_categorical K).scheme hl Ao :=
     { ν := D.lam0, hν := hl, host := No, incl := oneVertexArrow gE hgE, incl_arrow := trivial,
       idx := PUnit.{u + 1}, val := fun _ => No.occ (eN a) }
   -- its mixed tied free extension to `Bm` (Theorem 6.10, mixed levels)

@@ -52,7 +52,7 @@ open FirstOrder Cardinal
 
 /-- A system re-pieced by a witnessing partition of the same size is again a pointed system
 uniform at `μ` with the same copies (Lemma 11.4). -/
-def infra_11_9_repiecePointed {K : AbstractElementaryClass.{u}} {D : MinimalData K} {n : ℕ}
+def infra_11_9_repiecePointed {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} {Z : GeometricSystem K n L} (PZ : Z.IsPointed D)
     (P : ∀ s, s ∈ L → Set (Z.vertex s).carrier) (hP : Z.IsWitnessingPartition P) :
     (Z.repiece P).IsPointed D where
@@ -76,8 +76,8 @@ def infra_11_9_setEq {α : Type u} {s t : Set α} (h : s = t) : s ≃ t := h ▸
     (infra_11_9_setEq h x).1 = x.1 := by
   subst h; rfl
 
-theorem infra_11_9_first_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_9_first_step (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L Q : Set (Finset (Fin n))} (hL : Admissible n L)
     (hQ : Q ⊆ L) (hup : UpwardClosed L Q) (T : Set Cardinal.{u})
     (hT : EligibleSubclass Set.univ T)
@@ -306,8 +306,8 @@ def infra_11_9_zeroMap {K : AbstractElementaryClass.{u}} {L : Set (Finset (Fin 0
   (Y.le (Finset.empty_subset t)).comp (e0.toEmbedding.comp (X.le (infra_11_9_fin0_sub t)))
 
 
-theorem infra_11_9_first_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
+theorem infra_11_9_first_zero (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ClassifyExtend D 0 ({∅} : Set (Finset (Fin 0))) μ := by
   have infra_11_9_zeroMap_empty {K : AbstractElementaryClass.{u}} {L : Set (Finset (Fin 0))}
@@ -469,8 +469,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_9_sc_categorical (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) {n : ℕ} {L : Set (Finset (Fin n))} {μ : Cardinal.{u}}
+theorem infra_11_9_sc_categorical (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) {n : ℕ} {L : Set (Finset (Fin n))} {μ : Cardinal.{u}}
     (h1 : ClassifyExtend D n L μ)
     (hroot : ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
       X.UniformAt μ → Y.UniformAt μ →
@@ -510,8 +510,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The second assertion of Theorem 11.9 at one level, for objects of the scheme `G_L` with
 their own faces (aec.tex 4492 "Identify the two bases with X"). -/
@@ -630,8 +630,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 theorem infra_11_9_sc_exhaust (Gd : GLSchemeData W D n L) {μ : Cardinal.{u}}
     {hμ : μ ∈ W.eligible} (hcof : Ordinal.cof μ.ord = ℵ₀) (Y : W.Object μ hμ) :
@@ -684,11 +684,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 theorem infra_11_9_sc_forth
-    (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hlam : D.lam0 ≤ μ)
     {X Y Z : W.Object μ hμ} {sfY : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)}
     {sfZ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Z)}
@@ -924,11 +924,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 theorem infra_11_9_sc_init
-    (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hlam : D.lam0 ≤ μ)
     {X Y Z : W.Object μ hμ} {sfY : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)}
     {sfZ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Z)}
@@ -1038,8 +1038,8 @@ theorem infra_11_9_termPresentations_restrict {K : AbstractElementaryClass.{u}}
   · intro μ ν hμ hν I J _ _ _ _ _ _ hI hJ α hαμ hαν v t U hU ρ
     exact h4 (hT hμ) (hT hν) I J hI hJ hαμ hαν v t U hU ρ
 
-theorem infra_11_9_sc_scheme (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_11_9_sc_scheme (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (T : Set Cardinal.{u})
     (hT : EligibleSubclass Set.univ T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ)
     (h1 : ∀ μ ∈ T, ClassifyExtend D n L μ)
@@ -1127,11 +1127,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 theorem infra_11_9_sc_transport (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hlam : D.lam0 ≤ μ)
+    (hls0 : lsNumber K ≤ D.lam0) {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) (hlam : D.lam0 ≤ μ)
     (h : infra_11_9_SchemeAmalgam Gd hμ) : ClassifyAmalgam D n L μ := by
   classical
   have pt : ∀ {A B : GeometricSystem K n L} {PA : A.IsPointed D} {PB : B.IsPointed D}
@@ -1234,16 +1234,16 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_9_sc_root_iso (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_11_9_sc_root_iso (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
       ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
         X.UniformAt μ → Y.UniformAt μ →
         ∃ e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier,
           ∀ a, e0 (PX.copy ∅ a) = PY.copy ∅ a := by
-  have infra_11_9_sc_root_card (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+  have infra_11_9_sc_root_card (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
       ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
         ∀ {n : ℕ} {L : Set (Finset (Fin n))} (μ : Cardinal.{u}), lam < μ →
           ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ →
@@ -1326,8 +1326,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 /-- The stage seen from the other side: the two targets exchanged, the matching inverted. -/
 def infra_11_9_Stage.swap {Gd : GLSchemeData W D n L} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
@@ -1406,7 +1406,7 @@ def infra_11_9_Stage.unswap {Gd : GLSchemeData W D n L} {μ : Cardinal.{u}} {hμ
     rw [← h2]
 
 theorem infra_11_9_sc_back
-    (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hlam : D.lam0 ≤ μ)
     {X Y Z : W.Object μ hμ} {sfY : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)}
     {sfZ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Z)}
@@ -1453,11 +1453,11 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K] {S : SystemShape.{u}}
-  {W : WorkingScheme K S} {D : MinimalData K} {n : ℕ} {L : Set (Finset (Fin n))}
+variable {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K] {S : SystemShape.{u}}
+  {W : WorkingScheme K S} {D : MinimalTypeData K} {n : ℕ} {L : Set (Finset (Fin n))}
 
 theorem infra_11_9_sc_union
-    (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hlam : D.lam0 ≤ μ)
     {X Y Z : W.Object μ hμ} {sfY : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y)}
     {sfZ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Z)}
@@ -1474,8 +1474,8 @@ theorem infra_11_9_sc_union
       (∀ t, Function.Bijective (g.onVertex t)) ∧
       (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
       ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1 := by
-  have infra_11_9_sc_reflect {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+  have infra_11_9_sc_reflect {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+      {D : MinimalTypeData K} (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
       {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} {PU : U.IsPointed D}
       {PY : Y.IsPointed D} (h : PointedSystemMap PU PY) (hU : U.LargeVertices D)
       (hpiece : ∀ s hs, h.onVertex s '' U.piece s hs ⊆ Y.piece s hs) {s : Finset (Fin n)}
@@ -1735,10 +1735,10 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_9_sc_core (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {S : SystemShape.{u}} (W : WorkingScheme K S) {D : MinimalData K} {n : ℕ}
+theorem infra_11_9_sc_core (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    {S : SystemShape.{u}} (W : WorkingScheme K S) {D : MinimalTypeData K} {n : ℕ}
     {L : Set (Finset (Fin n))} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms)
-    (hls0 : ls K ≤ D.lam0) (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
+    (hls0 : lsNumber K ≤ D.lam0) (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
     (hchosen : ChosenRankCost K S W Gd T hT) (hembed : ComplementsEmbed K S W Gd T hT)
     (hlev : ∀ μ ∈ T, Ordinal.cof μ.ord = ℵ₀ ∧ ℵ₀ < μ ∧ D.lam0 ≤ μ) :
     ∀ μ (hμ : μ ∈ T), infra_11_9_SchemeAmalgam Gd (Tail.mem hT hμ) := by
@@ -1843,13 +1843,13 @@ set_option linter.unusedVariables false
 open FirstOrder Cardinal
 
 /-- Remaining hole extracted from `infra_11_9_assemble`. -/
-theorem infra_11_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_11_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ClassifyExtend D n L μ ∧ ClassifyAmalgam D n L μ := by
-  have infra_11_9_second (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+  have infra_11_9_second (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
       {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (T : Set Cardinal.{u})
       (hT : EligibleSubclass Set.univ T) (h : ∀ μ ∈ T, ClassifyExtend D n L μ) :
       ∃ T', EligibleSubclass T T' ∧ ∀ μ ∈ T', ClassifyAmalgam D n L μ := by

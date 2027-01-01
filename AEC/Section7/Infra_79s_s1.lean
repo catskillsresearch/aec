@@ -33,14 +33,14 @@ open FirstOrder Cardinal
 
 /-- Tied-free lifts across levels: a type over `A` with fewer than `ν` coordinates is realized over `B` (along `f : A → B`) by a tied-free lift. -/
 theorem infra_79s_lift_free {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ {A : W.Object ν hν} {B : W.Object l hl}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (qA : TupleOver K S W hν A), qA.ν = ν → #qA.idx < ν →
+        (qA : GaloisTypeRep K S W hν A), qA.ν = ν → #qA.idx < ν →
         ∃ (Y : W.Object l hl) (g : SystemArrow K S (W.asSystem hl B) (W.asSystem hl Y))
           (hg : W.permitted (X := B) (Y := Y) g) (bq : qA.idx → Occurrence K S (W.asSystem hl Y)),
           SameGaloisType qA ((asTuple g hg bq).restrict f hf) (Equiv.refl _) (Equiv.refl _) ∧
@@ -93,11 +93,11 @@ open FirstOrder Cardinal
 
 /-- Prop 7.3 at the larger level: a relatively isolated `q_B` with fewer than `ν` coordinates has an isolating fragment of size below `ν`. -/
 theorem infra_79s_m76_fragment {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
-      ∀ {B : W.Object l hl} (qB : TupleOver K S W hl B) {uIdx cIdx : Type u}
+      ∀ {B : W.Object l hl} (qB : GaloisTypeRep K S W hl B) {uIdx cIdx : Type u}
         (eb : qB.idx ≃ uIdx ⊕ cIdx),
         qB.ν = l → #qB.idx < ν →
         IsRelativelyIsolated qB eb →
@@ -141,14 +141,14 @@ open FirstOrder Cardinal
 
 /-- The `u`-marginals of two tied-free lifts along `f` agree when the `u`-marginals downstairs agree. -/
 theorem infra_79s_m76_marginal {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ {A : W.Object ν hν} {B : W.Object l hl}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (qA qA' : TupleOver K S W hν A) (qB qB' : TupleOver K S W hl B)
+        (qA qA' : GaloisTypeRep K S W hν A) (qB qB' : GaloisTypeRep K S W hl B)
         (e : qA.idx ≃ qB.idx) (e' : qA'.idx ≃ qB'.idx) {uIdx cIdx : Type u}
         (eA : qA.idx ≃ uIdx ⊕ cIdx) (eA' : qA'.idx ≃ uIdx ⊕ cIdx),
         qA.ν = ν → qA'.ν = ν → qB.ν = l → qB'.ν = l → #qA.idx < ν →
@@ -184,7 +184,7 @@ theorem infra_79s_m76_marginal {K : AbstractElementaryClass.{u}} {S : SystemShap
   let c2 := #(s2.κIndex × qA'.idx)
   have hτ0 : max (max c1 c2) ℵ₀ < ν :=
     max_lt (max_lt s1.concat_bounded s2.concat_bounded) hν0
-  let Q : TupleOver K S W hl B := ⟨l, hl, B, SystemArrow.refl _,
+  let Q : GaloisTypeRep K S W hl B := ⟨l, hl, B, SystemArrow.refl _,
     W.structural_iso B B (SystemArrow.refl _) (W.isStructIso_refl B), β, Y⟩
   obtain ⟨Sq, hSτ, hSl⟩ := Hid ν l ni li hν hl hνl f hf Q rfl hβν _ hτ0
   have hc1 : c1 ≤ Sq.τ := (le_max_left _ _ |>.trans (le_max_left _ _)).trans hSτ
@@ -241,12 +241,12 @@ open FirstOrder Cardinal
 
 /-- **Theorem 7.9, the lift step (arbitrary scheme).** -/
 theorem infra_79s_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5)
     (Cl : General.LevelClosure W T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν < l →
-      ∀ (X : W.Object ν hν) (p : TupleOver K S W hν X),
+      ∀ (X : W.Object ν hν) (p : GaloisTypeRep K S W hν X),
         (Finite p.idx ∨ (#p.idx < ν ∧ General.SatisfiesContinuityTied Cl p)) → p.ν = ν →
         ∃ (B Y : W.Object l hl)
           (ι : SystemArrow K S (W.asSystem hν X) (W.asSystem hl B))
@@ -302,16 +302,16 @@ open FirstOrder Cardinal
 
 /-- Existence of tied-free lifts across levels: a type over `A` with fewer than `ν` coordinates has a tied-free lift along `f : A → B`. -/
 theorem infra_79s_m76_free_lift {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ {A : W.Object ν hν} {B : W.Object l hl}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (qA : TupleOver K S W hν A),
+        (qA : GaloisTypeRep K S W hν A),
         qA.ν = ν → #qA.idx < ν →
-        ∃ (qB : TupleOver K S W hl B) (e : qA.idx ≃ qB.idx),
+        ∃ (qB : GaloisTypeRep K S W hl B) (e : qA.idx ≃ qB.idx),
           qB.ν = l ∧ SameGaloisType qA (qB.restrict f hf) e (Equiv.refl qB.idx) ∧
           General.IsTiedFreeMixed f qA qB e := by
   obtain ⟨T, hT, H⟩ := infra_79s_lift_free W hW T5 hT5
@@ -351,14 +351,14 @@ open FirstOrder Cardinal
 `ν ≤ λ`, a bounded `q_A` over `A` and its tied-free lift `q_B` over `B`: if `q_B` is isolated
 relative to `u`, so is `q_A`. -/
 theorem infra_79s_mixed_76 {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
       ∀ {A : W.Object ν hν} {B : W.Object l hl}
         (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hl B))
         (hf : W.permitted (X := A) (Y := B) f)
-        (qA : TupleOver K S W hν A) (qB : TupleOver K S W hl B)
+        (qA : GaloisTypeRep K S W hν A) (qB : GaloisTypeRep K S W hl B)
         (e : qA.idx ≃ qB.idx) {uIdx cIdx : Type u} (eA : qA.idx ≃ uIdx ⊕ cIdx),
         qA.ν = ν → qB.ν = l → #qA.idx < ν →
         SameGaloisType qA (qB.restrict f hf) e (Equiv.refl qB.idx) →
@@ -419,7 +419,7 @@ open FirstOrder Cardinal
 is isolated relative to `bU` (the image of a bounded `b'` in `U'`), then `U'` is all-dominated
 over `A' + b'`. -/
 theorem infra_79s_descent {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalUnbounded K]
+    (W : WorkingScheme K S) (hW : IsWorkingPackage W) [CategoricalInUnboundedlyMany K]
     (T5 : Set Cardinal.{u}) (hT5 : EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass T5 T ∧
       ∀ ν l, ν ∈ T → l ∈ T → ∀ (hν : ν ∈ W.eligible) (hl : l ∈ W.eligible), ν ≤ l →
@@ -471,7 +471,7 @@ theorem infra_79s_descent {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     refine ⟨l, hl, U, toU, SystemArrow.refl _, htoU,
       W.structural_iso U U _ (W.isStructIso_refl U), ?_, ?_⟩
     · intro v
-      simp only [SystemArrow.refl, TupleOver.restrict, SystemArrow.comp]
+      simp only [SystemArrow.refl, GaloisTypeRep.restrict, SystemArrow.comp]
       exact (hsq v).symm
     · intro i
       rfl

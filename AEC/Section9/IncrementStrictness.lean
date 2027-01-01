@@ -23,11 +23,11 @@ private theorem mem_mapOcc_range {X Y : SystemObject K S} (f : SystemArrow K S X
     exact ⟨⟨v, x⟩, rfl⟩
 
 def FreshAt {W : WorkingScheme K S} {μ} {hμ : μ ∈ W.eligible}
-    {X : W.Object μ hμ} (q : TupleOver K S W hμ X) (v : S.Vertex) : Prop :=
+    {X : W.Object μ hμ} (q : GaloisTypeRep K S W hμ X) (v : S.Vertex) : Prop :=
   ∃ i, (q.val i).1 = v ∧ q.val i ∉ Set.range q.incl.mapOcc
 
 private theorem fresh_of_sameType {W : WorkingScheme K S} {μ} {hμ : μ ∈ W.eligible}
-    {X : W.Object μ hμ} {t q : TupleOver K S W hμ X} {ι : Type u}
+    {X : W.Object μ hμ} {t q : GaloisTypeRep K S W hμ X} {ι : Type u}
     {e : t.idx ≃ ι} {d : q.idx ≃ ι} {v} (h : SameGaloisType t q e d)
     (ht : FreshAt t v) : FreshAt q v := by
   obtain ⟨_, _, _, f, g, _, _, hbase, hval⟩ := h

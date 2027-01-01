@@ -51,7 +51,7 @@ universe u
 
 open FirstOrder Cardinal
 
-variable {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+variable {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
 
 /-- Proposition 11.6, presentation: every tiled datum at `µ` presents an object of `G_L` at `µ`
 (aec.tex 4388 "The order template E gives a presentation in G_L"; 4406). -/

@@ -13,7 +13,7 @@ variable {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}} {W : WorkingSch
   {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
 
 /-- The whole tuple of a list, indexed by `Σ i, L.indexAt i`. -/
-def TupleList.whole (L : TupleList W hμ A) : TupleOver K S W hμ A where
+def TupleList.whole (L : TupleList W hμ A) : GaloisTypeRep K S W hμ A where
   ν := μ
   hν := hμ
   host := L.host

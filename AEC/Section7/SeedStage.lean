@@ -20,7 +20,7 @@ into `R_0`."
   mark restricted to `X` agreeing with `p` on small tests and tied free over `X` along `ι0`
   (mark form used by the matrix).
 * `infra_78_seed_stage` (proved): the full seed — the above, a Lemma 6.9 approximation sequence
-  for `p` at arity `≥ max(λ', g σ + ls K)` with long index, and for every seed set
+  for `p` at arity `≥ max(λ', g σ + lsNumber K)` with long index, and for every seed set
   `infra_78_seedSet I b0 y` with `|I| ≤ ρ` (e.g. `ι0 '' anchors`, `infra_78_anchorSet_card`):
   base map the identity, invariant (5), seeds `⊆ R_0`, `|R_0| ≤ ρ`, `R_0` pair-closed, `S_0 ≠ ∅`.
 -/
@@ -53,8 +53,8 @@ theorem infra_78_tiedFreeMixed_left_congr {P : SingleModelData K} {ν μ : Cardi
     {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible}
     {A : P.scheme.Object ν hν} {B : P.scheme.Object μ hμ}
     (f : SystemArrow K oneVertexShape (P.scheme.asSystem hν A) (P.scheme.asSystem hμ B))
-    {q q' : TupleOver K oneVertexShape P.scheme hν A}
-    {qB : TupleOver K oneVertexShape P.scheme hμ B} (eB : q.idx ≃ qB.idx) (e : q'.idx ≃ q.idx)
+    {q q' : GaloisTypeRep K oneVertexShape P.scheme hν A}
+    {qB : GaloisTypeRep K oneVertexShape P.scheme hμ B} (eB : q.idx ≃ qB.idx) (e : q'.idx ≃ q.idx)
     (H : IsTiedFreeMixed f q qB eB)
     (hD : ∀ {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hν A)),
       #β < ν →
@@ -90,7 +90,7 @@ theorem infra_78_seed_lift (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : �
     {ν κ : Cardinal.{u}} (hν : ν ∈ P.eligible)
     (hrec : ν ∈ recursionClosedLevels P σ) (hσν : Order.succ σ ≤ ν)
     (hκ : κ ∈ P.eligible) (hrecκ : κ ∈ recursionClosedLevels P σ) (hνκ : ν ≤ κ)
-    (X : P.scheme.Object ν hν) (p : TupleOver K oneVertexShape P.scheme hν X)
+    (X : P.scheme.Object ν hν) (p : GaloisTypeRep K oneVertexShape P.scheme hν X)
     (hpν : p.ν = ν) (hidx : #p.idx ≤ σ) :
     ∃ (X0 Y0 : P.scheme.Object κ hκ)
       (ι0 : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hκ X0))
@@ -137,7 +137,7 @@ theorem infra_78_seed_lift (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : �
 
 /-- The anchors of an approximation sequence (the coordinates of the list `I_p` in `X`). -/
 def infra_78_anchorSet {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
-    {X : P.scheme.Object ν hν} {p : TupleOver K oneVertexShape P.scheme hν X}
+    {X : P.scheme.Object ν hν} {p : GaloisTypeRep K oneVertexShape P.scheme hν X}
     (seq : ApproximationSequence p) : Set ν.ord.ToType :=
   Set.range (fun ik : seq.κIndex × p.idx => (seq.family ik.1 ik.2).2)
 
@@ -146,20 +146,20 @@ def infra_78_anchorSet {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈
 def infra_78_anchorImage {P : SingleModelData K} {ν κ : Cardinal.{u}} {hν : ν ∈ P.eligible}
     {hκ : κ ∈ P.eligible} {X : P.scheme.Object ν hν} {X0 : P.scheme.Object κ hκ}
     (ι0 : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hκ X0))
-    {p : TupleOver K oneVertexShape P.scheme hν X} (seq : ApproximationSequence p) :
+    {p : GaloisTypeRep K oneVertexShape P.scheme hν X} (seq : ApproximationSequence p) :
     Set κ.ord.ToType :=
   (fun x => ι0.onVertex PUnit.unit x) '' infra_78_anchorSet seq
 
 /-- **`infra_78_seed_stage` (proved).** The full seed of the Prop 7.8 matrix: `X_0`, `ι0`, `Y_0`,
 `p0`, `b0` (`infra_78_seed_lift`); a Lemma 6.9 approximation sequence for `p` at testing arity
-`≥ max(λ', g σ + ls K)` with long index (`infra_78_tied_at_mixed`); and the seed stage with base
+`≥ max(λ', g σ + lsNumber K)` with long index (`infra_78_tied_at_mixed`); and the seed stage with base
 map the identity and seeds `ι0(I_p) ∪ b ∪ {y}`: invariant (5), seeds in `R_0`, `|R_0| ≤ ρ`,
 `R_0` pair-closed, `S_0 ≠ ∅`. -/
 theorem infra_78_seed_stage (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ ≤ σ)
     {ν κ : Cardinal.{u}} (hν : ν ∈ P.eligible)
     (hrec : ν ∈ recursionClosedLevels P σ) (hσν : Order.succ σ ≤ ν)
     (hκ : κ ∈ P.eligible) (hrecκ : κ ∈ recursionClosedLevels P σ) (hνκ : ν ≤ κ)
-    (X : P.scheme.Object ν hν) (p : TupleOver K oneVertexShape P.scheme hν X)
+    (X : P.scheme.Object ν hν) (p : GaloisTypeRep K oneVertexShape P.scheme hν X)
     (hpν : p.ν = ν) (hidx : #p.idx ≤ σ) (lam' : Cardinal.{u}) (hlam' : lam' < ν)
     (ρ : Cardinal.{u}) {ℓ : Cardinal.{u}} (hℓel : ℓ ∈ P.eligible) (hℓκ : ℓ ≤ κ) (hℓρ : ℓ < ρ)
     (hpow : ρ ^ ℓ = ρ) (hνρ : ν ≤ ρ) (hidxρ : #p.idx ≤ ρ) :
@@ -167,7 +167,7 @@ theorem infra_78_seed_stage (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : �
       (ι0 : SystemArrow K oneVertexShape (P.scheme.asSystem hν X) (P.scheme.asSystem hκ X0))
       (p0 : κ.ord.ToType → κ.ord.ToType) (hp0 : infra_78_IsArr X0 Y0 p0)
       (b0 : p.idx → κ.ord.ToType) (seq : ApproximationSequence p),
-      (lam' ≤ seq.τ ∧ P.g σ + ls K ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < ν) ∧
+      (lam' ≤ seq.τ ∧ P.g σ + lsNumber K ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < ν) ∧
       (∀ {β : Type u} (Z : β → Occurrence K oneVertexShape (P.scheme.asSystem hν X)), #β < ν →
         P.scheme.DiagramEq (X := p.host) (Y := Y0) (typeJoint (p := p) Z)
           (typeJoint (p := (infra_78_markTuple (infra_78_toArr hp0)
@@ -199,7 +199,7 @@ theorem infra_78_seed_stage (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : �
           (infra_78_seedStage ρ hℓel X0 Y0 p0 hp0 id b0
             (infra_78_seedSet (infra_78_anchorImage ι0 seq) b0 y)).e.R := by
   have infra_78_anchorSet_card {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
-      {X : P.scheme.Object ν hν} {p : TupleOver K oneVertexShape P.scheme hν X}
+      {X : P.scheme.Object ν hν} {p : GaloisTypeRep K oneVertexShape P.scheme hν X}
       (seq : ApproximationSequence p) : #(infra_78_anchorSet seq) < ν :=
     Cardinal.mk_range_le.trans_lt seq.concat_bounded
   classical

@@ -514,13 +514,13 @@ theorem complementIncl_eq {μ : Cardinal.{u}} (i : lvlOrder μ) :
 
 theorem along_complement_restrict {lab : Type u} {arity : lab → ℕ}
     {μ : Cardinal.{u}} (i : lvlOrder μ)
-    (t : SupportTerm lab arity (RetWell μ))
+    (t : EMTerm lab arity (RetWell μ))
     (h : termSupport t ⊆ missedBlocks μ i) :
-    SupportTerm.along (complementIncl i)
-        (SupportTerm.along ((complIso i).symm.toOrderEmbedding)
+    EMTerm.along (complementIncl i)
+        (EMTerm.along ((complIso i).symm.toOrderEmbedding)
           (t.restrict (missedBlocks μ i) h)) =
       t := by
-  rw [SupportTerm.along_trans]
+  rw [EMTerm.along_trans]
   have hembed :
       ((complIso i).symm.toOrderEmbedding).trans (complementIncl i) =
         OrderEmbedding.subtype (· ∈ missedBlocks μ i) := by
@@ -531,7 +531,7 @@ theorem along_complement_restrict {lab : Type u} {arity : lab → ℕ}
     rw [OrderIso.coe_toOrderEmbedding]
     rw [OrderEmbedding.subtype_apply, OrderEmbedding.subtype_apply]
     exact congrArg Subtype.val ((complIso i).apply_symm_apply z)
-  rw [hembed, SupportTerm.along_restrict]
+  rw [hembed, EMTerm.along_restrict]
 
 /-! ## One retraction, then the family -/
 
@@ -580,9 +580,9 @@ theorem block_retract_exists (P : SingleModelData K)
     intro w hw
     rcases hw with ⟨k, rfl⟩
     exact hmiss k
-  let tC := SupportTerm.along ((complIso i).symm.toOrderEmbedding)
+  let tC := EMTerm.along ((complIso i).symm.toOrderEmbedding)
     (t.restrict (missedBlocks μ i) hsub)
-  have halong : SupportTerm.along embC tC = t :=
+  have halong : EMTerm.along embC tC = t :=
     along_complement_restrict i t hsub
   let y := P.E.realize tC
   have hmapy : P.E.map embC y = x := by

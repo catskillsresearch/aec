@@ -43,8 +43,8 @@ partition of its domain extends to one of its codomain."
 size at least λ₀ (4316). The former statement only said that a piece-preserving `GeometricArrow`
 carries pieces into pieces and relative spans into relative spans (now
 `GeometricArrow.image_relativeSpan`). -/
-theorem lemma_11_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem lemma_11_4 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} :
     Lemma114Replace D n L ∧ Lemma114Criterion D n L ∧ Lemma114Extend D n L := by
   refine ⟨infra_11_4_assemble K D hD hls0, ?_, ?_⟩
@@ -59,8 +59,8 @@ theorem lemma_11_4 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       exact ⟨R0, Q0, hR0, hQ0, h0⟩
     exact infra_11_4_extend_of_preserves K D hD hls0 X Y PX PY hX hY f.toEmb
       (infra_11_4_criterion_fwd K D hD hls0 X Y PX PY hX hY f.toEmb harr) R hR
-theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_11_7_assemble (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (E T : Set Cardinal.{u})
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
@@ -117,8 +117,8 @@ vertex, carrying the chosen pieces onto the chosen pieces; it has an inverse arr
 an object, which a `Type u` of objects cannot do for the proper class of systems. The shape was an
 arbitrary `S` with a vertex bijection, which need not specify the inclusions; Definition 11.1
 fixes it (`glShape n`). -/
-theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L)
     (E T : Set Cardinal.{u})
     (hT : EligibleSubclass E T) (hcat : ∀ μ ∈ T, GLCategoricalAt D n L μ) :
@@ -142,8 +142,8 @@ theorem proposition_11_7 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
         ∃ sf : SystemArrow K (glShape n) (W.asSystem hμ X) (W.asSystem hν Y),
           SchemeFacesAgreeP f sf (face μ hμ X).F (face ν hν Y).F) :=
   infra_11_7_assemble K D hD hD0 hls0 hL E T hT hcat
-theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_11_9_assemble (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
       (∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
@@ -186,14 +186,14 @@ the two assertions in order, by the number of axes") that refines the levels at 
 "Refine the levels using Proposition 11.7"), and refinements of a merely unbounded class can be
 empty. The section's standing data (4316 "the distinguished model M_0 ... of Proposition 10.6 and
 Theorem 10.5. All model sizes exceed the threshold of Corollary 10.10") are the hypotheses
-`D.LamClosed` and `ls K ≤ D.lam0`, as in Claims 11.10 and 11.13.
+`D.LamClosed` and `lsNumber K ≤ D.lam0`, as in Claims 11.10 and 11.13.
 
 **Isomorphisms of the first assertion (Dec 8, interpretation).** They are isomorphisms of `G_L`
 (`PointedSystemMap`, aec.tex 4338), not piece-preserving `GeometricArrow`s: `e_∅` is arbitrary
 and need not carry the chosen root basis to the chosen root basis (4551 "replace the target root
 basis by its image under the prescribed root isomorphism"); see `ClassifyExtend`. -/
-theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
       (∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
@@ -219,8 +219,8 @@ theorem theorem_11_9 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
                 (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
                 ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1) :=
   infra_11_9_assemble K D hD hD0 hls0 hL
-theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_11_10_assemble (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     (∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
       ∀ μ ∈ T, GLCategoricalAt D n L μ → n = 0 → FreshUniqueness K D (n := n) (L := L) μ) ∧
@@ -262,8 +262,8 @@ the second assertion"; 4498 "transporting it over X using categoricity" (interpr
 Convention 5.3 (aec.tex 2130 "The input eligible class S must contain a fixed definable unbounded
 subclass T closed under suprema of strictly increasing countable sequences"; 2802 "We retain the
 eligible-subclass hypothesis of Convention 5.3"): without it no eligible subclass exists. -/
-theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     (∃ T : Set Cardinal.{u}, EligibleSubclass {μ : Cardinal.{u} | μ.IsStrongLimit} T ∧
       ∀ μ ∈ T, GLCategoricalAt D n L μ → n = 0 → FreshUniqueness K D (n := n) (L := L) μ) ∧
@@ -276,8 +276,8 @@ theorem claim_11_10 (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
           FreshUniqueness K D (n := n) (L := L) μ :=
   infra_11_10_assemble K D hD hD0 hls0 hL
 theorem infra_11_11_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
@@ -291,7 +291,7 @@ its labels, and an all-dominated hull.
 
 Free lifts and products are the tied notions (`General.IsTiedFree`, `General.IsFiniteProductTied`,
 Theorem 6.10 / Proposition 6.12 as restated in the repo; the untied forms are degenerate,
-`AEC/Audit/FreeFromVacuous.lean`). `CategoricalUnbounded K` is the paper's standing hypothesis
+`AEC/Audit/FreeFromVacuous.lean`). `CategoricalInUnboundedlyMany K` is the paper's standing hypothesis
 (aec.tex 489), needed for Theorem 7.13 (3270) in the bounded clause.
 
 The claim is stated for the scheme `G_L` of Theorem 11.9's proof (`GLSchemeData`: objects read as
@@ -305,8 +305,8 @@ face bijections, where the uniqueness of fresh singleton types has no source.
 does: aec.tex 2773 "We retain the eligible-subclass hypothesis of Convention 5.3"; without it no
 eligible subclass exists. -/
 theorem claim_11_11 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FreeLiftFresh K S W Gd T hT ∧
@@ -314,9 +314,9 @@ theorem claim_11_11 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
       BoundedFreshHull K S W Gd T hT :=
   infra_11_11_assemble K S W hpack Gd hD hls0 hT5
 theorem infra_11_12_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
@@ -340,18 +340,18 @@ threshold with only `GLCategoricalAt`, not over the levels of `G_L`.
 does: aec.tex 2773 "We retain the eligible-subclass hypothesis of Convention 5.3"; without it no
 eligible subclass exists. -/
 theorem claim_11_12 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       FiniteRankCost K S W Gd T hT ∧ BoundedRankCost K S W Gd T hT ∧
         ChosenRankCost K S W Gd T hT :=
   infra_11_12_assemble K S W hpack Gd hD hls0 hT5
 theorem infra_11_13_assemble (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT := by
@@ -375,9 +375,9 @@ geometric systems was false (`AEC.Audit.claim_11_13_false`).
 does: aec.tex 2773 "We retain the eligible-subclass hypothesis of Convention 5.3"; without it no
 eligible subclass exists. -/
 theorem claim_11_13 (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalInUnboundedlyMany K] {n : ℕ}
+    {L : Set (Finset (Fin n))} {D : MinimalTypeData K} (Gd : GLSchemeData W D n L)
+    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT :=

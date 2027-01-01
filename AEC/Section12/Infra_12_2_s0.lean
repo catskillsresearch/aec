@@ -8,7 +8,7 @@ public import AEC.Section11.Infra_11_9
 public import AEC.Section10.Results
 public import AEC.Section5.EligibleSubclass
 public import AEC.Section12.ResultsSupport
-public import AEC.Section4.StableDiagram
+public import AEC.Section4.StabilizedTypeDiagram
 public import AEC.Section12.TopOnlyTile
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 public import Mathlib.SetTheory.Cardinal.Arithmetic
@@ -79,8 +79,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_card (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+theorem infra_12_2_act_card (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
     {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ (X : GeometricSystem K (n + 1) L), X.IsPointed D → X.UniformAt μ →
@@ -148,7 +148,7 @@ section
 - source: source/openai-tex/build/sections/12-geometric-boundaries.tex:495-497
 - step: (g) the alternating chain: at a level of countable cofinality, countable bounded exhaustions of both tops and alternating forward and backward steps give one matched family covering both tops, every finite part of which satisfies (15).
 - excerpt: aec.tex 4786 "Since cf(µ) = ℵ0, choose countable bounded exhaustions of both tops and alternate these two steps so that both are covered."
-- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION (refined Dec 15: the level hypotheses ls K + ℵ₀ < µ and t(κ) < µ for κ < µ were added, "sufficiently closed", so that diagrams of bounded stages and their finite parts are computed in the tops): piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own.
+- note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION (refined Dec 15: the level hypotheses lsNumber K + ℵ₀ < µ and t(κ) < µ for κ < µ were added, "sufficiently closed", so that diagrams of bounded stages and their finite parts are computed in the tops): piece of `infra_12_2_succ_active` (fewer-axis lifting on one common class `infra_12_2_act_fewer`, top cardinality `infra_12_2_act_card`, the empty match `infra_12_2_act_match_empty`, the forward step `infra_12_2_act_forward`, the backward step `infra_12_2_act_backward`, the alternating chain `infra_12_2_act_chain`, the union map `infra_12_2_act_unionmap` with atomic preservation `infra_12_2_act_atomic`, and the assembly); no hypothesis beyond `infra_12_2_succ_active`'s own.
 -/
 
 
@@ -161,9 +161,9 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : ℕ}
+theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (h : PrescribedBoundaryIso K X Y)
-    (μ : Cardinal.{u}) (hcof : Ordinal.cof μ.ord = ℵ₀) (hls : ls K + aleph0 < μ)
+    (μ : Cardinal.{u}) (hcof : Ordinal.cof μ.ord = ℵ₀) (hls : lsNumber K + aleph0 < μ)
     (hclosed : ∀ κ < μ, SD.t κ < μ)
     (hX : #(X.vertex Finset.univ).carrier = μ) (hY : #(Y.vertex Finset.univ).carrier = μ)
     (h0 : BoundaryMatch SD h μ (PEmpty.elim : PEmpty.{u + 1} → _) PEmpty.elim)
@@ -197,10 +197,10 @@ theorem infra_12_2_act_chain {K : AbstractElementaryClass.{u}} (SD : StableDiagr
     have hγ : #γ < μ := (Cardinal.mk_le_of_injective Sum.inr_injective).trans_lt hlt
     have hαγ : #(α ⊕ γ) < μ := by
       rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]; exact add_lt_of_lt hμ0 hα hγ
-    set σ1 := σ ⊔ #(α ⊕ γ) ⊔ (ls K + aleph0) with hσ1
+    set σ1 := σ ⊔ #(α ⊕ γ) ⊔ (lsNumber K + aleph0) with hσ1
     have h1σ : σ ≤ σ1 := le_sup_left.trans le_sup_left
     have h1αγ : #(α ⊕ γ) ≤ σ1 := le_sup_right.trans le_sup_left
-    have h1ls : ls K + aleph0 ≤ σ1 := le_sup_right
+    have h1ls : lsNumber K + aleph0 ≤ σ1 := le_sup_right
     have ht1 : SD.t σ1 ≤ μ := by
       refine (tmax _ _).trans (sup_le ((tmax _ _).trans (sup_le ?_ (hclosed _ hαγ).le))
         (hclosed _ hls).le)
@@ -334,7 +334,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_fewer {K : AbstractElementaryClass.{u}} (D : MinimalData K) (n : ℕ)
+theorem infra_12_2_act_fewer {K : AbstractElementaryClass.{u}} (D : MinimalTypeData K) (n : ℕ)
     (ih : ∀ m, m < n + 1 → ∀ {L : Set (Finset (Fin m))}, Admissible m L →
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, ExactBoundaryLiftingAt D m L μ) :
@@ -383,7 +383,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_tclosed {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) :
+theorem infra_12_2_act_tclosed {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K) :
     EligibleSubclass Set.univ {μ : Cardinal.{u} | ∀ κ < μ, SD.t κ < μ} := by
   refine ⟨Set.subset_univ _, fun κ => ?_, ⟨fun f hf hmono => ?_⟩⟩
   · let g : ℕ → Cardinal.{u} := fun k => Nat.rec κ (fun _ c => Order.succ (c ⊔ SD.t c)) k
@@ -447,7 +447,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_fw_present_transport {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem infra_12_2_fw_present_transport {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     (Tm : PointedOrderTemplate D) {n : ℕ} {L : Set (Finset (Fin n))} {σ : ActiveLabel L ↪ ℕ}
     (d : TiledOrders Tm.J₀ σ) {X Y : GeometricSystem K n L} {PX : X.IsPointed D}
     {PY : Y.IsPointed D} (f : PointedSystemMap PX PY) (hf : ∀ t, Function.Bijective (f.onVertex t))
@@ -906,7 +906,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_id_levels (K : AbstractElementaryClass.{u}) (SD : StableDiagram K)
+theorem infra_12_2_id_levels (K : AbstractElementaryClass.{u}) (SD : StabilizedTypeDiagram K)
     (g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}) (c : Cardinal.{u}) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T, c < μ ∧
       (∀ σ, σ < μ → SD.t σ < μ) ∧ ∀ σ τ, σ < μ → τ < μ → g σ τ < μ := by
@@ -980,16 +980,16 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_id_query_in {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem infra_12_2_id_query_in {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     (Tm : PointedOrderTemplate D) {n : ℕ} {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ}
     (d : TiledOrders Tm.J₀ σ') {X Y : GeometricSystem K n L} {PY : Y.IsPointed D}
     (h : PrescribedBoundaryIso K X Y) (pY : TiledPresentation Tm d PY) {m : ℕ}
     {H : Fin m → Type u} [∀ i, LinearOrder (H i)] (φ : d.Vertex Finset.univ ≃o TiledOrder Tm.J₀ H)
     (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (A : Finset (Fin m))
     (hA : ∀ x ∈ TiledOrder.part A, ∃ p : d.Vertex s, φ (d.incl (Finset.subset_univ s) p) = x)
-    (r : SupportTerm Tm.E.lab Tm.E.arity ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A)) :
+    (r : EMTerm Tm.E.lab Tm.E.arity ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A)) :
     ∃ x : (X.vertex s).carrier,
-      Tm.E.realize (SupportTerm.along
+      Tm.E.realize (EMTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ s) (h.onFace s hs x)) := by
   classical
@@ -1002,14 +1002,14 @@ theorem infra_12_2_id_query_in {K : AbstractElementaryClass.{u}} {D : MinimalDat
     have h2 : φ (d.incl (Finset.subset_univ s) (P k)) < φ (d.incl (Finset.subset_univ s) (P l)) := by
       rw [hP, hP]; exact h1
     exact (d.incl (Finset.subset_univ s)).lt_iff_lt.mp (φ.lt_iff_lt.mp h2)
-  let r' : SupportTerm Tm.E.lab Tm.E.arity (d.Vertex s) := ⟨r.label, P, hPmono⟩
+  let r' : EMTerm Tm.E.lab Tm.E.arity (d.Vertex s) := ⟨r.label, P, hPmono⟩
   obtain ⟨y, hy⟩ : ∃ y, pY.iso s y = Tm.E.realize r' :=
     ⟨(pY.iso s).symm (Tm.E.realize r'), by simp⟩
   obtain ⟨x, hx⟩ : ∃ x, h.onFace s hs x = y := ⟨(h.onFace s hs).symm y, by simp⟩
   refine ⟨x, ?_⟩
-  have e : SupportTerm.along ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r =
-      SupportTerm.along (d.incl (Finset.subset_univ s)) r' := by
-    refine SupportTerm.ext_of_label_eq rfl (fun a => ?_)
+  have e : EMTerm.along ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r =
+      EMTerm.along (d.incl (Finset.subset_univ s)) r' := by
+    refine EMTerm.ext_of_label_eq rfl (fun a => ?_)
     show φ.symm (r.pos a).1 = d.incl (Finset.subset_univ s) (P a)
     rw [← hP a]
     simp
@@ -1040,7 +1040,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_id_query_out {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem infra_12_2_id_query_out {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     (Tm : PointedOrderTemplate D) {n : ℕ} {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ}
     (d : TiledOrders Tm.J₀ σ') {X Y : GeometricSystem K n L} {PY : Y.IsPointed D}
     (h : PrescribedBoundaryIso K X Y) (pY : TiledPresentation Tm d PY) {m : ℕ}
@@ -1048,8 +1048,8 @@ theorem infra_12_2_id_query_out {K : AbstractElementaryClass.{u}} {D : MinimalDa
     (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (A : Finset (Fin m))
     (hA : ∀ p : d.Vertex s, φ (d.incl (Finset.subset_univ s) p) ∈ TiledOrder.part A)
     (x : (X.vertex s).carrier) :
-    ∃ r : SupportTerm Tm.E.lab Tm.E.arity ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A),
-      Tm.E.realize (SupportTerm.along
+    ∃ r : EMTerm Tm.E.lab Tm.E.arity ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A),
+      Tm.E.realize (EMTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ s) (h.onFace s hs x)) := by
   classical
@@ -1061,10 +1061,10 @@ theorem infra_12_2_id_query_out {K : AbstractElementaryClass.{u}} {D : MinimalDa
         intro p q
         show φ (d.incl _ p) ≤ φ (d.incl _ q) ↔ p ≤ q
         exact φ.le_iff_le.trans (d.incl _).le_iff_le }
-  refine ⟨SupportTerm.along f r', ?_⟩
-  have e : SupportTerm.along ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding)
-      (SupportTerm.along f r') = SupportTerm.along (d.incl (Finset.subset_univ s)) r' := by
-    rw [SupportTerm.along_trans]
+  refine ⟨EMTerm.along f r', ?_⟩
+  have e : EMTerm.along ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding)
+      (EMTerm.along f r') = EMTerm.along (d.incl (Finset.subset_univ s)) r' := by
+    rw [EMTerm.along_trans]
     congr 1
     ext p
     exact φ.symm_apply_apply _
@@ -1121,39 +1121,39 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_pad_compact {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K)
+theorem infra_12_2_pad_compact {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    (E : EMBlueprint K) (D : StabilizedTypeDiagram K)
     {I : Type u} [LinearOrder I] [Nonempty I] {A ζ : Type u}
-    (rep r : A → SupportTerm E.lab E.arity I) (x0 : ζ → SupportTerm E.lab E.arity I)
+    (rep r : A → EMTerm E.lab E.arity I) (x0 : ζ → EMTerm E.lab E.arity I)
     (σ b κ : Cardinal.{u}) (hσinf : aleph0 ≤ σ) (hζ : #ζ ≤ σ) (hb : aleph0 ≤ b)
     (hσκ : σ ≤ κ) (hbκ : b ≤ κ) (hlab : #E.lab ≤ κ)
     (hloc : ∀ {β : Type u}, #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord →
-      ∀ p : β → A, ∃ c : ζ → SupportTerm E.lab E.arity I,
+      ∀ p : β → A, ∃ c : ζ → EMTerm E.lab E.arity I,
         E.NatDiagAll D (Sum.elim x0 (fun j => r (p j))) (Sum.elim c (fun j => rep (p j)))) :
     ∃ P : Placement E.lab E.arity I ζ, ∀ {β : Type u}, #β ≤ κ → ∀ p : β → A,
       E.NatDiagAll D (P.joint (fun j => rep (p j))) (Sum.elim x0 (fun j => r (p j))) := by
   classical
   let R := E.natPlacementRel D
   let q : ∀ {β : Type u}, #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord → (β → A) →
-      ζ ⊕ β → SupportTerm E.lab E.arity I :=
+      ζ ⊕ β → EMTerm E.lab E.arity I :=
     fun hβ p => Sum.elim (Classical.choose (hloc hβ p)) (fun j => rep (p j))
   have hq : ∀ {β : Type u} (hβ : #β ≤ infra_69_pad_recursion σ b κ (Order.succ σ).ord) (p : β → A),
       R.R (Sum.elim x0 (fun j => r (p j))) (q hβ p) := fun hβ p => Classical.choose_spec (hloc hβ p)
   obtain ⟨P, hP⟩ := R.padded_compact_placement rep σ b κ hσinf hζ hb hσκ hbκ hlab q
     (fun {β β'} hβ hβ' p ι => by
       have h1 : R.R (Sum.elim x0 (fun j => r (p (ι j)))) (fun i => q hβ p (Sum.map id ι i)) :=
-        R.trans _ _ _ (OrderPresentation.NatDiagAll.of_realize_eq _ _ (by rintro (i | i) <;> rfl))
+        R.trans _ _ _ (EMBlueprint.NatDiagAll.of_realize_eq _ _ (by rintro (i | i) <;> rfl))
           (R.reindex _ _ (Sum.map id ι) (hq hβ p))
       exact R.trans _ _ _ (R.symm _ _ h1) (hq hβ' (fun j => p (ι j))))
     (fun {β} hβ p => by
       let P0 : Placement E.lab E.arity I ζ :=
         { J := I, f := (OrderIso.refl I).toOrderEmbedding, z := Classical.choose (hloc hβ p) }
       refine ⟨P0, ?_⟩
-      refine OrderPresentation.NatDiagAll.of_realize_eq _ _ ?_
+      refine EMBlueprint.NatDiagAll.of_realize_eq _ _ ?_
       rintro (i | j)
       · rfl
-      · show E.realize (SupportTerm.along (OrderIso.refl I).toOrderEmbedding (rep (p j))) = _
-        rw [SupportTerm.along_refl]; rfl)
+      · show E.realize (EMTerm.along (OrderIso.refl I).toOrderEmbedding (rep (p j))) = _
+        rw [EMTerm.along_refl]; rfl)
   exact ⟨P, fun {β} hβ p => R.trans _ _ _ (hP hβ p) (R.symm _ _ (hq (hβ.trans (infra_69_pad_recursion_ge_start σ b κ _)) p))⟩
 
 end
@@ -1180,20 +1180,20 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_pad_levels (K : AbstractElementaryClass.{u}) (SD : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T, ls K < μ ∧ aleph0 < μ ∧
+theorem infra_12_2_pad_levels (K : AbstractElementaryClass.{u}) (SD : StabilizedTypeDiagram K) :
+    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T, lsNumber K < μ ∧ aleph0 < μ ∧
       (∀ σ, σ < μ → SD.t σ < μ) ∧
       ∀ σ κ, aleph0 ≤ σ → σ < μ → κ < μ →
-        infra_69_pad_recursion_closed σ (max (ls K) aleph0) κ μ := by
+        infra_69_pad_recursion_closed σ (max (lsNumber K) aleph0) κ μ := by
   classical
-  let bb : Cardinal.{u} := max (ls K) aleph0
+  let bb : Cardinal.{u} := max (lsNumber K) aleph0
   let rr : Cardinal.{u} → Cardinal.{u} := fun c =>
     ⨆ p : Set.Iic c × Set.Iic c, infra_69_pad_recursion p.1.1 bb p.2.1 (Order.succ p.1.1).ord
   have hrr : ∀ {c σ κ : Cardinal.{u}}, σ ≤ c → κ ≤ c →
       infra_69_pad_recursion σ bb κ (Order.succ σ).ord ≤ rr c := fun {c σ κ} hσ hκ =>
     le_ciSup (f := fun p : Set.Iic c × Set.Iic c =>
       infra_69_pad_recursion p.1.1 bb p.2.1 (Order.succ p.1.1).ord) bddAbove_of_small (⟨σ, hσ⟩, ⟨κ, hκ⟩)
-  refine ⟨{μ | ls K < μ ∧ aleph0 < μ ∧ (∀ σ, σ < μ → SD.t σ < μ) ∧
+  refine ⟨{μ | lsNumber K < μ ∧ aleph0 < μ ∧ (∀ σ, σ < μ → SD.t σ < μ) ∧
       ∀ σ κ, aleph0 ≤ σ → σ < μ → κ < μ → infra_69_pad_recursion_closed σ bb κ μ},
     ⟨Set.subset_univ _, fun κ => ?_, ⟨fun f hf hmono => ?_⟩⟩, fun μ hμ => hμ⟩
   · let g : ℕ → Cardinal.{u} := fun k =>
@@ -1259,21 +1259,21 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
     {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
     (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (h : PrescribedBoundaryIso K X Y) (pX : TiledPresentation Tm d PX) (pY : TiledPresentation Tm d PY)
     {α β : Type u} (a : α → (X.vertex Finset.univ).carrier) (v : β → (X.vertex Finset.univ).carrier)
-    (repX : (X.vertex Finset.univ).carrier → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (repX : (X.vertex Finset.univ).carrier → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrepX : ∀ x, Tm.E.realize (repX x) = pX.iso Finset.univ x)
-    (rep : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (rep : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrep : ∀ o, Tm.E.realize (rep (Sum.inl o)) =
       pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)))
-    (b : α → (Y.vertex Finset.univ).carrier) (rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (b : α → (Y.vertex Finset.univ).carrier) (rb : α → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrb : ∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) (hrepr : ∀ i, rep (Sum.inr i) = rb i)
     (μ : Cardinal.{u}) (hμ0 : aleph0 < μ) (ht : ∀ σ, σ < μ → SD.t σ < μ)
-    (hls : ls K < μ) (hcard : #(d.Vertex Finset.univ) = μ)
+    (hls : lsNumber K < μ) (hcard : #(d.Vertex Finset.univ) = μ)
     (hloc : ∀ {γ : Type u} (occ : γ → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)), #((α ⊕ β) ⊕ γ) < μ →
           ∃ c : β → (Y.vertex Finset.univ).carrier,
             ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
@@ -1283,7 +1283,7 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
                 (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
                 (Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))) :
     ∀ {γ : Type u} (p : γ → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α), #((α ⊕ β) ⊕ γ) < μ →
-      ∃ c : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
+      ∃ c : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
         Tm.E.NatDiagAll SD
           (Sum.elim (fun i => repX (Sum.elim a v i))
             (fun j => repX (Sum.elim (fun o => X.le (Finset.subset_univ _) o.2) a (p j))))
@@ -1324,9 +1324,9 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
   have hsE := SD.trans _ hME (X.inK _) hME hEt (hXc ▸ htσ) hEt _ _ _
     (SD.symm _ (X.inK _) hME _ _ _ _ hsX) (SD.trans _ (X.inK _) (Y.inK _) hME _ _ hEt _ _ _ hs hsY)
   choose cT hcT using fun j => Tm.E.realize_surjective (pY.iso Finset.univ (c j))
-  let L1 : (α ⊕ β) ⊕ γ₀ → SupportTerm Tm.E.lab Tm.E.arity I :=
+  let L1 : (α ⊕ β) ⊕ γ₀ → EMTerm Tm.E.lab Tm.E.arity I :=
     Sum.elim (fun i => repX (Sum.elim a v i)) (fun j => repX (X.le (Finset.subset_univ _) (occ j).2))
-  let L2 : (α ⊕ β) ⊕ γ₀ → SupportTerm Tm.E.lab Tm.E.arity I :=
+  let L2 : (α ⊕ β) ⊕ γ₀ → EMTerm Tm.E.lab Tm.E.arity I :=
     Sum.elim (Sum.elim rb cT) (fun j => rep (Sum.inl (occ j)))
   have hL : SD.same (le_max_left _ _) hME hME hEt hEt (fun k => Tm.E.realize (L1 k))
       (fun k => Tm.E.realize (L2 k)) := by
@@ -1339,7 +1339,7 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       funext k; rcases k with (i | i) | j <;> simp [L2, hrb, hcT, hrep]
     rw [e1, e2]; exact hsE
   have hN : Tm.E.NatDiagAll SD L1 L2 :=
-    OrderPresentation.NatDiagAll.of_one (le_max_right _ _)
+    EMBlueprint.NatDiagAll.of_one (le_max_right _ _)
       (sameNaturalDiagram_of_D_same Tm.E SD (le_max_left _ _) L1 L2 hEt hME hL)
   -- reindex: old coordinates among the parameters point to the old tuple
   let ι : (α ⊕ β) ⊕ γ → (α ⊕ β) ⊕ γ₀ := Sum.elim Sum.inl (fun j =>
@@ -1374,8 +1374,8 @@ theorem infra_12_2_pad_local (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         show Tm.E.realize (rb _) = _
         rw [← hrepr]
         exact congrArg (fun x => Tm.E.realize (rep x)) hpj.symm
-  exact (Tm.E.natPlacementRel SD).trans _ _ _ (OrderPresentation.NatDiagAll.of_realize_eq _ _ h1)
-    ((Tm.E.natPlacementRel SD).trans _ _ _ hN' (OrderPresentation.NatDiagAll.of_realize_eq _ _ h2))
+  exact (Tm.E.natPlacementRel SD).trans _ _ _ (EMBlueprint.NatDiagAll.of_realize_eq _ _ h1)
+    ((Tm.E.natPlacementRel SD).trans _ _ _ hN' (EMBlueprint.NatDiagAll.of_realize_eq _ _ h2))
 
 end
 end AEC
@@ -1401,36 +1401,36 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_pad_match (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+theorem infra_12_2_pad_match (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
     {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
     (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (h : PrescribedBoundaryIso K X Y) (pX : TiledPresentation Tm d PX) (pY : TiledPresentation Tm d PY)
     {α β : Type u} (a : α → (X.vertex Finset.univ).carrier) (v : β → (X.vertex Finset.univ).carrier)
-    (repX : (X.vertex Finset.univ).carrier → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (repX : (X.vertex Finset.univ).carrier → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrepX : ∀ x, Tm.E.realize (repX x) = pX.iso Finset.univ x)
-    (rep : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (rep : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrep : ∀ o, Tm.E.realize (rep (Sum.inl o)) =
       pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)))
     (μ : Cardinal.{u}) {Jstar : Type u} [LinearOrder Jstar] [Nonempty Jstar]
     (incl : d.Vertex Finset.univ ↪o Jstar)
-    (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar) (κ : Cardinal.{u})
+    (zStar : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity Jstar) (κ : Cardinal.{u})
     (H : ∀ {γ : Type u} (occ : γ → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)), #γ ≤ κ → #((α ⊕ β) ⊕ γ) < μ →
       Tm.E.NatDiagAll SD
-        (Sum.elim zStar (fun j => SupportTerm.along incl (rep (Sum.inl (occ j)))))
+        (Sum.elim zStar (fun j => EMTerm.along incl (rep (Sum.inl (occ j)))))
         (Sum.elim (fun i => repX (Sum.elim a v i))
           (fun j => repX (X.le (Finset.subset_univ _) (occ j).2)))) :
     PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar κ := by
   intro γ occ rq hrq hγ hlt σ hσ hσinf hX hJ
   have N0 := H occ hγ hlt
-  have N1 : Tm.E.NatDiagAll SD (Sum.elim zStar (fun j => SupportTerm.along incl (rq j)))
+  have N1 : Tm.E.NatDiagAll SD (Sum.elim zStar (fun j => EMTerm.along incl (rq j)))
       (Sum.elim (fun i => repX (Sum.elim a v i))
         (fun j => repX (X.le (Finset.subset_univ _) (occ j).2))) :=
-    (Tm.E.natPlacementRel SD).trans _ _ _ (OrderPresentation.NatDiagAll.of_realize_eq _ _ (by
+    (Tm.E.natPlacementRel SD).trans _ _ _ (EMBlueprint.NatDiagAll.of_realize_eq _ _ (by
       rintro (i | j)
       · rfl
-      · show Tm.E.realize (SupportTerm.along incl (rq j)) =
-          Tm.E.realize (SupportTerm.along incl (rep (Sum.inl (occ j))))
+      · show Tm.E.realize (EMTerm.along incl (rq j)) =
+          Tm.E.realize (EMTerm.along incl (rep (Sum.inl (occ j))))
         rw [← Tm.E.realize_along, ← Tm.E.realize_along, hrq j, hrep])) N0
   have hEc : Model.card (Tm.E.obj (d.Vertex Finset.univ)) = Model.card (X.vertex Finset.univ) :=
     (Cardinal.mk_congr (pX.iso Finset.univ).toEquiv).symm
@@ -1472,22 +1472,22 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_rl_layout {K : AbstractElementaryClass.{u}} {D : MinimalData K}
+theorem infra_12_2_rl_layout {K : AbstractElementaryClass.{u}} {D : MinimalTypeData K}
     (Tm : PointedOrderTemplate D) {n : ℕ} {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ}
     (htop : (Finset.univ : Finset (Fin n)) ∈ L) (d : TiledOrders Tm.J₀ σ')
     {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
     (pY : TiledPresentation Tm d PY) :
-    ∃ q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
+    ∃ q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
       (∀ o, Tm.E.realize (q0 o) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2))) ∧
       ∀ o k, d.tileOf ((q0 o).pos k).1 ≠ some (topSlot σ' htop) := by
   classical
   have hrep : ∀ o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
-      ∃ r : SupportTerm Tm.E.lab Tm.E.arity (d.Vertex o.1.1),
+      ∃ r : EMTerm Tm.E.lab Tm.E.arity (d.Vertex o.1.1),
         Tm.E.realize r = pY.iso o.1.1 (h.onFace o.1.1 o.1.2 o.2) :=
     fun o => Tm.E.realize_surjective _
   choose r hr using hrep
-  refine ⟨fun o => SupportTerm.along (d.incl (Finset.subset_univ o.1.1)) (r o), fun o => ?_,
+  refine ⟨fun o => EMTerm.along (d.incl (Finset.subset_univ o.1.1)) (r o), fun o => ?_,
     fun o k hk => ?_⟩
   · rw [← Tm.E.realize_along, hr]
     exact (pY.comm _ _).symm
@@ -1518,27 +1518,27 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_rl_match {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+theorem infra_12_2_rl_match {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+    {D : MinimalTypeData K} (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
     {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
     {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
     (pY : TiledPresentation Tm d PY) (μ : Cardinal.{u}) (hω : aleph0 < μ) {α β : Type u}
     (a : α → (X.vertex Finset.univ).carrier) (b : α → (Y.vertex Finset.univ).carrier)
     (v : β → (X.vertex Finset.univ).carrier)
-    (rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (rb : α → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hrb : ∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i))
     {Jstar : Type u} [LinearOrder Jstar] [Nonempty Jstar] (incl : d.Vertex Finset.univ ↪o Jstar)
-    (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar)
+    (zStar : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity Jstar)
     (hpl : PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar μ)
-    (q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
     (hq0 : ∀ o, Tm.E.realize (q0 o) =
       pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)))
-    (z : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
-    (hzold : ∀ i, SupportTerm.along incl (z (Sum.inl i)) = SupportTerm.along incl (rb i))
+    (z : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+    (hzold : ∀ i, EMTerm.along incl (z (Sum.inl i)) = EMTerm.along incl (rb i))
     (hz : ∀ {ι : Type u} (q : ι → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)) (κ : Cardinal.{u})
       (hq : #((α ⊕ β) ⊕ ι) ≤ κ), aleph0 ≤ κ → κ < μ →
         SameNaturalDiagram K Tm.E SD κ hq (Sum.elim z (fun k => q0 (q k)))
-          (Sum.elim zStar (fun k => SupportTerm.along incl (q0 (q k))))) :
+          (Sum.elim zStar (fun k => EMTerm.along incl (q0 (q k))))) :
     BoundaryMatch SD h μ (Sum.elim a v)
       (Sum.elim b (fun j => (pY.iso Finset.univ).symm (Tm.E.realize (z (Sum.inr j))))) := by
   intro γ occ hlt σ hσ hσinf hX hY
@@ -1553,7 +1553,7 @@ theorem infra_12_2_rl_match {K : AbstractElementaryClass.{u}} [CategoricalUnboun
   have S1 := hpl occ (fun i => q0 (occ i)) (fun i => hq0 (occ i)) hγ hlt σ hσ hσinf hX hJs
   have hκ : #((α ⊕ β) ⊕ γ) ⊔ aleph0 < μ := max_lt hlt hω
   have N0 := hz occ _ le_sup_left le_sup_right hκ
-  have N1 := OrderPresentation.NatDiagAll.of_one le_sup_right N0
+  have N1 := EMBlueprint.NatDiagAll.of_one le_sup_right N0
   have S2 := (N1 σ hσinf hσ).same hσinf hJ hJs hMJ hMJs
   have S3 := SD.trans hσ (X.inK _) hMJs hMJ hX hJs hJ _ _ _ S1 (SD.symm hσ hMJ hMJs hJ hJs _ _ S2)
   have hzr : ∀ i, Tm.E.realize (z (Sum.inl i)) = Tm.E.realize (rb i) := fun i =>
@@ -1597,8 +1597,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_step_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+theorem infra_12_2_step_zero (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
     {L : Set (Finset (Fin 0))} (hL : Admissible 0 L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D 0 L μ := by
@@ -1667,20 +1667,20 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_unionmap {K : AbstractElementaryClass.{u}} (SD : StableDiagram K) {n : ℕ}
+theorem infra_12_2_act_unionmap {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K) {n : ℕ}
     {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (h : PrescribedBoundaryIso K X Y)
-    (μ : Cardinal.{u}) (hμ : ls K + aleph0 < μ)
-    (hXc : SD.t (ls K + aleph0) ≤ Model.card (X.vertex Finset.univ))
-    (hYc : SD.t (ls K + aleph0) ≤ Model.card (Y.vertex Finset.univ))
+    (μ : Cardinal.{u}) (hμ : lsNumber K + aleph0 < μ)
+    (hXc : SD.t (lsNumber K + aleph0) ≤ Model.card (X.vertex Finset.univ))
+    (hYc : SD.t (lsNumber K + aleph0) ≤ Model.card (Y.vertex Finset.univ))
     {ι : Type u} (a : ι → (X.vertex Finset.univ).carrier) (b : ι → (Y.vertex Finset.univ).carrier)
     (ha : Function.Surjective a) (hb : Function.Surjective b)
     (hm : ∀ F : Set ι, F.Finite → BoundaryMatch SD h μ (fun i : F => a i) (fun i : F => b i)) :
     ∃ e : (X.vertex Finset.univ).carrier ≃[K.τ] (Y.vertex Finset.univ).carrier,
       ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (x : (X.vertex s).carrier),
         e (X.le (Finset.subset_univ s) x) = Y.le (Finset.subset_univ s) (h.onFace s hs x) := by
-  have infra_12_2_act_atomic {K : AbstractElementaryClass.{u}} (SD : StableDiagram K)
+  have infra_12_2_act_atomic {K : AbstractElementaryClass.{u}} (SD : StabilizedTypeDiagram K)
       {σ : Cardinal.{u}} {α : Type u} {M N : Model K.τ} (hα : #α ≤ σ) (hσ : aleph0 ≤ σ)
-      (hls : ls K ≤ σ) (hM : K.Mem M) (hN : K.Mem N)
+      (hls : lsNumber K ≤ σ) (hM : K.Mem M) (hN : K.Mem N)
       (hMc : SD.t σ ≤ Model.card M) (hNc : SD.t σ ≤ Model.card N)
       (xs : α → M.carrier) (ys : α → N.carrier) (hs : SD.same hα hM hN hMc hNc xs ys) :
       (∀ {k : ℕ} (f : K.τ.Functions k) (is : Fin k → α) (j : α),
@@ -1705,12 +1705,12 @@ theorem infra_12_2_act_unionmap {K : AbstractElementaryClass.{u}} (SD : StableDi
       simp only [hxs, hys]
       rw [h1, h2]
   classical
-  have hσ0 : aleph0 ≤ ls K + aleph0 := le_add_left le_rfl
-  have hls : ls K ≤ ls K + aleph0 := le_add_right le_rfl
+  have hσ0 : aleph0 ≤ lsNumber K + aleph0 := le_add_left le_rfl
+  have hls : lsNumber K ≤ lsNumber K + aleph0 := le_add_right le_rfl
   -- the joint diagram of a finite part of the family with a finite occurrence list
   have hS : ∀ (F : Set ι) (hF : F.Finite) {γ : Type u} [Finite γ]
       (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
-      ∃ hc : #(↥F ⊕ γ) ≤ ls K + aleph0,
+      ∃ hc : #(↥F ⊕ γ) ≤ lsNumber K + aleph0,
         SD.same hc (X.inK Finset.univ) (Y.inK Finset.univ) hXc hYc
           (Sum.elim (fun i : F => a i) (fun i => X.le (Finset.subset_univ _) (occ i).2))
           (Sum.elim (fun i : F => b i) (fun i => Y.le (Finset.subset_univ _)
@@ -1852,8 +1852,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
     {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : (Finset.univ : Finset (Fin n)) ∈ L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ (σ' : ActiveLabel L ↪ ℕ) (d : TiledOrders Tm.J₀ σ'), d.IsAt μ →
@@ -1866,38 +1866,38 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
           (b : α → (Y.vertex Finset.univ).carrier), #α < μ → BoundaryMatch SD h μ a b →
         ∀ v : β → (X.vertex Finset.univ).carrier, #β < μ →
-        ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
+        ∀ rb : α → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
           (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
         (∀ κ < μ, ∃ (Jstar : Type u) (_ : LinearOrder Jstar) (_ : Nonempty Jstar)
             (incl : d.Vertex Finset.univ ↪o Jstar)
-            (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
-            (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) ∧
+            (zStar : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity Jstar),
+            (∀ i, zStar (Sum.inl i) = EMTerm.along incl (rb i)) ∧
             PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar κ) →
         ∃ (Jstar : Type u) (_ : LinearOrder Jstar) (_ : Nonempty Jstar)
             (incl : d.Vertex Finset.univ ↪o Jstar)
-            (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
-            (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) ∧
+            (zStar : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity Jstar),
+            (∀ i, zStar (Sum.inl i) = EMTerm.along incl (rb i)) ∧
             PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar μ := by
-  have infra_12_2_id_agree {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-      {D : MinimalData K} (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+  have infra_12_2_id_agree {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+      {D : MinimalTypeData K} (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
       {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
       {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
       (pY : TiledPresentation Tm d PY) (μ : Cardinal.{u}) {ζ : Type u}
       (x : ζ → (X.vertex Finset.univ).carrier) {J₁ J₂ : Type u} [LinearOrder J₁] [Nonempty J₁]
       [LinearOrder J₂] [Nonempty J₂] (incl₁ : d.Vertex Finset.univ ↪o J₁)
-      (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₁)
-      (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
+      (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → EMTerm Tm.E.lab Tm.E.arity J₁)
+      (z₂ : ζ → EMTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
       (h₁ : PlacedMatch SD h μ Tm.E incl₁ (pY.iso Finset.univ) x z₁ κ)
       (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
       {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
-      (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+      (rq : γ → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
       (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
         (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
       (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
       (hX : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (X.vertex Finset.univ))
       (hJ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ))) :
-      Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
-        (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))) := by
+      Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => EMTerm.along incl₁ (rq i)))
+        (Sum.elim z₂ (fun i => EMTerm.along incl₂ (rq i))) := by
     have hσinf : aleph0 ≤ #(ζ ⊕ γ) ⊔ aleph0 := le_sup_right
     have hσ : #(ζ ⊕ γ) ≤ #(ζ ⊕ γ) ⊔ aleph0 := le_sup_left
     have hJ₁ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj J₁) :=
@@ -1910,32 +1910,32 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     have S2 := h₂ occ rq hrq hγ hlt _ hσ hσinf hX hJ₂
     have S12 := SD.trans hσ hM₁ (X.inK _) hM₂ hJ₁ hX hJ₂ _ _ _
       (SD.symm hσ (X.inK _) hM₁ hX hJ₁ _ _ S1) S2
-    exact OrderPresentation.NatDiagAll.of_one hσinf
+    exact EMBlueprint.NatDiagAll.of_one hσinf
       (sameNaturalDiagram_of_same_realize (E := Tm.E) (D := SD) hσinf incl₁ incl₂ _ _ hJ₁ hJ₂ hM₁ hM₂
         S12)
-  have infra_12_2_id_back {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-      {D : MinimalData K} (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+  have infra_12_2_id_back {K : AbstractElementaryClass.{u}} [CategoricalInUnboundedlyMany K]
+      {D : MinimalTypeData K} (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
       {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
       {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
       (pY : TiledPresentation Tm d PY) (μ : Cardinal.{u}) {ζ : Type u}
       (x : ζ → (X.vertex Finset.univ).carrier) {J₁ J₂ : Type u} [LinearOrder J₁] [Nonempty J₁]
       [LinearOrder J₂] [Nonempty J₂] (incl₁ : d.Vertex Finset.univ ↪o J₁)
-      (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₁)
-      (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
+      (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → EMTerm Tm.E.lab Tm.E.arity J₁)
+      (z₂ : ζ → EMTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
       (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
       (hXJ : Model.card (X.vertex Finset.univ) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ)))
       {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
-      (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+      (rq : γ → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
       (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
         (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
       (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
-      (hN : Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
-        (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))))
+      (hN : Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => EMTerm.along incl₁ (rq i)))
+        (Sum.elim z₂ (fun i => EMTerm.along incl₂ (rq i))))
       (σ : Cardinal.{u}) (hσ : #(ζ ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
       (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ)) (hJ : SD.t σ ≤ Model.card (Tm.E.obj J₁)) :
       SD.same hσ (X.inK Finset.univ) (orderPresentation_obj_mem Tm.E J₁) hX hJ
         (Sum.elim x (fun i => X.le (Finset.subset_univ _) (occ i).2))
-        (fun k => Tm.E.realize (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)) k)) := by
+        (fun k => Tm.E.realize (Sum.elim z₁ (fun i => EMTerm.along incl₁ (rq i)) k)) := by
     have hJJ : Model.card (Tm.E.obj (d.Vertex Finset.univ)) ≤ Model.card (Tm.E.obj J₂) :=
       Cardinal.mk_le_of_injective (Tm.E.map incl₂).injective
     have hJ₂ : SD.t σ ≤ Model.card (Tm.E.obj J₂) := hX.trans (hXJ.trans hJJ)
@@ -1979,20 +1979,20 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   have hincl1 : incl1.trans F1 = incl := by
     ext x; exact (hF x).symm
   let incl' : TiledOrder Tm.J₀ H ↪o Is := φ.symm.toOrderEmbedding.trans incl
-  let c : α → SupportTerm Tm.E.lab Tm.E.arity (TiledOrder Tm.J₀ H) :=
-    fun i => SupportTerm.along φ.toOrderEmbedding (rb i)
+  let c : α → EMTerm Tm.E.lab Tm.E.arity (TiledOrder Tm.J₀ H) :=
+    fun i => EMTerm.along φ.toOrderEmbedding (rb i)
   have hφ : φ.toOrderEmbedding.trans incl' = incl := by
     ext x; simp [incl']
-  have hc : ∀ i, SupportTerm.along incl' (c i) = SupportTerm.along incl (rb i) := by
+  have hc : ∀ i, EMTerm.along incl' (c i) = EMTerm.along incl (rb i) := by
     intro i
-    show SupportTerm.along (φ.toOrderEmbedding.trans incl') (rb i) = _
+    show EMTerm.along (φ.toOrderEmbedding.trans incl') (rb i) = _
     rw [hφ]
-  have hz0 : ∀ i, SupportTerm.along F0 (z0 (Sum.inl i)) = SupportTerm.along incl (rb i) := by
+  have hz0 : ∀ i, EMTerm.along F0 (z0 (Sum.inl i)) = EMTerm.along incl (rb i) := by
     intro i; rw [hold0 i]; rfl
-  have hz1 : ∀ i, SupportTerm.along F1 (z1 (Sum.inl i)) = SupportTerm.along incl (rb i) := by
-    intro i; rw [hold1 i, SupportTerm.along_trans, hincl1]
-  let t : β → SupportTerm Tm.E.lab Tm.E.arity Is := fun j => SupportTerm.along F0 (z0 (Sum.inr j))
-  let s : β → SupportTerm Tm.E.lab Tm.E.arity Is := fun j => SupportTerm.along F1 (z1 (Sum.inr j))
+  have hz1 : ∀ i, EMTerm.along F1 (z1 (Sum.inl i)) = EMTerm.along incl (rb i) := by
+    intro i; rw [hold1 i, EMTerm.along_trans, hincl1]
+  let t : β → EMTerm Tm.E.lab Tm.E.arity Is := fun j => EMTerm.along F0 (z0 (Sum.inr j))
+  let s : β → EMTerm Tm.E.lab Tm.E.arity Is := fun j => EMTerm.along F1 (z1 (Sum.inr j))
   let N := Tm.E.natPlacementRel SD
   let ρ : ∀ {ι : Type u}, (β ⊕ α) ⊕ ι → (α ⊕ β) ⊕ ι := fun k => Sum.map Sum.swap id k
   have key := h125 μ hμ5 m 𝒜 H hTcard incl' σ τ (le_max_left _ _) le_rfl (le_max_right _ _) hσμ
@@ -2001,7 +2001,7 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     intro ι q hq hquery
     -- each designated-part query term is the transport of a boundary occurrence
     have hocc : ∀ i : ι, ∃ o : Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier,
-        Tm.E.realize (SupportTerm.along
+        Tm.E.realize (EMTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) (q i).2) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)) := by
       intro i
@@ -2009,8 +2009,8 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       obtain ⟨x, hx⟩ := infra_12_2_id_query_in Tm d h pY φ s0 hs0 (q i).1.1 hA (q i).2
       exact ⟨⟨⟨s0, hs0⟩, x⟩, hx⟩
     choose occ' hocc' using hocc
-    let rq' : ι → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ) := fun i =>
-      SupportTerm.along ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) (q i).2
+    let rq' : ι → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ) := fun i =>
+      EMTerm.along ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) (q i).2
     have hιμ : #ι < μ := hq.trans_lt hgστ
     have hlt' : #((α ⊕ β) ⊕ ι) < μ := hsum3 ha hv hιμ
     have hlt'' : #((α ⊕ β) ⊕ ι) ⊔ aleph0 < μ := max_lt hlt' hω
@@ -2021,31 +2021,31 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       (by rw [hEJ]; exact ht'.le)
     have N2 := N.along _ _ F0 F1 N1
     have N3 := N.reindex _ _ (fun k => ρ k) N2
-    have e1 : (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl' (c b)))
-        (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2)) =
-        fun k => SupportTerm.along F0
-          (Sum.elim z0 (fun i => SupportTerm.along incl0 (rq' i)) (ρ k)) := by
+    have e1 : (Sum.elim (Sum.elim t (fun b => EMTerm.along incl' (c b)))
+        (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2)) =
+        fun k => EMTerm.along F0
+          (Sum.elim z0 (fun i => EMTerm.along incl0 (rq' i)) (ρ k)) := by
       funext k
       rcases k with (j | i) | i
       · rfl
       · exact (hc i).trans (hz0 i).symm
       · rfl
-    have e2 : (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl' (c b)))
-        (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2)) =
-        fun k => SupportTerm.along F1
-          (Sum.elim z1 (fun i => SupportTerm.along incl1 (rq' i)) (ρ k)) := by
+    have e2 : (Sum.elim (Sum.elim s (fun b => EMTerm.along incl' (c b)))
+        (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2)) =
+        fun k => EMTerm.along F1
+          (Sum.elim z1 (fun i => EMTerm.along incl1 (rq' i)) (ρ k)) := by
       funext k
       rcases k with (j | i) | i
       · rfl
       · exact (hc i).trans (hz1 i).symm
-      · show _ = SupportTerm.along (incl1.trans F1) (rq' i)
+      · show _ = EMTerm.along (incl1.trans F1) (rq' i)
         rw [hincl1]; rfl
     rw [e1, e2]
     exact N3 _ ((le_max_right _ _).trans (le_self_add.trans le_self_add)) hquery
   -- the query of the goal, represented in designated parts
-  have hout : ∀ i : γ, ∃ q : Σ A : 𝒜, SupportTerm Tm.E.lab Tm.E.arity
+  have hout : ∀ i : γ, ∃ q : Σ A : 𝒜, EMTerm Tm.E.lab Tm.E.arity
       ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A.1),
-      Tm.E.realize (SupportTerm.along
+      Tm.E.realize (EMTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) q.2) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _)
           (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
@@ -2059,37 +2059,37 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     simp only [Cardinal.lift_id]
     exact add_le_add (add_le_add (le_max_left _ _) le_rfl) le_rfl
   have K1 := key #γ γ q hquery hγlt
-  have K2 : N.R _ _ := OrderPresentation.NatDiagAll.of_one
+  have K2 : N.R _ _ := EMBlueprint.NatDiagAll.of_one
     ((le_max_right _ _).trans (le_self_add.trans le_self_add)) K1
   have K3 := N.reindex _ _ (fun k : (α ⊕ β) ⊕ γ => Sum.map Sum.swap id k) K2
-  have hreal : ∀ i, Tm.E.realize (SupportTerm.along
+  have hreal : ∀ i, Tm.E.realize (EMTerm.along
       (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2) =
-      Tm.E.realize (SupportTerm.along incl (rq i)) := by
+      Tm.E.realize (EMTerm.along incl (rq i)) := by
     intro i
-    show Tm.E.realize (SupportTerm.along incl (SupportTerm.along
+    show Tm.E.realize (EMTerm.along incl (EMTerm.along
       ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) (q i).2)) = _
     rw [← Tm.E.realize_along incl, hq i, ← hrq i, Tm.E.realize_along]
-  have L0 : N.R (fun k => SupportTerm.along F0
-      (Sum.elim z0 (fun i => SupportTerm.along incl0 (rq i)) k))
-      (fun k => Sum.elim (Sum.elim t (fun b => SupportTerm.along incl' (c b)))
-        (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2)
+  have L0 : N.R (fun k => EMTerm.along F0
+      (Sum.elim z0 (fun i => EMTerm.along incl0 (rq i)) k))
+      (fun k => Sum.elim (Sum.elim t (fun b => EMTerm.along incl' (c b)))
+        (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2)
         (Sum.map Sum.swap id k)) := by
-    refine OrderPresentation.NatDiagAll.of_realize_eq _ _ ?_
+    refine EMBlueprint.NatDiagAll.of_realize_eq _ _ ?_
     rintro ((i | j) | i)
     · exact congrArg Tm.E.realize ((hz0 i).trans (hc i).symm)
     · rfl
     · exact (hreal i).symm
-  have L1 : N.R (fun k => Sum.elim (Sum.elim s (fun b => SupportTerm.along incl' (c b)))
-        (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2)
+  have L1 : N.R (fun k => Sum.elim (Sum.elim s (fun b => EMTerm.along incl' (c b)))
+        (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Is)) (q i).2)
         (Sum.map Sum.swap id k))
-      (fun k => SupportTerm.along F1
-        (Sum.elim z1 (fun i => SupportTerm.along incl1 (rq i)) k)) := by
-    refine OrderPresentation.NatDiagAll.of_realize_eq _ _ ?_
+      (fun k => EMTerm.along F1
+        (Sum.elim z1 (fun i => EMTerm.along incl1 (rq i)) k)) := by
+    refine EMBlueprint.NatDiagAll.of_realize_eq _ _ ?_
     rintro ((i | j) | i)
     · exact congrArg Tm.E.realize ((hc i).trans (hz1 i).symm)
     · rfl
     · refine (hreal i).trans ?_
-      show _ = Tm.E.realize (SupportTerm.along (incl1.trans F1) (rq i))
+      show _ = Tm.E.realize (EMTerm.along (incl1.trans F1) (rq i))
       rw [hincl1]
   have L2 := N.trans _ _ _ (N.trans _ _ _ L0 K3) L1
   have L3 := N.of_along _ _ F0 F1 L2
@@ -2120,15 +2120,15 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) :
+theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) :
     ∃ g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}, ∃ T : Set Cardinal.{u},
       EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ∀ {n : ℕ} {L : Set (Finset (Fin n))} (σ' : ActiveLabel L ↪ ℕ)
         (d : TiledOrders Tm.J₀ σ'), d.IsRationallyTiledAt μ → #(d.Vertex Finset.univ) = μ →
       ∀ (X Y : GeometricSystem K n L) (PY : Y.IsPointed D) (h : PrescribedBoundaryIso K X Y)
         (pY : TiledPresentation Tm d PY)
-        (q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ)),
+        (q0 : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ)),
         (∀ o, Tm.E.realize (q0 o) =
           pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2))) →
         LayoutTestingBound K Tm.E SD q0 μ g := by
@@ -2145,25 +2145,25 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   intro Istar _ _ incl α β σ τ hσinf hα hβ hσμ hτμ t s c hyp ι q κ hq hκinf hκμ
   let N := Tm.E.natPlacementRel SD
   let incl' : TiledOrder Tm.J₀ H ↪o Istar := φ.symm.toOrderEmbedding.trans incl
-  let c' : β → SupportTerm Tm.E.lab Tm.E.arity (TiledOrder Tm.J₀ H) :=
-    fun b => SupportTerm.along φ.toOrderEmbedding (c b)
+  let c' : β → EMTerm Tm.E.lab Tm.E.arity (TiledOrder Tm.J₀ H) :=
+    fun b => EMTerm.along φ.toOrderEmbedding (c b)
   have hφ : φ.toOrderEmbedding.trans incl' = incl := by
     ext x; simp [incl']
-  have hc : ∀ b, SupportTerm.along incl' (c' b) = SupportTerm.along incl (c b) := by
+  have hc : ∀ b, EMTerm.along incl' (c' b) = EMTerm.along incl (c b) := by
     intro b
-    show SupportTerm.along (φ.toOrderEmbedding.trans incl') (c b) = _
+    show EMTerm.along (φ.toOrderEmbedding.trans incl') (c b) = _
     rw [hφ]
   -- realizations of designated-part terms read in Istar
   have hpr : ∀ (A : Finset (Fin m))
-      (r : SupportTerm Tm.E.lab Tm.E.arity ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A))
+      (r : EMTerm Tm.E.lab Tm.E.arity ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A))
       (o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)),
-      Tm.E.realize (SupportTerm.along
+      Tm.E.realize (EMTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)) →
-      Tm.E.realize (SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) r) =
-        Tm.E.realize (SupportTerm.along incl (q0 o)) := by
+      Tm.E.realize (EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) r) =
+        Tm.E.realize (EMTerm.along incl (q0 o)) := by
     intro A r o hr
-    show Tm.E.realize (SupportTerm.along incl (SupportTerm.along
+    show Tm.E.realize (EMTerm.along incl (EMTerm.along
       ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) r)) = _
     rw [← Tm.E.realize_along incl, hr, ← hq0 o, Tm.E.realize_along]
   have key := h125 μ hμ5 m 𝒜 H hTcard incl' σ τ hα hβ hσinf hσμ hτμ hJ0 (hgμ σ τ hσμ hτμ) t s c'
@@ -2171,7 +2171,7 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   case hyp =>
     intro ι' q' hq' hquery
     have hocc : ∀ i : ι', ∃ o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
-        Tm.E.realize (SupportTerm.along
+        Tm.E.realize (EMTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) (q' i).2) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)) := by
       intro i
@@ -2179,22 +2179,22 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
       obtain ⟨x, hx⟩ := infra_12_2_id_query_in Tm d h pY φ s0 hs0 (q' i).1.1 hA (q' i).2
       exact ⟨⟨⟨s0, hs0⟩, x⟩, hx⟩
     choose occ' hocc' using hocc
-    have H1 : N.R _ _ := OrderPresentation.NatDiagAll.of_one
+    have H1 : N.R _ _ := EMBlueprint.NatDiagAll.of_one
       ((hσinf.trans le_self_add).trans le_self_add) (hyp occ' hq' hquery)
-    have L0 : N.R (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl' (c' b)))
-          (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) (q' i).2))
-        (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-          (fun i => SupportTerm.along incl (q0 (occ' i)))) := by
-      refine OrderPresentation.NatDiagAll.of_realize_eq _ _ ?_
+    have L0 : N.R (Sum.elim (Sum.elim t (fun b => EMTerm.along incl' (c' b)))
+          (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) (q' i).2))
+        (Sum.elim (Sum.elim t (fun b => EMTerm.along incl (c b)))
+          (fun i => EMTerm.along incl (q0 (occ' i)))) := by
+      refine EMBlueprint.NatDiagAll.of_realize_eq _ _ ?_
       rintro ((j | b) | i)
       · rfl
       · exact congrArg Tm.E.realize (hc b)
       · exact hpr _ _ _ (hocc' i)
-    have L1 : N.R (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-          (fun i => SupportTerm.along incl (q0 (occ' i))))
-        (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl' (c' b)))
-          (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) (q' i).2)) := by
-      refine OrderPresentation.NatDiagAll.of_realize_eq _ _ ?_
+    have L1 : N.R (Sum.elim (Sum.elim s (fun b => EMTerm.along incl (c b)))
+          (fun i => EMTerm.along incl (q0 (occ' i))))
+        (Sum.elim (Sum.elim s (fun b => EMTerm.along incl' (c' b)))
+          (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) (q' i).2)) := by
+      refine EMBlueprint.NatDiagAll.of_realize_eq _ _ ?_
       rintro ((j | b) | i)
       · rfl
       · exact congrArg Tm.E.realize (hc b).symm
@@ -2202,9 +2202,9 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     exact (N.trans _ _ _ (N.trans _ _ _ L0 H1) L1) _
       ((hσinf.trans le_self_add).trans le_self_add) hquery
   -- the query of the goal, represented in designated parts
-  have hout : ∀ i : ι, ∃ q'' : Σ A : 𝒜, SupportTerm Tm.E.lab Tm.E.arity
+  have hout : ∀ i : ι, ∃ q'' : Σ A : 𝒜, EMTerm Tm.E.lab Tm.E.arity
       ↥(TiledOrder.part (J₀ := Tm.J₀) (H := H) A.1),
-      Tm.E.realize (SupportTerm.along
+      Tm.E.realize (EMTerm.along
           ((OrderEmbedding.subtype _).trans φ.symm.toOrderEmbedding) q''.2) =
         pY.iso Finset.univ (Y.le (Finset.subset_univ _)
           (h.onFace (q i).1.1 (q i).1.2 (q i).2)) := by
@@ -2215,22 +2215,22 @@ theorem infra_12_2_rl_bound (K : AbstractElementaryClass.{u}) [CategoricalUnboun
   choose q'' hq'' using hout
   have hquery : #((α ⊕ β) ⊕ ι) ≤ σ + τ + κ := hq.trans le_add_self
   have K1 := key κ ι q'' hquery hκμ
-  have K2 : N.R _ _ := OrderPresentation.NatDiagAll.of_one
+  have K2 : N.R _ _ := EMBlueprint.NatDiagAll.of_one
     ((hσinf.trans le_self_add).trans le_self_add) K1
-  have L0 : N.R (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl (c b)))
-        (fun i => SupportTerm.along incl (q0 (q i))))
-      (Sum.elim (Sum.elim t (fun b => SupportTerm.along incl' (c' b)))
-        (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) (q'' i).2)) := by
-    refine OrderPresentation.NatDiagAll.of_realize_eq _ _ ?_
+  have L0 : N.R (Sum.elim (Sum.elim t (fun b => EMTerm.along incl (c b)))
+        (fun i => EMTerm.along incl (q0 (q i))))
+      (Sum.elim (Sum.elim t (fun b => EMTerm.along incl' (c' b)))
+        (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) (q'' i).2)) := by
+    refine EMBlueprint.NatDiagAll.of_realize_eq _ _ ?_
     rintro ((j | b) | i)
     · rfl
     · exact congrArg Tm.E.realize (hc b).symm
     · exact (hpr _ _ _ (hq'' i)).symm
-  have L1 : N.R (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl' (c' b)))
-        (fun i => SupportTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) (q'' i).2))
-      (Sum.elim (Sum.elim s (fun b => SupportTerm.along incl (c b)))
-        (fun i => SupportTerm.along incl (q0 (q i)))) := by
-    refine OrderPresentation.NatDiagAll.of_realize_eq _ _ ?_
+  have L1 : N.R (Sum.elim (Sum.elim s (fun b => EMTerm.along incl' (c' b)))
+        (fun i => EMTerm.along (((OrderEmbedding.subtype _).trans incl' : _ ↪o Istar)) (q'' i).2))
+      (Sum.elim (Sum.elim s (fun b => EMTerm.along incl (c b)))
+        (fun i => EMTerm.along incl (q0 (q i)))) := by
+    refine EMBlueprint.NatDiagAll.of_realize_eq _ _ ?_
     rintro ((j | b) | i)
     · rfl
     · exact congrArg Tm.E.realize (hc b)
@@ -2261,14 +2261,14 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_inactive_bij (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+theorem infra_12_2_inactive_bij (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) :
     ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
       ∀ {n : ℕ} {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (PX : X.IsPointed D)
         {t a : Finset (Fin n)} (ha : IsLargestActive L t a),
         lam ≤ Model.card (X.vertex a) → Function.Bijective (X.le ha.2.1) := by
-  have infra_12_2_inactive_points (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+  have infra_12_2_inactive_points (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
       {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
       {t a : Finset (Fin n)} (ha : IsLargestActive L t a)
       (hcard : D.lam0 ≤ Model.card (X.vertex a)) :
@@ -2347,7 +2347,7 @@ section
 - source: source/openai-tex/build/sections/12-geometric-boundaries.tex:488-492
 - step: (f7) realization: a placement with the prescribed comparison on every bounded query, retaining the old tuple whose representations avoid an unoccupied convex strip of cardinality µ in the top-only tile, is realized by Lemma 12.6 by a tuple of the actual target top satisfying (15) for the larger tuple.
 - excerpt: aec.tex 4784 "Apply Lemma 12.6 to this substrip. It realizes the placed comparison by a tuple v⁺ inside the actual target, retaining a⁺ and satisfying (15) for the larger tuple. This completes the forward step."
-- note: Split (Dec 15, REPAIR OF STUB DECOMPOSITION) into `infra_12_2_rl_layout`, `infra_12_2_rl_bound`, `infra_12_2_rl_match`; the assembly below is proved: take the boundary layout (representing terms of the boundary occurrences, outside the top-only tile, hence outside the strip), its testing bound g from Lemma 12.5, apply Lemma 12.6 (`infra_12_6_remaining` at g) to the strip with the old coordinates retained, and read the realized tuple in the target top. REPAIR OF STUB DECOMPOSITION (Dec 15): the stub also takes `d.IsRationallyTiledAt μ` (output of `infra_12_2_fw_datum` in the same proof, needed to read the layout as Lemma 12.5's) and `CategoricalUnbounded K` (a standing hypothesis of Theorem 12.2's proof); no paper hypothesis added. Original note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_act_forward` (tiled datum `infra_12_2_fw_datum`, presentation `infra_12_2_fw_present` with `infra_12_2_fw_present_transport`, unoccupied strip `infra_12_2_fw_strip`, local possibility `infra_12_2_fw_local`, padded placement at one test size `infra_12_2_fw_pad`, identification at the Lemma 12.5 bound `infra_12_2_fw_ident`, realization by Lemma 12.6 `infra_12_2_fw_realize`, and the assembly); no hypothesis beyond the forward step's own, except the outputs of the earlier steps of the same proof.
+- note: Split (Dec 15, REPAIR OF STUB DECOMPOSITION) into `infra_12_2_rl_layout`, `infra_12_2_rl_bound`, `infra_12_2_rl_match`; the assembly below is proved: take the boundary layout (representing terms of the boundary occurrences, outside the top-only tile, hence outside the strip), its testing bound g from Lemma 12.5, apply Lemma 12.6 (`infra_12_6_remaining` at g) to the strip with the old coordinates retained, and read the realized tuple in the target top. REPAIR OF STUB DECOMPOSITION (Dec 15): the stub also takes `d.IsRationallyTiledAt μ` (output of `infra_12_2_fw_datum` in the same proof, needed to read the layout as Lemma 12.5's) and `CategoricalInUnboundedlyMany K` (a standing hypothesis of Theorem 12.2's proof); no paper hypothesis added. Original note: stub (Dec 15), REPAIR OF STUB DECOMPOSITION: piece of `infra_12_2_act_forward` (tiled datum `infra_12_2_fw_datum`, presentation `infra_12_2_fw_present` with `infra_12_2_fw_present_transport`, unoccupied strip `infra_12_2_fw_strip`, local possibility `infra_12_2_fw_local`, padded placement at one test size `infra_12_2_fw_pad`, identification at the Lemma 12.5 bound `infra_12_2_fw_ident`, realization by Lemma 12.6 `infra_12_2_fw_realize`, and the assembly); no hypothesis beyond the forward step's own, except the outputs of the earlier steps of the same proof.
 -/
 
 
@@ -2386,8 +2386,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_succ_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (n : ℕ)
+theorem infra_12_2_succ_inactive (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (n : ℕ)
     {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) (htop : Finset.univ ∉ L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D (n + 1) L μ := by
@@ -2473,8 +2473,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (SD : StabilizedTypeDiagram K) {n : ℕ}
     {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) (htop : Finset.univ ∈ L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m < n + 1, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
@@ -2524,9 +2524,9 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
       rw [Ne, Cardinal.lift_eq_zero]; exact Cardinal.mk_ne_zero_iff.2 hne
     rw [mul_comm, Cardinal.mul_eq_left hμ (hfin.le.trans hμ) hpos]
     exact Cardinal.add_eq_right hμ hJ₀
-  have infra_12_2_fw_local (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-      (SD : StableDiagram K) {n : ℕ} {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
+  have infra_12_2_fw_local (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0)
+      (SD : StabilizedTypeDiagram K) {n : ℕ} {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, ∀ (X Y : GeometricSystem K (n + 1) L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
           X.UniformAt μ → Y.UniformAt μ →
@@ -2543,14 +2543,14 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
                   (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
                   (Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) := by
     classical
-    haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
+    haveI : HasArbitrarilyLargeModels K := arbitrarilyLarge_of_categoricalUnbounded K
     obtain ⟨Tc, hTc, hcard⟩ := infra_12_2_act_card K D hD hD0 hls0 hL
     refine ⟨_, ((hTc.inter (infra_12_2_act_tclosed SD)).tail
-      (Order.succ (ls K ⊔ aleph0))).countableCofinality, ?_⟩
+      (Order.succ (lsNumber K ⊔ aleph0))).countableCofinality, ?_⟩
     rintro μ ⟨⟨⟨hμc, hμt⟩, hμl⟩, hcof⟩ X Y PX PY hXu hYu h hPt α β a b hab v γ occ hlt
-    have hlμ : ls K ⊔ aleph0 < μ := Order.succ_le_iff.mp hμl
+    have hlμ : lsNumber K ⊔ aleph0 < μ := Order.succ_le_iff.mp hμl
     have hω : aleph0 < μ := le_sup_right.trans_lt hlμ
-    have hls : ls K < μ := le_sup_left.trans_lt hlμ
+    have hls : lsNumber K < μ := le_sup_left.trans_lt hlμ
     have hXc : Model.card (X.vertex Finset.univ) = μ := hcard μ hμc X PX hXu
     have hYc : Model.card (Y.vertex Finset.univ) = μ := hcard μ hμc Y PY hYu
     -- the boundary parameters of the request with the old tuple form one bounded list
@@ -2573,8 +2573,8 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
     · simpa using he (Sum.inl i)
     · rfl
     · simpa using he (Sum.inr k)
-  have infra_12_2_fw_present (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+  have infra_12_2_fw_present (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) {n : ℕ}
       {L : Set (Finset (Fin n))} (hL : Admissible n L) :
       ∃ Tm : PointedOrderTemplate D, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, #Tm.J₀ < μ ∧
@@ -2601,8 +2601,8 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
       fun s hs _ => Classical.choice (Cardinal.eq.1 (hpc s hs))
     obtain ⟨f, hfb, -, -⟩ := (h119 μ hμ9).1 P Y PP PY hPu hYu e0 he0 e
     exact infra_12_2_fw_present_transport Tm d f hfb pP
-  have infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+  have infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
       {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : (Finset.univ : Finset (Fin n)) ∈ L) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, ∀ (σ' : ActiveLabel L ↪ ℕ) (d : TiledOrders Tm.J₀ σ'), d.IsAt μ →
@@ -2614,7 +2614,7 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
             {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
             (b : α → (Y.vertex Finset.univ).carrier), #α < μ → BoundaryMatch SD h μ a b →
           ∀ v : β → (X.vertex Finset.univ).carrier, #β < μ →
-          ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
+          ∀ rb : α → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
             (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
           (∀ {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier), #((α ⊕ β) ⊕ γ) < μ →
             ∃ c : β → (Y.vertex Finset.univ).carrier,
@@ -2626,8 +2626,8 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
                   (Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))) →
           ∀ κ < μ, ∃ (Jstar : Type u) (_ : LinearOrder Jstar) (_ : Nonempty Jstar)
               (incl : d.Vertex Finset.univ ↪o Jstar)
-              (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
-              (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) ∧
+              (zStar : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity Jstar),
+              (∀ i, zStar (Sum.inl i) = EMTerm.along incl (rb i)) ∧
               PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar κ := by
     classical
     obtain ⟨T, hT, hTμ⟩ := infra_12_2_pad_levels K SD
@@ -2645,7 +2645,7 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
     have hζμ : #(α ⊕ β) < μ := by
       rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le ha hv
     let σ : Cardinal.{u} := max #(α ⊕ β) aleph0
-    let bb : Cardinal.{u} := max (ls K) aleph0
+    let bb : Cardinal.{u} := max (lsNumber K) aleph0
     let κ' : Cardinal.{u} := max (max (max κ #α) σ) bb
     have hσμ : σ < μ := max_lt hζμ hμ0
     have hbbμ : bb < μ := max_lt hls hμ0
@@ -2665,12 +2665,12 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
     haveI : Nonempty P.J := ⟨P.f (Classical.arbitrary _)⟩
     -- the old coordinates are realized at their old values (aec.tex 4782 "keeping the old tuple fixed")
     have hακ' : #α ≤ κ' := le_max_of_le_left (le_max_of_le_left (le_max_right _ _))
-    have hold : ∀ i, Tm.E.realize (P.z (Sum.inl i)) = Tm.E.realize (SupportTerm.along P.f (rb i)) := by
+    have hold : ∀ i, Tm.E.realize (P.z (Sum.inl i)) = Tm.E.realize (EMTerm.along P.f (rb i)) := by
       intro i
       have H := hP hακ' (Sum.inr : α → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α)
-      exact OrderPresentation.NatDiagAll.realize_eq H (c₁ := Sum.inl (Sum.inl i)) (c₂ := Sum.inr i) rfl
-    let zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity P.J :=
-      Sum.elim (fun i => SupportTerm.along P.f (rb i)) (fun j => P.z (Sum.inr j))
+      exact EMBlueprint.NatDiagAll.realize_eq H (c₁ := Sum.inl (Sum.inl i)) (c₂ := Sum.inr i) rfl
+    let zStar : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity P.J :=
+      Sum.elim (fun i => EMTerm.along P.f (rb i)) (fun j => P.z (Sum.inr j))
     refine ⟨P.J, inferInstance, inferInstance, P.f, zStar, fun i => rfl, ?_⟩
     refine infra_12_2_pad_match K D SD Tm d X Y PX PY h pX pY a v repX hrepX rep (fun o => hrepB o)
       μ P.f zStar κ ?_
@@ -2687,16 +2687,16 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
         (Sum.map id Sum.inl c)) = Sum.elim (fun i => repX (Sum.elim a v i))
           (fun j => repX (X.le (Finset.subset_univ _) (occ j).2)) := by
       funext c; rcases c with c | c <;> rfl
-    have hL : ∀ c, Tm.E.realize (Sum.elim zStar (fun j => SupportTerm.along P.f (rep (Sum.inl (occ j)))) c) =
+    have hL : ∀ c, Tm.E.realize (Sum.elim zStar (fun j => EMTerm.along P.f (rep (Sum.inl (occ j)))) c) =
         Tm.E.realize (P.joint (fun j => rep (p j)) (Sum.map id Sum.inl c)) := by
       rintro ((i | j) | g)
       · exact (hold i).symm
       · rfl
       · rfl
     exact (Tm.E.natPlacementRel SD).trans _ _ _
-      (OrderPresentation.NatDiagAll.of_realize_eq _ _ hL) (hR ▸ H)
-  have infra_12_2_fw_realize (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) :
+      (EMBlueprint.NatDiagAll.of_realize_eq _ _ hL) (hR ▸ H)
+  have infra_12_2_fw_realize (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+      (D : MinimalTypeData K) (SD : StabilizedTypeDiagram K) (Tm : PointedOrderTemplate D) :
       ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
         ∀ μ ∈ T, ∀ {n : ℕ} {L : Set (Finset (Fin n))} (σ' : ActiveLabel L ↪ ℕ)
           (htop : (Finset.univ : Finset (Fin n)) ∈ L) (d : TiledOrders Tm.J₀ σ'),
@@ -2706,13 +2706,13 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
           {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
           (b : α → (Y.vertex Finset.univ).carrier) (v : β → (X.vertex Finset.univ).carrier),
           #α < μ → #β < μ →
-        ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
+        ∀ rb : α → EMTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
           (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
         ∀ V : Set (d.Vertex Finset.univ), V.OrdConnected → #V = μ →
           (∀ p ∈ V, d.tileOf p.1 = some (topSlot σ' htop)) → (∀ i k, (rb i).pos k ∉ V) →
         ∀ {Jstar : Type u} [LinearOrder Jstar] [Nonempty Jstar] (incl : d.Vertex Finset.univ ↪o Jstar)
-          (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
-          (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) →
+          (zStar : α ⊕ β → EMTerm Tm.E.lab Tm.E.arity Jstar),
+          (∀ i, zStar (Sum.inl i) = EMTerm.along incl (rb i)) →
           PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar μ →
           ∃ w : β → (Y.vertex Finset.univ).carrier,
             BoundaryMatch SD h μ (Sum.elim a v) (Sum.elim b w) := by
@@ -2801,8 +2801,8 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_backward (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+theorem infra_12_2_act_backward (K : AbstractElementaryClass.{u}) [CategoricalInUnboundedlyMany K]
+    (D : MinimalTypeData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : lsNumber K ≤ D.lam0) (SD : StabilizedTypeDiagram K) {n : ℕ}
     {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) (htop : Finset.univ ∈ L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, (∀ m < n + 1, ∀ L' : Set (Finset (Fin m)), Admissible m L' →

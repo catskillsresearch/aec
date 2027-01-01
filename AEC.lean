@@ -1,17 +1,17 @@
 module
 
 public import AEC.Section1.AbstractElementaryClass
-public import AEC.Section1.ArbitrarilyLarge
+public import AEC.Section1.ArbitrarilyLargeModels
 public import AEC.Section1.Categorical
-public import AEC.Section1.CategoricalTail
+public import AEC.Section1.EventuallyCategorical
 public import AEC.Section1.ChainUnion
-public import AEC.Section1.Language
+public import AEC.Section1.Vocabulary
 public import AEC.Section1.LoewenheimSkolem
 public import AEC.Section1.Model
 public import AEC.Section1.OrdinalChain
 public import AEC.Section1.Results
-public import AEC.Section1.UnboundedCategoricity
-public import AEC.Section1.UniformThreshold
+public import AEC.Section1.CategoricalInUnboundedlyMany
+public import AEC.Section1.EventualCategoricityThreshold
 public import AEC.Section2.AtomCode
 public import AEC.Section2.CategoricitySpectrum
 public import AEC.Section2.CodedInclusion
@@ -26,7 +26,7 @@ public import AEC.Section2.DirectedSystem
 public import AEC.Section2.Enumeration
 public import AEC.Section2.FamilyCode
 public import AEC.Section2.FiniteHull
-public import AEC.Section2.OrderPresentation
+public import AEC.Section2.EMBlueprint
 public import AEC.Section2.Partition
 public import AEC.Section2.PartitionBound
 public import AEC.Section2.Presentation
@@ -37,7 +37,7 @@ public import AEC.Section2.SmallCode
 public import AEC.Section2.SmallModel
 public import AEC.Section2.SmallPair
 public import AEC.Section2.SpectrumBound
-public import AEC.Section2.SupportTerm
+public import AEC.Section2.EMTerm
 public import AEC.Section2.ValidCode
 public import AEC.Section3.AdditivelyIndecomposable
 public import AEC.Section3.Balanced
@@ -75,7 +75,7 @@ public import AEC.Section4.DesignatedTesting
 public import AEC.Section4.Prop43BAF
 public import AEC.Section4.RankSlice
 public import AEC.Section4.Results
-public import AEC.Section4.StableDiagram
+public import AEC.Section4.StabilizedTypeDiagram
 public import AEC.Section4.TypeUWitness
 public import AEC.Section4.UniformTesting
 public import AEC.Section5.EligibleLevel
@@ -106,7 +106,7 @@ public import AEC.Section6.MajorityValue
 public import AEC.Section6.ProductType
 public import AEC.Section6.Results
 public import AEC.Section6.TestCardinal
-public import AEC.Section6.TupleOver
+public import AEC.Section6.GaloisTypeRep
 public import AEC.Section6.UniformApproximations
 public import AEC.Section6.StationaryFreeExtension
 public import AEC.Section6.BoundedProducts
@@ -215,7 +215,7 @@ public import AEC.Section9.FaceFamily
 public import AEC.Section9.Results
 public import AEC.Section10.Forces
 public import AEC.Section10.GeomClosure
-public import AEC.Section10.MinimalData
+public import AEC.Section10.MinimalTypeData
 public import AEC.Section10.FixedDiagram
 public import AEC.Section10.PointSet
 public import AEC.Section10.PointedModel
