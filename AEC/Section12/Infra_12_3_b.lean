@@ -119,42 +119,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : Finset.univ ∉ L) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
-          ExactBoundaryLiftingAt D m L' μ) →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
-          #α < μ →
-          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
-            (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
-            (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
-            SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
-              (fun i => X.le (Finset.subset_univ _) (occ i).2)
-              (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
-  cases n with
-  | zero =>
-    exfalso
-    obtain ⟨a, ha⟩ := hL.exists_largest (Finset.univ : Finset (Fin 0))
-    apply htop
-    rw [Finset.univ_eq_empty, ← Finset.eq_empty_of_isEmpty a]
-    exact ha.1
-  | succ m =>
-    obtain ⟨T, hT, hlift⟩ := infra_12_2_succ_inactive K D hD hD0 hls0 m hL htop
-    refine ⟨T, hT, ?_⟩
-    intro μ hμ _ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc
-    obtain ⟨e, hes, -, hagree, hsq⟩ := hlift μ hμ X Y PX PY hX hY h hh
-    refine SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf
-      (hes _) ?_
-    intro i
-    show e Finset.univ (X.le _ (occ i).2) = _
-    rw [hsq (occ i).1.1 Finset.univ (Finset.subset_univ _) (occ i).2,
-      hagree (occ i).1.1 (occ i).1.2 (occ i).2]
 
 end
 end AEC
@@ -208,116 +172,6 @@ theorem faceAxes_exists_map {m : ℕ} {s t : Finset (Fin m)} (h : t ⊆ s) :
     obtain ⟨j, rfl⟩ := this
     exact ⟨j, hx, rfl⟩
 
-theorem infra_12_3_plus_face (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L)
-    (hup : UpwardClosed L Q) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
-      (∀ m' < m + 1, ∀ L' : Set (Finset (Fin m')), Admissible m' L' →
-          ExactBoundaryLiftingAt D m' L' μ) →
-      ∀ {C Y R R' : GeometricSystem K m L} (PC : C.IsPointed D) (PY : Y.IsPointed D)
-        (PR : R.IsPointed D) (PR' : R'.IsPointed D), C.UniformAt μ → Y.UniformAt μ →
-        R.UniformAt μ → R'.UniformAt μ →
-        ∀ (i : GeometricArrow K C Y), i.IsPointed PC PY → i.IsStepOfShape Q μ →
-        ∀ (r : GeometricArrow K R R'), r.IsPointed PR PR' → r.IsStepOfShape Q μ →
-        ∀ (b : PrescribedBoundaryIso K C R), b.IsPointed PC PR →
-        ∀ (s : Finset (Fin m)) (hs : s ≠ Finset.univ)
-          (β : ∀ t, t ⊂ s → (Y.vertex t).carrier ≃[K.τ] (R'.vertex t).carrier),
-          (∀ t ht, K.Strong (β t ht).toEmbedding) →
-          (∀ t ht (a : D.M0.carrier), β t ht (PY.copy t a) = PR'.copy t a) →
-          (∀ t ht (htu : t ≠ Finset.univ) (x : (C.vertex t).carrier),
-            β t ht (i.onVertex t x) = r.onVertex t (b.onFace t htu x)) →
-          (∀ t t' (ht : t ⊂ s) (ht' : t' ⊂ s) (htt : t ⊆ t') (y : (Y.vertex t).carrier),
-            β t' ht' (Y.le htt y) = R'.le htt (β t ht y)) →
-          ∃ βs : (Y.vertex s).carrier ≃[K.τ] (R'.vertex s).carrier,
-            K.Strong βs.toEmbedding ∧ (∀ a : D.M0.carrier, βs (PY.copy s a) = PR'.copy s a) ∧
-            (∀ x : (C.vertex s).carrier, βs (i.onVertex s x) = r.onVertex s (b.onFace s hs x)) ∧
-            ∀ t (ht : t ⊂ s) (y : (Y.vertex t).carrier),
-              βs (Y.le ht.subset y) = R'.le ht.subset (β t ht y) := by
-  have hTu : EligibleSubclass Set.univ (Set.univ : Set Cardinal.{u}) :=
-    ⟨fun _ _ => trivial, fun κ => ⟨κ, le_rfl, trivial⟩, ⟨fun _ _ _ => trivial⟩⟩
-  refine ⟨eligibleTail Set.univ D.lam0, hTu.tail D.lam0, fun μ hμT hlift => ?_⟩
-  have hμ : D.lam0 ≤ μ := hμT.2
-  intro C Y R R' PC PY PR PR' hC hY hR hR' i hi hiQ r hr hrQ b hb s hs β hβs hβp hβe hβc
-  let ι : Fin s.card ↪o Fin m := s.orderEmbOfFin rfl
-  have hιs : (Finset.univ : Finset (Fin s.card)).map ι.toEmbedding = s := faceAxes_map_univ s
-  have hk : s.card < m := by
-    have := Finset.card_lt_card (Finset.ssubset_univ_iff.2 hs)
-    simpa using this
-  have hA : Admissible s.card (restrictFamily ι L) := infra_11_5_restrict_admissible hL ι
-  have hQ' : restrictFamily ι Q ⊆ restrictFamily ι L := fun t ht => hQ ht
-  have hup' : UpwardClosed (restrictFamily ι L) (restrictFamily ι Q) := fun t t' ht htt ht' =>
-    hup _ _ ht (Finset.map_subset_map.2 htt) ht'
-  have hne : ∀ t : Finset (Fin s.card), t.map ι.toEmbedding ≠ Finset.univ := fun t h =>
-    hs (Finset.eq_univ_of_forall fun x => by
-      have hx : x ∈ t.map ι.toEmbedding := h ▸ Finset.mem_univ x
-      rw [← hιs]; exact Finset.map_subset_map.2 (Finset.subset_univ t) hx)
-  have hlt : ∀ t : Finset (Fin s.card), t ≠ Finset.univ → t.map ι.toEmbedding ⊂ s := fun t ht =>
-    by
-      have h1 := (Finset.map_ssubset_map (f := ι.toEmbedding)).2 (Finset.ssubset_univ_iff.2 ht)
-      rwa [hιs] at h1
-  obtain ⟨i', hi'v, hi'p, hi'Q⟩ := infra_12_3_pf_restrict K D hD hls0 hμ PC PY hC hY i hi hiQ ι hA
-  obtain ⟨r', hr'v, hr'p, hr'Q⟩ := infra_12_3_pf_restrict K D hD hls0 hμ PR PR' hR hR' r hr hrQ ι hA
-  obtain ⟨Z1, PZ1, hZ1, a1, b1, ha1, hb1, hab1, hpa1, hpb1⟩ :=
-    infra_12_3_pf_glue K D hD hls0 hA hQ' hup' _ _ ⟨hC.1, fun t ht => hC.2 _ _⟩
-      ⟨hY.1, fun t ht => hY.2 _ _⟩ i' hi'p hi'Q
-  obtain ⟨Z2, PZ2, hZ2, a2, b2, ha2, hb2, hab2, hpa2, hpb2⟩ :=
-    infra_12_3_pf_glue K D hD hls0 hA hQ' hup' _ _ ⟨hR.1, fun t ht => hR.2 _ _⟩
-      ⟨hR'.1, fun t ht => hR'.2 _ _⟩ r' hr'p hr'Q
-  let α : ∀ t, ((C.restrictAxes ι hA).vertex t).carrier ≃[K.τ] ((R.restrictAxes ι hA).vertex t).carrier :=
-    fun t => b.onFace (t.map ι.toEmbedding) (hne t)
-  let β' : ∀ t, t ≠ Finset.univ →
-      ((Y.restrictAxes ι hA).vertex t).carrier ≃[K.τ] ((R'.restrictAxes ι hA).vertex t).carrier :=
-    fun t ht => β (t.map ι.toEmbedding) (hlt t ht)
-  obtain ⟨h, hhp, hcast, hwith⟩ := infra_12_3_pf_boundary K D _ _ _ _ i' r' PZ1 PZ2 a1 b1 a2 b2
-    ha1 hb1 hab1 hpa1 hpb1 ha2 hb2 hab2 hpa2 hpb2 α (fun t c => hb _ _ c)
-    (fun {t t'} htt x => DFunLike.congr_fun (b.comm _ _ (hne t) (hne t') _) x) β'
-    (fun t ht c => hβp _ _ c) (fun t t' ht ht' htt y => hβc _ _ _ _ _ y)
-    (fun t ht x => by
-      show β _ _ (i'.onVertex t x) = r'.onVertex t (b.onFace _ _ x)
-      rw [hi'v, hr'v]
-      exact hβe _ _ (hne t) x)
-  obtain ⟨e, hes, hep, heh, hec⟩ := hlift (s.card + 1) (by omega) _ (Admissible.step hA hQ' hup')
-    Z1 Z2 PZ1 PZ2 hZ1 hZ2 h hhp
-  obtain ⟨βt, hβts, hβtp, hβtf, hβtc⟩ := infra_12_3_pf_readoff K D _ _ _ _ i' r' PZ1 PZ2 a1 b1 a2 b2
-    ha1 hb1 hab1 hpa1 hpb1 ha2 hb2 hab2 hpa2 hpb2 α (fun t c => hb _ _ c)
-    (fun {t t'} htt x => DFunLike.congr_fun (b.comm _ _ (hne t) (hne t') _) x) β'
-    (fun t ht c => hβp _ _ c) (fun t t' ht ht' htt y => hβc _ _ _ _ _ y)
-    (fun t ht x => by
-      show β _ _ (i'.onVertex t x) = r'.onVertex t (b.onFace _ _ x)
-      rw [hi'v, hr'v]
-      exact hβe _ _ (hne t) x) h hcast hwith e hep heh hec
-  let βu : (Y.vertex (Finset.univ.map ι.toEmbedding)).carrier ≃[K.τ]
-      (R'.vertex (Finset.univ.map ι.toEmbedding)).carrier := βt
-  let βs : (Y.vertex s).carrier ≃[K.τ] (R'.vertex s).carrier :=
-    (R'.leEquiv hιs).comp (βu.comp (Y.leEquiv hιs).symm)
-  have hβs : ∀ y, βs y = R'.le hιs.le (βt (Y.le hιs.ge y)) := fun y => rfl
-  refine ⟨βs, strong_of_equiv K βs (Y.inK s), fun a => ?_, fun x => ?_, fun t ht y => ?_⟩
-  · rw [hβs, show Y.le hιs.ge (PY.copy s a) = PY.copy _ a from
-      DFunLike.congr_fun (PY.copy_comm hιs.ge) a]
-    rw [show βt (PY.copy _ a) = PR'.copy _ a from hβtp a]
-    exact DFunLike.congr_fun (PR'.copy_comm hιs.le) a
-  · rw [hβs]
-    have h1 : Y.le hιs.ge (i.onVertex s x) = i'.onVertex Finset.univ (C.le hιs.ge x) := by
-      rw [hi'v]
-      exact (DFunLike.congr_fun (i.comm hιs.ge) x).symm
-    rw [h1]
-    erw [hβtf (C.le hιs.ge x)]
-    have h2 : α Finset.univ (C.le hιs.ge x) = R.le hιs.ge (b.onFace s hs x) :=
-      DFunLike.congr_fun (b.comm _ _ hs (hne _) hιs.ge) x
-    rw [h2, hr'v]
-    erw [show r.onVertex _ (R.le hιs.ge (b.onFace s hs x)) =
-      R'.le hιs.ge (r.onVertex s (b.onFace s hs x)) from DFunLike.congr_fun (r.comm hιs.ge) _]
-    rw [infra_11_5_le_le R' hιs.ge hιs.le (Finset.Subset.refl s), R'.le_refl]
-    rfl
-  · obtain ⟨t', rfl⟩ := faceAxes_exists_map ht.subset
-    have ht' : t' ≠ Finset.univ := by
-      rintro rfl
-      exact (ne_of_ssubset ht) hιs
-    rw [hβs, infra_11_5_le_le Y ht.subset hιs.ge (Finset.map_subset_map.2 (Finset.subset_univ t'))]
-    rw [show βt (Y.le (Finset.map_subset_map.2 (Finset.subset_univ t')) y) =
-      R'.le (Finset.map_subset_map.2 (Finset.subset_univ t')) (β _ ht y) from hβtc t' ht' y]
-    exact infra_11_5_le_le R' _ _ _ _
 
 end
 end AEC
@@ -342,124 +196,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_ret_iso {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
-    {L : Set (Finset (Fin m))} (W : WorkingScheme K (glShape m)) (Gb : GLSchemeBase W D m L)
-    {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) {α : Type u} {X C : GeometricSystem K m L}
-    (PX : X.IsPointed D) (PC : C.IsPointed D) (hX : X.UniformAt μ) (hC : C.UniformAt μ)
-    (g : GeometricArrow K X C) (hg : g.IsPointed PX PC)
-    (f : α → (X.vertex Finset.univ).carrier) (hα : #α < μ) :
-    ∃ ψ : PointedSystemEmb PC PX, (∀ t, Function.Bijective (ψ.onVertex t)) ∧
-      ∀ a, ψ.onVertex Finset.univ (g.onVertex Finset.univ (f a)) = f a := by
-  classical
-  -- realize X and C as objects of the working scheme (aec.tex 4332, 4428)
-  obtain ⟨Xh, φX, hφXp, hφXb, hφXpc⟩ := Gb.realize μ hμ X PX hX
-  obtain ⟨Ch, φC, hφCp, hφCb, hφCpc⟩ := Gb.realize μ hμ C PC hC
-  obtain ⟨ψX, hψXb, hψXpc, hψφ, hφψ⟩ := GeometricArrow.exists_inverse φX hφXb hφXpc
-  have hψXp : ∀ t a, ψX.onVertex t ((Gb.P Xh).copy t a) = PX.copy t a := fun t a => by
-    rw [← show φX.onVertex t (PX.copy t a) = (Gb.P Xh).copy t a from
-      DFunLike.congr_fun (hφXp t) a, hψφ]
-  -- the pointed map Xh → Ch induced by g
-  let m1 : PointedSystemMap (Gb.P Xh) (Gb.P Ch) :=
-    { onVertex := fun t => (φC.onVertex t).comp ((g.onVertex t).comp (ψX.onVertex t))
-      onVertex_strong := fun t => K.strong_trans _ _
-        (K.strong_trans _ _ (ψX.onVertex_strong t) (g.onVertex_strong t)) (φC.onVertex_strong t)
-      comm := fun {s t} hst => by
-        ext x
-        show φC.onVertex t (g.onVertex t (ψX.onVertex t ((Gb.G Xh).le hst x))) =
-          (Gb.G Ch).le hst (φC.onVertex s (g.onVertex s (ψX.onVertex s x)))
-        rw [show ψX.onVertex t ((Gb.G Xh).le hst x) = X.le hst (ψX.onVertex s x) from
-            DFunLike.congr_fun (ψX.comm hst) x,
-          show g.onVertex t (X.le hst (ψX.onVertex s x)) = C.le hst (g.onVertex s (ψX.onVertex s x))
-            from DFunLike.congr_fun (g.comm hst) _]
-        exact DFunLike.congr_fun (φC.comm hst) _
-      pointed := fun t => by
-        ext a
-        show φC.onVertex t (g.onVertex t (ψX.onVertex t ((Gb.P Xh).copy t a))) = (Gb.P Ch).copy t a
-        rw [hψXp, show g.onVertex t (PX.copy t a) = PC.copy t a from DFunLike.congr_fun (hg t) a]
-        exact DFunLike.congr_fun (hφCp t) a
-      extends_witness := ⟨(Gb.G Xh).piece, (Gb.G Ch).piece, (Gb.P Xh).piece_witnessing,
-        (Gb.P Ch).piece_witnessing, fun s hs => by
-          rintro _ ⟨x, hx, rfl⟩
-          rw [← hφCpc s hs]
-          refine ⟨g.onVertex s (ψX.onVertex s x), g.extends_piece s hs ⟨_, ?_, rfl⟩, rfl⟩
-          rw [← hψXpc s hs]; exact ⟨x, hx, rfl⟩⟩ }
-  obtain ⟨sf, hag⟩ := Gb.arrow_exists μ μ hμ hμ Xh Ch m1
-  have hsf : W.permitted (X := Xh) (Y := Ch) sf := (Gb.permitted_iff μ μ hμ hμ Xh Ch sf).2 ⟨m1, hag⟩
-  -- the list f as occurrences at the top vertex of Xh
-  let v0 := (Gb.F Xh).vertex.symm Finset.univ
-  have hv0 : (Gb.F Xh).vertex v0 = Finset.univ := (Gb.F Xh).vertex.apply_symm_apply _
-  let f' : α → Occurrence K (glShape m) (W.asSystem hμ Xh) := fun a =>
-    ⟨v0, ((Gb.F Xh).carrier v0).symm (castCarrier hv0.symm (φX.onVertex Finset.univ (f a)))⟩
-  -- the return isomorphism (aec.tex 4708; Claim 11.10's bounded-tuple homogeneity)
-  obtain ⟨d, hdi, hdf⟩ := infra_11_10_tb_return_iso W sf hsf f' hα
-  have hdp : W.permitted (X := Ch) (Y := Xh) d := W.structural_iso Ch Xh d hdi
-  have hdb := W.isStructIso_bijective Ch Xh d hdi
-  obtain ⟨dP, hdag⟩ := (Gb.permitted_iff μ μ hμ hμ Ch Xh d).1 hdp
-  have hcb : ∀ {Z : GeometricSystem K m L} {s t : Finset (Fin m)} (h : s = t),
-      Function.Bijective (castCarrier (Y := Z) h) := by
-    intro Z s t h; subst h; exact ⟨fun a b hab => hab, fun y => ⟨y, rfl⟩⟩
-  have hdPb : ∀ t, Function.Bijective (dP.onVertex t) := by
-    intro t
-    obtain ⟨v, rfl⟩ := (Gb.F Ch).vertex.surjective t
-    obtain ⟨h1, e1⟩ := hdag v
-    have hcomp : (castCarrier h1 ∘ dP.onVertex ((Gb.F Ch).vertex v)) ∘ ((Gb.F Ch).carrier v) =
-        ((Gb.F Xh).carrier v) ∘ d.onVertex v := by
-      funext x; exact (e1 x).symm
-    have hb : Function.Bijective (((Gb.F Xh).carrier v) ∘ d.onVertex v) :=
-      ((Gb.F Xh).carrier v).bijective.comp (hdb v)
-    rw [← hcomp, Function.Bijective.of_comp_iff _ ((Gb.F Ch).carrier v).bijective,
-      Function.Bijective.of_comp_iff' (hcb h1)] at hb
-    exact hb
-  -- dP undoes m1 on the list
-  have hret : ∀ a, dP.onVertex Finset.univ (m1.onVertex Finset.univ
-      (φX.onVertex Finset.univ (f a))) = φX.onVertex Finset.univ (f a) := by
-    intro a
-    obtain ⟨h1, e1⟩ := hag v0
-    obtain ⟨h2, e2⟩ := hdag v0
-    have hd := hdf a
-    simp only [SystemArrow.mapOcc, f', Sigma.mk.inj_iff, heq_eq_eq, true_and] at hd
-    have hx0 := congrArg ((Gb.F Xh).carrier v0) hd
-    have hx := (congrArg (fun z => castCarrier h2 (dP.onVertex _ z)) (e1 _)).symm.trans
-      ((e2 _).symm.trans hx0)
-    have key : ∀ (a' b : Finset (Fin m)) (k1 : Finset.univ = a') (k2 : a' = b) (k3 : b = a')
-        (y : ((Gb.G Xh).vertex Finset.univ).carrier) (z : ((Gb.G Xh).vertex a').carrier),
-        z = castCarrier k1 y →
-        castCarrier k3 (dP.onVertex b (castCarrier k2 (m1.onVertex a' z))) = z →
-          dP.onVertex Finset.univ (m1.onVertex Finset.univ y) = y := by
-      intro a' b k1 k2 k3 y z hz hy
-      subst hz; subst k1; subst k2
-      exact hy
-    exact key _ _ hv0.symm h1 h2 _ _ (Equiv.apply_symm_apply _ _) hx
-  let ψE : PointedSystemEmb PC PX :=
-    { onVertex := fun t => (ψX.onVertex t).comp ((dP.onVertex t).comp (φC.onVertex t))
-      onVertex_strong := fun t => K.strong_trans _ _
-        (K.strong_trans _ _ (φC.onVertex_strong t) (dP.onVertex_strong t)) (ψX.onVertex_strong t)
-      comm := fun {s t} hst => by
-        ext x
-        show ψX.onVertex t (dP.onVertex t (φC.onVertex t (C.le hst x))) =
-          X.le hst (ψX.onVertex s (dP.onVertex s (φC.onVertex s x)))
-        rw [show φC.onVertex t (C.le hst x) = (Gb.G Ch).le hst (φC.onVertex s x) from
-            DFunLike.congr_fun (φC.comm hst) x,
-          show dP.onVertex t ((Gb.G Ch).le hst (φC.onVertex s x)) =
-            (Gb.G Xh).le hst (dP.onVertex s (φC.onVertex s x)) from
-            DFunLike.congr_fun (dP.comm hst) _]
-        exact DFunLike.congr_fun (ψX.comm hst) _
-      pointed := fun t => by
-        ext a
-        show ψX.onVertex t (dP.onVertex t (φC.onVertex t (PC.copy t a))) = PX.copy t a
-        rw [show φC.onVertex t (PC.copy t a) = (Gb.P Ch).copy t a from
-            DFunLike.congr_fun (hφCp t) a,
-          show dP.onVertex t ((Gb.P Ch).copy t a) = (Gb.P Xh).copy t a from
-            DFunLike.congr_fun (dP.pointed t) a]
-        exact hψXp t a }
-  refine ⟨ψE, fun t => (hψXb t).comp ((hdPb t).comp (hφCb t)), fun a => ?_⟩
-  show ψX.onVertex _ (dP.onVertex _ (φC.onVertex _ (g.onVertex _ (f a)))) = f a
-  have hm : m1.onVertex Finset.univ (φX.onVertex Finset.univ (f a)) =
-      φC.onVertex _ (g.onVertex _ (f a)) := by
-    show φC.onVertex _ (g.onVertex _ (ψX.onVertex _ (φX.onVertex _ (f a)))) = _
-    rw [hψφ]
-  rw [← hm, hret, hψφ]
 
 end
 end AEC
@@ -508,126 +244,6 @@ open FirstOrder Cardinal
 
 set_option linter.unusedVariables false
 
-theorem infra_12_3_tree_limit (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
-    {α β : Type u} {X : GeometricSystem K m L} {PX : X.IsPointed D}
-    {f : α → (X.vertex Finset.univ).carrier} (hlim : ChainUnionAt D m L μ)
-    {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) (hℓ : Order.IsSuccLimit ℓ)
-    (hcard : ℓ.card < μ) : Nonempty T.TopData := by
-  classical
-  have hcomp : ∀ {A B C : GeometricSystem K m L} (p : GeometricArrow K A B)
-      (q : GeometricArrow K B C) t x, (p.compArrow q).onVertex t x = q.onVertex t (p.onVertex t x) := by
-    intro A B C p q t x; rw [GeometricArrow.compArrow_onVertex]; rfl
-  have hcompP : ∀ {A B C : GeometricSystem K m L} {PA : A.IsPointed D} {PB : B.IsPointed D}
-      {PC : C.IsPointed D} {p : GeometricArrow K A B} {q : GeometricArrow K B C},
-      p.IsPointed PA PB → q.IsPointed PB PC → (p.compArrow q).IsPointed PA PC := by
-    intro A B C PA PB PC p q hp hq t
-    rw [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_assoc, hp t, hq t]
-  have hℓ0 : (0 : Ordinal.{u}) < ℓ := pos_iff_ne_zero.2 hℓ.ne_bot
-  choose U PU hU g hgP hgc hgcov using infra_12_3_tree_limit_branch K D SD hlim T hℓ hcard
-  obtain ⟨R, PR, hR, gR, hgRP, hgRc, hgRcov⟩ := infra_12_3_tree_limit_ref K D SD hlim T hℓ hcard
-  let κ : ∀ {i : Ordinal.{u}}, i < ℓ → ℓ.ToType := fun {i} hi => Ordinal.ToType.mk ⟨i, hi⟩
-  have hκ : ∀ {i : Ordinal.{u}} (hi : i < ℓ), i ≤ limIdx (κ hi) := by
-    intro i hi; simp [κ, limIdx]
-  let incC : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (η : Set.Iio ℓ → Bool),
-      GeometricArrow K (T.C i hi (branchRestrict hi.le η)) (U η) := fun {i} hi η =>
-    (T.incC (hκ hi) (limIdx_lt (κ hi)) (branchRestrict (limIdx_lt (κ hi)).le η)).compArrow
-      (g η (κ hi))
-  let incR : ∀ {i : Ordinal.{u}} (hi : i < ℓ), GeometricArrow K (T.R i hi) R := fun {i} hi =>
-    (T.incR (hκ hi) (limIdx_lt (κ hi))).compArrow (gR (κ hi))
-  -- the arrow from level i agrees with the route through any level above i
-  have hinc : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (η : Set.Iio ℓ → Bool) (k : ℓ.ToType)
-      (hk : i ≤ limIdx k) t x, (incC hi η).onVertex t x =
-        (g η k).onVertex t ((T.incC hk (limIdx_lt k) (branchRestrict (limIdx_lt k).le η)).onVertex t x) := by
-    intro i hi η k hk t x
-    show ((T.incC (hκ hi) (limIdx_lt (κ hi)) (branchRestrict (limIdx_lt (κ hi)).le η)).compArrow
-      (g η (κ hi))).onVertex t x = _
-    refine (hcomp _ _ t x).trans ?_
-    rcases le_total (κ hi) k with h | h
-    · exact (hgc η (κ hi) k h t _).symm.trans (congrArg ((g η k).onVertex t)
-        (T.incC_comp (hκ hi) (limIdx_le h) (limIdx_lt k) (branchRestrict (limIdx_lt k).le η) t x))
-    · exact (congrArg ((g η (κ hi)).onVertex t) (T.incC_comp hk (limIdx_le h) (limIdx_lt (κ hi))
-        (branchRestrict (limIdx_lt (κ hi)).le η) t x).symm).trans (hgc η k (κ hi) h t _)
-  have hincR : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (k : ℓ.ToType) (hk : i ≤ limIdx k) t x,
-      (incR hi).onVertex t x = (gR k).onVertex t ((T.incR hk (limIdx_lt k)).onVertex t x) := by
-    intro i hi k hk t x
-    show ((T.incR (hκ hi) (limIdx_lt (κ hi))).compArrow (gR (κ hi))).onVertex t x = _
-    refine (hcomp _ _ t x).trans ?_
-    rcases le_total (κ hi) k with h | h
-    · exact (hgRc (κ hi) k h t _).symm.trans (congrArg ((gR k).onVertex t)
-        (T.incR_comp (hκ hi) (limIdx_le h) (limIdx_lt k) t x))
-    · exact (congrArg ((gR (κ hi)).onVertex t)
-        (T.incR_comp hk (limIdx_le h) (limIdx_lt (κ hi)) t x).symm).trans (hgRc k (κ hi) h t _)
-  have hincC_comp : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (η : Set.Iio ℓ → Bool)
-      (t : Finset (Fin m))
-      (x : ((T.C i (hij.trans_lt hj) (branchRestrict (hij.trans hj.le) η)).vertex t).carrier),
-      (incC hj η).onVertex t ((T.incC hij hj (branchRestrict hj.le η)).onVertex t x) =
-        (incC (hij.trans_lt hj) η).onVertex t x := by
-    intro i j hij hj η t x
-    exact (hinc hj η (κ hj) (hκ hj) t _).trans ((congrArg ((g η (κ hj)).onVertex t)
-      (T.incC_comp hij (hκ hj) (limIdx_lt (κ hj)) (branchRestrict (limIdx_lt (κ hj)).le η) t x)).trans
-      (hinc (hij.trans_lt hj) η (κ hj) (hij.trans (hκ hj)) t x).symm)
-  have hincR_comp : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (t : Finset (Fin m))
-      (x : ((T.R i (hij.trans_lt hj)).vertex t).carrier),
-      (incR hj).onVertex t ((T.incR hij hj).onVertex t x) = (incR (hij.trans_lt hj)).onVertex t x := by
-    intro i j hij hj t x
-    exact (hincR hj (κ hj) (hκ hj) t _).trans ((congrArg ((gR (κ hj)).onVertex t)
-      (T.incR_comp hij (hκ hj) (limIdx_lt (κ hj)) t x)).trans
-      (hincR (hij.trans_lt hj) (κ hj) (hij.trans (hκ hj)) t x).symm)
-  -- the unions of the boundary maps
-  have hB : ∀ η : Set.Iio ℓ → Bool, ∃ B : PrescribedBoundaryIso K (U η) R,
-      ∀ k (s : Finset (Fin m)) (hs : s ≠ Finset.univ) x,
-        B.onFace s hs ((g η k).onVertex s x) =
-          (gR k).onVertex s ((T.b (limIdx k) (limIdx_lt k)
-            (branchRestrict (limIdx_lt k).le η)).onFace s hs x) := by
-    intro η
-    haveI : Nonempty ℓ.ToType := ⟨κ hℓ0⟩
-    exact infra_12_3_tree_limit_bunion K (fun i j h => T.branchInc η h) (fun i j h => T.refInc h)
-      (g η) gR (hgc η) hgRc (hgcov η) hgRcov
-      (fun k => T.b (limIdx k) (limIdx_lt k) (branchRestrict (limIdx_lt k).le η))
-      (fun i j h s hs x => T.b_comm (limIdx_le h) (limIdx_lt j)
-        (branchRestrict (limIdx_lt j).le η) s hs x)
-  choose B hBg using hB
-  refine ⟨{
-    C := U
-    R := R
-    PC := PU
-    PR := PR
-    C_uniform := hU
-    R_uniform := hR
-    incC := incC
-    incR := incR
-    incC_pointed := fun {i} hi η => hcompP (T.incC_pointed _ _ _) (hgP η (κ hi))
-    incR_pointed := fun {i} hi => hcompP (T.incR_pointed _ _) (hgRP (κ hi))
-    incC_comp := hincC_comp
-    incR_comp := hincR_comp
-    copyF := fun η a => (incC hℓ0 η).onVertex Finset.univ (T.copyF 0 hℓ0 (branchRestrict hℓ0.le η) a)
-    copyF_inc := ?_
-    b := B
-    b_pointed := ?_
-    b_comm := ?_
-    R_step := fun i h => absurd h (hℓ.succ_ne i)
-    testFace := fun i h => absurd h (hℓ.succ_ne i)
-    test := fun i h => absurd h (hℓ.succ_ne i)
-    test_same := fun i h => absurd h (hℓ.succ_ne i)
-    splits := fun i h => absurd h (hℓ.succ_ne i) }⟩
-  · intro i hi η a
-    have h0i : (0 : Ordinal.{u}) ≤ i := zero_le
-    rw [← T.copyF_inc h0i hi (branchRestrict hi.le η) a]
-    exact hincC_comp h0i hi η Finset.univ _
-  · intro η s hs a
-    have h1 := DFunLike.congr_fun (hgP η (κ hℓ0) s) a
-    have h2 := DFunLike.congr_fun (hgRP (κ hℓ0) s) a
-    simp only [FirstOrder.Language.Embedding.comp_apply] at h1 h2
-    rw [← h1, hBg, ← h2]
-    congr 1
-    exact T.b_pointed _ _ _ s hs a
-  · intro i hi η s hs x
-    show (B η).onFace s hs ((incC hi η).onVertex s x) = (incR hi).onVertex s _
-    exact (congrArg ((B η).onFace s hs) (hinc hi η (κ hi) (hκ hi) s x)).trans
-      ((hBg η (κ hi) s hs _).trans ((congrArg ((gR (κ hi)).onVertex s)
-        (T.b_comm (hκ hi) (limIdx_lt (κ hi)) (branchRestrict (limIdx_lt (κ hi)).le η) s hs x)).trans
-        (hincR hi (κ hi) (hκ hi) s _).symm))
 
 end
 end AEC
@@ -851,109 +467,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_fail_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
-    {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
-    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
-      ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
-        (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        ∀ (PXm : (X.lowerLayer hL).IsPointed D), (∀ t, PXm.copy t = PX.copy (castUp m t)) →
-          (X.lowerLayer hL).UniformAt μ →
-          ∃ (P : ∀ s, s ∈ L → Set ((Y.upperLayer hL hQ).vertex s).carrier)
-            (PYp : ((Y.upperLayer hL hQ).repiece P).IsPointed D),
-            (∀ t, PYp.copy t = PY.copy (withLast m t)) ∧
-            ((Y.upperLayer hL hQ).repiece P).UniformAt μ ∧
-            ∃ g : GeometricArrow K (X.lowerLayer hL) ((Y.upperLayer hL hQ).repiece P),
-              (∀ s x, g.onVertex s x = Y.layerMap hL hQ s (h.splitLower hL s x)) ∧
-              g.IsPointed PXm PYp ∧ g.IsStepOfShape Q μ := by
-  have infra_12_3_fail_image_witness (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-      {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
-      (PY : Y.IsPointed D) (e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier)
-      (he_strong : ∀ t, K.Strong (e t).toEmbedding)
-      (he_comm : ∀ (s t : Finset (Fin n)) (hst : s ⊆ t) (x : (X.vertex s).carrier),
-        e t (X.le hst x) = Y.le hst (e s x))
-      (he_pt : ∀ t (a : D.M0.carrier), e t (PX.copy t a) = PY.copy t a)
-      {R : ∀ s, s ∈ L → Set (X.vertex s).carrier} (hR : X.IsWitnessingPartition R) :
-      Y.IsWitnessingPartition (fun s hs => e s '' R s hs) := by
-    have hcX : X.LargeVertices D := fun t => by
-      rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PX.copy t).injective
-    let f : PointedSystemEmb PX PY :=
-      { onVertex := fun t => (e t).toEmbedding
-        onVertex_strong := he_strong
-        comm := fun {s t} hst => by ext x; exact he_comm s t hst x
-        pointed := fun t => by ext a; exact he_pt t a }
-    exact GLObjectCode.imageWitnessEmb hD hls0 hcX f (fun t => (e t).bijective) hR
-  classical
-  obtain ⟨θ, hθ⟩ := infra_11_5_split K D hD hls0 hL
-  refine ⟨max θ ℵ₀, fun μ hμ X Y PX PY hX hY h hh PXm hcm hXm => ?_⟩
-  have hμθ : θ ≤ μ := (le_max_left _ _).trans hμ
-  have hμinf : ℵ₀ ≤ μ := (le_max_right _ _).trans hμ
-  obtain ⟨PYm, PYp, hcYm, hcYp, hYm, hYp, gY, hgY, hgYp, hpe, hQc, hnQ⟩ :=
-    hθ μ hμθ Q hQ hup Y PY hY
-  let e := h.splitLower hL
-  have he_comm : ∀ (s t : Finset (Fin m)) (hst : s ⊆ t) (x : ((X.lowerLayer hL).vertex s).carrier),
-      e t ((X.lowerLayer hL).le hst x) = (Y.lowerLayer hL).le hst (e s x) := fun s t hst x =>
-    DFunLike.congr_fun (h.comm _ _ (castUp_ne_univ s) (castUp_ne_univ t) (castUp_mono hst)) x
-  have he_pt : ∀ t (a : D.M0.carrier), e t (PXm.copy t a) = PYm.copy t a := fun t a => by
-    rw [hcm, hcYm]; exact hh _ _ a
-  let R := fun s (hs : s ∈ L) => e s '' (X.lowerLayer hL).piece s hs
-  have hR : (Y.lowerLayer hL).IsWitnessingPartition R :=
-    infra_12_3_fail_image_witness K hD hls0 PXm PYm e (fun s => h.onFace_strong _ _) he_comm
-      he_pt PXm.piece_witnessing
-  obtain ⟨hw, hdisj⟩ := infra_11_10_tb_exchange K hD hls0 PYm PYp gY hgYp
-    (fun s hs => Y.upperComplement s hs) hpe R hR
-  let P := fun s (hs : s ∈ L) => gY.onVertex s '' R s hs ∪ Y.upperComplement s hs
-  let PYp' : ((Y.upperLayer hL hQ).repiece P).IsPointed D := PYp.repiece P hw
-  have hcXm : (X.lowerLayer hL).LargeVertices D := fun t => by
-    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PXm.copy t).injective
-  let f : PointedSystemEmb PXm PYp' :=
-    { onVertex := fun t => (gY.onVertex t).comp (e t).toEmbedding
-      onVertex_strong := fun t => K.strong_trans _ _ (h.onFace_strong _ _) (gY.onVertex_strong t)
-      comm := fun {s t} hst => by
-        ext x
-        show gY.onVertex t (e t ((X.lowerLayer hL).le hst x)) =
-          (Y.upperLayer hL hQ).le hst (gY.onVertex s (e s x))
-        rw [he_comm]
-        exact DFunLike.congr_fun (gY.comm hst) (e s x)
-      pointed := fun t => by
-        ext a
-        show gY.onVertex t (e t (PXm.copy t a)) = PYp.copy t a
-        rw [he_pt]
-        exact DFunLike.congr_fun (hgYp t) a }
-  have himg : ∀ s (hs : s ∈ L), f.onVertex s '' (X.lowerLayer hL).piece s hs =
-      gY.onVertex s '' R s hs := fun s hs => by
-    rw [← Set.image_comp]; rfl
-  let g := f.toGeometricArrow hD hls0 hcXm (fun s hs => by
-    rw [himg]; exact Set.subset_union_left)
-  have hcp : ∀ s (hs : s ∈ L), g.complementaryPiece s hs = Y.upperComplement s hs := by
-    intro s hs
-    show P s hs \ f.onVertex s '' (X.lowerLayer hL).piece s hs = _
-    erw [himg s hs]
-    exact Set.union_sdiff_cancel_left (Set.disjoint_iff.mp (hdisj s hs))
-  refine ⟨P, PYp', fun t => hcYp t, ⟨hYp.1, fun s hs => ?_⟩, g, fun s x => ?_, fun t => f.pointed t,
-    ⟨hQ, hup, fun s hs hq => ?_, fun s hs hq => ?_⟩⟩
-  · show #(P s hs) = μ
-    have hA : #(gY.onVertex s '' R s hs) = μ := by
-      rw [Cardinal.mk_image_eq (gY.onVertex s).injective, Cardinal.mk_image_eq (e s).injective,
-        (X.lowerLayer hL).piece_card, hXm.2 s hs]
-    have hB : #(Y.upperComplement s hs) ≤ μ := by
-      by_cases hq : s ∈ Q
-      · exact (hQc s hs hq).le
-      · rw [hnQ s hs hq]; simp
-    apply le_antisymm
-    · calc #(P s hs) ≤ #(gY.onVertex s '' R s hs) + #(Y.upperComplement s hs) :=
-            Cardinal.mk_union_le _ _
-        _ ≤ μ + μ := add_le_add hA.le hB
-        _ = μ := Cardinal.add_eq_self hμinf
-    · rw [← hA]; exact Cardinal.mk_le_mk_of_subset Set.subset_union_left
-  · show gY.onVertex s (e s x) = _
-    rw [hgY]
-  · rw [GeometricArrow.complementaryRank, hcp s hs]
-    exact hQc s hs hq
-  · rw [GeometricArrow.complementaryRank, hcp s hs, hnQ s hs hq]
-    simp
 
 end
 end AEC
@@ -1011,6 +524,124 @@ theorem infra_12_3_up_return (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       ∀ {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D), X.UniformAt μ →
         ∀ (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f),
           #α < μ → ReturnTransport D SD Q μ PX f ch0 := by
+  have infra_12_3_ret_iso {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
+      {L : Set (Finset (Fin m))} (W : WorkingScheme K (glShape m)) (Gb : GLSchemeBase W D m L)
+      {μ : Cardinal.{u}} (hμ : μ ∈ W.eligible) {α : Type u} {X C : GeometricSystem K m L}
+      (PX : X.IsPointed D) (PC : C.IsPointed D) (hX : X.UniformAt μ) (hC : C.UniformAt μ)
+      (g : GeometricArrow K X C) (hg : g.IsPointed PX PC)
+      (f : α → (X.vertex Finset.univ).carrier) (hα : #α < μ) :
+      ∃ ψ : PointedSystemEmb PC PX, (∀ t, Function.Bijective (ψ.onVertex t)) ∧
+        ∀ a, ψ.onVertex Finset.univ (g.onVertex Finset.univ (f a)) = f a := by
+    classical
+    -- realize X and C as objects of the working scheme (aec.tex 4332, 4428)
+    obtain ⟨Xh, φX, hφXp, hφXb, hφXpc⟩ := Gb.realize μ hμ X PX hX
+    obtain ⟨Ch, φC, hφCp, hφCb, hφCpc⟩ := Gb.realize μ hμ C PC hC
+    obtain ⟨ψX, hψXb, hψXpc, hψφ, hφψ⟩ := GeometricArrow.exists_inverse φX hφXb hφXpc
+    have hψXp : ∀ t a, ψX.onVertex t ((Gb.P Xh).copy t a) = PX.copy t a := fun t a => by
+      rw [← show φX.onVertex t (PX.copy t a) = (Gb.P Xh).copy t a from
+        DFunLike.congr_fun (hφXp t) a, hψφ]
+    -- the pointed map Xh → Ch induced by g
+    let m1 : PointedSystemMap (Gb.P Xh) (Gb.P Ch) :=
+      { onVertex := fun t => (φC.onVertex t).comp ((g.onVertex t).comp (ψX.onVertex t))
+        onVertex_strong := fun t => K.strong_trans _ _
+          (K.strong_trans _ _ (ψX.onVertex_strong t) (g.onVertex_strong t)) (φC.onVertex_strong t)
+        comm := fun {s t} hst => by
+          ext x
+          show φC.onVertex t (g.onVertex t (ψX.onVertex t ((Gb.G Xh).le hst x))) =
+            (Gb.G Ch).le hst (φC.onVertex s (g.onVertex s (ψX.onVertex s x)))
+          rw [show ψX.onVertex t ((Gb.G Xh).le hst x) = X.le hst (ψX.onVertex s x) from
+              DFunLike.congr_fun (ψX.comm hst) x,
+            show g.onVertex t (X.le hst (ψX.onVertex s x)) = C.le hst (g.onVertex s (ψX.onVertex s x))
+              from DFunLike.congr_fun (g.comm hst) _]
+          exact DFunLike.congr_fun (φC.comm hst) _
+        pointed := fun t => by
+          ext a
+          show φC.onVertex t (g.onVertex t (ψX.onVertex t ((Gb.P Xh).copy t a))) = (Gb.P Ch).copy t a
+          rw [hψXp, show g.onVertex t (PX.copy t a) = PC.copy t a from DFunLike.congr_fun (hg t) a]
+          exact DFunLike.congr_fun (hφCp t) a
+        extends_witness := ⟨(Gb.G Xh).piece, (Gb.G Ch).piece, (Gb.P Xh).piece_witnessing,
+          (Gb.P Ch).piece_witnessing, fun s hs => by
+            rintro _ ⟨x, hx, rfl⟩
+            rw [← hφCpc s hs]
+            refine ⟨g.onVertex s (ψX.onVertex s x), g.extends_piece s hs ⟨_, ?_, rfl⟩, rfl⟩
+            rw [← hψXpc s hs]; exact ⟨x, hx, rfl⟩⟩ }
+    obtain ⟨sf, hag⟩ := Gb.arrow_exists μ μ hμ hμ Xh Ch m1
+    have hsf : W.permitted (X := Xh) (Y := Ch) sf := (Gb.permitted_iff μ μ hμ hμ Xh Ch sf).2 ⟨m1, hag⟩
+    -- the list f as occurrences at the top vertex of Xh
+    let v0 := (Gb.F Xh).vertex.symm Finset.univ
+    have hv0 : (Gb.F Xh).vertex v0 = Finset.univ := (Gb.F Xh).vertex.apply_symm_apply _
+    let f' : α → Occurrence K (glShape m) (W.asSystem hμ Xh) := fun a =>
+      ⟨v0, ((Gb.F Xh).carrier v0).symm (castCarrier hv0.symm (φX.onVertex Finset.univ (f a)))⟩
+    -- the return isomorphism (aec.tex 4708; Claim 11.10's bounded-tuple homogeneity)
+    obtain ⟨d, hdi, hdf⟩ := infra_11_10_tb_return_iso W sf hsf f' hα
+    have hdp : W.permitted (X := Ch) (Y := Xh) d := W.structural_iso Ch Xh d hdi
+    have hdb := W.isStructIso_bijective Ch Xh d hdi
+    obtain ⟨dP, hdag⟩ := (Gb.permitted_iff μ μ hμ hμ Ch Xh d).1 hdp
+    have hcb : ∀ {Z : GeometricSystem K m L} {s t : Finset (Fin m)} (h : s = t),
+        Function.Bijective (castCarrier (Y := Z) h) := by
+      intro Z s t h; subst h; exact ⟨fun a b hab => hab, fun y => ⟨y, rfl⟩⟩
+    have hdPb : ∀ t, Function.Bijective (dP.onVertex t) := by
+      intro t
+      obtain ⟨v, rfl⟩ := (Gb.F Ch).vertex.surjective t
+      obtain ⟨h1, e1⟩ := hdag v
+      have hcomp : (castCarrier h1 ∘ dP.onVertex ((Gb.F Ch).vertex v)) ∘ ((Gb.F Ch).carrier v) =
+          ((Gb.F Xh).carrier v) ∘ d.onVertex v := by
+        funext x; exact (e1 x).symm
+      have hb : Function.Bijective (((Gb.F Xh).carrier v) ∘ d.onVertex v) :=
+        ((Gb.F Xh).carrier v).bijective.comp (hdb v)
+      rw [← hcomp, Function.Bijective.of_comp_iff _ ((Gb.F Ch).carrier v).bijective,
+        Function.Bijective.of_comp_iff' (hcb h1)] at hb
+      exact hb
+    -- dP undoes m1 on the list
+    have hret : ∀ a, dP.onVertex Finset.univ (m1.onVertex Finset.univ
+        (φX.onVertex Finset.univ (f a))) = φX.onVertex Finset.univ (f a) := by
+      intro a
+      obtain ⟨h1, e1⟩ := hag v0
+      obtain ⟨h2, e2⟩ := hdag v0
+      have hd := hdf a
+      simp only [SystemArrow.mapOcc, f', Sigma.mk.inj_iff, heq_eq_eq, true_and] at hd
+      have hx0 := congrArg ((Gb.F Xh).carrier v0) hd
+      have hx := (congrArg (fun z => castCarrier h2 (dP.onVertex _ z)) (e1 _)).symm.trans
+        ((e2 _).symm.trans hx0)
+      have key : ∀ (a' b : Finset (Fin m)) (k1 : Finset.univ = a') (k2 : a' = b) (k3 : b = a')
+          (y : ((Gb.G Xh).vertex Finset.univ).carrier) (z : ((Gb.G Xh).vertex a').carrier),
+          z = castCarrier k1 y →
+          castCarrier k3 (dP.onVertex b (castCarrier k2 (m1.onVertex a' z))) = z →
+            dP.onVertex Finset.univ (m1.onVertex Finset.univ y) = y := by
+        intro a' b k1 k2 k3 y z hz hy
+        subst hz; subst k1; subst k2
+        exact hy
+      exact key _ _ hv0.symm h1 h2 _ _ (Equiv.apply_symm_apply _ _) hx
+    let ψE : PointedSystemEmb PC PX :=
+      { onVertex := fun t => (ψX.onVertex t).comp ((dP.onVertex t).comp (φC.onVertex t))
+        onVertex_strong := fun t => K.strong_trans _ _
+          (K.strong_trans _ _ (φC.onVertex_strong t) (dP.onVertex_strong t)) (ψX.onVertex_strong t)
+        comm := fun {s t} hst => by
+          ext x
+          show ψX.onVertex t (dP.onVertex t (φC.onVertex t (C.le hst x))) =
+            X.le hst (ψX.onVertex s (dP.onVertex s (φC.onVertex s x)))
+          rw [show φC.onVertex t (C.le hst x) = (Gb.G Ch).le hst (φC.onVertex s x) from
+              DFunLike.congr_fun (φC.comm hst) x,
+            show dP.onVertex t ((Gb.G Ch).le hst (φC.onVertex s x)) =
+              (Gb.G Xh).le hst (dP.onVertex s (φC.onVertex s x)) from
+              DFunLike.congr_fun (dP.comm hst) _]
+          exact DFunLike.congr_fun (ψX.comm hst) _
+        pointed := fun t => by
+          ext a
+          show ψX.onVertex t (dP.onVertex t (φC.onVertex t (PC.copy t a))) = PX.copy t a
+          rw [show φC.onVertex t (PC.copy t a) = (Gb.P Ch).copy t a from
+              DFunLike.congr_fun (hφCp t) a,
+            show dP.onVertex t ((Gb.P Ch).copy t a) = (Gb.P Xh).copy t a from
+              DFunLike.congr_fun (dP.pointed t) a]
+          exact hψXp t a }
+    refine ⟨ψE, fun t => (hψXb t).comp ((hdPb t).comp (hφCb t)), fun a => ?_⟩
+    show ψX.onVertex _ (dP.onVertex _ (φC.onVertex _ (g.onVertex _ (f a)))) = f a
+    have hm : m1.onVertex Finset.univ (φX.onVertex Finset.univ (f a)) =
+        φC.onVertex _ (g.onVertex _ (f a)) := by
+      show φC.onVertex _ (g.onVertex _ (ψX.onVertex _ (φX.onVertex _ (f a)))) = _
+      rw [hψφ]
+    rw [← hm, hret, hψφ]
   have infra_12_3_ret_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K)
       {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) {α β : Type u}
@@ -1146,6 +777,126 @@ theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData 
       ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
     (hlim : ChainUnionAt D m L μ) (ϵ : Ordinal.{u}) (hϵ : ϵ.card < μ) :
     Nonempty (StrictTree K D SD L Q μ (Order.succ ϵ) β X PX f) := by
+  have infra_12_3_tree_limit (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+      (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+      {α β : Type u} {X : GeometricSystem K m L} {PX : X.IsPointed D}
+      {f : α → (X.vertex Finset.univ).carrier} (hlim : ChainUnionAt D m L μ)
+      {ℓ : Ordinal.{u}} (T : StrictTree K D SD L Q μ ℓ β X PX f) (hℓ : Order.IsSuccLimit ℓ)
+      (hcard : ℓ.card < μ) : Nonempty T.TopData := by
+    classical
+    have hcomp : ∀ {A B C : GeometricSystem K m L} (p : GeometricArrow K A B)
+        (q : GeometricArrow K B C) t x, (p.compArrow q).onVertex t x = q.onVertex t (p.onVertex t x) := by
+      intro A B C p q t x; rw [GeometricArrow.compArrow_onVertex]; rfl
+    have hcompP : ∀ {A B C : GeometricSystem K m L} {PA : A.IsPointed D} {PB : B.IsPointed D}
+        {PC : C.IsPointed D} {p : GeometricArrow K A B} {q : GeometricArrow K B C},
+        p.IsPointed PA PB → q.IsPointed PB PC → (p.compArrow q).IsPointed PA PC := by
+      intro A B C PA PB PC p q hp hq t
+      rw [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_assoc, hp t, hq t]
+    have hℓ0 : (0 : Ordinal.{u}) < ℓ := pos_iff_ne_zero.2 hℓ.ne_bot
+    choose U PU hU g hgP hgc hgcov using infra_12_3_tree_limit_branch K D SD hlim T hℓ hcard
+    obtain ⟨R, PR, hR, gR, hgRP, hgRc, hgRcov⟩ := infra_12_3_tree_limit_ref K D SD hlim T hℓ hcard
+    let κ : ∀ {i : Ordinal.{u}}, i < ℓ → ℓ.ToType := fun {i} hi => Ordinal.ToType.mk ⟨i, hi⟩
+    have hκ : ∀ {i : Ordinal.{u}} (hi : i < ℓ), i ≤ limIdx (κ hi) := by
+      intro i hi; simp [κ, limIdx]
+    let incC : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (η : Set.Iio ℓ → Bool),
+        GeometricArrow K (T.C i hi (branchRestrict hi.le η)) (U η) := fun {i} hi η =>
+      (T.incC (hκ hi) (limIdx_lt (κ hi)) (branchRestrict (limIdx_lt (κ hi)).le η)).compArrow
+        (g η (κ hi))
+    let incR : ∀ {i : Ordinal.{u}} (hi : i < ℓ), GeometricArrow K (T.R i hi) R := fun {i} hi =>
+      (T.incR (hκ hi) (limIdx_lt (κ hi))).compArrow (gR (κ hi))
+    -- the arrow from level i agrees with the route through any level above i
+    have hinc : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (η : Set.Iio ℓ → Bool) (k : ℓ.ToType)
+        (hk : i ≤ limIdx k) t x, (incC hi η).onVertex t x =
+          (g η k).onVertex t ((T.incC hk (limIdx_lt k) (branchRestrict (limIdx_lt k).le η)).onVertex t x) := by
+      intro i hi η k hk t x
+      show ((T.incC (hκ hi) (limIdx_lt (κ hi)) (branchRestrict (limIdx_lt (κ hi)).le η)).compArrow
+        (g η (κ hi))).onVertex t x = _
+      refine (hcomp _ _ t x).trans ?_
+      rcases le_total (κ hi) k with h | h
+      · exact (hgc η (κ hi) k h t _).symm.trans (congrArg ((g η k).onVertex t)
+          (T.incC_comp (hκ hi) (limIdx_le h) (limIdx_lt k) (branchRestrict (limIdx_lt k).le η) t x))
+      · exact (congrArg ((g η (κ hi)).onVertex t) (T.incC_comp hk (limIdx_le h) (limIdx_lt (κ hi))
+          (branchRestrict (limIdx_lt (κ hi)).le η) t x).symm).trans (hgc η k (κ hi) h t _)
+    have hincR : ∀ {i : Ordinal.{u}} (hi : i < ℓ) (k : ℓ.ToType) (hk : i ≤ limIdx k) t x,
+        (incR hi).onVertex t x = (gR k).onVertex t ((T.incR hk (limIdx_lt k)).onVertex t x) := by
+      intro i hi k hk t x
+      show ((T.incR (hκ hi) (limIdx_lt (κ hi))).compArrow (gR (κ hi))).onVertex t x = _
+      refine (hcomp _ _ t x).trans ?_
+      rcases le_total (κ hi) k with h | h
+      · exact (hgRc (κ hi) k h t _).symm.trans (congrArg ((gR k).onVertex t)
+          (T.incR_comp (hκ hi) (limIdx_le h) (limIdx_lt k) t x))
+      · exact (congrArg ((gR (κ hi)).onVertex t)
+          (T.incR_comp hk (limIdx_le h) (limIdx_lt (κ hi)) t x).symm).trans (hgRc k (κ hi) h t _)
+    have hincC_comp : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (η : Set.Iio ℓ → Bool)
+        (t : Finset (Fin m))
+        (x : ((T.C i (hij.trans_lt hj) (branchRestrict (hij.trans hj.le) η)).vertex t).carrier),
+        (incC hj η).onVertex t ((T.incC hij hj (branchRestrict hj.le η)).onVertex t x) =
+          (incC (hij.trans_lt hj) η).onVertex t x := by
+      intro i j hij hj η t x
+      exact (hinc hj η (κ hj) (hκ hj) t _).trans ((congrArg ((g η (κ hj)).onVertex t)
+        (T.incC_comp hij (hκ hj) (limIdx_lt (κ hj)) (branchRestrict (limIdx_lt (κ hj)).le η) t x)).trans
+        (hinc (hij.trans_lt hj) η (κ hj) (hij.trans (hκ hj)) t x).symm)
+    have hincR_comp : ∀ {i j : Ordinal.{u}} (hij : i ≤ j) (hj : j < ℓ) (t : Finset (Fin m))
+        (x : ((T.R i (hij.trans_lt hj)).vertex t).carrier),
+        (incR hj).onVertex t ((T.incR hij hj).onVertex t x) = (incR (hij.trans_lt hj)).onVertex t x := by
+      intro i j hij hj t x
+      exact (hincR hj (κ hj) (hκ hj) t _).trans ((congrArg ((gR (κ hj)).onVertex t)
+        (T.incR_comp hij (hκ hj) (limIdx_lt (κ hj)) t x)).trans
+        (hincR (hij.trans_lt hj) (κ hj) (hij.trans (hκ hj)) t x).symm)
+    -- the unions of the boundary maps
+    have hB : ∀ η : Set.Iio ℓ → Bool, ∃ B : PrescribedBoundaryIso K (U η) R,
+        ∀ k (s : Finset (Fin m)) (hs : s ≠ Finset.univ) x,
+          B.onFace s hs ((g η k).onVertex s x) =
+            (gR k).onVertex s ((T.b (limIdx k) (limIdx_lt k)
+              (branchRestrict (limIdx_lt k).le η)).onFace s hs x) := by
+      intro η
+      haveI : Nonempty ℓ.ToType := ⟨κ hℓ0⟩
+      exact infra_12_3_tree_limit_bunion K (fun i j h => T.branchInc η h) (fun i j h => T.refInc h)
+        (g η) gR (hgc η) hgRc (hgcov η) hgRcov
+        (fun k => T.b (limIdx k) (limIdx_lt k) (branchRestrict (limIdx_lt k).le η))
+        (fun i j h s hs x => T.b_comm (limIdx_le h) (limIdx_lt j)
+          (branchRestrict (limIdx_lt j).le η) s hs x)
+    choose B hBg using hB
+    refine ⟨{
+      C := U
+      R := R
+      PC := PU
+      PR := PR
+      C_uniform := hU
+      R_uniform := hR
+      incC := incC
+      incR := incR
+      incC_pointed := fun {i} hi η => hcompP (T.incC_pointed _ _ _) (hgP η (κ hi))
+      incR_pointed := fun {i} hi => hcompP (T.incR_pointed _ _) (hgRP (κ hi))
+      incC_comp := hincC_comp
+      incR_comp := hincR_comp
+      copyF := fun η a => (incC hℓ0 η).onVertex Finset.univ (T.copyF 0 hℓ0 (branchRestrict hℓ0.le η) a)
+      copyF_inc := ?_
+      b := B
+      b_pointed := ?_
+      b_comm := ?_
+      R_step := fun i h => absurd h (hℓ.succ_ne i)
+      testFace := fun i h => absurd h (hℓ.succ_ne i)
+      test := fun i h => absurd h (hℓ.succ_ne i)
+      test_same := fun i h => absurd h (hℓ.succ_ne i)
+      splits := fun i h => absurd h (hℓ.succ_ne i) }⟩
+    · intro i hi η a
+      have h0i : (0 : Ordinal.{u}) ≤ i := zero_le
+      rw [← T.copyF_inc h0i hi (branchRestrict hi.le η) a]
+      exact hincC_comp h0i hi η Finset.univ _
+    · intro η s hs a
+      have h1 := DFunLike.congr_fun (hgP η (κ hℓ0) s) a
+      have h2 := DFunLike.congr_fun (hgRP (κ hℓ0) s) a
+      simp only [FirstOrder.Language.Embedding.comp_apply] at h1 h2
+      rw [← h1, hBg, ← h2]
+      congr 1
+      exact T.b_pointed _ _ _ s hs a
+    · intro i hi η s hs x
+      show (B η).onFace s hs ((incC hi η).onVertex s x) = (incR hi).onVertex s _
+      exact (congrArg ((B η).onFace s hs) (hinc hi η (κ hi) (hκ hi) s x)).trans
+        ((hBg η (κ hi) s hs _).trans ((congrArg ((gR (κ hi)).onVertex s)
+          (T.b_comm (hκ hi) (limIdx_lt (κ hi)) (branchRestrict (limIdx_lt (κ hi)).le η) s hs x)).trans
+          (hincR hi (κ hi) (hκ hi) s _).symm))
   have infra_12_3_tree_root (K : AbstractElementaryClass.{u}) (D : MinimalData K)
       (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
       {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
@@ -1383,6 +1134,109 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
             (αf β : Type u) (f : αf → ((X.lowerLayer hL).vertex Finset.univ).carrier)
             (σ : Cardinal.{u}), ℵ₀ ≤ σ ∧ σ < μ ∧ #αf ≤ σ ∧ #β ≤ σ ∧
             Nonempty (BranchChildren D SD Q μ β PXm f) := by
+  have infra_12_3_fail_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
+      {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
+      ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
+        ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
+          (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          ∀ (PXm : (X.lowerLayer hL).IsPointed D), (∀ t, PXm.copy t = PX.copy (castUp m t)) →
+            (X.lowerLayer hL).UniformAt μ →
+            ∃ (P : ∀ s, s ∈ L → Set ((Y.upperLayer hL hQ).vertex s).carrier)
+              (PYp : ((Y.upperLayer hL hQ).repiece P).IsPointed D),
+              (∀ t, PYp.copy t = PY.copy (withLast m t)) ∧
+              ((Y.upperLayer hL hQ).repiece P).UniformAt μ ∧
+              ∃ g : GeometricArrow K (X.lowerLayer hL) ((Y.upperLayer hL hQ).repiece P),
+                (∀ s x, g.onVertex s x = Y.layerMap hL hQ s (h.splitLower hL s x)) ∧
+                g.IsPointed PXm PYp ∧ g.IsStepOfShape Q μ := by
+    have infra_12_3_fail_image_witness (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+        {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+        {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
+        (PY : Y.IsPointed D) (e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier)
+        (he_strong : ∀ t, K.Strong (e t).toEmbedding)
+        (he_comm : ∀ (s t : Finset (Fin n)) (hst : s ⊆ t) (x : (X.vertex s).carrier),
+          e t (X.le hst x) = Y.le hst (e s x))
+        (he_pt : ∀ t (a : D.M0.carrier), e t (PX.copy t a) = PY.copy t a)
+        {R : ∀ s, s ∈ L → Set (X.vertex s).carrier} (hR : X.IsWitnessingPartition R) :
+        Y.IsWitnessingPartition (fun s hs => e s '' R s hs) := by
+      have hcX : X.LargeVertices D := fun t => by
+        rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PX.copy t).injective
+      let f : PointedSystemEmb PX PY :=
+        { onVertex := fun t => (e t).toEmbedding
+          onVertex_strong := he_strong
+          comm := fun {s t} hst => by ext x; exact he_comm s t hst x
+          pointed := fun t => by ext a; exact he_pt t a }
+      exact GLObjectCode.imageWitnessEmb hD hls0 hcX f (fun t => (e t).bijective) hR
+    classical
+    obtain ⟨θ, hθ⟩ := infra_11_5_split K D hD hls0 hL
+    refine ⟨max θ ℵ₀, fun μ hμ X Y PX PY hX hY h hh PXm hcm hXm => ?_⟩
+    have hμθ : θ ≤ μ := (le_max_left _ _).trans hμ
+    have hμinf : ℵ₀ ≤ μ := (le_max_right _ _).trans hμ
+    obtain ⟨PYm, PYp, hcYm, hcYp, hYm, hYp, gY, hgY, hgYp, hpe, hQc, hnQ⟩ :=
+      hθ μ hμθ Q hQ hup Y PY hY
+    let e := h.splitLower hL
+    have he_comm : ∀ (s t : Finset (Fin m)) (hst : s ⊆ t) (x : ((X.lowerLayer hL).vertex s).carrier),
+        e t ((X.lowerLayer hL).le hst x) = (Y.lowerLayer hL).le hst (e s x) := fun s t hst x =>
+      DFunLike.congr_fun (h.comm _ _ (castUp_ne_univ s) (castUp_ne_univ t) (castUp_mono hst)) x
+    have he_pt : ∀ t (a : D.M0.carrier), e t (PXm.copy t a) = PYm.copy t a := fun t a => by
+      rw [hcm, hcYm]; exact hh _ _ a
+    let R := fun s (hs : s ∈ L) => e s '' (X.lowerLayer hL).piece s hs
+    have hR : (Y.lowerLayer hL).IsWitnessingPartition R :=
+      infra_12_3_fail_image_witness K hD hls0 PXm PYm e (fun s => h.onFace_strong _ _) he_comm
+        he_pt PXm.piece_witnessing
+    obtain ⟨hw, hdisj⟩ := infra_11_10_tb_exchange K hD hls0 PYm PYp gY hgYp
+      (fun s hs => Y.upperComplement s hs) hpe R hR
+    let P := fun s (hs : s ∈ L) => gY.onVertex s '' R s hs ∪ Y.upperComplement s hs
+    let PYp' : ((Y.upperLayer hL hQ).repiece P).IsPointed D := PYp.repiece P hw
+    have hcXm : (X.lowerLayer hL).LargeVertices D := fun t => by
+      rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PXm.copy t).injective
+    let f : PointedSystemEmb PXm PYp' :=
+      { onVertex := fun t => (gY.onVertex t).comp (e t).toEmbedding
+        onVertex_strong := fun t => K.strong_trans _ _ (h.onFace_strong _ _) (gY.onVertex_strong t)
+        comm := fun {s t} hst => by
+          ext x
+          show gY.onVertex t (e t ((X.lowerLayer hL).le hst x)) =
+            (Y.upperLayer hL hQ).le hst (gY.onVertex s (e s x))
+          rw [he_comm]
+          exact DFunLike.congr_fun (gY.comm hst) (e s x)
+        pointed := fun t => by
+          ext a
+          show gY.onVertex t (e t (PXm.copy t a)) = PYp.copy t a
+          rw [he_pt]
+          exact DFunLike.congr_fun (hgYp t) a }
+    have himg : ∀ s (hs : s ∈ L), f.onVertex s '' (X.lowerLayer hL).piece s hs =
+        gY.onVertex s '' R s hs := fun s hs => by
+      rw [← Set.image_comp]; rfl
+    let g := f.toGeometricArrow hD hls0 hcXm (fun s hs => by
+      rw [himg]; exact Set.subset_union_left)
+    have hcp : ∀ s (hs : s ∈ L), g.complementaryPiece s hs = Y.upperComplement s hs := by
+      intro s hs
+      show P s hs \ f.onVertex s '' (X.lowerLayer hL).piece s hs = _
+      erw [himg s hs]
+      exact Set.union_sdiff_cancel_left (Set.disjoint_iff.mp (hdisj s hs))
+    refine ⟨P, PYp', fun t => hcYp t, ⟨hYp.1, fun s hs => ?_⟩, g, fun s x => ?_, fun t => f.pointed t,
+      ⟨hQ, hup, fun s hs hq => ?_, fun s hs hq => ?_⟩⟩
+    · show #(P s hs) = μ
+      have hA : #(gY.onVertex s '' R s hs) = μ := by
+        rw [Cardinal.mk_image_eq (gY.onVertex s).injective, Cardinal.mk_image_eq (e s).injective,
+          (X.lowerLayer hL).piece_card, hXm.2 s hs]
+      have hB : #(Y.upperComplement s hs) ≤ μ := by
+        by_cases hq : s ∈ Q
+        · exact (hQc s hs hq).le
+        · rw [hnQ s hs hq]; simp
+      apply le_antisymm
+      · calc #(P s hs) ≤ #(gY.onVertex s '' R s hs) + #(Y.upperComplement s hs) :=
+              Cardinal.mk_union_le _ _
+          _ ≤ μ + μ := add_le_add hA.le hB
+          _ = μ := Cardinal.add_eq_self hμinf
+      · rw [← hA]; exact Cardinal.mk_le_mk_of_subset Set.subset_union_left
+    · show gY.onVertex s (e s x) = _
+      rw [hgY]
+    · rw [GeometricArrow.complementaryRank, hcp s hs]
+      exact hQc s hs hq
+    · rw [GeometricArrow.complementaryRank, hcp s hs, hnQ s hs hq]
+      simp
   have infra_12_3_fail_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
       {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
@@ -1495,6 +1349,116 @@ theorem infra_12_3_up_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbound
         {f : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
         ∀ (ch : BranchChildren D SD Q μ β PC f),
         PlusBoundaryExt ch := by
+  have infra_12_3_plus_face (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L)
+      (hup : UpwardClosed L Q) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
+        (∀ m' < m + 1, ∀ L' : Set (Finset (Fin m')), Admissible m' L' →
+            ExactBoundaryLiftingAt D m' L' μ) →
+        ∀ {C Y R R' : GeometricSystem K m L} (PC : C.IsPointed D) (PY : Y.IsPointed D)
+          (PR : R.IsPointed D) (PR' : R'.IsPointed D), C.UniformAt μ → Y.UniformAt μ →
+          R.UniformAt μ → R'.UniformAt μ →
+          ∀ (i : GeometricArrow K C Y), i.IsPointed PC PY → i.IsStepOfShape Q μ →
+          ∀ (r : GeometricArrow K R R'), r.IsPointed PR PR' → r.IsStepOfShape Q μ →
+          ∀ (b : PrescribedBoundaryIso K C R), b.IsPointed PC PR →
+          ∀ (s : Finset (Fin m)) (hs : s ≠ Finset.univ)
+            (β : ∀ t, t ⊂ s → (Y.vertex t).carrier ≃[K.τ] (R'.vertex t).carrier),
+            (∀ t ht, K.Strong (β t ht).toEmbedding) →
+            (∀ t ht (a : D.M0.carrier), β t ht (PY.copy t a) = PR'.copy t a) →
+            (∀ t ht (htu : t ≠ Finset.univ) (x : (C.vertex t).carrier),
+              β t ht (i.onVertex t x) = r.onVertex t (b.onFace t htu x)) →
+            (∀ t t' (ht : t ⊂ s) (ht' : t' ⊂ s) (htt : t ⊆ t') (y : (Y.vertex t).carrier),
+              β t' ht' (Y.le htt y) = R'.le htt (β t ht y)) →
+            ∃ βs : (Y.vertex s).carrier ≃[K.τ] (R'.vertex s).carrier,
+              K.Strong βs.toEmbedding ∧ (∀ a : D.M0.carrier, βs (PY.copy s a) = PR'.copy s a) ∧
+              (∀ x : (C.vertex s).carrier, βs (i.onVertex s x) = r.onVertex s (b.onFace s hs x)) ∧
+              ∀ t (ht : t ⊂ s) (y : (Y.vertex t).carrier),
+                βs (Y.le ht.subset y) = R'.le ht.subset (β t ht y) := by
+    have hTu : EligibleSubclass Set.univ (Set.univ : Set Cardinal.{u}) :=
+      ⟨fun _ _ => trivial, fun κ => ⟨κ, le_rfl, trivial⟩, ⟨fun _ _ _ => trivial⟩⟩
+    refine ⟨eligibleTail Set.univ D.lam0, hTu.tail D.lam0, fun μ hμT hlift => ?_⟩
+    have hμ : D.lam0 ≤ μ := hμT.2
+    intro C Y R R' PC PY PR PR' hC hY hR hR' i hi hiQ r hr hrQ b hb s hs β hβs hβp hβe hβc
+    let ι : Fin s.card ↪o Fin m := s.orderEmbOfFin rfl
+    have hιs : (Finset.univ : Finset (Fin s.card)).map ι.toEmbedding = s := faceAxes_map_univ s
+    have hk : s.card < m := by
+      have := Finset.card_lt_card (Finset.ssubset_univ_iff.2 hs)
+      simpa using this
+    have hA : Admissible s.card (restrictFamily ι L) := infra_11_5_restrict_admissible hL ι
+    have hQ' : restrictFamily ι Q ⊆ restrictFamily ι L := fun t ht => hQ ht
+    have hup' : UpwardClosed (restrictFamily ι L) (restrictFamily ι Q) := fun t t' ht htt ht' =>
+      hup _ _ ht (Finset.map_subset_map.2 htt) ht'
+    have hne : ∀ t : Finset (Fin s.card), t.map ι.toEmbedding ≠ Finset.univ := fun t h =>
+      hs (Finset.eq_univ_of_forall fun x => by
+        have hx : x ∈ t.map ι.toEmbedding := h ▸ Finset.mem_univ x
+        rw [← hιs]; exact Finset.map_subset_map.2 (Finset.subset_univ t) hx)
+    have hlt : ∀ t : Finset (Fin s.card), t ≠ Finset.univ → t.map ι.toEmbedding ⊂ s := fun t ht =>
+      by
+        have h1 := (Finset.map_ssubset_map (f := ι.toEmbedding)).2 (Finset.ssubset_univ_iff.2 ht)
+        rwa [hιs] at h1
+    obtain ⟨i', hi'v, hi'p, hi'Q⟩ := infra_12_3_pf_restrict K D hD hls0 hμ PC PY hC hY i hi hiQ ι hA
+    obtain ⟨r', hr'v, hr'p, hr'Q⟩ := infra_12_3_pf_restrict K D hD hls0 hμ PR PR' hR hR' r hr hrQ ι hA
+    obtain ⟨Z1, PZ1, hZ1, a1, b1, ha1, hb1, hab1, hpa1, hpb1⟩ :=
+      infra_12_3_pf_glue K D hD hls0 hA hQ' hup' _ _ ⟨hC.1, fun t ht => hC.2 _ _⟩
+        ⟨hY.1, fun t ht => hY.2 _ _⟩ i' hi'p hi'Q
+    obtain ⟨Z2, PZ2, hZ2, a2, b2, ha2, hb2, hab2, hpa2, hpb2⟩ :=
+      infra_12_3_pf_glue K D hD hls0 hA hQ' hup' _ _ ⟨hR.1, fun t ht => hR.2 _ _⟩
+        ⟨hR'.1, fun t ht => hR'.2 _ _⟩ r' hr'p hr'Q
+    let α : ∀ t, ((C.restrictAxes ι hA).vertex t).carrier ≃[K.τ] ((R.restrictAxes ι hA).vertex t).carrier :=
+      fun t => b.onFace (t.map ι.toEmbedding) (hne t)
+    let β' : ∀ t, t ≠ Finset.univ →
+        ((Y.restrictAxes ι hA).vertex t).carrier ≃[K.τ] ((R'.restrictAxes ι hA).vertex t).carrier :=
+      fun t ht => β (t.map ι.toEmbedding) (hlt t ht)
+    obtain ⟨h, hhp, hcast, hwith⟩ := infra_12_3_pf_boundary K D _ _ _ _ i' r' PZ1 PZ2 a1 b1 a2 b2
+      ha1 hb1 hab1 hpa1 hpb1 ha2 hb2 hab2 hpa2 hpb2 α (fun t c => hb _ _ c)
+      (fun {t t'} htt x => DFunLike.congr_fun (b.comm _ _ (hne t) (hne t') _) x) β'
+      (fun t ht c => hβp _ _ c) (fun t t' ht ht' htt y => hβc _ _ _ _ _ y)
+      (fun t ht x => by
+        show β _ _ (i'.onVertex t x) = r'.onVertex t (b.onFace _ _ x)
+        rw [hi'v, hr'v]
+        exact hβe _ _ (hne t) x)
+    obtain ⟨e, hes, hep, heh, hec⟩ := hlift (s.card + 1) (by omega) _ (Admissible.step hA hQ' hup')
+      Z1 Z2 PZ1 PZ2 hZ1 hZ2 h hhp
+    obtain ⟨βt, hβts, hβtp, hβtf, hβtc⟩ := infra_12_3_pf_readoff K D _ _ _ _ i' r' PZ1 PZ2 a1 b1 a2 b2
+      ha1 hb1 hab1 hpa1 hpb1 ha2 hb2 hab2 hpa2 hpb2 α (fun t c => hb _ _ c)
+      (fun {t t'} htt x => DFunLike.congr_fun (b.comm _ _ (hne t) (hne t') _) x) β'
+      (fun t ht c => hβp _ _ c) (fun t t' ht ht' htt y => hβc _ _ _ _ _ y)
+      (fun t ht x => by
+        show β _ _ (i'.onVertex t x) = r'.onVertex t (b.onFace _ _ x)
+        rw [hi'v, hr'v]
+        exact hβe _ _ (hne t) x) h hcast hwith e hep heh hec
+    let βu : (Y.vertex (Finset.univ.map ι.toEmbedding)).carrier ≃[K.τ]
+        (R'.vertex (Finset.univ.map ι.toEmbedding)).carrier := βt
+    let βs : (Y.vertex s).carrier ≃[K.τ] (R'.vertex s).carrier :=
+      (R'.leEquiv hιs).comp (βu.comp (Y.leEquiv hιs).symm)
+    have hβs : ∀ y, βs y = R'.le hιs.le (βt (Y.le hιs.ge y)) := fun y => rfl
+    refine ⟨βs, strong_of_equiv K βs (Y.inK s), fun a => ?_, fun x => ?_, fun t ht y => ?_⟩
+    · rw [hβs, show Y.le hιs.ge (PY.copy s a) = PY.copy _ a from
+        DFunLike.congr_fun (PY.copy_comm hιs.ge) a]
+      rw [show βt (PY.copy _ a) = PR'.copy _ a from hβtp a]
+      exact DFunLike.congr_fun (PR'.copy_comm hιs.le) a
+    · rw [hβs]
+      have h1 : Y.le hιs.ge (i.onVertex s x) = i'.onVertex Finset.univ (C.le hιs.ge x) := by
+        rw [hi'v]
+        exact (DFunLike.congr_fun (i.comm hιs.ge) x).symm
+      rw [h1]
+      erw [hβtf (C.le hιs.ge x)]
+      have h2 : α Finset.univ (C.le hιs.ge x) = R.le hιs.ge (b.onFace s hs x) :=
+        DFunLike.congr_fun (b.comm _ _ hs (hne _) hιs.ge) x
+      rw [h2, hr'v]
+      erw [show r.onVertex _ (R.le hιs.ge (b.onFace s hs x)) =
+        R'.le hιs.ge (r.onVertex s (b.onFace s hs x)) from DFunLike.congr_fun (r.comm hιs.ge) _]
+      rw [infra_11_5_le_le R' hιs.ge hιs.le (Finset.Subset.refl s), R'.le_refl]
+      rfl
+    · obtain ⟨t', rfl⟩ := faceAxes_exists_map ht.subset
+      have ht' : t' ≠ Finset.univ := by
+        rintro rfl
+        exact (ne_of_ssubset ht) hιs
+      rw [hβs, infra_11_5_le_le Y ht.subset hιs.ge (Finset.map_subset_map.2 (Finset.subset_univ t'))]
+      rw [show βt (Y.le (Finset.map_subset_map.2 (Finset.subset_univ t')) y) =
+        R'.le (Finset.map_subset_map.2 (Finset.subset_univ t')) (β _ ht y) from hβtc t' ht' y]
+      exact infra_11_5_le_le R' _ _ _ _
   have infra_12_3_plus_family (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
       {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L)
@@ -1796,98 +1760,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : Finset.univ ∈ L) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
-          ExactBoundaryLiftingAt D m L' μ) →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
-          #α < μ →
-          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
-            (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
-            (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
-            SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
-              (fun i => X.le (Finset.subset_univ _) (occ i).2)
-              (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
-  have infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-      (SD : StableDiagram K) :
-      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-        ∀ μ ∈ T, ∀ (X Y : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0))))
-          (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
-          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-          ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin 0) // s ≠ Finset.univ},
-              (X.vertex s.1).carrier),
-            #α < μ → h.JointDiagramAt SD occ := by
-    obtain ⟨T, hT, hlift⟩ := infra_12_2_step_zero K D hD hD0 hls0
-      (L := ({∅} : Set (Finset (Fin 0)))) Admissible.nil
-    refine ⟨T, hT, fun μ hμ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
-    obtain ⟨e, he, -, -, -⟩ := hlift μ hμ X Y PX PY hX hY h hh
-    have huniv : ∀ s : Finset (Fin 0), s = Finset.univ := fun s => Subsingleton.elim _ _
-    exact SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf (he _)
-      (fun i => absurd (huniv _) (occ i).1.2)
-  have infra_12_3_act_lower (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-      (SD : StableDiagram K) {m : ℕ}
-      {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
-      ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
-        ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
-          (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
-          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-          ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
-              (X.vertex s.1).carrier),
-            (∀ i, Fin.last m ∉ (occ i).1.1) → h.JointDiagramAt SD occ := by
-    obtain ⟨lam, hvc⟩ := infra_12_3_vertex_card K D hD hD0 hls0
-    refine ⟨Order.succ lam, fun μ hμ X Y PX PY hX hY h hh α occ hlow σ hσ hσinf hXc hYc => ?_⟩
-    have hlt : lam < μ := Order.succ_le_iff.mp hμ
-    set cu : Finset (Fin (m + 1)) := castUp m Finset.univ with hcu_def
-    have hcu : cu ≠ Finset.univ := castUp_ne_univ _
-    have hsub : ∀ i, (occ i).1.1 ⊆ cu := fun i j hj => by
-      have hne : j ≠ Fin.last m := fun e => hlow i (e ▸ hj)
-      exact Finset.mem_map.2 ⟨j.castPred hne, Finset.mem_univ _, Fin.castSucc_castPred j hne⟩
-    have hXcu : SD.t σ ≤ Model.card (X.vertex cu) := by
-      rw [hvc μ hlt X PX hX cu, ← hvc μ hlt X PX hX Finset.univ]; exact hXc
-    have hYcu : SD.t σ ≤ Model.card (Y.vertex cu) := by
-      rw [hvc μ hlt Y PY hY cu, ← hvc μ hlt Y PY hY Finset.univ]; exact hYc
-    let a : α → (X.vertex cu).carrier := fun i => X.le (hsub i) (occ i).2
-    let e := h.onFace cu hcu
-    -- the lower list in the top of X versus the lower top
-    have h1 := SD.symm hσ (X.inK cu) (X.inK _) hXcu hXc a _
-      (SD.of_strong hσ (X.inK cu) (X.inK _) hXcu hXc a
-        (fun i => X.le (Finset.subset_univ _) (occ i).2) (X.le (Finset.subset_univ cu)) hσinf
-        (X.le_strong _) (fun i => infra_11_5_le_le X _ _ _ _))
-    -- the base isomorphism of the lower tops
-    have h2 := SD.of_strong hσ (X.inK cu) (Y.inK cu) hXcu hYcu a (fun i => e (a i))
-      e.toEmbedding hσinf (h.onFace_strong cu hcu) (fun i => rfl)
-    -- the strong inclusion of the lower top of Y
-    have h3 := SD.of_strong hσ (Y.inK cu) (Y.inK _) hYcu hYc (fun i => e (a i))
-      (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
-      (Y.le (Finset.subset_univ cu)) hσinf (Y.le_strong _) (fun i => by
-        have hc := DFunLike.congr_fun (h.comm _ cu (occ i).1.2 hcu (hsub i)) (occ i).2
-        change e (X.le (hsub i) (occ i).2) = Y.le (hsub i) (h.onFace _ _ (occ i).2) at hc
-        change Y.le (Finset.subset_univ cu) (e (X.le (hsub i) (occ i).2)) = _
-        rw [hc]
-        exact infra_11_5_le_le Y _ _ _ _)
-    exact SD.trans hσ (X.inK _) (X.inK cu) (Y.inK _) hXc hXcu hYc _ a _ h1
-      (SD.trans hσ (X.inK cu) (Y.inK cu) (Y.inK _) hXcu hYcu hYc a _ _ h2 h3)
-  cases hL with
-  | nil =>
-    obtain ⟨T, hT, hTμ⟩ := infra_12_3_act_zero K D hD hD0 hls0 SD
-    exact ⟨T, hT, fun μ hμ _ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc =>
-      hTμ μ hμ X Y PX PY hX hY h hh occ hα σ hσ hσinf hXc hYc⟩
-  | step hL₀ hQ hup =>
-    obtain ⟨T, hT, hTμ⟩ := infra_12_3_act_upper K D hD hD0 hls0 SD hL₀ hQ hup htop
-    obtain ⟨θ, hθ⟩ := infra_12_3_act_lower K D hD hD0 hls0 SD hL₀ hQ hup
-    refine ⟨{μ | μ ∈ T ∧ θ ≤ μ}, hT.tail θ,
-      fun μ hμ hlift X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
-    · by_cases hu : ∃ i, Fin.last _ ∈ (occ i).1.1
-      · exact hTμ μ hμ.1 hlift X Y PX PY hX hY h hh occ hα hu σ hσ hσinf hXc hYc
-      · exact hθ μ hμ.2 X Y PX PY hX hY h hh occ (fun i hi => hu ⟨i, hi⟩) σ hσ hσinf hXc hYc
 
 end
 end AEC
@@ -1956,6 +1828,134 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
+  have infra_12_3_inactive (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+      {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : Finset.univ ∉ L) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
+            ExactBoundaryLiftingAt D m L' μ) →
+        ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+          X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
+              (X.vertex s.1).carrier),
+            #α < μ →
+            ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
+              (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
+              (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
+              SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
+                (fun i => X.le (Finset.subset_univ _) (occ i).2)
+                (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
+    cases n with
+    | zero =>
+      exfalso
+      obtain ⟨a, ha⟩ := hL.exists_largest (Finset.univ : Finset (Fin 0))
+      apply htop
+      rw [Finset.univ_eq_empty, ← Finset.eq_empty_of_isEmpty a]
+      exact ha.1
+    | succ m =>
+      obtain ⟨T, hT, hlift⟩ := infra_12_2_succ_inactive K D hD hD0 hls0 m hL htop
+      refine ⟨T, hT, ?_⟩
+      intro μ hμ _ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc
+      obtain ⟨e, hes, -, hagree, hsq⟩ := hlift μ hμ X Y PX PY hX hY h hh
+      refine SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf
+        (hes _) ?_
+      intro i
+      show e Finset.univ (X.le _ (occ i).2) = _
+      rw [hsq (occ i).1.1 Finset.univ (Finset.subset_univ _) (occ i).2,
+        hagree (occ i).1.1 (occ i).1.2 (occ i).2]
+  have infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+      {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : Finset.univ ∈ L) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
+            ExactBoundaryLiftingAt D m L' μ) →
+        ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+          X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
+              (X.vertex s.1).carrier),
+            #α < μ →
+            ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
+              (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
+              (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
+              SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
+                (fun i => X.le (Finset.subset_univ _) (occ i).2)
+                (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
+    have infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+        (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+        (SD : StableDiagram K) :
+        ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+          ∀ μ ∈ T, ∀ (X Y : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0))))
+            (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
+            ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+            ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin 0) // s ≠ Finset.univ},
+                (X.vertex s.1).carrier),
+              #α < μ → h.JointDiagramAt SD occ := by
+      obtain ⟨T, hT, hlift⟩ := infra_12_2_step_zero K D hD hD0 hls0
+        (L := ({∅} : Set (Finset (Fin 0)))) Admissible.nil
+      refine ⟨T, hT, fun μ hμ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
+      obtain ⟨e, he, -, -, -⟩ := hlift μ hμ X Y PX PY hX hY h hh
+      have huniv : ∀ s : Finset (Fin 0), s = Finset.univ := fun s => Subsingleton.elim _ _
+      exact SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf (he _)
+        (fun i => absurd (huniv _) (occ i).1.2)
+    have infra_12_3_act_lower (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+        (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+        (SD : StableDiagram K) {m : ℕ}
+        {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
+        ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
+          ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
+            (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
+            ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+            ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
+                (X.vertex s.1).carrier),
+              (∀ i, Fin.last m ∉ (occ i).1.1) → h.JointDiagramAt SD occ := by
+      obtain ⟨lam, hvc⟩ := infra_12_3_vertex_card K D hD hD0 hls0
+      refine ⟨Order.succ lam, fun μ hμ X Y PX PY hX hY h hh α occ hlow σ hσ hσinf hXc hYc => ?_⟩
+      have hlt : lam < μ := Order.succ_le_iff.mp hμ
+      set cu : Finset (Fin (m + 1)) := castUp m Finset.univ with hcu_def
+      have hcu : cu ≠ Finset.univ := castUp_ne_univ _
+      have hsub : ∀ i, (occ i).1.1 ⊆ cu := fun i j hj => by
+        have hne : j ≠ Fin.last m := fun e => hlow i (e ▸ hj)
+        exact Finset.mem_map.2 ⟨j.castPred hne, Finset.mem_univ _, Fin.castSucc_castPred j hne⟩
+      have hXcu : SD.t σ ≤ Model.card (X.vertex cu) := by
+        rw [hvc μ hlt X PX hX cu, ← hvc μ hlt X PX hX Finset.univ]; exact hXc
+      have hYcu : SD.t σ ≤ Model.card (Y.vertex cu) := by
+        rw [hvc μ hlt Y PY hY cu, ← hvc μ hlt Y PY hY Finset.univ]; exact hYc
+      let a : α → (X.vertex cu).carrier := fun i => X.le (hsub i) (occ i).2
+      let e := h.onFace cu hcu
+      -- the lower list in the top of X versus the lower top
+      have h1 := SD.symm hσ (X.inK cu) (X.inK _) hXcu hXc a _
+        (SD.of_strong hσ (X.inK cu) (X.inK _) hXcu hXc a
+          (fun i => X.le (Finset.subset_univ _) (occ i).2) (X.le (Finset.subset_univ cu)) hσinf
+          (X.le_strong _) (fun i => infra_11_5_le_le X _ _ _ _))
+      -- the base isomorphism of the lower tops
+      have h2 := SD.of_strong hσ (X.inK cu) (Y.inK cu) hXcu hYcu a (fun i => e (a i))
+        e.toEmbedding hσinf (h.onFace_strong cu hcu) (fun i => rfl)
+      -- the strong inclusion of the lower top of Y
+      have h3 := SD.of_strong hσ (Y.inK cu) (Y.inK _) hYcu hYc (fun i => e (a i))
+        (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
+        (Y.le (Finset.subset_univ cu)) hσinf (Y.le_strong _) (fun i => by
+          have hc := DFunLike.congr_fun (h.comm _ cu (occ i).1.2 hcu (hsub i)) (occ i).2
+          change e (X.le (hsub i) (occ i).2) = Y.le (hsub i) (h.onFace _ _ (occ i).2) at hc
+          change Y.le (Finset.subset_univ cu) (e (X.le (hsub i) (occ i).2)) = _
+          rw [hc]
+          exact infra_11_5_le_le Y _ _ _ _)
+      exact SD.trans hσ (X.inK _) (X.inK cu) (Y.inK _) hXc hXcu hYc _ a _ h1
+        (SD.trans hσ (X.inK cu) (Y.inK cu) (Y.inK _) hXcu hYcu hYc a _ _ h2 h3)
+    cases hL with
+    | nil =>
+      obtain ⟨T, hT, hTμ⟩ := infra_12_3_act_zero K D hD hD0 hls0 SD
+      exact ⟨T, hT, fun μ hμ _ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc =>
+        hTμ μ hμ X Y PX PY hX hY h hh occ hα σ hσ hσinf hXc hYc⟩
+    | step hL₀ hQ hup =>
+      obtain ⟨T, hT, hTμ⟩ := infra_12_3_act_upper K D hD hD0 hls0 SD hL₀ hQ hup htop
+      obtain ⟨θ, hθ⟩ := infra_12_3_act_lower K D hD hD0 hls0 SD hL₀ hQ hup
+      refine ⟨{μ | μ ∈ T ∧ θ ≤ μ}, hT.tail θ,
+        fun μ hμ hlift X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
+      · by_cases hu : ∃ i, Fin.last _ ∈ (occ i).1.1
+        · exact hTμ μ hμ.1 hlift X Y PX PY hX hY h hh occ hα hu σ hσ hσinf hXc hYc
+        · exact hθ μ hμ.2 X Y PX PY hX hY h hh occ (fun i hi => hu ⟨i, hi⟩) σ hσ hσinf hXc hYc
   have infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
       {L : Set (Finset (Fin n))} (hL : Admissible n L) :

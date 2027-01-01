@@ -560,22 +560,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_swap_head (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (xs : List M.carrier) (y z : M.carrier) :
-    D.SemProductIn M f xs → D.realizes M f z →
-      (∃ (W : Model K.τ) (h : Language.Embedding K.τ M.carrier W.carrier)
-        (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
-        (dW : Language.Embedding K.τ B.carrier W.carrier),
-        K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
-        Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
-        (∀ w ∈ (xs ++ [y]), ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h z) →
-      D.SemProductIn M f (xs ++ [z]) := by
-  intro hxs hz hw
-  obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, hmem, hout⟩ := hw
-  exact MinimalData.SemProductIn.snoc xs z hxs hz
-    ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc,
-      fun w hw' => hmem w (List.mem_append_left _ hw'), hout⟩
 
 end
 end AEC
@@ -601,33 +585,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_swap_inv (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
-    (xs : List M.carrier) (x : M.carrier) :
-    D.SemProductIn M f (xs ++ [x]) →
-      D.SemProductIn M f xs ∧ D.realizes M f x ∧
-      (xs ≠ [] → ∃ (W : Model K.τ) (h : Language.Embedding K.τ M.carrier W.carrier)
-        (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
-        (dW : Language.Embedding K.τ B.carrier W.carrier),
-        K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
-        Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
-        (∀ w ∈ xs, ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h x) := by
-  intro h
-  generalize hl : xs ++ [x] = L at h
-  cases h with
-  | nil => simp at hl
-  | single a ha =>
-    rcases xs with _ | ⟨b, t⟩
-    · simp only [List.nil_append, List.cons.injEq, and_true] at hl
-      subst hl
-      exact ⟨MinimalData.SemProductIn.nil, ha, fun hne => absurd rfl hne⟩
-    · simp at hl
-  | snoc ys y hys hy hw =>
-    obtain ⟨h1, h2⟩ := List.append_inj' hl rfl
-    simp only [List.cons.injEq, and_true] at h2
-    subst h1
-    subst h2
-    exact ⟨hys, hy, fun _ => hw⟩
 
 end
 end AEC
@@ -1349,197 +1306,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_3_swap_tail (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
-    ∀ (S : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
-      (l : List S.carrier) (y z : S.carrier),
-      K.Mem S → K.Strong fS → Model.card S = D.lam0 →
-      D.SemProductIn S fS (l ++ [y]) → D.realizes S fS z →
-      (∃ (W : Model K.τ) (h : Language.Embedding K.τ S.carrier W.carrier)
-        (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
-        (dW : Language.Embedding K.τ B.carrier W.carrier),
-        K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
-        Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
-        (∀ w ∈ (l ++ [y]), ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h z) →
-      ∃ (W : Model K.τ) (h : Language.Embedding K.τ S.carrier W.carrier)
-        (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
-        (dW : Language.Embedding K.τ B.carrier W.carrier),
-        K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
-        Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
-        (∀ w ∈ (l ++ [z]), ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h y := by
-  have infra_10_3_swap_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-      (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
-      ∀ (S : Model K.τ) (hS : K.Mem S) (hSc : Model.card S = D.lam0)
-        (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
-        (iS : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel S hS hSc))),
-        K.Strong fS → (∀ m, iS.onVertex PUnit.unit ((SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq) m) = (SMObject.ofModelEquiv S hS hSc) (fS m)) →
-      ∀ (k : ℕ) (v : Fin k → S.carrier) (x : S.carrier),
-        D.realizes S fS x → (∃ (W : Model K.τ) (h : Language.Embedding K.τ S.carrier W.carrier)
-          (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
-          (dW : Language.Embedding K.τ B.carrier W.carrier),
-          K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
-          Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
-          (∀ i : Fin (k), ∃ d, dW d = h (v i)) ∧ ∀ d, dW d ≠ h x) →
-      ∀ (H : Model K.τ) (hH : K.Mem H) (hHc : Model.card H = D.lam0)
-        (fH : Language.Embedding K.τ D.M0.carrier H.carrier) (b : H.carrier)
-        (iH : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel H hH hHc))),
-        K.Strong fH → D.realizes H fH b →
-        (∀ m, iH.onVertex PUnit.unit ((SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq) m) = (SMObject.ofModelEquiv H hH hHc) (fH m)) →
-      ∀ (E : ULift.{u} (Fin k) ⊕ PUnit.{u+1} ≃ ULift.{u} (Fin (k + 1))),
-        (∀ i, E (Sum.inl i) = ⟨i.down.castSucc⟩) → E (Sum.inr PUnit.unit) = ⟨Fin.last k⟩ →
-        IsProductTied (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k))) (fun i => (SMObject.ofModelEquiv S hS hSc) (v i.down))) (pointsOver K D hD0 iH trivial (idx := PUnit.{u+1}) (fun _ => (SMObject.ofModelEquiv H hH hHc) b)) (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1))) (fun i => (SMObject.ofModelEquiv S hS hSc) ((Fin.snoc (α := fun _ => S.carrier) v x) i.down))) E := by
-    classical
-    intro S hS hSc fS iS hfS hiS k v x hx hamal H hH hHc fH b iH hfH hb hiH E hEl hEr
-    obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hcomm, hv, hxout⟩ := hamal
-    have hls : ls K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
-    obtain ⟨W', s, gS, gB, hW', hs, hgS, hgB, hW'c, hsS, hsB⟩ :=
-      exists_section_two K D.lam0 hls hD0.1.le hW h dW hh hdW hSc hBc
-    choose d hd using hv
-    obtain ⟨iB, hiB⟩ := infra_10_3_swap_code K D hD0 D.M0 B D.inM0 hB D.card_eq hBc d0 hd0
-    obtain ⟨jS, hjS⟩ := infra_10_3_swap_code K D hD0 S W' hS hW' hSc hW'c gS hgS
-    obtain ⟨jB, hjB⟩ := infra_10_3_swap_code K D hD0 B W' hB hW' hBc hW'c gB hgB
-    have hgSB : ∀ m, gS (fS m) = gB (d0 m) := fun m =>
-      s.injective (by rw [hsS, hsB]; exact DFunLike.congr_fun hcomm m)
-    have hgv : ∀ i, gS (v i) = gB (d i) := fun i => s.injective (by rw [hsS, hsB, hd])
-    have hxW : D.realizes W' (gB.comp d0) (gS x) := by
-      have e1 : gB.comp d0 = gS.comp fS := by
-        ext m
-        exact (hgSB m).symm
-      rw [e1]
-      exact (hreal S W' fS gS x hS hW' hfS hgS).mp hx
-    have hxout' : ∀ y, gB y ≠ gS x := fun y hy => hxout y (by rw [← hsB, hy, hsS])
-    have hfree := infra_10_3_swap_free K D hD0 hreal H hH hHc fH b iH hfH hb hiH B W' hB hW' hBc
-      hW'c d0 gB (gS x) iB jB hd0 hgB hiB hjB hxW hxout'
-    have hbase : ∀ m', jS.onVertex PUnit.unit (iS.onVertex PUnit.unit m') =
-        jB.onVertex PUnit.unit (iB.onVertex PUnit.unit m') := by
-      intro m'
-      obtain ⟨m, rfl⟩ := (SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq).surjective m'
-      rw [hiS, hjS, hiB, hjB, hgSB]
-    refine ⟨pointsOver K D hD0 iB trivial (idx := ULift.{u} (Fin k))
-        (fun i => SMObject.ofModelEquiv B hB hBc (d i.down)), Equiv.refl _, ?_,
-      pointsOver K D hD0 jB trivial (idx := PUnit.{u+1})
-        (fun _ => SMObject.ofModelEquiv W' hW' hW'c (gS x)), Equiv.refl _, hfree, ?_⟩
-    · refine ⟨D.lam0, hD0.2.1, SMObject.ofModel W' hW' hW'c, jS, jB, trivial, trivial, ?_, ?_⟩
-      · intro u
-        cases u
-        ext m'
-        exact hbase m'
-      · intro i
-        refine Sigma.ext rfl (heq_of_eq ?_)
-        show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc (v i.down)) =
-          jB.onVertex PUnit.unit (SMObject.ofModelEquiv B hB hBc (d i.down))
-        rw [hjS, hjB, hgv]
-    · refine ⟨D.lam0, hD0.2.1, SMObject.ofModel W' hW' hW'c, jS, SystemArrow.refl _, trivial, trivial,
-        ?_, ?_⟩
-      · intro u
-        cases u
-        ext m'
-        exact hbase m'
-      · rintro (i | ⟨⟩)
-        · have hEi : E (Sum.inl i) = ⟨i.down.castSucc⟩ := hEl i
-          refine Sigma.ext rfl (heq_of_eq ?_)
-          show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc
-              ((Fin.snoc (α := fun _ => S.carrier) v x) (E (Sum.inl i)).down)) =
-            jB.onVertex PUnit.unit (SMObject.ofModelEquiv B hB hBc (d i.down))
-          rw [hEi]
-          simp only [Fin.snoc_castSucc]
-          rw [hjS, hjB, hgv]
-        · refine Sigma.ext rfl (heq_of_eq ?_)
-          show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc
-              ((Fin.snoc (α := fun _ => S.carrier) v x) (E (Sum.inr PUnit.unit)).down)) =
-            SMObject.ofModelEquiv W' hW' hW'c (gS x)
-          rw [hEr]
-          simp only [Fin.snoc_last]
-          rw [hjS]
-  classical
-  intro S fS l y z hS hfS hSc hprod hz hwit
-  -- the product equivalences Fin n ⊕ PUnit ≃ Fin (n + 1)
-  have hE : ∀ n : ℕ, ∃ E : ULift.{u} (Fin n) ⊕ PUnit.{u+1} ≃ ULift.{u} (Fin (n + 1)),
-      (∀ i, E (Sum.inl i) = ⟨i.down.castSucc⟩) ∧ ∀ j, E (Sum.inr j) = ⟨Fin.last n⟩ := by
-    intro n
-    refine ⟨(Equiv.sumCongr Equiv.ulift (Equiv.ofUnique PUnit.{u+1} (Fin 1))).trans
-      (finSumFinEquiv.trans Equiv.ulift.symm), fun i => ?_, fun j => ?_⟩
-    · rfl
-    · simp only [Equiv.trans_apply, Equiv.sumCongr_apply, Sum.map_inr, finSumFinEquiv_apply_right]
-      congr 1
-  -- the copy of M₀, the section, and a reference realization of p₀
-  obtain ⟨iS, hiS⟩ := infra_10_3_swap_code K D hD0 D.M0 S D.inM0 hS D.card_eq hSc fS hfS
-  obtain ⟨H, g, b, hH, hg, hHc, hb, hbout⟩ :=
-    D.exists_ext D.M0 (Language.Embedding.refl K.τ D.M0.carrier) D.inM0
-      (K.strong_refl _ D.inM0) D.card_eq
-  rw [Language.Embedding.comp_refl] at hb
-  obtain ⟨iH, hiH⟩ := infra_10_3_swap_code K D hD0 D.M0 H D.inM0 hH D.card_eq hHc g hg
-  -- the earlier configuration (l, y)
-  have hy : D.realizes S fS y ∧ (∃ (W : Model K.τ) (h : Language.Embedding K.τ S.carrier W.carrier)
-        (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
-        (dW : Language.Embedding K.τ B.carrier W.carrier),
-        K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
-        Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
-        (∀ w ∈ l, ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h y) := by
-    generalize hL : l ++ [y] = L at hprod
-    cases hprod with
-    | nil => simp at hL
-    | single a ha =>
-      obtain ⟨h1, h2⟩ := List.append_inj' (hL.trans (List.nil_append [a]).symm) rfl
-      subst h1
-      simp only [List.cons.injEq, and_true] at h2
-      subst h2
-      refine ⟨ha, S, Language.Embedding.refl K.τ S.carrier, D.M0,
-        Language.Embedding.refl K.τ D.M0.carrier, fS, hS, D.inM0, K.strong_refl _ hS,
-        K.strong_refl _ D.inM0, hfS, D.card_eq, ?_, by simp, ?_⟩
-      · rw [Language.Embedding.refl_comp, Language.Embedding.comp_refl]
-      · intro d hd
-        have h0 := (hreal D.M0 S (Language.Embedding.refl K.τ D.M0.carrier) fS d D.inM0 hS
-          (K.strong_refl _ D.inM0) hfS).2
-        rw [Language.Embedding.comp_refl] at h0
-        exact D.nonalgebraic d (h0 (by simpa [hd] using ha))
-    | snoc xs x hxs hx hw =>
-      obtain ⟨h1, h2⟩ := List.append_inj' hL rfl
-      subst h1
-      simp only [List.cons.injEq, and_true] at h2
-      subst h2
-      exact ⟨hx, hw⟩
-  obtain ⟨hyr, W1, h1, B1, d01, dW1, hW1, hB1, hh1, hd01, hdW1, hB1c, hc1, hin1, hout1⟩ := hy
-  -- Fin-indexed forms
-  set k := l.length with hk
-  set v : Fin k → S.carrier := fun i => l.get i with hv
-  have hvy : ∀ i : Fin (k + 1), Fin.snoc (α := fun _ => S.carrier) v y i ∈ l ++ [y] := by
-    intro i
-    refine Fin.lastCases ?_ (fun j => ?_) i
-    · simp
-    · simp [hv, List.get_mem]
-  obtain ⟨E1, hE1l, hE1r⟩ := hE k
-  obtain ⟨E2, hE2l, hE2r⟩ := hE (k + 1)
-  have hc1' := infra_10_3_swap_product K D hD0 hreal S hS hSc fS iS hfS hiS k v y hyr
-    ⟨W1, h1, B1, d01, dW1, hW1, hB1, hh1, hd01, hdW1, hB1c, hc1,
-      fun i => hin1 _ (by simp [hv, List.get_mem]), hout1⟩
-    H hH hHc g b iH hg hb hiH E1 hE1l (hE1r _)
-  obtain ⟨W2, h2, B2, d02, dW2, hW2, hB2, hh2, hd02, hdW2, hB2c, hc2, hin2, hout2⟩ := hwit
-  have hc2' := infra_10_3_swap_product K D hD0 hreal S hS hSc fS iS hfS hiS (k + 1)
-    (Fin.snoc (α := fun _ => S.carrier) v y) z hz
-    ⟨W2, h2, B2, d02, dW2, hW2, hB2, hh2, hd02, hdW2, hB2c, hc2,
-      fun i => hin2 _ (hvy i), hout2⟩
-    H hH hHc g b iH hg hb hiH E2 hE2l (hE2r _)
-  have hsym := infra_10_3_swap_symm K D hD0 S hS hSc fS iS hfS hiS k v y z
-    (pointsOver K D hD0 iH trivial (idx := PUnit.{u+1}) (fun _ => SMObject.ofModelEquiv H hH hHc b))
-    rfl (by exact Cardinal.mk_le_aleph0 (α := PUnit.{u+1}))
-    E1 E2 hE1l hE1r hE2l hE2r hc1' hc2'
-  obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, hin, hout⟩ :=
-    infra_10_3_swap_realize K D hD0 hreal S hS hSc fS iS hfS hiS (k + 1)
-      (Fin.snoc (α := fun _ => S.carrier) (Fin.snoc (α := fun _ => S.carrier) v z) y)
-      H hH hHc g b iH hg hb hiH
-      (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1))) (fun i => SMObject.ofModelEquiv S hS hSc ((Fin.snoc (α := fun _ => S.carrier) v y) i.down)))
-      (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1 + 1))) (fun i => SMObject.ofModelEquiv S hS hSc ((Fin.snoc (α := fun _ => S.carrier) (Fin.snoc (α := fun _ => S.carrier) v y) z) i.down)))
-      E2 (Equiv.refl _) rfl rfl (Cardinal.mk_le_aleph0 (α := ULift.{u} (Fin (k + 1)))) hc2' (hE2r _).symm hsym
-  refine ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, ?_, ?_⟩
-  · intro w hw
-    rcases List.mem_append.1 hw with hw | hw
-    · obtain ⟨i, rfl⟩ := List.get_of_mem hw
-      simpa [hv] using hin i.castSucc
-    · simp only [List.mem_singleton] at hw
-      subst hw
-      simpa using hin (Fin.last k)
-  · simpa using hout
 
 end
 end AEC
@@ -1597,6 +1363,240 @@ theorem infra_10_3_sem_perm (K : AbstractElementaryClass.{u}) [CategoricalUnboun
     (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
     ∀ (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier) (xs ys : List M.carrier),
       xs.Perm ys → D.SemProduct M f xs → D.SemProduct M f ys := by
+  have infra_10_3_swap_head (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+      (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
+      (xs : List M.carrier) (y z : M.carrier) :
+      D.SemProductIn M f xs → D.realizes M f z →
+        (∃ (W : Model K.τ) (h : Language.Embedding K.τ M.carrier W.carrier)
+          (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+          (dW : Language.Embedding K.τ B.carrier W.carrier),
+          K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+          Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
+          (∀ w ∈ (xs ++ [y]), ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h z) →
+        D.SemProductIn M f (xs ++ [z]) := by
+    intro hxs hz hw
+    obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, hmem, hout⟩ := hw
+    exact MinimalData.SemProductIn.snoc xs z hxs hz
+      ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc,
+        fun w hw' => hmem w (List.mem_append_left _ hw'), hout⟩
+  have infra_10_3_swap_inv (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+      (M : Model K.τ) (f : Language.Embedding K.τ D.M0.carrier M.carrier)
+      (xs : List M.carrier) (x : M.carrier) :
+      D.SemProductIn M f (xs ++ [x]) →
+        D.SemProductIn M f xs ∧ D.realizes M f x ∧
+        (xs ≠ [] → ∃ (W : Model K.τ) (h : Language.Embedding K.τ M.carrier W.carrier)
+          (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+          (dW : Language.Embedding K.τ B.carrier W.carrier),
+          K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+          Model.card B = D.lam0 ∧ h.comp f = dW.comp d0 ∧
+          (∀ w ∈ xs, ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h x) := by
+    intro h
+    generalize hl : xs ++ [x] = L at h
+    cases h with
+    | nil => simp at hl
+    | single a ha =>
+      rcases xs with _ | ⟨b, t⟩
+      · simp only [List.nil_append, List.cons.injEq, and_true] at hl
+        subst hl
+        exact ⟨MinimalData.SemProductIn.nil, ha, fun hne => absurd rfl hne⟩
+      · simp at hl
+    | snoc ys y hys hy hw =>
+      obtain ⟨h1, h2⟩ := List.append_inj' hl rfl
+      simp only [List.cons.injEq, and_true] at h2
+      subst h1
+      subst h2
+      exact ⟨hys, hy, fun _ => hw⟩
+  have infra_10_3_swap_tail (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+      ∀ (S : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
+        (l : List S.carrier) (y z : S.carrier),
+        K.Mem S → K.Strong fS → Model.card S = D.lam0 →
+        D.SemProductIn S fS (l ++ [y]) → D.realizes S fS z →
+        (∃ (W : Model K.τ) (h : Language.Embedding K.τ S.carrier W.carrier)
+          (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+          (dW : Language.Embedding K.τ B.carrier W.carrier),
+          K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+          Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
+          (∀ w ∈ (l ++ [y]), ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h z) →
+        ∃ (W : Model K.τ) (h : Language.Embedding K.τ S.carrier W.carrier)
+          (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+          (dW : Language.Embedding K.τ B.carrier W.carrier),
+          K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+          Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
+          (∀ w ∈ (l ++ [z]), ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h y := by
+    have infra_10_3_swap_product (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+        (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
+        ∀ (S : Model K.τ) (hS : K.Mem S) (hSc : Model.card S = D.lam0)
+          (fS : Language.Embedding K.τ D.M0.carrier S.carrier)
+          (iS : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel S hS hSc))),
+          K.Strong fS → (∀ m, iS.onVertex PUnit.unit ((SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq) m) = (SMObject.ofModelEquiv S hS hSc) (fS m)) →
+        ∀ (k : ℕ) (v : Fin k → S.carrier) (x : S.carrier),
+          D.realizes S fS x → (∃ (W : Model K.τ) (h : Language.Embedding K.τ S.carrier W.carrier)
+            (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+            (dW : Language.Embedding K.τ B.carrier W.carrier),
+            K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+            Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
+            (∀ i : Fin (k), ∃ d, dW d = h (v i)) ∧ ∀ d, dW d ≠ h x) →
+        ∀ (H : Model K.τ) (hH : K.Mem H) (hHc : Model.card H = D.lam0)
+          (fH : Language.Embedding K.τ D.M0.carrier H.carrier) (b : H.carrier)
+          (iH : SystemArrow K oneVertexShape ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel D.M0 D.inM0 D.card_eq)) ((singleModelData_of_categorical K).scheme.asSystem hD0.2.1 (SMObject.ofModel H hH hHc))),
+          K.Strong fH → D.realizes H fH b →
+          (∀ m, iH.onVertex PUnit.unit ((SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq) m) = (SMObject.ofModelEquiv H hH hHc) (fH m)) →
+        ∀ (E : ULift.{u} (Fin k) ⊕ PUnit.{u+1} ≃ ULift.{u} (Fin (k + 1))),
+          (∀ i, E (Sum.inl i) = ⟨i.down.castSucc⟩) → E (Sum.inr PUnit.unit) = ⟨Fin.last k⟩ →
+          IsProductTied (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k))) (fun i => (SMObject.ofModelEquiv S hS hSc) (v i.down))) (pointsOver K D hD0 iH trivial (idx := PUnit.{u+1}) (fun _ => (SMObject.ofModelEquiv H hH hHc) b)) (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1))) (fun i => (SMObject.ofModelEquiv S hS hSc) ((Fin.snoc (α := fun _ => S.carrier) v x) i.down))) E := by
+      classical
+      intro S hS hSc fS iS hfS hiS k v x hx hamal H hH hHc fH b iH hfH hb hiH E hEl hEr
+      obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hcomm, hv, hxout⟩ := hamal
+      have hls : ls K ≤ D.lam0 := hD0.closedLevel.ls_lt.le
+      obtain ⟨W', s, gS, gB, hW', hs, hgS, hgB, hW'c, hsS, hsB⟩ :=
+        exists_section_two K D.lam0 hls hD0.1.le hW h dW hh hdW hSc hBc
+      choose d hd using hv
+      obtain ⟨iB, hiB⟩ := infra_10_3_swap_code K D hD0 D.M0 B D.inM0 hB D.card_eq hBc d0 hd0
+      obtain ⟨jS, hjS⟩ := infra_10_3_swap_code K D hD0 S W' hS hW' hSc hW'c gS hgS
+      obtain ⟨jB, hjB⟩ := infra_10_3_swap_code K D hD0 B W' hB hW' hBc hW'c gB hgB
+      have hgSB : ∀ m, gS (fS m) = gB (d0 m) := fun m =>
+        s.injective (by rw [hsS, hsB]; exact DFunLike.congr_fun hcomm m)
+      have hgv : ∀ i, gS (v i) = gB (d i) := fun i => s.injective (by rw [hsS, hsB, hd])
+      have hxW : D.realizes W' (gB.comp d0) (gS x) := by
+        have e1 : gB.comp d0 = gS.comp fS := by
+          ext m
+          exact (hgSB m).symm
+        rw [e1]
+        exact (hreal S W' fS gS x hS hW' hfS hgS).mp hx
+      have hxout' : ∀ y, gB y ≠ gS x := fun y hy => hxout y (by rw [← hsB, hy, hsS])
+      have hfree := infra_10_3_swap_free K D hD0 hreal H hH hHc fH b iH hfH hb hiH B W' hB hW' hBc
+        hW'c d0 gB (gS x) iB jB hd0 hgB hiB hjB hxW hxout'
+      have hbase : ∀ m', jS.onVertex PUnit.unit (iS.onVertex PUnit.unit m') =
+          jB.onVertex PUnit.unit (iB.onVertex PUnit.unit m') := by
+        intro m'
+        obtain ⟨m, rfl⟩ := (SMObject.ofModelEquiv D.M0 D.inM0 D.card_eq).surjective m'
+        rw [hiS, hjS, hiB, hjB, hgSB]
+      refine ⟨pointsOver K D hD0 iB trivial (idx := ULift.{u} (Fin k))
+          (fun i => SMObject.ofModelEquiv B hB hBc (d i.down)), Equiv.refl _, ?_,
+        pointsOver K D hD0 jB trivial (idx := PUnit.{u+1})
+          (fun _ => SMObject.ofModelEquiv W' hW' hW'c (gS x)), Equiv.refl _, hfree, ?_⟩
+      · refine ⟨D.lam0, hD0.2.1, SMObject.ofModel W' hW' hW'c, jS, jB, trivial, trivial, ?_, ?_⟩
+        · intro u
+          cases u
+          ext m'
+          exact hbase m'
+        · intro i
+          refine Sigma.ext rfl (heq_of_eq ?_)
+          show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc (v i.down)) =
+            jB.onVertex PUnit.unit (SMObject.ofModelEquiv B hB hBc (d i.down))
+          rw [hjS, hjB, hgv]
+      · refine ⟨D.lam0, hD0.2.1, SMObject.ofModel W' hW' hW'c, jS, SystemArrow.refl _, trivial, trivial,
+          ?_, ?_⟩
+        · intro u
+          cases u
+          ext m'
+          exact hbase m'
+        · rintro (i | ⟨⟩)
+          · have hEi : E (Sum.inl i) = ⟨i.down.castSucc⟩ := hEl i
+            refine Sigma.ext rfl (heq_of_eq ?_)
+            show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc
+                ((Fin.snoc (α := fun _ => S.carrier) v x) (E (Sum.inl i)).down)) =
+              jB.onVertex PUnit.unit (SMObject.ofModelEquiv B hB hBc (d i.down))
+            rw [hEi]
+            simp only [Fin.snoc_castSucc]
+            rw [hjS, hjB, hgv]
+          · refine Sigma.ext rfl (heq_of_eq ?_)
+            show jS.onVertex PUnit.unit (SMObject.ofModelEquiv S hS hSc
+                ((Fin.snoc (α := fun _ => S.carrier) v x) (E (Sum.inr PUnit.unit)).down)) =
+              SMObject.ofModelEquiv W' hW' hW'c (gS x)
+            rw [hEr]
+            simp only [Fin.snoc_last]
+            rw [hjS]
+    classical
+    intro S fS l y z hS hfS hSc hprod hz hwit
+    -- the product equivalences Fin n ⊕ PUnit ≃ Fin (n + 1)
+    have hE : ∀ n : ℕ, ∃ E : ULift.{u} (Fin n) ⊕ PUnit.{u+1} ≃ ULift.{u} (Fin (n + 1)),
+        (∀ i, E (Sum.inl i) = ⟨i.down.castSucc⟩) ∧ ∀ j, E (Sum.inr j) = ⟨Fin.last n⟩ := by
+      intro n
+      refine ⟨(Equiv.sumCongr Equiv.ulift (Equiv.ofUnique PUnit.{u+1} (Fin 1))).trans
+        (finSumFinEquiv.trans Equiv.ulift.symm), fun i => ?_, fun j => ?_⟩
+      · rfl
+      · simp only [Equiv.trans_apply, Equiv.sumCongr_apply, Sum.map_inr, finSumFinEquiv_apply_right]
+        congr 1
+    -- the copy of M₀, the section, and a reference realization of p₀
+    obtain ⟨iS, hiS⟩ := infra_10_3_swap_code K D hD0 D.M0 S D.inM0 hS D.card_eq hSc fS hfS
+    obtain ⟨H, g, b, hH, hg, hHc, hb, hbout⟩ :=
+      D.exists_ext D.M0 (Language.Embedding.refl K.τ D.M0.carrier) D.inM0
+        (K.strong_refl _ D.inM0) D.card_eq
+    rw [Language.Embedding.comp_refl] at hb
+    obtain ⟨iH, hiH⟩ := infra_10_3_swap_code K D hD0 D.M0 H D.inM0 hH D.card_eq hHc g hg
+    -- the earlier configuration (l, y)
+    have hy : D.realizes S fS y ∧ (∃ (W : Model K.τ) (h : Language.Embedding K.τ S.carrier W.carrier)
+          (B : Model K.τ) (d0 : Language.Embedding K.τ D.M0.carrier B.carrier)
+          (dW : Language.Embedding K.τ B.carrier W.carrier),
+          K.Mem W ∧ K.Mem B ∧ K.Strong h ∧ K.Strong d0 ∧ K.Strong dW ∧
+          Model.card B = D.lam0 ∧ h.comp fS = dW.comp d0 ∧
+          (∀ w ∈ l, ∃ d, dW d = h w) ∧ ∀ d, dW d ≠ h y) := by
+      generalize hL : l ++ [y] = L at hprod
+      cases hprod with
+      | nil => simp at hL
+      | single a ha =>
+        obtain ⟨h1, h2⟩ := List.append_inj' (hL.trans (List.nil_append [a]).symm) rfl
+        subst h1
+        simp only [List.cons.injEq, and_true] at h2
+        subst h2
+        refine ⟨ha, S, Language.Embedding.refl K.τ S.carrier, D.M0,
+          Language.Embedding.refl K.τ D.M0.carrier, fS, hS, D.inM0, K.strong_refl _ hS,
+          K.strong_refl _ D.inM0, hfS, D.card_eq, ?_, by simp, ?_⟩
+        · rw [Language.Embedding.refl_comp, Language.Embedding.comp_refl]
+        · intro d hd
+          have h0 := (hreal D.M0 S (Language.Embedding.refl K.τ D.M0.carrier) fS d D.inM0 hS
+            (K.strong_refl _ D.inM0) hfS).2
+          rw [Language.Embedding.comp_refl] at h0
+          exact D.nonalgebraic d (h0 (by simpa [hd] using ha))
+      | snoc xs x hxs hx hw =>
+        obtain ⟨h1, h2⟩ := List.append_inj' hL rfl
+        subst h1
+        simp only [List.cons.injEq, and_true] at h2
+        subst h2
+        exact ⟨hx, hw⟩
+    obtain ⟨hyr, W1, h1, B1, d01, dW1, hW1, hB1, hh1, hd01, hdW1, hB1c, hc1, hin1, hout1⟩ := hy
+    -- Fin-indexed forms
+    set k := l.length with hk
+    set v : Fin k → S.carrier := fun i => l.get i with hv
+    have hvy : ∀ i : Fin (k + 1), Fin.snoc (α := fun _ => S.carrier) v y i ∈ l ++ [y] := by
+      intro i
+      refine Fin.lastCases ?_ (fun j => ?_) i
+      · simp
+      · simp [hv, List.get_mem]
+    obtain ⟨E1, hE1l, hE1r⟩ := hE k
+    obtain ⟨E2, hE2l, hE2r⟩ := hE (k + 1)
+    have hc1' := infra_10_3_swap_product K D hD0 hreal S hS hSc fS iS hfS hiS k v y hyr
+      ⟨W1, h1, B1, d01, dW1, hW1, hB1, hh1, hd01, hdW1, hB1c, hc1,
+        fun i => hin1 _ (by simp [hv, List.get_mem]), hout1⟩
+      H hH hHc g b iH hg hb hiH E1 hE1l (hE1r _)
+    obtain ⟨W2, h2, B2, d02, dW2, hW2, hB2, hh2, hd02, hdW2, hB2c, hc2, hin2, hout2⟩ := hwit
+    have hc2' := infra_10_3_swap_product K D hD0 hreal S hS hSc fS iS hfS hiS (k + 1)
+      (Fin.snoc (α := fun _ => S.carrier) v y) z hz
+      ⟨W2, h2, B2, d02, dW2, hW2, hB2, hh2, hd02, hdW2, hB2c, hc2,
+        fun i => hin2 _ (hvy i), hout2⟩
+      H hH hHc g b iH hg hb hiH E2 hE2l (hE2r _)
+    have hsym := infra_10_3_swap_symm K D hD0 S hS hSc fS iS hfS hiS k v y z
+      (pointsOver K D hD0 iH trivial (idx := PUnit.{u+1}) (fun _ => SMObject.ofModelEquiv H hH hHc b))
+      rfl (by exact Cardinal.mk_le_aleph0 (α := PUnit.{u+1}))
+      E1 E2 hE1l hE1r hE2l hE2r hc1' hc2'
+    obtain ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, hin, hout⟩ :=
+      infra_10_3_swap_realize K D hD0 hreal S hS hSc fS iS hfS hiS (k + 1)
+        (Fin.snoc (α := fun _ => S.carrier) (Fin.snoc (α := fun _ => S.carrier) v z) y)
+        H hH hHc g b iH hg hb hiH
+        (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1))) (fun i => SMObject.ofModelEquiv S hS hSc ((Fin.snoc (α := fun _ => S.carrier) v y) i.down)))
+        (pointsOver K D hD0 iS trivial (idx := ULift.{u} (Fin (k + 1 + 1))) (fun i => SMObject.ofModelEquiv S hS hSc ((Fin.snoc (α := fun _ => S.carrier) (Fin.snoc (α := fun _ => S.carrier) v y) z) i.down)))
+        E2 (Equiv.refl _) rfl rfl (Cardinal.mk_le_aleph0 (α := ULift.{u} (Fin (k + 1)))) hc2' (hE2r _).symm hsym
+    refine ⟨W, h, B, d0, dW, hW, hB, hh, hd0, hdW, hBc, hc, ?_, ?_⟩
+    · intro w hw
+      rcases List.mem_append.1 hw with hw | hw
+      · obtain ⟨i, rfl⟩ := List.get_of_mem hw
+        simpa [hv] using hin i.castSucc
+      · simp only [List.mem_singleton] at hw
+        subst hw
+        simpa using hin (Fin.last k)
+    · simpa using hout
   have infra_10_3_sem_perm_swap (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
       (D : MinimalData K) (hD0 : D.LamClosed) (hreal : D.RealizesStrong) :
       ∀ (S : Model K.τ) (fS : Language.Embedding K.τ D.M0.carrier S.carrier)

@@ -377,150 +377,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_72_tiedFree_of_marginal_empty {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S)
-    {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
-    {A : W.Object ν hν} {B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-    {q : TupleOver K S W hν A} {qB : TupleOver K S W hμ B}
-    (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} [IsEmpty cIdx]
-    (e : q.idx ≃ uIdx ⊕ cIdx) :
-    AEC.General.IsTiedFreeMixed f (q.marginal e)
-        (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
-      AEC.General.IsTiedFreeMixed f q qB eB := by
-  classical
-  intro hMarg
-  unfold TupleOver.marginal at hMarg
-  let φ : q.idx ≃ uIdx := e.trans (Equiv.sumEmpty uIdx cIdx)
-  have hφ (k : uIdx) : φ.symm k = e.symm (Sum.inl k) := by
-    simp [φ, Equiv.symm_trans_apply, Equiv.sumEmpty]
-  intro seq ι Z Z0 hlong hιτ hιν hmove
-  let qu : TupleOver K S W hν A :=
-    { ν := q.ν, hν := q.hν, host := q.host, incl := q.incl, incl_arrow := q.incl_arrow,
-      idx := uIdx, val := fun k => q.val (e.symm (Sum.inl k)) }
-  let quB : TupleOver K S W hμ B :=
-    { ν := qB.ν, hν := qB.hν, host := qB.host, incl := qB.incl, incl_arrow := qB.incl_arrow,
-      idx := uIdx, val := fun k => qB.val ((eB.symm.trans e).symm (Sum.inl k)) }
-  have hMarg' : AEC.General.IsTiedFreeMixed f qu quB (Equiv.refl uIdx) := by
-    convert hMarg
-  let pull (β : Type u) : q.idx ⊕ β ≃ uIdx ⊕ β :=
-    { toFun
-        | Sum.inl i => Sum.inl (φ i)
-        | Sum.inr j => Sum.inr j
-      invFun
-        | Sum.inl k => Sum.inl (φ.symm k)
-        | Sum.inr j => Sum.inr j
-      left_inv := by
-        intro t
-        cases t with
-        | inl i => simp [Equiv.symm_apply_apply]
-        | inr _ => rfl
-      right_inv := by
-        intro t
-        cases t with
-        | inl k => simp [Equiv.apply_symm_apply]
-        | inr _ => rfl }
-  let familyM : seq.κIndex → uIdx → Occurrence K S (W.asSystem hν A) :=
-    fun i k => seq.family i (φ.symm k)
-  have hcard : #(seq.κIndex × uIdx) < ν := by
-    rw [Cardinal.mk_congr (Equiv.prodCongr (Equiv.refl seq.κIndex) φ.symm)]
-    exact seq.concat_bounded
-  let seqM : ApproximationSequence qu :=
-    { τ := seq.τ
-      κIndex := seq.κIndex
-      family := familyM
-      concat_bounded := hcard
-      few_exceptions := by
-        intro β U hβ
-        let ψβ := pull β
-        have hbad : ∀ i,
-            (¬ W.DiagramEq (X := qu.host) (Y := A)
-              (typeJoint (p := qu) U) (seqJoint (familyM i) U)) ↔
-            (¬ W.DiagramEq (X := q.host) (Y := A)
-              (typeJoint (p := q) U) (seqJoint (seq.family i) U)) := by
-          intro i
-          have hL : typeJoint (p := qu) U = fun t => typeJoint (p := q) U (ψβ.symm t) := by
-            funext t
-            cases t with
-            | inl k =>
-              change q.val (e.symm (Sum.inl k)) = q.val (φ.symm k)
-              rw [hφ]
-            | inr _ => rfl
-          have hR : seqJoint (familyM i) U =
-              fun t => seqJoint (seq.family i) U (ψβ.symm t) := by
-            funext t
-            cases t with
-            | inl k => rfl
-            | inr _ => rfl
-          have hre := W.diagram_reindex q.host A ψβ
-            (typeJoint (p := q) U) (seqJoint (seq.family i) U)
-          rw [← hL, ← hR] at hre
-          exact (not_congr hre).symm
-        have hset := congrArg (fun r : seq.κIndex → Prop => {i // r i})
-          (funext fun i => propext (hbad i))
-        exact hset.symm ▸ seq.few_exceptions U hβ }
-  have hmoveM : AEC.General.infra_78_isMoveMixed f seqM Z Z0 := by
-    intro i
-    let ψ := pull ι
-    have hL : seqJoint (seq.family i) Z0 = fun t => seqJoint (familyM i) Z0 (ψ t) := by
-      funext t
-      cases t with
-      | inl k =>
-        change seq.family i k = seq.family i (φ.symm (φ k))
-        rw [Equiv.symm_apply_apply]
-      | inr _ => rfl
-    have hR :
-        seqJoint (fun j => ⟨(seq.family i j).1,
-            f.onVertex (seq.family i j).1 (seq.family i j).2⟩) Z =
-        fun t => seqJoint (fun k => ⟨(familyM i k).1,
-            f.onVertex (familyM i k).1 (familyM i k).2⟩) Z (ψ t) := by
-      funext t
-      cases t with
-      | inl k =>
-        change (⟨(seq.family i k).1, f.onVertex (seq.family i k).1 (seq.family i k).2⟩ :
-            Occurrence K S (W.asSystem hμ B)) =
-          ⟨(seq.family i (φ.symm (φ k))).1,
-            f.onVertex (seq.family i (φ.symm (φ k))).1 (seq.family i (φ.symm (φ k))).2⟩
-        rw [Equiv.symm_apply_apply]
-      | inr _ => rfl
-    have hD := (W.diagram_reindex A B ψ (seqJoint (seq.family i) Z0)
-      (seqJoint (fun j => ⟨(seq.family i j).1,
-        f.onVertex (seq.family i j).1 (seq.family i j).2⟩) Z)).mp (hmove i)
-    have hLsym : (fun t => seqJoint (seq.family i) Z0 (ψ.symm t)) =
-        seqJoint (familyM i) Z0 := by
-      funext t
-      simpa [Equiv.apply_symm_apply] using congrFun hL (ψ.symm t)
-    have hRsym : (fun t => seqJoint (fun j => ⟨(seq.family i j).1,
-        f.onVertex (seq.family i j).1 (seq.family i j).2⟩) Z (ψ.symm t)) =
-        seqJoint (fun k => ⟨(familyM i k).1,
-          f.onVertex (familyM i k).1 (familyM i k).2⟩) Z := by
-      funext t
-      simpa [Equiv.apply_symm_apply] using congrFun hR (ψ.symm t)
-    rw [hLsym, hRsym] at hD
-    have hfam : seqM.family i = familyM i := rfl
-    simpa [hfam] using hD
-  have hM := hMarg' seqM Z Z0 hlong hιτ hιν hmoveM
-  let ψ := pull ι
-  have hLJ : typeJoint (p := qu) Z0 = fun t => typeJoint (p := q) Z0 (ψ.symm t) := by
-    funext t
-    cases t with
-    | inl k =>
-      change q.val (e.symm (Sum.inl k)) = q.val (φ.symm k)
-      rw [hφ]
-    | inr _ => rfl
-  have hRJ : AEC.General.infra_612_anchored (Equiv.refl uIdx) quB.incl quB.val Z =
-      fun t => AEC.General.infra_612_anchored eB qB.incl qB.val Z (ψ.symm t) := by
-    funext t
-    cases t with
-    | inl k =>
-      change quB.val k = qB.val (eB (φ.symm k))
-      change qB.val ((eB.symm.trans e).symm (Sum.inl k)) = qB.val (eB (φ.symm k))
-      rw [show (eB.symm.trans e).symm (Sum.inl k) = eB (e.symm (Sum.inl k)) from rfl, hφ]
-    | inr _ => rfl
-  have hD := W.diagram_reindex q.host qB.host ψ (typeJoint (p := q) Z0)
-    (AEC.General.infra_612_anchored eB qB.incl qB.val Z)
-  rw [← hLJ, ← hRJ] at hD
-  exact hD.mpr hM
 
 end
 end AEC
@@ -1048,133 +904,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_72_tied_step_at_level {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
-    (tail : Infra72TestingTail W R)
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T) {A B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B)
-    (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
-    {wι : Type u} (Wfrag : wι → Occurrence K S (W.asSystem hμ A))
-    (hfrag : IsIsolatingFragment q e Wfrag)
-    (hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx))
-    (hq : q.ν = μ) (hB : qB.ν = μ) (hidx : #q.idx < μ)
-    (seq : ApproximationSequence q)
-    {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B))
-    (Z0 : ι → Occurrence K S (W.asSystem hμ A))
-    (hmove : General.infra_78_isMoveMixed f seq Z Z0)
-    (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hιτ : #ι ≤ seq.τ) (hι : #ι < μ)
-    (hTied : General.IsTiedFreeMixed f (q.marginal e)
-      (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx)) :
-    W.DiagramEq (X := q.host) (Y := qB.host)
-      (typeJoint (p := q) Z0)
-      (General.infra_612_anchored eB qB.incl qB.val Z) := by
-  have infra_72_move_iso_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-      (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-      {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
-      (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-      (hf : W.permitted (X := A) (Y := B) f)
-      {α ι : Type u}
-      (xs : α → Occurrence K S (W.asSystem hμ A))
-      (Z : ι → Occurrence K S (W.asSystem hμ B))
-      (hα : #α < μ) (hι : #ι < μ) :
-      ∃ (Z' : ι → Occurrence K S (W.asSystem hμ A))
-        (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B)),
-        W.IsStructIso (X := A) (Y := B) ψ ∧
-        (∀ a, ψ.mapOcc (xs a) = f.mapOcc (xs a)) ∧
-        ∀ j, Z j = ψ.mapOcc (Z' j) := by
-    classical
-    let base : α → Occurrence K S (W.asSystem hμ B) := fun a => f.mapOcc (xs a)
-    let ext : α ⊕ ι → Occurrence K S (W.asSystem hμ B) := Sum.elim base Z
-    have hEqPush : W.DiagramEq (X := A) (Y := B) xs base := by
-      have h := W.diagram_preserved A B f hf xs hα hα
-      have he : (fun a => (⟨(xs a).1, f.onVertex (xs a).1 (xs a).2⟩ :
-          Occurrence K S (W.asSystem hμ B))) = base := funext fun _ => rfl
-      rw [he] at h
-      exact h
-    obtain ⟨zs, hzs, hD⟩ :=
-      realize_extension_in_object W hW A B xs base ext hα hι (fun _ => rfl) hEqPush
-    have hsum : #(α ⊕ ι) < μ := by
-      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-      exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hα hι
-    obtain ⟨ψ, hψ, hmatch⟩ := (W.diagram_iso A B zs ext hsum).mp hD
-    refine ⟨fun j => zs (Sum.inr j), ψ, hψ, fun a => ?_, fun j => ?_⟩
-    · have h := (hmatch (Sum.inl a)).symm
-      have hbase : ext (Sum.inl a) = f.mapOcc (xs a) := rfl
-      rw [hbase] at h
-      change ψ.mapOcc (zs (Sum.inl a)) = f.mapOcc (xs a) at h
-      rw [hzs a] at h
-      exact h
-    · have h := hmatch (Sum.inr j)
-      have hZ : ext (Sum.inr j) = Z j := rfl
-      rw [hZ] at h
-      change Z j = ψ.mapOcc (zs (Sum.inr j)) at h
-      exact h
-  have infra_72_marginal_galois {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-      {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
-      (tail : Infra72TestingTail W R)
-      {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
-      {A B : W.Object μ hμ}
-      (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-      (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-      (hψ : W.permitted (X := A) (Y := B) ψ)
-      (q : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B)
-      (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
-      (hTied : General.IsTiedFreeMixed f (q.marginal e)
-        (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx))
-      (hq : q.ν = μ) (hB : qB.ν = μ) (hidx : #q.idx < μ)
-      (seq : ApproximationSequence (q.marginal e))
-      (hfamily : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j))
-      (hτ : tail.g (max (#uIdx) ℵ₀) ≤ seq.τ)
-      (hlong : seq.τ + ℵ₀ < #seq.κIndex) :
-      SameGaloisType (q.marginal e)
-        ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
-        (Equiv.refl uIdx) (Equiv.refl uIdx) := by
-    by_contra hneq
-    have hu : #uIdx ≤ #q.idx :=
-      Cardinal.mk_le_of_injective (f := fun k : uIdx => e.symm (Sum.inl k))
-        (fun a b h => Sum.inl.inj (e.symm.injective h))
-    have huμ : #uIdx < μ := hu.trans_lt hidx
-    let ρ : Cardinal.{u} := max (#uIdx) ℵ₀
-    have hρ : ℵ₀ ≤ ρ := le_max_right _ _
-    have hρμ : ρ < μ := max_lt huμ (tail.mem hT).2.1
-    have hσμ : tail.g ρ < μ := (tail.mem hT).2.2 ρ hρ hρμ
-    obtain ⟨β, Y, hβ, hnot⟩ :=
-      infra_72_differing_test hW tail hT (q.marginal e)
-        ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
-        (Equiv.refl uIdx) (Equiv.refl uIdx) hq hB huμ hneq
-    apply hnot
-    have hβτ : #β ≤ seq.τ := hβ.trans hτ
-    have hβμ : #β < μ := hβ.trans_lt hσμ
-    have hsum : #(uIdx ⊕ β) < μ := by
-      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-      exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) huμ hβμ
-    exact infra_72_marginal_test_agrees f ψ hψ q qB eB e hTied seq hfamily Y
-      hlong hβτ hβμ hsum hsum
-  obtain ⟨seqU, hτU, hlongU⟩ :=
-    infra_72_marginal_sequence_long tail hT q e hq hidx
-  let xs : wι ⊕ ((seq.κIndex × q.idx) ⊕ (seqU.κIndex × uIdx)) →
-      Occurrence K S (W.asSystem hμ A) :=
-    Sum.elim Wfrag
-      (Sum.elim (fun p => seq.family p.1 p.2) (fun p => seqU.family p.1 p.2))
-  have hxs : #(wι ⊕ ((seq.κIndex × q.idx) ⊕ (seqU.κIndex × uIdx))) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id,
-      Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hfrag.1
-      (Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) seq.concat_bounded seqU.concat_bounded)
-  obtain ⟨Z', ψ, hiso, hagree, hZ⟩ := infra_72_move_iso_scheme W hW f hf xs Z hxs hι
-  have hψW : ∀ w, ψ.mapOcc (Wfrag w) = f.mapOcc (Wfrag w) :=
-    fun w => hagree (Sum.inl w)
-  have hψF : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j) :=
-    fun i j => hagree (Sum.inr (Sum.inl (i, j)))
-  have hψU : ∀ i j, ψ.mapOcc (seqU.family i j) = f.mapOcc (seqU.family i j) :=
-    fun i j => hagree (Sum.inr (Sum.inr (i, j)))
-  have hψ : W.permitted (X := A) (Y := B) ψ := W.structural_iso A B ψ hiso
-  have hMarg :=
-    infra_72_marginal_galois hW tail hT f ψ hψ q qB eB e hTied hq hB hidx seqU hψU hτU hlongU
-  exact infra_72_tied_step_of_marginal W hW f hf ψ hψ q qB eB e Wfrag hfrag hExt
-    hq hB hidx le_rfl hψW seq hψF Z Z' hZ Z0 hmove hlong hιτ hι hMarg
 
 end
 end AEC
@@ -1239,6 +968,277 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         AEC.General.IsTiedFreeMixed f (q.marginal e)
           (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
         AEC.General.IsTiedFreeMixed f q qB eB := by
+  have infra_72_tiedFree_of_marginal_empty {K : AbstractElementaryClass.{u}}
+      {S : SystemShape.{u}} (W : WorkingScheme K S)
+      {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+      {A : W.Object ν hν} {B : W.Object μ hμ}
+      (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+      {q : TupleOver K S W hν A} {qB : TupleOver K S W hμ B}
+      (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} [IsEmpty cIdx]
+      (e : q.idx ≃ uIdx ⊕ cIdx) :
+      AEC.General.IsTiedFreeMixed f (q.marginal e)
+          (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
+        AEC.General.IsTiedFreeMixed f q qB eB := by
+    classical
+    intro hMarg
+    unfold TupleOver.marginal at hMarg
+    let φ : q.idx ≃ uIdx := e.trans (Equiv.sumEmpty uIdx cIdx)
+    have hφ (k : uIdx) : φ.symm k = e.symm (Sum.inl k) := by
+      simp [φ, Equiv.symm_trans_apply, Equiv.sumEmpty]
+    intro seq ι Z Z0 hlong hιτ hιν hmove
+    let qu : TupleOver K S W hν A :=
+      { ν := q.ν, hν := q.hν, host := q.host, incl := q.incl, incl_arrow := q.incl_arrow,
+        idx := uIdx, val := fun k => q.val (e.symm (Sum.inl k)) }
+    let quB : TupleOver K S W hμ B :=
+      { ν := qB.ν, hν := qB.hν, host := qB.host, incl := qB.incl, incl_arrow := qB.incl_arrow,
+        idx := uIdx, val := fun k => qB.val ((eB.symm.trans e).symm (Sum.inl k)) }
+    have hMarg' : AEC.General.IsTiedFreeMixed f qu quB (Equiv.refl uIdx) := by
+      convert hMarg
+    let pull (β : Type u) : q.idx ⊕ β ≃ uIdx ⊕ β :=
+      { toFun
+          | Sum.inl i => Sum.inl (φ i)
+          | Sum.inr j => Sum.inr j
+        invFun
+          | Sum.inl k => Sum.inl (φ.symm k)
+          | Sum.inr j => Sum.inr j
+        left_inv := by
+          intro t
+          cases t with
+          | inl i => simp [Equiv.symm_apply_apply]
+          | inr _ => rfl
+        right_inv := by
+          intro t
+          cases t with
+          | inl k => simp [Equiv.apply_symm_apply]
+          | inr _ => rfl }
+    let familyM : seq.κIndex → uIdx → Occurrence K S (W.asSystem hν A) :=
+      fun i k => seq.family i (φ.symm k)
+    have hcard : #(seq.κIndex × uIdx) < ν := by
+      rw [Cardinal.mk_congr (Equiv.prodCongr (Equiv.refl seq.κIndex) φ.symm)]
+      exact seq.concat_bounded
+    let seqM : ApproximationSequence qu :=
+      { τ := seq.τ
+        κIndex := seq.κIndex
+        family := familyM
+        concat_bounded := hcard
+        few_exceptions := by
+          intro β U hβ
+          let ψβ := pull β
+          have hbad : ∀ i,
+              (¬ W.DiagramEq (X := qu.host) (Y := A)
+                (typeJoint (p := qu) U) (seqJoint (familyM i) U)) ↔
+              (¬ W.DiagramEq (X := q.host) (Y := A)
+                (typeJoint (p := q) U) (seqJoint (seq.family i) U)) := by
+            intro i
+            have hL : typeJoint (p := qu) U = fun t => typeJoint (p := q) U (ψβ.symm t) := by
+              funext t
+              cases t with
+              | inl k =>
+                change q.val (e.symm (Sum.inl k)) = q.val (φ.symm k)
+                rw [hφ]
+              | inr _ => rfl
+            have hR : seqJoint (familyM i) U =
+                fun t => seqJoint (seq.family i) U (ψβ.symm t) := by
+              funext t
+              cases t with
+              | inl k => rfl
+              | inr _ => rfl
+            have hre := W.diagram_reindex q.host A ψβ
+              (typeJoint (p := q) U) (seqJoint (seq.family i) U)
+            rw [← hL, ← hR] at hre
+            exact (not_congr hre).symm
+          have hset := congrArg (fun r : seq.κIndex → Prop => {i // r i})
+            (funext fun i => propext (hbad i))
+          exact hset.symm ▸ seq.few_exceptions U hβ }
+    have hmoveM : AEC.General.infra_78_isMoveMixed f seqM Z Z0 := by
+      intro i
+      let ψ := pull ι
+      have hL : seqJoint (seq.family i) Z0 = fun t => seqJoint (familyM i) Z0 (ψ t) := by
+        funext t
+        cases t with
+        | inl k =>
+          change seq.family i k = seq.family i (φ.symm (φ k))
+          rw [Equiv.symm_apply_apply]
+        | inr _ => rfl
+      have hR :
+          seqJoint (fun j => ⟨(seq.family i j).1,
+              f.onVertex (seq.family i j).1 (seq.family i j).2⟩) Z =
+          fun t => seqJoint (fun k => ⟨(familyM i k).1,
+              f.onVertex (familyM i k).1 (familyM i k).2⟩) Z (ψ t) := by
+        funext t
+        cases t with
+        | inl k =>
+          change (⟨(seq.family i k).1, f.onVertex (seq.family i k).1 (seq.family i k).2⟩ :
+              Occurrence K S (W.asSystem hμ B)) =
+            ⟨(seq.family i (φ.symm (φ k))).1,
+              f.onVertex (seq.family i (φ.symm (φ k))).1 (seq.family i (φ.symm (φ k))).2⟩
+          rw [Equiv.symm_apply_apply]
+        | inr _ => rfl
+      have hD := (W.diagram_reindex A B ψ (seqJoint (seq.family i) Z0)
+        (seqJoint (fun j => ⟨(seq.family i j).1,
+          f.onVertex (seq.family i j).1 (seq.family i j).2⟩) Z)).mp (hmove i)
+      have hLsym : (fun t => seqJoint (seq.family i) Z0 (ψ.symm t)) =
+          seqJoint (familyM i) Z0 := by
+        funext t
+        simpa [Equiv.apply_symm_apply] using congrFun hL (ψ.symm t)
+      have hRsym : (fun t => seqJoint (fun j => ⟨(seq.family i j).1,
+          f.onVertex (seq.family i j).1 (seq.family i j).2⟩) Z (ψ.symm t)) =
+          seqJoint (fun k => ⟨(familyM i k).1,
+            f.onVertex (familyM i k).1 (familyM i k).2⟩) Z := by
+        funext t
+        simpa [Equiv.apply_symm_apply] using congrFun hR (ψ.symm t)
+      rw [hLsym, hRsym] at hD
+      have hfam : seqM.family i = familyM i := rfl
+      simpa [hfam] using hD
+    have hM := hMarg' seqM Z Z0 hlong hιτ hιν hmoveM
+    let ψ := pull ι
+    have hLJ : typeJoint (p := qu) Z0 = fun t => typeJoint (p := q) Z0 (ψ.symm t) := by
+      funext t
+      cases t with
+      | inl k =>
+        change q.val (e.symm (Sum.inl k)) = q.val (φ.symm k)
+        rw [hφ]
+      | inr _ => rfl
+    have hRJ : AEC.General.infra_612_anchored (Equiv.refl uIdx) quB.incl quB.val Z =
+        fun t => AEC.General.infra_612_anchored eB qB.incl qB.val Z (ψ.symm t) := by
+      funext t
+      cases t with
+      | inl k =>
+        change quB.val k = qB.val (eB (φ.symm k))
+        change qB.val ((eB.symm.trans e).symm (Sum.inl k)) = qB.val (eB (φ.symm k))
+        rw [show (eB.symm.trans e).symm (Sum.inl k) = eB (e.symm (Sum.inl k)) from rfl, hφ]
+      | inr _ => rfl
+    have hD := W.diagram_reindex q.host qB.host ψ (typeJoint (p := q) Z0)
+      (AEC.General.infra_612_anchored eB qB.incl qB.val Z)
+    rw [← hLJ, ← hRJ] at hD
+    exact hD.mpr hM
+  have infra_72_tied_step_at_level {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
+      (tail : Infra72TestingTail W R)
+      {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T) {A B : W.Object μ hμ}
+      (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+      (hf : W.permitted (X := A) (Y := B) f)
+      (q : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B)
+      (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
+      {wι : Type u} (Wfrag : wι → Occurrence K S (W.asSystem hμ A))
+      (hfrag : IsIsolatingFragment q e Wfrag)
+      (hExt : SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx))
+      (hq : q.ν = μ) (hB : qB.ν = μ) (hidx : #q.idx < μ)
+      (seq : ApproximationSequence q)
+      {ι : Type u} (Z : ι → Occurrence K S (W.asSystem hμ B))
+      (Z0 : ι → Occurrence K S (W.asSystem hμ A))
+      (hmove : General.infra_78_isMoveMixed f seq Z Z0)
+      (hlong : seq.τ + ℵ₀ < #seq.κIndex) (hιτ : #ι ≤ seq.τ) (hι : #ι < μ)
+      (hTied : General.IsTiedFreeMixed f (q.marginal e)
+        (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx)) :
+      W.DiagramEq (X := q.host) (Y := qB.host)
+        (typeJoint (p := q) Z0)
+        (General.infra_612_anchored eB qB.incl qB.val Z) := by
+    have infra_72_move_iso_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+        (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+        {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
+        (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+        (hf : W.permitted (X := A) (Y := B) f)
+        {α ι : Type u}
+        (xs : α → Occurrence K S (W.asSystem hμ A))
+        (Z : ι → Occurrence K S (W.asSystem hμ B))
+        (hα : #α < μ) (hι : #ι < μ) :
+        ∃ (Z' : ι → Occurrence K S (W.asSystem hμ A))
+          (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B)),
+          W.IsStructIso (X := A) (Y := B) ψ ∧
+          (∀ a, ψ.mapOcc (xs a) = f.mapOcc (xs a)) ∧
+          ∀ j, Z j = ψ.mapOcc (Z' j) := by
+      classical
+      let base : α → Occurrence K S (W.asSystem hμ B) := fun a => f.mapOcc (xs a)
+      let ext : α ⊕ ι → Occurrence K S (W.asSystem hμ B) := Sum.elim base Z
+      have hEqPush : W.DiagramEq (X := A) (Y := B) xs base := by
+        have h := W.diagram_preserved A B f hf xs hα hα
+        have he : (fun a => (⟨(xs a).1, f.onVertex (xs a).1 (xs a).2⟩ :
+            Occurrence K S (W.asSystem hμ B))) = base := funext fun _ => rfl
+        rw [he] at h
+        exact h
+      obtain ⟨zs, hzs, hD⟩ :=
+        realize_extension_in_object W hW A B xs base ext hα hι (fun _ => rfl) hEqPush
+      have hsum : #(α ⊕ ι) < μ := by
+        rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+        exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hα hι
+      obtain ⟨ψ, hψ, hmatch⟩ := (W.diagram_iso A B zs ext hsum).mp hD
+      refine ⟨fun j => zs (Sum.inr j), ψ, hψ, fun a => ?_, fun j => ?_⟩
+      · have h := (hmatch (Sum.inl a)).symm
+        have hbase : ext (Sum.inl a) = f.mapOcc (xs a) := rfl
+        rw [hbase] at h
+        change ψ.mapOcc (zs (Sum.inl a)) = f.mapOcc (xs a) at h
+        rw [hzs a] at h
+        exact h
+      · have h := hmatch (Sum.inr j)
+        have hZ : ext (Sum.inr j) = Z j := rfl
+        rw [hZ] at h
+        change Z j = ψ.mapOcc (zs (Sum.inr j)) at h
+        exact h
+    have infra_72_marginal_galois {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+        {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
+        (tail : Infra72TestingTail W R)
+        {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
+        {A B : W.Object μ hμ}
+        (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+        (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+        (hψ : W.permitted (X := A) (Y := B) ψ)
+        (q : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B)
+        (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
+        (hTied : General.IsTiedFreeMixed f (q.marginal e)
+          (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx))
+        (hq : q.ν = μ) (hB : qB.ν = μ) (hidx : #q.idx < μ)
+        (seq : ApproximationSequence (q.marginal e))
+        (hfamily : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j))
+        (hτ : tail.g (max (#uIdx) ℵ₀) ≤ seq.τ)
+        (hlong : seq.τ + ℵ₀ < #seq.κIndex) :
+        SameGaloisType (q.marginal e)
+          ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
+          (Equiv.refl uIdx) (Equiv.refl uIdx) := by
+      by_contra hneq
+      have hu : #uIdx ≤ #q.idx :=
+        Cardinal.mk_le_of_injective (f := fun k : uIdx => e.symm (Sum.inl k))
+          (fun a b h => Sum.inl.inj (e.symm.injective h))
+      have huμ : #uIdx < μ := hu.trans_lt hidx
+      let ρ : Cardinal.{u} := max (#uIdx) ℵ₀
+      have hρ : ℵ₀ ≤ ρ := le_max_right _ _
+      have hρμ : ρ < μ := max_lt huμ (tail.mem hT).2.1
+      have hσμ : tail.g ρ < μ := (tail.mem hT).2.2 ρ hρ hρμ
+      obtain ⟨β, Y, hβ, hnot⟩ :=
+        infra_72_differing_test hW tail hT (q.marginal e)
+          ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
+          (Equiv.refl uIdx) (Equiv.refl uIdx) hq hB huμ hneq
+      apply hnot
+      have hβτ : #β ≤ seq.τ := hβ.trans hτ
+      have hβμ : #β < μ := hβ.trans_lt hσμ
+      have hsum : #(uIdx ⊕ β) < μ := by
+        rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+        exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) huμ hβμ
+      exact infra_72_marginal_test_agrees f ψ hψ q qB eB e hTied seq hfamily Y
+        hlong hβτ hβμ hsum hsum
+    obtain ⟨seqU, hτU, hlongU⟩ :=
+      infra_72_marginal_sequence_long tail hT q e hq hidx
+    let xs : wι ⊕ ((seq.κIndex × q.idx) ⊕ (seqU.κIndex × uIdx)) →
+        Occurrence K S (W.asSystem hμ A) :=
+      Sum.elim Wfrag
+        (Sum.elim (fun p => seq.family p.1 p.2) (fun p => seqU.family p.1 p.2))
+    have hxs : #(wι ⊕ ((seq.κIndex × q.idx) ⊕ (seqU.κIndex × uIdx))) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id,
+        Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hfrag.1
+        (Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) seq.concat_bounded seqU.concat_bounded)
+    obtain ⟨Z', ψ, hiso, hagree, hZ⟩ := infra_72_move_iso_scheme W hW f hf xs Z hxs hι
+    have hψW : ∀ w, ψ.mapOcc (Wfrag w) = f.mapOcc (Wfrag w) :=
+      fun w => hagree (Sum.inl w)
+    have hψF : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j) :=
+      fun i j => hagree (Sum.inr (Sum.inl (i, j)))
+    have hψU : ∀ i j, ψ.mapOcc (seqU.family i j) = f.mapOcc (seqU.family i j) :=
+      fun i j => hagree (Sum.inr (Sum.inr (i, j)))
+    have hψ : W.permitted (X := A) (Y := B) ψ := W.structural_iso A B ψ hiso
+    have hMarg :=
+      infra_72_marginal_galois hW tail hT f ψ hψ q qB eB e hTied hq hB hidx seqU hψU hτU hlongU
+    exact infra_72_tied_step_of_marginal W hW f hf ψ hψ q qB eB e Wfrag hfrag hExt
+      hq hB hidx le_rfl hψW seq hψF Z Z' hZ Z0 hmove hlong hιτ hι hMarg
   have infra_72_tied_of_isolated_scheme_pos {K : AbstractElementaryClass.{u}}
       {S : SystemShape.{u}} [CategoricalUnbounded K]
       (W : WorkingScheme K S) (hW : IsWorkingPackage W)

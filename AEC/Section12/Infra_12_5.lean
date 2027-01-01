@@ -274,59 +274,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_5_freeze {lab : Type u} {arity : lab → ℕ} {I L α : Type u} [LinearOrder I]
-    [LinearOrder L] {ζ : Cardinal.{u}} {m : ℕ} (hζ : aleph0 ≤ ζ) (hα : #α ≤ ζ) (e : I ↪o L)
-    (κ : I → Fin m) (z z' : α → SupportTerm lab arity L) (X : Set L)
-    (hX : tupleSupport z ∪ tupleSupport z' ⊆ X) (hXc : #X ≤ ζ) :
-    ∃ (F : CFrozen lab arity ζ m) (ιT : ↥F.F.T ↪o L) (ε : α ≃ ↥F.F.A),
-      Set.range ιT = X ∧ (∀ t, ιT t ∈ Set.range e ↔ t ∈ F.F.base) ∧
-      (∀ (i : I) (t : ↥F.F.T) (ht : t ∈ F.F.base), e i = ιT t → κ i = F.col ⟨t, ht⟩) ∧
-      (∀ a, SupportTerm.along ιT (F.F.z (ε a)) = z a) ∧
-      ∀ a, SupportTerm.along ιT (F.F.z' (ε a)) = z' a := by
-  classical
-  obtain ⟨j₀⟩ : Nonempty (↥X ↪ ζ.out) := by
-    rw [← Cardinal.le_def, Cardinal.mk_out]
-    exact hXc
-  obtain ⟨a₀⟩ : Nonempty (α ↪ ζ.out) := by
-    rw [← Cardinal.le_def, Cardinal.mk_out]
-    exact hα
-  let k : ↥X ≃ ↥(Set.range j₀) := Equiv.ofInjective j₀ j₀.injective
-  let ιfun : ↥(Set.range j₀) → L := fun t => (k.symm t).1
-  have ιinj : Function.Injective ιfun := fun a b h => k.symm.injective (Subtype.ext h)
-  letI ordT : LinearOrder ↥(Set.range j₀) := LinearOrder.lift' ιfun ιinj
-  let ιT : ↥(Set.range j₀) ↪o L := ⟨⟨ιfun, ιinj⟩, Iff.rfl⟩
-  have hrange : Set.range ιT = X := by
-    ext x
-    constructor
-    · rintro ⟨t, rfl⟩
-      exact (k.symm t).2
-    · intro hx
-      refine ⟨k ⟨x, hx⟩, ?_⟩
-      change (k.symm (k ⟨x, hx⟩)).1 = x
-      rw [Equiv.symm_apply_apply]
-  let ε : α ≃ ↥(Set.range a₀) := Equiv.ofInjective a₀ a₀.injective
-  have hz : ∀ a, termSupport (z a) ⊆ Set.range ιT := fun a x hx => by
-    rw [hrange]
-    exact hX (Or.inl (termSupport_subset_tupleSupport z a hx))
-  have hz' : ∀ a, termSupport (z' a) ⊆ Set.range ιT := fun a x hx => by
-    rw [hrange]
-    exact hX (Or.inr (termSupport_subset_tupleSupport z' a hx))
-  let F0 : FrozenData lab arity ζ :=
-    { A := Set.range a₀
-      T := Set.range j₀
-      ord := ordT
-      base := {t | ιT t ∈ Set.range e}
-      z := fun a => (z (ε.symm a)).pullback ιT (hz _)
-      z' := fun a => (z' (ε.symm a)).pullback ιT (hz' _) }
-  let col : ↥F0.base → Fin m := fun t => κ (Classical.choose t.2)
-  refine ⟨⟨F0, col⟩, ιT, ε, hrange, fun t => Iff.rfl, ?_, fun a => ?_, fun a => ?_⟩
-  · intro i t ht h
-    have h0 : e (Classical.choose ht) = ιT t := Classical.choose_spec ht
-    exact congrArg κ (e.injective (h.trans h0.symm))
-  · change SupportTerm.along ιT ((z (ε.symm (ε a))).pullback ιT (hz _)) = z a
-    rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
-  · change SupportTerm.along ιT ((z' (ε.symm (ε a))).pullback ιT (hz' _)) = z' a
-    rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
 
 end
 end AEC
@@ -452,80 +399,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_5_freeze_card {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
-    [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L) :
-    #(TiledTesting.frozenSet e S) ≤ max (max #S #J₀) aleph0 := by
-  have infra_12_5_exc_card {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
-      [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L) :
-      #{p : Σ i, H i // TiledTesting.Exc e S p} ≤ #S := by
-    classical
-    have lt_of : ∀ (i i' : Fin m) (h : H i) (h' : H i') (q q' : ℚ),
-        (i < i' ∨ ∃ hi : i = i', hi ▸ h < h') →
-        TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i' h' q' := by
-      intro i i' h h' q q' hlt
-      simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
-      rcases hlt with hi | ⟨rfl, hh⟩
-      · exact Sigma.Lex.lt_def.mpr (Or.inl hi)
-      · exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr (Or.inl hh)⟩)
-    have sep : ∀ p p' : Σ i, H i, p ≠ p' →
-        (∀ q q', TiledTesting.fib (J₀ := J₀) p.1 p.2 q < TiledTesting.fib p'.1 p'.2 q') ∨
-        (∀ q q', TiledTesting.fib (J₀ := J₀) p'.1 p'.2 q' < TiledTesting.fib p.1 p.2 q) := by
-      rintro ⟨i, h⟩ ⟨i', h'⟩ hne
-      rcases lt_trichotomy i i' with hi | rfl | hi
-      · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
-      · have hh : h ≠ h' := fun e => hne (by rw [e])
-        rcases lt_or_gt_of_ne hh with hh | hh
-        · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
-        · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
-      · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
-    choose q q' s hs hle hlt using fun p : {p : Σ i, H i // TiledTesting.Exc e S p} => p.2
-    let f : {p : Σ i, H i // TiledTesting.Exc e S p} → S := fun p => ⟨s p, hs p⟩
-    have hf : Function.Injective f := by
-      intro a b hab
-      have hab' : s a = s b := congrArg Subtype.val hab
-      by_contra hne
-      have hne' : a.1 ≠ b.1 := fun h => hne (Subtype.ext h)
-      have ha := hlt a
-      have hb := hle b
-      rw [hab'] at ha
-      have ha' := hle a
-      have hb' := hlt b
-      rw [hab'] at ha'
-      rcases sep a.1 b.1 hne' with h | h
-      · exact absurd ((e.lt_iff_lt.mpr (h (q' a) (q b))).trans_le hb |>.trans ha) (lt_irrefl _)
-      · exact absurd ((e.lt_iff_lt.mpr (h (q a) (q' b))).trans_le ha' |>.trans hb') (lt_irrefl _)
-    exact Cardinal.mk_le_of_injective hf
-  classical
-  let f : J₀ ⊕ ({p : Σ i, H i // TiledTesting.Exc e S p} × ℚ) → TiledOrder J₀ H :=
-    Sum.elim (fun a => toLex (Sum.inl a)) (fun pq => TiledTesting.fib pq.1.1.1 pq.1.1.2 pq.2)
-  have hsub : {x | TiledTesting.InFrozen e S x} ⊆ Set.range f := by
-    intro x hx
-    rcases hxx : ofLex x with a | p
-    · refine ⟨Sum.inl a, ?_⟩
-      have ex : x = toLex (Sum.inl a) := by rw [← hxx]; rfl
-      rw [ex]
-      rfl
-    · refine ⟨Sum.inr (⟨⟨(ofLex p).1, (ofLex (ofLex p).2).1⟩, hx p hxx⟩,
-        (ofLex (ofLex p).2).2.down), ?_⟩
-      have ex : x = toLex (Sum.inr p) := by rw [← hxx]; rfl
-      rw [ex]
-      rfl
-  have hM : aleph0 ≤ max (max #S #J₀) aleph0 := le_max_right _ _
-  have hS : #S ≤ max (max #S #J₀) aleph0 := (le_max_left _ _).trans (le_max_left _ _)
-  have hJ : #J₀ ≤ max (max #S #J₀) aleph0 := (le_max_right _ _).trans (le_max_left _ _)
-  have hdom : #(J₀ ⊕ ({p : Σ i, H i // TiledTesting.Exc e S p} × ℚ)) ≤
-      max (max #S #J₀) aleph0 := by
-    simp only [mk_sum, mk_prod, lift_id, Cardinal.mkRat, lift_aleph0, lift_uzero]
-    refine add_le_of_le hM ?_ ?_
-    · simpa using hJ
-    · have h1 := infra_12_5_exc_card e S
-      calc #{p : Σ i, H i // TiledTesting.Exc e S p} * aleph0
-          ≤ #S * aleph0 := mul_le_mul' h1 le_rfl
-        _ ≤ max (max #S aleph0) aleph0 := mul_le_max _ _
-        _ ≤ max (max #S #J₀) aleph0 := max_le (max_le hS hM) hM
-  have h1 : #(e '' {x | TiledTesting.InFrozen e S x}) ≤ max (max #S #J₀) aleph0 :=
-    mk_image_le.trans ((mk_le_mk_of_subset hsub).trans (mk_range_le.trans hdom))
-  exact (mk_union_le _ _).trans (add_le_of_le hM hS h1)
 
 end
 end AEC
@@ -551,185 +424,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_5_slot {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
-    [∀ i, LinearOrder (H i)] [∀ i, WellFoundedLT (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L)
-    {T : Type u} [LinearOrder T] (ιT : T ↪o L) (hT : Set.range ιT = TiledTesting.frozenSet e S)
-    (c : LowerSet T) (col : Fin (m + 1)) :
-    ∃ o : Ordinal.{u}, Nonempty ({x : TiledOrder J₀ H // e x ∉ Set.range ιT ∧
-      OrderAmalgam.cut ιT (e x) = c ∧ TiledTesting.tileCol x = col} ≃o (o.ToType ×ₗ ULift.{u} ℚ)) := by
-  have infra_12_5_exc_cut {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
-      [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L)
-      (p : Σ i, H i) (hp : ¬ TiledTesting.Exc e S p) (q q' : ℚ) (y : L)
-      (hy : y ∈ TiledTesting.frozenSet e S) :
-      y < e (TiledTesting.fib p.1 p.2 q) ↔ y < e (TiledTesting.fib p.1 p.2 q') := by
-    have lt_of : ∀ (i i' : Fin m) (h : H i) (h' : H i') (q q' : ℚ),
-        (i < i' ∨ ∃ hi : i = i', hi ▸ h < h') →
-        TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i' h' q' := by
-      intro i i' h h' q q' hlt
-      simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
-      rcases hlt with hi | ⟨rfl, hh⟩
-      · exact Sigma.Lex.lt_def.mpr (Or.inl hi)
-      · exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr (Or.inl hh)⟩)
-    have sep : ∀ p p' : Σ i, H i, p ≠ p' →
-        (∀ q q', TiledTesting.fib (J₀ := J₀) p.1 p.2 q < TiledTesting.fib p'.1 p'.2 q') ∨
-        (∀ q q', TiledTesting.fib (J₀ := J₀) p'.1 p'.2 q' < TiledTesting.fib p.1 p.2 q) := by
-      rintro ⟨i, h⟩ ⟨i', h'⟩ hne
-      rcases lt_trichotomy i i' with hi | rfl | hi
-      · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
-      · have hh : h ≠ h' := fun e => hne (by rw [e])
-        rcases lt_or_gt_of_ne hh with hh | hh
-        · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
-        · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
-      · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
-    rcases hy with hS | ⟨x, hx, rfl⟩
-    · constructor
-      · intro h
-        by_contra h'
-        exact hp ⟨q', q, y, hS, not_lt.mp h', h⟩
-      · intro h
-        by_contra h'
-        exact hp ⟨q, q', y, hS, not_lt.mp h', h⟩
-    · rw [e.lt_iff_lt, e.lt_iff_lt]
-      rcases hxx : ofLex x with a | p'
-      · have ex : x = toLex (Sum.inl a) := by rw [← hxx]; rfl
-        subst ex
-        simp [TiledTesting.fib]
-      · have ex : x = toLex (Sum.inr p') := by rw [← hxx]; rfl
-        subst ex
-        have hfx : TiledTesting.fib (J₀ := J₀) (ofLex p').1 (ofLex (ofLex p').2).1
-            (ofLex (ofLex p').2).2.down = toLex (Sum.inr p') := rfl
-        have hE := hx p' rfl
-        have hne : p ≠ ⟨(ofLex p').1, (ofLex (ofLex p').2).1⟩ := fun h => hp (h ▸ hE)
-        rw [← hfx]
-        rcases sep _ _ hne with h | h
-        · exact ⟨fun h1 => absurd (h q _) (not_lt.mpr h1.le),
-            fun h1 => absurd (h q' _) (not_lt.mpr h1.le)⟩
-        · exact ⟨fun _ => h q' _, fun _ => h q _⟩
-  have infra_12_5_frozen_iff {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
-      [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L)
-      (x : TiledOrder J₀ H) : e x ∈ TiledTesting.frozenSet e S ↔ TiledTesting.InFrozen e S x := by
-    have fib_lt : ∀ (i : Fin m) (h : H i) (q q' : ℚ), q < q' →
-        TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i h q' := by
-      intro i h q q' hq
-      simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
-      exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr
-        (Or.inr ⟨rfl, (show (ULift.up.{u} q : ULift.{u} ℚ) < ULift.up q' from hq)⟩)⟩)
-    constructor
-    · rintro (hS | ⟨y, hy, hxy⟩)
-      · intro p hp
-        have ex : x = toLex (Sum.inr p) := by rw [← hp]; rfl
-        subst ex
-        have hfx : TiledTesting.fib (J₀ := J₀) (ofLex p).1 (ofLex (ofLex p).2).1
-            (ofLex (ofLex p).2).2.down = toLex (Sum.inr p) := rfl
-        refine ⟨(ofLex (ofLex p).2).2.down, (ofLex (ofLex p).2).2.down + 1, _, hS, ?_, ?_⟩
-        · exact le_of_eq (congrArg e hfx)
-        · rw [← hfx]
-          exact e.lt_iff_lt.mpr (fib_lt _ _ _ _ (lt_add_one _))
-      · rw [e.injective hxy] at hy
-        exact hy
-    · intro h
-      exact Or.inr ⟨x, h, rfl⟩
-  have fib_lt : ∀ (i : Fin m) (h : H i) (q q' : ℚ), q < q' →
-      TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i h q' := by
-    intro i h q q' hq
-    simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
-    exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr
-      (Or.inr ⟨rfl, (show (ULift.up.{u} q : ULift.{u} ℚ) < ULift.up q' from hq)⟩)⟩)
-  have lt_of : ∀ (i i' : Fin m) (h : H i) (h' : H i') (q q' : ℚ),
-      (i < i' ∨ ∃ hi : i = i', hi ▸ h < h') →
-      TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i' h' q' := by
-    intro i i' h h' q q' hlt
-    simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
-    rcases hlt with hi | ⟨rfl, hh⟩
-    · exact Sigma.Lex.lt_def.mpr (Or.inl hi)
-    · exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr (Or.inl hh)⟩)
-  have sep : ∀ p p' : Σ i, H i, p ≠ p' →
-      (∀ q q', TiledTesting.fib (J₀ := J₀) p.1 p.2 q < TiledTesting.fib p'.1 p'.2 q') ∨
-      (∀ q q', TiledTesting.fib (J₀ := J₀) p'.1 p'.2 q' < TiledTesting.fib p.1 p.2 q) := by
-    rintro ⟨i, h⟩ ⟨i', h'⟩ hne
-    rcases lt_trichotomy i i' with hi | rfl | hi
-    · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
-    · have hh : h ≠ h' := fun e => hne (by rw [e])
-      rcases lt_or_gt_of_ne hh with hh | hh
-      · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
-      · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
-    · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
-  have hfr : ∀ x, e x ∈ Set.range ιT ↔ TiledTesting.InFrozen e S x := fun x => by
-    rw [hT]
-    exact infra_12_5_frozen_iff e S x
-  have hcut : ∀ (i : Fin m) (h : H i), ¬ TiledTesting.Exc e S ⟨i, h⟩ → ∀ q q' : ℚ,
-      OrderAmalgam.cut ιT (e (TiledTesting.fib i h q)) =
-        OrderAmalgam.cut ιT (e (TiledTesting.fib i h q')) := by
-    intro i h hp q q'
-    ext t
-    simp only [SetLike.mem_coe, OrderAmalgam.mem_cut]
-    have ht : ιT t ∈ TiledTesting.frozenSet e S := hT ▸ Set.mem_range_self t
-    exact infra_12_5_exc_cut e S ⟨i, h⟩ hp q q' (ιT t) ht
-  rcases Fin.eq_zero_or_eq_succ col with rfl | ⟨i, rfl⟩
-  · haveI : IsEmpty {x : TiledOrder J₀ H // e x ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e x) = c ∧
-        TiledTesting.tileCol x = 0} := by
-      refine ⟨fun x => ?_⟩
-      obtain ⟨x, hx1, hx2, hx3⟩ := x
-      rcases hxx : ofLex x with a | p
-      · have ex : x = toLex (Sum.inl a) := by rw [← hxx]; rfl
-        subst ex
-        exact hx1 ((hfr _).mpr fun p hp => by cases hp)
-      · have ex : x = toLex (Sum.inr p) := by rw [← hxx]; rfl
-        subst ex
-        simp [TiledTesting.tileCol] at hx3
-    haveI : IsEmpty (Lex ((0 : Ordinal.{u}).ToType × ULift.{u} ℚ)) :=
-      ⟨fun x => isEmptyElim (ofLex x).1⟩
-    exact ⟨0, ⟨⟨Equiv.equivOfIsEmpty _ _, fun {a} => isEmptyElim a⟩⟩⟩
-  · let Sc := {h : H i // ¬ TiledTesting.Exc e S ⟨i, h⟩ ∧
-      OrderAmalgam.cut ιT (e (TiledTesting.fib i h 0)) = c}
-    obtain ⟨φ⟩ := nonempty_orderIso_toType Sc
-    refine ⟨Ordinal.type (α := Sc) (· < ·), ⟨?_⟩⟩
-    have hmem : ∀ (h : Sc) (q : ℚ), e (TiledTesting.fib i h.1 q) ∉ Set.range ιT ∧
-        OrderAmalgam.cut ιT (e (TiledTesting.fib i h.1 q)) = c ∧
-        TiledTesting.tileCol (TiledTesting.fib (J₀ := J₀) i h.1 q) = i.succ := by
-      intro h q
-      refine ⟨fun hx => h.2.1 ((hfr _).mp hx _ rfl), (hcut i h.1 h.2.1 q 0).trans h.2.2, rfl⟩
-    let g : Lex ((Ordinal.type (α := Sc) (· < ·)).ToType × ULift.{u} ℚ) →
-        {x : TiledOrder J₀ H // e x ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e x) = c ∧
-          TiledTesting.tileCol x = i.succ} :=
-      fun a => ⟨TiledTesting.fib i (φ.symm (ofLex a).1).1 (ofLex a).2.down,
-        hmem (φ.symm (ofLex a).1) (ofLex a).2.down⟩
-    have hg : StrictMono g := by
-      intro a b hab
-      refine Subtype.coe_lt_coe.mp ?_
-      change TiledTesting.fib i (φ.symm (ofLex a).1).1 (ofLex a).2.down <
-        TiledTesting.fib i (φ.symm (ofLex b).1).1 (ofLex b).2.down
-      rcases Prod.Lex.lt_iff.mp hab with h1 | ⟨h1, h2⟩
-      · exact lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, (φ.symm.lt_iff_lt.mpr h1)⟩)
-      · rw [h1]
-        exact fib_lt _ _ _ _ h2
-    have hgs : Function.Surjective g := by
-      rintro ⟨x, hx1, hx2, hx3⟩
-      rcases hxx : ofLex x with a | p
-      · have ex : x = toLex (Sum.inl a) := by rw [← hxx]; rfl
-        subst ex
-        exact absurd hx3 (Fin.succ_ne_zero i).symm
-      · have ex : x = toLex (Sum.inr p) := by rw [← hxx]; rfl
-        subst ex
-        rcases hp : ofLex p with ⟨i', b⟩
-        have ex2 : p = toLex ⟨i', b⟩ := by rw [← hp]; rfl
-        subst ex2
-        rcases hb : ofLex b with ⟨h, ⟨q⟩⟩
-        have ex3 : b = toLex (h, ULift.up q) := by rw [← hb]; rfl
-        subst ex3
-        have hi : i' = i := Fin.succ_injective _ hx3
-        subst hi
-        have hE : ¬ TiledTesting.Exc e S ⟨i', h⟩ := fun hE => hx1 ((hfr _).mpr fun p hp => by
-          cases hp
-          exact hE)
-        have hx : toLex (Sum.inr (toLex ⟨i', toLex (h, ULift.up q)⟩)) =
-            TiledTesting.fib (J₀ := J₀) i' h q := rfl
-        refine ⟨toLex (φ ⟨h, hE, (hcut i' h hE 0 q).trans (hx ▸ hx2)⟩, ULift.up q), ?_⟩
-        apply Subtype.ext
-        change TiledTesting.fib i' (φ.symm (φ _)).1 q = _
-        rw [OrderIso.symm_apply_apply]
-        rfl
-    exact (StrictMono.orderIsoOfSurjective g hg hgs).symm
 
 end
 end AEC
@@ -755,111 +449,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_5_small {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
-    (D : StableDiagram K) {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
-    (F : CFrozen E.lab E.arity σ m) :
-    ∃ b : Cardinal.{u}, ∀ {I L : Type u} [LinearOrder I] [Nonempty I] [LinearOrder L] (κ : I → Fin m),
-      Monotone κ → ∀ (e : I ↪o L) (ιT : ↥F.F.T ↪o L),
-      (∀ t, ιT t ∈ Set.range e ↔ t ∈ F.F.base) →
-      (∀ (i : I) (t : ↥F.F.T) (ht : t ∈ F.F.base), e i = ιT t → κ i = F.col ⟨t, ht⟩) →
-      (∀ (c : LowerSet ↥F.F.T) (col : Fin m), ∃ o : Ordinal.{u},
-        Nonempty ({i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col} ≃o
-          (o.ToType ×ₗ ULift.{u} ℚ))) →
-      ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z a) } :
-          Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
-        { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) } {t | Designated 𝒜 κ t} →
-      ∃ X : Set I, #X ≤ b ∧
-        ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z a) } :
-            Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
-          { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) }
-          {t | Designated 𝒜 κ t ∧ termSupport t ⊆ X} := by
-  have infra_12_5_witness {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
-      (D : StableDiagram K) {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
-      (F : CFrozen E.lab E.arity σ m) :
-      ∃ b : Cardinal.{u}, ∀ w, rBadVector E D 𝒜 F w →
-        ∃ v, (∀ c, v c ≤ w c) ∧ ∃ W : RLayout F v,
-          ¬ W.plc.AgreeOnTerms E D W.plc' {t | Designated 𝒜 W.κ t} ∧ #W.I ≤ b := by
-    obtain ⟨ι, v, hv, hdom⟩ := type_u_witness_set (rBadVector E D 𝒜 F)
-    choose W hW using hv
-    refine ⟨⨆ i, #(W i).I, fun w hw => ?_⟩
-    obtain ⟨i, hi⟩ := hdom w hw
-    exact ⟨v i, hi, W i, hW i, le_ciSup (f := fun i => #(W i).I) Cardinal.bddAbove_of_small i⟩
-  classical
-  obtain ⟨b, hb⟩ := infra_12_5_witness E D 𝒜 F
-  refine ⟨b, ?_⟩
-  intro I L _ _ _ κ hκ e ιT hbase hcol hcomp hbad
-  -- restrict the joint order to the union of `T` and of the base
-  let L' : Set L := Set.range ιT ∪ Set.range e
-  let incl : ↥L' ↪o L := OrderEmbedding.subtype (· ∈ L')
-  let e' : I ↪o ↥L' :=
-    OrderEmbedding.ofMapLEIff (fun i => (⟨e i, Or.inr ⟨i, rfl⟩⟩ : ↥L')) fun a b => e.le_iff_le
-  let ιT' : ↥F.F.T ↪o ↥L' :=
-    OrderEmbedding.ofMapLEIff (fun t => (⟨ιT t, Or.inl ⟨t, rfl⟩⟩ : ↥L')) fun a b => ιT.le_iff_le
-  have hiff : ∀ (c : LowerSet ↥F.F.T) (col : Fin m) (i : I),
-      (e' i ∉ Set.range ιT' ∧ OrderAmalgam.cut ιT' (e' i) = c ∧ κ i = col) ↔
-        (e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col) := by
-    intro c col i
-    have h1 : e' i ∈ Set.range ιT' ↔ e i ∈ Set.range ιT :=
-      ⟨fun ⟨t, ht⟩ => ⟨t, congrArg Subtype.val ht⟩, fun ⟨t, ht⟩ => ⟨t, Subtype.ext ht⟩⟩
-    have h2 : OrderAmalgam.cut ιT' (e' i) = OrderAmalgam.cut ιT (e i) := by
-      ext t
-      exact Iff.rfl
-    rw [h1, h2]
-  let W₀ : RLayout F (fun c => Classical.choose (hcomp c.1 c.2)) :=
-    { I := I
-      L := ↥L'
-      e := e'
-      ιT := ιT'
-      κ := κ
-      κ_mono := hκ
-      cover := by
-        rintro ⟨x, ⟨t, rfl⟩ | ⟨i, rfl⟩⟩
-        · exact Or.inl ⟨t, rfl⟩
-        · exact Or.inr ⟨i, rfl⟩
-      base_iff := by
-        intro t
-        rw [← hbase t]
-        constructor
-        · rintro ⟨i, hi⟩
-          exact ⟨i, congrArg Subtype.val hi⟩
-        · rintro ⟨i, hi⟩
-          exact ⟨i, Subtype.ext hi⟩
-      base_col := fun i t ht h => hcol i t ht (congrArg Subtype.val h)
-      comp := fun c col => by
-        obtain ⟨φ⟩ := Classical.choose_spec (hcomp c col)
-        exact ⟨({ toEquiv := Equiv.subtypeEquivRight (hiff c col), map_rel_iff' := Iff.rfl } :
-          {i : I // e' i ∉ Set.range ιT' ∧ OrderAmalgam.cut ιT' (e' i) = c ∧ κ i = col} ≃o
-            {i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col}).trans φ⟩ }
-  have hW₀ : ¬ W₀.plc.AgreeOnTerms E D W₀.plc' {t | Designated 𝒜 W₀.κ t} := by
-    intro hag
-    exact hbad (hag.along incl incl (fun i => rfl) (fun i => rfl) (fun a => rfl) (fun a => rfl))
-  obtain ⟨v, hvw, W, hWbad, hWcard⟩ := hb _ ⟨W₀, hW₀⟩
-  obtain ⟨hI, hL, hcomm, hT, hκI⟩ := infra_12_5_embed W W₀ hvw
-  refine ⟨Set.range hI, mk_range_le.trans hWcard, fun hag => hWbad ?_⟩
-  refine Placement.AgreeOnTerms.of_base_change hI (hL.trans incl) (hL.trans incl) ?_ ?_ ?_ ?_
-    (Y₂ := {t | Designated 𝒜 κ t ∧ termSupport t ⊆ Set.range hI}) ?_ hag
-  · intro i
-    change incl (hL (W.e i)) = e (hI i)
-    rw [hcomm]
-    rfl
-  · intro i
-    change incl (hL (W.e i)) = e (hI i)
-    rw [hcomm]
-    rfl
-  · intro a
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
-    change incl (hL (W.ιT ((F.F.z a).pos k))) = ιT ((F.F.z a).pos k)
-    rw [hT]
-    rfl
-  · intro a
-    refine SupportTerm.ext_of_label_eq rfl fun k => ?_
-    change incl (hL (W.ιT ((F.F.z' a).pos k))) = ιT ((F.F.z' a).pos k)
-    rw [hT]
-    rfl
-  · intro t ht
-    refine ⟨Designated.along hI (fun i => hκI i) ht, ?_⟩
-    rintro _ ⟨k, rfl⟩
-    exact ⟨t.pos k, rfl⟩
 
 end
 end AEC
@@ -936,6 +525,417 @@ open FirstOrder Cardinal
 
 theorem infra_12_5_raw (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
     (D : StableDiagram K) : Lemma125Conclusion K E D := by
+  have infra_12_5_freeze {lab : Type u} {arity : lab → ℕ} {I L α : Type u} [LinearOrder I]
+      [LinearOrder L] {ζ : Cardinal.{u}} {m : ℕ} (hζ : aleph0 ≤ ζ) (hα : #α ≤ ζ) (e : I ↪o L)
+      (κ : I → Fin m) (z z' : α → SupportTerm lab arity L) (X : Set L)
+      (hX : tupleSupport z ∪ tupleSupport z' ⊆ X) (hXc : #X ≤ ζ) :
+      ∃ (F : CFrozen lab arity ζ m) (ιT : ↥F.F.T ↪o L) (ε : α ≃ ↥F.F.A),
+        Set.range ιT = X ∧ (∀ t, ιT t ∈ Set.range e ↔ t ∈ F.F.base) ∧
+        (∀ (i : I) (t : ↥F.F.T) (ht : t ∈ F.F.base), e i = ιT t → κ i = F.col ⟨t, ht⟩) ∧
+        (∀ a, SupportTerm.along ιT (F.F.z (ε a)) = z a) ∧
+        ∀ a, SupportTerm.along ιT (F.F.z' (ε a)) = z' a := by
+    classical
+    obtain ⟨j₀⟩ : Nonempty (↥X ↪ ζ.out) := by
+      rw [← Cardinal.le_def, Cardinal.mk_out]
+      exact hXc
+    obtain ⟨a₀⟩ : Nonempty (α ↪ ζ.out) := by
+      rw [← Cardinal.le_def, Cardinal.mk_out]
+      exact hα
+    let k : ↥X ≃ ↥(Set.range j₀) := Equiv.ofInjective j₀ j₀.injective
+    let ιfun : ↥(Set.range j₀) → L := fun t => (k.symm t).1
+    have ιinj : Function.Injective ιfun := fun a b h => k.symm.injective (Subtype.ext h)
+    letI ordT : LinearOrder ↥(Set.range j₀) := LinearOrder.lift' ιfun ιinj
+    let ιT : ↥(Set.range j₀) ↪o L := ⟨⟨ιfun, ιinj⟩, Iff.rfl⟩
+    have hrange : Set.range ιT = X := by
+      ext x
+      constructor
+      · rintro ⟨t, rfl⟩
+        exact (k.symm t).2
+      · intro hx
+        refine ⟨k ⟨x, hx⟩, ?_⟩
+        change (k.symm (k ⟨x, hx⟩)).1 = x
+        rw [Equiv.symm_apply_apply]
+    let ε : α ≃ ↥(Set.range a₀) := Equiv.ofInjective a₀ a₀.injective
+    have hz : ∀ a, termSupport (z a) ⊆ Set.range ιT := fun a x hx => by
+      rw [hrange]
+      exact hX (Or.inl (termSupport_subset_tupleSupport z a hx))
+    have hz' : ∀ a, termSupport (z' a) ⊆ Set.range ιT := fun a x hx => by
+      rw [hrange]
+      exact hX (Or.inr (termSupport_subset_tupleSupport z' a hx))
+    let F0 : FrozenData lab arity ζ :=
+      { A := Set.range a₀
+        T := Set.range j₀
+        ord := ordT
+        base := {t | ιT t ∈ Set.range e}
+        z := fun a => (z (ε.symm a)).pullback ιT (hz _)
+        z' := fun a => (z' (ε.symm a)).pullback ιT (hz' _) }
+    let col : ↥F0.base → Fin m := fun t => κ (Classical.choose t.2)
+    refine ⟨⟨F0, col⟩, ιT, ε, hrange, fun t => Iff.rfl, ?_, fun a => ?_, fun a => ?_⟩
+    · intro i t ht h
+      have h0 : e (Classical.choose ht) = ιT t := Classical.choose_spec ht
+      exact congrArg κ (e.injective (h.trans h0.symm))
+    · change SupportTerm.along ιT ((z (ε.symm (ε a))).pullback ιT (hz _)) = z a
+      rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
+    · change SupportTerm.along ιT ((z' (ε.symm (ε a))).pullback ιT (hz' _)) = z' a
+      rw [SupportTerm.along_pullback, Equiv.symm_apply_apply]
+  have infra_12_5_freeze_card {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
+      [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L) :
+      #(TiledTesting.frozenSet e S) ≤ max (max #S #J₀) aleph0 := by
+    have infra_12_5_exc_card {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
+        [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L) :
+        #{p : Σ i, H i // TiledTesting.Exc e S p} ≤ #S := by
+      classical
+      have lt_of : ∀ (i i' : Fin m) (h : H i) (h' : H i') (q q' : ℚ),
+          (i < i' ∨ ∃ hi : i = i', hi ▸ h < h') →
+          TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i' h' q' := by
+        intro i i' h h' q q' hlt
+        simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
+        rcases hlt with hi | ⟨rfl, hh⟩
+        · exact Sigma.Lex.lt_def.mpr (Or.inl hi)
+        · exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr (Or.inl hh)⟩)
+      have sep : ∀ p p' : Σ i, H i, p ≠ p' →
+          (∀ q q', TiledTesting.fib (J₀ := J₀) p.1 p.2 q < TiledTesting.fib p'.1 p'.2 q') ∨
+          (∀ q q', TiledTesting.fib (J₀ := J₀) p'.1 p'.2 q' < TiledTesting.fib p.1 p.2 q) := by
+        rintro ⟨i, h⟩ ⟨i', h'⟩ hne
+        rcases lt_trichotomy i i' with hi | rfl | hi
+        · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
+        · have hh : h ≠ h' := fun e => hne (by rw [e])
+          rcases lt_or_gt_of_ne hh with hh | hh
+          · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
+          · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
+        · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
+      choose q q' s hs hle hlt using fun p : {p : Σ i, H i // TiledTesting.Exc e S p} => p.2
+      let f : {p : Σ i, H i // TiledTesting.Exc e S p} → S := fun p => ⟨s p, hs p⟩
+      have hf : Function.Injective f := by
+        intro a b hab
+        have hab' : s a = s b := congrArg Subtype.val hab
+        by_contra hne
+        have hne' : a.1 ≠ b.1 := fun h => hne (Subtype.ext h)
+        have ha := hlt a
+        have hb := hle b
+        rw [hab'] at ha
+        have ha' := hle a
+        have hb' := hlt b
+        rw [hab'] at ha'
+        rcases sep a.1 b.1 hne' with h | h
+        · exact absurd ((e.lt_iff_lt.mpr (h (q' a) (q b))).trans_le hb |>.trans ha) (lt_irrefl _)
+        · exact absurd ((e.lt_iff_lt.mpr (h (q a) (q' b))).trans_le ha' |>.trans hb') (lt_irrefl _)
+      exact Cardinal.mk_le_of_injective hf
+    classical
+    let f : J₀ ⊕ ({p : Σ i, H i // TiledTesting.Exc e S p} × ℚ) → TiledOrder J₀ H :=
+      Sum.elim (fun a => toLex (Sum.inl a)) (fun pq => TiledTesting.fib pq.1.1.1 pq.1.1.2 pq.2)
+    have hsub : {x | TiledTesting.InFrozen e S x} ⊆ Set.range f := by
+      intro x hx
+      rcases hxx : ofLex x with a | p
+      · refine ⟨Sum.inl a, ?_⟩
+        have ex : x = toLex (Sum.inl a) := by rw [← hxx]; rfl
+        rw [ex]
+        rfl
+      · refine ⟨Sum.inr (⟨⟨(ofLex p).1, (ofLex (ofLex p).2).1⟩, hx p hxx⟩,
+          (ofLex (ofLex p).2).2.down), ?_⟩
+        have ex : x = toLex (Sum.inr p) := by rw [← hxx]; rfl
+        rw [ex]
+        rfl
+    have hM : aleph0 ≤ max (max #S #J₀) aleph0 := le_max_right _ _
+    have hS : #S ≤ max (max #S #J₀) aleph0 := (le_max_left _ _).trans (le_max_left _ _)
+    have hJ : #J₀ ≤ max (max #S #J₀) aleph0 := (le_max_right _ _).trans (le_max_left _ _)
+    have hdom : #(J₀ ⊕ ({p : Σ i, H i // TiledTesting.Exc e S p} × ℚ)) ≤
+        max (max #S #J₀) aleph0 := by
+      simp only [mk_sum, mk_prod, lift_id, Cardinal.mkRat, lift_aleph0, lift_uzero]
+      refine add_le_of_le hM ?_ ?_
+      · simpa using hJ
+      · have h1 := infra_12_5_exc_card e S
+        calc #{p : Σ i, H i // TiledTesting.Exc e S p} * aleph0
+            ≤ #S * aleph0 := mul_le_mul' h1 le_rfl
+          _ ≤ max (max #S aleph0) aleph0 := mul_le_max _ _
+          _ ≤ max (max #S #J₀) aleph0 := max_le (max_le hS hM) hM
+    have h1 : #(e '' {x | TiledTesting.InFrozen e S x}) ≤ max (max #S #J₀) aleph0 :=
+      mk_image_le.trans ((mk_le_mk_of_subset hsub).trans (mk_range_le.trans hdom))
+    exact (mk_union_le _ _).trans (add_le_of_le hM hS h1)
+  have infra_12_5_slot {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
+      [∀ i, LinearOrder (H i)] [∀ i, WellFoundedLT (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L)
+      {T : Type u} [LinearOrder T] (ιT : T ↪o L) (hT : Set.range ιT = TiledTesting.frozenSet e S)
+      (c : LowerSet T) (col : Fin (m + 1)) :
+      ∃ o : Ordinal.{u}, Nonempty ({x : TiledOrder J₀ H // e x ∉ Set.range ιT ∧
+        OrderAmalgam.cut ιT (e x) = c ∧ TiledTesting.tileCol x = col} ≃o (o.ToType ×ₗ ULift.{u} ℚ)) := by
+    have infra_12_5_exc_cut {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
+        [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L)
+        (p : Σ i, H i) (hp : ¬ TiledTesting.Exc e S p) (q q' : ℚ) (y : L)
+        (hy : y ∈ TiledTesting.frozenSet e S) :
+        y < e (TiledTesting.fib p.1 p.2 q) ↔ y < e (TiledTesting.fib p.1 p.2 q') := by
+      have lt_of : ∀ (i i' : Fin m) (h : H i) (h' : H i') (q q' : ℚ),
+          (i < i' ∨ ∃ hi : i = i', hi ▸ h < h') →
+          TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i' h' q' := by
+        intro i i' h h' q q' hlt
+        simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
+        rcases hlt with hi | ⟨rfl, hh⟩
+        · exact Sigma.Lex.lt_def.mpr (Or.inl hi)
+        · exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr (Or.inl hh)⟩)
+      have sep : ∀ p p' : Σ i, H i, p ≠ p' →
+          (∀ q q', TiledTesting.fib (J₀ := J₀) p.1 p.2 q < TiledTesting.fib p'.1 p'.2 q') ∨
+          (∀ q q', TiledTesting.fib (J₀ := J₀) p'.1 p'.2 q' < TiledTesting.fib p.1 p.2 q) := by
+        rintro ⟨i, h⟩ ⟨i', h'⟩ hne
+        rcases lt_trichotomy i i' with hi | rfl | hi
+        · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
+        · have hh : h ≠ h' := fun e => hne (by rw [e])
+          rcases lt_or_gt_of_ne hh with hh | hh
+          · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
+          · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
+        · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
+      rcases hy with hS | ⟨x, hx, rfl⟩
+      · constructor
+        · intro h
+          by_contra h'
+          exact hp ⟨q', q, y, hS, not_lt.mp h', h⟩
+        · intro h
+          by_contra h'
+          exact hp ⟨q, q', y, hS, not_lt.mp h', h⟩
+      · rw [e.lt_iff_lt, e.lt_iff_lt]
+        rcases hxx : ofLex x with a | p'
+        · have ex : x = toLex (Sum.inl a) := by rw [← hxx]; rfl
+          subst ex
+          simp [TiledTesting.fib]
+        · have ex : x = toLex (Sum.inr p') := by rw [← hxx]; rfl
+          subst ex
+          have hfx : TiledTesting.fib (J₀ := J₀) (ofLex p').1 (ofLex (ofLex p').2).1
+              (ofLex (ofLex p').2).2.down = toLex (Sum.inr p') := rfl
+          have hE := hx p' rfl
+          have hne : p ≠ ⟨(ofLex p').1, (ofLex (ofLex p').2).1⟩ := fun h => hp (h ▸ hE)
+          rw [← hfx]
+          rcases sep _ _ hne with h | h
+          · exact ⟨fun h1 => absurd (h q _) (not_lt.mpr h1.le),
+              fun h1 => absurd (h q' _) (not_lt.mpr h1.le)⟩
+          · exact ⟨fun _ => h q' _, fun _ => h q _⟩
+    have infra_12_5_frozen_iff {J₀ L : Type u} [LinearOrder J₀] [LinearOrder L] {m : ℕ} {H : Fin m → Type u}
+        [∀ i, LinearOrder (H i)] (e : TiledOrder J₀ H ↪o L) (S : Set L)
+        (x : TiledOrder J₀ H) : e x ∈ TiledTesting.frozenSet e S ↔ TiledTesting.InFrozen e S x := by
+      have fib_lt : ∀ (i : Fin m) (h : H i) (q q' : ℚ), q < q' →
+          TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i h q' := by
+        intro i h q q' hq
+        simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
+        exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr
+          (Or.inr ⟨rfl, (show (ULift.up.{u} q : ULift.{u} ℚ) < ULift.up q' from hq)⟩)⟩)
+      constructor
+      · rintro (hS | ⟨y, hy, hxy⟩)
+        · intro p hp
+          have ex : x = toLex (Sum.inr p) := by rw [← hp]; rfl
+          subst ex
+          have hfx : TiledTesting.fib (J₀ := J₀) (ofLex p).1 (ofLex (ofLex p).2).1
+              (ofLex (ofLex p).2).2.down = toLex (Sum.inr p) := rfl
+          refine ⟨(ofLex (ofLex p).2).2.down, (ofLex (ofLex p).2).2.down + 1, _, hS, ?_, ?_⟩
+          · exact le_of_eq (congrArg e hfx)
+          · rw [← hfx]
+            exact e.lt_iff_lt.mpr (fib_lt _ _ _ _ (lt_add_one _))
+        · rw [e.injective hxy] at hy
+          exact hy
+      · intro h
+        exact Or.inr ⟨x, h, rfl⟩
+    have fib_lt : ∀ (i : Fin m) (h : H i) (q q' : ℚ), q < q' →
+        TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i h q' := by
+      intro i h q q' hq
+      simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
+      exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr
+        (Or.inr ⟨rfl, (show (ULift.up.{u} q : ULift.{u} ℚ) < ULift.up q' from hq)⟩)⟩)
+    have lt_of : ∀ (i i' : Fin m) (h : H i) (h' : H i') (q q' : ℚ),
+        (i < i' ∨ ∃ hi : i = i', hi ▸ h < h') →
+        TiledTesting.fib (J₀ := J₀) i h q < TiledTesting.fib i' h' q' := by
+      intro i i' h h' q q' hlt
+      simp only [TiledTesting.fib, Sum.Lex.toLex_lt_toLex, Sum.lex_inr_inr]
+      rcases hlt with hi | ⟨rfl, hh⟩
+      · exact Sigma.Lex.lt_def.mpr (Or.inl hi)
+      · exact Sigma.Lex.lt_def.mpr (Or.inr ⟨rfl, Prod.Lex.toLex_lt_toLex.mpr (Or.inl hh)⟩)
+    have sep : ∀ p p' : Σ i, H i, p ≠ p' →
+        (∀ q q', TiledTesting.fib (J₀ := J₀) p.1 p.2 q < TiledTesting.fib p'.1 p'.2 q') ∨
+        (∀ q q', TiledTesting.fib (J₀ := J₀) p'.1 p'.2 q' < TiledTesting.fib p.1 p.2 q) := by
+      rintro ⟨i, h⟩ ⟨i', h'⟩ hne
+      rcases lt_trichotomy i i' with hi | rfl | hi
+      · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
+      · have hh : h ≠ h' := fun e => hne (by rw [e])
+        rcases lt_or_gt_of_ne hh with hh | hh
+        · exact Or.inl fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
+        · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, hh⟩)
+      · exact Or.inr fun q q' => lt_of _ _ _ _ _ _ (Or.inl hi)
+    have hfr : ∀ x, e x ∈ Set.range ιT ↔ TiledTesting.InFrozen e S x := fun x => by
+      rw [hT]
+      exact infra_12_5_frozen_iff e S x
+    have hcut : ∀ (i : Fin m) (h : H i), ¬ TiledTesting.Exc e S ⟨i, h⟩ → ∀ q q' : ℚ,
+        OrderAmalgam.cut ιT (e (TiledTesting.fib i h q)) =
+          OrderAmalgam.cut ιT (e (TiledTesting.fib i h q')) := by
+      intro i h hp q q'
+      ext t
+      simp only [SetLike.mem_coe, OrderAmalgam.mem_cut]
+      have ht : ιT t ∈ TiledTesting.frozenSet e S := hT ▸ Set.mem_range_self t
+      exact infra_12_5_exc_cut e S ⟨i, h⟩ hp q q' (ιT t) ht
+    rcases Fin.eq_zero_or_eq_succ col with rfl | ⟨i, rfl⟩
+    · haveI : IsEmpty {x : TiledOrder J₀ H // e x ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e x) = c ∧
+          TiledTesting.tileCol x = 0} := by
+        refine ⟨fun x => ?_⟩
+        obtain ⟨x, hx1, hx2, hx3⟩ := x
+        rcases hxx : ofLex x with a | p
+        · have ex : x = toLex (Sum.inl a) := by rw [← hxx]; rfl
+          subst ex
+          exact hx1 ((hfr _).mpr fun p hp => by cases hp)
+        · have ex : x = toLex (Sum.inr p) := by rw [← hxx]; rfl
+          subst ex
+          simp [TiledTesting.tileCol] at hx3
+      haveI : IsEmpty (Lex ((0 : Ordinal.{u}).ToType × ULift.{u} ℚ)) :=
+        ⟨fun x => isEmptyElim (ofLex x).1⟩
+      exact ⟨0, ⟨⟨Equiv.equivOfIsEmpty _ _, fun {a} => isEmptyElim a⟩⟩⟩
+    · let Sc := {h : H i // ¬ TiledTesting.Exc e S ⟨i, h⟩ ∧
+        OrderAmalgam.cut ιT (e (TiledTesting.fib i h 0)) = c}
+      obtain ⟨φ⟩ := nonempty_orderIso_toType Sc
+      refine ⟨Ordinal.type (α := Sc) (· < ·), ⟨?_⟩⟩
+      have hmem : ∀ (h : Sc) (q : ℚ), e (TiledTesting.fib i h.1 q) ∉ Set.range ιT ∧
+          OrderAmalgam.cut ιT (e (TiledTesting.fib i h.1 q)) = c ∧
+          TiledTesting.tileCol (TiledTesting.fib (J₀ := J₀) i h.1 q) = i.succ := by
+        intro h q
+        refine ⟨fun hx => h.2.1 ((hfr _).mp hx _ rfl), (hcut i h.1 h.2.1 q 0).trans h.2.2, rfl⟩
+      let g : Lex ((Ordinal.type (α := Sc) (· < ·)).ToType × ULift.{u} ℚ) →
+          {x : TiledOrder J₀ H // e x ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e x) = c ∧
+            TiledTesting.tileCol x = i.succ} :=
+        fun a => ⟨TiledTesting.fib i (φ.symm (ofLex a).1).1 (ofLex a).2.down,
+          hmem (φ.symm (ofLex a).1) (ofLex a).2.down⟩
+      have hg : StrictMono g := by
+        intro a b hab
+        refine Subtype.coe_lt_coe.mp ?_
+        change TiledTesting.fib i (φ.symm (ofLex a).1).1 (ofLex a).2.down <
+          TiledTesting.fib i (φ.symm (ofLex b).1).1 (ofLex b).2.down
+        rcases Prod.Lex.lt_iff.mp hab with h1 | ⟨h1, h2⟩
+        · exact lt_of _ _ _ _ _ _ (Or.inr ⟨rfl, (φ.symm.lt_iff_lt.mpr h1)⟩)
+        · rw [h1]
+          exact fib_lt _ _ _ _ h2
+      have hgs : Function.Surjective g := by
+        rintro ⟨x, hx1, hx2, hx3⟩
+        rcases hxx : ofLex x with a | p
+        · have ex : x = toLex (Sum.inl a) := by rw [← hxx]; rfl
+          subst ex
+          exact absurd hx3 (Fin.succ_ne_zero i).symm
+        · have ex : x = toLex (Sum.inr p) := by rw [← hxx]; rfl
+          subst ex
+          rcases hp : ofLex p with ⟨i', b⟩
+          have ex2 : p = toLex ⟨i', b⟩ := by rw [← hp]; rfl
+          subst ex2
+          rcases hb : ofLex b with ⟨h, ⟨q⟩⟩
+          have ex3 : b = toLex (h, ULift.up q) := by rw [← hb]; rfl
+          subst ex3
+          have hi : i' = i := Fin.succ_injective _ hx3
+          subst hi
+          have hE : ¬ TiledTesting.Exc e S ⟨i', h⟩ := fun hE => hx1 ((hfr _).mpr fun p hp => by
+            cases hp
+            exact hE)
+          have hx : toLex (Sum.inr (toLex ⟨i', toLex (h, ULift.up q)⟩)) =
+              TiledTesting.fib (J₀ := J₀) i' h q := rfl
+          refine ⟨toLex (φ ⟨h, hE, (hcut i' h hE 0 q).trans (hx ▸ hx2)⟩, ULift.up q), ?_⟩
+          apply Subtype.ext
+          change TiledTesting.fib i' (φ.symm (φ _)).1 q = _
+          rw [OrderIso.symm_apply_apply]
+          rfl
+      exact (StrictMono.orderIsoOfSurjective g hg hgs).symm
+  have infra_12_5_small {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+      (D : StableDiagram K) {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
+      (F : CFrozen E.lab E.arity σ m) :
+      ∃ b : Cardinal.{u}, ∀ {I L : Type u} [LinearOrder I] [Nonempty I] [LinearOrder L] (κ : I → Fin m),
+        Monotone κ → ∀ (e : I ↪o L) (ιT : ↥F.F.T ↪o L),
+        (∀ t, ιT t ∈ Set.range e ↔ t ∈ F.F.base) →
+        (∀ (i : I) (t : ↥F.F.T) (ht : t ∈ F.F.base), e i = ιT t → κ i = F.col ⟨t, ht⟩) →
+        (∀ (c : LowerSet ↥F.F.T) (col : Fin m), ∃ o : Ordinal.{u},
+          Nonempty ({i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col} ≃o
+            (o.ToType ×ₗ ULift.{u} ℚ))) →
+        ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z a) } :
+            Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
+          { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) } {t | Designated 𝒜 κ t} →
+        ∃ X : Set I, #X ≤ b ∧
+          ¬ ({ J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z a) } :
+              Placement E.lab E.arity I ↥F.F.A).AgreeOnTerms E D
+            { J := L, f := e, z := fun a => SupportTerm.along ιT (F.F.z' a) }
+            {t | Designated 𝒜 κ t ∧ termSupport t ⊆ X} := by
+    have infra_12_5_witness {K : AbstractElementaryClass.{u}} (E : OrderPresentation K)
+        (D : StableDiagram K) {σ : Cardinal.{u}} {m : ℕ} (𝒜 : Set (Set E.lab × Set (Fin m)))
+        (F : CFrozen E.lab E.arity σ m) :
+        ∃ b : Cardinal.{u}, ∀ w, rBadVector E D 𝒜 F w →
+          ∃ v, (∀ c, v c ≤ w c) ∧ ∃ W : RLayout F v,
+            ¬ W.plc.AgreeOnTerms E D W.plc' {t | Designated 𝒜 W.κ t} ∧ #W.I ≤ b := by
+      obtain ⟨ι, v, hv, hdom⟩ := type_u_witness_set (rBadVector E D 𝒜 F)
+      choose W hW using hv
+      refine ⟨⨆ i, #(W i).I, fun w hw => ?_⟩
+      obtain ⟨i, hi⟩ := hdom w hw
+      exact ⟨v i, hi, W i, hW i, le_ciSup (f := fun i => #(W i).I) Cardinal.bddAbove_of_small i⟩
+    classical
+    obtain ⟨b, hb⟩ := infra_12_5_witness E D 𝒜 F
+    refine ⟨b, ?_⟩
+    intro I L _ _ _ κ hκ e ιT hbase hcol hcomp hbad
+    -- restrict the joint order to the union of `T` and of the base
+    let L' : Set L := Set.range ιT ∪ Set.range e
+    let incl : ↥L' ↪o L := OrderEmbedding.subtype (· ∈ L')
+    let e' : I ↪o ↥L' :=
+      OrderEmbedding.ofMapLEIff (fun i => (⟨e i, Or.inr ⟨i, rfl⟩⟩ : ↥L')) fun a b => e.le_iff_le
+    let ιT' : ↥F.F.T ↪o ↥L' :=
+      OrderEmbedding.ofMapLEIff (fun t => (⟨ιT t, Or.inl ⟨t, rfl⟩⟩ : ↥L')) fun a b => ιT.le_iff_le
+    have hiff : ∀ (c : LowerSet ↥F.F.T) (col : Fin m) (i : I),
+        (e' i ∉ Set.range ιT' ∧ OrderAmalgam.cut ιT' (e' i) = c ∧ κ i = col) ↔
+          (e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col) := by
+      intro c col i
+      have h1 : e' i ∈ Set.range ιT' ↔ e i ∈ Set.range ιT :=
+        ⟨fun ⟨t, ht⟩ => ⟨t, congrArg Subtype.val ht⟩, fun ⟨t, ht⟩ => ⟨t, Subtype.ext ht⟩⟩
+      have h2 : OrderAmalgam.cut ιT' (e' i) = OrderAmalgam.cut ιT (e i) := by
+        ext t
+        exact Iff.rfl
+      rw [h1, h2]
+    let W₀ : RLayout F (fun c => Classical.choose (hcomp c.1 c.2)) :=
+      { I := I
+        L := ↥L'
+        e := e'
+        ιT := ιT'
+        κ := κ
+        κ_mono := hκ
+        cover := by
+          rintro ⟨x, ⟨t, rfl⟩ | ⟨i, rfl⟩⟩
+          · exact Or.inl ⟨t, rfl⟩
+          · exact Or.inr ⟨i, rfl⟩
+        base_iff := by
+          intro t
+          rw [← hbase t]
+          constructor
+          · rintro ⟨i, hi⟩
+            exact ⟨i, congrArg Subtype.val hi⟩
+          · rintro ⟨i, hi⟩
+            exact ⟨i, Subtype.ext hi⟩
+        base_col := fun i t ht h => hcol i t ht (congrArg Subtype.val h)
+        comp := fun c col => by
+          obtain ⟨φ⟩ := Classical.choose_spec (hcomp c col)
+          exact ⟨({ toEquiv := Equiv.subtypeEquivRight (hiff c col), map_rel_iff' := Iff.rfl } :
+            {i : I // e' i ∉ Set.range ιT' ∧ OrderAmalgam.cut ιT' (e' i) = c ∧ κ i = col} ≃o
+              {i : I // e i ∉ Set.range ιT ∧ OrderAmalgam.cut ιT (e i) = c ∧ κ i = col}).trans φ⟩ }
+    have hW₀ : ¬ W₀.plc.AgreeOnTerms E D W₀.plc' {t | Designated 𝒜 W₀.κ t} := by
+      intro hag
+      exact hbad (hag.along incl incl (fun i => rfl) (fun i => rfl) (fun a => rfl) (fun a => rfl))
+    obtain ⟨v, hvw, W, hWbad, hWcard⟩ := hb _ ⟨W₀, hW₀⟩
+    obtain ⟨hI, hL, hcomm, hT, hκI⟩ := infra_12_5_embed W W₀ hvw
+    refine ⟨Set.range hI, mk_range_le.trans hWcard, fun hag => hWbad ?_⟩
+    refine Placement.AgreeOnTerms.of_base_change hI (hL.trans incl) (hL.trans incl) ?_ ?_ ?_ ?_
+      (Y₂ := {t | Designated 𝒜 κ t ∧ termSupport t ⊆ Set.range hI}) ?_ hag
+    · intro i
+      change incl (hL (W.e i)) = e (hI i)
+      rw [hcomm]
+      rfl
+    · intro i
+      change incl (hL (W.e i)) = e (hI i)
+      rw [hcomm]
+      rfl
+    · intro a
+      refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+      change incl (hL (W.ιT ((F.F.z a).pos k))) = ιT ((F.F.z a).pos k)
+      rw [hT]
+      rfl
+    · intro a
+      refine SupportTerm.ext_of_label_eq rfl fun k => ?_
+      change incl (hL (W.ιT ((F.F.z' a).pos k))) = ιT ((F.F.z' a).pos k)
+      rw [hT]
+      rfl
+    · intro t ht
+      refine ⟨Designated.along hI (fun i => hκI i) ht, ?_⟩
+      rintro _ ⟨k, rfl⟩
+      exact ⟨t.pos k, rfl⟩
   have infra_12_5_cat (K : AbstractElementaryClass.{u}) (D : StableDiagram K) :
       CategoricalUnbounded K := by
     refine ⟨fun κ => ⟨D.t (max κ aleph0), ?_, D.categoricity _ (le_max_right _ _)⟩⟩

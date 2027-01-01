@@ -242,211 +242,6 @@ theorem infra_612s_exists_seq_small {K : AbstractElementaryClass.{u}} {S : Syste
     exact hκμ
 
 set_option maxHeartbeats 3200000 in
-theorem infra_612s_symm_core
-    {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
-    (tail : Infra72TestingTail W R)
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hμT : μ ∈ tail.T)
-    (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
-        q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
-        ∃ seq : ApproximationSequence q,
-          lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
-    {A : W.Object μ hμ}
-    (p q : TupleOver K S W hμ A)
-    (hνp : p.ν = μ) (hνq : q.ν = μ) (hpμ : #p.idx < μ) (hqμ : #q.idx < μ)
-    (j₁ j₂ : TupleOver K S W hμ A)
-    (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx)
-    (x₁ x₂ : TupleOver K S W hμ A)
-    (ex₁ : p.idx ≃ x₁.idx) (ex₂ : q.idx ≃ x₂.idx)
-    (hS₁ : SameGaloisType p x₁ ex₁ (Equiv.refl x₁.idx))
-    (hS₂ : SameGaloisType q x₂ ex₂ (Equiv.refl x₂.idx))
-    (y₁ : TupleOver K S W x₁.hν x₁.host)
-    (y₂ : TupleOver K S W x₂.hν x₂.host)
-    (ey₁ : q.idx ≃ y₁.idx) (ey₂ : p.idx ≃ y₂.idx)
-    (hT₁ : General.IsTiedFreeMixed x₁.incl q y₁ ey₁) (hT₂ : General.IsTiedFreeMixed x₂.incl p y₂ ey₂)
-    (hD₁ : ∀ {β : Type u} (Y : β → Occurrence K S (W.asSystem hμ A)),
-      #β < μ → W.DiagramEq (X := j₁.host) (Y := (x₁.join y₁).host)
-        (alignJoint e₁.symm (typeJoint (p := j₁) Y))
-        (alignJoint (Equiv.sumCongr ex₁ ey₁).symm (typeJoint (p := x₁.join y₁) Y)))
-    (hD₂ : ∀ {β : Type u} (Y : β → Occurrence K S (W.asSystem hμ A)),
-      #β < μ → W.DiagramEq (X := j₂.host) (Y := (x₂.join y₂).host)
-        (alignJoint e₂.symm (typeJoint (p := j₂) Y))
-        (alignJoint (Equiv.sumCongr ex₂ ey₂).symm (typeJoint (p := x₂.join y₂) Y)))
-    (hj₁ : j₁.ν = μ) (hj₂ : j₂.ν = μ) :
-    SameGaloisType j₁ j₂ e₁.symm (e₂.symm.trans (Equiv.sumComm _ _)) := by
-  classical
-  have hμ0 : ℵ₀ < μ := (tail.mem hμT).2.1
-  have hpqμ : #(p.idx ⊕ q.idx) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt hμ0.le hpμ hqμ
-  have hqpμ : #(q.idx ⊕ p.idx) < μ :=
-    (Cardinal.mk_congr (Equiv.sumComm _ _)).symm.trans_lt hpqμ
-  have hS'₁ : SameGaloisType p x₁ (Equiv.refl p.idx) ex₁.symm := by
-    have h := infra_612s_sameGalois_trans_equiv hS₁ ex₁.symm
-    rwa [Equiv.self_trans_symm, Equiv.refl_trans] at h
-  have hS'₂ : SameGaloisType q x₂ (Equiv.refl q.idx) ex₂.symm := by
-    have h := infra_612s_sameGalois_trans_equiv hS₂ ex₂.symm
-    rwa [Equiv.self_trans_symm, Equiv.refl_trans] at h
-  by_contra hneq
-  obtain ⟨β, Y, hβ, hnot⟩ :=
-    infra_72_differing_test hW tail hμT j₁ j₂ e₁.symm
-      (e₂.symm.trans (Equiv.sumComm _ _)) hj₁ hj₂ hpqμ hneq
-  apply hnot
-  have hβμ : #β < μ :=
-    hβ.trans_lt ((tail.mem hμT).2.2 _ (le_max_right _ _) (max_lt hpqμ hμ0))
-  have hpβμ : #(p.idx ⊕ β) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (hμ0.le) hpμ hβμ
-  have hqβμ : #(q.idx ⊕ β) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (hμ0.le) hqμ hβμ
-  have hallμ : #((p.idx ⊕ q.idx) ⊕ β) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (hμ0.le) hpqμ hβμ
-  have hpβle : #(p.idx ⊕ β) ≤ #((p.idx ⊕ q.idx) ⊕ β) :=
-    Cardinal.mk_le_of_injective (f := Sum.map Sum.inl id)
-      (Sum.map_injective.mpr ⟨Sum.inl_injective, Function.injective_id⟩)
-  have hqβle : #(q.idx ⊕ β) ≤ #((p.idx ⊕ q.idx) ⊕ β) :=
-    Cardinal.mk_le_of_injective (f := Sum.map Sum.inr id)
-      (Sum.map_injective.mpr ⟨Sum.inr_injective, Function.injective_id⟩)
-  -- the two sequences: `a` for `p`, then a longer `b` for `q`
-  obtain ⟨a, haτ, -, halong, haμ⟩ :=
-    infra_612s_exists_seq_small tail hμT Hseq p hνp hpμ hallμ
-  obtain ⟨b, hbτ, -, hblong, -⟩ :=
-    infra_612s_exists_seq_small tail hμT Hseq q hνq hqμ
-      (max_lt (hpβle.trans_lt hallμ) haμ)
-  set E : Cardinal.{u} := a.τ + aleph0 with hEdef
-  have hEinf : aleph0 ≤ E := le_add_left le_rfl
-  have hpβa : #(p.idx ⊕ β) ≤ a.τ := hpβle.trans haτ
-  have hqβa : #(q.idx ⊕ β) ≤ a.τ := hqβle.trans haτ
-  have hpβb : #(p.idx ⊕ β) ≤ b.τ := (le_max_left _ _).trans hbτ
-  have haκb : #a.κIndex ≤ b.τ := (le_max_right _ _).trans hbτ
-  have hEa : E < #a.κIndex := halong
-  have hainf : aleph0 ≤ #a.κIndex := hEinf.trans hEa.le
-  have hab : #a.κIndex < #b.κIndex := (haκb.trans le_self_add).trans_lt hblong
-  -- product 1: `x₁ ⊨ p`, `y₁` the tied free lift of `q`, moved over `b`
-  let W₁ : p.idx ⊕ β → Occurrence K S (W.asSystem x₁.hν x₁.host) :=
-    fun t => typeJoint (p := x₁) Y (Equiv.sumCongr ex₁ (Equiv.refl β) t)
-  obtain ⟨Z0, hZ0⟩ :=
-    infra_612s_move hW x₁.incl x₁.incl_arrow b W₁ hpβμ
-  have T₁ := hT₁ b W₁ Z0 hblong hpβb hpβμ hZ0
-  -- product 2: `x₂ ⊨ q`, `y₂` the tied free lift of `p`, moved over `a`
-  let W₂ : q.idx ⊕ β → Occurrence K S (W.asSystem x₂.hν x₂.host) :=
-    fun t => typeJoint (p := x₂) Y (Equiv.sumCongr ex₂ (Equiv.refl β) t)
-  obtain ⟨Z0', hZ0'⟩ :=
-    infra_612s_move hW x₂.incl x₂.incl_arrow a W₂ hqβμ
-  have T₂ := hT₂ a W₂ Z0' halong hqβa hqβμ hZ0'
-  -- exceptional sets
-  let badCol : Set b.κIndex := {j | ¬ W.DiagramEq (X := q.host) (Y := A)
-    (typeJoint (p := q) Z0) (seqJoint (b.family j) Z0)}
-  let badRow1 : b.κIndex → Set a.κIndex := fun j => {i | ¬ W.DiagramEq (X := p.host)
-    (Y := A) (typeJoint (p := p) (Sum.elim (b.family j) Y))
-    (seqJoint (a.family i) (Sum.elim (b.family j) Y))}
-  let badRow2 : Set a.κIndex := {i | ¬ W.DiagramEq (X := p.host) (Y := A)
-    (typeJoint (p := p) Z0') (seqJoint (a.family i) Z0')}
-  let badCol2 : a.κIndex → Set b.κIndex := fun i => {j | ¬ W.DiagramEq (X := q.host)
-    (Y := A) (typeJoint (p := q) (Sum.elim (a.family i) Y))
-    (seqJoint (b.family j) (Sum.elim (a.family i) Y))}
-  have hbadCol : #badCol ≤ E :=
-    (b.few_exceptions Z0 hpβb).trans (add_le_add hpβa le_rfl)
-  have hbadRow1 : ∀ j, #(badRow1 j) ≤ E := fun j =>
-    (a.few_exceptions (Sum.elim (b.family j) Y) hqβa).trans (add_le_add hqβa le_rfl)
-  have hbadRow2 : #badRow2 ≤ E :=
-    (a.few_exceptions Z0' hqβa).trans (add_le_add hqβa le_rfl)
-  have hbadCol2 : ∀ i, #(badCol2 i) ≤ E := fun i =>
-    (b.few_exceptions (Sum.elim (a.family i) Y) hpβb).trans (add_le_add hpβa le_rfl)
-  -- a good column
-  obtain ⟨j, hj⟩ : ∃ j, j ∉ badCol ∪ ⋃ i, badCol2 i := by
-    by_contra hall
-    push Not at hall
-    have hU : #(⋃ i, badCol2 i) ≤ #a.κIndex := by
-      refine (Cardinal.mk_iUnion_le _).trans ?_
-      calc #a.κIndex * ⨆ i, #(badCol2 i) ≤ #a.κIndex * #a.κIndex :=
-            mul_le_mul' le_rfl (ciSup_le' fun i => (hbadCol2 i).trans hEa.le)
-        _ = #a.κIndex := Cardinal.mul_eq_self hainf
-    have h1 : #b.κIndex ≤ #a.κIndex :=
-      calc #b.κIndex = #(Set.univ : Set b.κIndex) := Cardinal.mk_univ.symm
-        _ ≤ #(badCol ∪ ⋃ i, badCol2 i : Set b.κIndex) :=
-            Cardinal.mk_le_mk_of_subset fun j _ => hall j
-        _ ≤ #badCol + #(⋃ i, badCol2 i) := Cardinal.mk_union_le _ _
-        _ ≤ #a.κIndex + #a.κIndex := add_le_add (hbadCol.trans hEa.le) hU
-        _ = #a.κIndex := Cardinal.add_eq_self hainf
-    exact absurd hab (not_lt.2 h1)
-  -- a good row
-  obtain ⟨i, hi⟩ : ∃ i, i ∉ badRow1 j ∪ badRow2 := by
-    by_contra hall
-    push Not at hall
-    have h1 : #a.κIndex ≤ E :=
-      calc #a.κIndex = #(Set.univ : Set a.κIndex) := Cardinal.mk_univ.symm
-        _ ≤ #(badRow1 j ∪ badRow2 : Set a.κIndex) :=
-            Cardinal.mk_le_mk_of_subset fun i _ => hall i
-        _ ≤ #(badRow1 j) + #badRow2 := Cardinal.mk_union_le _ _
-        _ ≤ E + E := add_le_add (hbadRow1 j) hbadRow2
-        _ = E := Cardinal.add_eq_self hEinf
-    exact absurd hEa (not_lt.2 h1)
-  have hjc : j ∉ badCol := fun h => hj (Or.inl h)
-  have hjc2 : j ∉ badCol2 i := fun h => hj (Or.inr (Set.mem_iUnion.2 ⟨i, h⟩))
-  have hir1 : i ∉ badRow1 j := fun h => hi (Or.inl h)
-  have hir2 : i ∉ badRow2 := fun h => hi (Or.inr h)
-  have Fj : W.DiagramEq (X := q.host) (Y := A)
-      (typeJoint (p := q) Z0) (seqJoint (b.family j) Z0) := not_not.1 hjc
-  have Gij : W.DiagramEq (X := p.host) (Y := A)
-      (typeJoint (p := p) (Sum.elim (b.family j) Y))
-      (seqJoint (a.family i) (Sum.elim (b.family j) Y)) := not_not.1 hir1
-  have Fi : W.DiagramEq (X := p.host) (Y := A)
-      (typeJoint (p := p) Z0') (seqJoint (a.family i) Z0') := not_not.1 hir2
-  have Gji : W.DiagramEq (X := q.host) (Y := A)
-      (typeJoint (p := q) (Sum.elim (a.family i) Y))
-      (seqJoint (b.family j) (Sum.elim (a.family i) Y)) := not_not.1 hjc2
-  -- chain 1: `(y₁, x₁, Y)` agrees with the entry `D(aᵢ, bⱼ, Y)`
-  have C1 := W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ T₁)
-    (W.diagram_trans _ _ _ _ _ _ Fj (hZ0 j))
-  have D₁ := infra_612s_dEq_of_sameGalois hS'₁ (Sum.elim (b.family j) Y) hpμ hqβμ
-  have C1' := infra_79s_dEq_transport C1 (infra_612s_swap3 p.idx q.idx β)
-    (xs' := fun s => General.infra_612_anchored ey₁ y₁.incl y₁.val W₁ (infra_612s_swap3 p.idx q.idx β s))
-    (ys' := alignJoint ex₁.symm (typeJoint (p := x₁) (Sum.elim (b.family j) Y)))
-    (fun _ => rfl) (by rintro (k | l | c) <;> rfl)
-  have G1' := infra_79s_dEq_transport Gij (Equiv.refl _)
-    (xs' := alignJoint (Equiv.refl p.idx) (typeJoint (p := p) (Sum.elim (b.family j) Y)))
-    (ys' := seqJoint (a.family i) (Sum.elim (b.family j) Y))
-    (by rintro (k | l | c) <;> rfl) (fun _ => rfl)
-  have fin1 := W.diagram_trans _ _ _ _ _ _ C1'
-    (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ D₁) G1')
-  -- chain 2: `(y₂, x₂, Y)` agrees with the same entry, read as `D(bⱼ, aᵢ, Y)`
-  have C2 := W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ T₂)
-    (W.diagram_trans _ _ _ _ _ _ Fi (hZ0' i))
-  have D₂ := infra_612s_dEq_of_sameGalois hS'₂ (Sum.elim (a.family i) Y) hqμ hpβμ
-  have C2' := infra_79s_dEq_transport C2 (infra_612s_swap3 q.idx p.idx β)
-    (xs' := fun s => General.infra_612_anchored ey₂ y₂.incl y₂.val W₂ (infra_612s_swap3 q.idx p.idx β s))
-    (ys' := alignJoint ex₂.symm (typeJoint (p := x₂) (Sum.elim (a.family i) Y)))
-    (fun _ => rfl) (by rintro (k | l | c) <;> rfl)
-  have G2' := infra_79s_dEq_transport Gji (Equiv.refl _)
-    (xs' := alignJoint (Equiv.refl q.idx) (typeJoint (p := q) (Sum.elim (a.family i) Y)))
-    (ys' := seqJoint (b.family j) (Sum.elim (a.family i) Y))
-    (by rintro (k | l | c) <;> rfl) (fun _ => rfl)
-  have fin2 := W.diagram_trans _ _ _ _ _ _ C2'
-    (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ D₂) G2')
-  -- compare in the coordinates `q ⊕ (p ⊕ β)`
-  have fin1' := infra_79s_dEq_transport fin1 (infra_612s_swap3 q.idx p.idx β)
-    (xs' := General.infra_612_anchored ey₁ y₁.incl y₁.val W₁)
-    (ys' := seqJoint (b.family j) (Sum.elim (a.family i) Y))
-    (by rintro (k | l | c) <;> rfl) (by rintro (k | l | c) <;> rfl)
-  have H := W.diagram_trans _ _ _ _ _ _ fin1' (W.diagram_symm _ _ _ _ fin2)
-  have H' := infra_79s_dEq_transport H (infra_612s_swap3' p.idx q.idx β)
-    (xs' := alignJoint (Equiv.sumCongr ex₁ ey₁).symm (typeJoint (p := x₁.join y₁) Y))
-    (ys' := fun t => alignJoint (Equiv.sumCongr ex₂ ey₂).symm (typeJoint (p := x₂.join y₂) Y)
-      (Equiv.sumCongr (Equiv.sumComm p.idx q.idx) (Equiv.refl β) t))
-    (by rintro ((k | l) | c) <;> rfl) (by rintro ((k | l) | c) <;> rfl)
-  have DJ₁ := hD₁ Y hβμ
-  have DJ₂ := hD₂ Y hβμ
-  have DJ₂' := infra_79s_dEq_transport (W.diagram_symm _ _ _ _ DJ₂)
-    (Equiv.sumCongr (Equiv.sumComm p.idx q.idx) (Equiv.refl β))
-    (xs' := fun t => alignJoint (Equiv.sumCongr ex₂ ey₂).symm (typeJoint (p := x₂.join y₂) Y)
-      (Equiv.sumCongr (Equiv.sumComm p.idx q.idx) (Equiv.refl β) t))
-    (ys' := alignJoint (e₂.symm.trans (Equiv.sumComm _ _)) (typeJoint (p := j₂) Y))
-    (fun _ => rfl) (by rintro ((k | l) | c) <;> rfl)
-  exact W.diagram_trans _ _ _ _ _ _ DJ₁
-    (W.diagram_trans _ _ _ _ _ _ H' DJ₂')
 
 
 /-- **Symmetry of `p ⊗ q` for the actual `μ`-types (any scheme; port of
@@ -474,6 +269,211 @@ theorem infra_612s_symm_copies
     (hj'₁ : j'₁.ν = μ) (hj'₂ : j'₂.ν = μ) :
     SameGaloisType j'₁ j'₂ (r₁.trans e₁.symm)
       ((r₂.trans e₂.symm).trans (Equiv.sumComm _ _)) := by
+  have infra_612s_symm_core
+      {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
+      (tail : Infra72TestingTail W R)
+      {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hμT : μ ∈ tail.T)
+      (Hseq : ∀ {A : W.Object μ hμ} (q : TupleOver K S W hμ A),
+          q.ν = μ → #q.idx < μ → ∀ lam, lam < μ →
+          ∃ seq : ApproximationSequence q,
+            lam ≤ seq.τ ∧ seq.τ + ℵ₀ < #(seq.κIndex) ∧ seq.τ < μ ∧ seq.τ = max lam ℵ₀)
+      {A : W.Object μ hμ}
+      (p q : TupleOver K S W hμ A)
+      (hνp : p.ν = μ) (hνq : q.ν = μ) (hpμ : #p.idx < μ) (hqμ : #q.idx < μ)
+      (j₁ j₂ : TupleOver K S W hμ A)
+      (e₁ : p.idx ⊕ q.idx ≃ j₁.idx) (e₂ : q.idx ⊕ p.idx ≃ j₂.idx)
+      (x₁ x₂ : TupleOver K S W hμ A)
+      (ex₁ : p.idx ≃ x₁.idx) (ex₂ : q.idx ≃ x₂.idx)
+      (hS₁ : SameGaloisType p x₁ ex₁ (Equiv.refl x₁.idx))
+      (hS₂ : SameGaloisType q x₂ ex₂ (Equiv.refl x₂.idx))
+      (y₁ : TupleOver K S W x₁.hν x₁.host)
+      (y₂ : TupleOver K S W x₂.hν x₂.host)
+      (ey₁ : q.idx ≃ y₁.idx) (ey₂ : p.idx ≃ y₂.idx)
+      (hT₁ : General.IsTiedFreeMixed x₁.incl q y₁ ey₁) (hT₂ : General.IsTiedFreeMixed x₂.incl p y₂ ey₂)
+      (hD₁ : ∀ {β : Type u} (Y : β → Occurrence K S (W.asSystem hμ A)),
+        #β < μ → W.DiagramEq (X := j₁.host) (Y := (x₁.join y₁).host)
+          (alignJoint e₁.symm (typeJoint (p := j₁) Y))
+          (alignJoint (Equiv.sumCongr ex₁ ey₁).symm (typeJoint (p := x₁.join y₁) Y)))
+      (hD₂ : ∀ {β : Type u} (Y : β → Occurrence K S (W.asSystem hμ A)),
+        #β < μ → W.DiagramEq (X := j₂.host) (Y := (x₂.join y₂).host)
+          (alignJoint e₂.symm (typeJoint (p := j₂) Y))
+          (alignJoint (Equiv.sumCongr ex₂ ey₂).symm (typeJoint (p := x₂.join y₂) Y)))
+      (hj₁ : j₁.ν = μ) (hj₂ : j₂.ν = μ) :
+      SameGaloisType j₁ j₂ e₁.symm (e₂.symm.trans (Equiv.sumComm _ _)) := by
+    classical
+    have hμ0 : ℵ₀ < μ := (tail.mem hμT).2.1
+    have hpqμ : #(p.idx ⊕ q.idx) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt hμ0.le hpμ hqμ
+    have hqpμ : #(q.idx ⊕ p.idx) < μ :=
+      (Cardinal.mk_congr (Equiv.sumComm _ _)).symm.trans_lt hpqμ
+    have hS'₁ : SameGaloisType p x₁ (Equiv.refl p.idx) ex₁.symm := by
+      have h := infra_612s_sameGalois_trans_equiv hS₁ ex₁.symm
+      rwa [Equiv.self_trans_symm, Equiv.refl_trans] at h
+    have hS'₂ : SameGaloisType q x₂ (Equiv.refl q.idx) ex₂.symm := by
+      have h := infra_612s_sameGalois_trans_equiv hS₂ ex₂.symm
+      rwa [Equiv.self_trans_symm, Equiv.refl_trans] at h
+    by_contra hneq
+    obtain ⟨β, Y, hβ, hnot⟩ :=
+      infra_72_differing_test hW tail hμT j₁ j₂ e₁.symm
+        (e₂.symm.trans (Equiv.sumComm _ _)) hj₁ hj₂ hpqμ hneq
+    apply hnot
+    have hβμ : #β < μ :=
+      hβ.trans_lt ((tail.mem hμT).2.2 _ (le_max_right _ _) (max_lt hpqμ hμ0))
+    have hpβμ : #(p.idx ⊕ β) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (hμ0.le) hpμ hβμ
+    have hqβμ : #(q.idx ⊕ β) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (hμ0.le) hqμ hβμ
+    have hallμ : #((p.idx ⊕ q.idx) ⊕ β) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (hμ0.le) hpqμ hβμ
+    have hpβle : #(p.idx ⊕ β) ≤ #((p.idx ⊕ q.idx) ⊕ β) :=
+      Cardinal.mk_le_of_injective (f := Sum.map Sum.inl id)
+        (Sum.map_injective.mpr ⟨Sum.inl_injective, Function.injective_id⟩)
+    have hqβle : #(q.idx ⊕ β) ≤ #((p.idx ⊕ q.idx) ⊕ β) :=
+      Cardinal.mk_le_of_injective (f := Sum.map Sum.inr id)
+        (Sum.map_injective.mpr ⟨Sum.inr_injective, Function.injective_id⟩)
+    -- the two sequences: `a` for `p`, then a longer `b` for `q`
+    obtain ⟨a, haτ, -, halong, haμ⟩ :=
+      infra_612s_exists_seq_small tail hμT Hseq p hνp hpμ hallμ
+    obtain ⟨b, hbτ, -, hblong, -⟩ :=
+      infra_612s_exists_seq_small tail hμT Hseq q hνq hqμ
+        (max_lt (hpβle.trans_lt hallμ) haμ)
+    set E : Cardinal.{u} := a.τ + aleph0 with hEdef
+    have hEinf : aleph0 ≤ E := le_add_left le_rfl
+    have hpβa : #(p.idx ⊕ β) ≤ a.τ := hpβle.trans haτ
+    have hqβa : #(q.idx ⊕ β) ≤ a.τ := hqβle.trans haτ
+    have hpβb : #(p.idx ⊕ β) ≤ b.τ := (le_max_left _ _).trans hbτ
+    have haκb : #a.κIndex ≤ b.τ := (le_max_right _ _).trans hbτ
+    have hEa : E < #a.κIndex := halong
+    have hainf : aleph0 ≤ #a.κIndex := hEinf.trans hEa.le
+    have hab : #a.κIndex < #b.κIndex := (haκb.trans le_self_add).trans_lt hblong
+    -- product 1: `x₁ ⊨ p`, `y₁` the tied free lift of `q`, moved over `b`
+    let W₁ : p.idx ⊕ β → Occurrence K S (W.asSystem x₁.hν x₁.host) :=
+      fun t => typeJoint (p := x₁) Y (Equiv.sumCongr ex₁ (Equiv.refl β) t)
+    obtain ⟨Z0, hZ0⟩ :=
+      infra_612s_move hW x₁.incl x₁.incl_arrow b W₁ hpβμ
+    have T₁ := hT₁ b W₁ Z0 hblong hpβb hpβμ hZ0
+    -- product 2: `x₂ ⊨ q`, `y₂` the tied free lift of `p`, moved over `a`
+    let W₂ : q.idx ⊕ β → Occurrence K S (W.asSystem x₂.hν x₂.host) :=
+      fun t => typeJoint (p := x₂) Y (Equiv.sumCongr ex₂ (Equiv.refl β) t)
+    obtain ⟨Z0', hZ0'⟩ :=
+      infra_612s_move hW x₂.incl x₂.incl_arrow a W₂ hqβμ
+    have T₂ := hT₂ a W₂ Z0' halong hqβa hqβμ hZ0'
+    -- exceptional sets
+    let badCol : Set b.κIndex := {j | ¬ W.DiagramEq (X := q.host) (Y := A)
+      (typeJoint (p := q) Z0) (seqJoint (b.family j) Z0)}
+    let badRow1 : b.κIndex → Set a.κIndex := fun j => {i | ¬ W.DiagramEq (X := p.host)
+      (Y := A) (typeJoint (p := p) (Sum.elim (b.family j) Y))
+      (seqJoint (a.family i) (Sum.elim (b.family j) Y))}
+    let badRow2 : Set a.κIndex := {i | ¬ W.DiagramEq (X := p.host) (Y := A)
+      (typeJoint (p := p) Z0') (seqJoint (a.family i) Z0')}
+    let badCol2 : a.κIndex → Set b.κIndex := fun i => {j | ¬ W.DiagramEq (X := q.host)
+      (Y := A) (typeJoint (p := q) (Sum.elim (a.family i) Y))
+      (seqJoint (b.family j) (Sum.elim (a.family i) Y))}
+    have hbadCol : #badCol ≤ E :=
+      (b.few_exceptions Z0 hpβb).trans (add_le_add hpβa le_rfl)
+    have hbadRow1 : ∀ j, #(badRow1 j) ≤ E := fun j =>
+      (a.few_exceptions (Sum.elim (b.family j) Y) hqβa).trans (add_le_add hqβa le_rfl)
+    have hbadRow2 : #badRow2 ≤ E :=
+      (a.few_exceptions Z0' hqβa).trans (add_le_add hqβa le_rfl)
+    have hbadCol2 : ∀ i, #(badCol2 i) ≤ E := fun i =>
+      (b.few_exceptions (Sum.elim (a.family i) Y) hpβb).trans (add_le_add hpβa le_rfl)
+    -- a good column
+    obtain ⟨j, hj⟩ : ∃ j, j ∉ badCol ∪ ⋃ i, badCol2 i := by
+      by_contra hall
+      push Not at hall
+      have hU : #(⋃ i, badCol2 i) ≤ #a.κIndex := by
+        refine (Cardinal.mk_iUnion_le _).trans ?_
+        calc #a.κIndex * ⨆ i, #(badCol2 i) ≤ #a.κIndex * #a.κIndex :=
+              mul_le_mul' le_rfl (ciSup_le' fun i => (hbadCol2 i).trans hEa.le)
+          _ = #a.κIndex := Cardinal.mul_eq_self hainf
+      have h1 : #b.κIndex ≤ #a.κIndex :=
+        calc #b.κIndex = #(Set.univ : Set b.κIndex) := Cardinal.mk_univ.symm
+          _ ≤ #(badCol ∪ ⋃ i, badCol2 i : Set b.κIndex) :=
+              Cardinal.mk_le_mk_of_subset fun j _ => hall j
+          _ ≤ #badCol + #(⋃ i, badCol2 i) := Cardinal.mk_union_le _ _
+          _ ≤ #a.κIndex + #a.κIndex := add_le_add (hbadCol.trans hEa.le) hU
+          _ = #a.κIndex := Cardinal.add_eq_self hainf
+      exact absurd hab (not_lt.2 h1)
+    -- a good row
+    obtain ⟨i, hi⟩ : ∃ i, i ∉ badRow1 j ∪ badRow2 := by
+      by_contra hall
+      push Not at hall
+      have h1 : #a.κIndex ≤ E :=
+        calc #a.κIndex = #(Set.univ : Set a.κIndex) := Cardinal.mk_univ.symm
+          _ ≤ #(badRow1 j ∪ badRow2 : Set a.κIndex) :=
+              Cardinal.mk_le_mk_of_subset fun i _ => hall i
+          _ ≤ #(badRow1 j) + #badRow2 := Cardinal.mk_union_le _ _
+          _ ≤ E + E := add_le_add (hbadRow1 j) hbadRow2
+          _ = E := Cardinal.add_eq_self hEinf
+      exact absurd hEa (not_lt.2 h1)
+    have hjc : j ∉ badCol := fun h => hj (Or.inl h)
+    have hjc2 : j ∉ badCol2 i := fun h => hj (Or.inr (Set.mem_iUnion.2 ⟨i, h⟩))
+    have hir1 : i ∉ badRow1 j := fun h => hi (Or.inl h)
+    have hir2 : i ∉ badRow2 := fun h => hi (Or.inr h)
+    have Fj : W.DiagramEq (X := q.host) (Y := A)
+        (typeJoint (p := q) Z0) (seqJoint (b.family j) Z0) := not_not.1 hjc
+    have Gij : W.DiagramEq (X := p.host) (Y := A)
+        (typeJoint (p := p) (Sum.elim (b.family j) Y))
+        (seqJoint (a.family i) (Sum.elim (b.family j) Y)) := not_not.1 hir1
+    have Fi : W.DiagramEq (X := p.host) (Y := A)
+        (typeJoint (p := p) Z0') (seqJoint (a.family i) Z0') := not_not.1 hir2
+    have Gji : W.DiagramEq (X := q.host) (Y := A)
+        (typeJoint (p := q) (Sum.elim (a.family i) Y))
+        (seqJoint (b.family j) (Sum.elim (a.family i) Y)) := not_not.1 hjc2
+    -- chain 1: `(y₁, x₁, Y)` agrees with the entry `D(aᵢ, bⱼ, Y)`
+    have C1 := W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ T₁)
+      (W.diagram_trans _ _ _ _ _ _ Fj (hZ0 j))
+    have D₁ := infra_612s_dEq_of_sameGalois hS'₁ (Sum.elim (b.family j) Y) hpμ hqβμ
+    have C1' := infra_79s_dEq_transport C1 (infra_612s_swap3 p.idx q.idx β)
+      (xs' := fun s => General.infra_612_anchored ey₁ y₁.incl y₁.val W₁ (infra_612s_swap3 p.idx q.idx β s))
+      (ys' := alignJoint ex₁.symm (typeJoint (p := x₁) (Sum.elim (b.family j) Y)))
+      (fun _ => rfl) (by rintro (k | l | c) <;> rfl)
+    have G1' := infra_79s_dEq_transport Gij (Equiv.refl _)
+      (xs' := alignJoint (Equiv.refl p.idx) (typeJoint (p := p) (Sum.elim (b.family j) Y)))
+      (ys' := seqJoint (a.family i) (Sum.elim (b.family j) Y))
+      (by rintro (k | l | c) <;> rfl) (fun _ => rfl)
+    have fin1 := W.diagram_trans _ _ _ _ _ _ C1'
+      (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ D₁) G1')
+    -- chain 2: `(y₂, x₂, Y)` agrees with the same entry, read as `D(bⱼ, aᵢ, Y)`
+    have C2 := W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ T₂)
+      (W.diagram_trans _ _ _ _ _ _ Fi (hZ0' i))
+    have D₂ := infra_612s_dEq_of_sameGalois hS'₂ (Sum.elim (a.family i) Y) hqμ hpβμ
+    have C2' := infra_79s_dEq_transport C2 (infra_612s_swap3 q.idx p.idx β)
+      (xs' := fun s => General.infra_612_anchored ey₂ y₂.incl y₂.val W₂ (infra_612s_swap3 q.idx p.idx β s))
+      (ys' := alignJoint ex₂.symm (typeJoint (p := x₂) (Sum.elim (a.family i) Y)))
+      (fun _ => rfl) (by rintro (k | l | c) <;> rfl)
+    have G2' := infra_79s_dEq_transport Gji (Equiv.refl _)
+      (xs' := alignJoint (Equiv.refl q.idx) (typeJoint (p := q) (Sum.elim (a.family i) Y)))
+      (ys' := seqJoint (b.family j) (Sum.elim (a.family i) Y))
+      (by rintro (k | l | c) <;> rfl) (fun _ => rfl)
+    have fin2 := W.diagram_trans _ _ _ _ _ _ C2'
+      (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ D₂) G2')
+    -- compare in the coordinates `q ⊕ (p ⊕ β)`
+    have fin1' := infra_79s_dEq_transport fin1 (infra_612s_swap3 q.idx p.idx β)
+      (xs' := General.infra_612_anchored ey₁ y₁.incl y₁.val W₁)
+      (ys' := seqJoint (b.family j) (Sum.elim (a.family i) Y))
+      (by rintro (k | l | c) <;> rfl) (by rintro (k | l | c) <;> rfl)
+    have H := W.diagram_trans _ _ _ _ _ _ fin1' (W.diagram_symm _ _ _ _ fin2)
+    have H' := infra_79s_dEq_transport H (infra_612s_swap3' p.idx q.idx β)
+      (xs' := alignJoint (Equiv.sumCongr ex₁ ey₁).symm (typeJoint (p := x₁.join y₁) Y))
+      (ys' := fun t => alignJoint (Equiv.sumCongr ex₂ ey₂).symm (typeJoint (p := x₂.join y₂) Y)
+        (Equiv.sumCongr (Equiv.sumComm p.idx q.idx) (Equiv.refl β) t))
+      (by rintro ((k | l) | c) <;> rfl) (by rintro ((k | l) | c) <;> rfl)
+    have DJ₁ := hD₁ Y hβμ
+    have DJ₂ := hD₂ Y hβμ
+    have DJ₂' := infra_79s_dEq_transport (W.diagram_symm _ _ _ _ DJ₂)
+      (Equiv.sumCongr (Equiv.sumComm p.idx q.idx) (Equiv.refl β))
+      (xs' := fun t => alignJoint (Equiv.sumCongr ex₂ ey₂).symm (typeJoint (p := x₂.join y₂) Y)
+        (Equiv.sumCongr (Equiv.sumComm p.idx q.idx) (Equiv.refl β) t))
+      (ys' := alignJoint (e₂.symm.trans (Equiv.sumComm _ _)) (typeJoint (p := j₂) Y))
+      (fun _ => rfl) (by rintro ((k | l) | c) <;> rfl)
+    exact W.diagram_trans _ _ _ _ _ _ DJ₁
+      (W.diagram_trans _ _ _ _ _ _ H' DJ₂')
   have hμ0 : ℵ₀ < μ := (tail.mem hμT).2.1
   have hpqμ : #(p.idx ⊕ q.idx) < μ := by
     rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]

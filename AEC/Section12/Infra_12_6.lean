@@ -100,23 +100,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_pattern (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) {I : Type u} [LinearOrder I] [Nonempty I] {α κ : Type u}
-    (x : α → SupportTerm E.lab E.arity I) (r : κ → SupportTerm E.lab E.arity I)
-    (pos' : ∀ k, Fin (E.arity (r k).label) → I) (hmono : ∀ k, StrictMono (pos' k))
-    (hx : ∀ i a k b, ((x i).pos a < (r k).pos b ↔ (x i).pos a < pos' k b) ∧
-      ((r k).pos b < (x i).pos a ↔ pos' k b < (x i).pos a))
-    (hrr : ∀ k b l c, ((r k).pos b < (r l).pos c ↔ pos' k b < pos' l c))
-    (σ : Cardinal.{u}) (hσ : #(α ⊕ κ) ≤ σ) :
-    SameNaturalDiagram K E D σ hσ (Sum.elim x r)
-      (Sum.elim x (fun k => (⟨(r k).label, pos' k, hmono k⟩ : SupportTerm E.lab E.arity I))) := by
-  refine sameNaturalDiagram_of_pattern (K := K) (E := E) (D := D) _ _ ?_ ?_
-  · rintro (i | k) <;> rfl
-  · rintro (i | k) (j | l) a b ha hb ha' hb'
-    · exact Iff.rfl
-    · exact (hx i ⟨a, ha⟩ l ⟨b, hb⟩).1
-    · exact (hx j ⟨b, hb⟩ k ⟨a, ha⟩).2
-    · exact hrr k ⟨a, ha⟩ l ⟨b, hb⟩
 
 end
 end AEC
@@ -192,16 +175,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_side {J : Type u} [LinearOrder J] {V : Set J} (hV : V.OrdConnected)
-    {x : J} (hx : x ∉ V) : (∀ w ∈ V, x < w) ∨ (∀ w ∈ V, w < x) := by
-  by_cases h₁ : ∀ w ∈ V, x < w
-  · exact Or.inl h₁
-  · refine Or.inr fun w₂ hw₂ => ?_
-    obtain ⟨w₁, hw₁, hlt⟩ : ∃ w₁ ∈ V, ¬ x < w₁ := by simpa using h₁
-    rcases lt_or_ge w₂ x with h | h
-    · exact h
-    · have h₁' : w₁ ≤ x := not_lt.mp hlt
-      exact absurd (hV.out hw₁ hw₂ ⟨h₁', h⟩) hx
 
 end
 end AEC
@@ -296,6 +269,33 @@ theorem infra_12_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
                 SameNaturalDiagram K E D κ hq
                   (Sum.elim z (fun k => q0 (q k)))
                   (Sum.elim zStar (fun k => SupportTerm.along incl (q0 (q k)))) := by
+  have infra_12_6_ab_pattern (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+      (D : StableDiagram K) {I : Type u} [LinearOrder I] [Nonempty I] {α κ : Type u}
+      (x : α → SupportTerm E.lab E.arity I) (r : κ → SupportTerm E.lab E.arity I)
+      (pos' : ∀ k, Fin (E.arity (r k).label) → I) (hmono : ∀ k, StrictMono (pos' k))
+      (hx : ∀ i a k b, ((x i).pos a < (r k).pos b ↔ (x i).pos a < pos' k b) ∧
+        ((r k).pos b < (x i).pos a ↔ pos' k b < (x i).pos a))
+      (hrr : ∀ k b l c, ((r k).pos b < (r l).pos c ↔ pos' k b < pos' l c))
+      (σ : Cardinal.{u}) (hσ : #(α ⊕ κ) ≤ σ) :
+      SameNaturalDiagram K E D σ hσ (Sum.elim x r)
+        (Sum.elim x (fun k => (⟨(r k).label, pos' k, hmono k⟩ : SupportTerm E.lab E.arity I))) := by
+    refine sameNaturalDiagram_of_pattern (K := K) (E := E) (D := D) _ _ ?_ ?_
+    · rintro (i | k) <;> rfl
+    · rintro (i | k) (j | l) a b ha hb ha' hb'
+      · exact Iff.rfl
+      · exact (hx i ⟨a, ha⟩ l ⟨b, hb⟩).1
+      · exact (hx j ⟨b, hb⟩ k ⟨a, ha⟩).2
+      · exact hrr k ⟨a, ha⟩ l ⟨b, hb⟩
+  have infra_12_6_ab_side {J : Type u} [LinearOrder J] {V : Set J} (hV : V.OrdConnected)
+      {x : J} (hx : x ∉ V) : (∀ w ∈ V, x < w) ∨ (∀ w ∈ V, w < x) := by
+    by_cases h₁ : ∀ w ∈ V, x < w
+    · exact Or.inl h₁
+    · refine Or.inr fun w₂ hw₂ => ?_
+      obtain ⟨w₁, hw₁, hlt⟩ : ∃ w₁ ∈ V, ¬ x < w₁ := by simpa using h₁
+      rcases lt_or_ge w₂ x with h | h
+      · exact h
+      · have h₁' : w₁ ≤ x := not_lt.mp hlt
+        exact absurd (hV.out hw₁ hw₂ ⟨h₁', h⟩) hx
   have infra_12_6_ab_close {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
       (incl : J ↪o Jstar) {V : Set J} (hV : V.OrdConnected) (χ lam : Cardinal.{u})
       (hχ : aleph0 ≤ χ) (hlam : χ ≤ lam) {τ : Type u} (Tstar : τ → Jstar) (hτ : #τ ≤ lam)

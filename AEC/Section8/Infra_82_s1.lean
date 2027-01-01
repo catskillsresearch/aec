@@ -237,171 +237,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_82_mixed_preserve_compute_type {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
-    (hTA : P.TiedAlongGeneral)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ T, ∃ _hT : EligibleSubclass R T,
-      ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
-          (f₂ : MarkedArrow K S W P M₂ N₂),
-        M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ →
-        M₁.μ < N₁.μ →
-        ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M₁.hμ M₁.Y))
-          (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
-          ∀ (σ : M₁.bIdx ≃ M₂.bIdx) (α : MarkedArrow K S W P M₁ M₂),
-            α.markMap = σ → (∀ i, α.onY.mapOcc (t₁ i) = t₂ i) →
-            AEC.General.IsTiedFreeMixed f₁.onX
-              (asTuple M₁.incl M₁.incl_arrow (seqJoint M₁.b t₁))
-              (asTuple N₁.incl N₁.incl_arrow
-                (seqJoint N₁.b (fun i => f₁.onY.mapOcc (t₁ i))))
-              (Equiv.sumCongr f₁.markMap (Equiv.refl ι)) →
-            AEC.General.IsTiedFreeMixed f₂.onX
-              (asTuple M₂.incl M₂.incl_arrow (seqJoint M₂.b t₂))
-              (asTuple N₂.incl N₂.incl_arrow
-                (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
-              (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) →
-            ∀ {γ : Type u}
-              (Z : γ → Occurrence K S (W.asSystem M₁.hμ M₁.X)),
-              IsIsolatingFragment
-                (asTuple M₁.incl M₁.incl_arrow (seqJoint M₁.b t₁))
-                (Equiv.refl (M₁.bIdx ⊕ ι)) Z →
-              ∀ (e : SystemArrow K S (W.asSystem N₁.hμ N₁.X) (W.asSystem N₂.hμ N₂.X))
-                (he : W.permitted (X := N₁.X) (Y := N₂.X) e),
-                (∀ v, Function.Bijective (e.onVertex v)) →
-                (∀ j, e.mapOcc (f₁.onX.mapOcc (Z j)) =
-                  f₂.onX.mapOcc (α.onX.mapOcc (Z j))) →
-                SameGaloisType
-                  (asTuple N₁.incl N₁.incl_arrow
-                    (Sum.elim (fun i => f₁.onY.mapOcc (t₁ i)) N₁.b))
-                  (markedJointOver N₁ N₂ e he
-                    (f₁.markMap.symm.trans (σ.trans f₂.markMap))
-                    (fun i => f₂.onY.mapOcc (t₂ i)))
-                  (Equiv.refl (ι ⊕ N₁.bIdx)) (Equiv.refl (ι ⊕ N₁.bIdx)) := by
-  have infra_82_mixed_compute_marg {K : AbstractElementaryClass.{u}}
-      {S : SystemShape.{u}} [CategoricalUnbounded K]
-      (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-      (hpack : IsWorkingPackage W) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-      ∃ T, ∃ _hT : EligibleSubclass R T,
-        ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
-            (f₂ : MarkedArrow K S W P M₂ N₂) (α : MarkedArrow K S W P M₁ M₂),
-          M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ → M₁.μ ≤ N₁.μ →
-          ∀ (e : SystemArrow K S (W.asSystem N₁.hμ N₁.X) (W.asSystem N₂.hμ N₂.X))
-            (he : W.permitted (X := N₁.X) (Y := N₂.X) e),
-            (∀ v, Function.Bijective (e.onVertex v)) →
-            SameGaloisType
-              (⟨N₁.μ, N₁.hμ, N₁.Y, N₁.incl, N₁.incl_arrow, M₁.bIdx,
-                fun k => N₁.b (f₁.markMap k)⟩ : TupleOver K S W N₁.hμ N₁.X)
-              (⟨N₂.μ, N₂.hμ, N₂.Y, SystemArrow.comp e N₂.incl,
-                W.comp e N₂.incl he N₂.incl_arrow, M₁.bIdx,
-                fun k => N₂.b (f₂.markMap (α.markMap k))⟩ : TupleOver K S W N₁.hμ N₁.X)
-              (Equiv.refl _) (Equiv.refl _) := by
-    obtain ⟨T1, hT1, hpos⟩ := infra_82_mark_positional_general W P hpack hTA R hR
-    have hR1 : EligibleSubclass W.eligible T1 := EligibleSubclass.trans hT1 hR
-    obtain ⟨T2, hT2, hamal⟩ := infra_79s_amalgam_subclass W hpack T1 hR1
-    refine ⟨T2, EligibleSubclass.trans hT2 hT1, ?_⟩
-    intro M₁ M₂ N₁ N₂ f₁ f₂ α hMT hMeq hNT hNeq hle e he hbij
-    have hM1 : M₁.μ ∈ T1 := hT2.1 hMT
-    have hN1 : N₁.μ ∈ T1 := hT2.1 hNT
-    have hN2 : N₂.μ ∈ T1 := hNeq ▸ hN1
-    have hap : General.AmalgamationAt W N₁.hμ := hamal N₁.μ hNT N₁.hμ
-    -- (1) the image of `M₁`'s mark in `N₁` is `N₁`'s mark, positionally (Definition 8.1)
-    have P1 := infra_82_sgt_uncommon_general (hpos M₁ N₁ f₁ hM1 hN1 hle)
-    -- (2) the base isomorphism `e` carries `N₁`'s mark type to `N₂`'s (commutes with isomorphisms)
-    have P2 := SameGaloisType.swap_refl
-      (infra_82_mark_type_iso_general hpack P hiso N₁ N₂ hNeq hap e he hbij)
-    have H12 := infra_82_sgt_uncommon_general
-      (infra_82_sgt_trans_amalg_general hpack hap rfl rfl hNeq.symm P1 P2)
-    -- (3) the image of `M₁`'s mark in `N₂` along `f₂ ∘ α`, read back along `e`
-    have P3 := SameGaloisType.swap_refl (SameGaloisType.symm
-      (infra_82_sameGalois_restrict_general e he
-        (hpos M₁ N₂ (infra_82_markedComp_general α f₂) hM1 hN2 (hNeq ▸ hle))))
-    have H := infra_82_sgt_trans_amalg_general hpack hap rfl hNeq.symm hNeq.symm H12 P3
-    have key : ∀ k : M₁.bIdx,
-        ((M₁.realEq.trans ((P.arity M₁.hμ M₁.X).trans (P.arity N₂.hμ N₂.X).symm)).trans
-            N₂.realEq.symm).symm
-          ((N₁.realEq.trans (((P.arity N₁.hμ N₁.X).trans (P.arity N₂.hμ N₂.X).symm).trans
-            N₂.realEq.symm))
-            (((M₁.realEq.trans ((P.arity M₁.hμ M₁.X).trans (P.arity N₁.hμ N₁.X).symm)).trans
-              N₁.realEq.symm) k)) = k := by
-      intro k
-      simp
-    exact infra_82_sgt_collapse_general H (Equiv.refl _) (fun j => key j)
-  obtain ⟨TA, hTA', hA⟩ := infra_72s_mixed_isolated W hpack R hR
-  have hRA : EligibleSubclass W.eligible TA := EligibleSubclass.trans hTA' hR
-  obtain ⟨TB, hTB, hB⟩ := infra_82_mixed_compute_marg W P hpack hiso hTA TA hRA
-  refine ⟨TB, EligibleSubclass.trans hTB hTA', ?_⟩
-  intro M₁ M₂ N₁ N₂ f₁ f₂ hMT hMeq hNT hNeq hlt ι t₁ t₂ hι σ α hασ hαt
-    hFree1 _hFree2 γ Z hZ e he hbij hmatch
-  subst hασ
-  have hMA : M₁.μ ∈ TA := hTB.1 hMT
-  have hNA : N₁.μ ∈ TA := hTB.1 hNT
-  have hfin : Finite M₁.bIdx :=
-    Finite.of_equiv _ (M₁.realEq.trans (P.arity M₁.hμ M₁.X)).symm
-  have hb : #M₁.bIdx < M₁.μ :=
-    (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite M₁.μ M₁.hμ)
-  have hidx : #(M₁.bIdx ⊕ ι) < M₁.μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (W.eligible_infinite M₁.μ M₁.hμ) hb hι
-  have hbγ : #((M₁.bIdx ⊕ ι) ⊕ γ) < M₁.μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (W.eligible_infinite M₁.μ M₁.hμ) hidx hZ.1
-  -- the mark lifts tied-freely (Definition 8.1)
-  have hMark := infra_82_mark_tied_general P hTA hlt.le M₁.incl M₁.incl_arrow N₁.incl
-    N₁.incl_arrow f₁.onX f₁.onX_arrow f₁.onY f₁.onY_arrow f₁.comm M₁.b N₁.b f₁.markMap M₁.realEq
-    M₁.realizes N₁.realEq N₁.realizes f₁.preserves_mark
-  -- Lemma 7.2, "Moreover": the image joint type is isolated by the pushed fragment
-  have hIso := hA M₁.X N₁.X f₁.onX f₁.onX_arrow
-    (asTuple M₁.incl M₁.incl_arrow (seqJoint M₁.b t₁))
-    (asTuple N₁.incl N₁.incl_arrow
-      (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i))))
-    (Equiv.refl _) (Equiv.refl _) Z hlt.le hMA hNA hidx rfl rfl hZ
-    (infra_82_joint_ext f₁ t₁) hMark
-  -- the competitor, read over `N₁.X` along `e`
-  let q' : TupleOver K S W N₁.hμ N₁.X :=
-    ⟨N₂.μ, N₂.hμ, N₂.Y, SystemArrow.comp e N₂.incl, W.comp e N₂.incl he N₂.incl_arrow,
-      M₁.bIdx ⊕ ι,
-      seqJoint (fun k => N₂.b (f₂.markMap (α.markMap k))) (fun i => f₂.onY.mapOcc (t₂ i))⟩
-  have hmarg := hB M₁ M₂ N₁ N₂ f₁ f₂ α hMT hMeq hNT hNeq hlt.le e he hbij
-  have hD := infra_82_mixed_compute_diag f₁ f₂ α t₁ t₂ hαt Z hbγ (hMeq ▸ hbγ)
-    (hbγ.trans hlt) (hNeq ▸ hbγ.trans hlt)
-  have hdiag : W.DiagramEq (X := N₁.Y) (Y := q'.host)
-      (alignJoint ((Equiv.refl (M₁.bIdx ⊕ ι)).symm.trans (Equiv.refl _))
-        (typeJoint (p := asTuple N₁.incl N₁.incl_arrow
-          (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i))))
-          (General.pushParams f₁.onX Z)))
-      (alignJoint (Equiv.refl _) (typeJoint (p := q') (General.pushParams f₁.onX Z))) := by
-    have hx : alignJoint ((Equiv.refl (M₁.bIdx ⊕ ι)).symm.trans (Equiv.refl _))
-        (typeJoint (p := asTuple N₁.incl N₁.incl_arrow
-          (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i))))
-          (General.pushParams f₁.onX Z)) =
-        seqJoint (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i)))
-          (fun j => N₁.incl.mapOcc (f₁.onX.mapOcc (Z j))) := by
-      funext x
-      rcases x with (k | i) | j <;> rfl
-    have hy : alignJoint (Equiv.refl _) (typeJoint (p := q') (General.pushParams f₁.onX Z)) =
-        seqJoint (seqJoint (fun k => N₂.b (f₂.markMap (α.markMap k)))
-            (fun i => f₂.onY.mapOcc (t₂ i)))
-          (fun j => N₂.incl.mapOcc (f₂.onX.mapOcc (α.onX.mapOcc (Z j)))) := by
-      funext x
-      rcases x with (k | i) | j
-      · rfl
-      · rfl
-      · exact congrArg N₂.incl.mapOcc (hmatch j)
-    rw [← hx, ← hy] at hD
-    exact hD
-  obtain ⟨ρ, hρ, top, g1, g2, hg1, hg2, hc, hv⟩ :=
-    hIso.2 q' (Equiv.refl _) hNeq.symm hmarg hdiag
-  refine ⟨ρ, hρ, top, g1, g2, hg1, hg2, hc, fun i => ?_⟩
-  rcases i with i | j
-  · exact hv (Sum.inr i)
-  · have h : g1.mapOcc (N₁.b (f₁.markMap (f₁.markMap.symm j))) =
-        g2.mapOcc (N₂.b (f₂.markMap (α.markMap (f₁.markMap.symm j)))) :=
-      hv (Sum.inl (f₁.markMap.symm j))
-    rw [Equiv.apply_symm_apply] at h
-    exact h
 
 end
 end AEC
@@ -485,6 +320,171 @@ theorem infra_82_mixed_preserve_above {K : AbstractElementaryClass.{u}}
           (PairOrbitEq M₁ M₂ σ t₁ t₂ →
             PairOrbitEq N₁ N₂ (f₁.markMap.symm.trans (σ.trans f₂.markMap))
               (fun i => f₁.onY.mapOcc (t₁ i)) (fun i => f₂.onY.mapOcc (t₂ i))) := by
+  have infra_82_mixed_preserve_compute_type {K : AbstractElementaryClass.{u}}
+      {S : SystemShape.{u}} [CategoricalUnbounded K]
+      (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+      (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
+      (hTA : P.TiedAlongGeneral)
+      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+      ∃ T, ∃ _hT : EligibleSubclass R T,
+        ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
+            (f₂ : MarkedArrow K S W P M₂ N₂),
+          M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ →
+          M₁.μ < N₁.μ →
+          ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M₁.hμ M₁.Y))
+            (t₂ : ι → Occurrence K S (W.asSystem M₂.hμ M₂.Y)), #ι < M₁.μ →
+            ∀ (σ : M₁.bIdx ≃ M₂.bIdx) (α : MarkedArrow K S W P M₁ M₂),
+              α.markMap = σ → (∀ i, α.onY.mapOcc (t₁ i) = t₂ i) →
+              AEC.General.IsTiedFreeMixed f₁.onX
+                (asTuple M₁.incl M₁.incl_arrow (seqJoint M₁.b t₁))
+                (asTuple N₁.incl N₁.incl_arrow
+                  (seqJoint N₁.b (fun i => f₁.onY.mapOcc (t₁ i))))
+                (Equiv.sumCongr f₁.markMap (Equiv.refl ι)) →
+              AEC.General.IsTiedFreeMixed f₂.onX
+                (asTuple M₂.incl M₂.incl_arrow (seqJoint M₂.b t₂))
+                (asTuple N₂.incl N₂.incl_arrow
+                  (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
+                (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) →
+              ∀ {γ : Type u}
+                (Z : γ → Occurrence K S (W.asSystem M₁.hμ M₁.X)),
+                IsIsolatingFragment
+                  (asTuple M₁.incl M₁.incl_arrow (seqJoint M₁.b t₁))
+                  (Equiv.refl (M₁.bIdx ⊕ ι)) Z →
+                ∀ (e : SystemArrow K S (W.asSystem N₁.hμ N₁.X) (W.asSystem N₂.hμ N₂.X))
+                  (he : W.permitted (X := N₁.X) (Y := N₂.X) e),
+                  (∀ v, Function.Bijective (e.onVertex v)) →
+                  (∀ j, e.mapOcc (f₁.onX.mapOcc (Z j)) =
+                    f₂.onX.mapOcc (α.onX.mapOcc (Z j))) →
+                  SameGaloisType
+                    (asTuple N₁.incl N₁.incl_arrow
+                      (Sum.elim (fun i => f₁.onY.mapOcc (t₁ i)) N₁.b))
+                    (markedJointOver N₁ N₂ e he
+                      (f₁.markMap.symm.trans (σ.trans f₂.markMap))
+                      (fun i => f₂.onY.mapOcc (t₂ i)))
+                    (Equiv.refl (ι ⊕ N₁.bIdx)) (Equiv.refl (ι ⊕ N₁.bIdx)) := by
+    have infra_82_mixed_compute_marg {K : AbstractElementaryClass.{u}}
+        {S : SystemShape.{u}} [CategoricalUnbounded K]
+        (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+        (hpack : IsWorkingPackage W) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+        (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+        ∃ T, ∃ _hT : EligibleSubclass R T,
+          ∀ (M₁ M₂ N₁ N₂ : MarkedPair K S W P) (f₁ : MarkedArrow K S W P M₁ N₁)
+              (f₂ : MarkedArrow K S W P M₂ N₂) (α : MarkedArrow K S W P M₁ M₂),
+            M₁.μ ∈ T → M₁.μ = M₂.μ → N₁.μ ∈ T → N₁.μ = N₂.μ → M₁.μ ≤ N₁.μ →
+            ∀ (e : SystemArrow K S (W.asSystem N₁.hμ N₁.X) (W.asSystem N₂.hμ N₂.X))
+              (he : W.permitted (X := N₁.X) (Y := N₂.X) e),
+              (∀ v, Function.Bijective (e.onVertex v)) →
+              SameGaloisType
+                (⟨N₁.μ, N₁.hμ, N₁.Y, N₁.incl, N₁.incl_arrow, M₁.bIdx,
+                  fun k => N₁.b (f₁.markMap k)⟩ : TupleOver K S W N₁.hμ N₁.X)
+                (⟨N₂.μ, N₂.hμ, N₂.Y, SystemArrow.comp e N₂.incl,
+                  W.comp e N₂.incl he N₂.incl_arrow, M₁.bIdx,
+                  fun k => N₂.b (f₂.markMap (α.markMap k))⟩ : TupleOver K S W N₁.hμ N₁.X)
+                (Equiv.refl _) (Equiv.refl _) := by
+      obtain ⟨T1, hT1, hpos⟩ := infra_82_mark_positional_general W P hpack hTA R hR
+      have hR1 : EligibleSubclass W.eligible T1 := EligibleSubclass.trans hT1 hR
+      obtain ⟨T2, hT2, hamal⟩ := infra_79s_amalgam_subclass W hpack T1 hR1
+      refine ⟨T2, EligibleSubclass.trans hT2 hT1, ?_⟩
+      intro M₁ M₂ N₁ N₂ f₁ f₂ α hMT hMeq hNT hNeq hle e he hbij
+      have hM1 : M₁.μ ∈ T1 := hT2.1 hMT
+      have hN1 : N₁.μ ∈ T1 := hT2.1 hNT
+      have hN2 : N₂.μ ∈ T1 := hNeq ▸ hN1
+      have hap : General.AmalgamationAt W N₁.hμ := hamal N₁.μ hNT N₁.hμ
+      -- (1) the image of `M₁`'s mark in `N₁` is `N₁`'s mark, positionally (Definition 8.1)
+      have P1 := infra_82_sgt_uncommon_general (hpos M₁ N₁ f₁ hM1 hN1 hle)
+      -- (2) the base isomorphism `e` carries `N₁`'s mark type to `N₂`'s (commutes with isomorphisms)
+      have P2 := SameGaloisType.swap_refl
+        (infra_82_mark_type_iso_general hpack P hiso N₁ N₂ hNeq hap e he hbij)
+      have H12 := infra_82_sgt_uncommon_general
+        (infra_82_sgt_trans_amalg_general hpack hap rfl rfl hNeq.symm P1 P2)
+      -- (3) the image of `M₁`'s mark in `N₂` along `f₂ ∘ α`, read back along `e`
+      have P3 := SameGaloisType.swap_refl (SameGaloisType.symm
+        (infra_82_sameGalois_restrict_general e he
+          (hpos M₁ N₂ (infra_82_markedComp_general α f₂) hM1 hN2 (hNeq ▸ hle))))
+      have H := infra_82_sgt_trans_amalg_general hpack hap rfl hNeq.symm hNeq.symm H12 P3
+      have key : ∀ k : M₁.bIdx,
+          ((M₁.realEq.trans ((P.arity M₁.hμ M₁.X).trans (P.arity N₂.hμ N₂.X).symm)).trans
+              N₂.realEq.symm).symm
+            ((N₁.realEq.trans (((P.arity N₁.hμ N₁.X).trans (P.arity N₂.hμ N₂.X).symm).trans
+              N₂.realEq.symm))
+              (((M₁.realEq.trans ((P.arity M₁.hμ M₁.X).trans (P.arity N₁.hμ N₁.X).symm)).trans
+                N₁.realEq.symm) k)) = k := by
+        intro k
+        simp
+      exact infra_82_sgt_collapse_general H (Equiv.refl _) (fun j => key j)
+    obtain ⟨TA, hTA', hA⟩ := infra_72s_mixed_isolated W hpack R hR
+    have hRA : EligibleSubclass W.eligible TA := EligibleSubclass.trans hTA' hR
+    obtain ⟨TB, hTB, hB⟩ := infra_82_mixed_compute_marg W P hpack hiso hTA TA hRA
+    refine ⟨TB, EligibleSubclass.trans hTB hTA', ?_⟩
+    intro M₁ M₂ N₁ N₂ f₁ f₂ hMT hMeq hNT hNeq hlt ι t₁ t₂ hι σ α hασ hαt
+      hFree1 _hFree2 γ Z hZ e he hbij hmatch
+    subst hασ
+    have hMA : M₁.μ ∈ TA := hTB.1 hMT
+    have hNA : N₁.μ ∈ TA := hTB.1 hNT
+    have hfin : Finite M₁.bIdx :=
+      Finite.of_equiv _ (M₁.realEq.trans (P.arity M₁.hμ M₁.X)).symm
+    have hb : #M₁.bIdx < M₁.μ :=
+      (Cardinal.lt_aleph0_of_finite _).trans_le (W.eligible_infinite M₁.μ M₁.hμ)
+    have hidx : #(M₁.bIdx ⊕ ι) < M₁.μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (W.eligible_infinite M₁.μ M₁.hμ) hb hι
+    have hbγ : #((M₁.bIdx ⊕ ι) ⊕ γ) < M₁.μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (W.eligible_infinite M₁.μ M₁.hμ) hidx hZ.1
+    -- the mark lifts tied-freely (Definition 8.1)
+    have hMark := infra_82_mark_tied_general P hTA hlt.le M₁.incl M₁.incl_arrow N₁.incl
+      N₁.incl_arrow f₁.onX f₁.onX_arrow f₁.onY f₁.onY_arrow f₁.comm M₁.b N₁.b f₁.markMap M₁.realEq
+      M₁.realizes N₁.realEq N₁.realizes f₁.preserves_mark
+    -- Lemma 7.2, "Moreover": the image joint type is isolated by the pushed fragment
+    have hIso := hA M₁.X N₁.X f₁.onX f₁.onX_arrow
+      (asTuple M₁.incl M₁.incl_arrow (seqJoint M₁.b t₁))
+      (asTuple N₁.incl N₁.incl_arrow
+        (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i))))
+      (Equiv.refl _) (Equiv.refl _) Z hlt.le hMA hNA hidx rfl rfl hZ
+      (infra_82_joint_ext f₁ t₁) hMark
+    -- the competitor, read over `N₁.X` along `e`
+    let q' : TupleOver K S W N₁.hμ N₁.X :=
+      ⟨N₂.μ, N₂.hμ, N₂.Y, SystemArrow.comp e N₂.incl, W.comp e N₂.incl he N₂.incl_arrow,
+        M₁.bIdx ⊕ ι,
+        seqJoint (fun k => N₂.b (f₂.markMap (α.markMap k))) (fun i => f₂.onY.mapOcc (t₂ i))⟩
+    have hmarg := hB M₁ M₂ N₁ N₂ f₁ f₂ α hMT hMeq hNT hNeq hlt.le e he hbij
+    have hD := infra_82_mixed_compute_diag f₁ f₂ α t₁ t₂ hαt Z hbγ (hMeq ▸ hbγ)
+      (hbγ.trans hlt) (hNeq ▸ hbγ.trans hlt)
+    have hdiag : W.DiagramEq (X := N₁.Y) (Y := q'.host)
+        (alignJoint ((Equiv.refl (M₁.bIdx ⊕ ι)).symm.trans (Equiv.refl _))
+          (typeJoint (p := asTuple N₁.incl N₁.incl_arrow
+            (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i))))
+            (General.pushParams f₁.onX Z)))
+        (alignJoint (Equiv.refl _) (typeJoint (p := q') (General.pushParams f₁.onX Z))) := by
+      have hx : alignJoint ((Equiv.refl (M₁.bIdx ⊕ ι)).symm.trans (Equiv.refl _))
+          (typeJoint (p := asTuple N₁.incl N₁.incl_arrow
+            (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i))))
+            (General.pushParams f₁.onX Z)) =
+          seqJoint (seqJoint (fun k => N₁.b (f₁.markMap k)) (fun i => f₁.onY.mapOcc (t₁ i)))
+            (fun j => N₁.incl.mapOcc (f₁.onX.mapOcc (Z j))) := by
+        funext x
+        rcases x with (k | i) | j <;> rfl
+      have hy : alignJoint (Equiv.refl _) (typeJoint (p := q') (General.pushParams f₁.onX Z)) =
+          seqJoint (seqJoint (fun k => N₂.b (f₂.markMap (α.markMap k)))
+              (fun i => f₂.onY.mapOcc (t₂ i)))
+            (fun j => N₂.incl.mapOcc (f₂.onX.mapOcc (α.onX.mapOcc (Z j)))) := by
+        funext x
+        rcases x with (k | i) | j
+        · rfl
+        · rfl
+        · exact congrArg N₂.incl.mapOcc (hmatch j)
+      rw [← hx, ← hy] at hD
+      exact hD
+    obtain ⟨ρ, hρ, top, g1, g2, hg1, hg2, hc, hv⟩ :=
+      hIso.2 q' (Equiv.refl _) hNeq.symm hmarg hdiag
+    refine ⟨ρ, hρ, top, g1, g2, hg1, hg2, hc, fun i => ?_⟩
+    rcases i with i | j
+    · exact hv (Sum.inr i)
+    · have h : g1.mapOcc (N₁.b (f₁.markMap (f₁.markMap.symm j))) =
+          g2.mapOcc (N₂.b (f₂.markMap (α.markMap (f₁.markMap.symm j)))) :=
+        hv (Sum.inl (f₁.markMap.symm j))
+      rw [Equiv.apply_symm_apply] at h
+      exact h
   have infra_82_mixed_preserve_compute {K : AbstractElementaryClass.{u}}
       {S : SystemShape.{u}} [CategoricalUnbounded K]
       (W : WorkingScheme K S) (P : StationaryPrescription K S W)

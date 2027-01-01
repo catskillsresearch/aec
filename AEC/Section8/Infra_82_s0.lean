@@ -863,137 +863,6 @@ def jointEmptyAssoc {bIdx ι β : Type u} [IsEmpty ι] : (bIdx ⊕ ι) ⊕ β �
     | inl _ => rfl
     | inr _ => rfl
 
-theorem infra_82_orbit_same_level_joint_empty {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
-    (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
-    ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-      M.μ ∈ R →
-      AEC.General.IsTiedFreeMixed f.onX
-        (asTuple M.incl M.incl_arrow M.b)
-        (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
-        (Equiv.refl M.bIdx) →
-      ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M.hμ M.Y)), #ι < M.μ →
-        IsEmpty ι →
-        AEC.General.IsTiedFreeMixed f.onX
-          (asTuple M.incl M.incl_arrow (seqJoint M.b t₁))
-          (asTuple N.incl N.incl_arrow
-            (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
-          (Equiv.refl (M.bIdx ⊕ ι)) := by
-  classical
-  intro M N f _hMR hMark ι t₁ _hι hE
-  haveI : IsEmpty ι := hE
-  let q := asTuple M.incl M.incl_arrow M.b
-  let qB := asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k))
-  let qj := asTuple M.incl M.incl_arrow (seqJoint M.b t₁)
-  let qjB := asTuple N.incl N.incl_arrow
-    (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i)))
-  intro seq β Z Z0 hlong hβτ hβ hmove
-  let φ : (M.bIdx ⊕ ι) ⊕ β ≃ M.bIdx ⊕ β := jointEmptyAssoc
-  let familyMark : seq.κIndex → M.bIdx → Occurrence K S (W.asSystem M.hμ M.X) :=
-    fun i k => seq.family i (Sum.inl k)
-  have hcard : #(seq.κIndex × M.bIdx) < M.μ := by
-    rw [← Cardinal.mk_congr (Equiv.prodCongr (Equiv.refl seq.κIndex) (Equiv.sumEmpty M.bIdx ι))]
-    exact seq.concat_bounded
-  have hTJ : ∀ (U : β → Occurrence K S (W.asSystem M.hμ M.X)) (t),
-      typeJoint (p := qj) U t = typeJoint (p := q) U (φ t) := by
-    intro U t
-    cases t with
-    | inl x =>
-      cases x with
-      | inl _ => rfl
-      | inr i => exact IsEmpty.elim hE i
-    | inr _ => rfl
-  have hSJeq : ∀ (v : (M.bIdx ⊕ ι) → Occurrence K S (W.asSystem M.hμ M.X))
-      (U : β → Occurrence K S (W.asSystem M.hμ M.X)) (t),
-      seqJoint v U t = seqJoint (fun k => v (Sum.inl k)) U (φ t) := by
-    intro v U t
-    cases t with
-    | inl x =>
-      cases x with
-      | inl _ => rfl
-      | inr i => exact IsEmpty.elim hE i
-    | inr _ => rfl
-  let seqM : ApproximationSequence q :=
-    { τ := seq.τ
-      κIndex := seq.κIndex
-      family := familyMark
-      concat_bounded := hcard
-      few_exceptions := by
-        intro γ U hγ
-        let φγ : (M.bIdx ⊕ ι) ⊕ γ ≃ M.bIdx ⊕ γ := jointEmptyAssoc
-        have hbad : ∀ i,
-            (¬ W.DiagramEq (X := q.host) (Y := M.X)
-              (typeJoint (p := q) U) (seqJoint (familyMark i) U)) ↔
-            (¬ W.DiagramEq (X := qj.host) (Y := M.X)
-              (typeJoint (p := qj) U) (seqJoint (seq.family i) U)) := by
-          intro i
-          have hL : typeJoint (p := qj) U = fun t => typeJoint (p := q) U (φγ t) := by
-            funext t
-            cases t with
-            | inl x =>
-              cases x with
-              | inl _ => rfl
-              | inr j => exact IsEmpty.elim hE j
-            | inr _ => rfl
-          have hR : seqJoint (seq.family i) U =
-              fun t => seqJoint (familyMark i) U (φγ t) := by
-            funext t
-            cases t with
-            | inl x =>
-              cases x with
-              | inl _ => rfl
-              | inr j => exact IsEmpty.elim hE j
-            | inr _ => rfl
-          have hre := W.diagram_reindex q.host M.X φγ.symm
-            (typeJoint (p := q) U) (seqJoint (familyMark i) U)
-          simp only [Equiv.symm_symm] at hre
-          rw [← hL, ← hR] at hre
-          exact not_congr hre
-        have hset := congrArg (fun r : seq.κIndex → Prop => {i // r i})
-          (funext fun i => propext (hbad i))
-        exact hset.symm ▸ seq.few_exceptions U hγ }
-  have hmoveM : AEC.General.infra_78_isMoveMixed f.onX seqM Z Z0 := by
-    intro i
-    have hL : seqJoint (seq.family i) Z0 = fun t => seqJoint (familyMark i) Z0 (φ t) :=
-      funext fun t => hSJeq (seq.family i) Z0 t
-    have hR : seqJoint
-        (fun j => ⟨(seq.family i j).1, f.onX.onVertex (seq.family i j).1 (seq.family i j).2⟩) Z =
-        fun t => seqJoint
-          (fun k => ⟨(familyMark i k).1, f.onX.onVertex (familyMark i k).1 (familyMark i k).2⟩)
-          Z (φ t) := by
-      funext t
-      cases t with
-      | inl x =>
-        cases x with
-        | inl _ => rfl
-        | inr j => exact IsEmpty.elim hE j
-      | inr _ => rfl
-    have hD := W.diagram_reindex M.X N.X φ.symm
-      (seqJoint (familyMark i) Z0)
-      (seqJoint (fun k =>
-        ⟨(familyMark i k).1, f.onX.onVertex (familyMark i k).1 (familyMark i k).2⟩) Z)
-    simp only [Equiv.symm_symm] at hD
-    rw [← hL, ← hR] at hD
-    exact hD.mpr (hmove i)
-  have hM := hMark seqM Z Z0 hlong hβτ hβ hmoveM
-  have hLJ : typeJoint (p := qj) Z0 = fun t => typeJoint (p := q) Z0 (φ t) :=
-    funext fun t => hTJ Z0 t
-  have hRJ : AEC.General.infra_612_anchored (Equiv.refl (M.bIdx ⊕ ι)) qjB.incl qjB.val Z =
-      fun t => AEC.General.infra_612_anchored (Equiv.refl M.bIdx) qB.incl qB.val Z (φ t) := by
-    funext t
-    cases t with
-    | inl x =>
-      cases x with
-      | inl _ => rfl
-      | inr j => exact IsEmpty.elim hE j
-    | inr _ => rfl
-  have hD := W.diagram_reindex q.host qB.host φ.symm
-    (typeJoint (p := q) Z0)
-    (AEC.General.infra_612_anchored (Equiv.refl M.bIdx) qB.incl qB.val Z)
-  simp only [Equiv.symm_symm] at hD
-  rw [← hLJ, ← hRJ] at hD
-  exact hD.mp hM
 
 end
 end AEC
@@ -1016,56 +885,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_82_orbit_same_level_mark_empty {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
-    (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
-    ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-      M.μ ∈ R → M.μ ≤ N.μ → IsEmpty M.bIdx →
-      AEC.General.IsTiedFreeMixed f.onX
-        (asTuple M.incl M.incl_arrow M.b)
-        (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
-        (Equiv.refl M.bIdx) := by
-  classical
-  intro M N f _hMR hle hE
-  have hE' : IsEmpty M.bIdx := hE
-  intro seq ι Z Z0 hlong hιτ hιν hmove
-  have hne : Nonempty seq.κIndex := by
-    refine Cardinal.mk_ne_zero_iff.mp ?_
-    exact ne_of_gt (lt_of_le_of_lt zero_le hlong)
-  obtain ⟨i0⟩ := hne
-  have hcard : #(M.bIdx ⊕ ι) < M.μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id,
-      Cardinal.mk_eq_zero_iff.mpr ⟨fun a => hE'.elim a⟩, zero_add]
-    exact hιν
-  have hcardN : #(M.bIdx ⊕ ι) < N.μ := lt_of_lt_of_le hcard hle
-  let L0 : M.bIdx ⊕ ι → Occurrence K S (W.asSystem M.hμ M.X) :=
-    seqJoint (seq.family i0) Z0
-  let R0 : M.bIdx ⊕ ι → Occurrence K S (W.asSystem N.hμ N.X) :=
-    seqJoint (fun j =>
-      ⟨(seq.family i0 j).1, f.onX.onVertex (seq.family i0 j).1 (seq.family i0 j).2⟩) Z
-  let q := asTuple M.incl M.incl_arrow M.b
-  let qB := asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k))
-  have himgL : (fun s => (⟨(L0 s).1, M.incl.onVertex (L0 s).1 (L0 s).2⟩ :
-      Occurrence K S (W.asSystem M.hμ M.Y))) = typeJoint (p := q) Z0 := by
-    funext s
-    cases s with
-    | inl i => exact IsEmpty.elim hE' i
-    | inr j => rfl
-  have himgR : (fun s => (⟨(R0 s).1, N.incl.onVertex (R0 s).1 (R0 s).2⟩ :
-      Occurrence K S (W.asSystem N.hμ N.Y))) =
-      AEC.General.infra_612_anchored (Equiv.refl M.bIdx) N.incl qB.val Z := by
-    funext s
-    cases s with
-    | inl i => exact IsEmpty.elim hE' i
-    | inr j => rfl
-  have d1 := W.diagram_preserved M.X M.Y M.incl M.incl_arrow L0 hcard hcard
-  have d3 := W.diagram_preserved N.X N.Y N.incl N.incl_arrow R0 hcardN hcardN
-  have d2 := hmove i0
-  have d12 := W.diagram_trans M.Y M.X N.X _ L0 R0 (W.diagram_symm M.X M.Y L0 _ d1) d2
-  have d123 := W.diagram_trans M.Y N.X N.Y _ R0 _ d12 d3
-  rw [himgL, himgR] at d123
-  exact d123
 
 end
 end AEC
@@ -1751,6 +1570,187 @@ theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
               (asTuple N₂.incl N₂.incl_arrow
                 (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
               (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) := by
+  have infra_82_orbit_same_level_joint_empty {K : AbstractElementaryClass.{u}}
+      {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+      (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
+      (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
+      ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
+        M.μ ∈ R →
+        AEC.General.IsTiedFreeMixed f.onX
+          (asTuple M.incl M.incl_arrow M.b)
+          (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
+          (Equiv.refl M.bIdx) →
+        ∀ {ι : Type u} (t₁ : ι → Occurrence K S (W.asSystem M.hμ M.Y)), #ι < M.μ →
+          IsEmpty ι →
+          AEC.General.IsTiedFreeMixed f.onX
+            (asTuple M.incl M.incl_arrow (seqJoint M.b t₁))
+            (asTuple N.incl N.incl_arrow
+              (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i))))
+            (Equiv.refl (M.bIdx ⊕ ι)) := by
+    classical
+    intro M N f _hMR hMark ι t₁ _hι hE
+    haveI : IsEmpty ι := hE
+    let q := asTuple M.incl M.incl_arrow M.b
+    let qB := asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k))
+    let qj := asTuple M.incl M.incl_arrow (seqJoint M.b t₁)
+    let qjB := asTuple N.incl N.incl_arrow
+      (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t₁ i)))
+    intro seq β Z Z0 hlong hβτ hβ hmove
+    let φ : (M.bIdx ⊕ ι) ⊕ β ≃ M.bIdx ⊕ β := jointEmptyAssoc
+    let familyMark : seq.κIndex → M.bIdx → Occurrence K S (W.asSystem M.hμ M.X) :=
+      fun i k => seq.family i (Sum.inl k)
+    have hcard : #(seq.κIndex × M.bIdx) < M.μ := by
+      rw [← Cardinal.mk_congr (Equiv.prodCongr (Equiv.refl seq.κIndex) (Equiv.sumEmpty M.bIdx ι))]
+      exact seq.concat_bounded
+    have hTJ : ∀ (U : β → Occurrence K S (W.asSystem M.hμ M.X)) (t),
+        typeJoint (p := qj) U t = typeJoint (p := q) U (φ t) := by
+      intro U t
+      cases t with
+      | inl x =>
+        cases x with
+        | inl _ => rfl
+        | inr i => exact IsEmpty.elim hE i
+      | inr _ => rfl
+    have hSJeq : ∀ (v : (M.bIdx ⊕ ι) → Occurrence K S (W.asSystem M.hμ M.X))
+        (U : β → Occurrence K S (W.asSystem M.hμ M.X)) (t),
+        seqJoint v U t = seqJoint (fun k => v (Sum.inl k)) U (φ t) := by
+      intro v U t
+      cases t with
+      | inl x =>
+        cases x with
+        | inl _ => rfl
+        | inr i => exact IsEmpty.elim hE i
+      | inr _ => rfl
+    let seqM : ApproximationSequence q :=
+      { τ := seq.τ
+        κIndex := seq.κIndex
+        family := familyMark
+        concat_bounded := hcard
+        few_exceptions := by
+          intro γ U hγ
+          let φγ : (M.bIdx ⊕ ι) ⊕ γ ≃ M.bIdx ⊕ γ := jointEmptyAssoc
+          have hbad : ∀ i,
+              (¬ W.DiagramEq (X := q.host) (Y := M.X)
+                (typeJoint (p := q) U) (seqJoint (familyMark i) U)) ↔
+              (¬ W.DiagramEq (X := qj.host) (Y := M.X)
+                (typeJoint (p := qj) U) (seqJoint (seq.family i) U)) := by
+            intro i
+            have hL : typeJoint (p := qj) U = fun t => typeJoint (p := q) U (φγ t) := by
+              funext t
+              cases t with
+              | inl x =>
+                cases x with
+                | inl _ => rfl
+                | inr j => exact IsEmpty.elim hE j
+              | inr _ => rfl
+            have hR : seqJoint (seq.family i) U =
+                fun t => seqJoint (familyMark i) U (φγ t) := by
+              funext t
+              cases t with
+              | inl x =>
+                cases x with
+                | inl _ => rfl
+                | inr j => exact IsEmpty.elim hE j
+              | inr _ => rfl
+            have hre := W.diagram_reindex q.host M.X φγ.symm
+              (typeJoint (p := q) U) (seqJoint (familyMark i) U)
+            simp only [Equiv.symm_symm] at hre
+            rw [← hL, ← hR] at hre
+            exact not_congr hre
+          have hset := congrArg (fun r : seq.κIndex → Prop => {i // r i})
+            (funext fun i => propext (hbad i))
+          exact hset.symm ▸ seq.few_exceptions U hγ }
+    have hmoveM : AEC.General.infra_78_isMoveMixed f.onX seqM Z Z0 := by
+      intro i
+      have hL : seqJoint (seq.family i) Z0 = fun t => seqJoint (familyMark i) Z0 (φ t) :=
+        funext fun t => hSJeq (seq.family i) Z0 t
+      have hR : seqJoint
+          (fun j => ⟨(seq.family i j).1, f.onX.onVertex (seq.family i j).1 (seq.family i j).2⟩) Z =
+          fun t => seqJoint
+            (fun k => ⟨(familyMark i k).1, f.onX.onVertex (familyMark i k).1 (familyMark i k).2⟩)
+            Z (φ t) := by
+        funext t
+        cases t with
+        | inl x =>
+          cases x with
+          | inl _ => rfl
+          | inr j => exact IsEmpty.elim hE j
+        | inr _ => rfl
+      have hD := W.diagram_reindex M.X N.X φ.symm
+        (seqJoint (familyMark i) Z0)
+        (seqJoint (fun k =>
+          ⟨(familyMark i k).1, f.onX.onVertex (familyMark i k).1 (familyMark i k).2⟩) Z)
+      simp only [Equiv.symm_symm] at hD
+      rw [← hL, ← hR] at hD
+      exact hD.mpr (hmove i)
+    have hM := hMark seqM Z Z0 hlong hβτ hβ hmoveM
+    have hLJ : typeJoint (p := qj) Z0 = fun t => typeJoint (p := q) Z0 (φ t) :=
+      funext fun t => hTJ Z0 t
+    have hRJ : AEC.General.infra_612_anchored (Equiv.refl (M.bIdx ⊕ ι)) qjB.incl qjB.val Z =
+        fun t => AEC.General.infra_612_anchored (Equiv.refl M.bIdx) qB.incl qB.val Z (φ t) := by
+      funext t
+      cases t with
+      | inl x =>
+        cases x with
+        | inl _ => rfl
+        | inr j => exact IsEmpty.elim hE j
+      | inr _ => rfl
+    have hD := W.diagram_reindex q.host qB.host φ.symm
+      (typeJoint (p := q) Z0)
+      (AEC.General.infra_612_anchored (Equiv.refl M.bIdx) qB.incl qB.val Z)
+    simp only [Equiv.symm_symm] at hD
+    rw [← hLJ, ← hRJ] at hD
+    exact hD.mp hM
+  have infra_82_orbit_same_level_mark_empty {K : AbstractElementaryClass.{u}}
+      {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+      (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
+      (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
+      ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
+        M.μ ∈ R → M.μ ≤ N.μ → IsEmpty M.bIdx →
+        AEC.General.IsTiedFreeMixed f.onX
+          (asTuple M.incl M.incl_arrow M.b)
+          (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
+          (Equiv.refl M.bIdx) := by
+    classical
+    intro M N f _hMR hle hE
+    have hE' : IsEmpty M.bIdx := hE
+    intro seq ι Z Z0 hlong hιτ hιν hmove
+    have hne : Nonempty seq.κIndex := by
+      refine Cardinal.mk_ne_zero_iff.mp ?_
+      exact ne_of_gt (lt_of_le_of_lt zero_le hlong)
+    obtain ⟨i0⟩ := hne
+    have hcard : #(M.bIdx ⊕ ι) < M.μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id,
+        Cardinal.mk_eq_zero_iff.mpr ⟨fun a => hE'.elim a⟩, zero_add]
+      exact hιν
+    have hcardN : #(M.bIdx ⊕ ι) < N.μ := lt_of_lt_of_le hcard hle
+    let L0 : M.bIdx ⊕ ι → Occurrence K S (W.asSystem M.hμ M.X) :=
+      seqJoint (seq.family i0) Z0
+    let R0 : M.bIdx ⊕ ι → Occurrence K S (W.asSystem N.hμ N.X) :=
+      seqJoint (fun j =>
+        ⟨(seq.family i0 j).1, f.onX.onVertex (seq.family i0 j).1 (seq.family i0 j).2⟩) Z
+    let q := asTuple M.incl M.incl_arrow M.b
+    let qB := asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k))
+    have himgL : (fun s => (⟨(L0 s).1, M.incl.onVertex (L0 s).1 (L0 s).2⟩ :
+        Occurrence K S (W.asSystem M.hμ M.Y))) = typeJoint (p := q) Z0 := by
+      funext s
+      cases s with
+      | inl i => exact IsEmpty.elim hE' i
+      | inr j => rfl
+    have himgR : (fun s => (⟨(R0 s).1, N.incl.onVertex (R0 s).1 (R0 s).2⟩ :
+        Occurrence K S (W.asSystem N.hμ N.Y))) =
+        AEC.General.infra_612_anchored (Equiv.refl M.bIdx) N.incl qB.val Z := by
+      funext s
+      cases s with
+      | inl i => exact IsEmpty.elim hE' i
+      | inr j => rfl
+    have d1 := W.diagram_preserved M.X M.Y M.incl M.incl_arrow L0 hcard hcard
+    have d3 := W.diagram_preserved N.X N.Y N.incl N.incl_arrow R0 hcardN hcardN
+    have d2 := hmove i0
+    have d12 := W.diagram_trans M.Y M.X N.X _ L0 R0 (W.diagram_symm M.X M.Y L0 _ d1) d2
+    have d123 := W.diagram_trans M.Y N.X N.Y _ R0 _ d12 d3
+    rw [himgL, himgR] at d123
+    exact d123
   have infra_82_mixed_preserve_lift_mark {K : AbstractElementaryClass.{u}}
       {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
       (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
