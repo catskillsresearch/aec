@@ -481,10 +481,6 @@ def IsGap (ν : Cardinal.{u}) {J : Type u} [LinearOrder J] (A : Set J) : Prop :=
   IsLowerSet A ∧ (∀ S : Set J, S ⊆ A → #S < ν → ∃ a ∈ A, ∀ s ∈ S, s < a) ∧
     ∀ S : Set J, S ⊆ Aᶜ → #S < ν → ∃ b ∈ Aᶜ, ∀ s ∈ S, b < s
 
-theorem IsGap.mono {ν ν' : Cardinal.{u}} (hle : ν ≤ ν') {J : Type u} [LinearOrder J] {A : Set J}
-    (h : IsGap ν' A) : IsGap ν A :=
-  ⟨h.1, fun S hS hc => h.2.1 S hS (hc.trans_le hle), fun S hS hc => h.2.2 S hS (hc.trans_le hle)⟩
-
 
 end OrderSat83
 end AEC

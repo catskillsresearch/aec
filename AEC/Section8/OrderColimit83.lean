@@ -1,6 +1,43 @@
 module
 
-public import AEC.Section8.Lemma83SampleLikeY
+public import Aesop.BuiltinRules
+public import AEC.Section8.HullColorsFormula83
+public import AEC.Section8.LSNested83
+public import AEC.Section8.HullBundle83
+public import Mathlib.Tactic.Linter.Style
+public import AEC.Section6.FreshStripGeneral
+public import AEC.Section8.OrderSat83
+public import AEC.Section5.SingleModelScheme
+public import AEC.Section8.MarkedPair
+public import AEC.Section7.RetractionPair
+public import AEC.Section7.IsolationBound
+public import AEC.Section7.RelativeIsolationTransfer
+public import AEC.Section8.LabLang83
+public import Mathlib.Tactic.Linter.HaveILetI
+public import Mathlib.ModelTheory.Basic
+public import AEC.Section7.Primness
+public import AEC.Section7.AllDominated
+public import AEC.Section7.PrescribedMatch
+public import AEC.Section7.ProductIndependent
+public import AEC.Section7.ListChain
+public import AEC.Section7.TiedListChain
+public import AEC.Section7.Lemma711Induction
+public import AEC.Section7.Lemma711Successor
+public import AEC.Section7.Lemma712Existence
+public import AEC.Section7.Lemma712Recursion
+public import AEC.Section7.Lemma712Products
+public import AEC.Section7.Lemma712Uniqueness
+public import AEC.Section7.ProductFreeLevel
+public import AEC.Section7.GeneralLevel
+public import AEC.Section7.Theorem79
+public import AEC.Section7.Theorem79Existence
+public import AEC.Section7.MixedDescent
+public import AEC.Section6.Results
+public import AEC.Section7.TiedLocalCharacter
+public import AEC.Section7.MixedLevel
+public import AEC.Section8.HullReduct83
+public import AEC.Section6.FreeExtension
+public import AEC.Section7.Theorem713Products
 
 @[expose] public section
 
@@ -310,83 +347,5 @@ theorem colMap_iota {I I' : Type u} [LinearOrder I] [LinearOrder I'] (f : I ↪o
 end Natural
 
 end OCol83
-
-
-variable {K : AbstractElementaryClass.{u}}
-
-
-/-- The `i`-th mark constant as an element of the `Y`-piece at `k` (the hull class of the
-constant term of the mark language). -/
-noncomputable def pairMS2_markY (P : SingleModelData K)
-    (Pr : StationaryPrescription K oneVertexShape P.scheme)
-    (c : (m : ℕ) → 0 < m → Hull83.TpColorB (LS83.pairLangM3 P.E Pr.n) 3 m)
-    (hc : ∀ (n : ℕ) (κ : Cardinal.{u}),
-        Hull83.Joint (Hull83.TpSampleB (fun N _ => pairMAdmittedS2 P.E Pr.n N) 3) n c κ)
-    (hcoh : ∀ {m m' : ℕ} (hm' : 0 < m') (hm : 0 < m) (f : Fin m' ↪o Fin m),
-        c m' hm' = Hull83.tpResB 3 f (c m hm))
-    (hY : Hull83.SubHullStrong (psiM P.E Pr.n)
-        ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) (fun N _ => pairMAdmittedS2 P.E Pr.n N)) (k : ℕ) (i : Fin Pr.n) : ((Hull83.subLangPieces (psiM P.E Pr.n)
-        ((chiM P.E Pr.n).comp ((LS83.pairInlR P.E).comp (LS83.lsInl K))) hc hcoh (fun i : Fin 2 => i.castSucc) hY).obj k).carrier :=
-  Quotient.mk _ (Term.func (Sum.inr (Sum.inr ⟨⟨i⟩, rfl⟩) : (LS83.pairLangM2 P.E Pr.n).Functions 0) Fin.elim0)
-
-
-/-- The doubled-shape system of the pair template at `I`: base copy `F_X(I)`, extension copy
-`F_Y(I)`, edge the template inclusion `η_I`. -/
-noncomputable def pairPresent83 (FX FY : EM83.FinPieces K) (η : EM83.PiecesHom FX FY)
-    (I : Type u) [LinearOrder I] [Nonempty I] : SystemObject K oneVertexShape.{u}.doubled where
-  obj := Sum.elim (fun _ => (FX.limit I).obj) (fun _ => (FY.limit I).obj)
-  inK
-    | Sum.inl _ => (FX.limit_spec I).1
-    | Sum.inr _ => (FY.limit_spec I).1
-  edge {i j} h :=
-    match i, j, h with
-    | Sum.inl _, Sum.inr _, _ => η.limMap I
-    | Sum.inl _, Sum.inl _, h => False.elim h
-    | Sum.inr _, Sum.inr _, h => False.elim h
-    | Sum.inr _, Sum.inl _, h => False.elim h
-  edge_strong {i j} h :=
-    match i, j, h with
-    | Sum.inl _, Sum.inr _, _ => η.limMap_strong I
-    | Sum.inl _, Sum.inl _, h => False.elim h
-    | Sum.inr _, Sum.inr _, h => False.elim h
-    | Sum.inr _, Sum.inl _, h => False.elim h
-
-/-- The doubled-shape arrow of an order embedding: `F_X(f)` and `F_Y(f)`. -/
-noncomputable def pairOnOrder83 (FX FY : EM83.FinPieces K) (η : EM83.PiecesHom FX FY)
-    {I J : Type u} [LinearOrder I] [LinearOrder J] [Nonempty I] [Nonempty J] (f : I ↪o J) :
-    SystemArrow K oneVertexShape.{u}.doubled (pairPresent83 FX FY η I) (pairPresent83 FX FY η J) where
-  onVertex
-    | Sum.inl _ => EM83.gEmMap (F := FX) f
-    | Sum.inr _ => EM83.gEmMap (F := FY) f
-  onVertex_strong
-    | Sum.inl _ => EM83.gEmMap_strong f
-    | Sum.inr _ => EM83.gEmMap_strong f
-  comm {i j} h :=
-    match i, j, h with
-    | Sum.inl _, Sum.inr _, _ => (η.limMap_natural f).symm
-    | Sum.inl _, Sum.inl _, h => False.elim h
-    | Sum.inr _, Sum.inr _, h => False.elim h
-    | Sum.inr _, Sum.inl _, h => False.elim h
-
-/-- **The pair template `F^b` as a `TermTemplate` on the doubled shape** (Lemma 8.3): values
-`F_X(I) → F_Y(I)`, order maps `F_X(f)`, `F_Y(f)`; functorial by `gEmMap_id` / `gEmMap_comp`. -/
-noncomputable def pairTemplate83 (FX FY : EM83.FinPieces K) (η : EM83.PiecesHom FX FY) :
-    TermTemplate K oneVertexShape.{u}.doubled where
-  present I _ _ := pairPresent83 FX FY η I
-  onOrder f := pairOnOrder83 FX FY η f
-  onOrder_id
-    | Sum.inl _, x => by
-        show EM83.gEmMap (F := FX) _ x = x
-        rw [EM83.gEmMap_id]; rfl
-    | Sum.inr _, x => by
-        show EM83.gEmMap (F := FY) _ x = x
-        rw [EM83.gEmMap_id]; rfl
-  onOrder_comp f g
-    | Sum.inl _, x => by
-        show EM83.gEmMap (F := FX) _ x = EM83.gEmMap (F := FX) g (EM83.gEmMap (F := FX) f x)
-        rw [EM83.gEmMap_comp]; rfl
-    | Sum.inr _, x => by
-        show EM83.gEmMap (F := FY) _ x = EM83.gEmMap (F := FY) g (EM83.gEmMap (F := FY) f x)
-        rw [EM83.gEmMap_comp]; rfl
 
 end AEC

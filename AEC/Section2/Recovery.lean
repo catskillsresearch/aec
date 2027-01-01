@@ -2,7 +2,7 @@ module
 
 public import AEC.Section2.ValidCode
 public import AEC.Section2.DirectedLimit
-public import AEC.Section2.SmallStrongSubmodel
+public import AEC.Section1.LoewenheimSkolem
 public import AEC.Section2.FiniteHull
 public import AEC.Section2.SpectrumBound
 public import AEC.Section2.Rename

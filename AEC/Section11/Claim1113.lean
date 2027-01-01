@@ -80,10 +80,6 @@ theorem ComplementsAllDominated.mono {T T' : Set Cardinal.{u}} {hT : Tail W.elig
     (h : ComplementsAllDominated K S W Gd T hT) : ComplementsAllDominated K S W Gd T' hT' :=
   fun μ hμ => h μ (hsub hμ)
 
-theorem ComplementsEmbed.mono {T T' : Set Cardinal.{u}} {hT : Tail W.eligible T}
-    {hT' : Tail W.eligible T'} (hsub : T' ⊆ T)
-    (h : ComplementsEmbed K S W Gd T hT) : ComplementsEmbed K S W Gd T' hT' :=
-  fun μ hμ => h μ (hsub hμ)
 
 end
 end AEC

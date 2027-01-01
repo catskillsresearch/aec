@@ -41,14 +41,6 @@ theorem infra_84_testing_subclass {K : AbstractElementaryClass.{u}} {S : SystemS
     (infra_84_cor67_general W hpack)
     (infra_84_bound_general W hpack)
 
-theorem infra_84_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD)
-    (hfix : DDFixedPres W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
-    Lemma84Conclusion W P := by
-  obtain ⟨T, hT, test⟩ := infra_84_testing_subclass W P hpack harr hfix hiso hTA hcompIso hElig
-  exact ⟨T, ⟨hT.1, hT.2.1⟩, test⟩
 
 end
 end AEC

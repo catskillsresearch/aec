@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.infra_82_orbit_diagram
+public import AEC.Section8.Lemma82StepsSupport
 
 /-!
 - result: Lemma 8.2 (The pair isomorphism test)

@@ -121,33 +121,6 @@ def GeometricSystem.IsPointed.restrictAxes [CategoricalUnbounded K] {D : Minimal
   piece_indep F hF hsub := (PX.indep_eq _ F).mp
     ((X.restrictAxes_witnessing hD hls0 PX hcard ι hA X.piece PX.piece_witnessing).2.1 F hF hsub)
 
-theorem infra_11_5_restrict_systems (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) {m : ℕ} (ι : Fin m ↪o Fin n)
-    (hA : Admissible m (restrictFamily ι L)) (μ : Cardinal.{u}) (hμ : D.lam0 ≤ μ) :
-    ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ →
-      ∃ (X' : GeometricSystem K m (restrictFamily ι L)) (PX' : X'.IsPointed D),
-        X'.UniformAt μ ∧ (∀ s, X'.vertex s = X.vertex (s.map ι.toEmbedding)) ∧
-        ∀ (Y : GeometricSystem K n L) (PY : Y.IsPointed D), Y.UniformAt μ →
-          ∀ f : PointedSystemMap PX PY,
-            ∃ (Y' : GeometricSystem K m (restrictFamily ι L)) (PY' : Y'.IsPointed D)
-              (f' : PointedSystemMap PX' PY'), Y'.UniformAt μ ∧
-              (∀ s, Y'.vertex s = Y.vertex (s.map ι.toEmbedding)) ∧
-              ∀ s, HEq (f'.onVertex s) (f.onVertex (s.map ι.toEmbedding)) := by
-  intro X PX hX
-  have hcX := fun t => infra_11_5_card_vertex X.admissible hX hμ t
-  refine ⟨X.restrictAxes ι hA, PX.restrictAxes hD hls0 hcX ι hA, ⟨hX.1, fun s hs => hX.2 _ _⟩,
-    fun s => rfl, fun Y PY hY f => ?_⟩
-  have hcY := fun t => infra_11_5_card_vertex Y.admissible hY hμ t
-  obtain ⟨R, Q, hR, hQ, hRQ⟩ := f.extends_witness
-  refine ⟨Y.restrictAxes ι hA, PY.restrictAxes hD hls0 hcY ι hA,
-    { onVertex := fun s => f.onVertex _
-      onVertex_strong := fun s => f.onVertex_strong _
-      comm := fun h => f.comm _
-      pointed := fun s => f.pointed _
-      extends_witness := ⟨_, _, X.restrictAxes_witnessing hD hls0 PX hcX ι hA R hR,
-        Y.restrictAxes_witnessing hD hls0 PY hcY ι hA Q hQ, fun s hs => hRQ _ hs⟩ },
-    ⟨hY.1, fun s hs => hY.2 _ _⟩, fun s => rfl, fun s => HEq.rfl⟩
 
 end
 end AEC

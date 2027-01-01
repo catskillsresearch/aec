@@ -50,18 +50,6 @@ theorem infra_85_unions_subclass {K : AbstractElementaryClass.{u}} [CategoricalU
     (transfer μ hμt I C U B j hj b hr hm hd)
   exact C.hasUnion_of_raw U hr hdom
 
-theorem infra_85_core {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD)
-    (hfix : DDFixedPres W DD) (_hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (hcompIso : ComponentwiseIso W) (hElig : EligibleSubclass W.eligible W.eligible) :
-    Lemma85Conclusion W P := by
-  obtain ⟨T, hT, hunion⟩ :=
-    infra_85_unions_subclass W P _hpack _harr hfix _hiso hTA hcompIso hElig W.eligible hElig
-  refine ⟨T, ⟨hT.1, hT.2.1⟩, ?_⟩
-  intro μ hμ I _ _ M hM step hid hcomp hsizeX hsizeY
-  exact hunion μ hμ I ⟨M, hM, step, hid, hcomp, hsizeX, hsizeY⟩
 
 end
 end AEC

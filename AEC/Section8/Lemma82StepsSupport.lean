@@ -1,13 +1,34 @@
 module
 
 public import AEC.Section8.ComponentwiseIso
-public import AEC.Section8.Lemma82PointedGeneral
+public import AEC.Section8.Lemma82PointedGeneralSupport
 public import AEC.Section5.Results
 public import AEC.Section7.GeneralPackage
 public import AEC.Section8.MarkedPair
 public import AEC.Section7.RetractionPair
-public import AEC.Section7.Results
-public import AEC.Section7.Lemma72Mixed
+public import AEC.Section7.RelativeIsolationTransfer
+public import AEC.Section7.IsolationBound
+public import AEC.Section7.Primness
+public import AEC.Section7.AllDominated
+public import AEC.Section7.PrescribedMatch
+public import AEC.Section7.ProductIndependent
+public import AEC.Section7.ListChain
+public import AEC.Section7.TiedListChain
+public import AEC.Section7.Lemma711Induction
+public import AEC.Section7.Lemma711Successor
+public import AEC.Section7.Lemma712Existence
+public import AEC.Section7.Lemma712Recursion
+public import AEC.Section7.Lemma712Products
+public import AEC.Section7.Lemma712Uniqueness
+public import AEC.Section7.ProductFreeLevel
+public import AEC.Section7.GeneralLevel
+public import AEC.Section7.Theorem79
+public import AEC.Section7.Theorem79Existence
+public import AEC.Section7.MixedDescent
+public import AEC.Section7.TiedLocalCharacter
+public import AEC.Section6.FreeExtension
+public import AEC.Section7.Theorem713Products
+public import AEC.Section7.MixedLevel
 public import AEC.Section7.GeneralIsolation
 public import AEC.Section6.Results
 

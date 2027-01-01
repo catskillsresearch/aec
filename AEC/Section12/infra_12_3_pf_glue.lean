@@ -1,7 +1,8 @@
 module
 
 public import AEC.Section12.StepOfShape
-public import AEC.Section11.infra_11_5_glue
+public import AEC.Section11.infra_11_5_glue_system
+public import AEC.Section11.infra_11_5_glue_pointed
 
 /-!
 - result: Lemma 12.3 (Joint boundary comparisons)

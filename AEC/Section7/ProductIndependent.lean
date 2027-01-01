@@ -52,13 +52,5 @@ def TupleList.subConcat (L : TupleList W hμ A) (n : ℕ) (ix : Fin n → L.δ) 
   idx := Σ i : Fin n, L.indexAt (ix i)
   val := fun p => L.val (ix p.1) p.2
 
-/-- **Definition 7.10.** The list is product-independent over `A` when each finite sublist has
-the product of its marginal types over `A`. -/
-def ProductIndependent (L : TupleList W hμ A) : Prop :=
-  ∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
-    ∃ joint : TupleOver K S W hμ A, ∃ e : (L.subConcat n ix).idx ≃ joint.idx,
-      IsFiniteProduct n (fun i => L.one (ix i)) joint ∧
-      SameGaloisType (L.subConcat n ix) joint e (Equiv.refl joint.idx)
-
 end
 end AEC

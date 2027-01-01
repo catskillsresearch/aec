@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section7.TiedListChain
-public import AEC.Section6.LocalCharacterTied
+public import AEC.Section7.TiedLocalCharacter
 
 /-!
 # Lemma 7.11, limit step (tied)

@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section8.Results
+public import AEC.Section8.ResultsSupport
+public import AEC.Section8.MarkedPairScheme
 public import AEC.Section9.CubeScheme
 public import AEC.Section9.Projection
 

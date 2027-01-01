@@ -2,7 +2,9 @@ module
 
 public import AEC.Section8.Lemma84Layout
 public import AEC.Section8.infra_84_joint_C_marg
-public import AEC.Section7.general_lemma_7_2_mixed
+public import AEC.Section7.infra_72s_mixed_isolated
+public import AEC.Section6.Results
+public import AEC.Section5.EligibleSubclass
 public import AEC.Section7.infra_galois_transport_permitted
 public import AEC.Section7.RelativeIsolation
 

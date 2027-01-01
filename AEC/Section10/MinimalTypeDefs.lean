@@ -77,9 +77,6 @@ theorem Extends.congr {e e' : Language.Embedding K.τ A.carrier B.carrier} (hee 
   obtain ⟨P, h1, h2, hP, hh1, hh2, hg, hc⟩ := h
   exact ⟨P, h1, h2, hP, hh1, hh2, fun x => by rw [← hee]; exact hg x, hc⟩
 
-theorem Same.refl (p : LamType K lam0 A) : Same p p :=
-  ⟨p.N, Language.Embedding.refl K.τ _, Language.Embedding.refl K.τ _, p.mem,
-    K.strong_refl _ p.mem, K.strong_refl _ p.mem, fun _ => rfl, rfl⟩
 
 /-- Identifications in amalgams compose through a middle λ₀-model (Theorem 4.11(1)). -/
 theorem amalg_trans [CategoricalUnbounded K] (hL : LamClosedLevel K lam0)

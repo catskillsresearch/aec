@@ -14,3 +14,6 @@ public import AECAudit.StructuralIso75
 public import AECAudit.BoundaryGlue
 public import AECAudit.FaceGlue
 public import AECAudit.PredSets
+public import AECAudit.AuditedDefs
+public import AECAudit.EmptiedScheme
+public import AECAudit.WitnessingChain

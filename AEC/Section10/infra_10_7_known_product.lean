@@ -1,7 +1,10 @@
 module
 
 public import AEC.Section10.ResultsSupport
-public import AEC.Section10.infra_10_6_pB
+public import AEC.Section10.infra_10_6_pB_seed
+public import AEC.Section10.infra_10_7_st_defs
+public import AEC.Section10.infra_10_7_st_testing_level
+public import AEC.Section10.infra_10_7_st_uniq_support
 
 /-!
 - result: Proposition 10.7 (Change of base for the geometry)

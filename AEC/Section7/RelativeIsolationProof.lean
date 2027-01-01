@@ -2,7 +2,6 @@ module
 
 public import AEC.Section7.RelativeIsolation
 public import AEC.Section6.StationaryFreeExtension
-public import AEC.Section6.AverageDescent
 public import AEC.Section6.BoundedProducts
 public import AEC.Section6.DescentRetraction
 public import AEC.Section6.UniformApproximations

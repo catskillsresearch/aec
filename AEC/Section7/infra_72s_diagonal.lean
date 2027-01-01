@@ -1,7 +1,9 @@
 module
 
 public import AEC.Section7.GeneralPackage
-public import AEC.Section7.general_lemma_7_2_mixed
+public import AEC.Section7.infra_72s_mixed_isolated
+public import AEC.Section6.Results
+public import AEC.Section5.EligibleSubclass
 
 /-!
 - result: Lemma 7.2 (same-level and mixed), at every bound below the level

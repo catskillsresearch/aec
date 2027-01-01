@@ -1,8 +1,9 @@
 module
 
-public import AEC.Section6.AverageDescent
+public import AEC.Section6.StationaryFreeExtension
 public import AEC.Section6.LocalCharacter
-public import AEC.Section6.LargerLevelRealization
+public import AEC.Section4.ClosedLevelTypes
+public import AEC.Section4.StableDiagramConstruction
 public import AEC.Section6.FreshStrip
 public import AEC.Section6.TestCardinal
 public import AEC.Section7.AllDominated

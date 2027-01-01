@@ -1,6 +1,5 @@
 module
 
-public import AEC.Section5.EmptiedScheme
 public import AEC.Section11.GeometricSystem
 public import AEC.Section11.LargestActiveLabel
 public import AEC.Section11.JointFreshness

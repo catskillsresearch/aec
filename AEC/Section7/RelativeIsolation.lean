@@ -37,31 +37,6 @@ def projectUC0ρ {uIdx c0Idx c1Idx idx : Type u}
   | Sum.inl i => e.symm (Sum.inl i)
   | Sum.inr j => e.symm (Sum.inr (Sum.inl j))
 
-theorem projectUC0ρ_injective {uIdx c0Idx c1Idx idx : Type u}
-    (e : idx ≃ uIdx ⊕ (c0Idx ⊕ c1Idx)) :
-    Function.Injective (projectUC0ρ e) := by
-  intro x y hxy
-  cases x with
-  | inl i =>
-    cases y with
-    | inl i' =>
-      have := congrArg e hxy
-      simp only [projectUC0ρ, Equiv.apply_symm_apply] at this
-      exact congrArg Sum.inl (Sum.inl.inj this)
-    | inr j =>
-      have := congrArg e hxy
-      simp only [projectUC0ρ, Equiv.apply_symm_apply] at this
-      cases this
-  | inr j =>
-    cases y with
-    | inl i =>
-      have := congrArg e hxy
-      simp only [projectUC0ρ, Equiv.apply_symm_apply] at this
-      cases this
-    | inr j' =>
-      have := congrArg e hxy
-      simp only [projectUC0ρ, Equiv.apply_symm_apply] at this
-      exact congrArg Sum.inr (Sum.inl.inj (Sum.inr.inj this))
 
 /-- Projection of `tp(u, c₀, c₁/A)` onto `tp(u, c₀/A)`. -/
 def TupleOver.projectUC0 {uIdx c0Idx c1Idx : Type u} (q : TupleOver K S W hμ base)

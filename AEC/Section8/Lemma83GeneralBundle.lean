@@ -1,6 +1,7 @@
 module
 
-public import AEC.Section8.Lemma83StepsSupport
+public import AEC.Section6.Results
+public import AEC.Section5.Results
 public import AEC.Section8.MarkedPair
 public import AEC.Section5.TermTemplate
 

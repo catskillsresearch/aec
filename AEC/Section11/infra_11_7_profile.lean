@@ -152,9 +152,6 @@ def SameSystemOrbitType (PX : X.IsPointed D) (PY : Y.IsPointed D)
     (xs : ι → Σ t, (X.vertex t).carrier) (ys : ι → Σ t, (Y.vertex t).carrier) : Prop :=
   ∃ f : PointedSystemMap PX PY, (∀ t, Function.Bijective (f.onVertex t)) ∧ f.mapTuple xs = ys
 
-theorem SameSystemOrbitType.refl (PX : X.IsPointed D) (xs : ι → Σ t, (X.vertex t).carrier) :
-    SameSystemOrbitType PX PX xs xs :=
-  ⟨PointedSystemMap.refl PX, fun _ => Function.bijective_id, rfl⟩
 
 theorem SameSystemOrbitType.symm [CategoricalUnbounded K] (hD : D.ProductAxioms)
     (hls : ls K ≤ D.lam0) (large : X.LargeVertices D)

@@ -110,9 +110,6 @@ abbrev Point (χ : Cardinal.{u}) : Type u := Lex (Level χ → SignType)
 /-- Branch digits are encoded by `-1` and `1`. -/
 def digit (b : Bool) : SignType := if b then 1 else -1
 
-theorem digit_injective : Function.Injective digit := by
-  intro a b h
-  cases a <;> cases b <;> simp [digit] at h ⊢
 
 theorem digit_false_lt_zero : digit false < 0 := by decide
 
@@ -129,10 +126,6 @@ abbrev Node (χ : Cardinal.{u}) : Type u := Σ a : Level χ, (Set.Iio a → Bool
 noncomputable def divider {χ : Cardinal.{u}} (n : Node χ) : Point χ :=
   toLex fun c => if h : c < n.1 then digit (n.2 ⟨c, h⟩) else 0
 
-theorem branch_injective {χ : Cardinal.{u}} : Function.Injective (branch (χ := χ)) := by
-  intro b b' h
-  funext a
-  exact digit_injective (congrFun (congrArg ofLex h) a)
 
 /-- There are more than `χ` branches. -/
 theorem lt_mk_branches (χ : Cardinal.{u}) : χ < #(Level χ → Bool) := by

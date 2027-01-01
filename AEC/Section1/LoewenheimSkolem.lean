@@ -24,8 +24,6 @@ def isLSBound (K : AbstractElementaryClass.{u}) (ℓ : Cardinal.{u}) : Prop :=
 noncomputable def ls (K : AbstractElementaryClass.{u}) : Cardinal.{u} :=
   sInf {ℓ | isLSBound K ℓ}
 
-theorem exists_isLSBound (K : AbstractElementaryClass.{u}) : ∃ ℓ, isLSBound K ℓ :=
-  ⟨K.lsBound, K.lsBound_infinite, K.lsBound_language, K.ls_axiom⟩
 
 theorem isLSBound_ls (K : AbstractElementaryClass.{u}) : isLSBound K (ls K) :=
   (isLeast_csInf (s := {ℓ | isLSBound K ℓ}) ⟨K.lsBound, K.lsBound_infinite, K.lsBound_language,

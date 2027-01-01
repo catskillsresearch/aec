@@ -4,7 +4,7 @@ public import AEC.Section6.FreeExtension
 public import AEC.Section6.TupleOver
 public import AEC.Section6.UniformApproximations
 public import AEC.Section6.TestCardinal
-public import AEC.Section6.PlacedComparisons
+public import AEC.Section4.ClosedLevelAmalgam
 public import AEC.Section4.ClosedLevelTypes
 public import AEC.Section5.SingleModelScheme
 

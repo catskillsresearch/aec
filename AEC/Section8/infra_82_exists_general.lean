@@ -42,18 +42,6 @@ theorem infra_82_exists_eligible {K : AbstractElementaryClass.{u}} {S : SystemSh
   exact ⟨⟨μ, hel, X, Y, f, hf, _, b, Equiv.refl _, htype.symm, hAll⟩,
     rfl, e, he, fun _ => Function.bijective_id⟩
 
-theorem infra_82_exists_general {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    [CategoricalUnbounded K] (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
-    (hElig : EligibleSubclass W.eligible W.eligible) :
-    ∃ T, ∃ hT : Tail W.eligible T,
-      ∀ μ (hμ : μ ∈ T) (X : W.Object μ (Tail.mem hT hμ)),
-        ∃ M : MarkedPair K S W P, M.μ = μ ∧
-          ∃ e : SystemArrow K S (W.asSystem _ X) (W.asSystem _ M.X),
-            W.permitted (X := X) (Y := M.X) e ∧ ∀ v, Function.Bijective (e.onVertex v) := by
-  obtain ⟨T, hE, h⟩ := infra_82_exists_eligible W P hpack harr hiso _ hElig
-  have hTW : EligibleSubclass W.eligible T := EligibleSubclass.trans hE hElig
-  exact ⟨T, ⟨hTW.1, hTW.2.1⟩, h⟩
 
 end
 end AEC

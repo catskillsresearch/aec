@@ -86,14 +86,6 @@ theorem sameNaturalDiagram_of_D_same {K : AbstractElementaryClass.{u}}
   rw [ht, hs]
   exact hsame
 
-theorem sameNaturalDiagram_refl {K : AbstractElementaryClass.{u}}
-    (E : OrderPresentation K) (D : StableDiagram K)
-    {I : Type u} [LinearOrder I] [Nonempty I] {α : Type u} {σ : Cardinal.{u}}
-    (hσ : #α ≤ σ) (t : α → SupportTerm E.lab E.arity I)
-    (hcard : D.t σ ≤ Model.card (E.obj I)) :
-    SameNaturalDiagram K E D σ hσ t t := by
-  have hM : K.Mem (E.obj I) := orderPresentation_obj_mem E I
-  exact sameNaturalDiagram_of_D_same E D hσ t t hcard hM (D.refl hσ hM hcard _)
 
 theorem sameNaturalDiagram_symm {K : AbstractElementaryClass.{u}}
     (E : OrderPresentation K) (D : StableDiagram K)

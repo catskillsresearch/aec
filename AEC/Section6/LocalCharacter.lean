@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section6.AverageDescent
+public import AEC.Section6.StationaryFreeExtension
 
 @[expose] public section
 
@@ -59,19 +59,6 @@ theorem seqJoint_pushOcc {idx ι : Type u} {X Y : SystemObject K oneVertexShape}
   funext t
   cases t <;> rfl
 
-
-theorem IsFreeFrom.congr_arrow
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A B : P.scheme.Object μ hμ}
-    {f f' : SystemArrow K oneVertexShape
-      (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B)}
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (hf' : P.scheme.permitted (X := A) (Y := B) f')
-    (hff : f = f')
-    {q : TupleOver K oneVertexShape P.scheme hμ B}
-    (h : IsFreeFrom f hf q) : IsFreeFrom f' hf' q := by
-  subst hff
-  exact h
 
 /-! ## Same-level chains -/
 
@@ -424,163 +411,8 @@ theorem infra_613_trap_in_stage
 
 /-! ## Local character -/
 
-theorem infra_613_local
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
-    (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof) :
-    ∃ i : Ordinal.{u}, ∃ hi : i < C.δ,
-      IsFreeFrom (C.toUnion i hi) (C.toUnion_arrow i hi) p := by
-  have hσlt : σ < μ := (Order.lt_succ σ).trans_le hσSucc
-  have hidxμ : #p.idx < μ := hidx.trans_lt hσlt
-  let τ : Cardinal.{u} := aleph0
-  have hτ : aleph0 ≤ τ := le_rfl
-  have hτμ : τ < μ := P.aleph0_lt hμ
-  have hclosed₀ : infra_69_pad_recursion_closed σ (max (ls K) aleph0)
-      (max (max σ τ) (max (ls K) aleph0)) μ := by
-    apply hrec.2
-    exact max_lt (max_lt hσlt hτμ) (max_lt (P.ls_lt hμ) (P.aleph0_lt hμ))
-  suffices ∃ κ : Cardinal.{u}, aleph0 ≤ κ ∧ κ < μ ∧ κ.IsRegular ∧
-      κ * #p.idx < μ ∧ τ + aleph0 < κ ∧
-      (#(κ.ord.ToType) < C.δ.cof ∨ C.δ.cof < κ) by
-    obtain ⟨κ, hκinf, hκμ, hregκ, hprodκ, hlenκ, hsideκ⟩ := this
-    obtain ⟨seq, hseqτ, hseqκ⟩ :=
-      P.exists_approximationSequence hμ C.unionObj p hνμ σ τ κ hσ hσlt hidx hτ hτμ
-        hκinf hκμ hprodκ hclosed₀
-    have hreg : (#seq.κIndex).IsRegular := by
-      rw [hseqκ]; exact hregκ
-    have hprod : #seq.κIndex * #p.idx < μ := by
-      rw [hseqκ]; exact hprodκ
-    have hlen : seq.τ + aleph0 < #seq.κIndex := by
-      rw [hseqτ, hseqκ]; exact hlenκ
-    have hseqμ : #seq.κIndex < μ := by rw [hseqκ]; exact hκμ
-    have hside : #seq.κIndex < C.δ.cof ∨ C.δ.cof < #seq.κIndex := by
-      rw [hseqκ]
-      rcases hsideκ with h | h
-      · -- `#κ.ord.ToType = κ`, so the bound is on `κ`.
-        have hto : #(κ.ord.ToType) = κ := Cardinal.mk_ord_toType κ
-        rw [hto] at h
-        exact Or.inl h
-      · exact Or.inr h
-    obtain ⟨i, hi, seq', emb, hτeq, hlen', hκμ', hpush⟩ :=
-      infra_613_trap_in_stage C p seq hcof hidxμ (hseqτ.symm ▸ hτμ) hprod hlen hseqμ hreg
-        hside
-    have hmaj : ∀ {ι : Type u}
-        (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj)),
-        #ι ≤ seq'.τ →
-        ∃ Z0, IsMajorityValue seq' Z0 p.hν p.host (typeJoint (p := p) Z) := by
-      intro ι Z hι
-      exact infra_613_stage_majority (C.toUnion i hi) (C.toUnion_arrow i hi) p seq seq'
-        emb hτeq hpush Z hι (hι.trans_lt (hτeq.symm ▸ hseqτ.symm ▸ hτμ))
-    exact ⟨i, hi, infra_611_isFreeFrom P σ hσ hμ hrec hσSucc
-      (C.toUnion i hi) (C.toUnion_arrow i hi) p seq' hνμ hidx hidxμ
-      (hτeq.symm ▸ hseqτ.symm ▸ hτμ) (hτeq.symm ▸ hlen') hκμ' hmaj⟩
-  by_cases hcfμ : C.δ.cof < μ
-  · let ρ : Cardinal.{u} := max τ (max #p.idx C.δ.cof)
-    have hρinf : aleph0 ≤ ρ := le_max_left _ _
-    have hρμ : ρ < μ := max_lt hτμ (max_lt hidxμ hcfμ)
-    let κ : Cardinal.{u} := Order.succ ρ
-    have hκinf : aleph0 ≤ κ := hρinf.trans (Order.le_succ _)
-    have hκμ : κ < μ :=
-      (Order.succ_le_of_lt (cantor ρ)).trans_lt
-        (hμ.1.working.strongLimit.isStrongPrelimit hρμ)
-    have hregκ : κ.IsRegular := isRegular_succ hρinf
-    have hprodκ : κ * #p.idx < μ := by
-      have hmul : κ * #p.idx ≤ κ * σ := mul_le_mul' le_rfl hidx
-      rcases le_total σ κ with hσκ | hκσ
-      · have heq : κ * σ = κ :=
-          mul_eq_left hκinf hσκ (aleph0_pos.trans_le hσ).ne'
-        rw [heq] at hmul
-        exact hmul.trans_lt hκμ
-      · have heq : κ * σ = σ := by
-          rw [mul_comm]
-          exact mul_eq_left hσ hκσ (aleph0_pos.trans_le hκinf).ne'
-        rw [heq] at hmul
-        exact hmul.trans_lt hσlt
-    have hlenκ : τ + aleph0 < κ := by
-      have hsum : τ + aleph0 = τ := add_eq_left hτ hτ
-      rw [hsum]
-      exact (le_max_left _ _).trans_lt (Order.lt_succ ρ)
-    have hside : #(κ.ord.ToType) < C.δ.cof ∨ C.δ.cof < κ :=
-      Or.inr (((le_max_right #p.idx C.δ.cof).trans (le_max_right τ _)).trans_lt
-        (Order.lt_succ ρ))
-    exact ⟨κ, hκinf, hκμ, hregκ, hprodκ, hlenκ, hside⟩
-  · let ρ : Cardinal.{u} := max τ #p.idx
-    have hρinf : aleph0 ≤ ρ := le_max_left _ _
-    have hρμ : ρ < μ := max_lt hτμ hidxμ
-    let κ : Cardinal.{u} := Order.succ ρ
-    have hκinf : aleph0 ≤ κ := hρinf.trans (Order.le_succ _)
-    have hκμ : κ < μ :=
-      (Order.succ_le_of_lt (cantor ρ)).trans_lt
-        (hμ.1.working.strongLimit.isStrongPrelimit hρμ)
-    have hregκ : κ.IsRegular := isRegular_succ hρinf
-    have hprodκ : κ * #p.idx < μ := by
-      have hmul : κ * #p.idx ≤ κ * σ := mul_le_mul' le_rfl hidx
-      rcases le_total σ κ with hσκ | hκσ
-      · have heq : κ * σ = κ :=
-          mul_eq_left hκinf hσκ (aleph0_pos.trans_le hσ).ne'
-        rw [heq] at hmul
-        exact hmul.trans_lt hκμ
-      · have heq : κ * σ = σ := by
-          rw [mul_comm]
-          exact mul_eq_left hσ hκσ (aleph0_pos.trans_le hκinf).ne'
-        rw [heq] at hmul
-        exact hmul.trans_lt hσlt
-    have hlenκ : τ + aleph0 < κ := by
-      have hsum : τ + aleph0 = τ := add_eq_left hτ hτ
-      rw [hsum]
-      exact (le_max_left _ _).trans_lt (Order.lt_succ ρ)
-    have hside : #(κ.ord.ToType) < C.δ.cof ∨ C.δ.cof < κ := by
-      left
-      rw [Cardinal.mk_ord_toType]
-      exact hκμ.trans_le (le_of_not_gt hcfμ)
-    exact ⟨κ, hκinf, hκμ, hregκ, hprodκ, hlenκ, hside⟩
-
 /-! ## Transitivity -/
 
-
-/-- Same-level E11. `IsFreeFrom` along `A → B` and along `X → A` give `IsFreeFrom`
-along `X → B`. The base code is the one carried by freeness from `X`; its majority
-witness is a majority value in the common host, which is what the Lean `IsFreeLift`
-clause asks for. -/
-theorem infra_613_freeFrom_trans
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {X A B : P.scheme.Object μ hμ}
-    (g : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ A))
-    (hg : P.scheme.permitted (X := X) (Y := A) g)
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ B))
-    (hf : P.scheme.permitted (X := A) (Y := B) f)
-    (q : TupleOver K oneVertexShape P.scheme hμ B)
-    (hXA : IsFreeFrom g hg (q.restrict f hf))
-    (_hAB : IsFreeFrom f hf q) :
-    IsFreeFrom (SystemArrow.comp g f) (P.scheme.comp g f hg hf) q := by
-  rcases hXA with ⟨pX, eX, hSG, seqX, hmajX⟩
-  refine ⟨pX, eX, ?_, seqX, ?_⟩
-  · rcases hSG with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
-    have hincl : ((q.restrict f hf).restrict g hg).incl =
-        (q.restrict (SystemArrow.comp g f) (P.scheme.comp g f hg hf)).incl :=
-      (SystemArrow.comp_assoc g f q.incl).symm
-    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, ?_, ?_⟩
-    · intro v
-      exact hcomm v
-    · intro i
-      exact hval i
-  · intro ι Z hι
-    classical
-    have hne : Nonempty ((P.scheme.asSystem hμ A).obj PUnit.unit).carrier := by
-      have hc : Model.card ((P.scheme.asSystem hμ A).obj PUnit.unit) = μ :=
-        P.scheme.vertex_card hμ A PUnit.unit
-      have hμ0 : μ ≠ 0 := (aleph0_pos.trans_le (P.aleph0_le hμ)).ne'
-      rw [← Cardinal.mk_ne_zero_iff]
-      rw [show #((P.scheme.asSystem hμ A).obj PUnit.unit).carrier =
-          Model.card ((P.scheme.asSystem hμ A).obj PUnit.unit) from rfl, hc]
-      exact hμ0
-    let ZA : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A) :=
-      fun _ => ⟨PUnit.unit, Classical.choice hne⟩
-    obtain ⟨Z0, xs, hxs⟩ := hmajX ZA hι
-    exact ⟨Z0, xs, hxs⟩
 
 theorem infra_613_cocone_arrow
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
@@ -594,36 +426,6 @@ theorem infra_613_cocone_arrow
         (C.toUnion i hi) =
       SystemArrow.comp g (C.toUnion 0 C.hlim.1) := by
   rw [SystemArrow.comp_assoc, C.toUnion_comp C.hlim.1 hi (bot_le : (0 : Ordinal.{u}) ≤ i)]
-
-/-- Local character supplies a stage; freeness of that stage's restriction from `X`
-transfers to the union along the cocone. -/
-theorem infra_613_continuity
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P hμ)
-    (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
-    (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof)
-    (X : P.scheme.Object μ hμ)
-    (g : SystemArrow K oneVertexShape
-      (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ (C.obj 0 C.hlim.1)))
-    (hg : P.scheme.permitted (X := X) (Y := C.obj 0 C.hlim.1) g)
-    (hAll : ∀ (i : Ordinal.{u}) (hi : i < C.δ),
-      IsFreeFrom
-        (SystemArrow.comp g (C.le C.hlim.1 hi (bot_le : (0 : Ordinal.{u}) ≤ i)))
-        (P.scheme.comp g (C.le C.hlim.1 hi (bot_le : (0 : Ordinal.{u}) ≤ i)) hg
-          (C.le_arrow C.hlim.1 hi (bot_le : (0 : Ordinal.{u}) ≤ i)))
-        (p.restrict (C.toUnion i hi) (C.toUnion_arrow i hi))) :
-    IsFreeFrom (SystemArrow.comp g (C.toUnion 0 C.hlim.1))
-      (P.scheme.comp g (C.toUnion 0 C.hlim.1) hg (C.toUnion_arrow 0 C.hlim.1)) p := by
-  obtain ⟨i, hi, hF⟩ := infra_613_local P σ hσ hμ hrec hσSucc C p hνμ hidx hcof
-  have hzero : (0 : Ordinal.{u}) ≤ i := bot_le
-  let gA := SystemArrow.comp g (C.le C.hlim.1 hi hzero)
-  have hgA := P.scheme.comp g (C.le C.hlim.1 hi hzero) hg (C.le_arrow C.hlim.1 hi hzero)
-  have htrans := infra_613_freeFrom_trans gA hgA (C.toUnion i hi) (C.toUnion_arrow i hi) p
-    (hAll i hi) hF
-  have harr := infra_613_cocone_arrow C g hi
-  exact IsFreeFrom.congr_arrow _ _ harr htrans
 
 end
 end AEC
