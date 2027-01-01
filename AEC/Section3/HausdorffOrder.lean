@@ -42,10 +42,6 @@ lemma coeff_smulQ (r : ℚ) (a : HOrder δ) (g : Gamma δ) :
     coeff (smulQ r a) g = r * coeff a g := by
   simp [coeff, smulQ, mapRange_apply, ofColex_toColex]
 
-lemma smulQ_add (r : ℚ) (a b : HOrder δ) : smulQ r (a + b) = smulQ r a + smulQ r b := by
-  apply ofColex.injective
-  ext g
-  simp [smulQ, mapRange_apply, ofColex_toColex, add_apply, mul_add]
 
 lemma coeff_add (a b : HOrder δ) (g : Gamma δ) : coeff (a + b) g = coeff a g + coeff b g := by
   simp [coeff, add_apply]
@@ -665,10 +661,6 @@ noncomputable def relabelOrderIso (e : Gamma δ ≃o Gamma δ) : HOrder δ ≃o 
       · exact (relabel_lt e hlt).le
       · exact le_of_eq (congrArg (relabel e.toEquiv) heq)
 
-lemma relabel_injective (e : Gamma δ ≃ Gamma δ) : Function.Injective (relabel e) := by
-  intro x y h
-  apply_fun relabel e.symm at h
-  simpa [relabel_symm] using h
 
 /-- A vector whose coefficients at and above `g` all vanish. -/
 def SupportedBelow (g : Gamma δ) (a : HOrder δ) : Prop :=
@@ -707,8 +699,6 @@ lemma coeff_shear {g : Gamma δ} {factor : ℚ} {lower x : HOrder δ} (hgl : coe
     simp [shear, coeff_add, coeff_sub, coeff_smulQ, coeff_basis_self, hgl, mul_comm]
   · simp [shear, coeff_add, coeff_sub, coeff_smulQ, coeff_basis_ne hi, hi]
 
-lemma smulQ_zero (r : ℚ) : smulQ r (0 : HOrder δ) = 0 := by
-  simp [smulQ, mapRange_zero]
 
 lemma smulQ_zero_left (a : HOrder δ) : smulQ 0 a = 0 := by
   apply ofColex.injective
@@ -741,11 +731,6 @@ lemma shear_add (g : Gamma δ) (factor : ℚ) (lower : HOrder δ) (hgl : coeff l
       _ = coeff x i + coeff x g * coeff lower i + (coeff y i + coeff y g * coeff lower i) := by
             rw [← add_assoc]
 
-lemma shear_neg (g : Gamma δ) (factor : ℚ) (lower : HOrder δ) (hgl : coeff lower g = 0)
-    (x : HOrder δ) : shear g factor lower (-x) = -shear g factor lower x := by
-  have h := shear_add g factor lower hgl x (-x)
-  rw [add_neg_cancel, shear_zero] at h
-  exact eq_neg_of_add_eq_zero_right h.symm
 
 lemma rank_eq_of_witness {a : HOrder δ} (ha : 0 < a) (i : Gamma δ)
     (hi : ∀ j, i < j → coeff a j = 0) (hpos : 0 < coeff a i) : rankOf a ha.ne' = i := by
@@ -917,10 +902,6 @@ lemma tail_supported {a : HOrder δ} (ha : 0 < a) (g : Gamma δ)
     rw [coeff_sub, coeff_smulQ, coeff_basis_ne hje, mul_zero, sub_zero]
     exact coeff_eq_zero_above_rank ha (by simpa [hg] using hlt)
 
-lemma smulQ_mul (r s : ℚ) (a : HOrder δ) : smulQ r (smulQ s a) = smulQ (r * s) a := by
-  apply ofColex.injective
-  ext i
-  simp [smulQ, mapRange_apply, ofColex_toColex, mul_assoc]
 
 lemma gammaAdd_toEquiv (s g : Gamma δ) : (gammaAdd s).toEquiv g = g + s := rfl
 

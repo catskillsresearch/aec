@@ -3,7 +3,10 @@ module
 public import AEC.Section10.SemProduct
 public import AEC.Section10.ResultsSupport
 public import AEC.Section10.Results
-public import AEC.Section10.infra_10_2_remaining
+public import AEC.Section10.infra_10_2_base
+public import AEC.Section10.infra_10_2_type
+public import AEC.Section10.infra_10_2_product
+public import AEC.Section10.infra_10_2_delta
 
 /-!
 - result: Definition 10.3 (products of copies of p₀)

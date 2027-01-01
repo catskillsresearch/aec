@@ -188,21 +188,6 @@ structure RelCode (lab : Type u) (arity : lab → ℕ) (σ χ : Cardinal.{u}) wh
   jointCanon : CanonicalRecord lab arity χ
   fingerprint : RelFingerprint lab arity σ χ
 
-@[simp] def RelCode.newCanon {lab : Type u} {arity : lab → ℕ} {σ χ : Cardinal.{u}}
-    (c : RelCode lab arity σ χ) : CanonicalRecord lab arity σ :=
-  c.fingerprint.newCanon
-
-@[simp] def RelCode.soft {lab : Type u} {arity : lab → ℕ} {σ χ : Cardinal.{u}}
-    (c : RelCode lab arity σ χ) : Below σ → AbstractPoint χ :=
-  c.fingerprint.soft
-
-@[simp] def RelCode.eqOld {lab : Type u} {arity : lab → ℕ} {σ χ : Cardinal.{u}}
-    (c : RelCode lab arity σ χ) : Below σ → Option (Below χ) :=
-  c.fingerprint.eqOld
-
-@[simp] def RelCode.occ {lab : Type u} {arity : lab → ℕ} {σ χ : Cardinal.{u}}
-    (c : RelCode lab arity σ χ) : Set (Below σ) → Set (Below σ) → Bool :=
-  c.fingerprint.occ
 
 def SameOrbitOverParams (K : AbstractElementaryClass.{u}) (M : Model K.τ)
     (P : Set M.carrier) {ι : Type u} (xs ys : ι → M.carrier) : Prop :=

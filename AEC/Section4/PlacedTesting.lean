@@ -158,10 +158,6 @@ def PlacedTester (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
 
 variable {E D}
 
-theorem PlacedTester.mono {g g' : Cardinal.{u} → Cardinal.{u}} (h : PlacedTester K E D g)
-    (hgg' : ∀ σ, g σ ≤ g' σ) : PlacedTester K E D g' :=
-  fun _ _ _ _ _ σ hσinf hα P P' hsmall =>
-    h σ hσinf hα P P' fun X hX => hsmall X (hX.trans (hgg' σ))
 
 variable {I I₁ I₂ : Type u} [LinearOrder I] [LinearOrder I₁] [LinearOrder I₂]
   [Nonempty I] [Nonempty I₁] [Nonempty I₂] {α α' : Type u}

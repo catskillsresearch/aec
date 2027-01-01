@@ -1591,15 +1591,6 @@ def IsFiniteProductTiedLevel {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : 
           (∀ (i : Fin n) (k : (b i.castSucc).idx), E ⟨i.castSucc, k⟩ = e (Sum.inl (El ⟨i, k⟩))) ∧
           (∀ k : (b (Fin.last n)).idx, E ⟨Fin.last n, k⟩ = e (Sum.inr k))
 
-theorem IsFiniteProductTiedLevel.toPlain {P : SingleModelData K} {μ : Cardinal.{u}}
-    {hμ : μ ∈ P.eligible} {A : P.scheme.Object μ hμ} :
-    ∀ (n : ℕ) (b : Fin n → TupleOver K oneVertexShape P.scheme hμ A)
-      (joint : TupleOver K oneVertexShape P.scheme hμ A) (E : (Σ i, (b i).idx) ≃ joint.idx),
-      IsFiniteProductTiedLevel n b joint E → IsFiniteProductTied n b joint E
-  | 0, _, _, _, h => h
-  | n + 1, b, joint, E, h => by
-    obtain ⟨left, El, -, hL, e, hP, h1, h2⟩ := h
-    exact ⟨left, El, IsFiniteProductTiedLevel.toPlain n _ left El hL, e, hP, h1, h2⟩
 
 /-- Split the last factor off a `Fin (n+1)`-indexed sigma (with a parameter summand). -/
 def infra_612_finSplit {n : ℕ} {α : Fin (n + 1) → Type u} {β : Type u} :

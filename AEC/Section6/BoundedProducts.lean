@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section6.ProductType
-public import AEC.Section6.AverageDescent
+public import AEC.Section6.StationaryFreeExtension
 
 @[expose] public section
 
@@ -41,52 +41,6 @@ theorem SameGaloisType.refl {S : SystemShape.{u}} {W : WorkingScheme K S}
     rfl
   · intro i
     simp [Equiv.refl_symm, SystemArrow.refl, Language.Embedding.refl_apply]
-
-/-- Existence, with the host level a binder so `ν = μ` substitutes. The packed source is the
-eta-expansion of the caller's `p`. -/
-theorem infra_612_exists_product_aux
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
-    {A : P.scheme.Object μ hμ}
-    {ν : Cardinal.{u}} (hνμ : ν = μ) (hν : ν ∈ P.eligible)
-    (host : P.scheme.Object ν hν)
-    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hν host))
-    (hincl : P.scheme.permitted (X := A) (Y := host) incl)
-    (idx : Type u) (val : idx → Occurrence K oneVertexShape (P.scheme.asSystem hν host))
-    (q : TupleOver K oneVertexShape P.scheme hμ A)
-    (hνq : q.ν = μ) (hqσ : #q.idx ≤ σ) (hqμ : #q.idx < μ) :
-    ∃ joint : TupleOver K oneVertexShape P.scheme hμ A,
-      ∃ e : idx ⊕ q.idx ≃ joint.idx,
-        IsProduct (⟨ν, hν, host, incl, hincl, idx, val⟩ :
-            TupleOver K oneVertexShape P.scheme hμ A) q joint e := by
-  cases hνμ
-  have hmem : hν = hμ := Subsingleton.elim _ _
-  cases hmem
-  let x : TupleOver K oneVertexShape P.scheme hμ A :=
-    ⟨μ, hμ, host, incl, hincl, idx, val⟩
-  obtain ⟨y, ey, hy, hyν⟩ :=
-    stationary_free_extension_exists P σ hσ hμ hrec hσμ incl hincl q hνq hqσ hqμ
-  let joint : TupleOver K oneVertexShape P.scheme hμ A := x.join y
-  let ex : idx ≃ x.idx := Equiv.refl _
-  let e : idx ⊕ q.idx ≃ joint.idx := Equiv.sumCongr ex ey
-  have hjoinν : joint.ν = μ := hyν
-  refine ⟨joint, e, x, ex, SameGaloisType.refl x, rfl, y, ey, hy, hyν, hjoinν, ?_⟩
-  have hperm : P.scheme.permitted (X := joint.host) (Y := joint.host)
-      (SystemArrow.refl (P.scheme.asSystem joint.hν joint.host)) :=
-    P.scheme.structural_iso joint.host joint.host (SystemArrow.refl _)
-      (P.scheme.isStructIso_refl joint.host)
-  refine ⟨joint.ν, joint.hν, joint.host, SystemArrow.refl _, SystemArrow.refl _,
-    hperm, hperm, ?_, ?_⟩
-  · intro v
-    rfl
-  · intro i
-    have hi : (e.symm.trans (Equiv.sumCongr ex ey)).symm i = i := by
-      have hcomp : e.symm.trans (Equiv.sumCongr ex ey) = e.symm.trans e := rfl
-      rw [hcomp, Equiv.symm_trans_self]
-      rfl
-    rw [hi]
-    rfl
 
 theorem SameGaloisType.symm {S : SystemShape.{u}} {W : WorkingScheme K S}
     {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
@@ -153,21 +107,6 @@ theorem infra_612_same_galois
     have hval' := hval i
     simp only [TupleOver.restrict, Equiv.refl_symm, Equiv.refl_apply] at hval'
     exact hval'
-
-/-- Existence of a binary product: realize `p` by itself and freely lift `q` along `p.incl`. -/
-theorem infra_612_exists_product
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    (hrec : μ ∈ recursionClosedLevels P σ) (hσμ : Order.succ σ ≤ μ)
-    {A : P.scheme.Object μ hμ}
-    (p q : TupleOver K oneVertexShape P.scheme hμ A)
-    (hνp : p.ν = μ) (hνq : q.ν = μ)
-    (_hpσ : #p.idx ≤ σ) (hqσ : #q.idx ≤ σ)
-    (_hpμ : #p.idx < μ) (hqμ : #q.idx < μ) :
-    ∃ joint : TupleOver K oneVertexShape P.scheme hμ A,
-      ∃ e : p.idx ⊕ q.idx ≃ joint.idx, IsProduct p q joint e :=
-  infra_612_exists_product_aux P σ hσ hμ hrec hσμ hνp p.hν p.host p.incl p.incl_arrow
-    p.idx p.val q hνq hqσ hqμ
 
 /-- A Galois identification is a diagram identification over every parameter list. -/
 theorem SameGaloisType.to_sameD

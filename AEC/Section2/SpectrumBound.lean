@@ -53,10 +53,6 @@ theorem spectrumBound_mem (K : AbstractElementaryClass.{u})
     spectrumBound K ∈ spectrumBoundSet K :=
   csInf_mem (spectrumBoundSet_nonempty K hqual)
 
-theorem spectrumBound_ge_aleph0 (K : AbstractElementaryClass.{u})
-    (hqual : CategoricalUnbounded K → CategoricalOnTail K) :
-    aleph0 ≤ spectrumBound K :=
-  (spectrumBound_mem K hqual).1
 
 theorem categorical_of_ge_spectrumBound (K : AbstractElementaryClass.{u})
     (hqual : CategoricalUnbounded K → CategoricalOnTail K)

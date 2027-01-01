@@ -1,10 +1,16 @@
 module
 
+public import AECAudit.AuditedDefs
+public import AECAudit.EmptiedScheme
 public import AECAudit.TinyAEC
 public import AEC.Section10.Results
 public import AEC.Section11.Results
 public import AEC.Section9.Results
-public import AEC.Section12.Results
+public import AEC.Section12.ResultsSupport
+public import AEC.Section12.infra_12_3_remaining
+public import AEC.Section12.infra_12_5_remaining
+public import AEC.Section12.infra_12_6_remaining
+public import AEC.Section12.infra_12_2_step
 public import AEC.Section14.Results
 
 @[expose] public section

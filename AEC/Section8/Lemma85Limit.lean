@@ -38,11 +38,6 @@ def Extends (p q : ComparisonSquare85 hν t b) : Prop :=
   p.A.image ⊆ q.A.image ∧ p.V.image ⊆ q.V.image ∧
     ∀ x y, p.V.into.mapOcc x = q.V.into.mapOcc y → p.f.mapOcc x = q.f.mapOcc y
 
-theorem Extends.trans {p q l : ComparisonSquare85 hν t b} (hp : p.Extends q)
-    (hq : q.Extends l) : p.Extends l := by
-  refine ⟨hp.1.trans hq.1, hp.2.1.trans hq.2.1, fun x z hx => ?_⟩
-  obtain ⟨y, hy⟩ := hp.2.1 (Set.mem_range_self x)
-  exact (hp.2.2 _ _ hy.symm).trans (hq.2.2 _ _ (hy.trans hx))
 
 /-- Glue the arrows, not just their ranges. The factorization law on each
 old top gives the second commuting square even for a base element first seen

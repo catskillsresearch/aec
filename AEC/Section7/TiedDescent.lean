@@ -1,7 +1,8 @@
 module
 
 public import AEC.Section7.BlockRestriction
-public import AEC.Section7.DescentIsolation
+public import AEC.Section7.RelativeIsolationTransfer
+public import AEC.Section7.AllDominated
 
 @[expose] public section
 

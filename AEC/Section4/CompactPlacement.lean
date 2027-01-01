@@ -3,7 +3,7 @@ module
 public import AEC.Section4.NaturalDiagram
 public import AEC.Section4.UniformTesting
 public import AEC.Section4.BlockInterchange
-public import AEC.Section4.SupportProfile
+public import AEC.Section2.SupportTerm
 public import AEC.Section1.UnboundedCategoricity
 
 @[expose] public section

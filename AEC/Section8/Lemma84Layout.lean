@@ -199,11 +199,6 @@ structure Lemma83Data {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
         (∀ v, Function.Bijective (arr.onX.onVertex v)) ∧
         ∀ v, Function.Bijective (arr.onY.onVertex v)
 
-theorem Lemma83Data.of {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {P : StationaryPrescription K S W}
-    (h : Lemma83Conclusion W P) : Nonempty (Lemma83Data W P) := by
-  obtain ⟨template, T, hT, val, eX, eY, hvalues, harrows, hpresent⟩ := h
-  exact ⟨⟨template, T, hT, val, eX, eY, hvalues, harrows, hpresent⟩⟩
 
 /-- `D.val` with the order instances supplied as arguments, so a later structure can name
 the value without those instances being in scope. -/

@@ -3,7 +3,7 @@ module
 public import AEC.Section8.HullPieces83
 public import Mathlib.ModelTheory.Encoding
 import Mathlib.Tactic.Linter.Style
-public import AEC.Section8.EMExtend83
+public import AEC.Section2.Presentation
 public import Mathlib.Tactic.Lemma
 public import Mathlib.Tactic.Linter.HaveILetI
 

@@ -3,7 +3,10 @@ module
 public import AEC.Section6.ApproximationSequence
 public import AEC.Section6.PaddedPlacement
 public import AEC.Section6.OffHitBlock
-public import AEC.Section6.ParameterOrbits
+public import AEC.Section4.Results
+public import AEC.Section5.WorkingScheme
+public import AEC.Section5.SingleModelScheme
+public import AEC.Section5.NamedWorkingScheme
 public import AEC.Section5.PackageClauses
 public import AEC.Section5.Results
 

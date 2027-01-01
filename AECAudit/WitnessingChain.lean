@@ -1,5 +1,6 @@
 module
 
+public import AECAudit.AuditedDefs
 public import AEC.Section7.AllDominated
 public import AEC.Section6.FreeExtension
 

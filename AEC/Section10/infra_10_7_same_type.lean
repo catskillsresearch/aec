@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section10.ResultsSupport
-public import AEC.Section10.infra_10_7_st_tail
+public import AEC.Section10.infra_10_7_st_defs
 public import AEC.Section10.infra_10_7_st_testing_level
 public import AEC.Section10.infra_10_7_st_copies
 public import AEC.Section10.infra_10_7_st_chain
@@ -110,39 +110,6 @@ theorem infra_10_7_same_type_at (K : AbstractElementaryClass.{u}) [CategoricalUn
   intro i h1 h2
   simpa using hmap ⟨i, by simpa using h1⟩
 
-theorem infra_10_7_same_type (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (W : WorkingScheme K oneVertexShape.{u}) (hW : IsWorkingPackage W)
-    (hlev : ∀ μ ∈ W.eligible, D.lam0 < μ)
-    (hne : ∀ μ (hμ : μ ∈ W.eligible), Nonempty (W.Object μ hμ))
-    (C : PointedCopies D W) (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ∃ T : Set Cardinal.{u}, StrongTail W.eligible T ∧
-      CountablySupClosed T ∧
-      ∀ (B : PointedModel K D) (N : Model K.τ)
-        (g : Language.Embedding K.τ B.M.carrier N.carrier),
-        C.IsLargeObject T lam B → K.Mem B.M → K.Mem N → K.Strong g → Model.card N = Model.card B.M →
-        ∀ xs : List N.carrier, (∀ x ∈ xs, InPointSet D N (g.comp B.copy) x) →
-          (∀ F : List B.M.carrier, FiniteIndependent D B.M B.copy F →
-              FiniteIndependent D N (g.comp B.copy) (F.map g ++ xs)) →
-        ∀ (N₀ : Model K.τ) (g₀ : Language.Embedding K.τ B.M.carrier N₀.carrier)
-          (ys : List N₀.carrier),
-          K.Mem N₀ → K.Strong g₀ → Model.card N₀ = Model.card B.M → ys.length = xs.length →
-          (∀ y ∈ ys, D.realizes N₀ (g₀.comp B.copy) y) →
-          (∀ i : Fin ys.length,
-            ∃ (M' : Model K.τ) (k : Language.Embedding K.τ M'.carrier N₀.carrier)
-              (b : Language.Embedding K.τ B.M.carrier M'.carrier),
-              K.Mem M' ∧ K.Strong k ∧ K.Strong b ∧ (∀ x, k (b x) = g₀ x) ∧
-              (∀ j : Fin ys.length, j < i → ∃ y, k y = ys.get j) ∧
-              ∀ y, k y ≠ ys.get i) →
-          ∃ (N' : Model K.τ) (h : Language.Embedding K.τ N.carrier N'.carrier)
-            (h₀ : Language.Embedding K.τ N₀.carrier N'.carrier),
-            K.Mem N' ∧ K.Strong h ∧ K.Strong h₀ ∧ (∀ x, h (g x) = h₀ (g₀ x)) ∧
-            xs.map h = ys.map h₀ := by
-  obtain ⟨T, hT, hTsup, hTc⟩ := infra_10_7_st_tail K D hD hD0 hls0 W hlev hT5
-  refine ⟨Order.succ D.lam0, Order.lt_succ D.lam0, T, hT, hTsup, ?_⟩
-  intro B N g hBW
-  obtain ⟨μ, -, hμT, -, hμ⟩ := hBW.card_eq
-  exact infra_10_7_same_type_at K D hD hD0 hls0 μ (hTc μ hμT).1 (hTc μ hμT).2 B N g hμ
 
 end
 end AEC

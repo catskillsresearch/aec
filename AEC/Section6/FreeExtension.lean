@@ -55,15 +55,6 @@ def IsFreeLift {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.
         (xs : p.idx ⊕ ι → Occurrence K S (W.asSystem q.hν q.host)),
         IsMajorityValue I Z0 q.hν q.host xs
 
-/-- An actual type over `B` is free from `A` when it is the free lift of its restriction to `A`. -/
-def IsFreeFrom {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
-    {A : W.Object μ hμ} {B : W.Object ν hν}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    (q : TupleOver K S W hν B) : Prop :=
-  ∃ p : TupleOver K S W hμ A, ∃ e : p.idx ≃ q.idx, IsFreeLift p q f hf e
-
-
 /-- In any working scheme and across levels, `IsFreeLift` is equivalent to its restriction
 clause (taking `τ = 0` and an empty approximation sequence). -/
 theorem isFreeLift_iff_sameGaloisType_restrict

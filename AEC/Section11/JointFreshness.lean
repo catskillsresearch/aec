@@ -71,12 +71,6 @@ def EnumeratesComplements {K : AbstractElementaryClass.{u}} {n : ℕ}
       ∃ i, ∃ h : label i = s, x = castCarrier h (val i)) ∧
   Function.Injective (fun i => (⟨label i, val i⟩ : Σ t : Finset (Fin n), (Y.vertex t).carrier))
 
-/-- `X → Y` factors as `X → U → Y`. -/
-def FactorsThrough {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {X Y U : GeometricSystem K n L} (f : GeometricArrow K X Y)
-    (xu : GeometricArrow K X U) (uy : GeometricArrow K U Y) : Prop :=
-  ∀ t, (uy.onVertex t).comp (xu.onVertex t) = f.onVertex t
-
 /-- Each entry of `d` lies in the image of `U → Y`. -/
 def CoordinatesInImage {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
     {U Y : GeometricSystem K n L} (h : GeometricArrow K U Y) {ι : Type u}
@@ -96,17 +90,6 @@ def complementTotal {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset
     {Y : GeometricSystem K n L}
     (extra : ∀ s, s ∈ L → Set (Y.vertex s).carrier) : Cardinal.{u} :=
   Cardinal.lift #(Σ s : {s : Finset (Fin n) // s ∈ L}, ↥(extra s.1 s.2))
-
-/-- Two finite labeled tuples have the same type over `X` when a pair of arrows into a
-common system identifies them and commutes with the inclusions of `X`. -/
-def SameGeometricType {K : AbstractElementaryClass.{u}} {n : ℕ} {L : Set (Finset (Fin n))}
-    {k : ℕ} {X Y0 Y1 : GeometricSystem K n L} (f0 : GeometricArrow K X Y0)
-    (f1 : GeometricArrow K X Y1) (labs : Fin k → Finset (Fin n))
-    (b0 : ∀ i, (Y0.vertex (labs i)).carrier)
-    (b1 : ∀ i, (Y1.vertex (labs i)).carrier) : Prop :=
-  ∃ (Z : GeometricSystem K n L) (g0 : GeometricArrow K Y0 Z) (g1 : GeometricArrow K Y1 Z),
-    (∀ t, (g0.onVertex t).comp (f0.onVertex t) = (g1.onVertex t).comp (f1.onVertex t)) ∧
-    ∀ i, g0.onVertex (labs i) (b0 i) = g1.onVertex (labs i) (b1 i)
 
 end
 end AEC

@@ -39,9 +39,6 @@ def ReversalProperty (K : AbstractElementaryClass.{u}) (theta κ : Cardinal.{u})
 def FailsReversal (K : AbstractElementaryClass.{u}) (theta κ : Cardinal.{u}) : Prop :=
   Categorical K κ ∧ ¬ ReversalProperty K theta κ
 
-theorem reverses_iff (K : AbstractElementaryClass.{u}) (theta κ : Cardinal.{u}) :
-    Reverses K theta κ ↔ Categorical K κ ∧ ReversalProperty K theta κ :=
-  Iff.rfl
 
 /-- If failing categoricity cardinals are bounded by `B`, then `succ B` is a reversal threshold. -/
 theorem isReversalThreshold_of_fails_bounded (K : AbstractElementaryClass.{u})

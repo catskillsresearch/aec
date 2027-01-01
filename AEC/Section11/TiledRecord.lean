@@ -273,10 +273,6 @@ noncomputable def realization (hx : ∀ j, StrictMono (xs j)) :
     · exact Classical.choose_spec (show ∃ b, (xs j k).val = TiledOrders.Pos.buf _ b from ⟨_, ‹_›⟩)
     · exact Classical.choose_spec (show ∃ t, (xs j k).val = TiledOrders.Pos.til _ t from ⟨_, ‹_›⟩)
 
-theorem index_bounds {θ : Cardinal.{u}} (hθ : ℵ₀ ≤ θ) (hι : #ι ≤ θ) :
-    (∀ i, #((record v lab xs).bufferIndex i) ≤ θ) ∧
-      ∀ i, #((record v lab xs).tileIndex i) ≤ θ :=
-  (code v lab xs).index_bounds T σ hθ hι
 
 end TiledRecordOfTerms
 end AEC

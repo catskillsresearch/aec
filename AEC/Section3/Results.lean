@@ -17,7 +17,8 @@ public import AEC.Section3.ReversalKill
 public import AEC.Section3.RenamingKill
 public import AEC.Section3.OrbitName
 public import AEC.Section3.OrbitRecord
-public import AEC.Section3.SameRecord
+public import AEC.Section2.SupportTerm
+public import AEC.Section3.Cut
 public import AEC.Section3.Segment
 public import AEC.Section3.ShortOrbit
 public import AEC.Section3.SupportClosure

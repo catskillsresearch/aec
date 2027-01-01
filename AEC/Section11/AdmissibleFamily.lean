@@ -38,23 +38,6 @@ inductive Admissible : (n : ℕ) → Set (Finset (Fin n)) → Prop
 
 open Finset
 
-theorem castUp_union (n : ℕ) (s t : Finset (Fin n)) :
-    castUp n (s ∪ t) = castUp n s ∪ castUp n t := by
-  simp [castUp, map_union]
-
-theorem withLast_union (n : ℕ) (s t : Finset (Fin n)) :
-    withLast n (s ∪ t) = withLast n s ∪ withLast n t := by
-  simp only [withLast, map_union]
-  ext x
-  simp only [mem_insert, mem_union]
-  tauto
-
-theorem castUp_union_withLast (n : ℕ) (s t : Finset (Fin n)) :
-    castUp n s ∪ withLast n t = withLast n (s ∪ t) := by
-  simp only [withLast, castUp, map_union]
-  ext x
-  simp only [mem_insert, mem_union]
-  tauto
 
 theorem castUp_mono {n : ℕ} {s t : Finset (Fin n)} (h : s ⊆ t) :
     castUp n s ⊆ castUp n t := by
@@ -134,25 +117,6 @@ theorem Admissible.empty_mem {n : ℕ} {L : Set (Finset (Fin n))} (h : Admissibl
   | step hL hQ hup ih =>
     exact Or.inl ⟨∅, ih, by simp [castUp]⟩
 
-theorem Admissible.union_mem {n : ℕ} {L : Set (Finset (Fin n))} (h : Admissible n L)
-    {s t : Finset (Fin n)} (hs : s ∈ L) (ht : t ∈ L) : s ∪ t ∈ L := by
-  induction h with
-  | nil =>
-    simp only [Set.mem_singleton_iff] at hs ht
-    simp [hs, ht]
-  | step hL hQ hup ih =>
-    rcases mem_extendFamily.mp hs with ⟨s0, hs0, rfl⟩ | ⟨s0, hs0, rfl⟩
-    <;> rcases mem_extendFamily.mp ht with ⟨t0, ht0, rfl⟩ | ⟨t0, ht0, rfl⟩
-    · exact Or.inl ⟨s0 ∪ t0, ih hs0 ht0, castUp_union _ _ _ |>.symm⟩
-    · exact Or.inr ⟨s0 ∪ t0,
-        hup t0 (s0 ∪ t0) ht0 subset_union_right (ih hs0 (hQ ht0)),
-        castUp_union_withLast _ _ _⟩
-    · exact Or.inr ⟨s0 ∪ t0,
-        hup s0 (s0 ∪ t0) hs0 subset_union_left (ih (hQ hs0) ht0), by
-          rw [union_comm, castUp_union_withLast, union_comm]⟩
-    · exact Or.inr ⟨s0 ∪ t0,
-        hup s0 (s0 ∪ t0) hs0 subset_union_left (ih (hQ hs0) (hQ ht0)),
-        withLast_union _ _ _ |>.symm⟩
 
 end
 end AEC

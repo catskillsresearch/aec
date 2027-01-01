@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section5.BoundedAt
+public import Mathlib.SetTheory.Cardinal.Basic
 
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 
+public import AECAudit.AuditedDefs
 public import AECAudit.EqPattern
 public import AEC.Section7.GeneralPackage
 
