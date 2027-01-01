@@ -204,10 +204,10 @@ theorem SameGaloisType.trans_via
       exact congrArg (fun v => t3.incl.onVertex v (params b)) (Subsingleton.elim _ _)
 
 /-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
-def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K oneVertexShape}
-    (e : qIdx ≃ yIdx) (incl : SystemArrow K oneVertexShape XB XY)
-    (val : yIdx → Occurrence K oneVertexShape XY)
-    (Z : ι → Occurrence K oneVertexShape XB) : qIdx ⊕ ι → Occurrence K oneVertexShape XY
+def infra_612_anchored {S : SystemShape.{u}} {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
+    (e : qIdx ≃ yIdx) (incl : SystemArrow K S XB XY)
+    (val : yIdx → Occurrence K S XY)
+    (Z : ι → Occurrence K S XB) : qIdx ⊕ ι → Occurrence K S XY
   | Sum.inl i => val (e i)
   | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
 

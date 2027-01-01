@@ -625,7 +625,7 @@ noncomputable def infra_612s_pushSeq
       (W.diagram_trans _ _ _ _ _ _ (W.diagram_symm _ _ _ _ ht) hgood) (hW0 j.1)
     refine infra_79s_dEq_transport e3 (Equiv.sumCongr eQ.symm (Equiv.refl ι)) ?_ ?_
     · rintro (k | c)
-      · simp [typeJoint, General.infra_612_anchored]
+      · simp [typeJoint, infra_612_anchored]
       · rfl
     · rintro (k | c) <;> rfl
 

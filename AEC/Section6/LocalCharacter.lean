@@ -62,42 +62,16 @@ theorem seqJoint_pushOcc {idx ι : Type u} {X Y : SystemObject K oneVertexShape}
 
 /-! ## Same-level chains -/
 
-/-- An increasing chain of objects at one eligible level, indexed by a nonzero limit
-ordinal, together with a cocone whose legs jointly cover the union. -/
-structure SameLevelChain (P : SingleModelData K) {μ : Cardinal.{u}}
-    (hμ : μ ∈ P.eligible) where
-  δ : Ordinal.{u}
-  hlim : (0 : Ordinal.{u}) < δ ∧ Order.IsSuccLimit δ
-  obj : (i : Ordinal.{u}) → i < δ → P.scheme.Object μ hμ
-  le : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ), i ≤ j →
-    SystemArrow K oneVertexShape
-      (P.scheme.asSystem hμ (obj i hi)) (P.scheme.asSystem hμ (obj j hj))
-  le_arrow : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hij : i ≤ j),
-    P.scheme.permitted (X := obj i hi) (Y := obj j hj) (le hi hj hij)
-  le_comp : ∀ {i j k : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hk : k < δ)
-    (hij : i ≤ j) (hjk : j ≤ k),
-    SystemArrow.comp (le hi hj hij) (le hj hk hjk) = le hi hk (hij.trans hjk)
-  unionObj : P.scheme.Object μ hμ
-  toUnion : ∀ (i : Ordinal.{u}) (hi : i < δ),
-    SystemArrow K oneVertexShape
-      (P.scheme.asSystem hμ (obj i hi)) (P.scheme.asSystem hμ unionObj)
-  toUnion_arrow : ∀ i (hi : i < δ),
-    P.scheme.permitted (X := obj i hi) (Y := unionObj) (toUnion i hi)
-  toUnion_comp : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hij : i ≤ j),
-    SystemArrow.comp (le hi hj hij) (toUnion j hj) = toUnion i hi
-  joint : ∀ x : Occurrence K oneVertexShape (P.scheme.asSystem hμ unionObj),
-    ∃ i : Ordinal.{u}, ∃ hi : i < δ,
-      ∃ y : Occurrence K oneVertexShape (P.scheme.asSystem hμ (obj i hi)),
-        pushOcc (toUnion i hi) y = x
+
 
 namespace SameLevelChain
 
 variable {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
 
-theorem cof_aleph0 (C : SameLevelChain P hμ) : aleph0 ≤ C.δ.cof :=
+theorem cof_aleph0 (C : SameLevelChain P.scheme hμ) : aleph0 ≤ C.δ.cof :=
   aleph0_le_cof_iff.mpr (one_lt_cof_iff.mpr C.hlim.2)
 
-theorem toUnion_le_apply (C : SameLevelChain P hμ)
+theorem toUnion_le_apply (C : SameLevelChain P.scheme hμ)
     {i j : Ordinal.{u}} (hi : i < C.δ) (hj : j < C.δ) (hij : i ≤ j)
     (y : Occurrence K oneVertexShape (P.scheme.asSystem hμ (C.obj i hi))) :
     pushOcc (C.toUnion j hj) (pushOcc (C.le hi hj hij) y) =
@@ -106,21 +80,21 @@ theorem toUnion_le_apply (C : SameLevelChain P hμ)
   exact congrArg (fun e => pushOcc e y) (C.toUnion_comp hi hj hij)
 
 /-- A stage and a preimage for one union element. -/
-structure PointPre (C : SameLevelChain P hμ)
+structure PointPre (C : SameLevelChain P.scheme hμ)
     (x : Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj)) where
   i : Ordinal.{u}
   hi : i < C.δ
   y : Occurrence K oneVertexShape (P.scheme.asSystem hμ (C.obj i hi))
   push_eq : pushOcc (C.toUnion i hi) y = x
 
-theorem PointPre.nonempty (C : SameLevelChain P hμ)
+theorem PointPre.nonempty (C : SameLevelChain P.scheme hμ)
     (x : Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj)) :
     Nonempty (C.PointPre x) := by
   obtain ⟨i, hi, y, hy⟩ := C.joint x
   exact ⟨⟨i, hi, y, hy⟩⟩
 
 /-- One stage containing a whole row of the chain, with chosen preimages. -/
-structure RowPre (C : SameLevelChain P hμ) {idx : Type u}
+structure RowPre (C : SameLevelChain P.scheme hμ) {idx : Type u}
     (fam : idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj)) where
   i : Ordinal.{u}
   hi : i < C.δ
@@ -132,7 +106,7 @@ end SameLevelChain
 /-- Fewer than `cf(δ)` union elements lie in a single stage. -/
 theorem infra_613_bounded_in_stage
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    (C : SameLevelChain P hμ) {ι : Type u}
+    (C : SameLevelChain P.scheme hμ) {ι : Type u}
     (t : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj))
     (hι : #ι < C.δ.cof) :
     ∃ i : Ordinal.{u}, ∃ hi : i < C.δ,
@@ -151,7 +125,7 @@ theorem infra_613_bounded_in_stage
 
 theorem SameLevelChain.rowPre_nonempty
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    (C : SameLevelChain P hμ) {idx : Type u}
+    (C : SameLevelChain P.scheme hμ) {idx : Type u}
     (fam : idx → Occurrence K oneVertexShape (P.scheme.asSystem hμ C.unionObj))
     (hidx : #idx < C.δ.cof) : Nonempty (C.RowPre fam) := by
   obtain ⟨i, hi, t0, ht0⟩ := infra_613_bounded_in_stage C fam hidx
@@ -228,7 +202,7 @@ theorem infra_613_stage_majority
 
 theorem infra_613_trap_in_stage
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    (C : SameLevelChain P hμ)
+    (C : SameLevelChain P.scheme hμ)
     (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
     (seq : ApproximationSequence p)
     (hidxCof : #p.idx < C.δ.cof) (hidxμ : #p.idx < μ) (hτμ : seq.τ < μ)
@@ -416,7 +390,7 @@ theorem infra_613_trap_in_stage
 
 theorem infra_613_cocone_arrow
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    (C : SameLevelChain P hμ)
+    (C : SameLevelChain P.scheme hμ)
     {X : P.scheme.Object μ hμ}
     (g : SystemArrow K oneVertexShape
       (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ (C.obj 0 C.hlim.1)))

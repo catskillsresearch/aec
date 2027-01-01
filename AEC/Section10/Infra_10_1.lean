@@ -267,7 +267,7 @@ theorem infra_10_1_moved_realization {K : AbstractElementaryClass.{u}} {S : Syst
   -- in the free lift, the lifted coordinate equals the query point
   have hR : General.infra_612_anchored e qB.incl qB.val Z (Sum.inl i) =
       General.infra_612_anchored e qB.incl qB.val Z (Sum.inr PUnit.unit) := by
-    simp only [General.infra_612_anchored, Z, hi, Equiv.apply_symm_apply]
+    simp only [General.infra_612_anchored, infra_612_anchored, Z, hi, Equiv.apply_symm_apply]
     exact (congrArg (Sigma.mk (qB.val j).1) hy).symm
   have h2 : ∀ ρ (hρ : ρ ∈ W.eligible), #(p.idx ⊕ PUnit.{u + 1}) < ρ := by
     intro ρ hρ

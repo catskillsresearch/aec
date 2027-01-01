@@ -238,7 +238,7 @@ noncomputable def infra_78_partialChain {δ : (Order.succ ρ).ord.ToType}
     (l : ∀ j, SystemArrow K oneVertexShape (P.scheme.asSystem hκ (X j)) (P.scheme.asSystem hκ U))
     (hl : ∀ {a b : Set.Iio δ} (h : a ≤ b), SystemArrow.comp (sX h) (l b) = l a)
     (hcov : ∀ x : U.model.carrier, ∃ j y, (l j).onVertex PUnit.unit y = x) :
-    SameLevelChain P hκ where
+    SameLevelChain P.scheme hκ where
   δ := (Ordinal.ToType.toOrd δ).1
   hlim := infra_78_stg_ord_limit δ hδ
   obj α hα := X ⟨infra_78_stg δ α hα, infra_78_stg_lt δ α hα⟩

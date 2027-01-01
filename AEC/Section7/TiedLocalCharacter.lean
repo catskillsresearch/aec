@@ -274,7 +274,7 @@ theorem infra_78_exists_trappable_seq
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P hμ)
+    (C : SameLevelChain P.scheme hμ)
     (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ)
     {τ₀ : Cardinal.{u}} (hτ₀ : ℵ₀ ≤ τ₀) (hτ₀μ : τ₀ < μ) :
@@ -351,7 +351,7 @@ theorem infra_78_tied_local_bounded
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P hμ)
+    (C : SameLevelChain P.scheme hμ)
     (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof)
     {τ₀ : Cardinal.{u}} (hτ₀ : ℵ₀ ≤ τ₀) (hτ₀μ : τ₀ < μ) :
@@ -475,7 +475,7 @@ theorem infra_78_tied_local
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P hμ)
+    (C : SameLevelChain P.scheme hμ)
     (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof) :
     ∃ i : Ordinal.{u}, ∃ hi : i < C.δ,
@@ -572,7 +572,7 @@ theorem infra_78_tied_continuity
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P hμ)
+    (C : SameLevelChain P.scheme hμ)
     (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof)
     (X : P.scheme.Object μ hμ)
@@ -752,7 +752,7 @@ theorem infra_78_fixed_list_eventually_free
     (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
     {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (hrec : μ ∈ recursionClosedLevels P σ) (hσSucc : Order.succ σ ≤ μ)
-    (C : SameLevelChain P hμ)
+    (C : SameLevelChain P.scheme hμ)
     (p : TupleOver K oneVertexShape P.scheme hμ C.unionObj)
     (hνμ : p.ν = μ) (hidx : #p.idx ≤ σ) (hcof : #p.idx < C.δ.cof) :
     ∃ j : Ordinal.{u}, ∃ _hj : j < C.δ, ∀ (i k : Ordinal.{u}) (hi : i < C.δ) (hk : k < C.δ),

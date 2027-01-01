@@ -72,58 +72,9 @@ def LevelClosure.tail {S : SystemShape.{u}} {W : WorkingScheme K S} {T : Set Car
     (C : LevelClosure W T) : Set Cardinal.{u} :=
   closureTail C.P T
 
-/-- The joint of a free lift with a query from its base, read on the source index of `q`. -/
-def infra_612_anchored {qIdx yIdx ι : Type u} {XB XY : SystemObject K S}
-    (e : qIdx ≃ yIdx) (incl : SystemArrow K S XB XY)
-    (val : yIdx → Occurrence K S XY)
-    (Z : ι → Occurrence K S XB) : qIdx ⊕ ι → Occurrence K S XY
-  | Sum.inl i => val (e i)
-  | Sum.inr j => ⟨(Z j).1, incl.onVertex (Z j).1 (Z j).2⟩
-
-/-- A parameter list `Z` in `B` is a sequence-move of `Z₀` in `A` when every copy of the
-approximation family keeps its diagram. -/
-def infra_73_isMove
-    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    {q : TupleOver K S W hμ A}
-    (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ B))
-    (Z0 : ι → Occurrence K S (W.asSystem hμ A)) : Prop :=
-  ∀ i : seq.κIndex,
-    W.DiagramEq (X := A) (Y := B)
-      (seqJoint (seq.family i) Z0)
-      (seqJoint
-        (fun j => ⟨(seq.family i j).1, f.onVertex (seq.family i j).1 (seq.family i j).2⟩)
-        Z)
-
-/-- English free evaluation: on a long approximation sequence, every small sequence-move
-`Z` of `Z₀` is answered by `q` on `Z₀`. The moved list `pushParams f Z₀` is what an
-extension automatically matches; the clause here is the original query `Z`.
-
-`SameDiagramAt` does not concatenate. A `DiagramEq` is one strong map of the hulls
-matching that list (`SameStrongClass`), and `preserves_atomic` sees equalities only
-inside the list. Separate equalities of a head and a tail therefore do not yield the
-joint, so `DiagramEq (Sum.elim xs xs') (Sum.elim ys ys')` is not available from
-`DiagramEq xs ys` and `DiagramEq xs' ys'`. The gap in `IsTiedFree` is exactly that
-joint: `hExt` matches `typeJoint q Z₀` with `anchored (pushParams f Z₀)`, while a
-sequence-move only identifies the parameter lists `Z₀` and `Z`. -/
-def IsTiedFree
-    {S : SystemShape.{u}} {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (q : TupleOver K S W hμ A)
-    (qB : TupleOver K S W hμ B)
-    (eB : q.idx ≃ qB.idx) : Prop :=
-  ∀ (seq : ApproximationSequence q) {ι : Type u}
-    (Z : ι → Occurrence K S (W.asSystem hμ B))
-    (Z0 : ι → Occurrence K S (W.asSystem hμ A)),
-    seq.τ + ℵ₀ < #(seq.κIndex) →
-    #ι ≤ seq.τ → #ι < μ →
-    infra_73_isMove f seq Z Z0 →
-    W.DiagramEq (X := q.host) (Y := qB.host)
-      (typeJoint (p := q) Z0)
-      (infra_612_anchored eB qB.incl qB.val Z)
+abbrev infra_612_anchored := @AEC.infra_612_anchored
+abbrev infra_73_isMove := @AEC.infra_73_isMove
+abbrev IsTiedFree := @AEC.IsTiedFree
 
 /-- A **mixed-level sequence-move**: `Z` (in `B`, level `μ`) and `Z0` (in `A`, level `ν`) are
 answered alike by every member of the approximation sequence, pushed along `f : A → B`. -/
@@ -250,33 +201,7 @@ def infra_75_jointOver {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {X Y : W.Ob
     | Sum.inl k => x.val k
     | Sum.inr k => x.incl.mapOcc (b k)
 
-/-- An increasing chain of objects at one eligible level, indexed by a nonzero limit
-ordinal, together with a cocone whose legs jointly cover the union. -/
-structure SameLevelChain {S : SystemShape.{u}} (W : WorkingScheme K S) {μ : Cardinal.{u}}
-    (hμ : μ ∈ W.eligible) where
-  δ : Ordinal.{u}
-  hlim : (0 : Ordinal.{u}) < δ ∧ Order.IsSuccLimit δ
-  obj : (i : Ordinal.{u}) → i < δ → W.Object μ hμ
-  le : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ), i ≤ j →
-    SystemArrow K S
-      (W.asSystem hμ (obj i hi)) (W.asSystem hμ (obj j hj))
-  le_arrow : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hij : i ≤ j),
-    W.permitted (X := obj i hi) (Y := obj j hj) (le hi hj hij)
-  le_comp : ∀ {i j k : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hk : k < δ)
-    (hij : i ≤ j) (hjk : j ≤ k),
-    SystemArrow.comp (le hi hj hij) (le hj hk hjk) = le hi hk (hij.trans hjk)
-  unionObj : W.Object μ hμ
-  toUnion : ∀ (i : Ordinal.{u}) (hi : i < δ),
-    SystemArrow K S
-      (W.asSystem hμ (obj i hi)) (W.asSystem hμ unionObj)
-  toUnion_arrow : ∀ i (hi : i < δ),
-    W.permitted (X := obj i hi) (Y := unionObj) (toUnion i hi)
-  toUnion_comp : ∀ {i j : Ordinal.{u}} (hi : i < δ) (hj : j < δ) (hij : i ≤ j),
-    SystemArrow.comp (le hi hj hij) (toUnion j hj) = toUnion i hi
-  joint : ∀ x : Occurrence K S (W.asSystem hμ unionObj),
-    ∃ i : Ordinal.{u}, ∃ hi : i < δ,
-      ∃ y : Occurrence K S (W.asSystem hμ (obj i hi)),
-        (toUnion i hi).mapOcc y = x
+abbrev SameLevelChain := @AEC.SameLevelChain
 
 /-- **Definition 7.7 at one level.** The continuity clause of Definition 7.7 at the eligible
 level `μ'` (aec.tex 2928): along a same-level chain at `μ'` starting over `A`, stage-wise tied
@@ -312,101 +237,15 @@ section chain
 variable {S : SystemShape.{u}} {W : WorkingScheme K S}
   {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
 
-/-- **Definition 7.10 (list-linked, tied).** A witnessing chain for the list `L = (bᵢ)_{i<δ}`
-over `A`: stages `M_j` (`j ≤ δ`) with `M_0 = A`, continuous at limits, `bᵢ ∈ M_j` for every
-`j > i`, `tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr_{Mᵢ}` (tied), and the configuration coupled with `L` in one
-ambient `top`. -/
-structure TiedListWitnessingChain (L : TupleList W hμ A) [LinearOrder L.δ] where
-  stage : WithTop L.δ → W.Object μ hμ
-  into : ∀ j, SystemArrow K S (W.asSystem hμ A)
-    (W.asSystem hμ (stage j))
-  into_arrow : ∀ j, W.permitted (X := A) (Y := stage j) (into j)
-  step : ∀ {i j : WithTop L.δ}, i ≤ j →
-    SystemArrow K S (W.asSystem hμ (stage i)) (W.asSystem hμ (stage j))
-  step_arrow : ∀ {i j : WithTop L.δ} (h : i ≤ j),
-    W.permitted (X := stage i) (Y := stage j) (step h)
-  step_comp : ∀ {i j k : WithTop L.δ} (hij : i ≤ j) (hjk : j ≤ k) (v : S.Vertex),
-    ((step hjk).onVertex v).comp ((step hij).onVertex v) = (step (hij.trans hjk)).onVertex v
-  into_step : ∀ {i j : WithTop L.δ} (h : i ≤ j) (v : S.Vertex),
-    ((step h).onVertex v).comp ((into i).onVertex v) = (into j).onVertex v
-  /-- `M_0 = A`: the first stage is `A` itself. -/
-  first : ∀ i, (∀ k, i ≤ k) → ∀ v, Function.Bijective ((into i).onVertex v)
-  /-- Continuity: at a stage that is neither first nor a successor, `M_j = ⋃_{i<j} M_i`. -/
-  continuous : ∀ j, (∀ i, ¬ i ⋖ j) → (∃ i, i < j) →
-    ∀ v (x : ((W.asSystem hμ (stage j)).obj v).carrier),
-      ∃ i, ∃ h : i < j, ∃ y, (step h.le).onVertex v y = x
-  /-- The ambient coupling the whole chain with the list. -/
-  top : W.Object μ hμ
-  toTop : SystemArrow K S (W.asSystem hμ (stage ⊤)) (W.asSystem hμ top)
-  toTop_arrow : W.permitted (X := stage ⊤) (Y := top) toTop
-  listToTop : SystemArrow K S (W.asSystem hμ L.host) (W.asSystem hμ top)
-  listToTop_arrow : W.permitted (X := L.host) (Y := top) listToTop
-  comm_A : ∀ v, (toTop.onVertex v).comp ((into ⊤).onVertex v) =
-    (listToTop.onVertex v).comp (L.incl.onVertex v)
-  /-- `bᵢ` lies in every stage `M_j`, `j > i`. -/
-  mark : ∀ (i : L.δ) (j : WithTop L.δ), (i : WithTop L.δ) < j →
-    L.indexAt i → Occurrence K S (W.asSystem hμ (stage j))
-  mark_step : ∀ (i : L.δ) {j k : WithTop L.δ} (hj : (i : WithTop L.δ) < j) (hjk : j ≤ k)
-    (a : L.indexAt i), (step hjk).mapOcc (mark i j hj a) = mark i k (lt_of_lt_of_le hj hjk) a
-  /-- The mark is the list entry, in the common ambient. -/
-  mark_spec : ∀ (i : L.δ) (a : L.indexAt i),
-    toTop.mapOcc (mark i ⊤ (WithTop.coe_lt_top i) a) = listToTop.mapOcc (L.val i a)
-  /-- `tp(bᵢ/Mᵢ) = tp(bᵢ/A)^fr_{Mᵢ}`, tied (Theorem 6.10's free lift). -/
-  free : ∀ i : L.δ,
-    IsTiedFree (into (i : WithTop L.δ))
-      ((asTuple (step (le_top : (i : WithTop L.δ) ≤ ⊤)) (step_arrow _)
-          (mark i ⊤ (WithTop.coe_lt_top i))).restrict (into (i : WithTop L.δ)) (into_arrow _))
-      (asTuple (step (le_top : (i : WithTop L.δ) ≤ ⊤)) (step_arrow _)
-        (mark i ⊤ (WithTop.coe_lt_top i)))
-      (Equiv.refl _)
+abbrev TiedListPreChain := @AEC.TiedListPreChain
+abbrev TiedListWitnessingChain := @AEC.TiedListWitnessingChain
 
-/-- **Definition 7.10 (tied).** The list is product-independent over `A` when each finite
-sublist (injective selection) has the tied product (`IsFiniteProductTied`, Proposition 6.12) of
-its marginal types over `A`. -/
 def ProductIndependentTied (L : TupleList W hμ A) : Prop :=
   ∀ (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix →
     ∃ (joint : TupleOver K S W hμ A)
       (E : (Σ i, (L.one (ix i)).idx) ≃ joint.idx),
       IsFiniteProductTied n (fun i => L.one (ix i)) joint E ∧
       SameGaloisType (L.subConcat n ix) joint E (Equiv.refl joint.idx)
-
-namespace TiedListWitnessingChain
-
-variable {L : TupleList W hμ A} [LinearOrder L.δ]
-
-/-- **Definition 7.10.** All-dominated increments: `M_{i+1}` is all-dominated over `Mᵢ + bᵢ`. -/
-def AllDominatedIncrement (C : TiedListWitnessingChain L) : Prop :=
-  ∀ (i : L.δ) (j : WithTop L.δ) (h : (i : WithTop L.δ) ⋖ j),
-    AllDominated (C.step h.le) (C.step_arrow h.le) (L.indexAt i) (C.mark i j h.lt)
-
-/-- The finite selection `(b_{ix s})_s` of marks, as a tuple over `A` hosted with a coupled
-tuple `x` over `M_δ`. -/
-def selectionOver (C : TiedListWitnessingChain L)
-    (x : TupleOver K S W hμ (C.stage ⊤)) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K S W hμ A where
-  ν := x.ν
-  hν := x.hν
-  host := x.host
-  incl := SystemArrow.comp (C.into ⊤) x.incl
-  incl_arrow := W.comp (C.into ⊤) x.incl (C.into_arrow ⊤) x.incl_arrow
-  idx := Σ s : Fin n, L.indexAt (ix s)
-  val := fun p => x.incl.mapOcc (C.mark (ix p.1) ⊤ (WithTop.coe_lt_top _) p.2)
-
-/-- Joint of a coupled tuple `x` with a finite selection of marks, over `A`. -/
-def jointWith (C : TiedListWitnessingChain L)
-    (x : TupleOver K S W hμ (C.stage ⊤)) (n : ℕ)
-    (ix : Fin n → L.δ) : TupleOver K S W hμ A where
-  ν := x.ν
-  hν := x.hν
-  host := x.host
-  incl := SystemArrow.comp (C.into ⊤) x.incl
-  incl_arrow := W.comp (C.into ⊤) x.incl (C.into_arrow ⊤) x.incl_arrow
-  idx := x.idx ⊕ (Σ s : Fin n, L.indexAt (ix s))
-  val := fun
-    | Sum.inl k => x.val k
-    | Sum.inr p => x.incl.mapOcc (C.mark (ix p.1) ⊤ (WithTop.coe_lt_top _) p.2)
-
-end TiedListWitnessingChain
 
 end chain
 
