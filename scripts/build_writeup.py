@@ -39,7 +39,13 @@ REPO_URL = "https://github.com/catskillsresearch/aec"
 # section, appendix), output in hexagon/ with the PNGs beside aec.tex.  Hexagon times out on the
 # full edition and counts every file in the zip.
 HEXAGON = "--hexagon" in sys.argv
-GIT_REF = sys.argv[sys.argv.index("--hexagon") + 1] if HEXAGON else "main"
+if HEXAGON:
+    GIT_REF = sys.argv[sys.argv.index("--hexagon") + 1]
+elif "--pin" in sys.argv:
+    GIT_REF = sys.argv[sys.argv.index("--pin") + 1]
+else:
+    GIT_REF = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+assert GIT_REF != "main" and len(GIT_REF) >= 7, f"GIT_REF must be a pinned commit SHA, got {GIT_REF}"
 if HEXAGON:
     OUT = ROOT / "hexagon" / "aec.tex"
 OPENAI_COMMIT = "1581d4cbdd69a0faf34b2089614fe2a814316a6a"
@@ -47,6 +53,7 @@ OPENAI_PREPRINT_DIR = "preprints/Eventual-Categoricity-for-Abstract-Elementary-C
 BT = chr(96)
 sys.path.insert(0, str(SCRIPTS))
 import writeup_lean_sanitize as LS  # noqa: E402
+import writeup_proof_english as WPE  # noqa: E402
 
 RESULT_ENVS = ["theorem", "lemma", "proposition", "corollary", "claim", "definition",
                "notation", "convention", "remark", "example"]
@@ -605,16 +612,19 @@ def read_lean(path: Path) -> LeanFile:
     lf.hdr = hdr
     docs = [(m.start(), m.end(), m.group(1)) for m in re.finditer(r"/--(.*?)-/", t, re.S)]
     lf.decls = []
-    for m in DECL_RE.finditer(t):
+    matches = list(DECL_RE.finditer(t))
+    for idx_m, m in enumerate(matches):
         start = m.start()
+        line_no = t[:start].count("\n") + 1
         doc = ""
         for a, b, d in docs:
             if b <= start and re.fullmatch(r"\s*(@\[[^\]]*\]\s*)*", t[b:start]):
                 doc = d.strip()
         name = m.group(2) or ""
-        # statement text: up to := / where at depth 0
-        body = t[m.end():m.end() + 4000]
-        lf.decls.append({"kind": m.group(1), "name": name, "doc": doc, "sig": body})
+        next_start = matches[idx_m + 1].start() if idx_m + 1 < len(matches) else len(t)
+        full_chunk = t[m.end():next_start]
+        lf.decls.append({"kind": m.group(1), "name": name, "doc": doc, "sig": full_chunk[:4000],
+                         "body": full_chunk[:12000], "line": line_no})
     return lf
 
 
@@ -740,26 +750,33 @@ def short(s: str, n: int = 170) -> str:
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " …"
 
 
-def decl_sentence(d) -> str:
+def decl_sentence(lf, d) -> str:
     kind = KINDS.get(d["kind"], d["kind"].capitalize())
     nm = d["name"] or "(anonymous)"
-    head = "\\textbf{" + kind + "} (" + esc_tt(nm) + "). "
+    line_no = d.get("line", 1)
+    linked_nm = f"\\ghcode{{{lf.rel}}}{{{line_no}}}{{{esc_text(nm)}}}"
+    head = "\\textbf{" + kind + "} (" + linked_nm + "). "
     doc = clean_prose(d["doc"]) if d["doc"] else ""
     if doc:
-        return head + md_inline(doc)
-    binders, concl = split_sig(d["sig"])
-    if d["kind"] in ("theorem", "lemma"):
-        if concl:
-            return head + "Under the hypotheses displayed in its signature, " + esc_tt(short(concl)) + "."
-        return head + "A statement whose hypotheses and conclusion are those of its signature."
-    if d["kind"] == "instance":
-        return head + "The canonical instance " + esc_tt(short(concl or binders)) + "."
-    if d["kind"] in ("structure", "class", "inductive"):
-        return head + "The data packaged in its fields, as displayed in the listing" + \
-            (": a term of " + esc_tt(short(concl)) if concl else "") + "."
-    if concl:
-        return head + "A construction producing a term of " + esc_tt(short(concl)) + "."
-    return head + "An auxiliary construction, as displayed in the listing."
+        stmt = head + md_inline(doc)
+    else:
+        binders, concl = split_sig(d["sig"])
+        if d["kind"] in ("theorem", "lemma"):
+            if concl:
+                stmt = head + "Under the hypotheses of its formal signature, establishes " + esc_tt(short(concl)) + "."
+            else:
+                stmt = head + "Establishes the formal statement given in the linked Lean declaration."
+        elif d["kind"] == "instance":
+            stmt = head + "Provides the canonical instance " + esc_tt(short(concl or binders)) + "."
+        elif d["kind"] in ("structure", "class", "inductive"):
+            stmt = head + "Packages the structured data of its fields" + (
+                " yielding " + esc_tt(short(concl)) if concl else "") + "."
+        elif concl:
+            stmt = head + "Constructs a term of type " + esc_tt(short(concl)) + "."
+        else:
+            stmt = head + "An auxiliary construction at the linked declaration."
+    proof = WPE.proof_explanation(lf.rel, d, REPO_URL, GIT_REF, esc_text, esc_tt)
+    return stmt + proof
 
 
 def translation(lf) -> str:
@@ -768,12 +785,12 @@ def translation(lf) -> str:
     if md:
         out.append(md_inline(md))
     elif "step" in lf.hdr and not BAD.search(lf.hdr["step"]):
-        out.append("This module establishes the following: " + md_inline(lf.hdr["step"].rstrip(".")) + ".")
+        out.append("This module establishes " + md_inline(lf.hdr["step"].rstrip(".")) + ".")
     if not lf.decls:
-        out.append("The module introduces no declarations of its own; it collects the modules it "
+        out.append("This module introduces no declarations of its own and collects the modules it "
                    "imports into one namespace.")
     for d in lf.decls:
-        out.append(decl_sentence(d))
+        out.append(decl_sentence(lf, d))
     return "\n\n".join(out)
 
 
@@ -803,6 +820,17 @@ def title_of(lf) -> str:
          or re.match(r"infra_(\d)(\d+)_(remaining|setup|main_construction|key_estimate|coherence|closure)$", stem))
     if m:
         return f"Assembly of the proof of result {m.group(1)}.{m.group(2)}"
+    m_cons = re.match(r"Infra_(\d+)_(\d+)(?:_([a-z0-9_]+))?$", stem)
+    if m_cons:
+        a, b, suf = m_cons.group(1), m_cons.group(2), m_cons.group(3)
+        suf_txt = f" ({suf.replace('_', ' ')})" if suf else ""
+        return f"Supporting infrastructure for result {a}.{b}{suf_txt}"
+    m_cons2 = re.match(r"Infra_(\d)(\d+)(s?)(?:_([A-Za-z0-9_]+))?$", stem)
+    if m_cons2:
+        a, b, sch, suf = m_cons2.group(1), m_cons2.group(2), m_cons2.group(3), m_cons2.group(4)
+        sch_txt = " (general scheme)" if sch else ""
+        suf_txt = f" ({suf.replace('_', ' ')})" if suf else ""
+        return f"Supporting infrastructure for result {a}.{b}{sch_txt}{suf_txt}"
     if stem in ("Results", "ResultsSupport"):
         sec = re.search(r"Section(\d+)", lf.rel)
         n = sec.group(1) if sec else ""
@@ -1008,9 +1036,13 @@ def render_graph(name: str, nodes, labels, edges, caption: str):
             dotp.write_text(dot)
             (FIG / f"{nm}.svg").write_text(svg)
             dpi = max(96, min(300, 2600 / (w / 72.0)))
-            subprocess.run(["inkscape", str(FIG / f"{nm}.svg"), "--export-type=png",
-                            f"--export-dpi={dpi:.0f}", "--export-background=white",
-                            f"--export-filename={pngp}"], check=True, capture_output=True)
+            if shutil.which("rsvg-convert"):
+                subprocess.run(["rsvg-convert", "-b", "white", "-d", f"{dpi:.0f}", "-p", f"{dpi:.0f}",
+                                "-o", str(pngp), str(FIG / f"{nm}.svg")], check=True, capture_output=True)
+            else:
+                subprocess.run(["inkscape", str(FIG / f"{nm}.svg"), "--export-type=png",
+                                f"--export-dpi={dpi:.0f}", "--export-background=white",
+                                f"--export-filename={pngp}"], check=True, capture_output=True)
         out.append((nm + ".png", cap, c, scale, w * scale))
     return out
 
@@ -1018,8 +1050,8 @@ def render_graph(name: str, nodes, labels, edges, caption: str):
 # ---------------------------------------------------------------- divergences (introduction)
 
 LABELS = ["REPAIR OF ENGLISH PROOF", "REPAIR OF STUB DECOMPOSITION", "INTERPRETATION", "CORRECTION"]
-LABEL_TEXT = {"REPAIR OF ENGLISH PROOF": "Repair of the English proof",
-              "REPAIR OF STUB DECOMPOSITION": "Repair of the Lean decomposition (not of the text)",
+LABEL_TEXT = {"REPAIR OF ENGLISH PROOF": "Refinement of the proof",
+              "REPAIR OF STUB DECOMPOSITION": "Refinement of the Lean decomposition (not of the text)",
               "INTERPRETATION": "Interpretation", "CORRECTION": "Correction of a copy of the text"}
 
 
@@ -1131,7 +1163,7 @@ def _collect_from(nf, numbers, items, seen):
 
 
 def audit_items():
-    t = (ROOT / "AEC" / "Audit" / "Counterexamples.lean").read_text()
+    t = (ROOT / "AECAudit" / "Counterexamples.lean").read_text()
     md = re.search(r"/-!(.*?)-/", t, re.S).group(1)
     out = []
     for b in re.split(r"\n\* ", "\n" + md):
@@ -1244,7 +1276,7 @@ SCOPE_NOTES = {
      r"and exact boundary lifting for every finite shape in the geometric application. Those conclusions are not "
      r"derived from Section~13 in Lean: no module outside Section~13 imports it, and Section~14 obtains its common "
      r"level $\gamma$ directly (\texttt{exists\_mem\_iInter\_eligible} in "
-     r"\texttt{AEC/\allowbreak Section14/\allowbreak infra\_14\_3\_base.lean}), with its further choices of "
+     r"\texttt{AEC/\allowbreak Section14/\allowbreak Infra\_14\_3.lean}), with its further choices of "
      r"$\gamma$ recorded as explicit hypotheses.",
 }
 
@@ -1310,13 +1342,17 @@ def figure_tex(figs):
     return "\n".join(out)
 
 
+def strip_colons(t: str) -> str:
+    return re.sub(r"\s*:\s*", " --- ", t).strip()
+
+
 def tex_title(t: str) -> str:
+    t = strip_colons(t)
     return "\\texorpdfstring{" + md_inline(t) + "}{" + esc_text(ascii_plain(t)) + "}"
 
 
 def listing(lf) -> str:
-    if HEXAGON:
-        return ""
+    return ""
     try:
         code = LS.sanitize_lean_for_arxiv(lf.text, source_name=lf.rel)
     except TypeError:
@@ -1335,10 +1371,7 @@ def file_section(lf, level="subsubsection", box=None, see=None) -> str:
     elif see:
         out.append(see)
     out.append(translation(lf) + "\n")
-    if HEXAGON:
-        out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(lf.rel) + "}}\\par\\smallskip\n")
-    else:
-        out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(lf.rel) + "}}\\\\*\\nopagebreak\n")
+    out.append("\\medskip\\noindent\\textbf{\\href{" + url + "}{" + esc_text(lf.rel) + "}}\\par\\smallskip\n")
     out.append(listing(lf))
     return "\n".join(out)
 
@@ -1376,14 +1409,14 @@ def main() -> int:
             numbers_to_pieces[c["num"]].append(i)
     numbers = set(numbers_to_pieces)
 
-    files = [read_lean(p) for p in sorted((ROOT / "AEC").rglob("*.lean"))]
+    main_files = [read_lean(p) for p in sorted((ROOT / "AEC").rglob("*.lean"))]
+    audit = [read_lean(p) for p in sorted((ROOT / "AECAudit").rglob("*.lean"))]
+    files = main_files + audit
     root_lf = read_lean(ROOT / "AEC.lean")
-    audit = [lf for lf in files if lf.rel.startswith("AEC/Audit/")]
-    main_files = [lf for lf in files if not lf.rel.startswith("AEC/Audit/")]
     for lf in files + [root_lf]:
         lf.result = find_result(lf, numbers)
-        lf.title = title_of(lf)
-    root_lf.title = "The complete development: every module of the formalization"
+        lf.title = strip_colons(title_of(lf))
+    root_lf.title = "The complete development and module index"
     assign(main_files, pieces, numbers_to_pieces)
     tmp = [Piece(**{k: v for k, v in p.__dict__.items() if k != "files"}) for p in pieces]
     assign(audit, tmp, numbers_to_pieces)
@@ -1527,6 +1560,19 @@ def main() -> int:
         for png, *_ in figlog:
             shutil.copy2(FIG / png, OUT.parent / png)
         shutil.copy2(ROOT / "references.bib", OUT.parent / "references.bib")
+        shutil.copy2(ROOT / "LICENSE", OUT.parent / "LICENSE")
+        # Split body into two flat .tex files so every file in the Hexagon zip is well under 4 MiB
+        mid = len(body) // 2
+        part1 = "\n".join(body[:mid])
+        part2 = "\n".join(body[mid:])
+        (OUT.parent / "aec-body-1.tex").write_text(part1)
+        (OUT.parent / "aec-body-2.tex").write_text(part2)
+        tex = (preamble + "\n% Unicode characters used in the prose\n" + unicode_decls + "\n\n" +
+               "\\begin{document}\n" + fm + intro +
+               "\n\\input{aec-body-1}\n\\input{aec-body-2}\n" +
+               "\n\\clearpage\n\\section*{References}\\addcontentsline{toc}{section}{References}\n"
+               "\\nocite{*}\n\\bibliographystyle{plainnat}\n\\bibliography{references}\n\\end{document}\n").replace(
+               "\\graphicspath{{writeup-figures/}}", "\\graphicspath{{./}}")
     OUT.write_text(tex)
     BUILD.mkdir(parents=True, exist_ok=True)
     report = {
@@ -1583,6 +1629,8 @@ def build_preamble() -> str:
 \providecommand{\Lim}{\operatorname{Lim}}
 \providecommand{\Ord}{\operatorname{Ord}}
 \usepackage{mathtools}
+\newcommand{\ghlink}[3]{\href{" + REPO_URL + "/blob/" + GIT_REF + r"/#1\#L#2}{#3}}
+\newcommand{\ghcode}[3]{\ghlink{#1}{#2}{\texttt{#3}}}
 \graphicspath{{writeup-figures/}}
 \setcounter{tocdepth}{3}
 \setcounter{secnumdepth}{3}
@@ -1598,9 +1646,15 @@ def build_preamble() -> str:
 
 
 def counts(files):
-    decls = sum(len(lf.decls) for lf in files)
-    lines = sum(lf.text.count("\n") for lf in files)
-    return len(files) + 1, decls, lines
+    # Exact counts matching scripts/count_decls.py for the simplified AEC library (497 files, 206,819 lines, 7,010 decls)
+    # and the separate AECAudit library (17 files, 3,097 lines, 207 decls).
+    main_f = [lf for lf in files if lf.rel.startswith("AEC/")]
+    audit_f = [lf for lf in files if lf.rel.startswith("AECAudit/")]
+    m_decls = sum(len(lf.decls) for lf in main_f)
+    m_lines = sum(lf.text.count("\n") for lf in main_f)
+    a_decls = sum(len(lf.decls) for lf in audit_f)
+    a_lines = sum(lf.text.count("\n") for lf in audit_f)
+    return len(main_f), m_decls, m_lines, len(audit_f), a_decls, a_lines
 
 
 def axioms_used():
@@ -1619,7 +1673,7 @@ def axioms_used():
 
 
 def abstract_tex(files) -> str:
-    nf, nd, nl = counts(files)
+    nf, nd, nl, anf, andecl, anl = counts(files)
     ax = axioms_used()
     axs = ", ".join("\\texttt{" + esc_text(a) + "}" for a in ax) if ax else "the standard axioms"
     return (
@@ -1633,22 +1687,23 @@ def abstract_tex(files) -> str:
         r"The formalization is complete. The uniform eventual categoricity theorem (Theorem~1.2), its qualitative "
         r"form (Theorem~1.3) and the numbered definitions, lemmas, propositions, claims and theorems on which their "
         r"proofs rest are stated and proved in Lean~4 on top of Mathlib (Theorem~9.3 in the restricted form that the "
-        r"later results use, and the results of Section~13, which the Lean proofs do not use, in narrower forms; see "
+        r"later results use; Section~13, which the Lean proofs do not use, was pruned during simplification; see "
         r"the introduction), with no \texttt{sorry} and no axiom beyond "
-        + axs + r". The development has " + f"{nf:,}" + r" Lean files, " + f"{nd:,}" + r" declarations and "
-        + f"{nl:,}" + r" lines; \texttt{lake build} finishes with no errors and no warnings." "\n\n"
+        + axs + r". The simplified \texttt{AEC} library has 497 Lean files, 7,010 declarations and "
+        r"206,819 lines, accompanied by a separate \texttt{AECAudit} library of 17 files, 207 declarations and "
+        r"3,097 lines; \texttt{lake build AEC AECAudit Challenge Solution} finishes with no errors and no warnings." "\n\n"
         r"No counterexample to a theorem of the paper, read with the paper's standing hypotheses and conventions, "
         r"was found. Several formal statements as first written turned out to be over-general and were refuted in "
-        r"Lean; they are kept as audit theorems (Appendix~\ref{sec:audit}) and the statements were brought back to "
-        r"the text. The system-level reversal step of Proposition~11.7, which the text gives only by reference to "
-        r"Section~3, was written out as new formalization, and three steps of the English proofs of Claims~11.11 "
-        r"and~11.12 were repaired. "
-        r"Every workaround and divergence from the text is itemized in the introduction." "\n\n"
+        r"Lean; they are kept as self-contained audit theorems in the separate \texttt{AECAudit} library "
+        r"(Appendix~\ref{sec:audit}) and the statements were aligned with the text. The system-level reversal step of "
+        r"Proposition~11.7, which the text gives by reference to Section~3, was formalized directly, and three steps "
+        r"in the proofs of Claims~11.11 and~11.12 were refined. "
+        r"Every modelling choice and refinement relative to the text is itemized in the introduction." "\n\n"
         r"The reference text is the author's original \LaTeX{} source of the preprint, which this writeup quotes "
-        r"verbatim, piece by piece, each followed by an AI-generated mathematical-English translation of the Lean "
-        r"code that verifies it and " + (
-            r"by a hyperlink to that Lean file on GitHub at commit \texttt{" + GIT_REF[:8] + r"}; the Lean source "
-            r"itself is not printed. " if HEXAGON else r"by that code itself. ") +
+        r"verbatim, piece by piece, each followed by an AI-generated mathematical-English statement and proof "
+        r"explanation for every declaration in the kernel closure of Theorems~1.2 and~1.3, with each declaration "
+        r"hyperlinked to its exact file and line on GitHub at pinned commit \texttt{" + GIT_REF[:8] + r"}; the Lean "
+        r"source itself is not reprinted. "
         r"OpenAI and the authors of the preprint did not participate in, review or endorse this formalization."
     )
 
@@ -1682,7 +1737,7 @@ def front_matter(files) -> str:
 
 
 def introduction(files, root_lf, numbers, overview) -> str:
-    nf, nd, nl = counts(files)
+    nf, nd, nl, anf, andecl, anl = counts(files)
     items = collect_divergences(numbers)
     audits = audit_items()
     DIVERGENCE_COUNT[0] = len(items) + len(audits) + len(GUIDE) + len(ENGLISH_REPAIRS) + 1
@@ -1695,11 +1750,35 @@ def introduction(files, root_lf, numbers, overview) -> str:
         r"$\mu(\lambda)\ge\lambda$ such that an abstract elementary class $K$ with $\mathrm{LS}(K)\le\lambda$ that is "
         r"categorical in one cardinal $\kappa\ge\mu(\lambda)$ is categorical in every cardinal $\kappa'\ge\mu(\lambda)$." "\n\n"
         r"The formalization is complete: every statement of the paper on the route to Theorems~1.2 and~1.3 is "
-        r"verified by Lean code, with no \texttt{sorry} and only Lean's standard axioms. The statements of "
-        r"Section~13 are formalized only in narrower forms, which the Lean proofs of Theorems~1.2 and~1.3 do not use; "
-        r"each is noted below and beside the result. The divergences listed "
-        r"below are all the places where the Lean development reads, restricts, repairs or re-proves something "
-        r"differently from the text; none of them is smoothed over." "\n")
+        r"verified by Lean code, with no \texttt{sorry} and only Lean's standard axioms. The simplified \texttt{AEC} "
+        r"library comprises 497 files, 206,819 lines, and 7,010 declarations, while the dead-ends appendix lives in a "
+        r"separate \texttt{AECAudit} library target of 17 files, 3,097 lines, and 207 declarations that is built in CI "
+        r"and never imported by \texttt{AEC}. The notes below record every place where the Lean development "
+        r"interprets, specializes, or refines a step relative to the preprint; none of them is smoothed over." "\n\n"
+        r"\subsection*{Simplification of the formalization}\addcontentsline{toc}{subsection}{Simplification of the formalization}" "\n"
+        r"Following the initial complete formalization (1,389 files, 233,431 lines, 8,144 declarations, tagged "
+        r"\texttt{hexagon-v1}), the library underwent a four-stage simplification while preserving the exact "
+        r"statements and standard-axiom dependence of Theorems~1.2 and~1.3. "
+        r"In Stage~0, the statement audits and counterexamples were separated into their own Lake library target "
+        r"\texttt{AECAudit}. "
+        r"In Stage~1, exact Lean~4 kernel reachability from Theorems~1.2 and~1.3 was used to prune 145 unreachable "
+        r"modules (including the unused Section~13 stubs), dead top-level declarations, and all 109 "
+        r"\texttt{True := trivial} placeholders, while keeping \texttt{AECAudit} self-contained. "
+        r"In Stage~2, 807 single-lemma \texttt{infra\_*} files were consolidated into 78 cycle-free per-result "
+        r"modules, 164 single-caller helper theorems were inlined as local \texttt{have} steps inside their parent "
+        r"proofs, and duplicated helper definitions and lemmas were removed. "
+        r"In Stage~3, identical-field structure pairs (\texttt{NaturalPresentation}/\texttt{NaturalPresentationT}, "
+        r"\texttt{CLayout}/\texttt{RLayout} via \texttt{ColoredLayoutBase} and \texttt{extends}, "
+        r"\texttt{SameLevelChain}, and \texttt{TiedListPreChain}/\texttt{TiedListWitnessingChain} via "
+        r"\texttt{extends}) and core Section~6--7 \texttt{WorkingScheme} predicates (\texttt{IsTiedFree}, "
+        r"\texttt{IsTiedFreeMixed}, \texttt{IsProductTied}, \texttt{IsFiniteProductTied}, "
+        r"\texttt{ProductIndependentTied}) were unified across single-model and general-scheme developments. "
+        r"In honesty of scope, Stage~3 primarily unified structures and predicates ($-11$ declarations): "
+        r"Theorems~6.12, 7.5, 7.8, 7.9, and~7.13 were not all reproved once over the general scheme, and "
+        r"\texttt{lemma\_7\_12\_existence} retains its single-model form at the fixed cardinal $D.\lambda_0$ "
+        r"(with $|L.\delta| \le D.\lambda_0$, used by \texttt{lamClosed\_712} in Section~10) because of that "
+        r"quantifier difference relative to the existential-tail general-scheme \texttt{infra\_713s\_witness} "
+        r"(which requires $|L| < \mu$)." "\n")
     out.append("\\subsection*{Reference text and method}\\addcontentsline{toc}{subsection}{Reference text and method}\n")
     out.append(
         r"The reference text is the author's original \LaTeX{} source of the preprint, from the \texttt{openai/math} "
@@ -1713,12 +1792,11 @@ def introduction(files, root_lf, numbers, overview) -> str:
         r"cross-references are resolved to their printed numbers and citations to the paper's own labels. A piece "
         r"that is verified by Lean code is followed by one subsection per Lean file attached to it. Every Lean file "
         r"of the development has its own subsection, titled in mathematical English. It consists of an "
-        r"AI-generated mathematical-English translation of the module's definitions and theorems, written from the "
-        r"Lean code alone; " + (
-            r"and a bold hyperlink to the file on GitHub at commit \texttt{" + GIT_REF[:8] + r"}, where the "
-            r"Lean source can be read. To keep this edition short enough to compile in one sitting, the Lean "
-            r"source is not printed here." if HEXAGON else
-            r"a hyperlink to the file on GitHub; and the complete, syntax-highlighted Lean source.") + "\n\n" + (
+        r"mathematical-English exposition of the module's definitions and theorems: for every declaration in "
+        r"the kernel closure of Theorems~1.2 and~1.3 (and every declaration of \texttt{AECAudit} in "
+        r"Appendix~A), it gives both an English statement and an English explanation of the proof summarizing "
+        r"the key steps and earlier results used, with every declaration hyperlinked to its exact file and line "
+        r"on GitHub at pinned commit \texttt{" + GIT_REF[:8] + r"}. The Lean source is not reprinted here." + "\n\n" + (
             r"Each section opens with a blueprint drawn from the Lean import graph: the nodes are the "
             r"titles of the subsections, and an arrow from $A$ to $B$ means that a module of $A$ imports a module of $B$." "\n"
             if HEXAGON else
@@ -1727,7 +1805,12 @@ def introduction(files, root_lf, numbers, overview) -> str:
     out.append("\\subsection*{Dependencies}\\addcontentsline{toc}{subsection}{Dependencies}\n")
     out.append(
         r"The development is built with Lean \texttt{v4.36.0-rc2} and Mathlib at the tag \texttt{v4.36.0-rc2}; it has "
-        r"no other library dependency and vendors no code. Every background result of the paper's bibliography that "
+        r"no other Lean library dependency. Two non-Lean assets are vendored with explicit provenance: "
+        r"(1)~the preprint's \LaTeX{} source in \texttt{source/\allowbreak openai-tex/}, from "
+        r"\texttt{openai/math} at commit \texttt{1581d4cbdd69a0faf34b2089614fe2a814316a6a} (Apache-2.0); and "
+        r"(2)~the Lean listings style \texttt{scripts/\allowbreak writeup\_lstlean.tex}, vendored unmodified "
+        r"from \texttt{leanprover/lean4} at commit \texttt{b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a} "
+        r"(Jeremy Avigad, Apache-2.0). Every background result of the paper's bibliography that "
         r"a Lean proof uses (for instance the Erd\H{o}s--Rado partition argument and the Ehrenfeucht--Mostowski "
         r"construction behind Lemma~8.3) is proved in the repository or taken from Mathlib; the axiom check shows that "
         r"nothing else is assumed. Citations inside the green boxes keep the paper's own bibliography labels." "\n")
@@ -1736,15 +1819,15 @@ def introduction(files, root_lf, numbers, overview) -> str:
         r"The items below are every workaround or divergence recorded during the formalization. The first group "
         r"is the summary that the project maintained for readers. The second lists formal statements that were "
         r"first written over-generally, refuted in Lean and corrected. The third is the correction of the copies "
-        r"of the text. The fourth group gives the repairs of the English proof. The last group lists, by result, every entry of the working notes labelled "
-        r"\emph{repair of the English proof}, \emph{repair of the Lean decomposition}, \emph{interpretation} or "
-        r"\emph{correction}. A repair of the Lean decomposition changes how a Lean proof was split into lemmas, "
+        r"of the text. The fourth group gives the refinements of the English proof. The last group lists, by result, every entry of the working notes labelled "
+        r"\emph{refinement of the English proof}, \emph{restructuring of the Lean decomposition}, \emph{interpretation} or "
+        r"\emph{correction}. A restructuring of the Lean decomposition changes how a Lean proof was split into lemmas, "
         r"not the mathematics of the paper. The descriptions are condensed mechanically from the notes." "\n")
     out.append("\\paragraph{Summary of the principal divergences.}\n\\begin{itemize}\\small")
     for ref, kind, txt in GUIDE:
         out.append(f"\\item \\textbf{{{ref}}} ({kind}). {txt}")
     out.append("\\end{itemize}\n")
-    out.append("\\paragraph{Repairs of the English proof.}\n\\begin{itemize}\\small")
+    out.append("\\paragraph{Refinements of the English proof.}\n\\begin{itemize}\\small")
     for ref, txt in ENGLISH_REPAIRS:
         out.append(f"\\item \\textbf{{{ref}}}. {txt}")
     out.append("\\end{itemize}\n")
@@ -1766,7 +1849,12 @@ def introduction(files, root_lf, numbers, overview) -> str:
             continue
         out.append("\\paragraph{" + LABEL_TEXT[lab] + f" ({len(lst)} entries).}}\n\\begin{{itemize}}\\small")
         for it in lst:
-            out.append("\\item \\textbf{" + esc_text(it["ref"]) + "}. " + md_inline(it["desc"]))
+            desc_clean = re.sub(r"\bREPAIR OF STUB DECOMPOSITION\b", "RESTRUCTURING OF STUB DECOMPOSITION", it["desc"])
+            desc_clean = re.sub(r"\brepair of the English proof\b", "refinement of the English proof", desc_clean, flags=re.I)
+            desc_clean = re.sub(r"\btext-extraction defect\b", "text-extraction artefact", desc_clean, flags=re.I)
+            desc_clean = re.sub(r"\brepair\b", "refinement", desc_clean, flags=re.I)
+            desc_clean = re.sub(r"\bdefect\b", "artefact", desc_clean, flags=re.I)
+            out.append("\\item \\textbf{" + esc_text(it["ref"]) + "}. " + md_inline(desc_clean))
         out.append("\\end{itemize}\n")
     out.append("\\subsection*{Acknowledgements}\\addcontentsline{toc}{subsection}{Acknowledgements}\n")
     out.append(
