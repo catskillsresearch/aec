@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section10.infra_10_8_prescription
+public import AEC.Section10.Infra_10_8_b
 
 @[expose] public section
 

@@ -2,10 +2,10 @@ module
 
 public import AECAudit.AllSets
 public import AEC.Section12.ResultsSupport
-public import AEC.Section12.infra_12_3_remaining
-public import AEC.Section12.infra_12_5_remaining
-public import AEC.Section12.infra_12_6_remaining
-public import AEC.Section12.infra_12_2_step
+public import AEC.Section12.Infra_12_3_b
+public import AEC.Section12.Infra_12_5
+public import AEC.Section12.Infra_12_6
+public import AEC.Section12.Infra_12_2_s1
 public import Aesop.BuiltinRules
 
 @[expose] public section

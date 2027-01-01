@@ -2,8 +2,8 @@ module
 
 public import AEC.Section8.Lemma83GeneralStages
 public import AEC.Section8.MarkedPair
-public import AEC.Section8.infra_82_finite_realization
-public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section8.Infra_82_s0
+public import AEC.Section7.Infra_79s_s0_a
 
 /-!
 # Lemma 8.3, "Removing the arity restriction": shared definitions

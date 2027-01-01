@@ -4,9 +4,8 @@ public import AEC.Section8.Lemma82PointedGeneralSupport
 public import AEC.Section7.RelativeIsolation
 public import AEC.Section7.MixedLevel
 public import AEC.Section8.TiedAlongGeneral
-public import AEC.Section8.infra_82_mark_positional_general
-public import AEC.Section8.infra_82_mark_type_iso_general
-public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section8.Infra_82_s0
+public import AEC.Section7.Infra_79s_s0_a
 public import AEC.Section8.MarkedPair
 public import AEC.Section7.RetractionPair
 public import AEC.Section7.RelativeIsolationTransfer

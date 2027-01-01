@@ -2,7 +2,7 @@ module
 
 public import AEC.Section11.TiledRank
 public import AEC.Section11.Repiece
-public import AEC.Section10.infra_10_5_pres
+public import AEC.Section10.Infra_10_5_a
 
 /-!
 # Enlarged tiles and simultaneous gains (Proposition 11.6(1), (3))

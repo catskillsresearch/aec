@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section6.NaturalPresentationT
-public import AEC.Section8.infra_83_charts_size_general
+public import AEC.Section8.Infra_83_s1
 public import AEC.Section8.Lemma83GeneralCharts
 
 /-!

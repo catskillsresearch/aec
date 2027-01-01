@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section8.Lemma85Successor
-public import AEC.Section7.infra_75s_es_lists
+public import AEC.Section7.Infra_75s_a
 
 /-! # Extending a comparison arrow at a successor in Lemma 8.5 -/
 

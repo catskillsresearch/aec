@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section11.infra_11_5_split
+public import AEC.Section11.Infra_11_5_a
 
 /-!
 # Vertices at equal faces

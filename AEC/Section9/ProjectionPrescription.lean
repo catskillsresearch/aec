@@ -2,9 +2,8 @@ module
 
 public import AEC.Section9.IteratedIncrement
 public import AEC.Section9.ProjectionStationarity
-public import AEC.Section7.infra_78s_es_galois
-public import AEC.Section7.infra_79s_m76_restrict
-public import AEC.Section7.infra_79s_tied_type
+public import AEC.Section7.Infra_78s_b
+public import AEC.Section7.Infra_79s_s0_b
 
 @[expose] public section
 

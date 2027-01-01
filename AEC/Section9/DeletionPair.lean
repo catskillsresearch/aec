@@ -3,8 +3,8 @@ module
 public import AEC.Section9.AxisDeletion
 public import AEC.Section9.infra_9_1_forward
 public import AEC.Section9.ProjectionIsolation
-import AEC.Section7.infra_79s_galois_trans
-import AEC.Section7.infra_79s_m76_restrict
+import AEC.Section7.Infra_79s_s0_a
+import AEC.Section7.Infra_79s_s0_b
 
 @[expose] public section
 

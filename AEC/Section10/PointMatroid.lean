@@ -1,9 +1,7 @@
 module
 
-public import AEC.Section10.infra_10_5_pregeom
-public import AEC.Section10.infra_10_5_pres
-public import AEC.Section10.infra_10_5_exch_finite
-public import AEC.Section10.infra_10_5_indep_subset
+public import AEC.Section10.Infra_10_5_b
+public import AEC.Section10.Infra_10_5_a
 public import AEC.Section11.PointBasis
 
 /-!

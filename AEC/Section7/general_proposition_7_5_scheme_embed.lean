@@ -1,9 +1,7 @@
 module
 
-public import AEC.Section7.infra_75s_embed_section
-public import AEC.Section7.infra_75s_embed_down
-public import AEC.Section7.infra_75s_embed_same
-public import AEC.Section7.infra_79s_galois_trans
+public import AEC.Section7.Infra_75s_a
+public import AEC.Section7.Infra_79s_s0_a
 
 /-!
 - result: Proposition 7.5 (1), arbitrary working scheme

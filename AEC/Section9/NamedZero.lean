@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section9.infra_9_3_zero
+public import AEC.Section9.Infra_9_3_s0
 
 /-!
 # The zero cube of a one-vertex scheme with distinguished data

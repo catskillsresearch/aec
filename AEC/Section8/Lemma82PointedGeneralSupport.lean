@@ -26,7 +26,7 @@ public import AEC.Section7.TiedLocalCharacter
 public import AEC.Section6.FreeExtension
 public import AEC.Section7.Theorem713Products
 public import AEC.Section7.MixedLevel
-public import AEC.Section7.infra_75_iso_arbitrary
+public import AEC.Section7.Infra_75
 public import AEC.Section8.MarkedPair
 public import AEC.Section7.GeneralIsolation
 public import AEC.Section6.Results

@@ -2,7 +2,7 @@ module
 
 public import AEC.Section8.Lemma85Transfer
 public import AEC.Section7.GeneralRetractionPair
-public import AEC.Section7.infra_72s_ret_subclass
+public import AEC.Section7.Infra_72s
 
 /-!
 # Lemma 8.5 for chains of countable cofinality

@@ -1,7 +1,7 @@
 module
 
-public import AEC.Section10.infra_10_5_indep_subset
-public import AEC.Section10.infra_10_5_forces
+public import AEC.Section10.Infra_10_5_a
+public import AEC.Section10.Infra_10_5_b
 
 /-!
 # Bases of the point geometry

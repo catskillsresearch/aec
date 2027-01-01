@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section9.Projection
-public import AEC.Section7.infra_79s_lift_base
+public import AEC.Section7.Infra_79s_s0_a
 
 @[expose] public section
 

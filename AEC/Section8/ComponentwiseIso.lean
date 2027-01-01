@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section8.MarkedPair
-public import AEC.Section7.infra_75_equiv_family_iso
+public import AEC.Section7.Infra_75
 
 @[expose] public section
 

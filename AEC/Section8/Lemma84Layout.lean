@@ -1,8 +1,8 @@
 module
 
 public import AEC.Section8.Lemma84Route
-public import AEC.Section7.infra_72s_diagonal
-public import AEC.Section7.infra_72_testing_tail
+public import AEC.Section7.Infra_72s
+public import AEC.Section7.Infra_72
 
 /-!
 One questioned comparison of Lemma 8.4 (aec.tex 3409–3416), and the objects the proof

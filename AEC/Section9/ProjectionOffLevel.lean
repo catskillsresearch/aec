@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section9.ProjectionProducts
-public import AEC.Section7.infra_79s_id_testing
+public import AEC.Section7.Infra_79s_s0_b
 public import AEC.Section6.ApproximationSequence
 
 /-!

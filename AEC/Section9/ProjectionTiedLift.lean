@@ -1,9 +1,9 @@
 module
 
 public import AEC.Section9.Projection
-public import AEC.Section6.infra_610s_move_mixed
+public import AEC.Section6.Infra_610s_a
 public import AEC.Section6.infra_69s_exists_seq
-public import AEC.Section7.infra_72_moves_agree_scheme
+public import AEC.Section7.Infra_72
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import AEC.Section8.DDFixed
 public import AEC.Section5.NamedPresentation
-import AEC.Section6.infra_67s_strip_embed
+import AEC.Section6.Infra_67s
 
 @[expose] public section
 

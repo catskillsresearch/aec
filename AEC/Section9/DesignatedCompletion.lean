@@ -4,7 +4,7 @@ public import AEC.Section9.DesignatedC
 public import AEC.Section6.General615
 public import AEC.Section9.ReturnTree
 public import AEC.Section9.ResultsSupport
-public import AEC.Section7.infra_72_testing_tail
+public import AEC.Section7.Infra_72
 
 /-!
 # Completion from joint diagrams (Theorem 9.6, text.md:161-171)

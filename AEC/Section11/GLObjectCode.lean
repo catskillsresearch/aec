@@ -2,8 +2,8 @@ module
 
 public import AEC.Section11.TiledRich
 public import AEC.Section11.Lemma115Union
-public import AEC.Section11.infra_11_5_glue_system
-public import AEC.Section10.infra_10_9_chain_root
+public import AEC.Section11.Infra_11_5_a
+public import AEC.Section10.Infra_10_9_b
 public import AEC.Section11.Proposition116
 
 /-!

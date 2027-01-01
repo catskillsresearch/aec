@@ -2,9 +2,8 @@ module
 
 public import AEC.Section9.ResultsSupport
 public import AEC.Section9.MarkLayout
-public import AEC.Section9.infra_9_5_joint_one
+public import AEC.Section9.Infra_9_5
 public import AEC.Section9.IncrementTransfer
-public import AEC.Section9.infra_9_5_base_iso
 public import AEC.Section8.Lemma82StepsSupport
 
 /-!

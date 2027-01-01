@@ -1,7 +1,6 @@
 module
 
-public import AEC.Section7.infra_73s_exclusive
-public import AEC.Section7.infra_73s_alt2_exists
+public import AEC.Section7.Infra_73s_s0
 
 /-!
 - result: Proposition 7.3 (isolation dichotomy), arbitrary working scheme

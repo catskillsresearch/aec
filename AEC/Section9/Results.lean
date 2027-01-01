@@ -1,24 +1,22 @@
 module
 
 public import AEC.Section9.ResultsSupport
-public import AEC.Section9.infra_9_1_remaining
+public import AEC.Section9.Infra_9_1_s1
 public import AEC.Section9.infra_9_2_above
-public import AEC.Section9.infra_9_3_zero
-public import AEC.Section9.infra_9_3_succ
+public import AEC.Section9.Infra_9_3_s0
 public import AEC.Section9.JointSucc
-public import AEC.Section9.infra_9_5_base_iso
+public import AEC.Section9.Infra_9_5
 public import AEC.Section8.Lemma82StepsSupport
 public import AEC.Section9.IncrementTransfer
 public import AEC.Section9.PairedInduction
 public import AEC.Section9.ProjectionBranches
-public import AEC.Section9.infra_9_5_joint_one
 public import AEC.Section9.MarkLayout
 public import AEC.Section9.infra_9_6_zero
 public import AEC.Section9.IncrementGlue
 public import AEC.Section7.general_proposition_7_5_scheme_embed
-public import AEC.Section7.infra_79s_m76_restrict
+public import AEC.Section7.Infra_79s_s0_b
 public import AEC.Section9.infra_9_7_above
-public import AEC.Section9.infra_9_8_remaining
+public import AEC.Section9.Infra_9_8
 
 /-!
 # Parent module (assemble + paper goals)

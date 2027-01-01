@@ -3,9 +3,9 @@ module
 public import AEC.Section9.ReturnTree
 public import AEC.Section9.ReturnTreeNode
 public import AEC.Section9.ReturnTreeSkeleton
-public import AEC.Section7.infra_79s_lift_base
-public import AEC.Section7.infra_72_differing_test
-public import AEC.Section6.infra_67s_realize_larger
+public import AEC.Section7.Infra_79s_s0_a
+public import AEC.Section7.Infra_72
+public import AEC.Section6.Infra_67s
 
 /-!
 # The return tree (Lemma 9.5 type claim, text.md:103-155)

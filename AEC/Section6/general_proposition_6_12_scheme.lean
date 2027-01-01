@@ -1,12 +1,7 @@
 module
 
-public import AEC.Section6.infra_612s_exist
-public import AEC.Section6.infra_612s_indep
-public import AEC.Section6.infra_612s_symm
-public import AEC.Section6.infra_612s_assoc
-public import AEC.Section6.infra_612s_perm
-public import AEC.Section6.infra_612s_proj
-public import AEC.Section6.infra_612s_base_change
+public import AEC.Section6.Infra_612s_b
+public import AEC.Section6.Infra_612s_a
 
 /-!
 - result: Proposition 6.12 (products of bounded types), arbitrary working scheme, across eligible levels

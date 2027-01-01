@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section7.GeneralPackage
-public import AEC.Section7.infra_72_testing_tail
+public import AEC.Section7.Infra_72
 
 /-!
 - result: Lemma 6.9 (uniform majority approximations), arbitrary working scheme

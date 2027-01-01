@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section8.infra_83_eval_ret_general
+public import AEC.Section8.Infra_83_s2
 
 /-!
 # Lemma 8.3, any scheme: the chart positions of the evaluation in `EH` (definitions)

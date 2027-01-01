@@ -1,7 +1,6 @@
 module
 
-public import AEC.Section6.infra_61s_profile_card
-public import AEC.Section6.infra_61s_same_profile_diag
+public import AEC.Section6.Infra_61s
 
 /-!
 - result: Lemma 6.1 (Parameter orbits for a scheme), for a working scheme whose shape may have specified maps

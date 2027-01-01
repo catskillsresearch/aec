@@ -1,10 +1,9 @@
 module
 
 public import AEC.Section7.infra_79s_lift_isolate
-public import AEC.Section7.infra_79s_retraction_pair
-public import AEC.Section7.infra_79s_descent
-public import AEC.Section7.infra_79s_identify
-public import AEC.Section7.infra_79s_rename
+public import AEC.Section7.Infra_79s_s0_b
+public import AEC.Section7.Infra_79s_s1
+public import AEC.Section7.Infra_79s_s0_a
 public import AEC.Section7.general_proposition_7_5_scheme_embed
 
 /-!

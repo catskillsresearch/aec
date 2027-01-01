@@ -1,7 +1,7 @@
 module
 
 public import AEC.Section8.Lemma85Spanning
-import AEC.Section7.infra_79s_galois_trans
+import AEC.Section7.Infra_79s_s0_a
 
 /-!
 - result: Lemma 8.5 (Chain closure)

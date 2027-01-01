@@ -2,7 +2,7 @@ module
 
 public import AEC.Section9.DeletionMarks
 import AEC.Section8.Lemma82StepsSupport
-import AEC.Section8.infra_82_mark_type_iso_general
+import AEC.Section8.Infra_82_s0
 
 @[expose] public section
 

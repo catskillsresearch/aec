@@ -1,6 +1,6 @@
 module
 
-public import AEC.Section10.infra_10_7_st_uniq_support
+public import AEC.Section10.Infra_10_7_s0
 public import AEC.Section7.MixedTiedLift
 
 /-!

@@ -1,10 +1,8 @@
 module
 
 public import AEC.Section10.ResultsSupport
-public import AEC.Section10.infra_10_9_remaining
-public import AEC.Section10.infra_10_10_inPoint_down
-public import AEC.Section10.infra_10_10_chain
-public import AEC.Section10.infra_10_10_hull
+public import AEC.Section10.Infra_10_9_b
+public import AEC.Section10.Infra_10_10_s0
 
 /-!
 # Corollary 10.10 reduction

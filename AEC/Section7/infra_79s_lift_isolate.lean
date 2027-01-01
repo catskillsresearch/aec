@@ -2,8 +2,8 @@ module
 
 public import AEC.Section7.GeneralPackage
 public import AEC.Section7.general_proposition_7_8_scheme
-public import AEC.Section7.infra_79s_lift
-public import AEC.Section7.infra_79s_transport
+public import AEC.Section7.Infra_79s_s1
+public import AEC.Section7.Infra_79s_s0_b
 
 /-!
 - result: Theorem 7.9 (all-dominated realization), arbitrary working scheme

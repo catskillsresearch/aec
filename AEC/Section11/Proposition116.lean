@@ -1,11 +1,7 @@
 module
 
-public import AEC.Section11.infra_11_6_template
-public import AEC.Section11.infra_11_6_presents
-public import AEC.Section11.infra_11_6_rank
-public import AEC.Section11.infra_11_6_arrows
-public import AEC.Section11.infra_11_6_rich
-public import AEC.Section11.infra_11_6_strips
+public import AEC.Section11.Infra_11_6_a
+public import AEC.Section11.Infra_11_6_b
 
 /-!
 # Proposition 11.6 (Tiled presentations)
