@@ -24,4 +24,4 @@ jobs:
         run: lake exe cache get || true
 
       - name: Build
-        run: lake build
+        run: lake build AEC AECAudit Challenge Solution

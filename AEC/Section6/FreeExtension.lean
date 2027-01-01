@@ -63,5 +63,28 @@ def IsFreeFrom {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.
     (q : TupleOver K S W hν B) : Prop :=
   ∃ p : TupleOver K S W hμ A, ∃ e : p.idx ≃ q.idx, IsFreeLift p q f hf e
 
+
+/-- In any working scheme and across levels, `IsFreeLift` is equivalent to its restriction
+clause (taking `τ = 0` and an empty approximation sequence). -/
+theorem isFreeLift_iff_sameGaloisType_restrict
+    {μ ν : Cardinal.{u}} {hμ : μ ∈ W.eligible} {hν : ν ∈ W.eligible}
+    {A : W.Object μ hμ} {B : W.Object ν hν}
+    (p : TupleOver K S W hμ A) (q : TupleOver K S W hν B)
+    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hν B))
+    (hf : W.permitted (X := A) (Y := B) f) (e : p.idx ≃ q.idx) :
+    IsFreeLift p q f hf e ↔ SameGaloisType p (q.restrict f hf) e (Equiv.refl q.idx) := by
+  refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
+  have hμ0 : (0 : Cardinal.{u}) < μ := aleph0_pos.trans_le (W.eligible_infinite μ hμ)
+  let I : ApproximationSequence p :=
+    { τ := 0
+      κIndex := PEmpty.{u + 1}
+      family := fun i => i.elim
+      concat_bounded := by simpa using hμ0
+      few_exceptions := fun _ _ => by simp }
+  refine ⟨I, fun {ι} Z hι => ?_⟩
+  have hιe : IsEmpty ι := Cardinal.mk_eq_zero_iff.mp (nonpos_iff_eq_zero.mp hι)
+  refine ⟨fun j => hιe.elim j, Sum.elim (fun i => q.val (e i)) (fun j => hιe.elim j), ?_⟩
+  simp [IsMajorityValue, I]
+
 end
 end AEC

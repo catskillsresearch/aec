@@ -1,6 +1,6 @@
 module
 
-public import AEC.Audit.TinyAEC
+public import AECAudit.TinyAEC
 public import AEC.Section10.Results
 public import AEC.Section11.Results
 public import AEC.Section9.Results

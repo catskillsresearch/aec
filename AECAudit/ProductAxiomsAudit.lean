@@ -1,6 +1,6 @@
 module
 
-public import AEC.Audit.NoPairs
+public import AECAudit.NoPairs
 public import AEC.Section10.ProductAxioms
 
 @[expose] public section

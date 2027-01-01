@@ -3,7 +3,6 @@ module
 public import AEC.Section10.infra_10_8_defs
 public import AEC.Section5.NamedPresentation
 public import AEC.Section9.IteratedIncrement
-import AEC.Audit.FreeFromVacuous
 
 /-! # The named singleton prescription
 
@@ -291,7 +290,7 @@ theorem exists_result (hW : IsWorkingPackage C.W) (hD0 : D.LamClosed) (hbase : D
       arity := fun _ _ => Equiv.ulift
       assign_level := fun _ _ => rfl
       along := fun {μ ν hμ hν X Y} f hf =>
-        ⟨Equiv.refl Idx, (Audit.isFreeLift_iff_sameGaloisType_restrict _ _ f hf _).2 (along X Y f hf)⟩ }
+        ⟨Equiv.refl Idx, (isFreeLift_iff_sameGaloisType_restrict _ _ f hf _).2 (along X Y f hf)⟩ }
   refine ⟨⟨p, rfl, fun X Y f hf _ => along X Y f hf, ?_, ?_, ?_⟩⟩
   · intro μ ν hμ hν X Y f hf
     refine ⟨along X Y f hf, ?_⟩

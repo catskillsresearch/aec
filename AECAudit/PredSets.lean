@@ -1,6 +1,6 @@
 module
 
-public import AEC.Audit.AllSetsMinimal
+public import AECAudit.AllSetsMinimal
 public import AEC.Section14.Results
 import Mathlib.Tactic.Linter.Style
 

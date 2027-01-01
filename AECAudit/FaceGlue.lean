@@ -1,6 +1,6 @@
 module
 
-public import AEC.Audit.EqPattern
+public import AECAudit.EqPattern
 public import AEC.Section9.Results
 
 @[expose] public section
