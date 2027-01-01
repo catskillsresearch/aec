@@ -339,47 +339,6 @@ theorem infra_615_recursionClosed
 
 /-! ## IsFreeLift -/
 
-theorem infra_617_isFreeLift
-    (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
-    {ν μ : Cardinal.{u}} {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible} (hνμ : ν ≤ μ)
-    (hrecν : ν ∈ recursionClosedLevels P σ) (hσSuccν : Order.succ σ ≤ ν)
-    {A' : P.scheme.Object ν hν} {U' : P.scheme.Object ν hν}
-    {A : P.scheme.Object μ hμ} {U : P.scheme.Object μ hμ}
-    (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν A') (P.scheme.asSystem hμ A))
-    (htoA : P.scheme.permitted (X := A') (Y := A) toA)
-    (toU : SystemArrow K oneVertexShape (P.scheme.asSystem hν U') (P.scheme.asSystem hμ U))
-    (htoU : P.scheme.permitted (X := U') (Y := U) toU)
-    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ U))
-    (hincl : P.scheme.permitted (X := A) (Y := U) incl)
-    (incl' : SystemArrow K oneVertexShape (P.scheme.asSystem hν A') (P.scheme.asSystem hν U'))
-    (hincl' : P.scheme.permitted (X := A') (Y := U') incl')
-    (hsq : ∀ v, (incl.onVertex v).comp (toA.onVertex v) =
-      (toU.onVertex v).comp (incl'.onVertex v))
-    {dIdx : Type u}
-    (d : dIdx → Occurrence K oneVertexShape (P.scheme.asSystem hν U'))
-    (seq : ApproximationSequence (asTuple incl' hincl' d))
-    (hidx : #dIdx ≤ σ) (hidxν : #dIdx < ν)
-    (hτν : seq.τ < ν) (hκ : seq.τ + aleph0 < #seq.κIndex)
-    (hmaj : ∀ {ι : Type u}
-      (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
-      #ι ≤ seq.τ →
-      ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A'),
-        IsMajorityValue seq Z0
-          (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)).hν
-          (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)).host
-          (typeJoint
-            (p := asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)) Z)) :
-    IsFreeLift
-      (asTuple incl' hincl' d)
-      (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
-      toA htoA (Equiv.refl dIdx) := by
-  let p := asTuple incl' hincl' d
-  let q := asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)
-  refine ⟨infra_617_same_galois A U A' U' toA toU incl incl' htoA htoU hincl hincl' hsq d,
-    seq, ?_⟩
-  intro ι Z hι
-  obtain ⟨Z0, hm⟩ := hmaj Z hι
-  exact ⟨Z0, typeJoint (p := q) Z, hm⟩
 
 /-! ## Retraction family → free lift -/
 
@@ -416,6 +375,47 @@ theorem infra_617_from_retractions
       (asTuple incl' hincl' d)
       (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
       toA htoA (Equiv.refl dIdx) := by
+  have infra_617_isFreeLift
+      (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ)
+      {ν μ : Cardinal.{u}} {hν : ν ∈ P.eligible} {hμ : μ ∈ P.eligible} (hνμ : ν ≤ μ)
+      (hrecν : ν ∈ recursionClosedLevels P σ) (hσSuccν : Order.succ σ ≤ ν)
+      {A' : P.scheme.Object ν hν} {U' : P.scheme.Object ν hν}
+      {A : P.scheme.Object μ hμ} {U : P.scheme.Object μ hμ}
+      (toA : SystemArrow K oneVertexShape (P.scheme.asSystem hν A') (P.scheme.asSystem hμ A))
+      (htoA : P.scheme.permitted (X := A') (Y := A) toA)
+      (toU : SystemArrow K oneVertexShape (P.scheme.asSystem hν U') (P.scheme.asSystem hμ U))
+      (htoU : P.scheme.permitted (X := U') (Y := U) toU)
+      (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ A) (P.scheme.asSystem hμ U))
+      (hincl : P.scheme.permitted (X := A) (Y := U) incl)
+      (incl' : SystemArrow K oneVertexShape (P.scheme.asSystem hν A') (P.scheme.asSystem hν U'))
+      (hincl' : P.scheme.permitted (X := A') (Y := U') incl')
+      (hsq : ∀ v, (incl.onVertex v).comp (toA.onVertex v) =
+        (toU.onVertex v).comp (incl'.onVertex v))
+      {dIdx : Type u}
+      (d : dIdx → Occurrence K oneVertexShape (P.scheme.asSystem hν U'))
+      (seq : ApproximationSequence (asTuple incl' hincl' d))
+      (hidx : #dIdx ≤ σ) (hidxν : #dIdx < ν)
+      (hτν : seq.τ < ν) (hκ : seq.τ + aleph0 < #seq.κIndex)
+      (hmaj : ∀ {ι : Type u}
+        (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A)),
+        #ι ≤ seq.τ →
+        ∃ Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hν A'),
+          IsMajorityValue seq Z0
+            (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)).hν
+            (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)).host
+            (typeJoint
+              (p := asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)) Z)) :
+      IsFreeLift
+        (asTuple incl' hincl' d)
+        (asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩))
+        toA htoA (Equiv.refl dIdx) := by
+    let p := asTuple incl' hincl' d
+    let q := asTuple incl hincl (fun j => ⟨(d j).1, toU.onVertex (d j).1 (d j).2⟩)
+    refine ⟨infra_617_same_galois A U A' U' toA toU incl incl' htoA htoU hincl hincl' hsq d,
+      seq, ?_⟩
+    intro ι Z hι
+    obtain ⟨Z0, hm⟩ := hmaj Z hι
+    exact ⟨Z0, typeJoint (p := q) Z, hm⟩
   classical
   let hν : ν ∈ P.eligible := hνC.1
   let hμ : μ ∈ P.eligible := hμC.1

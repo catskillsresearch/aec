@@ -24,41 +24,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_back_empty {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {X Y Y₂ : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl)
-    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
-    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
-    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
-    {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ Y))
-    (c₂ : ι → Occurrence K S (W.asSystem hμ Y₂))
-    {κ : Type u} (d : κ → Occurrence K S (W.asSystem hμ Y₂))
-    (hempty : IsEmpty κ)
-    (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
-      (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _)) :
-    ∃ e : κ → Occurrence K S (W.asSystem hμ Y),
-      SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
-        (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
-        (Equiv.refl _) (Equiv.refl _) := by
-  let e : κ → Occurrence K S (W.asSystem hμ Y) := fun k => hempty.elim k
-  refine ⟨e, ?_⟩
-  rcases hmatch with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
-  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
-  simp only [seqJoint, Equiv.refl_symm] at hval ⊢
-  intro j
-  cases j with
-  | inl i =>
-    exact hval (Sum.inl i)
-  | inr k =>
-    cases k with
-    | inl i =>
-      exact hval (Sum.inr i)
-    | inr k =>
-      exact hempty.elim k
 
 end
 end AEC
@@ -290,35 +255,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_equiv_family_commutes {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {X Y Y₂ : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
-    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
-    (C : CoveredChain W incl incl₂ b b₂)
-    (e : (v : S.Vertex) → ((W.asSystem hμ Y).obj v).carrier ≃[K.τ]
-      ((W.asSystem hμ Y₂).obj v).carrier)
-    (he : ∀ v n (p : ((W.asSystem hμ Y).obj v).carrier × ((W.asSystem hμ Y₂).obj v).carrier),
-      p ∈ C.R v n → e v p.1 = p.2) :
-    ∀ {i j} (h : S.specified i j),
-      ((e j).toEmbedding).comp ((W.asSystem hμ Y).edge h) =
-        ((W.asSystem hμ Y₂).edge h).comp ((e i).toEmbedding) := by
-  intro i j h
-  ext x
-  obtain ⟨n, z, hz⟩ := C.tot i x
-  obtain ⟨m, hm⟩ := C.intertwine h x z ⟨n, hz⟩
-  have hx : (e i) x = z := by
-    simpa using he i n (x, z) hz
-  have hy : (e j) ((W.asSystem hμ Y).edge h x) = (W.asSystem hμ Y₂).edge h z := by
-    simpa using he j m
-      ((W.asSystem hμ Y).edge h x, (W.asSystem hμ Y₂).edge h z) hm
-  simp only [Language.Embedding.comp_apply]
-  change (e j) ((W.asSystem hμ Y).edge h x) =
-    (W.asSystem hμ Y₂).edge h ((e i) x)
-  rw [hy, hx]
 
 end
 end AEC
@@ -340,41 +276,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_forth_empty {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {X Y Y₂ : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl)
-    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
-    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
-    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
-    {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ Y))
-    (c₂ : ι → Occurrence K S (W.asSystem hμ Y₂))
-    {κ : Type u} (d : κ → Occurrence K S (W.asSystem hμ Y))
-    (hempty : IsEmpty κ)
-    (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
-      (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _)) :
-    ∃ e : κ → Occurrence K S (W.asSystem hμ Y₂),
-      SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
-        (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
-        (Equiv.refl _) (Equiv.refl _) := by
-  let e : κ → Occurrence K S (W.asSystem hμ Y₂) := fun k => hempty.elim k
-  refine ⟨e, ?_⟩
-  rcases hmatch with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
-  refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
-  simp only [seqJoint, Equiv.refl_symm] at hval ⊢
-  intro j
-  cases j with
-  | inl i =>
-    exact hval (Sum.inl i)
-  | inr k =>
-    cases k with
-    | inl i =>
-      exact hval (Sum.inr i)
-    | inr k =>
-      exact hempty.elim k
 
 end
 end AEC
@@ -396,41 +297,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_back_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {X Y Y₂ : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl)
-    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
-    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
-    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
-    {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ Y))
-    (c₂ : ι → Occurrence K S (W.asSystem hμ Y₂))
-    {κ : Type u} (d : κ → Occurrence K S (W.asSystem hμ Y₂))
-    (himg : ∀ i, InBaseImage incl₂ (d i))
-    (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
-      (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _)) :
-    ∃ e : κ → Occurrence K S (W.asSystem hμ Y),
-      SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
-        (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
-        (Equiv.refl _) (Equiv.refl _) := by
-  classical
-  choose x hx using himg
-  let p : κ → Occurrence K S (W.asSystem hμ X) := fun i => ⟨(d i).1, x i⟩
-  let e : κ → Occurrence K S (W.asSystem hμ Y) :=
-    fun i => ⟨(p i).1, incl.onVertex (p i).1 (p i).2⟩
-  have hd : d = fun i => ⟨(p i).1, incl₂.onVertex (p i).1 (p i).2⟩ := by
-    funext i
-    apply Sigma.ext
-    · rfl
-    · simpa [p] using hx i
-  have hgoal :=
-    match_append_base W incl hincl incl₂ hincl₂ b b₂ c c₂ hmatch p
-  refine ⟨e, ?_⟩
-  rw [hd]
-  exact hgoal
 
 end
 end AEC
@@ -452,41 +318,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_forth_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {X Y Y₂ : W.Object μ hμ}
-    (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl)
-    (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
-    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K S (W.asSystem hμ Y))
-    (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
-    {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ Y))
-    (c₂ : ι → Occurrence K S (W.asSystem hμ Y₂))
-    {κ : Type u} (d : κ → Occurrence K S (W.asSystem hμ Y))
-    (himg : ∀ i, InBaseImage incl (d i))
-    (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
-      (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _)) :
-    ∃ e : κ → Occurrence K S (W.asSystem hμ Y₂),
-      SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
-        (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
-        (Equiv.refl _) (Equiv.refl _) := by
-  classical
-  choose x hx using himg
-  let p : κ → Occurrence K S (W.asSystem hμ X) := fun i => ⟨(d i).1, x i⟩
-  let e : κ → Occurrence K S (W.asSystem hμ Y₂) :=
-    fun i => ⟨(p i).1, incl₂.onVertex (p i).1 (p i).2⟩
-  have hd : d = fun i => ⟨(p i).1, incl.onVertex (p i).1 (p i).2⟩ := by
-    funext i
-    apply Sigma.ext
-    · rfl
-    · simpa [p] using hx i
-  have hgoal :=
-    match_append_base W incl hincl incl₂ hincl₂ b b₂ c c₂ hmatch p
-  refine ⟨e, ?_⟩
-  rw [hd]
-  exact hgoal
 
 end
 end AEC
@@ -674,43 +505,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_edge_index_small {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {μ : Cardinal.{u}} (hinf : ℵ₀ ≤ μ)
-    {Y : SystemObject K S} {bIdx ι : Type u}
-    (b : bIdx → Occurrence K S Y) (c : ι → Occurrence K S Y)
-    (hb : #bIdx < μ) (hι : #ι < μ) :
-    let full := seqJoint b c
-    let κ := Σ k : bIdx ⊕ ι, {j : S.Vertex // S.specified (full k).1 j}
-    #κ < μ ∧ #(ι ⊕ κ) < μ := by
-  intro full κ
-  have hsum : #(bIdx ⊕ ι) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt hinf hb hι
-  have : Finite S.Vertex := S.vertexFinite
-  have hV : #S.Vertex < μ := (Cardinal.lt_aleph0_of_finite S.Vertex).trans_le hinf
-  let toProd : κ → (bIdx ⊕ ι) × S.Vertex := fun p => ⟨p.1, p.2.1⟩
-  have hinj : Function.Injective toProd := by
-    intro p q h
-    have hk : p.1 = q.1 := congrArg Prod.fst h
-    have hj : p.2.1 = q.2.1 := congrArg Prod.snd h
-    cases p with
-    | mk k s =>
-      cases q with
-      | mk k' s' =>
-        cases hk
-        cases s with
-        | mk j hs =>
-          cases s' with
-          | mk j' hs' =>
-            cases hj
-            rfl
-  have hprod : #((bIdx ⊕ ι) × S.Vertex) < μ := by
-    rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.mul_lt_of_lt hinf hsum hV
-  have hκ : #κ < μ := lt_of_le_of_lt (Cardinal.mk_le_of_injective hinj) hprod
-  refine ⟨hκ, ?_⟩
-  rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-  exact Cardinal.add_lt_of_lt hinf hι hκ
 
 /-- Appending every one-step edge image keeps the match and the size bound. -/
 theorem infra_75_append_edges {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -745,6 +539,43 @@ theorem infra_75_append_edges {K : AbstractElementaryClass.{u}} {S : SystemShape
         (asTuple incl hincl (seqJoint b (seqJoint c edgeY)))
         (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ edgeY₂)))
         (Equiv.refl _) (Equiv.refl _) := by
+  have infra_75_edge_index_small {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {μ : Cardinal.{u}} (hinf : ℵ₀ ≤ μ)
+      {Y : SystemObject K S} {bIdx ι : Type u}
+      (b : bIdx → Occurrence K S Y) (c : ι → Occurrence K S Y)
+      (hb : #bIdx < μ) (hι : #ι < μ) :
+      let full := seqJoint b c
+      let κ := Σ k : bIdx ⊕ ι, {j : S.Vertex // S.specified (full k).1 j}
+      #κ < μ ∧ #(ι ⊕ κ) < μ := by
+    intro full κ
+    have hsum : #(bIdx ⊕ ι) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt hinf hb hι
+    have : Finite S.Vertex := S.vertexFinite
+    have hV : #S.Vertex < μ := (Cardinal.lt_aleph0_of_finite S.Vertex).trans_le hinf
+    let toProd : κ → (bIdx ⊕ ι) × S.Vertex := fun p => ⟨p.1, p.2.1⟩
+    have hinj : Function.Injective toProd := by
+      intro p q h
+      have hk : p.1 = q.1 := congrArg Prod.fst h
+      have hj : p.2.1 = q.2.1 := congrArg Prod.snd h
+      cases p with
+      | mk k s =>
+        cases q with
+        | mk k' s' =>
+          cases hk
+          cases s with
+          | mk j hs =>
+            cases s' with
+            | mk j' hs' =>
+              cases hj
+              rfl
+    have hprod : #((bIdx ⊕ ι) × S.Vertex) < μ := by
+      rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.mul_lt_of_lt hinf hsum hV
+    have hκ : #κ < μ := lt_of_le_of_lt (Cardinal.mk_le_of_injective hinj) hprod
+    refine ⟨hκ, ?_⟩
+    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+    exact Cardinal.add_lt_of_lt hinf hι hκ
   intro full κ edgeY full₂ hvtx edgeY₂
   refine ⟨(infra_75_edge_index_small (Y := W.asSystem hμ Y) hinf b c hb hι).1,
     (infra_75_edge_index_small (Y := W.asSystem hμ Y) hinf b c hb hι).2, ?_⟩
@@ -1311,6 +1142,35 @@ theorem infra_75_equiv_family_iso {K : AbstractElementaryClass.{u}} {S : SystemS
       W.IsStructIso (X := Y) (Y := Y₂) φ ∧
       SystemArrow.comp incl φ = incl₂ ∧
       ∀ i, φ.mapOcc (b i) = b₂ i := by
+  have infra_75_equiv_family_commutes {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+      {X Y Y₂ : W.Object μ hμ}
+      (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+      (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+      {bIdx : Type u}
+      (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+      (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
+      (C : CoveredChain W incl incl₂ b b₂)
+      (e : (v : S.Vertex) → ((W.asSystem hμ Y).obj v).carrier ≃[K.τ]
+        ((W.asSystem hμ Y₂).obj v).carrier)
+      (he : ∀ v n (p : ((W.asSystem hμ Y).obj v).carrier × ((W.asSystem hμ Y₂).obj v).carrier),
+        p ∈ C.R v n → e v p.1 = p.2) :
+      ∀ {i j} (h : S.specified i j),
+        ((e j).toEmbedding).comp ((W.asSystem hμ Y).edge h) =
+          ((W.asSystem hμ Y₂).edge h).comp ((e i).toEmbedding) := by
+    intro i j h
+    ext x
+    obtain ⟨n, z, hz⟩ := C.tot i x
+    obtain ⟨m, hm⟩ := C.intertwine h x z ⟨n, hz⟩
+    have hx : (e i) x = z := by
+      simpa using he i n (x, z) hz
+    have hy : (e j) ((W.asSystem hμ Y).edge h x) = (W.asSystem hμ Y₂).edge h z := by
+      simpa using he j m
+        ((W.asSystem hμ Y).edge h x, (W.asSystem hμ Y₂).edge h z) hm
+    simp only [Language.Embedding.comp_apply]
+    change (e j) ((W.asSystem hμ Y).edge h x) =
+      (W.asSystem hμ Y₂).edge h ((e i) x)
+    rw [hy, hx]
   have hcomm : ∀ {i j} (h : S.specified i j),
       ((e j).toEmbedding).comp ((W.asSystem hμ Y).edge h) =
         ((W.asSystem hμ Y₂).edge h).comp ((e i).toEmbedding) :=
@@ -2095,30 +1955,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_match_chain {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W)
-    (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T)
-    (hcof : ∀ μ, μ ∈ T → Ordinal.cof μ.ord = ℵ₀)
-    (hforth : ForthStep W T hT) (hback : BackStep W T hT)
-    {μ : Cardinal.{u}} (hμT : μ ∈ T)
-    {X Y Y₂ : W.Object μ (EligibleSubclass.mem_source hT hμT)}
-    (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-    (hincl : W.permitted (X := X) (Y := Y) incl)
-    (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-    (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K S (W.asSystem _ Y))
-    (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
-    (_hb : #bIdx < μ)
-    (hAll : AllDominated incl hincl bIdx b)
-    (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-    (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-      (Equiv.refl bIdx) (Equiv.refl bIdx)) :
-    Nonempty (CoveredChain W (hμ := EligibleSubclass.mem_source hT hμT) incl incl₂ b b₂) := by
-  obtain ⟨M⟩ :=
-    infra_75_match_schedule W _hW T hT hcof hforth hback hμT incl hincl incl₂ hincl₂ b b₂
-      _hb hAll hAll₂ hGal
-  exact ⟨M.toCoveredChain⟩
 
 end
 end AEC
@@ -2141,43 +1977,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_back_freshpoint {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ T, ∃ hE : EligibleSubclass R T,
-      ∀ μ (hμ : μ ∈ T)
-        {X Y Y₂ : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)}
-        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-        (hincl : W.permitted (X := X) (Y := Y) incl)
-        (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-        (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-        {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem _ Y))
-        (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
-        (hb : #bIdx < μ)
-        (hAll : AllDominated incl hincl bIdx b)
-        (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-        (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-          (Equiv.refl bIdx) (Equiv.refl bIdx))
-        {ι : Type u} (c : ι → Occurrence K S (W.asSystem _ Y))
-        (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
-        {κ : Type u} (d : κ → Occurrence K S (W.asSystem _ Y₂)),
-        #ι < μ → #κ < μ → Nonempty κ →
-        (¬ ∀ i, InBaseImage incl₂ (d i) ∨
-          IsWalkOfMatch (W.asSystem _ Y₂) (seqJoint b₂ c₂) (d i)) →
-        SameGaloisType (asTuple incl hincl (seqJoint b c))
-          (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _) →
-        ∃ e : κ → Occurrence K S (W.asSystem _ Y),
-          SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
-            (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
-            (Equiv.refl _) (Equiv.refl _) := by
-  obtain ⟨T, hE, hforth⟩ := infra_75_forth_freshpoint W hW R hR
-  refine ⟨T, hE, ?_⟩
-  intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
-    hι hκ hne hfresh hmatch
-  obtain ⟨e, he⟩ := hforth μ hμ incl₂ hincl₂ incl hincl b₂ b hb hAll₂ hAll
-    (SameGaloisType.symm hGal) c₂ c d hι hκ hne hfresh (SameGaloisType.symm hmatch)
-  exact ⟨e, SameGaloisType.symm he⟩
 
 end
 end AEC
@@ -2201,45 +2000,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_forth_beyond {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ T, ∃ hE : EligibleSubclass R T,
-      ∀ μ (hμ : μ ∈ T)
-        {X Y Y₂ : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)}
-        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-        (hincl : W.permitted (X := X) (Y := Y) incl)
-        (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-        (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-        {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem _ Y))
-        (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
-        (hb : #bIdx < μ)
-        (hAll : AllDominated incl hincl bIdx b)
-        (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-        (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-          (Equiv.refl bIdx) (Equiv.refl bIdx))
-        {ι : Type u} (c : ι → Occurrence K S (W.asSystem _ Y))
-        (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
-        {κ : Type u} (d : κ → Occurrence K S (W.asSystem _ Y)),
-        #ι < μ → #κ < μ → Nonempty κ →
-        (¬ ∀ i, InBaseImage incl (d i)) →
-        (¬ ∀ i, IsWalkOfMatch (W.asSystem _ Y) (seqJoint b c) (d i)) →
-        SameGaloisType (asTuple incl hincl (seqJoint b c))
-          (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _) →
-        ∃ e : κ → Occurrence K S (W.asSystem _ Y₂),
-          SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
-            (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
-            (Equiv.refl _) (Equiv.refl _) := by
-  obtain ⟨T, hE, hfresh⟩ := infra_75_forth_freshpoint W hW R hR
-  refine ⟨T, hE, ?_⟩
-  intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
-    hι hκ hne _hbase _hwalk hmatch
-  by_cases hdet : ∀ i, InBaseImage incl (d i) ∨
-      IsWalkOfMatch (W.asSystem _ Y) (seqJoint b c) (d i)
-  · exact infra_75_forth_det W incl hincl incl₂ hincl₂ b b₂ c c₂ d hdet hmatch
-  · exact hfresh μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne
-      hdet hmatch
 
 end
 end AEC
@@ -2300,6 +2060,30 @@ theorem infra_75_baf_union {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           W.IsStructIso (X := Y) (Y := Y₂) φ ∧
           SystemArrow.comp incl φ = incl₂ ∧
           ∀ i, φ.mapOcc (b i) = b₂ i := by
+  have infra_75_match_chain {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) (_hW : IsWorkingPackage W)
+      (T : Set Cardinal.{u}) (hT : EligibleSubclass W.eligible T)
+      (hcof : ∀ μ, μ ∈ T → Ordinal.cof μ.ord = ℵ₀)
+      (hforth : ForthStep W T hT) (hback : BackStep W T hT)
+      {μ : Cardinal.{u}} (hμT : μ ∈ T)
+      {X Y Y₂ : W.Object μ (EligibleSubclass.mem_source hT hμT)}
+      (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+      (hincl : W.permitted (X := X) (Y := Y) incl)
+      (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+      (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+      {bIdx : Type u}
+      (b : bIdx → Occurrence K S (W.asSystem _ Y))
+      (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+      (_hb : #bIdx < μ)
+      (hAll : AllDominated incl hincl bIdx b)
+      (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+      (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+        (Equiv.refl bIdx) (Equiv.refl bIdx)) :
+      Nonempty (CoveredChain W (hμ := EligibleSubclass.mem_source hT hμT) incl incl₂ b b₂) := by
+    obtain ⟨M⟩ :=
+      infra_75_match_schedule W _hW T hT hcof hforth hback hμT incl hincl incl₂ hincl₂ b b₂
+        _hb hAll hAll₂ hGal
+    exact ⟨M.toCoveredChain⟩
   classical
   intro μ hμT X Y incl hincl bIdx b hb hAll Y₂ incl₂ hincl₂ b₂ hAll₂ hGal
   obtain ⟨C⟩ :=
@@ -2365,6 +2149,43 @@ theorem infra_75_back_beyond {K : AbstractElementaryClass.{u}} {S : SystemShape.
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
             (Equiv.refl _) (Equiv.refl _) := by
+  have infra_75_back_freshpoint {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+      ∃ T, ∃ hE : EligibleSubclass R T,
+        ∀ μ (hμ : μ ∈ T)
+          {X Y Y₂ : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)}
+          (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hincl : W.permitted (X := X) (Y := Y) incl)
+          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+          {bIdx : Type u}
+          (b : bIdx → Occurrence K S (W.asSystem _ Y))
+          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+          (hb : #bIdx < μ)
+          (hAll : AllDominated incl hincl bIdx b)
+          (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+          (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+            (Equiv.refl bIdx) (Equiv.refl bIdx))
+          {ι : Type u} (c : ι → Occurrence K S (W.asSystem _ Y))
+          (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
+          {κ : Type u} (d : κ → Occurrence K S (W.asSystem _ Y₂)),
+          #ι < μ → #κ < μ → Nonempty κ →
+          (¬ ∀ i, InBaseImage incl₂ (d i) ∨
+            IsWalkOfMatch (W.asSystem _ Y₂) (seqJoint b₂ c₂) (d i)) →
+          SameGaloisType (asTuple incl hincl (seqJoint b c))
+            (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _) →
+          ∃ e : κ → Occurrence K S (W.asSystem _ Y),
+            SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
+              (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
+              (Equiv.refl _) (Equiv.refl _) := by
+    obtain ⟨T, hE, hforth⟩ := infra_75_forth_freshpoint W hW R hR
+    refine ⟨T, hE, ?_⟩
+    intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
+      hι hκ hne hfresh hmatch
+    obtain ⟨e, he⟩ := hforth μ hμ incl₂ hincl₂ incl hincl b₂ b hb hAll₂ hAll
+      (SameGaloisType.symm hGal) c₂ c d hι hκ hne hfresh (SameGaloisType.symm hmatch)
+    exact ⟨e, SameGaloisType.symm he⟩
   obtain ⟨T, hE, hfresh⟩ := infra_75_back_freshpoint W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
@@ -2427,6 +2248,45 @@ theorem infra_75_forth_outer {K : AbstractElementaryClass.{u}} {S : SystemShape.
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
             (Equiv.refl _) (Equiv.refl _) := by
+  have infra_75_forth_beyond {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+      ∃ T, ∃ hE : EligibleSubclass R T,
+        ∀ μ (hμ : μ ∈ T)
+          {X Y Y₂ : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)}
+          (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hincl : W.permitted (X := X) (Y := Y) incl)
+          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+          {bIdx : Type u}
+          (b : bIdx → Occurrence K S (W.asSystem _ Y))
+          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+          (hb : #bIdx < μ)
+          (hAll : AllDominated incl hincl bIdx b)
+          (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+          (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+            (Equiv.refl bIdx) (Equiv.refl bIdx))
+          {ι : Type u} (c : ι → Occurrence K S (W.asSystem _ Y))
+          (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
+          {κ : Type u} (d : κ → Occurrence K S (W.asSystem _ Y)),
+          #ι < μ → #κ < μ → Nonempty κ →
+          (¬ ∀ i, InBaseImage incl (d i)) →
+          (¬ ∀ i, IsWalkOfMatch (W.asSystem _ Y) (seqJoint b c) (d i)) →
+          SameGaloisType (asTuple incl hincl (seqJoint b c))
+            (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _) →
+          ∃ e : κ → Occurrence K S (W.asSystem _ Y₂),
+            SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
+              (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
+              (Equiv.refl _) (Equiv.refl _) := by
+    obtain ⟨T, hE, hfresh⟩ := infra_75_forth_freshpoint W hW R hR
+    refine ⟨T, hE, ?_⟩
+    intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
+      hι hκ hne _hbase _hwalk hmatch
+    by_cases hdet : ∀ i, InBaseImage incl (d i) ∨
+        IsWalkOfMatch (W.asSystem _ Y) (seqJoint b c) (d i)
+    · exact infra_75_forth_det W incl hincl incl₂ hincl₂ b b₂ c c₂ d hdet hmatch
+    · exact hfresh μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne
+        hdet hmatch
   obtain ⟨T, hE, hbeyond⟩ := infra_75_forth_beyond W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
@@ -2458,44 +2318,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_back_outer {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ T, ∃ hE : EligibleSubclass R T,
-      ∀ μ (hμ : μ ∈ T)
-        {X Y Y₂ : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)}
-        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-        (hincl : W.permitted (X := X) (Y := Y) incl)
-        (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-        (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-        {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem _ Y))
-        (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
-        (hb : #bIdx < μ)
-        (hAll : AllDominated incl hincl bIdx b)
-        (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-        (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-          (Equiv.refl bIdx) (Equiv.refl bIdx))
-        {ι : Type u} (c : ι → Occurrence K S (W.asSystem _ Y))
-        (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
-        {κ : Type u} (d : κ → Occurrence K S (W.asSystem _ Y₂)),
-        #ι < μ → #κ < μ → Nonempty κ →
-        (¬ ∀ i, InBaseImage incl₂ (d i)) →
-        (¬ ∀ i, IsEdgeOfMatch (W.asSystem _ Y₂) (seqJoint b₂ c₂) (d i)) →
-        SameGaloisType (asTuple incl hincl (seqJoint b c))
-          (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _) →
-        ∃ e : κ → Occurrence K S (W.asSystem _ Y),
-          SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
-            (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
-            (Equiv.refl _) (Equiv.refl _) := by
-  obtain ⟨T, hE, hbeyond⟩ := infra_75_back_beyond W hW R hR
-  refine ⟨T, hE, ?_⟩
-  intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
-    hι hκ hne hbase _hedge hmatch
-  by_cases hwalk : ∀ i, IsWalkOfMatch (W.asSystem _ Y₂) (seqJoint b₂ c₂) (d i)
-  · exact infra_75_back_walk W incl hincl incl₂ hincl₂ b b₂ c c₂ d hwalk hmatch
-  · exact hbeyond μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne
-      hbase hwalk hmatch
 
 end
 end AEC
@@ -2519,43 +2341,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_forth_fresh {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ T, ∃ hE : EligibleSubclass R T,
-      ∀ μ (hμ : μ ∈ T)
-        {X Y Y₂ : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)}
-        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-        (hincl : W.permitted (X := X) (Y := Y) incl)
-        (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-        (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-        {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem _ Y))
-        (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
-        (hb : #bIdx < μ)
-        (hAll : AllDominated incl hincl bIdx b)
-        (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
-        (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-          (Equiv.refl bIdx) (Equiv.refl bIdx))
-        {ι : Type u} (c : ι → Occurrence K S (W.asSystem _ Y))
-        (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
-        {κ : Type u} (d : κ → Occurrence K S (W.asSystem _ Y)),
-        #ι < μ → #κ < μ → Nonempty κ →
-        (¬ ∀ i, InBaseImage incl (d i)) →
-        SameGaloisType (asTuple incl hincl (seqJoint b c))
-          (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _) →
-        ∃ e : κ → Occurrence K S (W.asSystem _ Y₂),
-          SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
-            (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
-            (Equiv.refl _) (Equiv.refl _) := by
-  obtain ⟨T, hE, houter⟩ := infra_75_forth_outer W hW R hR
-  refine ⟨T, hE, ?_⟩
-  intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
-    hι hκ hne hbase hmatch
-  by_cases hedge : ∀ i, IsEdgeOfMatch (W.asSystem _ Y) (seqJoint b c) (d i)
-  · exact infra_75_forth_edge W incl hincl incl₂ hincl₂ b b₂ c c₂ d hedge hmatch
-  · exact houter μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne
-      hbase hedge hmatch
 
 end
 end AEC
@@ -2608,6 +2393,44 @@ theorem infra_75_back_fresh {K : AbstractElementaryClass.{u}} {S : SystemShape.{
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
             (Equiv.refl _) (Equiv.refl _) := by
+  have infra_75_back_outer {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+      ∃ T, ∃ hE : EligibleSubclass R T,
+        ∀ μ (hμ : μ ∈ T)
+          {X Y Y₂ : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)}
+          (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hincl : W.permitted (X := X) (Y := Y) incl)
+          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+          {bIdx : Type u}
+          (b : bIdx → Occurrence K S (W.asSystem _ Y))
+          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+          (hb : #bIdx < μ)
+          (hAll : AllDominated incl hincl bIdx b)
+          (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+          (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+            (Equiv.refl bIdx) (Equiv.refl bIdx))
+          {ι : Type u} (c : ι → Occurrence K S (W.asSystem _ Y))
+          (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
+          {κ : Type u} (d : κ → Occurrence K S (W.asSystem _ Y₂)),
+          #ι < μ → #κ < μ → Nonempty κ →
+          (¬ ∀ i, InBaseImage incl₂ (d i)) →
+          (¬ ∀ i, IsEdgeOfMatch (W.asSystem _ Y₂) (seqJoint b₂ c₂) (d i)) →
+          SameGaloisType (asTuple incl hincl (seqJoint b c))
+            (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _) →
+          ∃ e : κ → Occurrence K S (W.asSystem _ Y),
+            SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
+              (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
+              (Equiv.refl _) (Equiv.refl _) := by
+    obtain ⟨T, hE, hbeyond⟩ := infra_75_back_beyond W hW R hR
+    refine ⟨T, hE, ?_⟩
+    intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
+      hι hκ hne hbase _hedge hmatch
+    by_cases hwalk : ∀ i, IsWalkOfMatch (W.asSystem _ Y₂) (seqJoint b₂ c₂) (d i)
+    · exact infra_75_back_walk W incl hincl incl₂ hincl₂ b b₂ c c₂ d hwalk hmatch
+    · exact hbeyond μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne
+        hbase hwalk hmatch
   obtain ⟨T, hE, houter⟩ := infra_75_back_outer W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
@@ -2667,6 +2490,78 @@ theorem infra_75_forth_pos {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
             (Equiv.refl _) (Equiv.refl _) := by
+  have infra_75_forth_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+      {X Y Y₂ : W.Object μ hμ}
+      (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+      (hincl : W.permitted (X := X) (Y := Y) incl)
+      (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+      (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+      {bIdx : Type u}
+      (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+      (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
+      {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ Y))
+      (c₂ : ι → Occurrence K S (W.asSystem hμ Y₂))
+      {κ : Type u} (d : κ → Occurrence K S (W.asSystem hμ Y))
+      (himg : ∀ i, InBaseImage incl (d i))
+      (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
+        (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _)) :
+      ∃ e : κ → Occurrence K S (W.asSystem hμ Y₂),
+        SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
+          (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
+          (Equiv.refl _) (Equiv.refl _) := by
+    classical
+    choose x hx using himg
+    let p : κ → Occurrence K S (W.asSystem hμ X) := fun i => ⟨(d i).1, x i⟩
+    let e : κ → Occurrence K S (W.asSystem hμ Y₂) :=
+      fun i => ⟨(p i).1, incl₂.onVertex (p i).1 (p i).2⟩
+    have hd : d = fun i => ⟨(p i).1, incl.onVertex (p i).1 (p i).2⟩ := by
+      funext i
+      apply Sigma.ext
+      · rfl
+      · simpa [p] using hx i
+    have hgoal :=
+      match_append_base W incl hincl incl₂ hincl₂ b b₂ c c₂ hmatch p
+    refine ⟨e, ?_⟩
+    rw [hd]
+    exact hgoal
+  have infra_75_forth_fresh {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+      ∃ T, ∃ hE : EligibleSubclass R T,
+        ∀ μ (hμ : μ ∈ T)
+          {X Y Y₂ : W.Object μ ((EligibleSubclass.trans hE hR).1 hμ)}
+          (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hincl : W.permitted (X := X) (Y := Y) incl)
+          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+          {bIdx : Type u}
+          (b : bIdx → Occurrence K S (W.asSystem _ Y))
+          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂))
+          (hb : #bIdx < μ)
+          (hAll : AllDominated incl hincl bIdx b)
+          (hAll₂ : AllDominated incl₂ hincl₂ bIdx b₂)
+          (hGal : SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+            (Equiv.refl bIdx) (Equiv.refl bIdx))
+          {ι : Type u} (c : ι → Occurrence K S (W.asSystem _ Y))
+          (c₂ : ι → Occurrence K S (W.asSystem _ Y₂))
+          {κ : Type u} (d : κ → Occurrence K S (W.asSystem _ Y)),
+          #ι < μ → #κ < μ → Nonempty κ →
+          (¬ ∀ i, InBaseImage incl (d i)) →
+          SameGaloisType (asTuple incl hincl (seqJoint b c))
+            (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _) →
+          ∃ e : κ → Occurrence K S (W.asSystem _ Y₂),
+            SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
+              (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
+              (Equiv.refl _) (Equiv.refl _) := by
+    obtain ⟨T, hE, houter⟩ := infra_75_forth_outer W hW R hR
+    refine ⟨T, hE, ?_⟩
+    intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
+      hι hκ hne hbase hmatch
+    by_cases hedge : ∀ i, IsEdgeOfMatch (W.asSystem _ Y) (seqJoint b c) (d i)
+    · exact infra_75_forth_edge W incl hincl incl₂ hincl₂ b b₂ c c₂ d hedge hmatch
+    · exact houter μ hμ incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hne
+        hbase hedge hmatch
   obtain ⟨T, hE, hfresh⟩ := infra_75_forth_fresh W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
@@ -2726,6 +2621,41 @@ theorem infra_75_back_pos {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
           SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
             (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
             (Equiv.refl _) (Equiv.refl _) := by
+  have infra_75_back_base {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+      {X Y Y₂ : W.Object μ hμ}
+      (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+      (hincl : W.permitted (X := X) (Y := Y) incl)
+      (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+      (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+      {bIdx : Type u}
+      (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+      (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
+      {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ Y))
+      (c₂ : ι → Occurrence K S (W.asSystem hμ Y₂))
+      {κ : Type u} (d : κ → Occurrence K S (W.asSystem hμ Y₂))
+      (himg : ∀ i, InBaseImage incl₂ (d i))
+      (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
+        (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _)) :
+      ∃ e : κ → Occurrence K S (W.asSystem hμ Y),
+        SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
+          (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
+          (Equiv.refl _) (Equiv.refl _) := by
+    classical
+    choose x hx using himg
+    let p : κ → Occurrence K S (W.asSystem hμ X) := fun i => ⟨(d i).1, x i⟩
+    let e : κ → Occurrence K S (W.asSystem hμ Y) :=
+      fun i => ⟨(p i).1, incl.onVertex (p i).1 (p i).2⟩
+    have hd : d = fun i => ⟨(p i).1, incl₂.onVertex (p i).1 (p i).2⟩ := by
+      funext i
+      apply Sigma.ext
+      · rfl
+      · simpa [p] using hx i
+    have hgoal :=
+      match_append_base W incl hincl incl₂ hincl₂ b b₂ c c₂ hmatch p
+    refine ⟨e, ?_⟩
+    rw [hd]
+    exact hgoal
   obtain ⟨T, hE, hfresh⟩ := infra_75_back_fresh W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d
@@ -2760,6 +2690,41 @@ theorem infra_75_forth {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T, ForthStep W T (EligibleSubclass.trans hE hR) := by
+  have infra_75_forth_empty {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+      {X Y Y₂ : W.Object μ hμ}
+      (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+      (hincl : W.permitted (X := X) (Y := Y) incl)
+      (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+      (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+      {bIdx : Type u}
+      (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+      (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
+      {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ Y))
+      (c₂ : ι → Occurrence K S (W.asSystem hμ Y₂))
+      {κ : Type u} (d : κ → Occurrence K S (W.asSystem hμ Y))
+      (hempty : IsEmpty κ)
+      (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
+        (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _)) :
+      ∃ e : κ → Occurrence K S (W.asSystem hμ Y₂),
+        SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c d)))
+          (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ e)))
+          (Equiv.refl _) (Equiv.refl _) := by
+    let e : κ → Occurrence K S (W.asSystem hμ Y₂) := fun k => hempty.elim k
+    refine ⟨e, ?_⟩
+    rcases hmatch with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
+    simp only [seqJoint, Equiv.refl_symm] at hval ⊢
+    intro j
+    cases j with
+    | inl i =>
+      exact hval (Sum.inl i)
+    | inr k =>
+      cases k with
+      | inl i =>
+        exact hval (Sum.inr i)
+      | inr k =>
+        exact hempty.elim k
   obtain ⟨T, hE, hpos⟩ := infra_75_forth_pos W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d hι hκ hmatch
@@ -2793,6 +2758,41 @@ theorem infra_75_back {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     (W : WorkingScheme K S) (hW : IsWorkingPackage W)
     (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
     ∃ T, ∃ hE : EligibleSubclass R T, BackStep W T (EligibleSubclass.trans hE hR) := by
+  have infra_75_back_empty {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+      {X Y Y₂ : W.Object μ hμ}
+      (incl : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y))
+      (hincl : W.permitted (X := X) (Y := Y) incl)
+      (incl₂ : SystemArrow K S (W.asSystem hμ X) (W.asSystem hμ Y₂))
+      (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+      {bIdx : Type u}
+      (b : bIdx → Occurrence K S (W.asSystem hμ Y))
+      (b₂ : bIdx → Occurrence K S (W.asSystem hμ Y₂))
+      {ι : Type u} (c : ι → Occurrence K S (W.asSystem hμ Y))
+      (c₂ : ι → Occurrence K S (W.asSystem hμ Y₂))
+      {κ : Type u} (d : κ → Occurrence K S (W.asSystem hμ Y₂))
+      (hempty : IsEmpty κ)
+      (hmatch : SameGaloisType (asTuple incl hincl (seqJoint b c))
+        (asTuple incl₂ hincl₂ (seqJoint b₂ c₂)) (Equiv.refl _) (Equiv.refl _)) :
+      ∃ e : κ → Occurrence K S (W.asSystem hμ Y),
+        SameGaloisType (asTuple incl hincl (seqJoint b (seqJoint c e)))
+          (asTuple incl₂ hincl₂ (seqJoint b₂ (seqJoint c₂ d)))
+          (Equiv.refl _) (Equiv.refl _) := by
+    let e : κ → Occurrence K S (W.asSystem hμ Y) := fun k => hempty.elim k
+    refine ⟨e, ?_⟩
+    rcases hmatch with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+    refine ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, ?_⟩
+    simp only [seqJoint, Equiv.refl_symm] at hval ⊢
+    intro j
+    cases j with
+    | inl i =>
+      exact hval (Sum.inl i)
+    | inr k =>
+      cases k with
+      | inl i =>
+        exact hval (Sum.inr i)
+      | inr k =>
+        exact hempty.elim k
   obtain ⟨T, hE, hpos⟩ := infra_75_back_pos W hW R hR
   refine ⟨T, hE, ?_⟩
   intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d hι hκ hmatch
@@ -2825,37 +2825,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_75_iso_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (hiso : RecognizesIsoOverBase W)
-    (hElig : EligibleSubclass W.eligible W.eligible) :
-    ∃ T, ∃ hT : EligibleSubclass W.eligible T,
-      ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (EligibleSubclass.mem_source hT hμT)}
-        (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-        (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
-        (b : bIdx → Occurrence K S (W.asSystem _ Y)),
-        #bIdx < μ → AllDominated incl hincl bIdx b →
-        ∀ (Y₂ : W.Object μ (EligibleSubclass.mem_source hT hμT))
-          (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
-          (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
-          (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
-          AllDominated incl₂ hincl₂ bIdx b₂ →
-          SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
-            (Equiv.refl bIdx) (Equiv.refl bIdx) →
-          ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
-            W.IsStructIso (X := Y) (Y := Y₂) φ ∧
-            SystemArrow.comp incl φ = incl₂ ∧
-            ∀ i, φ.mapOcc (b i) = b₂ i := by
-  let Tω : Set Cardinal.{u} := {μ ∈ W.eligible | Ordinal.cof μ.ord = ℵ₀}
-  have hω : EligibleSubclass W.eligible Tω := EligibleSubclass.countableCofinality hElig
-  obtain ⟨Tf, hEf, hforth⟩ := infra_75_forth W _hW Tω hω
-  have hEfW : EligibleSubclass W.eligible Tf := EligibleSubclass.trans hEf hω
-  obtain ⟨Tb, hEb, hback⟩ := infra_75_back W _hW Tf hEfW
-  have hEbW : EligibleSubclass W.eligible Tb := EligibleSubclass.trans hEb hEfW
-  have hcof : ∀ μ, μ ∈ Tb → Ordinal.cof μ.ord = ℵ₀ := fun μ hμ => (hEf.1 (hEb.1 hμ)).2
-  have hforthB : ForthStep W Tb hEbW := by
-    intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d hι hκ hmatch
-    exact hforth μ (hEb.1 hμ) incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hmatch
-  exact ⟨Tb, hEbW, infra_75_baf_union W _hW hiso Tb hEbW hcof hforthB hback⟩
 
 end
 end AEC
@@ -2924,6 +2893,37 @@ theorem infra_75_iso_arbitrary {K : AbstractElementaryClass.{u}} {S : SystemShap
               SystemArrow.comp incl φ = incl₂ ∧
               (∀ i, φ.mapOcc (b i) = b₂ i) ∧
               ∀ j, φ.mapOcc (x j) = x₂ j) := by
+  have infra_75_iso_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) (_hW : IsWorkingPackage W) (hiso : RecognizesIsoOverBase W)
+      (hElig : EligibleSubclass W.eligible W.eligible) :
+      ∃ T, ∃ hT : EligibleSubclass W.eligible T,
+        ∀ μ (hμT : μ ∈ T) {X Y : W.Object μ (EligibleSubclass.mem_source hT hμT)}
+          (incl : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+          (hincl : W.permitted (X := X) (Y := Y) incl) {bIdx : Type u}
+          (b : bIdx → Occurrence K S (W.asSystem _ Y)),
+          #bIdx < μ → AllDominated incl hincl bIdx b →
+          ∀ (Y₂ : W.Object μ (EligibleSubclass.mem_source hT hμT))
+            (incl₂ : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y₂))
+            (hincl₂ : W.permitted (X := X) (Y := Y₂) incl₂)
+            (b₂ : bIdx → Occurrence K S (W.asSystem _ Y₂)),
+            AllDominated incl₂ hincl₂ bIdx b₂ →
+            SameGaloisType (asTuple incl hincl b) (asTuple incl₂ hincl₂ b₂)
+              (Equiv.refl bIdx) (Equiv.refl bIdx) →
+            ∃ φ : SystemArrow K S (W.asSystem _ Y) (W.asSystem _ Y₂),
+              W.IsStructIso (X := Y) (Y := Y₂) φ ∧
+              SystemArrow.comp incl φ = incl₂ ∧
+              ∀ i, φ.mapOcc (b i) = b₂ i := by
+    let Tω : Set Cardinal.{u} := {μ ∈ W.eligible | Ordinal.cof μ.ord = ℵ₀}
+    have hω : EligibleSubclass W.eligible Tω := EligibleSubclass.countableCofinality hElig
+    obtain ⟨Tf, hEf, hforth⟩ := infra_75_forth W _hW Tω hω
+    have hEfW : EligibleSubclass W.eligible Tf := EligibleSubclass.trans hEf hω
+    obtain ⟨Tb, hEb, hback⟩ := infra_75_back W _hW Tf hEfW
+    have hEbW : EligibleSubclass W.eligible Tb := EligibleSubclass.trans hEb hEfW
+    have hcof : ∀ μ, μ ∈ Tb → Ordinal.cof μ.ord = ℵ₀ := fun μ hμ => (hEf.1 (hEb.1 hμ)).2
+    have hforthB : ForthStep W Tb hEbW := by
+      intro μ hμ X Y Y₂ incl hincl incl₂ hincl₂ bIdx b b₂ hb hAll hAll₂ hGal ι c c₂ κ d hι hκ hmatch
+      exact hforth μ (hEb.1 hμ) incl hincl incl₂ hincl₂ b b₂ hb hAll hAll₂ hGal c c₂ d hι hκ hmatch
+    exact ⟨Tb, hEbW, infra_75_baf_union W _hW hiso Tb hEbW hcof hforthB hback⟩
   obtain ⟨T, hT, hcore⟩ := infra_75_iso_core W _hW hiso hElig
   refine ⟨T, hT, fun μ hμT X Y incl hincl bIdx b hb hAll => ?_⟩
   refine ⟨hcore μ hμT incl hincl b hb hAll, ?_⟩

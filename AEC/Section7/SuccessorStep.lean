@@ -35,20 +35,6 @@ def infra_78_HostRel {B : P.scheme.Object μ hμ} (p₁ p₂ : TupleOver K oneVe
   (∀ v x, h.onVertex v (p₁.incl.onVertex v x) = p₂.incl.onVertex v x) ∧
   ∀ k, p₂.val (e k) = pushOcc h (p₁.val k)
 
-theorem infra_78_hostRel_typeJoint {B : P.scheme.Object μ hμ}
-    {p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ B}
-    {h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
-      (P.scheme.asSystem p₂.hν p₂.host)} {e : p₁.idx ≃ p₂.idx}
-    (hR : infra_78_HostRel p₁ p₂ h e) {ι : Type u}
-    (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) (t : p₂.idx ⊕ ι) :
-    typeJoint (p := p₂) Z t =
-      pushOcc h (typeJoint (p := p₁) Z ((Equiv.sumCongr e (Equiv.refl ι)).symm t)) := by
-  rcases t with k | j
-  · show p₂.val k = pushOcc h (p₁.val (e.symm k))
-    rw [← hR.2, Equiv.apply_symm_apply]
-  · show (⟨(Z j).1, p₂.incl.onVertex (Z j).1 (Z j).2⟩ : Occurrence K oneVertexShape _) =
-      ⟨(Z j).1, h.onVertex (Z j).1 (p₁.incl.onVertex (Z j).1 (Z j).2)⟩
-    rw [hR.1]
 
 /-- Diagram equality of the type joint transfers along a host relation. -/
 theorem infra_78_hostRel_diag {B : P.scheme.Object μ hμ}
@@ -64,6 +50,20 @@ theorem infra_78_hostRel_diag {B : P.scheme.Object μ hμ}
     (hys : ∀ t, ys' t = ys ((Equiv.sumCongr e (Equiv.refl ι)).symm t)) :
     P.scheme.DiagramEq (X := p₁.host) (Y := W) (typeJoint (p := p₁) Z) ys ↔
       P.scheme.DiagramEq (X := p₂.host) (Y := W) (typeJoint (p := p₂) Z) ys' := by
+  have infra_78_hostRel_typeJoint {B : P.scheme.Object μ hμ}
+      {p₁ p₂ : TupleOver K oneVertexShape P.scheme hμ B}
+      {h : SystemArrow K oneVertexShape (P.scheme.asSystem p₁.hν p₁.host)
+        (P.scheme.asSystem p₂.hν p₂.host)} {e : p₁.idx ≃ p₂.idx}
+      (hR : infra_78_HostRel p₁ p₂ h e) {ι : Type u}
+      (Z : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ B)) (t : p₂.idx ⊕ ι) :
+      typeJoint (p := p₂) Z t =
+        pushOcc h (typeJoint (p := p₁) Z ((Equiv.sumCongr e (Equiv.refl ι)).symm t)) := by
+    rcases t with k | j
+    · show p₂.val k = pushOcc h (p₁.val (e.symm k))
+      rw [← hR.2, Equiv.apply_symm_apply]
+    · show (⟨(Z j).1, p₂.incl.onVertex (Z j).1 (Z j).2⟩ : Occurrence K oneVertexShape _) =
+        ⟨(Z j).1, h.onVertex (Z j).1 (p₁.incl.onVertex (Z j).1 (Z j).2)⟩
+      rw [hR.1]
   have pres := P.scheme.diagram_preserved p₁.host p₂.host h hh (typeJoint (p := p₁) Z) hb₁ hb₂
   constructor
   · intro hd

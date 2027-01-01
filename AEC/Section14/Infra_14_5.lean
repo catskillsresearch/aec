@@ -185,15 +185,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_5_point (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
-    ∃ (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (θ : Cardinal.{u}),
-      ls K ≤ D.lam0 ∧ ℵ₀ ≤ θ ∧ ls K ≤ θ ∧
-      ∀ κ, θ ≤ κ → ∀ M : Model K.τ, K.Mem M → Model.card M = κ →
-        ∃ P : PointedModel K D, P.M = M ∧ D.HasDiagram P.M P.copy := by
-  obtain ⟨D, hD, hD0⟩ := infra_14_5_point_data K
-  have hls0 : ls K ≤ D.lam0 := ((singleModelData_of_categorical K).ls_lt hD0.2.1).le
-  obtain ⟨θ, hθ, hθls, hpt⟩ := infra_14_5_point_pattern K D hD0
-  exact ⟨D, hD, hD0, θ, hls0, hθ, hθls, hpt⟩
 
 end
 end AEC
@@ -220,6 +211,15 @@ open FirstOrder Cardinal
 
 theorem infra_14_5_remaining (K : AbstractElementaryClass.{u}) :
     CategoricalUnbounded K → CategoricalOnTail K := by
+  have infra_14_5_point (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] :
+      ∃ (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (θ : Cardinal.{u}),
+        ls K ≤ D.lam0 ∧ ℵ₀ ≤ θ ∧ ls K ≤ θ ∧
+        ∀ κ, θ ≤ κ → ∀ M : Model K.τ, K.Mem M → Model.card M = κ →
+          ∃ P : PointedModel K D, P.M = M ∧ D.HasDiagram P.M P.copy := by
+    obtain ⟨D, hD, hD0⟩ := infra_14_5_point_data K
+    have hls0 : ls K ≤ D.lam0 := ((singleModelData_of_categorical K).ls_lt hD0.2.1).le
+    obtain ⟨θ, hθ, hθls, hpt⟩ := infra_14_5_point_pattern K D hD0
+    exact ⟨D, hD, hD0, θ, hls0, hθ, hθls, hpt⟩
   intro hUnb
   haveI : CategoricalUnbounded K := hUnb
   obtain ⟨D, hD, hD0, θ0, hls0, hθ0inf, hθ0ls, hpoint⟩ := infra_14_5_point K

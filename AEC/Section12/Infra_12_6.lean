@@ -25,83 +25,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_close {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
-    (incl : J ↪o Jstar) {V : Set J} (hV : V.OrdConnected) (χ lam : Cardinal.{u})
-    (hχ : aleph0 ≤ χ) (hlam : χ ≤ lam) {τ : Type u} (Tstar : τ → Jstar) (hτ : #τ ≤ lam)
-    (S0 : Set J) (hS0 : #S0 ≤ lam) (hS0V : ∀ x ∈ S0, x ∉ V) :
-    ∃ S : Set J, S0 ⊆ S ∧ (∀ x ∈ S, x ∉ V) ∧ #S ≤ (2 : Cardinal.{u}) ^ lam ∧
-      ∀ {ι : Type u} (_hι : #ι ≤ χ) (p : ι → J), (∀ i, p i ∈ S) →
-        ∀ {ρ : Type u} (_hρ : #ρ ≤ χ) (q : ρ → J), (∀ i, q i ∉ V) →
-          ∃ q' : ρ → J, (∀ i, q' i ∈ S) ∧
-            SameOrderDiagram (Sum.elim (Sum.elim (fun i => incl (p i)) Tstar) (fun i => incl (q i)))
-              (Sum.elim (Sum.elim (fun i => incl (p i)) Tstar) (fun i => incl (q' i))) ∧
-            ∀ i, ((∀ w ∈ V, q i < w) ↔ (∀ w ∈ V, q' i < w)) := by
-  classical
-  let c : Jstar → ℕ := fun y =>
-    if ∃ x ∈ V, incl x = y then 1 else
-    if ∃ x, x ∉ V ∧ (∀ w ∈ V, x < w) ∧ incl x = y then 0 else
-    if ∃ x, incl x = y then 2 else 3
-  have hcV : ∀ x ∈ V, c (incl x) = 1 := fun x hx => by
-    simp only [c]; rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨x, hx, rfl⟩)]
-  have hc0 : ∀ x, x ∉ V → (∀ w ∈ V, x < w) → c (incl x) = 0 := fun x hx hw => by
-    have h1 : ¬ ∃ x' ∈ V, incl x' = incl x := fun ⟨x', hx', he⟩ => hx (incl.injective he ▸ hx')
-    simp only [c]
-    rw [ite_eq_right_of_eq_false _ _ (eq_false h1), ite_eq_left_of_eq_true _ _ (eq_true ⟨x, hx, hw, rfl⟩)]
-  have hc2 : ∀ x, x ∉ V → ¬ (∀ w ∈ V, x < w) → c (incl x) = 2 := fun x hx hw => by
-    have h1 : ¬ ∃ x' ∈ V, incl x' = incl x := fun ⟨x', hx', he⟩ => hx (incl.injective he ▸ hx')
-    have h2 : ¬ ∃ x', x' ∉ V ∧ (∀ w ∈ V, x' < w) ∧ incl x' = incl x :=
-      fun ⟨x', _, hw', he⟩ => hw (incl.injective he ▸ hw')
-    simp only [c]
-    rw [ite_eq_right_of_eq_false _ _ (eq_false h1), ite_eq_right_of_eq_false _ _ (eq_false h2),
-      ite_eq_left_of_eq_true _ _ (eq_true ⟨x, rfl⟩)]
-  have hc3 : ∀ y, y ∉ Set.range incl → c y = 3 := fun y hy => by
-    have h1 : ¬ ∃ x' ∈ V, incl x' = y := fun ⟨x', _, he⟩ => hy ⟨x', he⟩
-    have h2 : ¬ ∃ x', x' ∉ V ∧ (∀ w ∈ V, x' < w) ∧ incl x' = y := fun ⟨x', _, _, he⟩ => hy ⟨x', he⟩
-    have h3 : ¬ ∃ x', incl x' = y := fun ⟨x', he⟩ => hy ⟨x', he⟩
-    simp only [c]
-    rw [ite_eq_right_of_eq_false _ _ (eq_false h1), ite_eq_right_of_eq_false _ _ (eq_false h2),
-      ite_eq_right_of_eq_false _ _ (eq_false h3)]
-  have hcout : ∀ x, x ∉ V → c (incl x) = 0 ∨ c (incl x) = 2 := fun x hx => by
-    by_cases hw : ∀ w ∈ V, x < w
-    · exact Or.inl (hc0 x hx hw)
-    · exact Or.inr (hc2 x hx hw)
-  have hS0' : #↥(incl '' S0) ≤ lam := Cardinal.mk_image_le.trans hS0
-  obtain ⟨Sst, hS0sub, hTsub, hSc, hmove⟩ := lemma_6_14 c χ lam hχ hlam Tstar hτ (incl '' S0) hS0'
-  refine ⟨{x | incl x ∈ Sst ∧ x ∉ V}, fun x hx => ⟨hS0sub ⟨x, hx, rfl⟩, hS0V x hx⟩,
-    fun x hx => hx.2, ?_, ?_⟩
-  · refine le_trans ?_ hSc
-    refine Cardinal.mk_le_of_injective (f := fun x : {x | incl x ∈ Sst ∧ x ∉ V} =>
-      (⟨incl x.1, x.2.1⟩ : Sst)) ?_
-    intro a b hab
-    exact Subtype.ext (incl.injective (congrArg Subtype.val hab))
-  · intro ι hι p hp ρ hρ q hq
-    obtain ⟨q'', hq''S, hsame, hcolq⟩ := hmove hι (fun i => incl (p i)) (fun i => (hp i).1) hρ
-      (fun i => incl (q i))
-    have hrange : ∀ i, q'' i ∈ Set.range incl := fun i => by
-      by_contra h
-      have h1 := hcolq i
-      rw [hc3 _ h] at h1
-      rcases hcout _ (hq i) with h2 | h2 <;> omega
-    choose x hx using hrange
-    have hcx : ∀ i, c (incl (q i)) = c (incl (x i)) := fun i => by rw [hx i]; exact hcolq i
-    have hxV : ∀ i, x i ∉ V := fun i hxi => by
-      have h1 := hcx i
-      rw [hcV _ hxi] at h1
-      rcases hcout _ (hq i) with h2 | h2 <;> omega
-    refine ⟨x, fun i => ⟨(hx i).symm ▸ hq''S i, hxV i⟩, ?_, fun i => ?_⟩
-    · have : (fun i => incl (x i)) = q'' := funext hx
-      rw [this]
-      exact hsame
-    · have h1 := hcx i
-      constructor
-      · intro h
-        by_contra h'
-        rw [hc0 _ (hq i) h, hc2 _ (hxV i) h'] at h1
-        omega
-      · intro h
-        by_contra h'
-        rw [hc2 _ (hq i) h', hc0 _ (hxV i) h] at h1
-        omega
 
 end
 end AEC
@@ -127,42 +50,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_extend (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (E : OrderPresentation K) (D : StableDiagram K) {J : Type u} [LinearOrder J] [Nonempty J]
-    {B : Type u} (q0 : B → SupportTerm E.lab E.arity J) {μ : Cardinal.{u}}
-    {g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}} (hg : LayoutTestingBound K E D q0 μ g)
-    {Istar : Type u} [LinearOrder Istar] [Nonempty Istar] (incl : J ↪o Istar)
-    {α : Type u} (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) (hα : #α ≤ σ) (hσμ : σ < μ)
-    (t s : α → SupportTerm E.lab E.arity Istar)
-    (hsmall : ∀ {ι : Type u} (q : ι → B), #ι ≤ g σ 0 → ∀ (h : #(α ⊕ ι) ≤ σ + g σ 0),
-      SameNaturalDiagram K E D (σ + g σ 0) h
-        (Sum.elim t (fun k => SupportTerm.along incl (q0 (q k))))
-        (Sum.elim s (fun k => SupportTerm.along incl (q0 (q k))))) :
-    ∀ {ι : Type u} (q : ι → B) (κ : Cardinal.{u}) (h : #(α ⊕ ι) ≤ κ), aleph0 ≤ κ → κ < μ →
-      SameNaturalDiagram K E D κ h
-        (Sum.elim t (fun k => SupportTerm.along incl (q0 (q k))))
-        (Sum.elim s (fun k => SupportTerm.along incl (q0 (q k)))) := by
-  intro ι q κ h hκ hκμ
-  have key : ∀ {γ : Type u} {κ1 κ2 : Cardinal.{u}} (_e : κ1 = κ2) (h1 : #γ ≤ κ1) (h2 : #γ ≤ κ2)
-      {X Y : γ → SupportTerm E.lab E.arity Istar},
-      SameNaturalDiagram K E D κ1 h1 X Y → SameNaturalDiagram K E D κ2 h2 X Y := by
-    rintro γ _ _ rfl h1 h2 X Y hh
-    exact hh
-  let c : PEmpty.{u+1} → SupportTerm E.lab E.arity J := PEmpty.elim
-  have eqv : ∀ (ι : Type u), #((α ⊕ PEmpty.{u+1}) ⊕ ι) = #(α ⊕ ι) := fun ι =>
-    Cardinal.mk_congr (Equiv.sumCongr (Equiv.sumEmpty α PEmpty) (Equiv.refl ι))
-  have h0 : (0 : Cardinal.{u}) < μ := lt_of_le_of_lt bot_le hσμ
-  have hadd : σ + 0 + g σ 0 = σ + g σ 0 := by rw [add_zero]
-  have hfin := hg incl σ 0 hσ hα (by simp) hσμ h0 t s c ?_ q κ ((eqv ι).le.trans h) hκ hκμ
-  · have h3 := SameNaturalDiagram.comp hκ hfin h (Sum.map Sum.inl id)
-    convert h3 using 2 <;> (rename_i x; rcases x with x | x <;> rfl)
-  · intro ι' q' hq' h'
-    have h2 : #(α ⊕ ι') ≤ σ + g σ 0 := (eqv ι').symm.le.trans (h'.trans_eq hadd)
-    have h4 := hsmall q' hq' h2
-    have h5 := SameNaturalDiagram.comp (hσ.trans le_self_add) h4 (h'.trans_eq hadd)
-      (Sum.elim (Sum.elim Sum.inl PEmpty.elim) Sum.inr)
-    refine key hadd.symm (h'.trans_eq hadd) h' ?_
-    convert h5 using 2 <;> (rename_i x; rcases x with (x | x) | x <;> first | rfl | exact x.elim)
 
 end
 end AEC
@@ -188,74 +75,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_levels (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : StableDiagram K) (g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
-      ls K < μ ∧ aleph0 < μ ∧ Categorical K μ ∧ (∀ σ, σ < μ → D.t σ < μ) ∧
-      (∀ l, l < μ → (2 : Cardinal.{u}) ^ l < μ) ∧ (∀ σ τ, σ < μ → τ < μ → g σ τ < μ) := by
-  classical
-  haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
-  let bb : Cardinal.{u} := max (ls K) aleph0
-  let G : Cardinal.{u} → Cardinal.{u} := fun c => ⨆ p : Set.Iic c × Set.Iic c, g p.1.1 p.2.1
-  have hG : ∀ {c σ τ : Cardinal.{u}}, σ ≤ c → τ ≤ c → g σ τ ≤ G c := fun {c σ τ} hσ hτ =>
-    le_ciSup (f := fun p : Set.Iic c × Set.Iic c => g p.1.1 p.2.1) bddAbove_of_small (⟨σ, hσ⟩, ⟨τ, hτ⟩)
-  let P : Cardinal.{u} → Prop := fun μ => ls K < μ ∧ aleph0 < μ ∧ (∀ σ, σ < μ → D.t σ < μ) ∧
-      (∀ l, l < μ → (2 : Cardinal.{u}) ^ l < μ) ∧ (∀ σ τ, σ < μ → τ < μ → g σ τ < μ)
-  have h0 : EligibleSubclass Set.univ {μ | P μ} := by
-    refine ⟨Set.subset_univ _, fun κ => ?_, ⟨fun f hf hmono => ?_⟩⟩
-    · let s : ℕ → Cardinal.{u} := fun k =>
-        Nat.rec (Order.succ (max κ bb))
-          (fun _ c => Order.succ (max (max c (D.t c)) (max (2 ^ c) (G c)))) k
-      have hs : ∀ k, s (k + 1) =
-          Order.succ (max (max (s k) (D.t (s k))) (max (2 ^ (s k)) (G (s k)))) := fun k => rfl
-      have hsmono : Monotone s := monotone_nat_of_le_succ fun k => by
-        rw [hs]; exact (le_max_left _ _).trans ((le_max_left _ _).trans (Order.le_succ _))
-      have hle : ∀ k, s k ≤ ⨆ k, s k := fun k => le_ciSup (f := s) bddAbove_of_small k
-      have hex : ∀ c, c < ⨆ k, s k → ∃ k, c < s k := fun c hc =>
-        (lt_ciSup_iff bddAbove_of_small).1 hc
-      have h0' : bb < ⨆ k, s k :=
-        ((le_max_right κ bb).trans_lt (Order.lt_succ _)).trans_le (hle 0)
-      refine ⟨⨆ k, s k, ((le_max_left κ bb).trans (Order.le_succ _)).trans (hle 0), ?_⟩
-      refine ⟨(le_max_left _ _).trans_lt h0', (le_max_right _ _).trans_lt h0', fun c hc => ?_,
-        fun c hc => ?_, fun σ τ hσ hτ => ?_⟩
-      · obtain ⟨k, hk⟩ := hex c hc
-        calc D.t c ≤ D.t (s k) := D.mono _ _ hk.le
-          _ < s (k + 1) := by
-            rw [hs]; exact ((le_max_right _ _).trans (le_max_left _ _)).trans_lt (Order.lt_succ _)
-          _ ≤ _ := hle (k + 1)
-      · obtain ⟨k, hk⟩ := hex c hc
-        calc (2 : Cardinal.{u}) ^ c ≤ 2 ^ (s k) := Cardinal.power_le_power_left two_ne_zero hk.le
-          _ < s (k + 1) := by
-            rw [hs]; exact ((le_max_left _ _).trans (le_max_right _ _)).trans_lt (Order.lt_succ _)
-          _ ≤ _ := hle (k + 1)
-      · obtain ⟨k1, hk1⟩ := hex σ hσ
-        obtain ⟨k2, hk2⟩ := hex τ hτ
-        have h1 : σ ≤ s (max k1 k2) := hk1.le.trans (hsmono (le_max_left _ _))
-        have h2 : τ ≤ s (max k1 k2) := hk2.le.trans (hsmono (le_max_right _ _))
-        calc g σ τ ≤ G (s (max k1 k2)) := hG h1 h2
-          _ < s (max k1 k2 + 1) := by
-            rw [hs]; exact ((le_max_right _ _).trans (le_max_right _ _)).trans_lt (Order.lt_succ _)
-          _ ≤ _ := hle (max k1 k2 + 1)
-    · have hle : ∀ k, f k ≤ sSup (Set.range f) := fun k =>
-        le_csSup bddAbove_of_small (Set.mem_range_self k)
-      have hex : ∀ c, c < sSup (Set.range f) → ∃ k, c < f k := fun c hc => by
-        obtain ⟨_, ⟨k, rfl⟩, hk⟩ := (lt_csSup_iff bddAbove_of_small (Set.range_nonempty f)).1 hc
-        exact ⟨k, hk⟩
-      have hm : Monotone f := hmono.monotone
-      have hf' : ∀ k, P (f k) := hf
-      refine ⟨(hf' 0).1.trans_le (hle 0), (hf' 0).2.1.trans_le (hle 0), fun c hc => ?_,
-        fun c hc => ?_, fun σ τ hσ hτ => ?_⟩
-      · obtain ⟨k, hk⟩ := hex c hc
-        exact ((hf' k).2.2.1 c hk).trans_le (hle k)
-      · obtain ⟨k, hk⟩ := hex c hc
-        exact ((hf' k).2.2.2.1 c hk).trans_le (hle k)
-      · obtain ⟨k1, hk1⟩ := hex σ hσ
-        obtain ⟨k2, hk2⟩ := hex τ hτ
-        exact ((hf' (max k1 k2)).2.2.2.2 σ τ (hk1.trans_le (hm (le_max_left _ _)))
-          (hk2.trans_le (hm (le_max_right _ _)))).trans_le (hle _)
-  refine ⟨_, h0.countableCofinality, fun μ hμ => ?_⟩
-  obtain ⟨⟨hls, hal, ht, h2, hg⟩, hcof⟩ := hμ
-  exact ⟨hls, hal, (prop43_hull_back_and_forth K D μ hls hcof fun σ _ hσ => ht σ hσ).1, ht, h2, hg⟩
 
 end
 end AEC
@@ -323,66 +142,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_realize (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) {A B : Type u} [LinearOrder A] [LinearOrder B] [Nonempty A] [Nonempty B]
-    (e : A ↪o B) {μ : Cardinal.{u}} (hcat : Categorical K μ)
-    (hA : Model.card (E.obj A) = μ) (hB : Model.card (E.obj B) = μ)
-    {α γ : Type u} (w : γ → SupportTerm E.lab E.arity A) (zStar : α → SupportTerm E.lab E.arity B)
-    (κ : Cardinal.{u}) (hκ : #(α ⊕ γ) ≤ κ) (hκinf : aleph0 ≤ κ) (ht : D.t κ ≤ μ) :
-    ∃ z : α → SupportTerm E.lab E.arity A,
-      (∀ i j, zStar i = SupportTerm.along e (w j) → z i = w j) ∧
-      SameNaturalDiagram K E D κ hκ (Sum.elim z w)
-        (Sum.elim zStar (fun j => SupportTerm.along e (w j))) := by
-  classical
-  have hMA : K.Mem (E.obj A) := orderPresentation_obj_mem E A
-  have hMB : K.Mem (E.obj B) := orderPresentation_obj_mem E B
-  have hcA : D.t κ ≤ Model.card (E.obj A) := hA ▸ ht
-  have hcB : D.t κ ≤ Model.card (E.obj B) := hB ▸ ht
-  have hγ : #γ ≤ κ := (Cardinal.mk_le_of_injective Sum.inr_injective).trans hκ
-  have h1 : D.same hγ hMA hMB hcA hcB (fun j => E.realize (w j))
-      (fun j => E.realize (SupportTerm.along e (w j))) :=
-    D.of_strong hγ hMA hMB hcA hcB _ _ (E.map e) hκinf (E.map_strong e)
-      (fun j => E.realize_along e (w j))
-  have h2 := D.symm hγ hMA hMB hcA hcB _ _ h1
-  obtain ⟨F, hF, hFx⟩ := D.to_strong hγ hMB hMA _ _ hκinf (hB ▸ hcat) (hB.trans hA.symm) hcB hcA h2
-  have hinj : ∀ t s : SupportTerm E.lab E.arity A,
-      SupportTerm.along e t = SupportTerm.along e s → t = s := by
-    rintro ⟨l1, p1, m1⟩ ⟨l2, p2, m2⟩ h
-    simp only [SupportTerm.along, SupportTerm.mk.injEq] at h
-    obtain ⟨rfl, h2⟩ := h
-    have : p1 = p2 := funext fun a => e.injective (congrFun (eq_of_heq h2) a)
-    subst this
-    rfl
-  let z : α → SupportTerm E.lab E.arity A := fun i =>
-    if h : ∃ j, zStar i = SupportTerm.along e (w j) then w (Classical.choose h)
-    else Classical.choose (E.realize_surjective (F (E.realize (zStar i))))
-  have hz : ∀ i, E.realize (z i) = F (E.realize (zStar i)) := fun i => by
-    simp only [z]
-    split
-    · rename_i h
-      have hs := Classical.choose_spec h
-      calc E.realize (w (Classical.choose h))
-          = F (E.realize (SupportTerm.along e (w (Classical.choose h)))) := (hFx _).symm
-        _ = F (E.realize (zStar i)) := by rw [← hs]
-    · exact Classical.choose_spec (E.realize_surjective (F (E.realize (zStar i))))
-  have hret : ∀ i j, zStar i = SupportTerm.along e (w j) → z i = w j := fun i j hij => by
-    simp only [z]
-    split
-    · rename_i h
-      exact hinj _ _ ((Classical.choose_spec h).symm.trans hij)
-    · rename_i h
-      exact absurd ⟨j, hij⟩ h
-  refine ⟨z, hret, ?_⟩
-  have h3 : D.same hκ hMB hMA hcB hcA
-      (fun x => E.realize (Sum.elim zStar (fun j => SupportTerm.along e (w j)) x))
-      (fun x => E.realize (Sum.elim z w x)) := by
-    refine D.of_strong hκ hMB hMA hcB hcA _ _ F hκinf hF ?_
-    rintro (i | j)
-    · exact (hz i).symm
-    · exact hFx j
-  exact sameNaturalDiagram_of_same_realize (K := K) (E := E) (D := D) hκinf
-    (OrderIso.refl A).toOrderEmbedding e _ _ hcA hcB hMA hMB
-    (D.symm hκ hMB hMA hcB hcA _ _ h3)
 
 end
 end AEC
@@ -408,28 +167,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_shrink {lab : Type u} {arity : lab → ℕ} {J Jstar : Type u} [LinearOrder J]
-    [LinearOrder Jstar] (incl : J ↪o Jstar) {α : Type u} (zStar : α → SupportTerm lab arity Jstar)
-    {μ : Cardinal.{u}} (hJ : #J = μ) (hμ : aleph0 ≤ μ) (hα : #α ≤ μ) :
-    #↥(Set.range incl ∪ tupleSupport zStar) = μ := by
-  classical
-  apply le_antisymm
-  · have h1 : #↥(Set.range incl) ≤ μ := hJ ▸ Cardinal.mk_range_le
-    have hfin : ∀ a, #↥(termSupport (zStar a)) ≤ aleph0 := fun a => by
-      unfold termSupport
-      exact (Set.finite_range _).lt_aleph0.le
-    have h2 : #↥(tupleSupport zStar) ≤ μ := by
-      unfold tupleSupport
-      refine (Cardinal.mk_iUnion_le _).trans ?_
-      have h3 : (⨆ a, #↥(termSupport (zStar a))) ≤ aleph0 := ciSup_le' hfin
-      calc #α * ⨆ a, #↥(termSupport (zStar a)) ≤ μ * aleph0 := mul_le_mul' hα h3
-        _ = μ := Cardinal.mul_eq_left hμ hμ Cardinal.aleph0_pos.ne'
-    calc #↥(Set.range incl ∪ tupleSupport zStar) ≤ #↥(Set.range incl) + #↥(tupleSupport zStar) :=
-          Cardinal.mk_union_le _ _
-      _ ≤ μ + μ := add_le_add h1 h2
-      _ = μ := Cardinal.add_eq_self hμ
-  · calc μ = #↥(Set.range incl) := by rw [Cardinal.mk_range_eq _ incl.injective, hJ]
-      _ ≤ _ := Cardinal.mk_le_mk_of_subset Set.subset_union_left
 
 end
 end AEC
@@ -490,24 +227,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_terms_card {lab : Type u} {arity : lab → ℕ} {X : Type u} [LinearOrder X] :
-    #(SupportTerm lab arity X) ≤ max (max #lab #X) aleph0 := by
-  classical
-  let f : SupportTerm lab arity X → lab × List X := fun t => (t.label, List.ofFn t.pos)
-  have hf : Function.Injective f := by
-    rintro ⟨l1, p1, m1⟩ ⟨l2, p2, m2⟩ h
-    simp only [f, Prod.mk.injEq] at h
-    obtain ⟨rfl, h2⟩ := h
-    have : p1 = p2 := List.ofFn_injective h2
-    subst this
-    rfl
-  calc #(SupportTerm lab arity X) ≤ #(lab × List X) := Cardinal.mk_le_of_injective hf
-    _ = #lab * #(List X) := by rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
-    _ ≤ max (max #lab #(List X)) aleph0 := Cardinal.mul_le_max _ _
-    _ ≤ max (max #lab #X) aleph0 := by
-      have := Cardinal.mk_list_le_max X
-      refine max_le (max_le (le_max_left _ _ |>.trans (le_max_left _ _)) ?_) (le_max_right _ _)
-      exact this.trans (max_le (le_max_right _ _) ((le_max_right _ _).trans (le_max_left _ _)))
 
 end
 end AEC
@@ -533,33 +252,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_6_ab_pattern_strip (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
-    (D : StableDiagram K) {J : Type u} [LinearOrder J] [Nonempty J] (V S : Set J)
-    (hV : V.OrdConnected) {α κ : Type u}
-    (z : α → SupportTerm E.lab E.arity J) (hz : ∀ i a, (z i).pos a ∈ S ∨ (z i).pos a ∈ V)
-    (r : κ → SupportTerm E.lab E.arity J) (hrV : ∀ k b, (r k).pos b ∉ V)
-    (pos' : ∀ k, Fin (E.arity (r k).label) → J) (hmono : ∀ k, StrictMono (pos' k))
-    (hpV : ∀ k b, pos' k b ∉ V)
-    (hS : ∀ i a k b, (z i).pos a ∈ S → (((z i).pos a < (r k).pos b ↔ (z i).pos a < pos' k b) ∧
-      ((r k).pos b < (z i).pos a ↔ pos' k b < (z i).pos a)))
-    (hrr : ∀ k b l c, ((r k).pos b < (r l).pos c ↔ pos' k b < pos' l c))
-    (hside : ∀ k b, ((∀ w ∈ V, (r k).pos b < w) ↔ (∀ w ∈ V, pos' k b < w)))
-    (σ : Cardinal.{u}) (hσ : #(α ⊕ κ) ≤ σ) :
-    SameNaturalDiagram K E D σ hσ (Sum.elim z r)
-      (Sum.elim z (fun k => (⟨(r k).label, pos' k, hmono k⟩ : SupportTerm E.lab E.arity J))) := by
-  refine infra_12_6_ab_pattern K E D z r pos' hmono (fun i a k b => ?_) hrr σ hσ
-  rcases hz i a with hzS | hzV
-  · exact hS i a k b hzS
-  · rcases infra_12_6_ab_side hV (hrV k b) with hr | hr
-    · have hp : ∀ w ∈ V, pos' k b < w := (hside k b).1 hr
-      exact ⟨⟨fun h => absurd h (lt_asymm (hr _ hzV)), fun h => absurd h (lt_asymm (hp _ hzV))⟩,
-        ⟨fun _ => hp _ hzV, fun _ => hr _ hzV⟩⟩
-    · have hp : ∀ w ∈ V, w < pos' k b := by
-        rcases infra_12_6_ab_side hV (hpV k b) with h | h
-        · exact absurd (hr _ hzV) (lt_asymm ((hside k b).2 h _ hzV))
-        · exact h
-      exact ⟨⟨fun _ => hp _ hzV, fun _ => hr _ hzV⟩,
-        ⟨fun h => absurd h (lt_asymm (hr _ hzV)), fun h => absurd h (lt_asymm (hp _ hzV))⟩⟩
 
 end
 end AEC
@@ -604,6 +296,314 @@ theorem infra_12_6_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded
                 SameNaturalDiagram K E D κ hq
                   (Sum.elim z (fun k => q0 (q k)))
                   (Sum.elim zStar (fun k => SupportTerm.along incl (q0 (q k)))) := by
+  have infra_12_6_ab_close {J Jstar : Type u} [LinearOrder J] [LinearOrder Jstar]
+      (incl : J ↪o Jstar) {V : Set J} (hV : V.OrdConnected) (χ lam : Cardinal.{u})
+      (hχ : aleph0 ≤ χ) (hlam : χ ≤ lam) {τ : Type u} (Tstar : τ → Jstar) (hτ : #τ ≤ lam)
+      (S0 : Set J) (hS0 : #S0 ≤ lam) (hS0V : ∀ x ∈ S0, x ∉ V) :
+      ∃ S : Set J, S0 ⊆ S ∧ (∀ x ∈ S, x ∉ V) ∧ #S ≤ (2 : Cardinal.{u}) ^ lam ∧
+        ∀ {ι : Type u} (_hι : #ι ≤ χ) (p : ι → J), (∀ i, p i ∈ S) →
+          ∀ {ρ : Type u} (_hρ : #ρ ≤ χ) (q : ρ → J), (∀ i, q i ∉ V) →
+            ∃ q' : ρ → J, (∀ i, q' i ∈ S) ∧
+              SameOrderDiagram (Sum.elim (Sum.elim (fun i => incl (p i)) Tstar) (fun i => incl (q i)))
+                (Sum.elim (Sum.elim (fun i => incl (p i)) Tstar) (fun i => incl (q' i))) ∧
+              ∀ i, ((∀ w ∈ V, q i < w) ↔ (∀ w ∈ V, q' i < w)) := by
+    classical
+    let c : Jstar → ℕ := fun y =>
+      if ∃ x ∈ V, incl x = y then 1 else
+      if ∃ x, x ∉ V ∧ (∀ w ∈ V, x < w) ∧ incl x = y then 0 else
+      if ∃ x, incl x = y then 2 else 3
+    have hcV : ∀ x ∈ V, c (incl x) = 1 := fun x hx => by
+      simp only [c]; rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨x, hx, rfl⟩)]
+    have hc0 : ∀ x, x ∉ V → (∀ w ∈ V, x < w) → c (incl x) = 0 := fun x hx hw => by
+      have h1 : ¬ ∃ x' ∈ V, incl x' = incl x := fun ⟨x', hx', he⟩ => hx (incl.injective he ▸ hx')
+      simp only [c]
+      rw [ite_eq_right_of_eq_false _ _ (eq_false h1), ite_eq_left_of_eq_true _ _ (eq_true ⟨x, hx, hw, rfl⟩)]
+    have hc2 : ∀ x, x ∉ V → ¬ (∀ w ∈ V, x < w) → c (incl x) = 2 := fun x hx hw => by
+      have h1 : ¬ ∃ x' ∈ V, incl x' = incl x := fun ⟨x', hx', he⟩ => hx (incl.injective he ▸ hx')
+      have h2 : ¬ ∃ x', x' ∉ V ∧ (∀ w ∈ V, x' < w) ∧ incl x' = incl x :=
+        fun ⟨x', _, hw', he⟩ => hw (incl.injective he ▸ hw')
+      simp only [c]
+      rw [ite_eq_right_of_eq_false _ _ (eq_false h1), ite_eq_right_of_eq_false _ _ (eq_false h2),
+        ite_eq_left_of_eq_true _ _ (eq_true ⟨x, rfl⟩)]
+    have hc3 : ∀ y, y ∉ Set.range incl → c y = 3 := fun y hy => by
+      have h1 : ¬ ∃ x' ∈ V, incl x' = y := fun ⟨x', _, he⟩ => hy ⟨x', he⟩
+      have h2 : ¬ ∃ x', x' ∉ V ∧ (∀ w ∈ V, x' < w) ∧ incl x' = y := fun ⟨x', _, _, he⟩ => hy ⟨x', he⟩
+      have h3 : ¬ ∃ x', incl x' = y := fun ⟨x', he⟩ => hy ⟨x', he⟩
+      simp only [c]
+      rw [ite_eq_right_of_eq_false _ _ (eq_false h1), ite_eq_right_of_eq_false _ _ (eq_false h2),
+        ite_eq_right_of_eq_false _ _ (eq_false h3)]
+    have hcout : ∀ x, x ∉ V → c (incl x) = 0 ∨ c (incl x) = 2 := fun x hx => by
+      by_cases hw : ∀ w ∈ V, x < w
+      · exact Or.inl (hc0 x hx hw)
+      · exact Or.inr (hc2 x hx hw)
+    have hS0' : #↥(incl '' S0) ≤ lam := Cardinal.mk_image_le.trans hS0
+    obtain ⟨Sst, hS0sub, hTsub, hSc, hmove⟩ := lemma_6_14 c χ lam hχ hlam Tstar hτ (incl '' S0) hS0'
+    refine ⟨{x | incl x ∈ Sst ∧ x ∉ V}, fun x hx => ⟨hS0sub ⟨x, hx, rfl⟩, hS0V x hx⟩,
+      fun x hx => hx.2, ?_, ?_⟩
+    · refine le_trans ?_ hSc
+      refine Cardinal.mk_le_of_injective (f := fun x : {x | incl x ∈ Sst ∧ x ∉ V} =>
+        (⟨incl x.1, x.2.1⟩ : Sst)) ?_
+      intro a b hab
+      exact Subtype.ext (incl.injective (congrArg Subtype.val hab))
+    · intro ι hι p hp ρ hρ q hq
+      obtain ⟨q'', hq''S, hsame, hcolq⟩ := hmove hι (fun i => incl (p i)) (fun i => (hp i).1) hρ
+        (fun i => incl (q i))
+      have hrange : ∀ i, q'' i ∈ Set.range incl := fun i => by
+        by_contra h
+        have h1 := hcolq i
+        rw [hc3 _ h] at h1
+        rcases hcout _ (hq i) with h2 | h2 <;> omega
+      choose x hx using hrange
+      have hcx : ∀ i, c (incl (q i)) = c (incl (x i)) := fun i => by rw [hx i]; exact hcolq i
+      have hxV : ∀ i, x i ∉ V := fun i hxi => by
+        have h1 := hcx i
+        rw [hcV _ hxi] at h1
+        rcases hcout _ (hq i) with h2 | h2 <;> omega
+      refine ⟨x, fun i => ⟨(hx i).symm ▸ hq''S i, hxV i⟩, ?_, fun i => ?_⟩
+      · have : (fun i => incl (x i)) = q'' := funext hx
+        rw [this]
+        exact hsame
+      · have h1 := hcx i
+        constructor
+        · intro h
+          by_contra h'
+          rw [hc0 _ (hq i) h, hc2 _ (hxV i) h'] at h1
+          omega
+        · intro h
+          by_contra h'
+          rw [hc2 _ (hq i) h', hc0 _ (hxV i) h] at h1
+          omega
+  have infra_12_6_ab_extend (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (E : OrderPresentation K) (D : StableDiagram K) {J : Type u} [LinearOrder J] [Nonempty J]
+      {B : Type u} (q0 : B → SupportTerm E.lab E.arity J) {μ : Cardinal.{u}}
+      {g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}} (hg : LayoutTestingBound K E D q0 μ g)
+      {Istar : Type u} [LinearOrder Istar] [Nonempty Istar] (incl : J ↪o Istar)
+      {α : Type u} (σ : Cardinal.{u}) (hσ : aleph0 ≤ σ) (hα : #α ≤ σ) (hσμ : σ < μ)
+      (t s : α → SupportTerm E.lab E.arity Istar)
+      (hsmall : ∀ {ι : Type u} (q : ι → B), #ι ≤ g σ 0 → ∀ (h : #(α ⊕ ι) ≤ σ + g σ 0),
+        SameNaturalDiagram K E D (σ + g σ 0) h
+          (Sum.elim t (fun k => SupportTerm.along incl (q0 (q k))))
+          (Sum.elim s (fun k => SupportTerm.along incl (q0 (q k))))) :
+      ∀ {ι : Type u} (q : ι → B) (κ : Cardinal.{u}) (h : #(α ⊕ ι) ≤ κ), aleph0 ≤ κ → κ < μ →
+        SameNaturalDiagram K E D κ h
+          (Sum.elim t (fun k => SupportTerm.along incl (q0 (q k))))
+          (Sum.elim s (fun k => SupportTerm.along incl (q0 (q k)))) := by
+    intro ι q κ h hκ hκμ
+    have key : ∀ {γ : Type u} {κ1 κ2 : Cardinal.{u}} (_e : κ1 = κ2) (h1 : #γ ≤ κ1) (h2 : #γ ≤ κ2)
+        {X Y : γ → SupportTerm E.lab E.arity Istar},
+        SameNaturalDiagram K E D κ1 h1 X Y → SameNaturalDiagram K E D κ2 h2 X Y := by
+      rintro γ _ _ rfl h1 h2 X Y hh
+      exact hh
+    let c : PEmpty.{u+1} → SupportTerm E.lab E.arity J := PEmpty.elim
+    have eqv : ∀ (ι : Type u), #((α ⊕ PEmpty.{u+1}) ⊕ ι) = #(α ⊕ ι) := fun ι =>
+      Cardinal.mk_congr (Equiv.sumCongr (Equiv.sumEmpty α PEmpty) (Equiv.refl ι))
+    have h0 : (0 : Cardinal.{u}) < μ := lt_of_le_of_lt bot_le hσμ
+    have hadd : σ + 0 + g σ 0 = σ + g σ 0 := by rw [add_zero]
+    have hfin := hg incl σ 0 hσ hα (by simp) hσμ h0 t s c ?_ q κ ((eqv ι).le.trans h) hκ hκμ
+    · have h3 := SameNaturalDiagram.comp hκ hfin h (Sum.map Sum.inl id)
+      convert h3 using 2 <;> (rename_i x; rcases x with x | x <;> rfl)
+    · intro ι' q' hq' h'
+      have h2 : #(α ⊕ ι') ≤ σ + g σ 0 := (eqv ι').symm.le.trans (h'.trans_eq hadd)
+      have h4 := hsmall q' hq' h2
+      have h5 := SameNaturalDiagram.comp (hσ.trans le_self_add) h4 (h'.trans_eq hadd)
+        (Sum.elim (Sum.elim Sum.inl PEmpty.elim) Sum.inr)
+      refine key hadd.symm (h'.trans_eq hadd) h' ?_
+      convert h5 using 2 <;> (rename_i x; rcases x with (x | x) | x <;> first | rfl | exact x.elim)
+  have infra_12_6_ab_levels (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : StableDiagram K) (g : Cardinal.{u} → Cardinal.{u} → Cardinal.{u}) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
+        ls K < μ ∧ aleph0 < μ ∧ Categorical K μ ∧ (∀ σ, σ < μ → D.t σ < μ) ∧
+        (∀ l, l < μ → (2 : Cardinal.{u}) ^ l < μ) ∧ (∀ σ τ, σ < μ → τ < μ → g σ τ < μ) := by
+    classical
+    haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
+    let bb : Cardinal.{u} := max (ls K) aleph0
+    let G : Cardinal.{u} → Cardinal.{u} := fun c => ⨆ p : Set.Iic c × Set.Iic c, g p.1.1 p.2.1
+    have hG : ∀ {c σ τ : Cardinal.{u}}, σ ≤ c → τ ≤ c → g σ τ ≤ G c := fun {c σ τ} hσ hτ =>
+      le_ciSup (f := fun p : Set.Iic c × Set.Iic c => g p.1.1 p.2.1) bddAbove_of_small (⟨σ, hσ⟩, ⟨τ, hτ⟩)
+    let P : Cardinal.{u} → Prop := fun μ => ls K < μ ∧ aleph0 < μ ∧ (∀ σ, σ < μ → D.t σ < μ) ∧
+        (∀ l, l < μ → (2 : Cardinal.{u}) ^ l < μ) ∧ (∀ σ τ, σ < μ → τ < μ → g σ τ < μ)
+    have h0 : EligibleSubclass Set.univ {μ | P μ} := by
+      refine ⟨Set.subset_univ _, fun κ => ?_, ⟨fun f hf hmono => ?_⟩⟩
+      · let s : ℕ → Cardinal.{u} := fun k =>
+          Nat.rec (Order.succ (max κ bb))
+            (fun _ c => Order.succ (max (max c (D.t c)) (max (2 ^ c) (G c)))) k
+        have hs : ∀ k, s (k + 1) =
+            Order.succ (max (max (s k) (D.t (s k))) (max (2 ^ (s k)) (G (s k)))) := fun k => rfl
+        have hsmono : Monotone s := monotone_nat_of_le_succ fun k => by
+          rw [hs]; exact (le_max_left _ _).trans ((le_max_left _ _).trans (Order.le_succ _))
+        have hle : ∀ k, s k ≤ ⨆ k, s k := fun k => le_ciSup (f := s) bddAbove_of_small k
+        have hex : ∀ c, c < ⨆ k, s k → ∃ k, c < s k := fun c hc =>
+          (lt_ciSup_iff bddAbove_of_small).1 hc
+        have h0' : bb < ⨆ k, s k :=
+          ((le_max_right κ bb).trans_lt (Order.lt_succ _)).trans_le (hle 0)
+        refine ⟨⨆ k, s k, ((le_max_left κ bb).trans (Order.le_succ _)).trans (hle 0), ?_⟩
+        refine ⟨(le_max_left _ _).trans_lt h0', (le_max_right _ _).trans_lt h0', fun c hc => ?_,
+          fun c hc => ?_, fun σ τ hσ hτ => ?_⟩
+        · obtain ⟨k, hk⟩ := hex c hc
+          calc D.t c ≤ D.t (s k) := D.mono _ _ hk.le
+            _ < s (k + 1) := by
+              rw [hs]; exact ((le_max_right _ _).trans (le_max_left _ _)).trans_lt (Order.lt_succ _)
+            _ ≤ _ := hle (k + 1)
+        · obtain ⟨k, hk⟩ := hex c hc
+          calc (2 : Cardinal.{u}) ^ c ≤ 2 ^ (s k) := Cardinal.power_le_power_left two_ne_zero hk.le
+            _ < s (k + 1) := by
+              rw [hs]; exact ((le_max_left _ _).trans (le_max_right _ _)).trans_lt (Order.lt_succ _)
+            _ ≤ _ := hle (k + 1)
+        · obtain ⟨k1, hk1⟩ := hex σ hσ
+          obtain ⟨k2, hk2⟩ := hex τ hτ
+          have h1 : σ ≤ s (max k1 k2) := hk1.le.trans (hsmono (le_max_left _ _))
+          have h2 : τ ≤ s (max k1 k2) := hk2.le.trans (hsmono (le_max_right _ _))
+          calc g σ τ ≤ G (s (max k1 k2)) := hG h1 h2
+            _ < s (max k1 k2 + 1) := by
+              rw [hs]; exact ((le_max_right _ _).trans (le_max_right _ _)).trans_lt (Order.lt_succ _)
+            _ ≤ _ := hle (max k1 k2 + 1)
+      · have hle : ∀ k, f k ≤ sSup (Set.range f) := fun k =>
+          le_csSup bddAbove_of_small (Set.mem_range_self k)
+        have hex : ∀ c, c < sSup (Set.range f) → ∃ k, c < f k := fun c hc => by
+          obtain ⟨_, ⟨k, rfl⟩, hk⟩ := (lt_csSup_iff bddAbove_of_small (Set.range_nonempty f)).1 hc
+          exact ⟨k, hk⟩
+        have hm : Monotone f := hmono.monotone
+        have hf' : ∀ k, P (f k) := hf
+        refine ⟨(hf' 0).1.trans_le (hle 0), (hf' 0).2.1.trans_le (hle 0), fun c hc => ?_,
+          fun c hc => ?_, fun σ τ hσ hτ => ?_⟩
+        · obtain ⟨k, hk⟩ := hex c hc
+          exact ((hf' k).2.2.1 c hk).trans_le (hle k)
+        · obtain ⟨k, hk⟩ := hex c hc
+          exact ((hf' k).2.2.2.1 c hk).trans_le (hle k)
+        · obtain ⟨k1, hk1⟩ := hex σ hσ
+          obtain ⟨k2, hk2⟩ := hex τ hτ
+          exact ((hf' (max k1 k2)).2.2.2.2 σ τ (hk1.trans_le (hm (le_max_left _ _)))
+            (hk2.trans_le (hm (le_max_right _ _)))).trans_le (hle _)
+    refine ⟨_, h0.countableCofinality, fun μ hμ => ?_⟩
+    obtain ⟨⟨hls, hal, ht, h2, hg⟩, hcof⟩ := hμ
+    exact ⟨hls, hal, (prop43_hull_back_and_forth K D μ hls hcof fun σ _ hσ => ht σ hσ).1, ht, h2, hg⟩
+  have infra_12_6_ab_realize (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+      (D : StableDiagram K) {A B : Type u} [LinearOrder A] [LinearOrder B] [Nonempty A] [Nonempty B]
+      (e : A ↪o B) {μ : Cardinal.{u}} (hcat : Categorical K μ)
+      (hA : Model.card (E.obj A) = μ) (hB : Model.card (E.obj B) = μ)
+      {α γ : Type u} (w : γ → SupportTerm E.lab E.arity A) (zStar : α → SupportTerm E.lab E.arity B)
+      (κ : Cardinal.{u}) (hκ : #(α ⊕ γ) ≤ κ) (hκinf : aleph0 ≤ κ) (ht : D.t κ ≤ μ) :
+      ∃ z : α → SupportTerm E.lab E.arity A,
+        (∀ i j, zStar i = SupportTerm.along e (w j) → z i = w j) ∧
+        SameNaturalDiagram K E D κ hκ (Sum.elim z w)
+          (Sum.elim zStar (fun j => SupportTerm.along e (w j))) := by
+    classical
+    have hMA : K.Mem (E.obj A) := orderPresentation_obj_mem E A
+    have hMB : K.Mem (E.obj B) := orderPresentation_obj_mem E B
+    have hcA : D.t κ ≤ Model.card (E.obj A) := hA ▸ ht
+    have hcB : D.t κ ≤ Model.card (E.obj B) := hB ▸ ht
+    have hγ : #γ ≤ κ := (Cardinal.mk_le_of_injective Sum.inr_injective).trans hκ
+    have h1 : D.same hγ hMA hMB hcA hcB (fun j => E.realize (w j))
+        (fun j => E.realize (SupportTerm.along e (w j))) :=
+      D.of_strong hγ hMA hMB hcA hcB _ _ (E.map e) hκinf (E.map_strong e)
+        (fun j => E.realize_along e (w j))
+    have h2 := D.symm hγ hMA hMB hcA hcB _ _ h1
+    obtain ⟨F, hF, hFx⟩ := D.to_strong hγ hMB hMA _ _ hκinf (hB ▸ hcat) (hB.trans hA.symm) hcB hcA h2
+    have hinj : ∀ t s : SupportTerm E.lab E.arity A,
+        SupportTerm.along e t = SupportTerm.along e s → t = s := by
+      rintro ⟨l1, p1, m1⟩ ⟨l2, p2, m2⟩ h
+      simp only [SupportTerm.along, SupportTerm.mk.injEq] at h
+      obtain ⟨rfl, h2⟩ := h
+      have : p1 = p2 := funext fun a => e.injective (congrFun (eq_of_heq h2) a)
+      subst this
+      rfl
+    let z : α → SupportTerm E.lab E.arity A := fun i =>
+      if h : ∃ j, zStar i = SupportTerm.along e (w j) then w (Classical.choose h)
+      else Classical.choose (E.realize_surjective (F (E.realize (zStar i))))
+    have hz : ∀ i, E.realize (z i) = F (E.realize (zStar i)) := fun i => by
+      simp only [z]
+      split
+      · rename_i h
+        have hs := Classical.choose_spec h
+        calc E.realize (w (Classical.choose h))
+            = F (E.realize (SupportTerm.along e (w (Classical.choose h)))) := (hFx _).symm
+          _ = F (E.realize (zStar i)) := by rw [← hs]
+      · exact Classical.choose_spec (E.realize_surjective (F (E.realize (zStar i))))
+    have hret : ∀ i j, zStar i = SupportTerm.along e (w j) → z i = w j := fun i j hij => by
+      simp only [z]
+      split
+      · rename_i h
+        exact hinj _ _ ((Classical.choose_spec h).symm.trans hij)
+      · rename_i h
+        exact absurd ⟨j, hij⟩ h
+    refine ⟨z, hret, ?_⟩
+    have h3 : D.same hκ hMB hMA hcB hcA
+        (fun x => E.realize (Sum.elim zStar (fun j => SupportTerm.along e (w j)) x))
+        (fun x => E.realize (Sum.elim z w x)) := by
+      refine D.of_strong hκ hMB hMA hcB hcA _ _ F hκinf hF ?_
+      rintro (i | j)
+      · exact (hz i).symm
+      · exact hFx j
+    exact sameNaturalDiagram_of_same_realize (K := K) (E := E) (D := D) hκinf
+      (OrderIso.refl A).toOrderEmbedding e _ _ hcA hcB hMA hMB
+      (D.symm hκ hMB hMA hcB hcA _ _ h3)
+  have infra_12_6_ab_shrink {lab : Type u} {arity : lab → ℕ} {J Jstar : Type u} [LinearOrder J]
+      [LinearOrder Jstar] (incl : J ↪o Jstar) {α : Type u} (zStar : α → SupportTerm lab arity Jstar)
+      {μ : Cardinal.{u}} (hJ : #J = μ) (hμ : aleph0 ≤ μ) (hα : #α ≤ μ) :
+      #↥(Set.range incl ∪ tupleSupport zStar) = μ := by
+    classical
+    apply le_antisymm
+    · have h1 : #↥(Set.range incl) ≤ μ := hJ ▸ Cardinal.mk_range_le
+      have hfin : ∀ a, #↥(termSupport (zStar a)) ≤ aleph0 := fun a => by
+        unfold termSupport
+        exact (Set.finite_range _).lt_aleph0.le
+      have h2 : #↥(tupleSupport zStar) ≤ μ := by
+        unfold tupleSupport
+        refine (Cardinal.mk_iUnion_le _).trans ?_
+        have h3 : (⨆ a, #↥(termSupport (zStar a))) ≤ aleph0 := ciSup_le' hfin
+        calc #α * ⨆ a, #↥(termSupport (zStar a)) ≤ μ * aleph0 := mul_le_mul' hα h3
+          _ = μ := Cardinal.mul_eq_left hμ hμ Cardinal.aleph0_pos.ne'
+      calc #↥(Set.range incl ∪ tupleSupport zStar) ≤ #↥(Set.range incl) + #↥(tupleSupport zStar) :=
+            Cardinal.mk_union_le _ _
+        _ ≤ μ + μ := add_le_add h1 h2
+        _ = μ := Cardinal.add_eq_self hμ
+    · calc μ = #↥(Set.range incl) := by rw [Cardinal.mk_range_eq _ incl.injective, hJ]
+        _ ≤ _ := Cardinal.mk_le_mk_of_subset Set.subset_union_left
+  have infra_12_6_ab_terms_card {lab : Type u} {arity : lab → ℕ} {X : Type u} [LinearOrder X] :
+      #(SupportTerm lab arity X) ≤ max (max #lab #X) aleph0 := by
+    classical
+    let f : SupportTerm lab arity X → lab × List X := fun t => (t.label, List.ofFn t.pos)
+    have hf : Function.Injective f := by
+      rintro ⟨l1, p1, m1⟩ ⟨l2, p2, m2⟩ h
+      simp only [f, Prod.mk.injEq] at h
+      obtain ⟨rfl, h2⟩ := h
+      have : p1 = p2 := List.ofFn_injective h2
+      subst this
+      rfl
+    calc #(SupportTerm lab arity X) ≤ #(lab × List X) := Cardinal.mk_le_of_injective hf
+      _ = #lab * #(List X) := by rw [Cardinal.mk_prod, Cardinal.lift_id, Cardinal.lift_id]
+      _ ≤ max (max #lab #(List X)) aleph0 := Cardinal.mul_le_max _ _
+      _ ≤ max (max #lab #X) aleph0 := by
+        have := Cardinal.mk_list_le_max X
+        refine max_le (max_le (le_max_left _ _ |>.trans (le_max_left _ _)) ?_) (le_max_right _ _)
+        exact this.trans (max_le (le_max_right _ _) ((le_max_right _ _).trans (le_max_left _ _)))
+  have infra_12_6_ab_pattern_strip (K : AbstractElementaryClass.{u}) (E : OrderPresentation K)
+      (D : StableDiagram K) {J : Type u} [LinearOrder J] [Nonempty J] (V S : Set J)
+      (hV : V.OrdConnected) {α κ : Type u}
+      (z : α → SupportTerm E.lab E.arity J) (hz : ∀ i a, (z i).pos a ∈ S ∨ (z i).pos a ∈ V)
+      (r : κ → SupportTerm E.lab E.arity J) (hrV : ∀ k b, (r k).pos b ∉ V)
+      (pos' : ∀ k, Fin (E.arity (r k).label) → J) (hmono : ∀ k, StrictMono (pos' k))
+      (hpV : ∀ k b, pos' k b ∉ V)
+      (hS : ∀ i a k b, (z i).pos a ∈ S → (((z i).pos a < (r k).pos b ↔ (z i).pos a < pos' k b) ∧
+        ((r k).pos b < (z i).pos a ↔ pos' k b < (z i).pos a)))
+      (hrr : ∀ k b l c, ((r k).pos b < (r l).pos c ↔ pos' k b < pos' l c))
+      (hside : ∀ k b, ((∀ w ∈ V, (r k).pos b < w) ↔ (∀ w ∈ V, pos' k b < w)))
+      (σ : Cardinal.{u}) (hσ : #(α ⊕ κ) ≤ σ) :
+      SameNaturalDiagram K E D σ hσ (Sum.elim z r)
+        (Sum.elim z (fun k => (⟨(r k).label, pos' k, hmono k⟩ : SupportTerm E.lab E.arity J))) := by
+    refine infra_12_6_ab_pattern K E D z r pos' hmono (fun i a k b => ?_) hrr σ hσ
+    rcases hz i a with hzS | hzV
+    · exact hS i a k b hzS
+    · rcases infra_12_6_ab_side hV (hrV k b) with hr | hr
+      · have hp : ∀ w ∈ V, pos' k b < w := (hside k b).1 hr
+        exact ⟨⟨fun h => absurd h (lt_asymm (hr _ hzV)), fun h => absurd h (lt_asymm (hp _ hzV))⟩,
+          ⟨fun _ => hp _ hzV, fun _ => hr _ hzV⟩⟩
+      · have hp : ∀ w ∈ V, w < pos' k b := by
+          rcases infra_12_6_ab_side hV (hpV k b) with h | h
+          · exact absurd (hr _ hzV) (lt_asymm ((hside k b).2 h _ hzV))
+          · exact h
+        exact ⟨⟨fun _ => hp _ hzV, fun _ => hr _ hzV⟩,
+          ⟨fun h => absurd h (lt_asymm (hr _ hzV)), fun h => absurd h (lt_asymm (hp _ hzV))⟩⟩
   classical
   intro g
   obtain ⟨T, hT, hTp⟩ := infra_12_6_ab_levels K D g

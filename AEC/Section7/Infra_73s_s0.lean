@@ -589,24 +589,7 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_73s_br_levels {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {T5 : Set Cardinal.{u}} (hT5 : EligibleSubclass W.eligible T5)
-    (tail : Infra72TestingTail W T5) (F : Cardinal.{u} → Cardinal.{u}) :
-    EligibleSubclass T5 (testingClosed tail.C F) := by
-  refine ⟨fun μ hμ => hμ.1.1, fun κ => ?_, testingClosed_countablySupClosed tail.C hT5.2.2 F⟩
-  obtain ⟨μ, hκ, hcl, h0, hgμ⟩ := general_closedTail_under tail.C.P T5 hT5.2.1 hT5.2.2 F κ
-  exact ⟨μ, hκ, hcl, h0, hgμ⟩
 
-theorem infra_73s_diag_comp {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {ν ν' : Cardinal.{u}} {hν : ν ∈ W.eligible} {hν' : ν' ∈ W.eligible}
-    {X : W.Object ν hν} {Y : W.Object ν' hν'} (hνν' : ν = ν') {α β : Type u} (φ : β → α)
-    (xs : α → Occurrence K S (W.asSystem hν X)) (ys : α → Occurrence K S (W.asSystem hν' Y))
-    (hα : #α < ν) (hβ : #β < ν) (h : W.DiagramEq (X := X) (Y := Y) xs ys) :
-    W.DiagramEq (X := X) (Y := Y) (fun b => xs (φ b)) (fun b => ys (φ b)) := by
-  subst hνν'
-  have : hν = hν' := proof_irrel _ _
-  subst this
-  exact General.diagEq_comp_map φ xs ys hα hβ h
 
 set_option maxHeartbeats 4000000 in
 /-- **Prop 7.3, block restriction: the block copy A_* (any scheme).** -/
@@ -632,6 +615,23 @@ theorem infra_73s_br_core {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
               (∀ k j, (⟨(xs (k, j)).1, i.onVertex (xs (k, j)).1 (xs (k, j)).2⟩ :
                 Occurrence K S (W.asSystem hμ A)) = seq.family k j) ∧
               SameGaloisType (q.restrict i hi) (q'.restrict i hi) e e' := by
+  have infra_73s_br_levels {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {W : WorkingScheme K S} {T5 : Set Cardinal.{u}} (hT5 : EligibleSubclass W.eligible T5)
+      (tail : Infra72TestingTail W T5) (F : Cardinal.{u} → Cardinal.{u}) :
+      EligibleSubclass T5 (testingClosed tail.C F) := by
+    refine ⟨fun μ hμ => hμ.1.1, fun κ => ?_, testingClosed_countablySupClosed tail.C hT5.2.2 F⟩
+    obtain ⟨μ, hκ, hcl, h0, hgμ⟩ := general_closedTail_under tail.C.P T5 hT5.2.1 hT5.2.2 F κ
+    exact ⟨μ, hκ, hcl, h0, hgμ⟩
+  have infra_73s_diag_comp {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {W : WorkingScheme K S} {ν ν' : Cardinal.{u}} {hν : ν ∈ W.eligible} {hν' : ν' ∈ W.eligible}
+      {X : W.Object ν hν} {Y : W.Object ν' hν'} (hνν' : ν = ν') {α β : Type u} (φ : β → α)
+      (xs : α → Occurrence K S (W.asSystem hν X)) (ys : α → Occurrence K S (W.asSystem hν' Y))
+      (hα : #α < ν) (hβ : #β < ν) (h : W.DiagramEq (X := X) (Y := Y) xs ys) :
+      W.DiagramEq (X := X) (Y := Y) (fun b => xs (φ b)) (fun b => ys (φ b)) := by
+    subst hνν'
+    have : hν = hν' := proof_irrel _ _
+    subst this
+    exact General.diagEq_comp_map φ xs ys hα hβ h
   classical
   obtain ⟨tail⟩ := infra_72_testing_tail W hW T5 hT5
   obtain ⟨T69, hT69, H69⟩ := infra_69s_exists_seq W hW T5 hT5
@@ -966,13 +966,6 @@ def infra_73s_marginalSeq {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}
     seq.subtuple_uniform (fun k => e.symm (Sum.inl k))
       (fun a b h => Sum.inl_injective (e.symm.injective h)) Z hι
 
-theorem infra_73s_sgt_reindex {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ A} {ι ι' : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
-    (h : SameGaloisType t1 t2 e1 e2) (k : ι ≃ ι') :
-    SameGaloisType t1 t2 (e1.trans k) (e2.trans k) := by
-  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
-  exact ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, fun i => hval (k.symm i)⟩
 
 theorem infra_73s_sgt_symm {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
     {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
@@ -981,10 +974,6 @@ theorem infra_73s_sgt_symm {K : AbstractElementaryClass.{u}} {S : SystemShape.{u
   rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
   exact ⟨ρ, hρ, top, f2, f1, hf2, hf1, fun v => (hcomm v).symm, fun i => (hval i).symm⟩
 
-theorem infra_73s_sgt_congr_right {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ A} {ι : Type u} {e1 : t1.idx ≃ ι} {e2 e2' : t2.idx ≃ ι}
-    (h : SameGaloisType t1 t2 e1 e2) (h' : e2 = e2') : SameGaloisType t1 t2 e1 e2' := h' ▸ h
 
 /-- **Prop 7.3, the second alternative from a block arrow (any scheme).** -/
 theorem infra_73s_alt2_of_block {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
@@ -1011,6 +1000,17 @@ theorem infra_73s_alt2_of_block {K : AbstractElementaryClass.{u}} {S : SystemSha
           General.IsTiedFreeMixed f (q.marginal e) (qB.marginal (eB.symm.trans e))
             (Equiv.refl uIdx) ∧
           ¬ General.IsTiedFreeMixed f q qB eB) := by
+  have infra_73s_sgt_reindex {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+      {t1 t2 : TupleOver K S W hμ A} {ι ι' : Type u} {e1 : t1.idx ≃ ι} {e2 : t2.idx ≃ ι}
+      (h : SameGaloisType t1 t2 e1 e2) (k : ι ≃ ι') :
+      SameGaloisType t1 t2 (e1.trans k) (e2.trans k) := by
+    rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+    exact ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, fun i => hval (k.symm i)⟩
+  have infra_73s_sgt_congr_right {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A : W.Object μ hμ}
+      {t1 t2 : TupleOver K S W hμ A} {ι : Type u} {e1 : t1.idx ≃ ι} {e2 e2' : t2.idx ≃ ι}
+      (h : SameGaloisType t1 t2 e1 e2) (h' : e2 = e2') : SameGaloisType t1 t2 e1 e2' := h' ▸ h
   classical
   obtain ⟨c1, T1, h1, H1⟩ := infra_73s_restrict_fixed W hW T5 hT5
   obtain ⟨c2, hc2, T2, h2, H2⟩ := infra_73s_tied_of_fixed W hW T5 hT5

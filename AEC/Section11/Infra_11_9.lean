@@ -305,18 +305,18 @@ def infra_11_9_zeroMap {K : AbstractElementaryClass.{u}} {L : Set (Finset (Fin 0
     (t : Finset (Fin 0)) : Language.Embedding K.τ (X.vertex t).carrier (Y.vertex t).carrier :=
   (Y.le (Finset.empty_subset t)).comp (e0.toEmbedding.comp (X.le (infra_11_9_fin0_sub t)))
 
-theorem infra_11_9_zeroMap_empty {K : AbstractElementaryClass.{u}} {L : Set (Finset (Fin 0))}
-    (X Y : GeometricSystem K 0 L) (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier)
-    (x : (X.vertex ∅).carrier) : infra_11_9_zeroMap X Y e0 ∅ x = e0 x := by
-  have hX : X.le (infra_11_9_fin0_sub ∅) = Language.Embedding.refl K.τ _ := X.le_refl ∅
-  have hY : Y.le (Finset.empty_subset (∅ : Finset (Fin 0))) = Language.Embedding.refl K.τ _ :=
-    Y.le_refl ∅
-  simp [infra_11_9_zeroMap, hX, hY]
 
 theorem infra_11_9_first_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
     (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ClassifyExtend D 0 ({∅} : Set (Finset (Fin 0))) μ := by
+  have infra_11_9_zeroMap_empty {K : AbstractElementaryClass.{u}} {L : Set (Finset (Fin 0))}
+      (X Y : GeometricSystem K 0 L) (e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier)
+      (x : (X.vertex ∅).carrier) : infra_11_9_zeroMap X Y e0 ∅ x = e0 x := by
+    have hX : X.le (infra_11_9_fin0_sub ∅) = Language.Embedding.refl K.τ _ := X.le_refl ∅
+    have hY : Y.le (Finset.empty_subset (∅ : Finset (Fin 0))) = Language.Embedding.refl K.τ _ :=
+      Y.le_refl ∅
+    simp [infra_11_9_zeroMap, hX, hY]
   classical
   -- Levels: all `μ ≥ λ₀` (aec.tex 4316 "All model sizes exceed the threshold").
   have hUniv : EligibleSubclass (Set.univ : Set Cardinal.{u}) Set.univ :=
@@ -605,53 +605,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_9_sc_root_card (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
-      ∀ {n : ℕ} {L : Set (Finset (Fin n))} (μ : Cardinal.{u}), lam < μ →
-        ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ →
-          Model.card (X.vertex ∅) = μ := by
-  classical
-  obtain ⟨lam, hlam0, -, -, hrank⟩ := corollary_10_10 K D hD hD0 hls0
-  refine ⟨lam, hlam0, ?_⟩
-  intro n L μ hlamμ X PX hX
-  have hL0 : (∅ : Finset (Fin n)) ∈ L := X.admissible.empty_mem
-  have hle0 : ∀ (h : (∅ : Finset (Fin n)) ⊆ ∅) (z : (X.vertex ∅).carrier), X.le h z = z := by
-    intro h z
-    rw [show X.le h = Language.Embedding.refl K.τ _ from X.le_refl _]
-    rfl
-  let Mp : PointedModel K D := ⟨X.vertex ∅, PX.copy ∅, PX.copy_strong _, PX.copy_delta _⟩
-  have hpc : #(X.piece ∅ hL0) = μ := (X.piece_card _ hL0).trans (hX.2 _ hL0)
-  have hge : μ ≤ Model.card Mp.M := hpc ▸ Cardinal.mk_set_le _
-  have hcard0 : D.lam0 ≤ Model.card (X.vertex ∅) := by
-    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PX.copy ∅).injective
-  have hind : ∀ F : Set Mp.M.carrier, F.Finite → F ⊆ X.piece ∅ hL0 →
-      pointIndep D Mp.M Mp.copy F := by
-    intro F hF hFs
-    refine (pointIndep_map_iff K D hD _ _ _ _ (X.le (Finset.empty_subset Finset.univ)) (X.inK _)
-      (X.inK _) (PX.copy_strong _) (X.le_strong _) (PX.copy_comm _) hcard0 hls0 F).2 ?_
-    refine PX.piece_indep _ (hF.image _) ?_
-    rintro _ ⟨y, hy, rfl⟩
-    exact ⟨∅, hL0, y, hFs hy, rfl⟩
-  have hlow : {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ ∅, ∃ z, z ∈ X.piece s hs ∧ X.le hst z = y} =
-      X.piece ∅ hL0 := by
-    ext y
-    constructor
-    · rintro ⟨s, hs, hst, z, hz, rfl⟩
-      obtain rfl : s = ∅ := Finset.subset_empty.mp hst
-      rw [hle0]
-      exact hz
-    · intro hy
-      exact ⟨∅, hL0, subset_refl _, y, hy, hle0 _ y⟩
-  have hspan : {x | InPointSet D Mp.M Mp.copy x} =
-      PointClosureOf (pointIndep D Mp.M Mp.copy) (X.piece ∅ hL0) := by
-    have h := X.span ∅
-    rw [PX.inP_eq, hlow] at h
-    have hI : X.indep ∅ = pointIndep D Mp.M Mp.copy :=
-      funext fun S => propext (PX.indep_eq _ S)
-    rw [hI] at h
-    exact h
-  exact (hrank Mp (X.inK _) (lt_of_lt_of_le hlamμ hge) _ hind hspan).symm.trans hpc
 
 end
 end AEC
@@ -1041,81 +994,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_9_sc_reflect {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} {PU : U.IsPointed D}
-    {PY : Y.IsPointed D} (h : PointedSystemMap PU PY) (hU : U.LargeVertices D)
-    (hpiece : ∀ s hs, h.onVertex s '' U.piece s hs ⊆ Y.piece s hs) {s : Finset (Fin n)}
-    (hs : s ∈ L) {x : (U.vertex s).carrier} (hx : h.onVertex s x ∈ Y.piece s hs) :
-    x ∈ U.piece s hs := by
-  classical
-  have hY : Y.LargeVertices D := fun t =>
-    (hU t).trans (Cardinal.mk_le_of_injective (h.onVertex t).injective)
-  have hcomm : ∀ {r t : Finset (Fin n)} (hrt : r ⊆ t) (z : (U.vertex r).carrier),
-      h.onVertex t (U.le hrt z) = Y.le hrt (h.onVertex r z) := fun hrt z => by
-    simpa only [Language.Embedding.comp_apply] using DFunLike.congr_fun (h.comm hrt) z
-  -- x is a point (its image is a point of a piece of Y)
-  have hpt : InPointSet D (Y.vertex s) (PY.copy s) (h.onVertex s x) :=
-    GeometricSystem.IsPointed.witnessing_inPoint hD hls0 PY PY.piece_witnessing hs hx
-  obtain ⟨x', hx', hx'P⟩ := infra_10_10_inPoint_down hD hls0
-    (A := ⟨U.vertex s, PU.copy s, PU.copy_strong s, PU.copy_delta s⟩)
-    (B := ⟨Y.vertex s, PY.copy s, PY.copy_strong s, PY.copy_delta s⟩)
-    (h.onVertex s) (h.onVertex_strong s) (h.pointed s) hpt ⟨x, rfl⟩
-  obtain rfl : x' = x := (h.onVertex s).injective hx'
-  have hxP : x' ∈ U.inP s := by rw [PU.inP_eq]; exact hx'P
-  -- the lower pieces of U are points
-  have hBsub : U.lower s ⊆ U.inP s := by
-    rintro y ⟨r, hr, hrs, z, hz, rfl⟩
-    rw [PU.inP_eq]
-    exact point_image K D hD _ _ (PU.copy r) (PU.copy s) (U.le hrs) (U.inK r) (U.inK s)
-      (PU.copy_strong r) (U.le_strong hrs) (PU.copy_comm hrs)
-      (GeometricSystem.IsPointed.witnessing_inPoint hD hls0 PU PU.piece_witnessing hr hz)
-  have hxcl : x' ∈ (PU.mat hD hls0 hU s).closure (U.lower s) := by
-    rw [← PU.pcl_eq hD hls0 hU s hBsub, ← U.span_lower]
-    exact hxP
-  rw [h.toEmb.mat_comap hD hls0 hU hY s, Matroid.comap_closure_eq] at hxcl
-  -- the lower pieces of Y are independent at s
-  have hind : (PY.mat hD hls0 hY s).Indep (Y.lower s) := by
-    rw [Matroid.indep_iff_forall_finite_subset_indep]
-    intro J hJ hJfin
-    have hJ' : pointIndep D (Y.vertex Finset.univ) (PY.copy Finset.univ)
-        (Y.le (Finset.subset_univ s) '' J) := by
-      refine PY.piece_indep _ (hJfin.image _) ?_
-      rintro _ ⟨y, hy, rfl⟩
-      obtain ⟨r, hr, hrs, w, hw, rfl⟩ := hJ hy
-      refine ⟨r, hr, w, hw, ?_⟩
-      rw [show Y.le (Finset.subset_univ r) = (Y.le (Finset.subset_univ s)).comp (Y.le hrs) from
-        Y.le_trans hrs (Finset.subset_univ s)]
-      rfl
-    have hJs : pointIndep D (Y.vertex s) (PY.copy s) J :=
-      (pointIndep_map_iff K D hD _ _ (PY.copy s) (PY.copy Finset.univ)
-        (Y.le (Finset.subset_univ s)) (Y.inK s) (Y.inK Finset.univ) (PY.copy_strong s)
-        (Y.le_strong _) (PY.copy_comm _) (hY s) hls0 J).mpr hJ'
-    exact ((PY.indep_iff hD hls0 hY s J).mp ((PY.indep_eq s J).mpr hJs)).2
-  have himg : h.onVertex s '' U.lower s ⊆ Y.lower s := by
-    rintro _ ⟨y, ⟨r, hr, hrs, z, hz, rfl⟩, rfl⟩
-    exact ⟨r, hr, hrs, h.onVertex r z, hpiece r hr ⟨z, hz, rfl⟩, (hcomm hrs z).symm⟩
-  have hxlow : h.onVertex s x' ∈ Y.lower s :=
-    ⟨s, hs, Finset.Subset.refl s, _, hx, by rw [Y.le_refl]; rfl⟩
-  -- so h x is the image of a lower piece element of U
-  have hmem : h.onVertex s x' ∈ h.onVertex s '' U.lower s := by
-    by_contra hnot
-    refine hind.notMem_closure_sdiff_of_mem hxlow
-      ((PY.mat hD hls0 hY s).closure_subset_closure ?_ hxcl)
-    intro y hy
-    exact ⟨himg hy, fun hyx => hnot (by rw [Set.mem_singleton_iff] at hyx; rw [← hyx]; exact hy)⟩
-  obtain ⟨_, ⟨r, hr, hrs, z, hz, rfl⟩, hzx⟩ := hmem
-  have hxz : U.le hrs z = x' := (h.onVertex s).injective hzx
-  by_cases hrs' : r = s
-  · subst hrs'
-    rw [← hxz, show U.le hrs = U.le (Finset.Subset.refl r) from rfl, U.le_refl]
-    exact hz
-  · exfalso
-    refine Set.disjoint_left.mp (PY.piece_disjoint r hr s hs hrs')
-      ⟨h.onVertex r z, hpiece r hr ⟨z, hz, rfl⟩, ?_⟩ ⟨h.onVertex s x', hx, rfl⟩
-    rw [← hxz, hcomm, show Y.le (Finset.subset_univ r) = (Y.le (Finset.subset_univ s)).comp (Y.le hrs) from
-        Y.le_trans hrs (Finset.subset_univ s)]
-    rfl
 
 end
 end AEC
@@ -1364,6 +1242,53 @@ theorem infra_11_9_sc_root_iso (K : AbstractElementaryClass.{u}) [CategoricalUnb
         X.UniformAt μ → Y.UniformAt μ →
         ∃ e0 : (X.vertex ∅).carrier ≃[K.τ] (Y.vertex ∅).carrier,
           ∀ a, e0 (PX.copy ∅ a) = PY.copy ∅ a := by
+  have infra_11_9_sc_root_card (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+      ∃ lam : Cardinal.{u}, D.lam0 < lam ∧
+        ∀ {n : ℕ} {L : Set (Finset (Fin n))} (μ : Cardinal.{u}), lam < μ →
+          ∀ (X : GeometricSystem K n L) (PX : X.IsPointed D), X.UniformAt μ →
+            Model.card (X.vertex ∅) = μ := by
+    classical
+    obtain ⟨lam, hlam0, -, -, hrank⟩ := corollary_10_10 K D hD hD0 hls0
+    refine ⟨lam, hlam0, ?_⟩
+    intro n L μ hlamμ X PX hX
+    have hL0 : (∅ : Finset (Fin n)) ∈ L := X.admissible.empty_mem
+    have hle0 : ∀ (h : (∅ : Finset (Fin n)) ⊆ ∅) (z : (X.vertex ∅).carrier), X.le h z = z := by
+      intro h z
+      rw [show X.le h = Language.Embedding.refl K.τ _ from X.le_refl _]
+      rfl
+    let Mp : PointedModel K D := ⟨X.vertex ∅, PX.copy ∅, PX.copy_strong _, PX.copy_delta _⟩
+    have hpc : #(X.piece ∅ hL0) = μ := (X.piece_card _ hL0).trans (hX.2 _ hL0)
+    have hge : μ ≤ Model.card Mp.M := hpc ▸ Cardinal.mk_set_le _
+    have hcard0 : D.lam0 ≤ Model.card (X.vertex ∅) := by
+      rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PX.copy ∅).injective
+    have hind : ∀ F : Set Mp.M.carrier, F.Finite → F ⊆ X.piece ∅ hL0 →
+        pointIndep D Mp.M Mp.copy F := by
+      intro F hF hFs
+      refine (pointIndep_map_iff K D hD _ _ _ _ (X.le (Finset.empty_subset Finset.univ)) (X.inK _)
+        (X.inK _) (PX.copy_strong _) (X.le_strong _) (PX.copy_comm _) hcard0 hls0 F).2 ?_
+      refine PX.piece_indep _ (hF.image _) ?_
+      rintro _ ⟨y, hy, rfl⟩
+      exact ⟨∅, hL0, y, hFs hy, rfl⟩
+    have hlow : {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ ∅, ∃ z, z ∈ X.piece s hs ∧ X.le hst z = y} =
+        X.piece ∅ hL0 := by
+      ext y
+      constructor
+      · rintro ⟨s, hs, hst, z, hz, rfl⟩
+        obtain rfl : s = ∅ := Finset.subset_empty.mp hst
+        rw [hle0]
+        exact hz
+      · intro hy
+        exact ⟨∅, hL0, subset_refl _, y, hy, hle0 _ y⟩
+    have hspan : {x | InPointSet D Mp.M Mp.copy x} =
+        PointClosureOf (pointIndep D Mp.M Mp.copy) (X.piece ∅ hL0) := by
+      have h := X.span ∅
+      rw [PX.inP_eq, hlow] at h
+      have hI : X.indep ∅ = pointIndep D Mp.M Mp.copy :=
+        funext fun S => propext (PX.indep_eq _ S)
+      rw [hI] at h
+      exact h
+    exact (hrank Mp (X.inK _) (lt_of_lt_of_le hlamμ hge) _ hind hspan).symm.trans hpc
   obtain ⟨lam, hlam0, hcard⟩ := infra_11_9_sc_root_card K D hD hD0 hls0
   let T := eligibleTail {μ | LamClosedLevel K μ} (Order.succ lam)
   have hT : EligibleSubclass (singleModelData_of_categorical K).eligible T :=
@@ -1549,6 +1474,81 @@ theorem infra_11_9_sc_union
       (∀ t, Function.Bijective (g.onVertex t)) ∧
       (∀ t x, g.onVertex t (fY.onVertex t x) = fZ.onVertex t x) ∧
       ∀ s (hs : s ∈ L) (y : CY s hs), g.onVertex s y.1 = (e s hs y).1 := by
+  have infra_11_9_sc_reflect {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+      {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} {PU : U.IsPointed D}
+      {PY : Y.IsPointed D} (h : PointedSystemMap PU PY) (hU : U.LargeVertices D)
+      (hpiece : ∀ s hs, h.onVertex s '' U.piece s hs ⊆ Y.piece s hs) {s : Finset (Fin n)}
+      (hs : s ∈ L) {x : (U.vertex s).carrier} (hx : h.onVertex s x ∈ Y.piece s hs) :
+      x ∈ U.piece s hs := by
+    classical
+    have hY : Y.LargeVertices D := fun t =>
+      (hU t).trans (Cardinal.mk_le_of_injective (h.onVertex t).injective)
+    have hcomm : ∀ {r t : Finset (Fin n)} (hrt : r ⊆ t) (z : (U.vertex r).carrier),
+        h.onVertex t (U.le hrt z) = Y.le hrt (h.onVertex r z) := fun hrt z => by
+      simpa only [Language.Embedding.comp_apply] using DFunLike.congr_fun (h.comm hrt) z
+    -- x is a point (its image is a point of a piece of Y)
+    have hpt : InPointSet D (Y.vertex s) (PY.copy s) (h.onVertex s x) :=
+      GeometricSystem.IsPointed.witnessing_inPoint hD hls0 PY PY.piece_witnessing hs hx
+    obtain ⟨x', hx', hx'P⟩ := infra_10_10_inPoint_down hD hls0
+      (A := ⟨U.vertex s, PU.copy s, PU.copy_strong s, PU.copy_delta s⟩)
+      (B := ⟨Y.vertex s, PY.copy s, PY.copy_strong s, PY.copy_delta s⟩)
+      (h.onVertex s) (h.onVertex_strong s) (h.pointed s) hpt ⟨x, rfl⟩
+    obtain rfl : x' = x := (h.onVertex s).injective hx'
+    have hxP : x' ∈ U.inP s := by rw [PU.inP_eq]; exact hx'P
+    -- the lower pieces of U are points
+    have hBsub : U.lower s ⊆ U.inP s := by
+      rintro y ⟨r, hr, hrs, z, hz, rfl⟩
+      rw [PU.inP_eq]
+      exact point_image K D hD _ _ (PU.copy r) (PU.copy s) (U.le hrs) (U.inK r) (U.inK s)
+        (PU.copy_strong r) (U.le_strong hrs) (PU.copy_comm hrs)
+        (GeometricSystem.IsPointed.witnessing_inPoint hD hls0 PU PU.piece_witnessing hr hz)
+    have hxcl : x' ∈ (PU.mat hD hls0 hU s).closure (U.lower s) := by
+      rw [← PU.pcl_eq hD hls0 hU s hBsub, ← U.span_lower]
+      exact hxP
+    rw [h.toEmb.mat_comap hD hls0 hU hY s, Matroid.comap_closure_eq] at hxcl
+    -- the lower pieces of Y are independent at s
+    have hind : (PY.mat hD hls0 hY s).Indep (Y.lower s) := by
+      rw [Matroid.indep_iff_forall_finite_subset_indep]
+      intro J hJ hJfin
+      have hJ' : pointIndep D (Y.vertex Finset.univ) (PY.copy Finset.univ)
+          (Y.le (Finset.subset_univ s) '' J) := by
+        refine PY.piece_indep _ (hJfin.image _) ?_
+        rintro _ ⟨y, hy, rfl⟩
+        obtain ⟨r, hr, hrs, w, hw, rfl⟩ := hJ hy
+        refine ⟨r, hr, w, hw, ?_⟩
+        rw [show Y.le (Finset.subset_univ r) = (Y.le (Finset.subset_univ s)).comp (Y.le hrs) from
+          Y.le_trans hrs (Finset.subset_univ s)]
+        rfl
+      have hJs : pointIndep D (Y.vertex s) (PY.copy s) J :=
+        (pointIndep_map_iff K D hD _ _ (PY.copy s) (PY.copy Finset.univ)
+          (Y.le (Finset.subset_univ s)) (Y.inK s) (Y.inK Finset.univ) (PY.copy_strong s)
+          (Y.le_strong _) (PY.copy_comm _) (hY s) hls0 J).mpr hJ'
+      exact ((PY.indep_iff hD hls0 hY s J).mp ((PY.indep_eq s J).mpr hJs)).2
+    have himg : h.onVertex s '' U.lower s ⊆ Y.lower s := by
+      rintro _ ⟨y, ⟨r, hr, hrs, z, hz, rfl⟩, rfl⟩
+      exact ⟨r, hr, hrs, h.onVertex r z, hpiece r hr ⟨z, hz, rfl⟩, (hcomm hrs z).symm⟩
+    have hxlow : h.onVertex s x' ∈ Y.lower s :=
+      ⟨s, hs, Finset.Subset.refl s, _, hx, by rw [Y.le_refl]; rfl⟩
+    -- so h x is the image of a lower piece element of U
+    have hmem : h.onVertex s x' ∈ h.onVertex s '' U.lower s := by
+      by_contra hnot
+      refine hind.notMem_closure_sdiff_of_mem hxlow
+        ((PY.mat hD hls0 hY s).closure_subset_closure ?_ hxcl)
+      intro y hy
+      exact ⟨himg hy, fun hyx => hnot (by rw [Set.mem_singleton_iff] at hyx; rw [← hyx]; exact hy)⟩
+    obtain ⟨_, ⟨r, hr, hrs, z, hz, rfl⟩, hzx⟩ := hmem
+    have hxz : U.le hrs z = x' := (h.onVertex s).injective hzx
+    by_cases hrs' : r = s
+    · subst hrs'
+      rw [← hxz, show U.le hrs = U.le (Finset.Subset.refl r) from rfl, U.le_refl]
+      exact hz
+    · exfalso
+      refine Set.disjoint_left.mp (PY.piece_disjoint r hr s hs hrs')
+        ⟨h.onVertex r z, hpiece r hr ⟨z, hz, rfl⟩, ?_⟩ ⟨h.onVertex s x', hx, rfl⟩
+      rw [← hxz, hcomm, show Y.le (Finset.subset_univ r) = (Y.le (Finset.subset_univ s)).comp (Y.le hrs) from
+          Y.le_trans hrs (Finset.subset_univ s)]
+      rfl
   classical
   have hLV : ∀ V : W.Object μ hμ, (Gd.G V).LargeVertices D := by
     intro V t
@@ -1816,32 +1816,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_9_second (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (T : Set Cardinal.{u})
-    (hT : EligibleSubclass Set.univ T) (h : ∀ μ ∈ T, ClassifyExtend D n L μ) :
-    ∃ T', EligibleSubclass T T' ∧ ∀ μ ∈ T', ClassifyAmalgam D n L μ := by
-  classical
-  have pipe : ∀ {m : ℕ} {M : Set (Finset (Fin m))} (hM : Admissible m M) (T1 : Set Cardinal.{u}),
-      EligibleSubclass Set.univ T1 → (∀ μ ∈ T1, ClassifyExtend D m M μ) →
-      (m ≠ 0 → ∀ μ ∈ T1, ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ) →
-      ∃ T', EligibleSubclass T1 T' ∧ ∀ μ ∈ T', ClassifyAmalgam D m M μ := by
-    intro m M hM T1 hT1 h1 hamal0
-    obtain ⟨Tr, hTr, hroot⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hM
-    have hcat : ∀ μ ∈ T1 ∩ Tr, GLCategoricalAt D m M μ := fun μ hμ =>
-      infra_11_9_sc_categorical K D (h1 μ hμ.1) (hroot μ hμ.2)
-    obtain ⟨S, W, Gd, T', hT', hTt, hchosen, hembed, hlev⟩ :=
-      infra_11_9_sc_scheme K D hD hD0 hls0 hM (T1 ∩ Tr) (hT1.inter hTr) hcat
-        (fun μ hμ => h1 μ hμ.1) (fun hm μ hμ => hamal0 hm μ hμ.1)
-    refine ⟨T', ⟨fun μ hμ => (hT'.1 hμ).1, hT'.2.1, hT'.2.2⟩, fun μ hμ => ?_⟩
-    exact infra_11_9_sc_transport Gd hD hls0 (Tail.mem hTt hμ) (hlev μ hμ).2.2
-      (infra_11_9_sc_core K W Gd hD hls0 T' hTt hchosen hembed hlev μ hμ)
-  obtain ⟨T0, hT0, h0⟩ := infra_11_9_first_zero K D hD hls0
-  obtain ⟨T0', hT0', h0'⟩ := pipe Admissible.nil T0 hT0 h0 (fun h0ne => absurd rfl h0ne)
-  have hT0u : EligibleSubclass Set.univ T0' := hT0'.trans hT0
-  obtain ⟨T', hT', h2⟩ := pipe hL (T ∩ T0') (hT.inter hT0u) (fun μ hμ => h μ hμ.1)
-    (fun _ μ hμ => h0' μ hμ.2)
-  exact ⟨T', ⟨fun μ hμ => (hT'.1 hμ).1, hT'.2.1, hT'.2.2⟩, h2⟩
 
 end
 end AEC
@@ -1874,6 +1848,32 @@ theorem infra_11_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
     {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ClassifyExtend D n L μ ∧ ClassifyAmalgam D n L μ := by
+  have infra_11_9_second (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      {n : ℕ} {L : Set (Finset (Fin n))} (hL : Admissible n L) (T : Set Cardinal.{u})
+      (hT : EligibleSubclass Set.univ T) (h : ∀ μ ∈ T, ClassifyExtend D n L μ) :
+      ∃ T', EligibleSubclass T T' ∧ ∀ μ ∈ T', ClassifyAmalgam D n L μ := by
+    classical
+    have pipe : ∀ {m : ℕ} {M : Set (Finset (Fin m))} (hM : Admissible m M) (T1 : Set Cardinal.{u}),
+        EligibleSubclass Set.univ T1 → (∀ μ ∈ T1, ClassifyExtend D m M μ) →
+        (m ≠ 0 → ∀ μ ∈ T1, ClassifyAmalgam D 0 ({∅} : Set (Finset (Fin 0))) μ) →
+        ∃ T', EligibleSubclass T1 T' ∧ ∀ μ ∈ T', ClassifyAmalgam D m M μ := by
+      intro m M hM T1 hT1 h1 hamal0
+      obtain ⟨Tr, hTr, hroot⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hM
+      have hcat : ∀ μ ∈ T1 ∩ Tr, GLCategoricalAt D m M μ := fun μ hμ =>
+        infra_11_9_sc_categorical K D (h1 μ hμ.1) (hroot μ hμ.2)
+      obtain ⟨S, W, Gd, T', hT', hTt, hchosen, hembed, hlev⟩ :=
+        infra_11_9_sc_scheme K D hD hD0 hls0 hM (T1 ∩ Tr) (hT1.inter hTr) hcat
+          (fun μ hμ => h1 μ hμ.1) (fun hm μ hμ => hamal0 hm μ hμ.1)
+      refine ⟨T', ⟨fun μ hμ => (hT'.1 hμ).1, hT'.2.1, hT'.2.2⟩, fun μ hμ => ?_⟩
+      exact infra_11_9_sc_transport Gd hD hls0 (Tail.mem hTt hμ) (hlev μ hμ).2.2
+        (infra_11_9_sc_core K W Gd hD hls0 T' hTt hchosen hembed hlev μ hμ)
+    obtain ⟨T0, hT0, h0⟩ := infra_11_9_first_zero K D hD hls0
+    obtain ⟨T0', hT0', h0'⟩ := pipe Admissible.nil T0 hT0 h0 (fun h0ne => absurd rfl h0ne)
+    have hT0u : EligibleSubclass Set.univ T0' := hT0'.trans hT0
+    obtain ⟨T', hT', h2⟩ := pipe hL (T ∩ T0') (hT.inter hT0u) (fun μ hμ => h μ hμ.1)
+      (fun _ μ hμ => h0' μ hμ.2)
+    exact ⟨T', ⟨fun μ hμ => (hT'.1 hμ).1, hT'.2.1, hT'.2.2⟩, h2⟩
   induction hL with
   | nil =>
     obtain ⟨T, hT, h1⟩ := infra_11_9_first_zero K D hD hls0

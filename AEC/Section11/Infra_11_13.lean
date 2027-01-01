@@ -438,25 +438,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_13_embed (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
-    (hhull : BoundedFreshHull K S W Gd T hT) (hdom : ComplementsAllDominated K S W Gd T hT) :
-    ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
-      ComplementsEmbed K S W Gd T' hT' := by
-  obtain ⟨Cl⟩ := general_levelClosure W hpack T hTe
-  obtain ⟨T79, hE, h79⟩ := general_theorem_7_9_scheme W hpack T hTe Cl
-  have hE' : EligibleSubclass W.eligible T79 := EligibleSubclass.trans hE hTe
-  refine ⟨T79, hE, ⟨hE'.1, hE'.2.1⟩, ?_⟩
-  intro μ hμ X U sf hsf f hfp hfa ι label active b hcard henum Y sg hsg g c hgp hga hjf
-  have hjf0 := infra_11_13_enum_fresh f label active b henum
-  have hgal := (hhull μ (hE.1 hμ) X U Y sf hsf sg hsg f g label active b c hcard hfp hgp hfa hga
-    hjf0 hjf).1
-  have hAll := hdom μ (hE.1 hμ) X U sf hsf f hfp hfa label active b hcard henum
-  obtain ⟨sh, hsh, hcomp, hmap⟩ := (h79 μ hμ X (asTuple sf hsf _)).2.2 rfl hcard U sf hsf _ hAll
-    (SameGaloisType.refl _) μ _ Y sg hsg _ le_rfl hgal
-  exact ⟨sh, hsh, hcomp, hmap⟩
 
 end
 end AEC
@@ -486,26 +467,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_13_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
-    (hhull : BoundedFreshHull K S W Gd T hT) :
-    ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
-      ComplementsAllDominated K S W Gd T' hT' := by
-  obtain ⟨T1, hE1, hhe⟩ := infra_11_13_dom_hull_embed K S W hpack Gd T hTe hT hhull
-  obtain ⟨θ, honto⟩ := infra_11_13_dom_onto K S W Gd hD hD0 hls0
-  have hE : EligibleSubclass T (eligibleTail T1 θ) := hE1.tail θ
-  have hE' : EligibleSubclass W.eligible (eligibleTail T1 θ) := EligibleSubclass.trans hE hTe
-  refine ⟨eligibleTail T1 θ, hE, ⟨hE'.1, hE'.2.1⟩, ?_⟩
-  intro μ hμ X U sf hsf f hfp hfa ι label active b hcard henum
-  have hμe : μ ∈ W.eligible := hE'.1 hμ
-  obtain ⟨Z, incl, hincl, c, emb, hAll, hemb, hcomp, hmap⟩ :=
-    hhe μ hμ.1 hμe X U sf hsf f hfp hfa label active b hcard henum
-  have hsurj := honto μ hμe hμ.2 X U Z sf hsf f hfp hfa label active b henum incl c emb hemb
-    hcomp hmap
-  exact infra_11_13_dom_transport incl hincl sf hsf emb hemb hcomp hsurj hcard c _ hmap hAll
 
 end
 end AEC
@@ -540,6 +501,45 @@ theorem infra_11_13_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
     (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
     ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T,
       ComplementsAllDominated K S W Gd T hT ∧ ComplementsEmbed K S W Gd T hT := by
+  have infra_11_13_embed (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+      (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
+      (hhull : BoundedFreshHull K S W Gd T hT) (hdom : ComplementsAllDominated K S W Gd T hT) :
+      ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
+        ComplementsEmbed K S W Gd T' hT' := by
+    obtain ⟨Cl⟩ := general_levelClosure W hpack T hTe
+    obtain ⟨T79, hE, h79⟩ := general_theorem_7_9_scheme W hpack T hTe Cl
+    have hE' : EligibleSubclass W.eligible T79 := EligibleSubclass.trans hE hTe
+    refine ⟨T79, hE, ⟨hE'.1, hE'.2.1⟩, ?_⟩
+    intro μ hμ X U sf hsf f hfp hfa ι label active b hcard henum Y sg hsg g c hgp hga hjf
+    have hjf0 := infra_11_13_enum_fresh f label active b henum
+    have hgal := (hhull μ (hE.1 hμ) X U Y sf hsf sg hsg f g label active b c hcard hfp hgp hfa hga
+      hjf0 hjf).1
+    have hAll := hdom μ (hE.1 hμ) X U sf hsf f hfp hfa label active b hcard henum
+    obtain ⟨sh, hsh, hcomp, hmap⟩ := (h79 μ hμ X (asTuple sf hsf _)).2.2 rfl hcard U sf hsf _ hAll
+      (SameGaloisType.refl _) μ _ Y sg hsg _ le_rfl hgal
+    exact ⟨sh, hsh, hcomp, hmap⟩
+  have infra_11_13_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+      (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T) (hT : Tail W.eligible T)
+      (hhull : BoundedFreshHull K S W Gd T hT) :
+      ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
+        ComplementsAllDominated K S W Gd T' hT' := by
+    obtain ⟨T1, hE1, hhe⟩ := infra_11_13_dom_hull_embed K S W hpack Gd T hTe hT hhull
+    obtain ⟨θ, honto⟩ := infra_11_13_dom_onto K S W Gd hD hD0 hls0
+    have hE : EligibleSubclass T (eligibleTail T1 θ) := hE1.tail θ
+    have hE' : EligibleSubclass W.eligible (eligibleTail T1 θ) := EligibleSubclass.trans hE hTe
+    refine ⟨eligibleTail T1 θ, hE, ⟨hE'.1, hE'.2.1⟩, ?_⟩
+    intro μ hμ X U sf hsf f hfp hfa ι label active b hcard henum
+    have hμe : μ ∈ W.eligible := hE'.1 hμ
+    obtain ⟨Z, incl, hincl, c, emb, hAll, hemb, hcomp, hmap⟩ :=
+      hhe μ hμ.1 hμe X U sf hsf f hfp hfa label active b hcard henum
+    have hsurj := honto μ hμe hμ.2 X U Z sf hsf f hfp hfa label active b henum incl c emb hemb
+      hcomp hmap
+    exact infra_11_13_dom_transport incl hincl sf hsf emb hemb hcomp hsurj hcard c _ hmap hAll
   obtain ⟨T1, hE1, hT1, -, -, hhull⟩ := infra_11_11_remaining K S W hpack Gd hD hls0 hT5
   obtain ⟨T2, hE2, hT2, hdom⟩ :=
     infra_11_13_dominated K S W hpack Gd hD hD0 hls0 T1 hE1 hT1 hhull

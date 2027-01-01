@@ -45,23 +45,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, ∀ (X Y : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0))))
-        (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin 0) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
-          #α < μ → h.JointDiagramAt SD occ := by
-  obtain ⟨T, hT, hlift⟩ := infra_12_2_step_zero K D hD hD0 hls0
-    (L := ({∅} : Set (Finset (Fin 0)))) Admissible.nil
-  refine ⟨T, hT, fun μ hμ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
-  obtain ⟨e, he, -, -, -⟩ := hlift μ hμ X Y PX PY hX hY h hh
-  have huniv : ∀ s : Finset (Fin 0), s = Finset.univ := fun s => Subsingleton.elim _ _
-  exact SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf (he _)
-    (fun i => absurd (huniv _) (occ i).1.2)
 
 end
 end AEC
@@ -86,24 +69,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_fail_image_witness (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
-    (PY : Y.IsPointed D) (e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier)
-    (he_strong : ∀ t, K.Strong (e t).toEmbedding)
-    (he_comm : ∀ (s t : Finset (Fin n)) (hst : s ⊆ t) (x : (X.vertex s).carrier),
-      e t (X.le hst x) = Y.le hst (e s x))
-    (he_pt : ∀ t (a : D.M0.carrier), e t (PX.copy t a) = PY.copy t a)
-    {R : ∀ s, s ∈ L → Set (X.vertex s).carrier} (hR : X.IsWitnessingPartition R) :
-    Y.IsWitnessingPartition (fun s hs => e s '' R s hs) := by
-  have hcX : X.LargeVertices D := fun t => by
-    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PX.copy t).injective
-  let f : PointedSystemEmb PX PY :=
-    { onVertex := fun t => (e t).toEmbedding
-      onVertex_strong := he_strong
-      comm := fun {s t} hst => by ext x; exact he_comm s t hst x
-      pointed := fun t => by ext a; exact he_pt t a }
-  exact GLObjectCode.imageWitnessEmb hD hls0 hcX f (fun t => (e t).bijective) hR
 
 end
 end AEC
@@ -128,31 +93,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_fail_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
-    {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
-    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
-      ∀ (X : GeometricSystem K (m + 1) (extendFamily m L Q)) (PX : X.IsPointed D), X.UniformAt μ →
-        ∃ (PXm : (X.lowerLayer hL).IsPointed D) (PXp : (X.upperLayer hL hQ).IsPointed D),
-          (∀ t, PXm.copy t = PX.copy (castUp m t)) ∧ (∀ t, PXp.copy t = PX.copy (withLast m t)) ∧
-          (X.lowerLayer hL).UniformAt μ ∧ (X.upperLayer hL hQ).UniformAt μ ∧
-          ∃ g : GeometricArrow K (X.lowerLayer hL) (X.upperLayer hL hQ),
-            (∀ s, g.onVertex s = X.layerMap hL hQ s) ∧ g.IsPointed PXm PXp ∧
-            g.IsStepOfShape Q μ ∧ IsPieceExtension g (fun s hs => X.upperComplement s hs) := by
-  obtain ⟨θ, hθ⟩ := infra_11_5_split K D hD hls0 hL
-  refine ⟨θ, fun μ hμ X PX hX => ?_⟩
-  obtain ⟨PXm, PXp, hcm, hcp, hXm, hXp, g, hg, hgp, hpe, hQc, hnQ⟩ := hθ μ hμ Q hQ hup X PX hX
-  have e : ∀ s (hs : s ∈ L), g.complementaryPiece s hs = X.upperComplement s hs := by
-    intro s hs
-    obtain ⟨hd, hu⟩ := hpe s hs
-    show (X.upperLayer hL hQ).piece s hs \ _ = _
-    rw [← hu]
-    exact Set.union_sdiff_cancel_left (Set.disjoint_iff.mp hd)
-  refine ⟨PXm, PXp, hcm, hcp, hXm, hXp, g, hg, hgp, ⟨hQ, hup, fun s hs hq => ?_, fun s hs hq => ?_⟩, hpe⟩
-  · rw [GeometricArrow.complementaryRank, e s hs]
-    exact hQc s hs hq
-  · rw [GeometricArrow.complementaryRank, e s hs, hnQ s hs hq]
-    simp
 
 end
 end AEC
@@ -544,102 +484,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_ret_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K)
-    {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) {α β : Type u}
-    {X C : GeometricSystem K m L} {PX : X.IsPointed D} {PC : C.IsPointed D} (hC : C.UniformAt μ)
-    (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
-    (g : GeometricArrow K X C) (ψ : PointedSystemEmb PC PX)
-    (hψb : ∀ t, Function.Bijective (ψ.onVertex t))
-    (hψf : ∀ a, ψ.onVertex Finset.univ (g.onVertex Finset.univ (f a)) = f a) :
-    Nonempty (BranchChildren D SD Q μ β PC (fun a => g.onVertex Finset.univ (f a))) := by
-  classical
-  have hcC : C.LargeVertices D := fun t => by
-    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PC.copy t).injective
-  have hR : X.IsWitnessingPartition (fun s hs => ψ.onVertex s '' C.piece s hs) :=
-    GLObjectCode.imageWitnessEmb hD hls0 hcC ψ hψb PC.piece_witnessing
-  let ex : ∀ c, ∀ s, s ∈ L → Set ((ch0.child c).vertex s).carrier := fun c s hs =>
-    (ch0.child c).piece s hs \ (ch0.inc c).onVertex s '' X.piece s hs
-  have hpe : ∀ c, IsPieceExtension (ch0.inc c) (ex c) := fun c s hs =>
-    ⟨Set.disjoint_sdiff_right, Set.union_sdiff_cancel ((ch0.inc c).extends_piece s hs)⟩
-  have hex := fun c => infra_11_10_tb_exchange K hD hls0 PX (ch0.P c) (ch0.inc c)
-    (ch0.inc_pointed c) (ex c) (hpe c) _ hR
-  let N : ∀ c, ∀ s, s ∈ L → Set ((ch0.child c).vertex s).carrier := fun c s hs =>
-    (ch0.inc c).onVertex s '' (ψ.onVertex s '' C.piece s hs) ∪ ex c s hs
-  let child' : Bool → GeometricSystem K m L := fun c => (ch0.child c).repiece (N c)
-  let P' : ∀ c, (child' c).IsPointed D := fun c => (ch0.P c).repiece (N c) (hex c).1
-  let incE : ∀ c, PointedSystemEmb PC (P' c) := fun c =>
-    { onVertex := fun t => ((ch0.inc c).onVertex t).comp (ψ.onVertex t)
-      onVertex_strong := fun t =>
-        K.strong_trans _ _ (ψ.onVertex_strong t) ((ch0.inc c).onVertex_strong t)
-      comm := fun {s t} hst => by
-        ext x
-        show (ch0.inc c).onVertex t (ψ.onVertex t (C.le hst x)) =
-          (ch0.child c).le hst ((ch0.inc c).onVertex s (ψ.onVertex s x))
-        rw [show ψ.onVertex t (C.le hst x) = X.le hst (ψ.onVertex s x) from
-          DFunLike.congr_fun (ψ.comm hst) x]
-        exact DFunLike.congr_fun ((ch0.inc c).comm hst) _
-      pointed := fun t => by
-        ext a
-        show (ch0.inc c).onVertex t (ψ.onVertex t (PC.copy t a)) = (ch0.P c).copy t a
-        rw [show ψ.onVertex t (PC.copy t a) = PX.copy t a from DFunLike.congr_fun (ψ.pointed t) a]
-        exact DFunLike.congr_fun (ch0.inc_pointed c t) a }
-  have himg : ∀ c s (hs : s ∈ L), (incE c).onVertex s '' C.piece s hs =
-      (ch0.inc c).onVertex s '' (ψ.onVertex s '' C.piece s hs) := fun c s hs => by
-    rw [← Set.image_comp]; rfl
-  let inc' : ∀ c, GeometricArrow K C (child' c) := fun c =>
-    (incE c).toGeometricArrow hD hls0 hcC (fun s hs => by
-      erw [himg c s hs]; exact Set.subset_union_left)
-  have hcp : ∀ c s (hs : s ∈ L), (inc' c).complementaryPiece s hs = ex c s hs := fun c s hs => by
-    show N c s hs \ (incE c).onVertex s '' C.piece s hs = _
-    erw [himg c s hs]
-    exact Set.union_sdiff_cancel_left (Set.disjoint_iff.mp ((hex c).2 s hs))
-  have e : ∀ c, (fun a => (inc' c).onVertex Finset.univ (g.onVertex Finset.univ (f a))) =
-      fun a => (ch0.inc c).onVertex Finset.univ (f a) := fun c => funext fun a => by
-    show (ch0.inc c).onVertex _ (ψ.onVertex _ (g.onVertex _ (f a))) = _
-    rw [hψf]
-  refine ⟨{
-    child := child'
-    P := P'
-    uniform := fun c => ⟨(ch0.uniform c).1, fun s hs => ?_⟩
-    inc := inc'
-    inc_pointed := fun c => (incE c).pointed
-    inc_step := fun c => ?_
-    testFace := ch0.testFace
-    test := ch0.test
-    ident :=
-      { onFace := ch0.ident.onFace
-        onFace_strong := ch0.ident.onFace_strong
-        comm := ch0.ident.comm }
-    ident_pointed := fun s hs a => ch0.ident_pointed s hs a
-    ident_inc := fun s hs x => ch0.ident_inc s hs (ψ.onVertex s x)
-    ident_test := ch0.ident_test
-    opposite := ?_ }⟩
-  · show #(N c s hs) = μ
-    have hA : #((ch0.inc c).onVertex s '' (ψ.onVertex s '' C.piece s hs)) = μ := by
-      rw [Cardinal.mk_image_eq ((ch0.inc c).onVertex s).injective,
-        Cardinal.mk_image_eq (ψ.onVertex s).injective, C.piece_card, hC.2 s hs]
-    have hB : #(ex c s hs) ≤ μ :=
-      (Cardinal.mk_le_mk_of_subset Set.sdiff_subset).trans
-        (((ch0.child c).piece_card s hs).trans ((ch0.uniform c).2 s hs)).le
-    apply le_antisymm
-    · calc #(N c s hs) ≤ _ + _ := Cardinal.mk_union_le _ _
-        _ ≤ μ + μ := add_le_add hA.le hB
-        _ = μ := Cardinal.add_eq_self hμ
-    · exact hA.symm.le.trans (Cardinal.mk_le_mk_of_subset Set.subset_union_left)
-  · obtain ⟨h1, h2, h3, h4⟩ := ch0.inc_step c
-    refine ⟨h1, h2, fun s hs hq => ?_, fun s hs hq => ?_⟩
-    · rw [GeometricArrow.complementaryRank, hcp]; exact h3 s hs hq
-    · rw [GeometricArrow.complementaryRank, hcp]; exact h4 s hs hq
-  · show TopListsDiffer SD (child' false) (child' true)
-      (topTestList _ (fun a => (inc' false).onVertex Finset.univ (g.onVertex Finset.univ (f a)))
-        ch0.testFace (ch0.test false))
-      (topTestList _ (fun a => (inc' true).onVertex Finset.univ (g.onVertex Finset.univ (f a)))
-        ch0.testFace (ch0.test true))
-    rw [e false, e true]
-    have := ch0.opposite
-    unfold TopListsDiffer topTestList at this ⊢
-    exact this
 
 end
 end AEC
@@ -816,43 +660,6 @@ def PrescribedBoundaryIso.refl {K : AbstractElementaryClass.{u}} {n : ℕ}
   onFace_strong s _ := by simpa using K.strong_refl (X.vertex s) (X.inK s)
   comm _ _ _ _ _ := by ext x; rfl
 
-theorem infra_12_3_tree_root (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
-    {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
-    (f : α → (X.vertex Finset.univ).carrier) :
-    Nonempty (StrictTree K D SD L Q μ 1 β X PX f) := by
-  have no : ∀ {i : Ordinal.{u}}, ¬ Order.succ i < 1 := fun h =>
-    absurd h (not_lt.mpr (by simpa using Order.succ_le_succ (zero_le : (0 : Ordinal.{u}) ≤ _)))
-  exact ⟨{ C := fun _ _ _ => X
-           R := fun _ _ => X
-           PC := fun _ _ _ => PX
-           PR := fun _ _ => PX
-           C_uniform := fun _ _ _ => hX
-           R_uniform := fun _ _ => hX
-           incC := fun _ _ _ => GeometricArrow.idArrow X
-           incR := fun _ _ => GeometricArrow.idArrow X
-           incC_pointed := fun _ _ _ t => by ext a; rfl
-           incR_pointed := fun _ _ t => by ext a; rfl
-           incC_refl := fun _ _ _ _ => rfl
-           incR_refl := fun _ _ _ => rfl
-           incC_comp := fun _ _ _ _ _ _ => rfl
-           incR_comp := fun _ _ _ _ _ => rfl
-           R_step := fun _ hi => (no hi).elim
-           copyF := fun _ _ _ => f
-           copyF_inc := fun _ _ _ _ => rfl
-           b := fun _ _ _ => PrescribedBoundaryIso.refl X
-           b_pointed := fun _ _ _ _ _ _ => rfl
-           b_comm := fun _ _ _ _ _ _ => rfl
-           testFace := fun _ hi => (no hi).elim
-           test := fun _ hi => (no hi).elim
-           test_same := fun _ hi => (no hi).elim
-           splits := fun _ hi => (no hi).elim
-           C_root := fun _ _ => rfl
-           R_root := fun _ => rfl
-           PC_root := fun _ _ => HEq.rfl
-           PR_root := fun _ => HEq.rfl
-           copyF_root := fun _ _ _ => HEq.rfl
-           b_root := fun _ _ _ _ _ => HEq.rfl }⟩
 
 end
 end AEC
@@ -894,99 +701,6 @@ theorem GeometricArrow.IsPointed.compArrow' {K : AbstractElementaryClass.{u}} {D
   intro t
   rw [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_assoc, hg t, hh t]
 
-theorem infra_12_3_tree_succ (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
-    {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
-    (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
-    (hret : ReturnTransport D SD Q μ PX f ch0)
-    (hplus : ∀ {C : GeometricSystem K m L} {PC : C.IsPointed D}
-      {f' : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
-      ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
-    {i : Ordinal.{u}} (T : StrictTree K D SD L Q μ (Order.succ i) β X PX f) :
-    Nonempty T.TopData := by
-  classical
-  have hi : i < Order.succ i := Order.lt_succ i
-  obtain ⟨R', PR', hR', r, hr, hrs⟩ := infra_12_3_tree_succ_ref K D SD PX hX f ch0 hret T i hi
-  have chs : ∀ ρ : Set.Iio i → Bool, BranchChildren D SD Q μ β (T.PC i hi ρ) (T.copyF i hi ρ) :=
-    fun ρ => Classical.choice (infra_12_3_tree_succ_children K D SD PX hX f ch0 hret T i hi ρ)
-  have hb := fun ρ : Set.Iio i → Bool => hplus (T.C_uniform i hi ρ) (chs ρ) (T.R i hi) R'
-    (T.PR i hi) PR' (T.R_uniform i hi) hR' r hr hrs (T.b i hi ρ) (T.b_pointed i hi ρ)
-  choose bG hbP hbE hbT using hb
-  have E : ∀ {k : Ordinal.{u}} (h : Order.succ k = Order.succ i) (η : Set.Iio k → Bool) (c : Bool),
-      (branchRestrict (Order.le_succ i) (nodeCast h (branchSnoc η c)),
-        (nodeCast h (branchSnoc η c)) ⟨i, hi⟩) = (nodeCast (Order.succ_injective h) η, c) := by
-    intro k h η c
-    obtain rfl := Order.succ_injective h
-    refine Prod.ext (funext fun x => ?_) ?_
-    · show branchSnoc η c ⟨x.1, _⟩ = η ⟨x.1, _⟩
-      exact dite_eq_left (show (x : Ordinal.{u}) < k from x.2)
-    · show branchSnoc η c ⟨k, _⟩ = c
-      simp [branchSnoc]
-  have trb : ∀ (p q : (Set.Iio i → Bool) × Bool) (E' : q = p) (s : Finset (Fin m))
-      (hs : s ≠ Finset.univ) (x : (((chs q.1).child q.2).vertex s).carrier),
-      (bG p.1 p.2).onFace s hs
-        (cast (congrArg (fun p : (Set.Iio i → Bool) × Bool => (((chs p.1).child p.2).vertex s).carrier) E') x) =
-        (bG q.1 q.2).onFace s hs x := by
-    intro p q E' s hs x
-    subst E'
-    rfl
-  have trs : ∀ (ρ : Set.Iio i → Bool) (pf pt : (Set.Iio i → Bool) × Bool) (Ef : (ρ, false) = pf)
-      (Et : (ρ, true) = pt),
-      TopListsDiffer SD ((chs pf.1).child pf.2) ((chs pt.1).child pt.2)
-        (topTestList _ (fun a => ((chs pf.1).inc pf.2).onVertex Finset.univ (T.copyF i hi pf.1 a))
-          (chs ρ).testFace (fun j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
-            (((chs p.1).child p.2).vertex ((chs ρ).testFace j).1).carrier) Ef) ((chs ρ).test false j)))
-        (topTestList _ (fun a => ((chs pt.1).inc pt.2).onVertex Finset.univ (T.copyF i hi pt.1 a))
-          (chs ρ).testFace (fun j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
-            (((chs p.1).child p.2).vertex ((chs ρ).testFace j).1).carrier) Et) ((chs ρ).test true j))) := by
-    intro ρ pf pt Ef Et
-    subst Ef Et
-    exact (chs ρ).opposite
-  exact ⟨{
-    C := fun θ => (chs (branchRestrict (Order.le_succ i) θ)).child (θ ⟨i, hi⟩)
-    R := R'
-    PC := fun θ => (chs _).P _
-    PR := PR'
-    C_uniform := fun θ => (chs _).uniform _
-    R_uniform := hR'
-    incC := fun hk θ => (T.incC (Order.lt_succ_iff.mp hk) hi (branchRestrict (Order.le_succ i) θ)).compArrow
-      ((chs _).inc _)
-    incR := fun hk => (T.incR (Order.lt_succ_iff.mp hk) hi).compArrow r
-    incC_pointed := fun hk θ => (T.incC_pointed _ hi _).compArrow' ((chs _).inc_pointed _)
-    incR_pointed := fun hk => (T.incR_pointed _ hi).compArrow' hr
-    incC_comp := fun hkj hj θ t x => by
-      simp only [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_apply]
-      exact congrArg _ (T.incC_comp hkj (Order.lt_succ_iff.mp hj) hi
-        (branchRestrict (Order.le_succ i) θ) t x)
-    incR_comp := fun hkj hj t x => by
-      simp only [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_apply]
-      exact congrArg _ (T.incR_comp hkj (Order.lt_succ_iff.mp hj) hi t x)
-    copyF := fun θ a => ((chs _).inc _).onVertex Finset.univ (T.copyF i hi _ a)
-    copyF_inc := fun hk θ a => by
-      simp only [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_apply]
-      exact congrArg _ (T.copyF_inc _ hi (branchRestrict (Order.le_succ i) θ) a)
-    b := fun θ => bG _ _
-    b_pointed := fun θ => hbP _ _
-    b_comm := fun hk θ s hs x => by
-      simp only [GeometricArrow.compArrow_onVertex]
-      exact (hbE _ _ s hs _).trans
-        (congrArg _ (T.b_comm _ hi (branchRestrict (Order.le_succ i) θ) s hs x))
-    R_step := fun k h => by
-      obtain rfl := Order.succ_injective h
-      have : (T.incR (le_refl k) hi).compArrow r = r :=
-        GeometricArrow.ext_onVertex' fun t x => by
-          rw [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_apply,
-            T.incR_refl hi t x]
-      simpa only [this] using hrs
-    testFace := fun k h η j => (chs (nodeCast (Order.succ_injective h) η)).testFace j
-    test := fun k h η c j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
-        (((chs p.1).child p.2).vertex ((chs (nodeCast (Order.succ_injective h) η)).testFace j).1).carrier)
-        (E h η c).symm) ((chs (nodeCast (Order.succ_injective h) η)).test c j)
-    test_same := fun k h η j => by
-      refine (trb _ _ (E h η false).symm _ _ _).trans ?_
-      refine Eq.trans ?_ (trb _ _ (E h η true).symm _ _ _).symm
-      exact hbT _ j
-    splits := fun k h η => trs _ _ _ (E h η false).symm (E h η true).symm }⟩
 
 end
 end AEC
@@ -1012,39 +726,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_up_limit (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    {m : ℕ} {L : Set (Finset (Fin m))} (hL : Admissible m L) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T, ChainUnionAt D m L μ := by
-  classical
-  obtain ⟨T0, hT0, -⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hL
-  refine ⟨_, hT0.tail ℵ₀, fun μ hμ => ?_⟩
-  have hμinf : ℵ₀ ≤ μ := hμ.2
-  intro I _ _ _ hI Z PZ hZ inc hinc hcoh
-  have hcard : ∀ i, (Z i).LargeVertices D := fun i t => by
-    rw [← D.card_eq]; exact Cardinal.mk_le_of_injective ((PZ i).copy t).injective
-  let F : ∀ {i j : I}, i ≤ j → PointedSystemMap (PZ i) (PZ j) :=
-    fun {i j} h => (inc i j h).toPointedSystemMap (hinc i j h)
-  have hF : ∀ {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) t,
-      (F (hij.trans hjk)).onVertex t = ((F hjk).onVertex t).comp ((F hij).onVertex t) := by
-    intro i j k hij hjk t
-    ext x
-    exact (hcoh i j k hij hjk t x).symm
-  obtain ⟨U, PU, g0, hU, hg0, hcov0, hpiece0⟩ := infra_11_5_union_system_inf K D hD hls0 hL μ
-    hμinf I Z PZ hZ F hF (Or.inl hI.le) (fun i => (Z i).piece) (fun i => (PZ i).piece_witnessing)
-    (fun {i j} hij s hs => (inc i j hij).extends_piece s hs)
-  let GE : ∀ i, PointedSystemEmb (PZ i) PU := fun i =>
-    { onVertex := (g0 i).onVertex
-      onVertex_strong := (g0 i).onVertex_strong
-      comm := (g0 i).comm
-      pointed := (g0 i).pointed }
-  let G : ∀ i, GeometricArrow K (Z i) U := fun i =>
-    (GE i).toGeometricArrow hD hls0 (hcard i) (fun s hs => by
-      rintro _ ⟨x, hx, rfl⟩
-      rw [hpiece0 s hs]
-      exact Set.mem_iUnion.2 ⟨i, x, hx, rfl⟩)
-  refine ⟨U, PU, hU, G, fun i => (g0 i).pointed, fun i j h t x => ?_, fun t y => hcov0 t y⟩
-  exact DFunLike.congr_fun (hg0 h t) x
 
 end
 end AEC
@@ -1070,30 +751,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_up_scale (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    {m : ℕ} {L : Set (Finset (Fin m))} (hL : Admissible m L) :
-    ∃ (W : WorkingScheme K (glShape m)) (_ : IsWorkingPackage W) (Gb : GLSchemeBase W D m L)
-      (Pd : TermPresentationData W) (T : Set Cardinal.{u}),
-      EligibleSubclass Set.univ T ∧ T ⊆ W.eligible ∧ ∀ μ ∈ T, μ.IsStrongLimit ∧
-        ∀ σ : Cardinal.{u}, ℵ₀ ≤ σ → σ < μ →
-          ∃ sc : TreeScale μ, sc.σ = σ ∧ #(Σ v, Pd.fs.Lab v) + σ < sc.χ := by
-  classical
-  obtain ⟨T9, hT9, h9⟩ := infra_11_9_remaining K D hD hD0 hls0 hL
-  obtain ⟨Tr, hTr, hroot⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hL
-  have hcat : ∀ μ ∈ T9 ∩ Tr, GLCategoricalAt D m L μ := fun μ hμ =>
-    infra_11_9_sc_categorical K D (h9 μ hμ.1).1 (hroot μ hμ.2)
-  obtain ⟨W, hpack, hTW, hne, face, huni, hreal, hperm, harr⟩ :=
-    proposition_11_7 K D hD hD0 hls0 hL Set.univ (T9 ∩ Tr) (hT9.inter hTr) hcat
-  let Gb : GLSchemeBase W D m L := ⟨face, fun μ hμ X => (huni μ hμ X).1, hreal, hperm, harr⟩
-  obtain ⟨Pd⟩ := hpack.presentations.exists_data
-  have hWu : EligibleSubclass Set.univ W.eligible := hTW.trans (hT9.inter hTr)
-  have hT2 := hWu.tail (Order.succ #(Σ v, Pd.fs.Lab v))
-  refine ⟨W, hpack, Gb, Pd, _, (infra_11_10_strong_part hT2).trans hT2,
-    fun μ hμ => hμ.1.1, fun μ hμ => ⟨hμ.2, fun σ hσ hσμ => ?_⟩⟩
-  have hlabμ : #(Σ v, Pd.fs.Lab v) < μ := Order.succ_le_iff.mp hμ.1.2
-  exact exists_treeScale_of_strongLimit hμ.2 σ hσ hσμ _
-    (add_lt_of_lt (hσ.trans hσμ.le) hlabμ hσμ)
 
 end
 end AEC
@@ -1210,6 +867,24 @@ theorem infra_12_3_fail_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             ∃ g : GeometricArrow K (X.lowerLayer hL) ((Y.upperLayer hL hQ).repiece P),
               (∀ s x, g.onVertex s x = Y.layerMap hL hQ s (h.splitLower hL s x)) ∧
               g.IsPointed PXm PYp ∧ g.IsStepOfShape Q μ := by
+  have infra_12_3_fail_image_witness (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+      {L : Set (Finset (Fin n))} {X Y : GeometricSystem K n L} (PX : X.IsPointed D)
+      (PY : Y.IsPointed D) (e : ∀ t, (X.vertex t).carrier ≃[K.τ] (Y.vertex t).carrier)
+      (he_strong : ∀ t, K.Strong (e t).toEmbedding)
+      (he_comm : ∀ (s t : Finset (Fin n)) (hst : s ⊆ t) (x : (X.vertex s).carrier),
+        e t (X.le hst x) = Y.le hst (e s x))
+      (he_pt : ∀ t (a : D.M0.carrier), e t (PX.copy t a) = PY.copy t a)
+      {R : ∀ s, s ∈ L → Set (X.vertex s).carrier} (hR : X.IsWitnessingPartition R) :
+      Y.IsWitnessingPartition (fun s hs => e s '' R s hs) := by
+    have hcX : X.LargeVertices D := fun t => by
+      rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PX.copy t).injective
+    let f : PointedSystemEmb PX PY :=
+      { onVertex := fun t => (e t).toEmbedding
+        onVertex_strong := he_strong
+        comm := fun {s t} hst => by ext x; exact he_comm s t hst x
+        pointed := fun t => by ext a; exact he_pt t a }
+    exact GLObjectCode.imageWitnessEmb hD hls0 hcX f (fun t => (e t).bijective) hR
   classical
   obtain ⟨θ, hθ⟩ := infra_11_5_split K D hD hls0 hL
   refine ⟨max θ ℵ₀, fun μ hμ X Y PX PY hX hY h hh PXm hcm hXm => ?_⟩
@@ -1303,90 +978,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_plus_family (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L)
-    (hup : UpwardClosed L Q) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
-      (∀ m' < m + 1, ∀ L' : Set (Finset (Fin m')), Admissible m' L' →
-          ExactBoundaryLiftingAt D m' L' μ) →
-      ∀ {C Y R R' : GeometricSystem K m L} (PC : C.IsPointed D) (PY : Y.IsPointed D)
-        (PR : R.IsPointed D) (PR' : R'.IsPointed D), C.UniformAt μ → Y.UniformAt μ →
-        R.UniformAt μ → R'.UniformAt μ →
-        ∀ (i : GeometricArrow K C Y), i.IsPointed PC PY → i.IsStepOfShape Q μ →
-        ∀ (r : GeometricArrow K R R'), r.IsPointed PR PR' → r.IsStepOfShape Q μ →
-        ∀ (b : PrescribedBoundaryIso K C R), b.IsPointed PC PR →
-        ∃ b' : PrescribedBoundaryIso K Y R', b'.IsPointed PY PR' ∧
-          ∀ (s : Finset (Fin m)) (hs : s ≠ Finset.univ) (x : (C.vertex s).carrier),
-            b'.onFace s hs (i.onVertex s x) = r.onVertex s (b.onFace s hs x) := by
-  obtain ⟨T, hT, hface⟩ := infra_12_3_plus_face K D hD hD0 hls0 hL hQ hup
-  refine ⟨T, hT, fun μ hμ hlift => ?_⟩
-  intro C Y R R' PC PY PR PR' hC hY hR hR' i hi hiQ r hr hrQ b hb
-  have hne : ∀ {t t' : Finset (Fin m)}, t' ⊂ t → t' ≠ Finset.univ := fun h =>
-    (lt_of_lt_of_le h (Finset.subset_univ _)).ne
-  have hstage : ∀ n : ℕ, ∃ G : ∀ t : Finset (Fin m), t ≠ Finset.univ → t.card < n →
-      (Y.vertex t).carrier ≃[K.τ] (R'.vertex t).carrier,
-      (∀ t ht hn a, G t ht hn (PY.copy t a) = PR'.copy t a) ∧
-      (∀ t ht hn x, G t ht hn (i.onVertex t x) = r.onVertex t (b.onFace t ht x)) ∧
-      (∀ t t' ht ht' hn hn' (htt : t ⊆ t') y,
-        G t' ht' hn' (Y.le htt y) = R'.le htt (G t ht hn y)) := by
-    intro n
-    induction n with
-    | zero =>
-      exact ⟨fun t _ hn => absurd hn (Nat.not_lt_zero _), fun t _ hn => absurd hn (Nat.not_lt_zero _),
-        fun t _ hn => absurd hn (Nat.not_lt_zero _), fun t _ _ _ hn => absurd hn (Nat.not_lt_zero _)⟩
-    | succ n ih =>
-      obtain ⟨G, hGp, hGe, hGc⟩ := ih
-      have hβ : ∀ t (ht : t ≠ Finset.univ) (hle : t.card ≤ n), ∃ βs : (Y.vertex t).carrier ≃[K.τ] (R'.vertex t).carrier,
-          K.Strong βs.toEmbedding ∧ (∀ a : D.M0.carrier, βs (PY.copy t a) = PR'.copy t a) ∧
-          (∀ x : (C.vertex t).carrier, βs (i.onVertex t x) = r.onVertex t (b.onFace t ht x)) ∧
-          ∀ t' (ht' : t' ⊂ t) (y : (Y.vertex t').carrier),
-            βs (Y.le ht'.subset y) = R'.le ht'.subset
-              (G t' (hne ht') (lt_of_lt_of_le (Finset.card_lt_card ht') hle) y) := by
-        intro t ht hle
-        exact hface μ hμ hlift PC PY PR PR' hC hY hR hR' i hi hiQ r hr hrQ b hb t ht
-          (fun t' ht' => G t' (hne ht') (lt_of_lt_of_le (Finset.card_lt_card ht') hle))
-          (fun t' ht' => strong_of_equiv K _ (Y.inK t'))
-          (fun t' ht' a => hGp _ _ _ a) (fun t' ht' htu x => hGe _ _ _ x)
-          (fun t₁ t₂ h₁ h₂ h₁₂ y => hGc _ _ _ _ _ _ h₁₂ y)
-      let G' : ∀ t : Finset (Fin m), t ≠ Finset.univ → t.card < n + 1 →
-          (Y.vertex t).carrier ≃[K.τ] (R'.vertex t).carrier := fun t ht hn =>
-        if h : t.card < n then G t ht h else Classical.choose (hβ t ht (Nat.lt_succ_iff.mp hn))
-      have hold : ∀ t ht hn (h : t.card < n), G' t ht hn = G t ht h := fun t ht hn h => by
-        dsimp only [G']
-        rw [dite_eq_left_of_eq_true (eq_true h)]
-      have hnew : ∀ t ht hn (h : ¬ t.card < n),
-          G' t ht hn = Classical.choose (hβ t ht (Nat.lt_succ_iff.mp hn)) := fun t ht hn h => by
-        dsimp only [G']
-        rw [dite_eq_right_of_eq_false (eq_false h)]
-      refine ⟨G', fun t ht hn a => ?_, fun t ht hn x => ?_, fun t t' ht ht' hn hn' htt y => ?_⟩
-      · by_cases h : t.card < n
-        · rw [hold t ht hn h]; exact hGp _ _ _ a
-        · rw [hnew t ht hn h]; exact (Classical.choose_spec (hβ t ht (Nat.lt_succ_iff.mp hn))).2.1 a
-      · by_cases h : t.card < n
-        · rw [hold t ht hn h]; exact hGe _ _ _ x
-        · rw [hnew t ht hn h]; exact (Classical.choose_spec (hβ t ht (Nat.lt_succ_iff.mp hn))).2.2.1 x
-      · by_cases h' : t'.card < n
-        · have h : t.card < n := lt_of_le_of_lt (Finset.card_le_card htt) h'
-          rw [hold t' ht' hn' h', hold t ht hn h]
-          exact hGc _ _ _ _ _ _ htt y
-        · by_cases h : t.card < n
-          · have hss : t ⊂ t' := by
-              refine Finset.ssubset_iff_subset_ne.2 ⟨htt, fun e => h' (e ▸ h)⟩
-            rw [hnew t' ht' hn' h', hold t ht hn h]
-            exact (Classical.choose_spec (hβ t' ht' (Nat.lt_succ_iff.mp hn'))).2.2.2 t hss y
-          · have hc : t'.card ≤ t.card := by omega
-            obtain rfl : t = t' := Finset.eq_of_subset_of_card_le htt hc
-            rw [Y.le_refl, R'.le_refl]
-            rfl
-  obtain ⟨G, hGp, hGe, hGc⟩ := hstage (m + 1)
-  have hlt : ∀ t : Finset (Fin m), t.card < m + 1 := fun t =>
-    Nat.lt_succ_of_le ((Finset.card_le_univ t).trans_eq (Fintype.card_fin m))
-  refine ⟨{ onFace := fun t ht => G t ht (hlt t)
-            onFace_strong := fun t ht => strong_of_equiv K _ (Y.inK t)
-            comm := fun t t' ht ht' htt => by
-              ext y
-              exact hGc _ _ _ _ _ _ htt y }, fun t ht a => hGp _ _ _ a, fun t ht x => hGe _ _ _ x⟩
 
 end
 end AEC
@@ -1420,6 +1011,102 @@ theorem infra_12_3_up_return (K : AbstractElementaryClass.{u}) [CategoricalUnbou
       ∀ {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D), X.UniformAt μ →
         ∀ (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f),
           #α < μ → ReturnTransport D SD Q μ PX f ch0 := by
+  have infra_12_3_ret_transport (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K)
+      {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) {α β : Type u}
+      {X C : GeometricSystem K m L} {PX : X.IsPointed D} {PC : C.IsPointed D} (hC : C.UniformAt μ)
+      (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
+      (g : GeometricArrow K X C) (ψ : PointedSystemEmb PC PX)
+      (hψb : ∀ t, Function.Bijective (ψ.onVertex t))
+      (hψf : ∀ a, ψ.onVertex Finset.univ (g.onVertex Finset.univ (f a)) = f a) :
+      Nonempty (BranchChildren D SD Q μ β PC (fun a => g.onVertex Finset.univ (f a))) := by
+    classical
+    have hcC : C.LargeVertices D := fun t => by
+      rw [← D.card_eq]; exact Cardinal.mk_le_of_injective (PC.copy t).injective
+    have hR : X.IsWitnessingPartition (fun s hs => ψ.onVertex s '' C.piece s hs) :=
+      GLObjectCode.imageWitnessEmb hD hls0 hcC ψ hψb PC.piece_witnessing
+    let ex : ∀ c, ∀ s, s ∈ L → Set ((ch0.child c).vertex s).carrier := fun c s hs =>
+      (ch0.child c).piece s hs \ (ch0.inc c).onVertex s '' X.piece s hs
+    have hpe : ∀ c, IsPieceExtension (ch0.inc c) (ex c) := fun c s hs =>
+      ⟨Set.disjoint_sdiff_right, Set.union_sdiff_cancel ((ch0.inc c).extends_piece s hs)⟩
+    have hex := fun c => infra_11_10_tb_exchange K hD hls0 PX (ch0.P c) (ch0.inc c)
+      (ch0.inc_pointed c) (ex c) (hpe c) _ hR
+    let N : ∀ c, ∀ s, s ∈ L → Set ((ch0.child c).vertex s).carrier := fun c s hs =>
+      (ch0.inc c).onVertex s '' (ψ.onVertex s '' C.piece s hs) ∪ ex c s hs
+    let child' : Bool → GeometricSystem K m L := fun c => (ch0.child c).repiece (N c)
+    let P' : ∀ c, (child' c).IsPointed D := fun c => (ch0.P c).repiece (N c) (hex c).1
+    let incE : ∀ c, PointedSystemEmb PC (P' c) := fun c =>
+      { onVertex := fun t => ((ch0.inc c).onVertex t).comp (ψ.onVertex t)
+        onVertex_strong := fun t =>
+          K.strong_trans _ _ (ψ.onVertex_strong t) ((ch0.inc c).onVertex_strong t)
+        comm := fun {s t} hst => by
+          ext x
+          show (ch0.inc c).onVertex t (ψ.onVertex t (C.le hst x)) =
+            (ch0.child c).le hst ((ch0.inc c).onVertex s (ψ.onVertex s x))
+          rw [show ψ.onVertex t (C.le hst x) = X.le hst (ψ.onVertex s x) from
+            DFunLike.congr_fun (ψ.comm hst) x]
+          exact DFunLike.congr_fun ((ch0.inc c).comm hst) _
+        pointed := fun t => by
+          ext a
+          show (ch0.inc c).onVertex t (ψ.onVertex t (PC.copy t a)) = (ch0.P c).copy t a
+          rw [show ψ.onVertex t (PC.copy t a) = PX.copy t a from DFunLike.congr_fun (ψ.pointed t) a]
+          exact DFunLike.congr_fun (ch0.inc_pointed c t) a }
+    have himg : ∀ c s (hs : s ∈ L), (incE c).onVertex s '' C.piece s hs =
+        (ch0.inc c).onVertex s '' (ψ.onVertex s '' C.piece s hs) := fun c s hs => by
+      rw [← Set.image_comp]; rfl
+    let inc' : ∀ c, GeometricArrow K C (child' c) := fun c =>
+      (incE c).toGeometricArrow hD hls0 hcC (fun s hs => by
+        erw [himg c s hs]; exact Set.subset_union_left)
+    have hcp : ∀ c s (hs : s ∈ L), (inc' c).complementaryPiece s hs = ex c s hs := fun c s hs => by
+      show N c s hs \ (incE c).onVertex s '' C.piece s hs = _
+      erw [himg c s hs]
+      exact Set.union_sdiff_cancel_left (Set.disjoint_iff.mp ((hex c).2 s hs))
+    have e : ∀ c, (fun a => (inc' c).onVertex Finset.univ (g.onVertex Finset.univ (f a))) =
+        fun a => (ch0.inc c).onVertex Finset.univ (f a) := fun c => funext fun a => by
+      show (ch0.inc c).onVertex _ (ψ.onVertex _ (g.onVertex _ (f a))) = _
+      rw [hψf]
+    refine ⟨{
+      child := child'
+      P := P'
+      uniform := fun c => ⟨(ch0.uniform c).1, fun s hs => ?_⟩
+      inc := inc'
+      inc_pointed := fun c => (incE c).pointed
+      inc_step := fun c => ?_
+      testFace := ch0.testFace
+      test := ch0.test
+      ident :=
+        { onFace := ch0.ident.onFace
+          onFace_strong := ch0.ident.onFace_strong
+          comm := ch0.ident.comm }
+      ident_pointed := fun s hs a => ch0.ident_pointed s hs a
+      ident_inc := fun s hs x => ch0.ident_inc s hs (ψ.onVertex s x)
+      ident_test := ch0.ident_test
+      opposite := ?_ }⟩
+    · show #(N c s hs) = μ
+      have hA : #((ch0.inc c).onVertex s '' (ψ.onVertex s '' C.piece s hs)) = μ := by
+        rw [Cardinal.mk_image_eq ((ch0.inc c).onVertex s).injective,
+          Cardinal.mk_image_eq (ψ.onVertex s).injective, C.piece_card, hC.2 s hs]
+      have hB : #(ex c s hs) ≤ μ :=
+        (Cardinal.mk_le_mk_of_subset Set.sdiff_subset).trans
+          (((ch0.child c).piece_card s hs).trans ((ch0.uniform c).2 s hs)).le
+      apply le_antisymm
+      · calc #(N c s hs) ≤ _ + _ := Cardinal.mk_union_le _ _
+          _ ≤ μ + μ := add_le_add hA.le hB
+          _ = μ := Cardinal.add_eq_self hμ
+      · exact hA.symm.le.trans (Cardinal.mk_le_mk_of_subset Set.subset_union_left)
+    · obtain ⟨h1, h2, h3, h4⟩ := ch0.inc_step c
+      refine ⟨h1, h2, fun s hs hq => ?_, fun s hs hq => ?_⟩
+      · rw [GeometricArrow.complementaryRank, hcp]; exact h3 s hs hq
+      · rw [GeometricArrow.complementaryRank, hcp]; exact h4 s hs hq
+    · show TopListsDiffer SD (child' false) (child' true)
+        (topTestList _ (fun a => (inc' false).onVertex Finset.univ (g.onVertex Finset.univ (f a)))
+          ch0.testFace (ch0.test false))
+        (topTestList _ (fun a => (inc' true).onVertex Finset.univ (g.onVertex Finset.univ (f a)))
+          ch0.testFace (ch0.test true))
+      rw [e false, e true]
+      have := ch0.opposite
+      unfold TopListsDiffer topTestList at this ⊢
+      exact this
   have hUniv : EligibleSubclass (Set.univ : Set Cardinal.{u}) Set.univ :=
     ⟨subset_rfl, fun κ => ⟨κ, le_rfl, trivial⟩, ⟨fun _ _ _ => trivial⟩⟩
   refine ⟨Set.univ, hUniv, fun μ _ hμ α β X PX hX f ch0 hα C PC hC g hg => ?_⟩
@@ -1459,6 +1146,136 @@ theorem infra_12_3_tree_zorn (K : AbstractElementaryClass.{u}) (D : MinimalData 
       ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
     (hlim : ChainUnionAt D m L μ) (ϵ : Ordinal.{u}) (hϵ : ϵ.card < μ) :
     Nonempty (StrictTree K D SD L Q μ (Order.succ ϵ) β X PX f) := by
+  have infra_12_3_tree_root (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+      (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+      {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
+      (f : α → (X.vertex Finset.univ).carrier) :
+      Nonempty (StrictTree K D SD L Q μ 1 β X PX f) := by
+    have no : ∀ {i : Ordinal.{u}}, ¬ Order.succ i < 1 := fun h =>
+      absurd h (not_lt.mpr (by simpa using Order.succ_le_succ (zero_le : (0 : Ordinal.{u}) ≤ _)))
+    exact ⟨{ C := fun _ _ _ => X
+             R := fun _ _ => X
+             PC := fun _ _ _ => PX
+             PR := fun _ _ => PX
+             C_uniform := fun _ _ _ => hX
+             R_uniform := fun _ _ => hX
+             incC := fun _ _ _ => GeometricArrow.idArrow X
+             incR := fun _ _ => GeometricArrow.idArrow X
+             incC_pointed := fun _ _ _ t => by ext a; rfl
+             incR_pointed := fun _ _ t => by ext a; rfl
+             incC_refl := fun _ _ _ _ => rfl
+             incR_refl := fun _ _ _ => rfl
+             incC_comp := fun _ _ _ _ _ _ => rfl
+             incR_comp := fun _ _ _ _ _ => rfl
+             R_step := fun _ hi => (no hi).elim
+             copyF := fun _ _ _ => f
+             copyF_inc := fun _ _ _ _ => rfl
+             b := fun _ _ _ => PrescribedBoundaryIso.refl X
+             b_pointed := fun _ _ _ _ _ _ => rfl
+             b_comm := fun _ _ _ _ _ _ => rfl
+             testFace := fun _ hi => (no hi).elim
+             test := fun _ hi => (no hi).elim
+             test_same := fun _ hi => (no hi).elim
+             splits := fun _ hi => (no hi).elim
+             C_root := fun _ _ => rfl
+             R_root := fun _ => rfl
+             PC_root := fun _ _ => HEq.rfl
+             PR_root := fun _ => HEq.rfl
+             copyF_root := fun _ _ _ => HEq.rfl
+             b_root := fun _ _ _ _ _ => HEq.rfl }⟩
+  have infra_12_3_tree_succ (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+      (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+      {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
+      (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
+      (hret : ReturnTransport D SD Q μ PX f ch0)
+      (hplus : ∀ {C : GeometricSystem K m L} {PC : C.IsPointed D}
+        {f' : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
+        ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
+      {i : Ordinal.{u}} (T : StrictTree K D SD L Q μ (Order.succ i) β X PX f) :
+      Nonempty T.TopData := by
+    classical
+    have hi : i < Order.succ i := Order.lt_succ i
+    obtain ⟨R', PR', hR', r, hr, hrs⟩ := infra_12_3_tree_succ_ref K D SD PX hX f ch0 hret T i hi
+    have chs : ∀ ρ : Set.Iio i → Bool, BranchChildren D SD Q μ β (T.PC i hi ρ) (T.copyF i hi ρ) :=
+      fun ρ => Classical.choice (infra_12_3_tree_succ_children K D SD PX hX f ch0 hret T i hi ρ)
+    have hb := fun ρ : Set.Iio i → Bool => hplus (T.C_uniform i hi ρ) (chs ρ) (T.R i hi) R'
+      (T.PR i hi) PR' (T.R_uniform i hi) hR' r hr hrs (T.b i hi ρ) (T.b_pointed i hi ρ)
+    choose bG hbP hbE hbT using hb
+    have E : ∀ {k : Ordinal.{u}} (h : Order.succ k = Order.succ i) (η : Set.Iio k → Bool) (c : Bool),
+        (branchRestrict (Order.le_succ i) (nodeCast h (branchSnoc η c)),
+          (nodeCast h (branchSnoc η c)) ⟨i, hi⟩) = (nodeCast (Order.succ_injective h) η, c) := by
+      intro k h η c
+      obtain rfl := Order.succ_injective h
+      refine Prod.ext (funext fun x => ?_) ?_
+      · show branchSnoc η c ⟨x.1, _⟩ = η ⟨x.1, _⟩
+        exact dite_eq_left (show (x : Ordinal.{u}) < k from x.2)
+      · show branchSnoc η c ⟨k, _⟩ = c
+        simp [branchSnoc]
+    have trb : ∀ (p q : (Set.Iio i → Bool) × Bool) (E' : q = p) (s : Finset (Fin m))
+        (hs : s ≠ Finset.univ) (x : (((chs q.1).child q.2).vertex s).carrier),
+        (bG p.1 p.2).onFace s hs
+          (cast (congrArg (fun p : (Set.Iio i → Bool) × Bool => (((chs p.1).child p.2).vertex s).carrier) E') x) =
+          (bG q.1 q.2).onFace s hs x := by
+      intro p q E' s hs x
+      subst E'
+      rfl
+    have trs : ∀ (ρ : Set.Iio i → Bool) (pf pt : (Set.Iio i → Bool) × Bool) (Ef : (ρ, false) = pf)
+        (Et : (ρ, true) = pt),
+        TopListsDiffer SD ((chs pf.1).child pf.2) ((chs pt.1).child pt.2)
+          (topTestList _ (fun a => ((chs pf.1).inc pf.2).onVertex Finset.univ (T.copyF i hi pf.1 a))
+            (chs ρ).testFace (fun j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
+              (((chs p.1).child p.2).vertex ((chs ρ).testFace j).1).carrier) Ef) ((chs ρ).test false j)))
+          (topTestList _ (fun a => ((chs pt.1).inc pt.2).onVertex Finset.univ (T.copyF i hi pt.1 a))
+            (chs ρ).testFace (fun j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
+              (((chs p.1).child p.2).vertex ((chs ρ).testFace j).1).carrier) Et) ((chs ρ).test true j))) := by
+      intro ρ pf pt Ef Et
+      subst Ef Et
+      exact (chs ρ).opposite
+    exact ⟨{
+      C := fun θ => (chs (branchRestrict (Order.le_succ i) θ)).child (θ ⟨i, hi⟩)
+      R := R'
+      PC := fun θ => (chs _).P _
+      PR := PR'
+      C_uniform := fun θ => (chs _).uniform _
+      R_uniform := hR'
+      incC := fun hk θ => (T.incC (Order.lt_succ_iff.mp hk) hi (branchRestrict (Order.le_succ i) θ)).compArrow
+        ((chs _).inc _)
+      incR := fun hk => (T.incR (Order.lt_succ_iff.mp hk) hi).compArrow r
+      incC_pointed := fun hk θ => (T.incC_pointed _ hi _).compArrow' ((chs _).inc_pointed _)
+      incR_pointed := fun hk => (T.incR_pointed _ hi).compArrow' hr
+      incC_comp := fun hkj hj θ t x => by
+        simp only [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_apply]
+        exact congrArg _ (T.incC_comp hkj (Order.lt_succ_iff.mp hj) hi
+          (branchRestrict (Order.le_succ i) θ) t x)
+      incR_comp := fun hkj hj t x => by
+        simp only [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_apply]
+        exact congrArg _ (T.incR_comp hkj (Order.lt_succ_iff.mp hj) hi t x)
+      copyF := fun θ a => ((chs _).inc _).onVertex Finset.univ (T.copyF i hi _ a)
+      copyF_inc := fun hk θ a => by
+        simp only [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_apply]
+        exact congrArg _ (T.copyF_inc _ hi (branchRestrict (Order.le_succ i) θ) a)
+      b := fun θ => bG _ _
+      b_pointed := fun θ => hbP _ _
+      b_comm := fun hk θ s hs x => by
+        simp only [GeometricArrow.compArrow_onVertex]
+        exact (hbE _ _ s hs _).trans
+          (congrArg _ (T.b_comm _ hi (branchRestrict (Order.le_succ i) θ) s hs x))
+      R_step := fun k h => by
+        obtain rfl := Order.succ_injective h
+        have : (T.incR (le_refl k) hi).compArrow r = r :=
+          GeometricArrow.ext_onVertex' fun t x => by
+            rw [GeometricArrow.compArrow_onVertex, FirstOrder.Language.Embedding.comp_apply,
+              T.incR_refl hi t x]
+        simpa only [this] using hrs
+      testFace := fun k h η j => (chs (nodeCast (Order.succ_injective h) η)).testFace j
+      test := fun k h η c j => cast (congrArg (fun p : (Set.Iio i → Bool) × Bool =>
+          (((chs p.1).child p.2).vertex ((chs (nodeCast (Order.succ_injective h) η)).testFace j).1).carrier)
+          (E h η c).symm) ((chs (nodeCast (Order.succ_injective h) η)).test c j)
+      test_same := fun k h η j => by
+        refine (trb _ _ (E h η false).symm _ _ _).trans ?_
+        refine Eq.trans ?_ (trb _ _ (E h η true).symm _ _ _).symm
+        exact hbT _ j
+      splits := fun k h η => trs _ _ _ (E h η false).symm (E h η true).symm }⟩
   classical
   have trans : ∀ {a b c : Σ ℓ : Ordinal.{u}, StrictTree K D SD L Q μ ℓ β X PX f},
       StrictTree.Agrees a b → StrictTree.Agrees b c → StrictTree.Agrees a c := by
@@ -1527,50 +1344,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_act_lower (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) {m : ℕ}
-    {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
-    ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
-      ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
-        (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
-          (∀ i, Fin.last m ∉ (occ i).1.1) → h.JointDiagramAt SD occ := by
-  obtain ⟨lam, hvc⟩ := infra_12_3_vertex_card K D hD hD0 hls0
-  refine ⟨Order.succ lam, fun μ hμ X Y PX PY hX hY h hh α occ hlow σ hσ hσinf hXc hYc => ?_⟩
-  have hlt : lam < μ := Order.succ_le_iff.mp hμ
-  set cu : Finset (Fin (m + 1)) := castUp m Finset.univ with hcu_def
-  have hcu : cu ≠ Finset.univ := castUp_ne_univ _
-  have hsub : ∀ i, (occ i).1.1 ⊆ cu := fun i j hj => by
-    have hne : j ≠ Fin.last m := fun e => hlow i (e ▸ hj)
-    exact Finset.mem_map.2 ⟨j.castPred hne, Finset.mem_univ _, Fin.castSucc_castPred j hne⟩
-  have hXcu : SD.t σ ≤ Model.card (X.vertex cu) := by
-    rw [hvc μ hlt X PX hX cu, ← hvc μ hlt X PX hX Finset.univ]; exact hXc
-  have hYcu : SD.t σ ≤ Model.card (Y.vertex cu) := by
-    rw [hvc μ hlt Y PY hY cu, ← hvc μ hlt Y PY hY Finset.univ]; exact hYc
-  let a : α → (X.vertex cu).carrier := fun i => X.le (hsub i) (occ i).2
-  let e := h.onFace cu hcu
-  -- the lower list in the top of X versus the lower top
-  have h1 := SD.symm hσ (X.inK cu) (X.inK _) hXcu hXc a _
-    (SD.of_strong hσ (X.inK cu) (X.inK _) hXcu hXc a
-      (fun i => X.le (Finset.subset_univ _) (occ i).2) (X.le (Finset.subset_univ cu)) hσinf
-      (X.le_strong _) (fun i => infra_11_5_le_le X _ _ _ _))
-  -- the base isomorphism of the lower tops
-  have h2 := SD.of_strong hσ (X.inK cu) (Y.inK cu) hXcu hYcu a (fun i => e (a i))
-    e.toEmbedding hσinf (h.onFace_strong cu hcu) (fun i => rfl)
-  -- the strong inclusion of the lower top of Y
-  have h3 := SD.of_strong hσ (Y.inK cu) (Y.inK _) hYcu hYc (fun i => e (a i))
-    (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
-    (Y.le (Finset.subset_univ cu)) hσinf (Y.le_strong _) (fun i => by
-      have hc := DFunLike.congr_fun (h.comm _ cu (occ i).1.2 hcu (hsub i)) (occ i).2
-      change e (X.le (hsub i) (occ i).2) = Y.le (hsub i) (h.onFace _ _ (occ i).2) at hc
-      change Y.le (Finset.subset_univ cu) (e (X.le (hsub i) (occ i).2)) = _
-      rw [hc]
-      exact infra_11_5_le_le Y _ _ _ _)
-  exact SD.trans hσ (X.inK _) (X.inK cu) (Y.inK _) hXc hXcu hYc _ a _ h1
-    (SD.trans hσ (X.inK cu) (Y.inK cu) (Y.inK _) hXcu hYcu hYc a _ _ h2 h3)
 
 end
 end AEC
@@ -1610,6 +1383,31 @@ theorem infra_12_3_up_failing (K : AbstractElementaryClass.{u}) [CategoricalUnbo
             (αf β : Type u) (f : αf → ((X.lowerLayer hL).vertex Finset.univ).carrier)
             (σ : Cardinal.{u}), ℵ₀ ≤ σ ∧ σ < μ ∧ #αf ≤ σ ∧ #β ≤ σ ∧
             Nonempty (BranchChildren D SD Q μ β PXm f) := by
+  have infra_12_3_fail_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {m : ℕ}
+      {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
+      ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
+        ∀ (X : GeometricSystem K (m + 1) (extendFamily m L Q)) (PX : X.IsPointed D), X.UniformAt μ →
+          ∃ (PXm : (X.lowerLayer hL).IsPointed D) (PXp : (X.upperLayer hL hQ).IsPointed D),
+            (∀ t, PXm.copy t = PX.copy (castUp m t)) ∧ (∀ t, PXp.copy t = PX.copy (withLast m t)) ∧
+            (X.lowerLayer hL).UniformAt μ ∧ (X.upperLayer hL hQ).UniformAt μ ∧
+            ∃ g : GeometricArrow K (X.lowerLayer hL) (X.upperLayer hL hQ),
+              (∀ s, g.onVertex s = X.layerMap hL hQ s) ∧ g.IsPointed PXm PXp ∧
+              g.IsStepOfShape Q μ ∧ IsPieceExtension g (fun s hs => X.upperComplement s hs) := by
+    obtain ⟨θ, hθ⟩ := infra_11_5_split K D hD hls0 hL
+    refine ⟨θ, fun μ hμ X PX hX => ?_⟩
+    obtain ⟨PXm, PXp, hcm, hcp, hXm, hXp, g, hg, hgp, hpe, hQc, hnQ⟩ := hθ μ hμ Q hQ hup X PX hX
+    have e : ∀ s (hs : s ∈ L), g.complementaryPiece s hs = X.upperComplement s hs := by
+      intro s hs
+      obtain ⟨hd, hu⟩ := hpe s hs
+      show (X.upperLayer hL hQ).piece s hs \ _ = _
+      rw [← hu]
+      exact Set.union_sdiff_cancel_left (Set.disjoint_iff.mp hd)
+    refine ⟨PXm, PXp, hcm, hcp, hXm, hXp, g, hg, hgp, ⟨hQ, hup, fun s hs hq => ?_, fun s hs hq => ?_⟩, hpe⟩
+    · rw [GeometricArrow.complementaryRank, e s hs]
+      exact hQc s hs hq
+    · rw [GeometricArrow.complementaryRank, e s hs, hnQ s hs hq]
+      simp
   classical
   obtain ⟨θ1, hθ1⟩ := infra_12_3_fail_minus K D hD hls0 hL hQ hup
   obtain ⟨θ2, hθ2⟩ := infra_12_3_fail_plus K D hD hls0 hL hQ hup
@@ -1697,6 +1495,90 @@ theorem infra_12_3_up_plus (K : AbstractElementaryClass.{u}) [CategoricalUnbound
         {f : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
         ∀ (ch : BranchChildren D SD Q μ β PC f),
         PlusBoundaryExt ch := by
+  have infra_12_3_plus_family (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      {m : ℕ} {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L)
+      (hup : UpwardClosed L Q) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T,
+        (∀ m' < m + 1, ∀ L' : Set (Finset (Fin m')), Admissible m' L' →
+            ExactBoundaryLiftingAt D m' L' μ) →
+        ∀ {C Y R R' : GeometricSystem K m L} (PC : C.IsPointed D) (PY : Y.IsPointed D)
+          (PR : R.IsPointed D) (PR' : R'.IsPointed D), C.UniformAt μ → Y.UniformAt μ →
+          R.UniformAt μ → R'.UniformAt μ →
+          ∀ (i : GeometricArrow K C Y), i.IsPointed PC PY → i.IsStepOfShape Q μ →
+          ∀ (r : GeometricArrow K R R'), r.IsPointed PR PR' → r.IsStepOfShape Q μ →
+          ∀ (b : PrescribedBoundaryIso K C R), b.IsPointed PC PR →
+          ∃ b' : PrescribedBoundaryIso K Y R', b'.IsPointed PY PR' ∧
+            ∀ (s : Finset (Fin m)) (hs : s ≠ Finset.univ) (x : (C.vertex s).carrier),
+              b'.onFace s hs (i.onVertex s x) = r.onVertex s (b.onFace s hs x) := by
+    obtain ⟨T, hT, hface⟩ := infra_12_3_plus_face K D hD hD0 hls0 hL hQ hup
+    refine ⟨T, hT, fun μ hμ hlift => ?_⟩
+    intro C Y R R' PC PY PR PR' hC hY hR hR' i hi hiQ r hr hrQ b hb
+    have hne : ∀ {t t' : Finset (Fin m)}, t' ⊂ t → t' ≠ Finset.univ := fun h =>
+      (lt_of_lt_of_le h (Finset.subset_univ _)).ne
+    have hstage : ∀ n : ℕ, ∃ G : ∀ t : Finset (Fin m), t ≠ Finset.univ → t.card < n →
+        (Y.vertex t).carrier ≃[K.τ] (R'.vertex t).carrier,
+        (∀ t ht hn a, G t ht hn (PY.copy t a) = PR'.copy t a) ∧
+        (∀ t ht hn x, G t ht hn (i.onVertex t x) = r.onVertex t (b.onFace t ht x)) ∧
+        (∀ t t' ht ht' hn hn' (htt : t ⊆ t') y,
+          G t' ht' hn' (Y.le htt y) = R'.le htt (G t ht hn y)) := by
+      intro n
+      induction n with
+      | zero =>
+        exact ⟨fun t _ hn => absurd hn (Nat.not_lt_zero _), fun t _ hn => absurd hn (Nat.not_lt_zero _),
+          fun t _ hn => absurd hn (Nat.not_lt_zero _), fun t _ _ _ hn => absurd hn (Nat.not_lt_zero _)⟩
+      | succ n ih =>
+        obtain ⟨G, hGp, hGe, hGc⟩ := ih
+        have hβ : ∀ t (ht : t ≠ Finset.univ) (hle : t.card ≤ n), ∃ βs : (Y.vertex t).carrier ≃[K.τ] (R'.vertex t).carrier,
+            K.Strong βs.toEmbedding ∧ (∀ a : D.M0.carrier, βs (PY.copy t a) = PR'.copy t a) ∧
+            (∀ x : (C.vertex t).carrier, βs (i.onVertex t x) = r.onVertex t (b.onFace t ht x)) ∧
+            ∀ t' (ht' : t' ⊂ t) (y : (Y.vertex t').carrier),
+              βs (Y.le ht'.subset y) = R'.le ht'.subset
+                (G t' (hne ht') (lt_of_lt_of_le (Finset.card_lt_card ht') hle) y) := by
+          intro t ht hle
+          exact hface μ hμ hlift PC PY PR PR' hC hY hR hR' i hi hiQ r hr hrQ b hb t ht
+            (fun t' ht' => G t' (hne ht') (lt_of_lt_of_le (Finset.card_lt_card ht') hle))
+            (fun t' ht' => strong_of_equiv K _ (Y.inK t'))
+            (fun t' ht' a => hGp _ _ _ a) (fun t' ht' htu x => hGe _ _ _ x)
+            (fun t₁ t₂ h₁ h₂ h₁₂ y => hGc _ _ _ _ _ _ h₁₂ y)
+        let G' : ∀ t : Finset (Fin m), t ≠ Finset.univ → t.card < n + 1 →
+            (Y.vertex t).carrier ≃[K.τ] (R'.vertex t).carrier := fun t ht hn =>
+          if h : t.card < n then G t ht h else Classical.choose (hβ t ht (Nat.lt_succ_iff.mp hn))
+        have hold : ∀ t ht hn (h : t.card < n), G' t ht hn = G t ht h := fun t ht hn h => by
+          dsimp only [G']
+          rw [dite_eq_left_of_eq_true (eq_true h)]
+        have hnew : ∀ t ht hn (h : ¬ t.card < n),
+            G' t ht hn = Classical.choose (hβ t ht (Nat.lt_succ_iff.mp hn)) := fun t ht hn h => by
+          dsimp only [G']
+          rw [dite_eq_right_of_eq_false (eq_false h)]
+        refine ⟨G', fun t ht hn a => ?_, fun t ht hn x => ?_, fun t t' ht ht' hn hn' htt y => ?_⟩
+        · by_cases h : t.card < n
+          · rw [hold t ht hn h]; exact hGp _ _ _ a
+          · rw [hnew t ht hn h]; exact (Classical.choose_spec (hβ t ht (Nat.lt_succ_iff.mp hn))).2.1 a
+        · by_cases h : t.card < n
+          · rw [hold t ht hn h]; exact hGe _ _ _ x
+          · rw [hnew t ht hn h]; exact (Classical.choose_spec (hβ t ht (Nat.lt_succ_iff.mp hn))).2.2.1 x
+        · by_cases h' : t'.card < n
+          · have h : t.card < n := lt_of_le_of_lt (Finset.card_le_card htt) h'
+            rw [hold t' ht' hn' h', hold t ht hn h]
+            exact hGc _ _ _ _ _ _ htt y
+          · by_cases h : t.card < n
+            · have hss : t ⊂ t' := by
+                refine Finset.ssubset_iff_subset_ne.2 ⟨htt, fun e => h' (e ▸ h)⟩
+              rw [hnew t' ht' hn' h', hold t ht hn h]
+              exact (Classical.choose_spec (hβ t' ht' (Nat.lt_succ_iff.mp hn'))).2.2.2 t hss y
+            · have hc : t'.card ≤ t.card := by omega
+              obtain rfl : t = t' := Finset.eq_of_subset_of_card_le htt hc
+              rw [Y.le_refl, R'.le_refl]
+              rfl
+    obtain ⟨G, hGp, hGe, hGc⟩ := hstage (m + 1)
+    have hlt : ∀ t : Finset (Fin m), t.card < m + 1 := fun t =>
+      Nat.lt_succ_of_le ((Finset.card_le_univ t).trans_eq (Fintype.card_fin m))
+    refine ⟨{ onFace := fun t ht => G t ht (hlt t)
+              onFace_strong := fun t ht => strong_of_equiv K _ (Y.inK t)
+              comm := fun t t' ht ht' htt => by
+                ext y
+                exact hGc _ _ _ _ _ _ htt y }, fun t ht a => hGp _ _ _ a, fun t ht x => hGe _ _ _ x⟩
   obtain ⟨T, hT, hfam⟩ := infra_12_3_plus_family K D hD hD0 hls0 hL hQ hup
   refine ⟨T, hT, fun μ hμ hlift α β C PC f hC ch => ?_⟩
   intro R R' PR PR' hR hR' r hr hrs b hb
@@ -1753,18 +1635,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_up_tree (K : AbstractElementaryClass.{u}) (D : MinimalData K)
-    (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
-    {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
-    (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
-    (hret : ReturnTransport D SD Q μ PX f ch0)
-    (hplus : ∀ {C : GeometricSystem K m L} {PC : C.IsPointed D}
-      {f' : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
-      ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
-    (hlim : ChainUnionAt D m L μ) (ϵ : Ordinal.{u}) (hϵ : ϵ.card < μ) :
-    ∃ Tr : BranchTree K D L Q μ ϵ β X f, Tr.Splits SD := by
-  obtain ⟨T⟩ := infra_12_3_tree_zorn K D SD PX hX f ch0 hret hplus hlim ϵ hϵ
-  exact infra_12_3_tree_out T
 
 end
 end AEC
@@ -1804,6 +1674,75 @@ theorem infra_12_3_act_upper (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
             (X.vertex s.1).carrier),
           #α < μ → (∃ i, Fin.last m ∈ (occ i).1.1) → h.JointDiagramAt SD occ := by
+  have infra_12_3_up_limit (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      {m : ℕ} {L : Set (Finset (Fin m))} (hL : Admissible m L) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧ ∀ μ ∈ T, ChainUnionAt D m L μ := by
+    classical
+    obtain ⟨T0, hT0, -⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hL
+    refine ⟨_, hT0.tail ℵ₀, fun μ hμ => ?_⟩
+    have hμinf : ℵ₀ ≤ μ := hμ.2
+    intro I _ _ _ hI Z PZ hZ inc hinc hcoh
+    have hcard : ∀ i, (Z i).LargeVertices D := fun i t => by
+      rw [← D.card_eq]; exact Cardinal.mk_le_of_injective ((PZ i).copy t).injective
+    let F : ∀ {i j : I}, i ≤ j → PointedSystemMap (PZ i) (PZ j) :=
+      fun {i j} h => (inc i j h).toPointedSystemMap (hinc i j h)
+    have hF : ∀ {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) t,
+        (F (hij.trans hjk)).onVertex t = ((F hjk).onVertex t).comp ((F hij).onVertex t) := by
+      intro i j k hij hjk t
+      ext x
+      exact (hcoh i j k hij hjk t x).symm
+    obtain ⟨U, PU, g0, hU, hg0, hcov0, hpiece0⟩ := infra_11_5_union_system_inf K D hD hls0 hL μ
+      hμinf I Z PZ hZ F hF (Or.inl hI.le) (fun i => (Z i).piece) (fun i => (PZ i).piece_witnessing)
+      (fun {i j} hij s hs => (inc i j hij).extends_piece s hs)
+    let GE : ∀ i, PointedSystemEmb (PZ i) PU := fun i =>
+      { onVertex := (g0 i).onVertex
+        onVertex_strong := (g0 i).onVertex_strong
+        comm := (g0 i).comm
+        pointed := (g0 i).pointed }
+    let G : ∀ i, GeometricArrow K (Z i) U := fun i =>
+      (GE i).toGeometricArrow hD hls0 (hcard i) (fun s hs => by
+        rintro _ ⟨x, hx, rfl⟩
+        rw [hpiece0 s hs]
+        exact Set.mem_iUnion.2 ⟨i, x, hx, rfl⟩)
+    refine ⟨U, PU, hU, G, fun i => (g0 i).pointed, fun i j h t x => ?_, fun t y => hcov0 t y⟩
+    exact DFunLike.congr_fun (hg0 h t) x
+  have infra_12_3_up_scale (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      {m : ℕ} {L : Set (Finset (Fin m))} (hL : Admissible m L) :
+      ∃ (W : WorkingScheme K (glShape m)) (_ : IsWorkingPackage W) (Gb : GLSchemeBase W D m L)
+        (Pd : TermPresentationData W) (T : Set Cardinal.{u}),
+        EligibleSubclass Set.univ T ∧ T ⊆ W.eligible ∧ ∀ μ ∈ T, μ.IsStrongLimit ∧
+          ∀ σ : Cardinal.{u}, ℵ₀ ≤ σ → σ < μ →
+            ∃ sc : TreeScale μ, sc.σ = σ ∧ #(Σ v, Pd.fs.Lab v) + σ < sc.χ := by
+    classical
+    obtain ⟨T9, hT9, h9⟩ := infra_11_9_remaining K D hD hD0 hls0 hL
+    obtain ⟨Tr, hTr, hroot⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hL
+    have hcat : ∀ μ ∈ T9 ∩ Tr, GLCategoricalAt D m L μ := fun μ hμ =>
+      infra_11_9_sc_categorical K D (h9 μ hμ.1).1 (hroot μ hμ.2)
+    obtain ⟨W, hpack, hTW, hne, face, huni, hreal, hperm, harr⟩ :=
+      proposition_11_7 K D hD hD0 hls0 hL Set.univ (T9 ∩ Tr) (hT9.inter hTr) hcat
+    let Gb : GLSchemeBase W D m L := ⟨face, fun μ hμ X => (huni μ hμ X).1, hreal, hperm, harr⟩
+    obtain ⟨Pd⟩ := hpack.presentations.exists_data
+    have hWu : EligibleSubclass Set.univ W.eligible := hTW.trans (hT9.inter hTr)
+    have hT2 := hWu.tail (Order.succ #(Σ v, Pd.fs.Lab v))
+    refine ⟨W, hpack, Gb, Pd, _, (infra_11_10_strong_part hT2).trans hT2,
+      fun μ hμ => hμ.1.1, fun μ hμ => ⟨hμ.2, fun σ hσ hσμ => ?_⟩⟩
+    have hlabμ : #(Σ v, Pd.fs.Lab v) < μ := Order.succ_le_iff.mp hμ.1.2
+    exact exists_treeScale_of_strongLimit hμ.2 σ hσ hσμ _
+      (add_lt_of_lt (hσ.trans hσμ.le) hlabμ hσμ)
+  have infra_12_3_up_tree (K : AbstractElementaryClass.{u}) (D : MinimalData K)
+      (SD : StableDiagram K) {m : ℕ} {L Q : Set (Finset (Fin m))} {μ : Cardinal.{u}}
+      {α β : Type u} {X : GeometricSystem K m L} (PX : X.IsPointed D) (hX : X.UniformAt μ)
+      (f : α → (X.vertex Finset.univ).carrier) (ch0 : BranchChildren D SD Q μ β PX f)
+      (hret : ReturnTransport D SD Q μ PX f ch0)
+      (hplus : ∀ {C : GeometricSystem K m L} {PC : C.IsPointed D}
+        {f' : α → (C.vertex Finset.univ).carrier}, C.UniformAt μ →
+        ∀ (ch : BranchChildren D SD Q μ β PC f'), PlusBoundaryExt ch)
+      (hlim : ChainUnionAt D m L μ) (ϵ : Ordinal.{u}) (hϵ : ϵ.card < μ) :
+      ∃ Tr : BranchTree K D L Q μ ϵ β X f, Tr.Splits SD := by
+    obtain ⟨T⟩ := infra_12_3_tree_zorn K D SD PX hX f ch0 hret hplus hlim ϵ hϵ
+    exact infra_12_3_tree_out T
   classical
   obtain ⟨W, hpack, Gb, Pd, Ta, hTa, hTaW, hsc⟩ := infra_12_3_up_scale K D hD hD0 hls0 hL
   obtain ⟨Tb, hTb, hfailT⟩ := infra_12_3_up_failing K D hD hD0 hls0 SD hL hQ hup htop
@@ -1875,6 +1814,67 @@ theorem infra_12_3_active (K : AbstractElementaryClass.{u}) [CategoricalUnbounde
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
+  have infra_12_3_act_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      (SD : StableDiagram K) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, ∀ (X Y : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0))))
+          (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin 0) // s ≠ Finset.univ},
+              (X.vertex s.1).carrier),
+            #α < μ → h.JointDiagramAt SD occ := by
+    obtain ⟨T, hT, hlift⟩ := infra_12_2_step_zero K D hD hD0 hls0
+      (L := ({∅} : Set (Finset (Fin 0)))) Admissible.nil
+    refine ⟨T, hT, fun μ hμ X Y PX PY hX hY h hh α occ hα σ hσ hσinf hXc hYc => ?_⟩
+    obtain ⟨e, he, -, -, -⟩ := hlift μ hμ X Y PX PY hX hY h hh
+    have huniv : ∀ s : Finset (Fin 0), s = Finset.univ := fun s => Subsingleton.elim _ _
+    exact SD.of_strong hσ (X.inK _) (Y.inK _) hXc hYc _ _ (e Finset.univ).toEmbedding hσinf (he _)
+      (fun i => absurd (huniv _) (occ i).1.2)
+  have infra_12_3_act_lower (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      (SD : StableDiagram K) {m : ℕ}
+      {L Q : Set (Finset (Fin m))} (hL : Admissible m L) (hQ : Q ⊆ L) (hup : UpwardClosed L Q) :
+      ∃ θ : Cardinal.{u}, ∀ μ, θ ≤ μ →
+        ∀ (X Y : GeometricSystem K (m + 1) (extendFamily m L Q))
+          (PX : X.IsPointed D) (PY : Y.IsPointed D), X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin (m + 1)) // s ≠ Finset.univ},
+              (X.vertex s.1).carrier),
+            (∀ i, Fin.last m ∉ (occ i).1.1) → h.JointDiagramAt SD occ := by
+    obtain ⟨lam, hvc⟩ := infra_12_3_vertex_card K D hD hD0 hls0
+    refine ⟨Order.succ lam, fun μ hμ X Y PX PY hX hY h hh α occ hlow σ hσ hσinf hXc hYc => ?_⟩
+    have hlt : lam < μ := Order.succ_le_iff.mp hμ
+    set cu : Finset (Fin (m + 1)) := castUp m Finset.univ with hcu_def
+    have hcu : cu ≠ Finset.univ := castUp_ne_univ _
+    have hsub : ∀ i, (occ i).1.1 ⊆ cu := fun i j hj => by
+      have hne : j ≠ Fin.last m := fun e => hlow i (e ▸ hj)
+      exact Finset.mem_map.2 ⟨j.castPred hne, Finset.mem_univ _, Fin.castSucc_castPred j hne⟩
+    have hXcu : SD.t σ ≤ Model.card (X.vertex cu) := by
+      rw [hvc μ hlt X PX hX cu, ← hvc μ hlt X PX hX Finset.univ]; exact hXc
+    have hYcu : SD.t σ ≤ Model.card (Y.vertex cu) := by
+      rw [hvc μ hlt Y PY hY cu, ← hvc μ hlt Y PY hY Finset.univ]; exact hYc
+    let a : α → (X.vertex cu).carrier := fun i => X.le (hsub i) (occ i).2
+    let e := h.onFace cu hcu
+    -- the lower list in the top of X versus the lower top
+    have h1 := SD.symm hσ (X.inK cu) (X.inK _) hXcu hXc a _
+      (SD.of_strong hσ (X.inK cu) (X.inK _) hXcu hXc a
+        (fun i => X.le (Finset.subset_univ _) (occ i).2) (X.le (Finset.subset_univ cu)) hσinf
+        (X.le_strong _) (fun i => infra_11_5_le_le X _ _ _ _))
+    -- the base isomorphism of the lower tops
+    have h2 := SD.of_strong hσ (X.inK cu) (Y.inK cu) hXcu hYcu a (fun i => e (a i))
+      e.toEmbedding hσinf (h.onFace_strong cu hcu) (fun i => rfl)
+    -- the strong inclusion of the lower top of Y
+    have h3 := SD.of_strong hσ (Y.inK cu) (Y.inK _) hYcu hYc (fun i => e (a i))
+      (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))
+      (Y.le (Finset.subset_univ cu)) hσinf (Y.le_strong _) (fun i => by
+        have hc := DFunLike.congr_fun (h.comm _ cu (occ i).1.2 hcu (hsub i)) (occ i).2
+        change e (X.le (hsub i) (occ i).2) = Y.le (hsub i) (h.onFace _ _ (occ i).2) at hc
+        change Y.le (Finset.subset_univ cu) (e (X.le (hsub i) (occ i).2)) = _
+        rw [hc]
+        exact infra_11_5_le_le Y _ _ _ _)
+    exact SD.trans hσ (X.inK _) (X.inK cu) (Y.inK _) hXc hXcu hYc _ a _ h1
+      (SD.trans hσ (X.inK cu) (Y.inK cu) (Y.inK _) hXcu hYcu hYc a _ _ h2 h3)
   cases hL with
   | nil =>
     obtain ⟨T, hT, hTμ⟩ := infra_12_3_act_zero K D hD hD0 hls0 SD
@@ -1914,27 +1914,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
-          ExactBoundaryLiftingAt D m L' μ) →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
-            (X.vertex s.1).carrier),
-          #α < μ →
-          ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
-            (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
-            (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
-            SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
-              (fun i => X.le (Finset.subset_univ _) (occ i).2)
-              (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
-  by_cases htop : Finset.univ ∈ L
-  · exact infra_12_3_active K D hD hD0 hls0 SD hL htop
-  · exact infra_12_3_inactive K D hD hD0 hls0 SD hL htop
 
 end
 end AEC
@@ -1977,6 +1956,27 @@ theorem infra_12_3_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
             SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
               (fun i => X.le (Finset.subset_univ _) (occ i).2)
               (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
+  have infra_12_3_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+      {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, (∀ m < n, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
+            ExactBoundaryLiftingAt D m L' μ) →
+        ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+          X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          ∀ {α : Type u} (occ : α → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ},
+              (X.vertex s.1).carrier),
+            #α < μ →
+            ∀ (σ : Cardinal.{u}) (hσ : #α ≤ σ) (hσinf : aleph0 ≤ σ)
+              (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
+              (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
+              SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
+                (fun i => X.le (Finset.subset_univ _) (occ i).2)
+                (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)) := by
+    by_cases htop : Finset.univ ∈ L
+    · exact infra_12_3_active K D hD hD0 hls0 SD hL htop
+    · exact infra_12_3_inactive K D hD hD0 hls0 SD hL htop
   exact infra_12_3_above K D hD hD0 hls0 SD hL
 
 end

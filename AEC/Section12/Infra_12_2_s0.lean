@@ -53,32 +53,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_atomic {K : AbstractElementaryClass.{u}} (SD : StableDiagram K)
-    {σ : Cardinal.{u}} {α : Type u} {M N : Model K.τ} (hα : #α ≤ σ) (hσ : aleph0 ≤ σ)
-    (hls : ls K ≤ σ) (hM : K.Mem M) (hN : K.Mem N)
-    (hMc : SD.t σ ≤ Model.card M) (hNc : SD.t σ ≤ Model.card N)
-    (xs : α → M.carrier) (ys : α → N.carrier) (hs : SD.same hα hM hN hMc hNc xs ys) :
-    (∀ {k : ℕ} (f : K.τ.Functions k) (is : Fin k → α) (j : α),
-      Language.Structure.funMap f (fun i => xs (is i)) = xs j ↔
-        Language.Structure.funMap f (fun i => ys (is i)) = ys j) ∧
-    ∀ {k : ℕ} (R : K.τ.Relations k) (is : Fin k → α),
-      Language.Structure.RelMap R (fun i => xs (is i)) ↔ Language.Structure.RelMap R (fun i => ys (is i)) := by
-  obtain ⟨A, ι, ρ, hA, hAc, hι, hρ, hhit, -⟩ :=
-    SD.exists_common_hull hα hσ le_rfl hls hM hN hMc hNc hMc hNc xs ys hs ∅ (by simp)
-  choose c hc using hhit
-  have hxs : ∀ i, xs i = ι (c i) := fun i => (hc i).1.symm
-  have hys : ∀ i, ys i = ρ (c i) := fun i => (hc i).2.symm
-  refine ⟨fun f is j => ?_, fun R is => ?_⟩
-  · have h1 := ι.map_fun f (fun i => c (is i))
-    have h2 := ρ.map_fun f (fun i => c (is i))
-    simp only [Function.comp_def] at h1 h2
-    simp only [hxs, hys]
-    rw [← h1, ← h2, ι.injective.eq_iff, ρ.injective.eq_iff]
-  · have h1 := ι.map_rel R (fun i => c (is i))
-    have h2 := ρ.map_rel R (fun i => c (is i))
-    simp only [Function.comp_def] at h1 h2
-    simp only [hxs, hys]
-    rw [h1, h2]
 
 end
 end AEC
@@ -447,43 +421,6 @@ set_option linter.unusedVariables false
 
 open Cardinal
 
-theorem infra_12_2_fw_datum (J₀ : Type u) [LinearOrder J₀] {n : ℕ} {L : Set (Finset (Fin n))}
-    (σ : ActiveLabel L ↪ ℕ) (htop : (Finset.univ : Finset (Fin n)) ∈ L) (μ : Cardinal.{u})
-    (hμ : aleph0 ≤ μ) (hJ₀ : #J₀ ≤ μ) :
-    ∃ d : TiledOrders J₀ σ, d.IsAt μ ∧ d.IsRationallyTiledAt μ ∧ d.HasTopOnlyTile htop μ ∧
-      #(d.Vertex Finset.univ) = μ := by
-  classical
-  have hne : Nonempty (SlotLabel σ) := ⟨topSlot σ htop⟩
-  let H : Type u := (μ.ord * μ.ord).ToType
-  have hH : #H = μ := by
-    simp only [H, Cardinal.mk_toType, Ordinal.card_mul, Cardinal.card_ord]
-    exact Cardinal.mul_eq_self hμ
-  let R : Type u := Lex (H × ℚ)
-  have hR : #R = μ := by
-    change #(H × ℚ) = μ
-    rw [Cardinal.mk_prod, Cardinal.lift_uzero, hH, Cardinal.mkRat, Cardinal.lift_aleph0]
-    exact Cardinal.mul_aleph0_eq hμ
-  have hRd : DenselyOrdered R ∧ NoMinOrder R ∧ NoMaxOrder R ∧ #R = μ :=
-    ⟨show DenselyOrdered (Lex (H × ℚ)) from inferInstance, inferInstance, inferInstance, hR⟩
-  let d : TiledOrders J₀ σ := ⟨fun _ => R, fun _ => R, fun _ => inferInstance, fun _ => inferInstance⟩
-  have hRat : IsRationalTileAt R μ := ⟨H, inferInstance, inferInstance, hH, ⟨OrderIso.refl _⟩⟩
-  refine ⟨d, ⟨fun _ => hRd, fun _ => hRd⟩, fun _ => ⟨hRat, hRat⟩,
-    ⟨H, inferInstance, inferInstance, Ordinal.type_toType _, ⟨OrderIso.refl _⟩⟩, ?_⟩
-  have hV : #(d.Vertex Finset.univ) = #d.Pos :=
-    Cardinal.mk_congr (Equiv.subtypeUnivEquiv (fun p i _ => Finset.subset_univ _))
-  rw [hV]
-  change #(J₀ ⊕ (Σ _ : SlotLabel σ, (R ⊕ R))) = μ
-  rw [Cardinal.mk_sum, Cardinal.mk_congr (Equiv.sigmaEquivProd _ _), Cardinal.mk_prod,
-    Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id, Cardinal.lift_id, hR,
-    Cardinal.add_eq_self hμ, Cardinal.lift_uzero]
-  have hfin : Cardinal.lift.{u} #(SlotLabel σ) < aleph0 := by
-    rw [Cardinal.lift_lt_aleph0]
-    haveI : Finite (SlotLabel σ) := Subtype.finite
-    exact Cardinal.lt_aleph0_of_finite _
-  have hpos : Cardinal.lift.{u} #(SlotLabel σ) ≠ 0 := by
-    rw [Ne, Cardinal.lift_eq_zero]; exact Cardinal.mk_ne_zero_iff.2 hne
-  rw [mul_comm, Cardinal.mul_eq_left hμ (hfin.le.trans hμ) hpos]
-  exact Cardinal.add_eq_right hμ hJ₀
 
 end
 end AEC
@@ -700,41 +637,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_id_agree {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
-    {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
-    {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
-    (pY : TiledPresentation Tm d PY) (μ : Cardinal.{u}) {ζ : Type u}
-    (x : ζ → (X.vertex Finset.univ).carrier) {J₁ J₂ : Type u} [LinearOrder J₁] [Nonempty J₁]
-    [LinearOrder J₂] [Nonempty J₂] (incl₁ : d.Vertex Finset.univ ↪o J₁)
-    (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₁)
-    (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
-    (h₁ : PlacedMatch SD h μ Tm.E incl₁ (pY.iso Finset.univ) x z₁ κ)
-    (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
-    {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
-    (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
-    (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
-      (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
-    (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
-    (hX : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (X.vertex Finset.univ))
-    (hJ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ))) :
-    Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
-      (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))) := by
-  have hσinf : aleph0 ≤ #(ζ ⊕ γ) ⊔ aleph0 := le_sup_right
-  have hσ : #(ζ ⊕ γ) ≤ #(ζ ⊕ γ) ⊔ aleph0 := le_sup_left
-  have hJ₁ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj J₁) :=
-    hJ.trans (Cardinal.mk_le_of_injective (Tm.E.map incl₁).injective)
-  have hJ₂ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj J₂) :=
-    hJ.trans (Cardinal.mk_le_of_injective (Tm.E.map incl₂).injective)
-  have hM₁ := orderPresentation_obj_mem Tm.E J₁
-  have hM₂ := orderPresentation_obj_mem Tm.E J₂
-  have S1 := h₁ occ rq hrq hγ hlt _ hσ hσinf hX hJ₁
-  have S2 := h₂ occ rq hrq hγ hlt _ hσ hσinf hX hJ₂
-  have S12 := SD.trans hσ hM₁ (X.inK _) hM₂ hJ₁ hX hJ₂ _ _ _
-    (SD.symm hσ (X.inK _) hM₁ hX hJ₁ _ _ S1) S2
-  exact OrderPresentation.NatDiagAll.of_one hσinf
-    (sameNaturalDiagram_of_same_realize (E := Tm.E) (D := SD) hσinf incl₁ incl₂ _ _ hJ₁ hJ₂ hM₁ hM₂
-      S12)
 
 end
 end AEC
@@ -760,37 +662,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_id_back {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
-    {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
-    {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
-    (pY : TiledPresentation Tm d PY) (μ : Cardinal.{u}) {ζ : Type u}
-    (x : ζ → (X.vertex Finset.univ).carrier) {J₁ J₂ : Type u} [LinearOrder J₁] [Nonempty J₁]
-    [LinearOrder J₂] [Nonempty J₂] (incl₁ : d.Vertex Finset.univ ↪o J₁)
-    (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₁)
-    (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
-    (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
-    (hXJ : Model.card (X.vertex Finset.univ) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ)))
-    {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
-    (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
-    (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
-      (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
-    (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
-    (hN : Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
-      (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))))
-    (σ : Cardinal.{u}) (hσ : #(ζ ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
-    (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ)) (hJ : SD.t σ ≤ Model.card (Tm.E.obj J₁)) :
-    SD.same hσ (X.inK Finset.univ) (orderPresentation_obj_mem Tm.E J₁) hX hJ
-      (Sum.elim x (fun i => X.le (Finset.subset_univ _) (occ i).2))
-      (fun k => Tm.E.realize (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)) k)) := by
-  have hJJ : Model.card (Tm.E.obj (d.Vertex Finset.univ)) ≤ Model.card (Tm.E.obj J₂) :=
-    Cardinal.mk_le_of_injective (Tm.E.map incl₂).injective
-  have hJ₂ : SD.t σ ≤ Model.card (Tm.E.obj J₂) := hX.trans (hXJ.trans hJJ)
-  have hM₁ := orderPresentation_obj_mem Tm.E J₁
-  have hM₂ := orderPresentation_obj_mem Tm.E J₂
-  have S2 := h₂ occ rq hrq hγ hlt σ hσ hσinf hX hJ₂
-  have S1 := (hN σ hσinf hσ).same hσinf hJ hJ₂ hM₁ hM₂
-  exact SD.trans hσ (X.inK _) hM₂ hM₁ hX hJ₂ hJ _ _ _ S2 (SD.symm hσ hM₁ hM₂ hJ hJ₂ _ _ S1)
 
 end
 end AEC
@@ -1223,42 +1094,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_inactive_points (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
-    {t a : Finset (Fin n)} (ha : IsLargestActive L t a)
-    (hcard : D.lam0 ≤ Model.card (X.vertex a)) :
-    ∀ y, InPointSet D (X.vertex t) (PX.copy t) y ↔
-      ∃ x, InPointSet D (X.vertex a) (PX.copy a) x ∧ X.le ha.2.1 x = y := by
-  intro y
-  constructor
-  · intro hy
-    have hy1 : y ∈ X.inP t := by
-      rw [PX.inP_eq]
-      exact hy
-    rw [X.span_lower] at hy1
-    have hind : X.indep t = pointIndep D (X.vertex t) (PX.copy t) :=
-      funext fun S => propext (PX.indep_eq t S)
-    rw [hind, pointClosureOf_pointIndep D hD _ _ (X.inK t)] at hy1
-    have hsub : X.lower t ⊆ X.le ha.2.1 '' {x | InPointSet D (X.vertex a) (PX.copy a) x} := by
-      rintro _ ⟨s, hs, hst, z, hz, rfl⟩
-      have hsa : s ⊆ a := ha.2.2 s hs hst
-      refine ⟨X.le hsa z, inPointSet_map D (X.le hsa) (X.le_strong hsa) (PX.copy_comm hsa)
-        (PX.piece_inPoint hD hls0 hs hz), ?_⟩
-      exact (congrArg (fun e => e z) (X.le_trans hsa ha.2.1)).symm
-    have h' : InPointSet D (X.vertex t) (PX.copy t) y ∧
-        InClosure (pointIndep D (X.vertex t) (PX.copy t)) (X.lower t) y := by
-      simpa [pointClosure] using hy1
-    have hy2 : y ∈ pointClosure D (X.vertex t) (PX.copy t)
-        (X.le ha.2.1 '' {x | InPointSet D (X.vertex a) (PX.copy a) x}) := by
-      simpa [pointClosure] using And.intro h'.1 (InClosure.mono hsub h'.2)
-    have hct : D.lam0 ≤ Model.card (X.vertex t) :=
-      hcard.trans (Cardinal.mk_le_of_injective (X.le ha.2.1).injective)
-    exact infra_10_5_rel_closed K D hD (X.vertex t) (PX.copy t) (X.inK t) (PX.copy_strong t) hct
-      hls0 (X.vertex a) (PX.copy a) (X.le ha.2.1) (X.inK a) (PX.copy_strong a) (X.le_strong _)
-      (PX.copy_comm _) hcard hy2
-  · rintro ⟨x, hx, rfl⟩
-    exact inPointSet_map D (X.le ha.2.1) (X.le_strong _) (PX.copy_comm _) hx
 
 
 end
@@ -1842,6 +1677,32 @@ theorem infra_12_2_act_unionmap {K : AbstractElementaryClass.{u}} (SD : StableDi
     ∃ e : (X.vertex Finset.univ).carrier ≃[K.τ] (Y.vertex Finset.univ).carrier,
       ∀ (s : Finset (Fin n)) (hs : s ≠ Finset.univ) (x : (X.vertex s).carrier),
         e (X.le (Finset.subset_univ s) x) = Y.le (Finset.subset_univ s) (h.onFace s hs x) := by
+  have infra_12_2_act_atomic {K : AbstractElementaryClass.{u}} (SD : StableDiagram K)
+      {σ : Cardinal.{u}} {α : Type u} {M N : Model K.τ} (hα : #α ≤ σ) (hσ : aleph0 ≤ σ)
+      (hls : ls K ≤ σ) (hM : K.Mem M) (hN : K.Mem N)
+      (hMc : SD.t σ ≤ Model.card M) (hNc : SD.t σ ≤ Model.card N)
+      (xs : α → M.carrier) (ys : α → N.carrier) (hs : SD.same hα hM hN hMc hNc xs ys) :
+      (∀ {k : ℕ} (f : K.τ.Functions k) (is : Fin k → α) (j : α),
+        Language.Structure.funMap f (fun i => xs (is i)) = xs j ↔
+          Language.Structure.funMap f (fun i => ys (is i)) = ys j) ∧
+      ∀ {k : ℕ} (R : K.τ.Relations k) (is : Fin k → α),
+        Language.Structure.RelMap R (fun i => xs (is i)) ↔ Language.Structure.RelMap R (fun i => ys (is i)) := by
+    obtain ⟨A, ι, ρ, hA, hAc, hι, hρ, hhit, -⟩ :=
+      SD.exists_common_hull hα hσ le_rfl hls hM hN hMc hNc hMc hNc xs ys hs ∅ (by simp)
+    choose c hc using hhit
+    have hxs : ∀ i, xs i = ι (c i) := fun i => (hc i).1.symm
+    have hys : ∀ i, ys i = ρ (c i) := fun i => (hc i).2.symm
+    refine ⟨fun f is j => ?_, fun R is => ?_⟩
+    · have h1 := ι.map_fun f (fun i => c (is i))
+      have h2 := ρ.map_fun f (fun i => c (is i))
+      simp only [Function.comp_def] at h1 h2
+      simp only [hxs, hys]
+      rw [← h1, ← h2, ι.injective.eq_iff, ρ.injective.eq_iff]
+    · have h1 := ι.map_rel R (fun i => c (is i))
+      have h2 := ρ.map_rel R (fun i => c (is i))
+      simp only [Function.comp_def] at h1 h2
+      simp only [hxs, hys]
+      rw [h1, h2]
   classical
   have hσ0 : aleph0 ≤ ls K + aleph0 := le_add_left le_rfl
   have hls : ls K ≤ ls K + aleph0 := le_add_right le_rfl
@@ -1940,55 +1801,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_fw_local (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
-    (SD : StableDiagram K) {n : ℕ} {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, ∀ (X Y : GeometricSystem K (n + 1) L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        ∀ {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
-          (b : α → (Y.vertex Finset.univ).carrier), BoundaryMatch SD h μ a b →
-        ∀ (v : β → (X.vertex Finset.univ).carrier) {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin (n + 1)) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
-          #((α ⊕ β) ⊕ γ) < μ →
-          ∃ c : β → (Y.vertex Finset.univ).carrier,
-            ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
-              (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
-              (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
-              SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
-                (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
-                (Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) := by
-  classical
-  haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
-  obtain ⟨Tc, hTc, hcard⟩ := infra_12_2_act_card K D hD hD0 hls0 hL
-  refine ⟨_, ((hTc.inter (infra_12_2_act_tclosed SD)).tail
-    (Order.succ (ls K ⊔ aleph0))).countableCofinality, ?_⟩
-  rintro μ ⟨⟨⟨hμc, hμt⟩, hμl⟩, hcof⟩ X Y PX PY hXu hYu h hPt α β a b hab v γ occ hlt
-  have hlμ : ls K ⊔ aleph0 < μ := Order.succ_le_iff.mp hμl
-  have hω : aleph0 < μ := le_sup_right.trans_lt hlμ
-  have hls : ls K < μ := le_sup_left.trans_lt hlμ
-  have hXc : Model.card (X.vertex Finset.univ) = μ := hcard μ hμc X PX hXu
-  have hYc : Model.card (Y.vertex Finset.univ) = μ := hcard μ hμc Y PY hYu
-  -- the boundary parameters of the request with the old tuple form one bounded list
-  have hαγ : #(α ⊕ γ) < μ :=
-    (Cardinal.mk_le_of_injective (f := Sum.map (Sum.inl : α → α ⊕ β) (id : γ → γ))
-      (Sum.map_injective.2 ⟨Sum.inl_injective, Function.injective_id⟩)).trans_lt hlt
-  have hσ0 : #(α ⊕ γ) ⊔ aleph0 < μ := max_lt hαγ hω
-  have htσ : SD.t (#(α ⊕ γ) ⊔ aleph0) ≤ μ := (hμt _ hσ0).le
-  -- the invariant matches that list jointly with the old tuple (15)
-  have H := hab occ hαγ (#(α ⊕ γ) ⊔ aleph0) le_sup_left le_sup_right
-    (htσ.trans_eq hXc.symm) (htσ.trans_eq hYc.symm)
-  -- bounded diagram homogeneity (Proposition 4.3) gives an isomorphism of the tops over it
-  obtain ⟨e, he⟩ := (prop43_hull_back_and_forth K SD μ hls hcof (fun σ _ hσ => hμt σ hσ)).2
-    (X.vertex Finset.univ) (Y.vertex Finset.univ) _ _ (X.inK _) (Y.inK _) hαγ hXc hYc
-    ⟨_, le_sup_left, le_sup_right, _, _, H⟩
-  refine ⟨fun j => e (v j), fun σ hσ hσinf hX hY => ?_⟩
-  refine SD.of_strong hσ (X.inK _) (Y.inK _) hX hY _ _ e.toEmbedding hσinf
-    (strong_of_equiv K e (X.inK _)) ?_
-  rintro ((i | j) | k)
-  · simpa using he (Sum.inl i)
-  · rfl
-  · simpa using he (Sum.inr k)
 
 end
 end AEC
@@ -2014,34 +1826,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_fw_present (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) :
-    ∃ Tm : PointedOrderTemplate D, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, #Tm.J₀ < μ ∧
-        ∀ (σ : ActiveLabel L ↪ ℕ) (d : TiledOrders Tm.J₀ σ), d.IsAt μ →
-        ∀ (Y : GeometricSystem K n L) (PY : Y.IsPointed D), Y.UniformAt μ →
-          Nonempty (TiledPresentation Tm d PY) := by
-  classical
-  obtain ⟨Tm, μ0, hall, -⟩ := proposition_11_6 K D hD hD0 hls0 hL
-  obtain ⟨T9, hT9, h119⟩ := theorem_11_9 K D hD hD0 hls0 hL
-  obtain ⟨Tr, hTr, hroot⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hL
-  refine ⟨Tm, eligibleTail (T9 ∩ Tr) (Order.succ (μ0 ⊔ #Tm.J₀ ⊔ aleph0)),
-    (hT9.inter hTr).tail _, ?_⟩
-  rintro μ ⟨⟨hμ9, hμr⟩, hμt⟩
-  have hlt : μ0 ⊔ #Tm.J₀ ⊔ aleph0 < μ := Order.succ_le_iff.mp hμt
-  have hμ0 : μ0 ≤ μ := (le_sup_left.trans le_sup_left).trans hlt.le
-  have hJ : #Tm.J₀ < μ := (le_sup_right.trans le_sup_left).trans_lt hlt
-  have hω : aleph0 ≤ μ := le_sup_right.trans hlt.le
-  refine ⟨hJ, fun σ d hd Y PY hYu => ?_⟩
-  obtain ⟨P, PP, hPu, -, ⟨pP⟩⟩ := (hall μ hμ0 hω).1 σ d hd
-  obtain ⟨e0, he0⟩ := hroot μ hμr P Y PP PY hPu hYu
-  have hpc : ∀ s (hs : s ∈ L), #(P.piece s hs) = #(Y.piece s hs) := fun s hs => by
-    rw [P.piece_card, Y.piece_card, hPu.2 s hs, hYu.2 s hs]
-  let e : ∀ s (hs : s ∈ L), s ≠ ∅ → P.piece s hs ≃ Y.piece s hs :=
-    fun s hs _ => Classical.choice (Cardinal.eq.1 (hpc s hs))
-  obtain ⟨f, hfb, -, -⟩ := (h119 μ hμ9).1 P Y PP PY hPu hYu e0 he0 e
-  exact infra_12_2_fw_present_transport Tm d f hfb pP
 
 end
 end AEC
@@ -2093,6 +1877,72 @@ theorem infra_12_2_fw_ident (K : AbstractElementaryClass.{u}) [CategoricalUnboun
             (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
             (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) ∧
             PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar μ := by
+  have infra_12_2_id_agree {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+      {D : MinimalData K} (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+      {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
+      {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
+      (pY : TiledPresentation Tm d PY) (μ : Cardinal.{u}) {ζ : Type u}
+      (x : ζ → (X.vertex Finset.univ).carrier) {J₁ J₂ : Type u} [LinearOrder J₁] [Nonempty J₁]
+      [LinearOrder J₂] [Nonempty J₂] (incl₁ : d.Vertex Finset.univ ↪o J₁)
+      (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₁)
+      (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
+      (h₁ : PlacedMatch SD h μ Tm.E incl₁ (pY.iso Finset.univ) x z₁ κ)
+      (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
+      {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
+      (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+      (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
+        (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
+      (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
+      (hX : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (X.vertex Finset.univ))
+      (hJ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ))) :
+      Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
+        (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))) := by
+    have hσinf : aleph0 ≤ #(ζ ⊕ γ) ⊔ aleph0 := le_sup_right
+    have hσ : #(ζ ⊕ γ) ≤ #(ζ ⊕ γ) ⊔ aleph0 := le_sup_left
+    have hJ₁ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj J₁) :=
+      hJ.trans (Cardinal.mk_le_of_injective (Tm.E.map incl₁).injective)
+    have hJ₂ : SD.t (#(ζ ⊕ γ) ⊔ aleph0) ≤ Model.card (Tm.E.obj J₂) :=
+      hJ.trans (Cardinal.mk_le_of_injective (Tm.E.map incl₂).injective)
+    have hM₁ := orderPresentation_obj_mem Tm.E J₁
+    have hM₂ := orderPresentation_obj_mem Tm.E J₂
+    have S1 := h₁ occ rq hrq hγ hlt _ hσ hσinf hX hJ₁
+    have S2 := h₂ occ rq hrq hγ hlt _ hσ hσinf hX hJ₂
+    have S12 := SD.trans hσ hM₁ (X.inK _) hM₂ hJ₁ hX hJ₂ _ _ _
+      (SD.symm hσ (X.inK _) hM₁ hX hJ₁ _ _ S1) S2
+    exact OrderPresentation.NatDiagAll.of_one hσinf
+      (sameNaturalDiagram_of_same_realize (E := Tm.E) (D := SD) hσinf incl₁ incl₂ _ _ hJ₁ hJ₂ hM₁ hM₂
+        S12)
+  have infra_12_2_id_back {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+      {D : MinimalData K} (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+      {L : Set (Finset (Fin n))} {σ' : ActiveLabel L ↪ ℕ} (d : TiledOrders Tm.J₀ σ')
+      {X Y : GeometricSystem K n L} {PY : Y.IsPointed D} (h : PrescribedBoundaryIso K X Y)
+      (pY : TiledPresentation Tm d PY) (μ : Cardinal.{u}) {ζ : Type u}
+      (x : ζ → (X.vertex Finset.univ).carrier) {J₁ J₂ : Type u} [LinearOrder J₁] [Nonempty J₁]
+      [LinearOrder J₂] [Nonempty J₂] (incl₁ : d.Vertex Finset.univ ↪o J₁)
+      (incl₂ : d.Vertex Finset.univ ↪o J₂) (z₁ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₁)
+      (z₂ : ζ → SupportTerm Tm.E.lab Tm.E.arity J₂) (κ : Cardinal.{u})
+      (h₂ : PlacedMatch SD h μ Tm.E incl₂ (pY.iso Finset.univ) x z₂ κ)
+      (hXJ : Model.card (X.vertex Finset.univ) ≤ Model.card (Tm.E.obj (d.Vertex Finset.univ)))
+      {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier)
+      (rq : γ → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ))
+      (hrq : ∀ i, Tm.E.realize (rq i) = pY.iso Finset.univ
+        (Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))
+      (hγ : #γ ≤ κ) (hlt : #(ζ ⊕ γ) < μ)
+      (hN : Tm.E.NatDiagAll SD (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)))
+        (Sum.elim z₂ (fun i => SupportTerm.along incl₂ (rq i))))
+      (σ : Cardinal.{u}) (hσ : #(ζ ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
+      (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ)) (hJ : SD.t σ ≤ Model.card (Tm.E.obj J₁)) :
+      SD.same hσ (X.inK Finset.univ) (orderPresentation_obj_mem Tm.E J₁) hX hJ
+        (Sum.elim x (fun i => X.le (Finset.subset_univ _) (occ i).2))
+        (fun k => Tm.E.realize (Sum.elim z₁ (fun i => SupportTerm.along incl₁ (rq i)) k)) := by
+    have hJJ : Model.card (Tm.E.obj (d.Vertex Finset.univ)) ≤ Model.card (Tm.E.obj J₂) :=
+      Cardinal.mk_le_of_injective (Tm.E.map incl₂).injective
+    have hJ₂ : SD.t σ ≤ Model.card (Tm.E.obj J₂) := hX.trans (hXJ.trans hJJ)
+    have hM₁ := orderPresentation_obj_mem Tm.E J₁
+    have hM₂ := orderPresentation_obj_mem Tm.E J₂
+    have S2 := h₂ occ rq hrq hγ hlt σ hσ hσinf hX hJ₂
+    have S1 := (hN σ hσinf hσ).same hσinf hJ hJ₂ hM₁ hM₂
+    exact SD.trans hσ (X.inK _) hM₂ hM₁ hX hJ₂ hJ _ _ _ S2 (SD.symm hσ hM₁ hM₂ hJ hJ₂ _ _ S1)
   classical
   obtain ⟨g, -, T5, hT5, h125⟩ := infra_12_5_remaining K Tm.E SD Tm.J₀
   obtain ⟨T6, hT6, hlev⟩ := infra_12_2_id_levels K SD g (#Tm.J₀ ⊔ aleph0)
@@ -2416,6 +2266,42 @@ theorem infra_12_2_inactive_bij (K : AbstractElementaryClass.{u}) [CategoricalUn
       ∀ {n : ℕ} {L : Set (Finset (Fin n))} (X : GeometricSystem K n L) (PX : X.IsPointed D)
         {t a : Finset (Fin n)} (ha : IsLargestActive L t a),
         lam ≤ Model.card (X.vertex a) → Function.Bijective (X.le ha.2.1) := by
+  have infra_12_2_inactive_points (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+      {L : Set (Finset (Fin n))} {X : GeometricSystem K n L} (PX : X.IsPointed D)
+      {t a : Finset (Fin n)} (ha : IsLargestActive L t a)
+      (hcard : D.lam0 ≤ Model.card (X.vertex a)) :
+      ∀ y, InPointSet D (X.vertex t) (PX.copy t) y ↔
+        ∃ x, InPointSet D (X.vertex a) (PX.copy a) x ∧ X.le ha.2.1 x = y := by
+    intro y
+    constructor
+    · intro hy
+      have hy1 : y ∈ X.inP t := by
+        rw [PX.inP_eq]
+        exact hy
+      rw [X.span_lower] at hy1
+      have hind : X.indep t = pointIndep D (X.vertex t) (PX.copy t) :=
+        funext fun S => propext (PX.indep_eq t S)
+      rw [hind, pointClosureOf_pointIndep D hD _ _ (X.inK t)] at hy1
+      have hsub : X.lower t ⊆ X.le ha.2.1 '' {x | InPointSet D (X.vertex a) (PX.copy a) x} := by
+        rintro _ ⟨s, hs, hst, z, hz, rfl⟩
+        have hsa : s ⊆ a := ha.2.2 s hs hst
+        refine ⟨X.le hsa z, inPointSet_map D (X.le hsa) (X.le_strong hsa) (PX.copy_comm hsa)
+          (PX.piece_inPoint hD hls0 hs hz), ?_⟩
+        exact (congrArg (fun e => e z) (X.le_trans hsa ha.2.1)).symm
+      have h' : InPointSet D (X.vertex t) (PX.copy t) y ∧
+          InClosure (pointIndep D (X.vertex t) (PX.copy t)) (X.lower t) y := by
+        simpa [pointClosure] using hy1
+      have hy2 : y ∈ pointClosure D (X.vertex t) (PX.copy t)
+          (X.le ha.2.1 '' {x | InPointSet D (X.vertex a) (PX.copy a) x}) := by
+        simpa [pointClosure] using And.intro h'.1 (InClosure.mono hsub h'.2)
+      have hct : D.lam0 ≤ Model.card (X.vertex t) :=
+        hcard.trans (Cardinal.mk_le_of_injective (X.le ha.2.1).injective)
+      exact infra_10_5_rel_closed K D hD (X.vertex t) (PX.copy t) (X.inK t) (PX.copy_strong t) hct
+        hls0 (X.vertex a) (PX.copy a) (X.le ha.2.1) (X.inK a) (PX.copy_strong a) (X.le_strong _)
+        (PX.copy_comm _) hcard hy2
+    · rintro ⟨x, hx, rfl⟩
+      exact inPointSet_map D (X.le ha.2.1) (X.le_strong _) (PX.copy_comm _) hx
   obtain ⟨lam, hlam, hbij, -, -⟩ := corollary_10_10 K D hD hD0 hls0
   refine ⟨lam, hlam, ?_⟩
   intro n L X PX t a ha hca
@@ -2448,100 +2334,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
-    {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : (Finset.univ : Finset (Fin n)) ∈ L) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, ∀ (σ' : ActiveLabel L ↪ ℕ) (d : TiledOrders Tm.J₀ σ'), d.IsAt μ →
-        d.IsRationallyTiledAt μ → d.HasTopOnlyTile htop μ → #(d.Vertex Finset.univ) = μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        ∀ (pY : TiledPresentation Tm d PY) (pX : TiledPresentation Tm d PX)
-          {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
-          (b : α → (Y.vertex Finset.univ).carrier), #α < μ → BoundaryMatch SD h μ a b →
-        ∀ v : β → (X.vertex Finset.univ).carrier, #β < μ →
-        ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
-          (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
-        (∀ {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier), #((α ⊕ β) ⊕ γ) < μ →
-          ∃ c : β → (Y.vertex Finset.univ).carrier,
-            ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
-              (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
-              (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
-              SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
-                (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
-                (Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))) →
-        ∀ κ < μ, ∃ (Jstar : Type u) (_ : LinearOrder Jstar) (_ : Nonempty Jstar)
-            (incl : d.Vertex Finset.univ ↪o Jstar)
-            (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
-            (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) ∧
-            PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar κ := by
-  classical
-  obtain ⟨T, hT, hTμ⟩ := infra_12_2_pad_levels K SD
-  refine ⟨T, hT, ?_⟩
-  intro μ hμ σ' d hdAt hdRat hdTop hdcard X Y PX PY hXu hYu h hPt pY pX α β a b ha hab v hv rb hrb
-    hloc κ hκ
-  obtain ⟨hls, hμ0, ht, hrec⟩ := hTμ μ hμ
-  choose repX hrepX using fun x : (X.vertex Finset.univ).carrier =>
-    Tm.E.realize_surjective (pX.iso Finset.univ x)
-  choose repB hrepB using fun o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) =>
-    Tm.E.realize_surjective (pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)))
-  let rep := Sum.elim repB rb
-  let src : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α →
-      (X.vertex Finset.univ).carrier := Sum.elim (fun o => X.le (Finset.subset_univ _) o.2) a
-  have hζμ : #(α ⊕ β) < μ := by
-    rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le ha hv
-  let σ : Cardinal.{u} := max #(α ⊕ β) aleph0
-  let bb : Cardinal.{u} := max (ls K) aleph0
-  let κ' : Cardinal.{u} := max (max (max κ #α) σ) bb
-  have hσμ : σ < μ := max_lt hζμ hμ0
-  have hbbμ : bb < μ := max_lt hls hμ0
-  have hκ'μ : κ' < μ := max_lt (max_lt (max_lt hκ ha) hσμ) hbbμ
-  have hσκ' : σ ≤ κ' := le_max_of_le_left (le_max_right _ _)
-  have hbbκ' : bb ≤ κ' := le_max_right _ _
-  have hκ'inf : aleph0 ≤ κ' := (le_max_right _ _).trans hσκ'
-  have hlab : #Tm.E.lab ≤ κ' :=
-    (Tm.E.lab_small.trans Tm.E.ell_eq.le).trans ((le_max_left _ _).trans hbbκ')
-  have hclosed : infra_69_pad_recursion σ bb κ' (Order.succ σ).ord < μ :=
-    hrec σ κ' (le_max_right _ _) hσμ hκ'μ
-  obtain ⟨P, hP⟩ := infra_12_2_pad_compact Tm.E SD rep (fun x => repX (src x))
-    (fun i => repX (Sum.elim a v i)) σ bb κ' (le_max_right _ _) (le_max_left _ _) (le_max_right _ _)
-    hσκ' hbbκ' hlab (fun {β'} hβ' p => infra_12_2_pad_local K D SD Tm d X Y PX PY h pX pY a v repX hrepX rep
-      (fun o => hrepB o) b rb hrb (fun i => rfl) μ hμ0 ht hls hdcard hloc p (by
-      rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le hζμ (hβ'.trans_lt hclosed)))
-  haveI : Nonempty P.J := ⟨P.f (Classical.arbitrary _)⟩
-  -- the old coordinates are realized at their old values (aec.tex 4782 "keeping the old tuple fixed")
-  have hακ' : #α ≤ κ' := le_max_of_le_left (le_max_of_le_left (le_max_right _ _))
-  have hold : ∀ i, Tm.E.realize (P.z (Sum.inl i)) = Tm.E.realize (SupportTerm.along P.f (rb i)) := by
-    intro i
-    have H := hP hακ' (Sum.inr : α → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α)
-    exact OrderPresentation.NatDiagAll.realize_eq H (c₁ := Sum.inl (Sum.inl i)) (c₂ := Sum.inr i) rfl
-  let zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity P.J :=
-    Sum.elim (fun i => SupportTerm.along P.f (rb i)) (fun j => P.z (Sum.inr j))
-  refine ⟨P.J, inferInstance, inferInstance, P.f, zStar, fun i => rfl, ?_⟩
-  refine infra_12_2_pad_match K D SD Tm d X Y PX PY h pX pY a v repX hrepX rep (fun o => hrepB o)
-    μ P.f zStar κ ?_
-  intro γ occ hγ hγμ
-  let p : γ ⊕ α → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α :=
-    Sum.elim (fun j => Sum.inl (occ j)) Sum.inr
-  have hp : #(γ ⊕ α) ≤ κ' := by
-    rw [mk_sum, lift_id, lift_id]
-    exact (add_le_add (hγ.trans (le_max_of_le_left (le_max_of_le_left (le_max_left _ _)))) hακ').trans
-      (add_eq_self hκ'inf).le
-  have H := (Tm.E.natPlacementRel SD).reindex _ _
-    (Sum.map id Sum.inl : (α ⊕ β) ⊕ γ → (α ⊕ β) ⊕ (γ ⊕ α)) (hP hp p)
-  have hR : (fun c => Sum.elim (fun i => repX (Sum.elim a v i)) (fun j => repX (src (p j)))
-      (Sum.map id Sum.inl c)) = Sum.elim (fun i => repX (Sum.elim a v i))
-        (fun j => repX (X.le (Finset.subset_univ _) (occ j).2)) := by
-    funext c; rcases c with c | c <;> rfl
-  have hL : ∀ c, Tm.E.realize (Sum.elim zStar (fun j => SupportTerm.along P.f (rep (Sum.inl (occ j)))) c) =
-      Tm.E.realize (P.joint (fun j => rep (p j)) (Sum.map id Sum.inl c)) := by
-    rintro ((i | j) | g)
-    · exact (hold i).symm
-    · rfl
-    · rfl
-  exact (Tm.E.natPlacementRel SD).trans _ _ _
-    (OrderPresentation.NatDiagAll.of_realize_eq _ _ hL) (hR ▸ H)
 
 end
 end AEC
@@ -2567,47 +2359,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_fw_realize (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, ∀ {n : ℕ} {L : Set (Finset (Fin n))} (σ' : ActiveLabel L ↪ ℕ)
-        (htop : (Finset.univ : Finset (Fin n)) ∈ L) (d : TiledOrders Tm.J₀ σ'),
-        d.IsRationallyTiledAt μ → #(d.Vertex Finset.univ) = μ →
-      ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
-        (h : PrescribedBoundaryIso K X Y) (pY : TiledPresentation Tm d PY)
-        {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
-        (b : α → (Y.vertex Finset.univ).carrier) (v : β → (X.vertex Finset.univ).carrier),
-        #α < μ → #β < μ →
-      ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
-        (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
-      ∀ V : Set (d.Vertex Finset.univ), V.OrdConnected → #V = μ →
-        (∀ p ∈ V, d.tileOf p.1 = some (topSlot σ' htop)) → (∀ i k, (rb i).pos k ∉ V) →
-      ∀ {Jstar : Type u} [LinearOrder Jstar] [Nonempty Jstar] (incl : d.Vertex Finset.univ ↪o Jstar)
-        (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
-        (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) →
-        PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar μ →
-        ∃ w : β → (Y.vertex Finset.univ).carrier,
-          BoundaryMatch SD h μ (Sum.elim a v) (Sum.elim b w) := by
-  classical
-  obtain ⟨g, T1, hT1, hbound⟩ := infra_12_2_rl_bound K D SD Tm
-  obtain ⟨T2, hT2, h126⟩ := infra_12_6_remaining K Tm.E SD g
-  refine ⟨eligibleTail (T1 ∩ T2) (Order.succ aleph0), (hT1.inter hT2).tail _, ?_⟩
-  rintro μ ⟨⟨hμ1, hμ2⟩, hμω⟩ n L σ' htop d hdRat hdcard X Y PX PY h pY α β a b v ha hb rb hrb
-    V hVc hVcard hVtop hrbV Jstar _ _ incl zStar hold hpl
-  have hω : aleph0 < μ := Order.succ_le_iff.mp hμω
-  obtain ⟨q0, hq0, hq0top⟩ := infra_12_2_rl_layout Tm htop d h pY
-  have hq0V : ∀ o k, (q0 o).pos k ∉ V := fun o k hk => hq0top o k (hVtop _ hk)
-  have hLTB : LayoutTestingBound K Tm.E SD q0 μ g := hbound μ hμ1 σ' d hdRat hdcard X Y PY h pY q0 hq0
-  have hσ : #(α ⊕ β) < μ := by
-    rw [Cardinal.mk_sum]
-    simp only [Cardinal.lift_id]
-    exact add_lt_of_lt hω.le ha hb
-  obtain ⟨z, hzold, hz⟩ := h126 μ hμ2 (J := d.Vertex Finset.univ) (Jstar := Jstar) incl V hdcard hVc hVcard q0 hq0V hLTB #(α ⊕ β) le_rfl hσ
-    zStar (Set.range Sum.inl) (by
-      rintro _ ⟨i, rfl⟩
-      exact ⟨rb i, hrbV i, hold i⟩)
-  exact ⟨_, infra_12_2_rl_match SD Tm d h pY μ hω a b v rb hrb incl zStar hpl q0 hq0 z
-    (fun i => (hzold _ ⟨i, rfl⟩).symm.trans (hold i)) hz⟩
 
 end
 end AEC
@@ -2745,6 +2496,255 @@ theorem infra_12_2_act_forward (K : AbstractElementaryClass.{u}) [CategoricalUnb
         ∀ v : β → (X.vertex Finset.univ).carrier, #β < μ →
           ∃ w : β → (Y.vertex Finset.univ).carrier,
             BoundaryMatch SD h μ (Sum.elim a v) (Sum.elim b w) := by
+  have infra_12_2_fw_datum (J₀ : Type u) [LinearOrder J₀] {n : ℕ} {L : Set (Finset (Fin n))}
+      (σ : ActiveLabel L ↪ ℕ) (htop : (Finset.univ : Finset (Fin n)) ∈ L) (μ : Cardinal.{u})
+      (hμ : aleph0 ≤ μ) (hJ₀ : #J₀ ≤ μ) :
+      ∃ d : TiledOrders J₀ σ, d.IsAt μ ∧ d.IsRationallyTiledAt μ ∧ d.HasTopOnlyTile htop μ ∧
+        #(d.Vertex Finset.univ) = μ := by
+    classical
+    have hne : Nonempty (SlotLabel σ) := ⟨topSlot σ htop⟩
+    let H : Type u := (μ.ord * μ.ord).ToType
+    have hH : #H = μ := by
+      simp only [H, Cardinal.mk_toType, Ordinal.card_mul, Cardinal.card_ord]
+      exact Cardinal.mul_eq_self hμ
+    let R : Type u := Lex (H × ℚ)
+    have hR : #R = μ := by
+      change #(H × ℚ) = μ
+      rw [Cardinal.mk_prod, Cardinal.lift_uzero, hH, Cardinal.mkRat, Cardinal.lift_aleph0]
+      exact Cardinal.mul_aleph0_eq hμ
+    have hRd : DenselyOrdered R ∧ NoMinOrder R ∧ NoMaxOrder R ∧ #R = μ :=
+      ⟨show DenselyOrdered (Lex (H × ℚ)) from inferInstance, inferInstance, inferInstance, hR⟩
+    let d : TiledOrders J₀ σ := ⟨fun _ => R, fun _ => R, fun _ => inferInstance, fun _ => inferInstance⟩
+    have hRat : IsRationalTileAt R μ := ⟨H, inferInstance, inferInstance, hH, ⟨OrderIso.refl _⟩⟩
+    refine ⟨d, ⟨fun _ => hRd, fun _ => hRd⟩, fun _ => ⟨hRat, hRat⟩,
+      ⟨H, inferInstance, inferInstance, Ordinal.type_toType _, ⟨OrderIso.refl _⟩⟩, ?_⟩
+    have hV : #(d.Vertex Finset.univ) = #d.Pos :=
+      Cardinal.mk_congr (Equiv.subtypeUnivEquiv (fun p i _ => Finset.subset_univ _))
+    rw [hV]
+    change #(J₀ ⊕ (Σ _ : SlotLabel σ, (R ⊕ R))) = μ
+    rw [Cardinal.mk_sum, Cardinal.mk_congr (Equiv.sigmaEquivProd _ _), Cardinal.mk_prod,
+      Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id, Cardinal.lift_id, hR,
+      Cardinal.add_eq_self hμ, Cardinal.lift_uzero]
+    have hfin : Cardinal.lift.{u} #(SlotLabel σ) < aleph0 := by
+      rw [Cardinal.lift_lt_aleph0]
+      haveI : Finite (SlotLabel σ) := Subtype.finite
+      exact Cardinal.lt_aleph0_of_finite _
+    have hpos : Cardinal.lift.{u} #(SlotLabel σ) ≠ 0 := by
+      rw [Ne, Cardinal.lift_eq_zero]; exact Cardinal.mk_ne_zero_iff.2 hne
+    rw [mul_comm, Cardinal.mul_eq_left hμ (hfin.le.trans hμ) hpos]
+    exact Cardinal.add_eq_right hμ hJ₀
+  have infra_12_2_fw_local (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0)
+      (SD : StableDiagram K) {n : ℕ} {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, ∀ (X Y : GeometricSystem K (n + 1) L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+          X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          ∀ {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
+            (b : α → (Y.vertex Finset.univ).carrier), BoundaryMatch SD h μ a b →
+          ∀ (v : β → (X.vertex Finset.univ).carrier) {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin (n + 1)) // s ≠ Finset.univ}, (X.vertex s.1).carrier),
+            #((α ⊕ β) ⊕ γ) < μ →
+            ∃ c : β → (Y.vertex Finset.univ).carrier,
+              ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
+                (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
+                (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
+                SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
+                  (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
+                  (Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2))) := by
+    classical
+    haveI : ArbitrarilyLarge K := arbitrarilyLarge_of_categoricalUnbounded K
+    obtain ⟨Tc, hTc, hcard⟩ := infra_12_2_act_card K D hD hD0 hls0 hL
+    refine ⟨_, ((hTc.inter (infra_12_2_act_tclosed SD)).tail
+      (Order.succ (ls K ⊔ aleph0))).countableCofinality, ?_⟩
+    rintro μ ⟨⟨⟨hμc, hμt⟩, hμl⟩, hcof⟩ X Y PX PY hXu hYu h hPt α β a b hab v γ occ hlt
+    have hlμ : ls K ⊔ aleph0 < μ := Order.succ_le_iff.mp hμl
+    have hω : aleph0 < μ := le_sup_right.trans_lt hlμ
+    have hls : ls K < μ := le_sup_left.trans_lt hlμ
+    have hXc : Model.card (X.vertex Finset.univ) = μ := hcard μ hμc X PX hXu
+    have hYc : Model.card (Y.vertex Finset.univ) = μ := hcard μ hμc Y PY hYu
+    -- the boundary parameters of the request with the old tuple form one bounded list
+    have hαγ : #(α ⊕ γ) < μ :=
+      (Cardinal.mk_le_of_injective (f := Sum.map (Sum.inl : α → α ⊕ β) (id : γ → γ))
+        (Sum.map_injective.2 ⟨Sum.inl_injective, Function.injective_id⟩)).trans_lt hlt
+    have hσ0 : #(α ⊕ γ) ⊔ aleph0 < μ := max_lt hαγ hω
+    have htσ : SD.t (#(α ⊕ γ) ⊔ aleph0) ≤ μ := (hμt _ hσ0).le
+    -- the invariant matches that list jointly with the old tuple (15)
+    have H := hab occ hαγ (#(α ⊕ γ) ⊔ aleph0) le_sup_left le_sup_right
+      (htσ.trans_eq hXc.symm) (htσ.trans_eq hYc.symm)
+    -- bounded diagram homogeneity (Proposition 4.3) gives an isomorphism of the tops over it
+    obtain ⟨e, he⟩ := (prop43_hull_back_and_forth K SD μ hls hcof (fun σ _ hσ => hμt σ hσ)).2
+      (X.vertex Finset.univ) (Y.vertex Finset.univ) _ _ (X.inK _) (Y.inK _) hαγ hXc hYc
+      ⟨_, le_sup_left, le_sup_right, _, _, H⟩
+    refine ⟨fun j => e (v j), fun σ hσ hσinf hX hY => ?_⟩
+    refine SD.of_strong hσ (X.inK _) (Y.inK _) hX hY _ _ e.toEmbedding hσinf
+      (strong_of_equiv K e (X.inK _)) ?_
+    rintro ((i | j) | k)
+    · simpa using he (Sum.inl i)
+    · rfl
+    · simpa using he (Sum.inr k)
+  have infra_12_2_fw_present (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+      {L : Set (Finset (Fin n))} (hL : Admissible n L) :
+      ∃ Tm : PointedOrderTemplate D, ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, #Tm.J₀ < μ ∧
+          ∀ (σ : ActiveLabel L ↪ ℕ) (d : TiledOrders Tm.J₀ σ), d.IsAt μ →
+          ∀ (Y : GeometricSystem K n L) (PY : Y.IsPointed D), Y.UniformAt μ →
+            Nonempty (TiledPresentation Tm d PY) := by
+    classical
+    obtain ⟨Tm, μ0, hall, -⟩ := proposition_11_6 K D hD hD0 hls0 hL
+    obtain ⟨T9, hT9, h119⟩ := theorem_11_9 K D hD hD0 hls0 hL
+    obtain ⟨Tr, hTr, hroot⟩ := infra_11_9_sc_root_iso K D hD hD0 hls0 hL
+    refine ⟨Tm, eligibleTail (T9 ∩ Tr) (Order.succ (μ0 ⊔ #Tm.J₀ ⊔ aleph0)),
+      (hT9.inter hTr).tail _, ?_⟩
+    rintro μ ⟨⟨hμ9, hμr⟩, hμt⟩
+    have hlt : μ0 ⊔ #Tm.J₀ ⊔ aleph0 < μ := Order.succ_le_iff.mp hμt
+    have hμ0 : μ0 ≤ μ := (le_sup_left.trans le_sup_left).trans hlt.le
+    have hJ : #Tm.J₀ < μ := (le_sup_right.trans le_sup_left).trans_lt hlt
+    have hω : aleph0 ≤ μ := le_sup_right.trans hlt.le
+    refine ⟨hJ, fun σ d hd Y PY hYu => ?_⟩
+    obtain ⟨P, PP, hPu, -, ⟨pP⟩⟩ := (hall μ hμ0 hω).1 σ d hd
+    obtain ⟨e0, he0⟩ := hroot μ hμr P Y PP PY hPu hYu
+    have hpc : ∀ s (hs : s ∈ L), #(P.piece s hs) = #(Y.piece s hs) := fun s hs => by
+      rw [P.piece_card, Y.piece_card, hPu.2 s hs, hYu.2 s hs]
+    let e : ∀ s (hs : s ∈ L), s ≠ ∅ → P.piece s hs ≃ Y.piece s hs :=
+      fun s hs _ => Classical.choice (Cardinal.eq.1 (hpc s hs))
+    obtain ⟨f, hfb, -, -⟩ := (h119 μ hμ9).1 P Y PP PY hPu hYu e0 he0 e
+    exact infra_12_2_fw_present_transport Tm d f hfb pP
+  have infra_12_2_fw_pad (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) {n : ℕ}
+      {L : Set (Finset (Fin n))} (hL : Admissible n L) (htop : (Finset.univ : Finset (Fin n)) ∈ L) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, ∀ (σ' : ActiveLabel L ↪ ℕ) (d : TiledOrders Tm.J₀ σ'), d.IsAt μ →
+          d.IsRationallyTiledAt μ → d.HasTopOnlyTile htop μ → #(d.Vertex Finset.univ) = μ →
+        ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+          X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          ∀ (pY : TiledPresentation Tm d PY) (pX : TiledPresentation Tm d PX)
+            {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
+            (b : α → (Y.vertex Finset.univ).carrier), #α < μ → BoundaryMatch SD h μ a b →
+          ∀ v : β → (X.vertex Finset.univ).carrier, #β < μ →
+          ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
+            (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
+          (∀ {γ : Type u} (occ : γ → Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier), #((α ⊕ β) ⊕ γ) < μ →
+            ∃ c : β → (Y.vertex Finset.univ).carrier,
+              ∀ (σ : Cardinal.{u}) (hσ : #((α ⊕ β) ⊕ γ) ≤ σ) (hσinf : aleph0 ≤ σ)
+                (hX : SD.t σ ≤ Model.card (X.vertex Finset.univ))
+                (hY : SD.t σ ≤ Model.card (Y.vertex Finset.univ)),
+                SD.same hσ (X.inK Finset.univ) (Y.inK Finset.univ) hX hY
+                  (Sum.elim (Sum.elim a v) (fun i => X.le (Finset.subset_univ _) (occ i).2))
+                  (Sum.elim (Sum.elim b c) (fun i => Y.le (Finset.subset_univ _) (h.onFace (occ i).1.1 (occ i).1.2 (occ i).2)))) →
+          ∀ κ < μ, ∃ (Jstar : Type u) (_ : LinearOrder Jstar) (_ : Nonempty Jstar)
+              (incl : d.Vertex Finset.univ ↪o Jstar)
+              (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
+              (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) ∧
+              PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar κ := by
+    classical
+    obtain ⟨T, hT, hTμ⟩ := infra_12_2_pad_levels K SD
+    refine ⟨T, hT, ?_⟩
+    intro μ hμ σ' d hdAt hdRat hdTop hdcard X Y PX PY hXu hYu h hPt pY pX α β a b ha hab v hv rb hrb
+      hloc κ hκ
+    obtain ⟨hls, hμ0, ht, hrec⟩ := hTμ μ hμ
+    choose repX hrepX using fun x : (X.vertex Finset.univ).carrier =>
+      Tm.E.realize_surjective (pX.iso Finset.univ x)
+    choose repB hrepB using fun o : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) =>
+      Tm.E.realize_surjective (pY.iso Finset.univ (Y.le (Finset.subset_univ _) (h.onFace o.1.1 o.1.2 o.2)))
+    let rep := Sum.elim repB rb
+    let src : (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α →
+        (X.vertex Finset.univ).carrier := Sum.elim (fun o => X.le (Finset.subset_univ _) o.2) a
+    have hζμ : #(α ⊕ β) < μ := by
+      rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le ha hv
+    let σ : Cardinal.{u} := max #(α ⊕ β) aleph0
+    let bb : Cardinal.{u} := max (ls K) aleph0
+    let κ' : Cardinal.{u} := max (max (max κ #α) σ) bb
+    have hσμ : σ < μ := max_lt hζμ hμ0
+    have hbbμ : bb < μ := max_lt hls hμ0
+    have hκ'μ : κ' < μ := max_lt (max_lt (max_lt hκ ha) hσμ) hbbμ
+    have hσκ' : σ ≤ κ' := le_max_of_le_left (le_max_right _ _)
+    have hbbκ' : bb ≤ κ' := le_max_right _ _
+    have hκ'inf : aleph0 ≤ κ' := (le_max_right _ _).trans hσκ'
+    have hlab : #Tm.E.lab ≤ κ' :=
+      (Tm.E.lab_small.trans Tm.E.ell_eq.le).trans ((le_max_left _ _).trans hbbκ')
+    have hclosed : infra_69_pad_recursion σ bb κ' (Order.succ σ).ord < μ :=
+      hrec σ κ' (le_max_right _ _) hσμ hκ'μ
+    obtain ⟨P, hP⟩ := infra_12_2_pad_compact Tm.E SD rep (fun x => repX (src x))
+      (fun i => repX (Sum.elim a v i)) σ bb κ' (le_max_right _ _) (le_max_left _ _) (le_max_right _ _)
+      hσκ' hbbκ' hlab (fun {β'} hβ' p => infra_12_2_pad_local K D SD Tm d X Y PX PY h pX pY a v repX hrepX rep
+        (fun o => hrepB o) b rb hrb (fun i => rfl) μ hμ0 ht hls hdcard hloc p (by
+        rw [mk_sum, lift_id, lift_id]; exact add_lt_of_lt hμ0.le hζμ (hβ'.trans_lt hclosed)))
+    haveI : Nonempty P.J := ⟨P.f (Classical.arbitrary _)⟩
+    -- the old coordinates are realized at their old values (aec.tex 4782 "keeping the old tuple fixed")
+    have hακ' : #α ≤ κ' := le_max_of_le_left (le_max_of_le_left (le_max_right _ _))
+    have hold : ∀ i, Tm.E.realize (P.z (Sum.inl i)) = Tm.E.realize (SupportTerm.along P.f (rb i)) := by
+      intro i
+      have H := hP hακ' (Sum.inr : α → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α)
+      exact OrderPresentation.NatDiagAll.realize_eq H (c₁ := Sum.inl (Sum.inl i)) (c₂ := Sum.inr i) rfl
+    let zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity P.J :=
+      Sum.elim (fun i => SupportTerm.along P.f (rb i)) (fun j => P.z (Sum.inr j))
+    refine ⟨P.J, inferInstance, inferInstance, P.f, zStar, fun i => rfl, ?_⟩
+    refine infra_12_2_pad_match K D SD Tm d X Y PX PY h pX pY a v repX hrepX rep (fun o => hrepB o)
+      μ P.f zStar κ ?_
+    intro γ occ hγ hγμ
+    let p : γ ⊕ α → (Σ s : {s : Finset (Fin n) // s ≠ Finset.univ}, (X.vertex s.1).carrier) ⊕ α :=
+      Sum.elim (fun j => Sum.inl (occ j)) Sum.inr
+    have hp : #(γ ⊕ α) ≤ κ' := by
+      rw [mk_sum, lift_id, lift_id]
+      exact (add_le_add (hγ.trans (le_max_of_le_left (le_max_of_le_left (le_max_left _ _)))) hακ').trans
+        (add_eq_self hκ'inf).le
+    have H := (Tm.E.natPlacementRel SD).reindex _ _
+      (Sum.map id Sum.inl : (α ⊕ β) ⊕ γ → (α ⊕ β) ⊕ (γ ⊕ α)) (hP hp p)
+    have hR : (fun c => Sum.elim (fun i => repX (Sum.elim a v i)) (fun j => repX (src (p j)))
+        (Sum.map id Sum.inl c)) = Sum.elim (fun i => repX (Sum.elim a v i))
+          (fun j => repX (X.le (Finset.subset_univ _) (occ j).2)) := by
+      funext c; rcases c with c | c <;> rfl
+    have hL : ∀ c, Tm.E.realize (Sum.elim zStar (fun j => SupportTerm.along P.f (rep (Sum.inl (occ j)))) c) =
+        Tm.E.realize (P.joint (fun j => rep (p j)) (Sum.map id Sum.inl c)) := by
+      rintro ((i | j) | g)
+      · exact (hold i).symm
+      · rfl
+      · rfl
+    exact (Tm.E.natPlacementRel SD).trans _ _ _
+      (OrderPresentation.NatDiagAll.of_realize_eq _ _ hL) (hR ▸ H)
+  have infra_12_2_fw_realize (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (SD : StableDiagram K) (Tm : PointedOrderTemplate D) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, ∀ {n : ℕ} {L : Set (Finset (Fin n))} (σ' : ActiveLabel L ↪ ℕ)
+          (htop : (Finset.univ : Finset (Fin n)) ∈ L) (d : TiledOrders Tm.J₀ σ'),
+          d.IsRationallyTiledAt μ → #(d.Vertex Finset.univ) = μ →
+        ∀ (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
+          (h : PrescribedBoundaryIso K X Y) (pY : TiledPresentation Tm d PY)
+          {α β : Type u} (a : α → (X.vertex Finset.univ).carrier)
+          (b : α → (Y.vertex Finset.univ).carrier) (v : β → (X.vertex Finset.univ).carrier),
+          #α < μ → #β < μ →
+        ∀ rb : α → SupportTerm Tm.E.lab Tm.E.arity (d.Vertex Finset.univ),
+          (∀ i, Tm.E.realize (rb i) = pY.iso Finset.univ (b i)) →
+        ∀ V : Set (d.Vertex Finset.univ), V.OrdConnected → #V = μ →
+          (∀ p ∈ V, d.tileOf p.1 = some (topSlot σ' htop)) → (∀ i k, (rb i).pos k ∉ V) →
+        ∀ {Jstar : Type u} [LinearOrder Jstar] [Nonempty Jstar] (incl : d.Vertex Finset.univ ↪o Jstar)
+          (zStar : α ⊕ β → SupportTerm Tm.E.lab Tm.E.arity Jstar),
+          (∀ i, zStar (Sum.inl i) = SupportTerm.along incl (rb i)) →
+          PlacedMatch SD h μ Tm.E incl (pY.iso Finset.univ) (Sum.elim a v) zStar μ →
+          ∃ w : β → (Y.vertex Finset.univ).carrier,
+            BoundaryMatch SD h μ (Sum.elim a v) (Sum.elim b w) := by
+    classical
+    obtain ⟨g, T1, hT1, hbound⟩ := infra_12_2_rl_bound K D SD Tm
+    obtain ⟨T2, hT2, h126⟩ := infra_12_6_remaining K Tm.E SD g
+    refine ⟨eligibleTail (T1 ∩ T2) (Order.succ aleph0), (hT1.inter hT2).tail _, ?_⟩
+    rintro μ ⟨⟨hμ1, hμ2⟩, hμω⟩ n L σ' htop d hdRat hdcard X Y PX PY h pY α β a b v ha hb rb hrb
+      V hVc hVcard hVtop hrbV Jstar _ _ incl zStar hold hpl
+    have hω : aleph0 < μ := Order.succ_le_iff.mp hμω
+    obtain ⟨q0, hq0, hq0top⟩ := infra_12_2_rl_layout Tm htop d h pY
+    have hq0V : ∀ o k, (q0 o).pos k ∉ V := fun o k hk => hq0top o k (hVtop _ hk)
+    have hLTB : LayoutTestingBound K Tm.E SD q0 μ g := hbound μ hμ1 σ' d hdRat hdcard X Y PY h pY q0 hq0
+    have hσ : #(α ⊕ β) < μ := by
+      rw [Cardinal.mk_sum]
+      simp only [Cardinal.lift_id]
+      exact add_lt_of_lt hω.le ha hb
+    obtain ⟨z, hzold, hz⟩ := h126 μ hμ2 (J := d.Vertex Finset.univ) (Jstar := Jstar) incl V hdcard hVc hVcard q0 hq0V hLTB #(α ⊕ β) le_rfl hσ
+      zStar (Set.range Sum.inl) (by
+        rintro _ ⟨i, rfl⟩
+        exact ⟨rb i, hrbV i, hold i⟩)
+    exact ⟨_, infra_12_2_rl_match SD Tm d h pY μ hω a b v rb hrb incl zStar hpl q0 hq0 z
+      (fun i => (hzold _ ⟨i, rfl⟩).symm.trans (hold i)) hz⟩
   classical
   obtain ⟨Tm, T1, hT1, hpres⟩ := infra_12_2_fw_present K D hD hD0 hls0 hL
   obtain ⟨T2, hT2, hloc⟩ := infra_12_2_fw_local K D hD hD0 hls0 SD hL

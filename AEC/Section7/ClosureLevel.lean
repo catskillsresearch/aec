@@ -45,10 +45,6 @@ variable {K : AbstractElementaryClass.{u}}
 noncomputable def infra_78_nextElig (P : SingleModelData K) (x : Cardinal.{u}) : Cardinal.{u} :=
   Classical.choose ((infra_615_tail P).2 (Order.succ x))
 
-theorem infra_78_nextElig_spec (P : SingleModelData K) (x : Cardinal.{u}) :
-    Order.succ x ≤ infra_78_nextElig P x ∧ infra_78_nextElig P x ∈ P.eligible :=
-  let h := Classical.choose_spec ((infra_615_tail P).2 (Order.succ x))
-  ⟨h.1, h.2.1⟩
 
 /-- `h` bounded on `[0, x]` (a supremum over a small set; no monotonicity of `h` used). -/
 noncomputable def infra_78_hBound (P : SingleModelData K) (x : Cardinal.{u}) : Cardinal.{u} :=
@@ -79,15 +75,7 @@ theorem infra_78_closedTower_succ_gt (P : SingleModelData K) (κ : Cardinal.{u})
       infra_78_closedTower P κ (n + 1) :=
   Order.lt_succ _
 
-theorem infra_78_closedTower_strictMono (P : SingleModelData K) (κ : Cardinal.{u}) :
-    StrictMono (infra_78_closedTower P κ) := by
-  refine strictMono_nat_of_lt_succ fun n => ?_
-  refine ((cantor _).trans_le ?_).trans (infra_78_closedTower_succ_gt P κ n)
-  exact le_sup_left.trans ((le_max_left _ _).trans (le_max_left _ _))
 
-theorem infra_78_closedTower_le_iSup (P : SingleModelData K) (κ : Cardinal.{u}) (n : ℕ) :
-    infra_78_closedTower P κ n ≤ ⨆ n, infra_78_closedTower P κ n :=
-  le_ciSup (f := infra_78_closedTower P κ) bddAbove_of_small n
 
 /-- **The closure tail of Prop 7.8.** Eligible levels `μ` lying in `infra_73_tailSet P σ` for
 every infinite `σ < μ`, and limits of eligible levels. -/
@@ -103,6 +91,18 @@ theorem infra_78_closedTower_sup_mem (P : SingleModelData K) (κ : Cardinal.{u})
     κ ≤ (⨆ n, infra_78_closedTower P κ n) ∧
       (⨆ n, infra_78_closedTower P κ n) ∈ infra_78_closedTail P ∧
       (⨆ n, infra_78_closedTower P κ n) ∈ infra_615_closed P := by
+  have infra_78_nextElig_spec (P : SingleModelData K) (x : Cardinal.{u}) :
+      Order.succ x ≤ infra_78_nextElig P x ∧ infra_78_nextElig P x ∈ P.eligible :=
+    let h := Classical.choose_spec ((infra_615_tail P).2 (Order.succ x))
+    ⟨h.1, h.2.1⟩
+  have infra_78_closedTower_strictMono (P : SingleModelData K) (κ : Cardinal.{u}) :
+      StrictMono (infra_78_closedTower P κ) := by
+    refine strictMono_nat_of_lt_succ fun n => ?_
+    refine ((cantor _).trans_le ?_).trans (infra_78_closedTower_succ_gt P κ n)
+    exact le_sup_left.trans ((le_max_left _ _).trans (le_max_left _ _))
+  have infra_78_closedTower_le_iSup (P : SingleModelData K) (κ : Cardinal.{u}) (n : ℕ) :
+      infra_78_closedTower P κ n ≤ ⨆ n, infra_78_closedTower P κ n :=
+    le_ciSup (f := infra_78_closedTower P κ) bddAbove_of_small n
   let b : Cardinal.{u} := max (ls K) ℵ₀
   let t := P.D.t
   let g := P.g

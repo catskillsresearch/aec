@@ -3246,10 +3246,6 @@ def General.consJoint {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ 
     | Sum.inl k => L.val i k
     | Sum.inr p => L.val (ix p.1) p.2
 
-theorem infra_713s_sg_congr_left {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
-    {A : W.Object μ hμ} {t1 t2 : TupleOver K S W hμ A} {ι : Type u}
-    {f f' : t1.idx ≃ ι} {g : t2.idx ≃ ι} (h : SameGaloisType t1 t2 f g)
-    (hf : ∀ x, f x = f' x) : SameGaloisType t1 t2 f' g := Equiv.ext hf ▸ h
 
 /-- Two Galois identifications through a level-`μ` middle compose (same-level transitivity
 `infra_79s_galois_trans`; general form of `infra_712_gtrans`). -/
@@ -3285,6 +3281,10 @@ theorem infra_713s_wp_list (W : WorkingScheme K S) (hW : IsWorkingPackage W) [Ca
         ∀ (i : L.δ) (n : ℕ) (ix : Fin n → L.δ), Function.Injective ix → (∀ s, ix s < i) →
           General.IsProductTied (L.one i) (L.subConcat n ix) (General.consJoint L i n ix)
             (Equiv.refl _) := by
+  have infra_713s_sg_congr_left {W : WorkingScheme K S} {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible}
+      {A : W.Object μ hμ} {t1 t2 : TupleOver K S W hμ A} {ι : Type u}
+      {f f' : t1.idx ≃ ι} {g : t2.idx ≃ ι} (h : SameGaloisType t1 t2 f g)
+      (hf : ∀ x, f x = f' x) : SameGaloisType t1 t2 f' g := Equiv.ext hf ▸ h
   classical
   obtain ⟨T1, h1, Hex⟩ := infra_612s_exist W hW T5 hT5
   obtain ⟨T2, h2, Hsym⟩ := infra_612s_symm W hW T5 hT5

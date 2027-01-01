@@ -100,23 +100,6 @@ theorem infra_72_diagramEq_of_sameGalois
   exact (SingleModelData.diagramEq_iff_sameD (P := P) t1.hν t2.hν t1.host t2.host
     xsC ysC hα1 hα2).mpr hD
 
-theorem infra_72_majority_congr
-    {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
-    {A : P.scheme.Object μ hμ}
-    {p : TupleOver K oneVertexShape P.scheme hμ A}
-    (seq : ApproximationSequence p) {ι : Type u}
-    (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
-    {ν₁ ν₂ : Cardinal.{u}} {hν₁ : ν₁ ∈ P.eligible} {hν₂ : ν₂ ∈ P.eligible}
-    {repr₁ : P.scheme.Object ν₁ hν₁} {repr₂ : P.scheme.Object ν₂ hν₂}
-    (xs : p.idx ⊕ ι → Occurrence K oneVertexShape (P.scheme.asSystem hν₁ repr₁))
-    (ys : p.idx ⊕ ι → Occurrence K oneVertexShape (P.scheme.asSystem hν₂ repr₂))
-    (hx : IsMajorityValue seq Z0 hν₁ repr₁ xs)
-    (hEq : P.scheme.DiagramEq (X := repr₁) (Y := repr₂) xs ys) :
-    IsMajorityValue seq Z0 hν₂ repr₂ ys := by
-  change #_ ≤ #ι + aleph0
-  refine (mk_subtype_mono ?_).trans hx
-  intro i hi
-  exact fun h => hi (P.scheme.diagram_trans A repr₁ repr₂ _ _ _ h hEq)
 
 
 /-! ## IsFreeLift from extension -/
@@ -136,6 +119,23 @@ theorem infra_722_isFreeLift_of_ext
     (seq : ApproximationSequence q)
     (hτμ : seq.τ < μ) :
     IsFreeLift q qB f hf eB := by
+  have infra_72_majority_congr
+      {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
+      {A : P.scheme.Object μ hμ}
+      {p : TupleOver K oneVertexShape P.scheme hμ A}
+      (seq : ApproximationSequence p) {ι : Type u}
+      (Z0 : ι → Occurrence K oneVertexShape (P.scheme.asSystem hμ A))
+      {ν₁ ν₂ : Cardinal.{u}} {hν₁ : ν₁ ∈ P.eligible} {hν₂ : ν₂ ∈ P.eligible}
+      {repr₁ : P.scheme.Object ν₁ hν₁} {repr₂ : P.scheme.Object ν₂ hν₂}
+      (xs : p.idx ⊕ ι → Occurrence K oneVertexShape (P.scheme.asSystem hν₁ repr₁))
+      (ys : p.idx ⊕ ι → Occurrence K oneVertexShape (P.scheme.asSystem hν₂ repr₂))
+      (hx : IsMajorityValue seq Z0 hν₁ repr₁ xs)
+      (hEq : P.scheme.DiagramEq (X := repr₁) (Y := repr₂) xs ys) :
+      IsMajorityValue seq Z0 hν₂ repr₂ ys := by
+    change #_ ≤ #ι + aleph0
+    refine (mk_subtype_mono ?_).trans hx
+    intro i hi
+    exact fun h => hi (P.scheme.diagram_trans A repr₁ repr₂ _ _ _ h hEq)
   refine ⟨hExt, seq, ?_⟩
   intro ιq Zq hιqτ
   have hιqμ : #ιq < μ := hιqτ.trans_lt hτμ

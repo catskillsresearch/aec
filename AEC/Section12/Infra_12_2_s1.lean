@@ -30,22 +30,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_act_match_empty (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
-    {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, (∀ m < n + 1, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
-          ExactBoundaryLiftingAt D m L' μ) →
-      ∀ (X Y : GeometricSystem K (n + 1) L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
-        X.UniformAt μ → Y.UniformAt μ →
-        ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
-        BoundaryMatch SD h μ (PEmpty.elim : PEmpty.{u + 1} → _) PEmpty.elim := by
-  obtain ⟨T, hT, hT3⟩ := infra_12_3_remaining K D hD hD0 hls0 SD hL
-  refine ⟨T, hT, fun μ hμ hfew X Y PX PY hXu hYu h hP => ?_⟩
-  intro γ occ hlt σ hσ hσinf hX hY
-  have H := hT3 μ hμ hfew X Y PX PY hXu hYu h hP (α := PEmpty.{u + 1} ⊕ γ)
-    (Sum.elim PEmpty.elim occ) hlt σ hσ hσinf hX hY
-  convert H using 2 <;> rename_i i <;> rcases i with i | i <;> first | exact i.elim | rfl
 
 end
 end AEC
@@ -79,6 +63,22 @@ theorem infra_12_2_succ_active (K : AbstractElementaryClass.{u}) [CategoricalUnb
     {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) (htop : Finset.univ ∈ L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D (n + 1) L μ := by
+  have infra_12_2_act_match_empty (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (SD : StableDiagram K) {n : ℕ}
+      {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, (∀ m < n + 1, ∀ L' : Set (Finset (Fin m)), Admissible m L' →
+            ExactBoundaryLiftingAt D m L' μ) →
+        ∀ (X Y : GeometricSystem K (n + 1) L) (PX : X.IsPointed D) (PY : Y.IsPointed D),
+          X.UniformAt μ → Y.UniformAt μ →
+          ∀ h : PrescribedBoundaryIso K X Y, h.IsPointed PX PY →
+          BoundaryMatch SD h μ (PEmpty.elim : PEmpty.{u + 1} → _) PEmpty.elim := by
+    obtain ⟨T, hT, hT3⟩ := infra_12_3_remaining K D hD hD0 hls0 SD hL
+    refine ⟨T, hT, fun μ hμ hfew X Y PX PY hXu hYu h hP => ?_⟩
+    intro γ occ hlt σ hσ hσinf hX hY
+    have H := hT3 μ hμ hfew X Y PX PY hXu hYu h hP (α := PEmpty.{u + 1} ⊕ γ)
+      (Sum.elim PEmpty.elim occ) hlt σ hσ hσinf hX hY
+    convert H using 2 <;> rename_i i <;> rcases i with i | i <;> first | exact i.elim | rfl
   classical
   obtain ⟨SD⟩ := proposition_4_2 K
   obtain ⟨T1, hT1, h1⟩ := infra_12_2_act_fewer D n ih
@@ -158,17 +158,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_12_2_step_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (n : ℕ)
-    (ih : ∀ m, m < n + 1 → ∀ {L : Set (Finset (Fin m))}, Admissible m L →
-      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-        ∀ μ ∈ T, ExactBoundaryLiftingAt D m L μ)
-    {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
-    ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
-      ∀ μ ∈ T, ExactBoundaryLiftingAt D (n + 1) L μ := by
-  by_cases htop : Finset.univ ∈ L
-  · exact infra_12_2_succ_active K D hD hD0 hls0 n ih hL htop
-  · exact infra_12_2_succ_inactive K D hD hD0 hls0 n hL htop
 
 end
 end AEC
@@ -202,6 +191,17 @@ theorem infra_12_2_step (K : AbstractElementaryClass.{u}) [CategoricalUnbounded 
     {L : Set (Finset (Fin n))} (hL : Admissible n L) :
     ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
       ∀ μ ∈ T, ExactBoundaryLiftingAt D n L μ := by
+  have infra_12_2_step_succ (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) (n : ℕ)
+      (ih : ∀ m, m < n + 1 → ∀ {L : Set (Finset (Fin m))}, Admissible m L →
+        ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+          ∀ μ ∈ T, ExactBoundaryLiftingAt D m L μ)
+      {L : Set (Finset (Fin (n + 1)))} (hL : Admissible (n + 1) L) :
+      ∃ T : Set Cardinal.{u}, EligibleSubclass Set.univ T ∧
+        ∀ μ ∈ T, ExactBoundaryLiftingAt D (n + 1) L μ := by
+    by_cases htop : Finset.univ ∈ L
+    · exact infra_12_2_succ_active K D hD hD0 hls0 n ih hL htop
+    · exact infra_12_2_succ_inactive K D hD hD0 hls0 n hL htop
   cases n with
   | zero => exact infra_12_2_step_zero K D hD hD0 hls0 hL
   | succ n => exact infra_12_2_step_succ K D hD hD0 hls0 n ih hL

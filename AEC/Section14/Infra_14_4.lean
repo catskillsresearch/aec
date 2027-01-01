@@ -141,20 +141,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_4_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
-    ∃ lam : Cardinal.{u}, ∀ M : PointedModel K D, D.HasDiagram M.M M.copy → lam < Model.card M.M →
-    ∃ (X : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0)))) (PX : X.IsPointed D),
-      X.vertex Finset.univ = M.M ∧
-      HEq (PX.copy Finset.univ) M.copy ∧
-      ∀ (hs : (∅ : Finset (Fin 0)) ∈ ({∅} : Set (Finset (Fin 0)))),
-        X.pieceRank ∅ hs = Model.card M.M := by
-  obtain ⟨lam, hlam, -, -, hrank⟩ := corollary_10_10 K D hD hD0 hls0
-  refine ⟨lam, fun M hMd hM => ?_⟩
-  obtain ⟨Q, hQ, hspan⟩ := infra_14_4_basis K D hD hls0 M (hlam.trans hM).le
-  obtain ⟨X, PX, hXv, hXc, hXr⟩ := infra_14_4_zero_system K D M Q hQ hspan hMd
-  exact ⟨X, PX, hXv, hXc, fun hs => (hXr hs).trans
-    (hrank M (K.strong_mem_cod M.copy M.copy_strong) hM Q hQ hspan)⟩
 
 end
 end AEC
@@ -189,6 +175,20 @@ theorem infra_14_4_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         Model.card M.M = κ → Model.card N.M = κ →
         ∃ e : M.M.carrier ≃[K.τ] N.M.carrier,
           K.Strong e.toEmbedding ∧ e.toEmbedding.comp M.copy = N.copy := by
+  have infra_14_4_zero (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) (hls0 : ls K ≤ D.lam0) :
+      ∃ lam : Cardinal.{u}, ∀ M : PointedModel K D, D.HasDiagram M.M M.copy → lam < Model.card M.M →
+      ∃ (X : GeometricSystem K 0 ({∅} : Set (Finset (Fin 0)))) (PX : X.IsPointed D),
+        X.vertex Finset.univ = M.M ∧
+        HEq (PX.copy Finset.univ) M.copy ∧
+        ∀ (hs : (∅ : Finset (Fin 0)) ∈ ({∅} : Set (Finset (Fin 0)))),
+          X.pieceRank ∅ hs = Model.card M.M := by
+    obtain ⟨lam, hlam, -, -, hrank⟩ := corollary_10_10 K D hD hD0 hls0
+    refine ⟨lam, fun M hMd hM => ?_⟩
+    obtain ⟨Q, hQ, hspan⟩ := infra_14_4_basis K D hD hls0 M (hlam.trans hM).le
+    obtain ⟨X, PX, hXv, hXc, hXr⟩ := infra_14_4_zero_system K D M Q hQ hspan hMd
+    exact ⟨X, PX, hXv, hXc, fun hs => (hXr hs).trans
+      (hrank M (K.strong_mem_cod M.copy M.copy_strong) hM Q hQ hspan)⟩
   obtain ⟨γ₀, _, hlift⟩ := infra_14_3_remaining K D hD hD0 hls0
   -- Cor 14.4 uses Cor 10.10 for the basis size, so the tail starts above its threshold.
   obtain ⟨lam, hzero⟩ := infra_14_4_zero K D hD hD0 hls0

@@ -27,47 +27,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_72_move_iso_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (hf : W.permitted (X := A) (Y := B) f)
-    {α ι : Type u}
-    (xs : α → Occurrence K S (W.asSystem hμ A))
-    (Z : ι → Occurrence K S (W.asSystem hμ B))
-    (hα : #α < μ) (hι : #ι < μ) :
-    ∃ (Z' : ι → Occurrence K S (W.asSystem hμ A))
-      (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B)),
-      W.IsStructIso (X := A) (Y := B) ψ ∧
-      (∀ a, ψ.mapOcc (xs a) = f.mapOcc (xs a)) ∧
-      ∀ j, Z j = ψ.mapOcc (Z' j) := by
-  classical
-  let base : α → Occurrence K S (W.asSystem hμ B) := fun a => f.mapOcc (xs a)
-  let ext : α ⊕ ι → Occurrence K S (W.asSystem hμ B) := Sum.elim base Z
-  have hEqPush : W.DiagramEq (X := A) (Y := B) xs base := by
-    have h := W.diagram_preserved A B f hf xs hα hα
-    have he : (fun a => (⟨(xs a).1, f.onVertex (xs a).1 (xs a).2⟩ :
-        Occurrence K S (W.asSystem hμ B))) = base := funext fun _ => rfl
-    rw [he] at h
-    exact h
-  obtain ⟨zs, hzs, hD⟩ :=
-    realize_extension_in_object W hW A B xs base ext hα hι (fun _ => rfl) hEqPush
-  have hsum : #(α ⊕ ι) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hα hι
-  obtain ⟨ψ, hψ, hmatch⟩ := (W.diagram_iso A B zs ext hsum).mp hD
-  refine ⟨fun j => zs (Sum.inr j), ψ, hψ, fun a => ?_, fun j => ?_⟩
-  · have h := (hmatch (Sum.inl a)).symm
-    have hbase : ext (Sum.inl a) = f.mapOcc (xs a) := rfl
-    rw [hbase] at h
-    change ψ.mapOcc (zs (Sum.inl a)) = f.mapOcc (xs a) at h
-    rw [hzs a] at h
-    exact h
-  · have h := hmatch (Sum.inr j)
-    have hZ : ext (Sum.inr j) = Z j := rfl
-    rw [hZ] at h
-    change Z j = ψ.mapOcc (zs (Sum.inr j)) at h
-    exact h
 
 end
 end AEC
@@ -895,29 +854,6 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_72_sequence_of_retraction {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} {R : Set Cardinal.{u}}
-    (tail : Infra72TestingTail W R)
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
-    {base : W.Object μ hμ} (q : TupleOver K S W hμ base)
-    (hq : q.ν = μ) (hidx : #q.idx < μ) :
-    ∃ seq : ApproximationSequence q,
-      tail.g (max (#q.idx) ℵ₀) ≤ seq.τ ∧ seq.τ + ℵ₀ < #seq.κIndex := by
-  rcases q with ⟨ν, hν, host, incl, hincl, idx, val⟩
-  dsimp at hq ⊢
-  subst ν
-  let ρ : Cardinal.{u} := max (#idx) ℵ₀
-  have hρ : ℵ₀ ≤ ρ := le_max_right _ _
-  have hρμ : ρ < μ := max_lt hidx (tail.mem hT).2.1
-  have hgle : ρ ≤ tail.g ρ := (tail.bound hν).2.1 ρ
-  have hσμ : tail.g ρ < μ := (tail.mem hT).2.2 ρ hρ hρμ
-  have hsucc : Order.succ (tail.g ρ) < μ := by
-    obtain ⟨ℓ, -, hℓ, hℓμ⟩ := (tail.mem hT).1.2.2 (tail.g ρ) hσμ
-    exact (Order.succ_le_of_lt hℓ).trans_lt hℓμ
-  obtain ⟨R⟩ := tail.retract hT base host incl hincl
-  obtain ⟨seq, hτ, hlong⟩ :=
-    General.retractionSequence hincl val R (hρ.trans hgle) hsucc hidx
-  exact ⟨seq, le_of_eq hτ.symm, hlong⟩
 
 /-- The marginal, at a testing-tail level, has an approximation sequence long enough for
 Theorem 6.6. -/
@@ -930,6 +866,29 @@ theorem infra_72_marginal_sequence_long {K : AbstractElementaryClass.{u}} {S : S
     (hq : q.ν = μ) (hidx : #q.idx < μ) :
     ∃ seq : ApproximationSequence (q.marginal e),
       tail.g (max (#uIdx) ℵ₀) ≤ seq.τ ∧ seq.τ + ℵ₀ < #seq.κIndex := by
+  have infra_72_sequence_of_retraction {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {W : WorkingScheme K S} {R : Set Cardinal.{u}}
+      (tail : Infra72TestingTail W R)
+      {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
+      {base : W.Object μ hμ} (q : TupleOver K S W hμ base)
+      (hq : q.ν = μ) (hidx : #q.idx < μ) :
+      ∃ seq : ApproximationSequence q,
+        tail.g (max (#q.idx) ℵ₀) ≤ seq.τ ∧ seq.τ + ℵ₀ < #seq.κIndex := by
+    rcases q with ⟨ν, hν, host, incl, hincl, idx, val⟩
+    dsimp at hq ⊢
+    subst ν
+    let ρ : Cardinal.{u} := max (#idx) ℵ₀
+    have hρ : ℵ₀ ≤ ρ := le_max_right _ _
+    have hρμ : ρ < μ := max_lt hidx (tail.mem hT).2.1
+    have hgle : ρ ≤ tail.g ρ := (tail.bound hν).2.1 ρ
+    have hσμ : tail.g ρ < μ := (tail.mem hT).2.2 ρ hρ hρμ
+    have hsucc : Order.succ (tail.g ρ) < μ := by
+      obtain ⟨ℓ, -, hℓ, hℓμ⟩ := (tail.mem hT).1.2.2 (tail.g ρ) hσμ
+      exact (Order.succ_le_of_lt hℓ).trans_lt hℓμ
+    obtain ⟨R⟩ := tail.retract hT base host incl hincl
+    obtain ⟨seq, hτ, hlong⟩ :=
+      General.retractionSequence hincl val R (hρ.trans hgle) hsucc hidx
+    exact ⟨seq, le_of_eq hτ.symm, hlong⟩
   have hu : #uIdx ≤ #q.idx :=
     Cardinal.mk_le_of_injective (f := fun k : uIdx => e.symm (Sum.inl k))
       (fun a b h => Sum.inl.inj (e.symm.injective h))
@@ -1066,47 +1025,6 @@ universe u
 
 open FirstOrder Cardinal
 
-theorem infra_72_marginal_galois {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
-    (tail : Infra72TestingTail W R)
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
-    {A B : W.Object μ hμ}
-    (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
-    (hψ : W.permitted (X := A) (Y := B) ψ)
-    (q : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B)
-    (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
-    (hTied : General.IsTiedFreeMixed f (q.marginal e)
-      (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx))
-    (hq : q.ν = μ) (hB : qB.ν = μ) (hidx : #q.idx < μ)
-    (seq : ApproximationSequence (q.marginal e))
-    (hfamily : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j))
-    (hτ : tail.g (max (#uIdx) ℵ₀) ≤ seq.τ)
-    (hlong : seq.τ + ℵ₀ < #seq.κIndex) :
-    SameGaloisType (q.marginal e)
-      ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
-      (Equiv.refl uIdx) (Equiv.refl uIdx) := by
-  by_contra hneq
-  have hu : #uIdx ≤ #q.idx :=
-    Cardinal.mk_le_of_injective (f := fun k : uIdx => e.symm (Sum.inl k))
-      (fun a b h => Sum.inl.inj (e.symm.injective h))
-  have huμ : #uIdx < μ := hu.trans_lt hidx
-  let ρ : Cardinal.{u} := max (#uIdx) ℵ₀
-  have hρ : ℵ₀ ≤ ρ := le_max_right _ _
-  have hρμ : ρ < μ := max_lt huμ (tail.mem hT).2.1
-  have hσμ : tail.g ρ < μ := (tail.mem hT).2.2 ρ hρ hρμ
-  obtain ⟨β, Y, hβ, hnot⟩ :=
-    infra_72_differing_test hW tail hT (q.marginal e)
-      ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
-      (Equiv.refl uIdx) (Equiv.refl uIdx) hq hB huμ hneq
-  apply hnot
-  have hβτ : #β ≤ seq.τ := hβ.trans hτ
-  have hβμ : #β < μ := hβ.trans_lt hσμ
-  have hsum : #(uIdx ⊕ β) < μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
-    exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) huμ hβμ
-  exact infra_72_marginal_test_agrees f ψ hψ q qB eB e hTied seq hfamily Y
-    hlong hβτ hβμ hsum hsum
 
 end
 end AEC
@@ -1152,6 +1070,88 @@ theorem infra_72_tied_step_at_level {K : AbstractElementaryClass.{u}} {S : Syste
     W.DiagramEq (X := q.host) (Y := qB.host)
       (typeJoint (p := q) Z0)
       (General.infra_612_anchored eB qB.incl qB.val Z) := by
+  have infra_72_move_iso_scheme {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+      {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {A B : W.Object μ hμ}
+      (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+      (hf : W.permitted (X := A) (Y := B) f)
+      {α ι : Type u}
+      (xs : α → Occurrence K S (W.asSystem hμ A))
+      (Z : ι → Occurrence K S (W.asSystem hμ B))
+      (hα : #α < μ) (hι : #ι < μ) :
+      ∃ (Z' : ι → Occurrence K S (W.asSystem hμ A))
+        (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B)),
+        W.IsStructIso (X := A) (Y := B) ψ ∧
+        (∀ a, ψ.mapOcc (xs a) = f.mapOcc (xs a)) ∧
+        ∀ j, Z j = ψ.mapOcc (Z' j) := by
+    classical
+    let base : α → Occurrence K S (W.asSystem hμ B) := fun a => f.mapOcc (xs a)
+    let ext : α ⊕ ι → Occurrence K S (W.asSystem hμ B) := Sum.elim base Z
+    have hEqPush : W.DiagramEq (X := A) (Y := B) xs base := by
+      have h := W.diagram_preserved A B f hf xs hα hα
+      have he : (fun a => (⟨(xs a).1, f.onVertex (xs a).1 (xs a).2⟩ :
+          Occurrence K S (W.asSystem hμ B))) = base := funext fun _ => rfl
+      rw [he] at h
+      exact h
+    obtain ⟨zs, hzs, hD⟩ :=
+      realize_extension_in_object W hW A B xs base ext hα hι (fun _ => rfl) hEqPush
+    have hsum : #(α ⊕ ι) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) hα hι
+    obtain ⟨ψ, hψ, hmatch⟩ := (W.diagram_iso A B zs ext hsum).mp hD
+    refine ⟨fun j => zs (Sum.inr j), ψ, hψ, fun a => ?_, fun j => ?_⟩
+    · have h := (hmatch (Sum.inl a)).symm
+      have hbase : ext (Sum.inl a) = f.mapOcc (xs a) := rfl
+      rw [hbase] at h
+      change ψ.mapOcc (zs (Sum.inl a)) = f.mapOcc (xs a) at h
+      rw [hzs a] at h
+      exact h
+    · have h := hmatch (Sum.inr j)
+      have hZ : ext (Sum.inr j) = Z j := rfl
+      rw [hZ] at h
+      change Z j = ψ.mapOcc (zs (Sum.inr j)) at h
+      exact h
+  have infra_72_marginal_galois {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {W : WorkingScheme K S} (hW : IsWorkingPackage W) {R : Set Cardinal.{u}}
+      (tail : Infra72TestingTail W R)
+      {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} (hT : μ ∈ tail.T)
+      {A B : W.Object μ hμ}
+      (f : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+      (ψ : SystemArrow K S (W.asSystem hμ A) (W.asSystem hμ B))
+      (hψ : W.permitted (X := A) (Y := B) ψ)
+      (q : TupleOver K S W hμ A) (qB : TupleOver K S W hμ B)
+      (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx)
+      (hTied : General.IsTiedFreeMixed f (q.marginal e)
+        (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx))
+      (hq : q.ν = μ) (hB : qB.ν = μ) (hidx : #q.idx < μ)
+      (seq : ApproximationSequence (q.marginal e))
+      (hfamily : ∀ i j, ψ.mapOcc (seq.family i j) = f.mapOcc (seq.family i j))
+      (hτ : tail.g (max (#uIdx) ℵ₀) ≤ seq.τ)
+      (hlong : seq.τ + ℵ₀ < #seq.κIndex) :
+      SameGaloisType (q.marginal e)
+        ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
+        (Equiv.refl uIdx) (Equiv.refl uIdx) := by
+    by_contra hneq
+    have hu : #uIdx ≤ #q.idx :=
+      Cardinal.mk_le_of_injective (f := fun k : uIdx => e.symm (Sum.inl k))
+        (fun a b h => Sum.inl.inj (e.symm.injective h))
+    have huμ : #uIdx < μ := hu.trans_lt hidx
+    let ρ : Cardinal.{u} := max (#uIdx) ℵ₀
+    have hρ : ℵ₀ ≤ ρ := le_max_right _ _
+    have hρμ : ρ < μ := max_lt huμ (tail.mem hT).2.1
+    have hσμ : tail.g ρ < μ := (tail.mem hT).2.2 ρ hρ hρμ
+    obtain ⟨β, Y, hβ, hnot⟩ :=
+      infra_72_differing_test hW tail hT (q.marginal e)
+        ((qB.restrict ψ hψ).marginal (eB.symm.trans e))
+        (Equiv.refl uIdx) (Equiv.refl uIdx) hq hB huμ hneq
+    apply hnot
+    have hβτ : #β ≤ seq.τ := hβ.trans hτ
+    have hβμ : #β < μ := hβ.trans_lt hσμ
+    have hsum : #(uIdx ⊕ β) < μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id]
+      exact Cardinal.add_lt_of_lt (W.eligible_infinite μ hμ) huμ hβμ
+    exact infra_72_marginal_test_agrees f ψ hψ q qB eB e hTied seq hfamily Y
+      hlong hβτ hβμ hsum hsum
   obtain ⟨seqU, hτU, hlongU⟩ :=
     infra_72_marginal_sequence_long tail hT q e hq hidx
   let xs : wι ⊕ ((seq.κIndex × q.idx) ⊕ (seqU.κIndex × uIdx)) →
@@ -1198,34 +1198,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_72_tied_of_isolated_scheme_pos {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} [CategoricalUnbounded K]
-    (W : WorkingScheme K S) (hW : IsWorkingPackage W)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ T, ∃ _hT : EligibleSubclass R T,
-      ∀ {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
-        (A : W.Object ν hν) (B : W.Object μ hμ)
-        (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
-        (hf : W.permitted (X := A) (Y := B) f)
-        (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
-        (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
-        ν = μ → ν ∈ T →
-        #q.idx < ν → q.ν = ν → qB.ν = ν → Nonempty cIdx →
-        IsRelativelyIsolated q e →
-        SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
-        AEC.General.IsTiedFreeMixed f (q.marginal e)
-          (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
-        AEC.General.IsTiedFreeMixed f q qB eB := by
-  obtain ⟨tail⟩ := infra_72_testing_tail W hW R hR
-  refine ⟨tail.T, tail.subclass, ?_⟩
-  intro ν μ hν hμ A B f hf q qB eB uIdx cIdx e hlev hmem hidx hq hB _hne hIso hExt hTied
-  subst hlev
-  have hμν : hμ = hν := proof_irrel hμ hν
-  subst hμν
-  intro seq ι Z Z0 hlong hιτ hιμ hmove
-  obtain ⟨wι, Wfrag, hfrag⟩ := IsIsolatingFragment.of_relativelyIsolated hIso
-  exact infra_72_tied_step_at_level W hW tail hmem f hf q qB eB e Wfrag hfrag hExt
-    hq hB hidx seq Z Z0 hmove hlong hιτ hιμ hTied
 
 end
 end AEC
@@ -1267,6 +1239,34 @@ theorem infra_72_tied_of_isolated_scheme {K : AbstractElementaryClass.{u}}
         AEC.General.IsTiedFreeMixed f (q.marginal e)
           (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
         AEC.General.IsTiedFreeMixed f q qB eB := by
+  have infra_72_tied_of_isolated_scheme_pos {K : AbstractElementaryClass.{u}}
+      {S : SystemShape.{u}} [CategoricalUnbounded K]
+      (W : WorkingScheme K S) (hW : IsWorkingPackage W)
+      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+      ∃ T, ∃ _hT : EligibleSubclass R T,
+        ∀ {ν μ : Cardinal.{u}} {hν : ν ∈ W.eligible} {hμ : μ ∈ W.eligible}
+          (A : W.Object ν hν) (B : W.Object μ hμ)
+          (f : SystemArrow K S (W.asSystem hν A) (W.asSystem hμ B))
+          (hf : W.permitted (X := A) (Y := B) f)
+          (q : TupleOver K S W hν A) (qB : TupleOver K S W hμ B)
+          (eB : q.idx ≃ qB.idx) {uIdx cIdx : Type u} (e : q.idx ≃ uIdx ⊕ cIdx),
+          ν = μ → ν ∈ T →
+          #q.idx < ν → q.ν = ν → qB.ν = ν → Nonempty cIdx →
+          IsRelativelyIsolated q e →
+          SameGaloisType q (qB.restrict f hf) eB (Equiv.refl qB.idx) →
+          AEC.General.IsTiedFreeMixed f (q.marginal e)
+            (qB.marginal (eB.symm.trans e)) (Equiv.refl uIdx) →
+          AEC.General.IsTiedFreeMixed f q qB eB := by
+    obtain ⟨tail⟩ := infra_72_testing_tail W hW R hR
+    refine ⟨tail.T, tail.subclass, ?_⟩
+    intro ν μ hν hμ A B f hf q qB eB uIdx cIdx e hlev hmem hidx hq hB _hne hIso hExt hTied
+    subst hlev
+    have hμν : hμ = hν := proof_irrel hμ hν
+    subst hμν
+    intro seq ι Z Z0 hlong hιτ hιμ hmove
+    obtain ⟨wι, Wfrag, hfrag⟩ := IsIsolatingFragment.of_relativelyIsolated hIso
+    exact infra_72_tied_step_at_level W hW tail hmem f hf q qB eB e Wfrag hfrag hExt
+      hq hB hidx seq Z Z0 hmove hlong hιτ hιμ hTied
   obtain ⟨T, hE, hpos⟩ := infra_72_tied_of_isolated_scheme_pos W hW R hR
   refine ⟨T, hE, ?_⟩
   intro ν μ hν hμ A B f hf q qB eB uIdx cIdx e hlev hmem hidx hq hB hIso hExt hMarg

@@ -47,18 +47,6 @@ positions of that block (a hit, or an interior cut). -/
 def Infra73MeetsBlock {L : Type u} [LinearOrder L] (f : Bk ×ₗ M ↪o L) (x : L) (b : Bk) : Prop :=
   ∃ m m', f (toLex (b, m)) ≤ x ∧ x ≤ f (toLex (b, m'))
 
-theorem infra_73_meetsBlock_unique {L : Type u} [LinearOrder L] (f : Bk ×ₗ M ↪o L) (x : L)
-    {b b' : Bk} (h : Infra73MeetsBlock f x b) (h' : Infra73MeetsBlock f x b') : b = b' := by
-  obtain ⟨m1, m1', h1, h1'⟩ := h
-  obtain ⟨m2, m2', h2, h2'⟩ := h'
-  by_contra hne
-  rcases lt_or_gt_of_ne hne with hlt | hlt
-  · have hf : f (toLex (b, m1')) < f (toLex (b', m2)) :=
-      f.lt_iff_lt.mpr (Prod.Lex.toLex_lt_toLex.mpr (Or.inl hlt))
-    exact lt_irrefl x (h1'.trans_lt (hf.trans_le h2))
-  · have hf : f (toLex (b', m2')) < f (toLex (b, m1)) :=
-      f.lt_iff_lt.mpr (Prod.Lex.toLex_lt_toLex.mpr (Or.inl hlt))
-    exact lt_irrefl x (h2'.trans_lt (hf.trans_le h1))
 
 /-- A position not meeting block `b` compares alike with every position of `b`. -/
 theorem infra_73_not_meets {L : Type u} [LinearOrder L] (f : Bk ×ₗ M ↪o L) (x : L) (b : Bk)
@@ -89,6 +77,18 @@ theorem infra_73_clean_block {L0 L1 : Type u} [LinearOrder L0] [LinearOrder L1]
     {σ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (h0 : #X0 ≤ σ) (h1 : #X1 ≤ σ) (hBk : σ < #Bk) :
     ∃ b : Bk, (∀ x ∈ X0, ¬ Infra73MeetsBlock f0 x b) ∧
       (∀ x ∈ X1, ¬ Infra73MeetsBlock f1 x b) := by
+  have infra_73_meetsBlock_unique {L : Type u} [LinearOrder L] (f : Bk ×ₗ M ↪o L) (x : L)
+      {b b' : Bk} (h : Infra73MeetsBlock f x b) (h' : Infra73MeetsBlock f x b') : b = b' := by
+    obtain ⟨m1, m1', h1, h1'⟩ := h
+    obtain ⟨m2, m2', h2, h2'⟩ := h'
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hlt
+    · have hf : f (toLex (b, m1')) < f (toLex (b', m2)) :=
+        f.lt_iff_lt.mpr (Prod.Lex.toLex_lt_toLex.mpr (Or.inl hlt))
+      exact lt_irrefl x (h1'.trans_lt (hf.trans_le h2))
+    · have hf : f (toLex (b', m2')) < f (toLex (b, m1)) :=
+        f.lt_iff_lt.mpr (Prod.Lex.toLex_lt_toLex.mpr (Or.inl hlt))
+      exact lt_irrefl x (h2'.trans_lt (hf.trans_le h1))
   let Bad0 : Set Bk := {b | ∃ x ∈ X0, Infra73MeetsBlock f0 x b}
   let Bad1 : Set Bk := {b | ∃ x ∈ X1, Infra73MeetsBlock f1 x b}
   have hB0 : #Bad0 ≤ #X0 := by

@@ -486,63 +486,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_82_mixed_preserve_lift_empty {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
-    (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
-    ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-      M.μ ∈ R → N.μ ∈ R → M.μ ≤ N.μ →
-      ∀ {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y)),
-        IsEmpty M.bIdx → IsEmpty ι →
-        AEC.General.IsTiedFreeMixed f.onX
-          (asTuple M.incl M.incl_arrow (seqJoint M.b t))
-          (asTuple N.incl N.incl_arrow
-            (seqJoint N.b (fun i => f.onY.mapOcc (t i))))
-          (Equiv.sumCongr f.markMap (Equiv.refl ι)) := by
-  classical
-  intro M N f _hMR _hNR hle ι t hB hι
-  haveI : IsEmpty (M.bIdx ⊕ ι) := ⟨fun s =>
-    match s with
-    | Sum.inl a => hB.elim a
-    | Sum.inr a => hι.elim a⟩
-  intro seq β Z Z0 hlong _hβτ hβ hmove
-  have hne : Nonempty seq.κIndex := by
-    refine Cardinal.mk_ne_zero_iff.mp ?_
-    exact ne_of_gt (lt_of_le_of_lt zero_le hlong)
-  obtain ⟨i0⟩ := hne
-  have hcard : #((M.bIdx ⊕ ι) ⊕ β) < M.μ := by
-    rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id,
-      Cardinal.mk_eq_zero_iff.mpr ⟨fun a => IsEmpty.elim ‹_› a⟩, zero_add]
-    exact hβ
-  have hcardN : #((M.bIdx ⊕ ι) ⊕ β) < N.μ := lt_of_lt_of_le hcard hle
-  let q := asTuple M.incl M.incl_arrow (seqJoint M.b t)
-  let qB := asTuple N.incl N.incl_arrow (seqJoint N.b (fun i => f.onY.mapOcc (t i)))
-  let L0 : (M.bIdx ⊕ ι) ⊕ β → Occurrence K S (W.asSystem M.hμ M.X) :=
-    seqJoint (seq.family i0) Z0
-  let R0 : (M.bIdx ⊕ ι) ⊕ β → Occurrence K S (W.asSystem N.hμ N.X) :=
-    seqJoint (fun j =>
-      ⟨(seq.family i0 j).1, f.onX.onVertex (seq.family i0 j).1 (seq.family i0 j).2⟩) Z
-  have himgL : (fun s => (⟨(L0 s).1, M.incl.onVertex (L0 s).1 (L0 s).2⟩ :
-      Occurrence K S (W.asSystem M.hμ M.Y))) = typeJoint (p := q) Z0 := by
-    funext s
-    cases s with
-    | inl i => exact IsEmpty.elim ‹IsEmpty (M.bIdx ⊕ ι)› i
-    | inr _ => rfl
-  have himgR : (fun s => (⟨(R0 s).1, N.incl.onVertex (R0 s).1 (R0 s).2⟩ :
-      Occurrence K S (W.asSystem N.hμ N.Y))) =
-      AEC.General.infra_612_anchored (Equiv.sumCongr f.markMap (Equiv.refl ι))
-        N.incl qB.val Z := by
-    funext s
-    cases s with
-    | inl i => exact IsEmpty.elim ‹IsEmpty (M.bIdx ⊕ ι)› i
-    | inr _ => rfl
-  have d1 := W.diagram_preserved M.X M.Y M.incl M.incl_arrow L0 hcard hcard
-  have d3 := W.diagram_preserved N.X N.Y N.incl N.incl_arrow R0 hcardN hcardN
-  have d2 := hmove i0
-  have d12 := W.diagram_trans M.Y M.X N.X _ L0 R0 (W.diagram_symm M.X M.Y L0 _ d1) d2
-  have d123 := W.diagram_trans M.Y N.X N.Y _ R0 _ d12 d3
-  rw [himgL, himgR] at d123
-  exact d123
 
 end
 end AEC
@@ -1735,47 +1678,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_82_mixed_preserve_lift_mark {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-      M.μ ∈ R →
-      AEC.General.IsTiedFreeMixed f.onX
-        (asTuple M.incl M.incl_arrow M.b)
-        (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
-        (Equiv.refl M.bIdx) →
-      ∀ {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y)),
-        #ι < M.μ → IsEmpty ι →
-        AEC.General.IsTiedFreeMixed f.onX
-          (asTuple M.incl M.incl_arrow (seqJoint M.b t))
-          (asTuple N.incl N.incl_arrow
-            (seqJoint N.b (fun i => f.onY.mapOcc (t i))))
-          (Equiv.sumCongr f.markMap (Equiv.refl ι)) := by
-  intro M N f hMR hMark ι t hι hE
-  have hJ := infra_82_orbit_same_level_joint_empty W P hpack harr hiso R hR
-    M N f hMR hMark t hι hE
-  intro seq β Z Z0 hlong hβτ hβ hmove
-  have h := hJ seq Z Z0 hlong hβτ hβ hmove
-  have hAnch :
-      AEC.General.infra_612_anchored (Equiv.refl (M.bIdx ⊕ ι))
-        (asTuple N.incl N.incl_arrow
-          (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t i)))).incl
-        (asTuple N.incl N.incl_arrow
-          (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t i)))).val Z =
-      AEC.General.infra_612_anchored (Equiv.sumCongr f.markMap (Equiv.refl ι))
-        (asTuple N.incl N.incl_arrow
-          (seqJoint N.b (fun i => f.onY.mapOcc (t i)))).incl
-        (asTuple N.incl N.incl_arrow
-          (seqJoint N.b (fun i => f.onY.mapOcc (t i)))).val Z := by
-    funext s
-    cases s with
-    | inl x =>
-      cases x with
-      | inl k => rfl
-      | inr i => exact IsEmpty.elim hE i
-    | inr _ => rfl
-  exact hAnch ▸ h
 
 end
 end AEC
@@ -1798,25 +1700,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_82_mixed_mark {K : AbstractElementaryClass.{u}}
-    {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
-    (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
-    (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
-    ∃ θ : Cardinal.{u},
-      ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
-        M.μ ∈ R → θ ≤ M.μ → N.μ ∈ R → M.μ < N.μ →
-        AEC.General.IsTiedFreeMixed f.onX
-          (asTuple M.incl M.incl_arrow M.b)
-          (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
-          (Equiv.refl M.bIdx) := by
-  obtain ⟨θ, hpos⟩ :=
-    infra_82_mixed_mark_pos W P hpack harr hiso hTA R hR
-  refine ⟨θ, ?_⟩
-  intro M N f hMR _hθ hNR hlt
-  by_cases hE : IsEmpty M.bIdx
-  · exact infra_82_orbit_same_level_mark_empty W P hpack harr hiso R hR M N f hMR
-      (le_of_lt hlt) hE
-  · exact hpos M N f hMR _hθ hNR hlt (not_isEmpty_iff.mp hE)
 
 end
 end AEC
@@ -1868,6 +1751,66 @@ theorem infra_82_mixed_preserve_lift_rest {K : AbstractElementaryClass.{u}}
               (asTuple N₂.incl N₂.incl_arrow
                 (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
               (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) := by
+  have infra_82_mixed_preserve_lift_mark {K : AbstractElementaryClass.{u}}
+      {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+      (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso)
+      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+      ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
+        M.μ ∈ R →
+        AEC.General.IsTiedFreeMixed f.onX
+          (asTuple M.incl M.incl_arrow M.b)
+          (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
+          (Equiv.refl M.bIdx) →
+        ∀ {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y)),
+          #ι < M.μ → IsEmpty ι →
+          AEC.General.IsTiedFreeMixed f.onX
+            (asTuple M.incl M.incl_arrow (seqJoint M.b t))
+            (asTuple N.incl N.incl_arrow
+              (seqJoint N.b (fun i => f.onY.mapOcc (t i))))
+            (Equiv.sumCongr f.markMap (Equiv.refl ι)) := by
+    intro M N f hMR hMark ι t hι hE
+    have hJ := infra_82_orbit_same_level_joint_empty W P hpack harr hiso R hR
+      M N f hMR hMark t hι hE
+    intro seq β Z Z0 hlong hβτ hβ hmove
+    have h := hJ seq Z Z0 hlong hβτ hβ hmove
+    have hAnch :
+        AEC.General.infra_612_anchored (Equiv.refl (M.bIdx ⊕ ι))
+          (asTuple N.incl N.incl_arrow
+            (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t i)))).incl
+          (asTuple N.incl N.incl_arrow
+            (seqJoint (fun k => N.b (f.markMap k)) (fun i => f.onY.mapOcc (t i)))).val Z =
+        AEC.General.infra_612_anchored (Equiv.sumCongr f.markMap (Equiv.refl ι))
+          (asTuple N.incl N.incl_arrow
+            (seqJoint N.b (fun i => f.onY.mapOcc (t i)))).incl
+          (asTuple N.incl N.incl_arrow
+            (seqJoint N.b (fun i => f.onY.mapOcc (t i)))).val Z := by
+      funext s
+      cases s with
+      | inl x =>
+        cases x with
+        | inl k => rfl
+        | inr i => exact IsEmpty.elim hE i
+      | inr _ => rfl
+    exact hAnch ▸ h
+  have infra_82_mixed_mark {K : AbstractElementaryClass.{u}}
+      {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+      (hpack : IsWorkingPackage W) {DD : DistinguishedData W} (harr : Section8Arrows W DD) (hiso : P.CommutesWithIso) (hTA : P.TiedAlongGeneral)
+      (R : Set Cardinal.{u}) (hR : EligibleSubclass W.eligible R) :
+      ∃ θ : Cardinal.{u},
+        ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
+          M.μ ∈ R → θ ≤ M.μ → N.μ ∈ R → M.μ < N.μ →
+          AEC.General.IsTiedFreeMixed f.onX
+            (asTuple M.incl M.incl_arrow M.b)
+            (asTuple N.incl N.incl_arrow (fun k => N.b (f.markMap k)))
+            (Equiv.refl M.bIdx) := by
+    obtain ⟨θ, hpos⟩ :=
+      infra_82_mixed_mark_pos W P hpack harr hiso hTA R hR
+    refine ⟨θ, ?_⟩
+    intro M N f hMR _hθ hNR hlt
+    by_cases hE : IsEmpty M.bIdx
+    · exact infra_82_orbit_same_level_mark_empty W P hpack harr hiso R hR M N f hMR
+        (le_of_lt hlt) hE
+    · exact hpos M N f hMR _hθ hNR hlt (not_isEmpty_iff.mp hE)
   obtain ⟨θMark, hMark⟩ := infra_82_mixed_mark W P hpack harr hiso hTA R hR
   obtain ⟨TL, hEL, hList⟩ :=
     infra_82_mixed_preserve_lift_list W P hpack harr hiso hTA R hR
@@ -1948,6 +1891,63 @@ theorem infra_82_mixed_preserve_lift {K : AbstractElementaryClass.{u}}
               (asTuple N₂.incl N₂.incl_arrow
                 (seqJoint N₂.b (fun i => f₂.onY.mapOcc (t₂ i))))
               (Equiv.sumCongr f₂.markMap (Equiv.refl ι)) := by
+  have infra_82_mixed_preserve_lift_empty {K : AbstractElementaryClass.{u}}
+      {S : SystemShape.{u}} (W : WorkingScheme K S) (P : StationaryPrescription K S W)
+      (_hpack : IsWorkingPackage W) {DD : DistinguishedData W} (_harr : Section8Arrows W DD) (_hiso : P.CommutesWithIso)
+      (R : Set Cardinal.{u}) (_hR : EligibleSubclass W.eligible R) :
+      ∀ (M N : MarkedPair K S W P) (f : MarkedArrow K S W P M N),
+        M.μ ∈ R → N.μ ∈ R → M.μ ≤ N.μ →
+        ∀ {ι : Type u} (t : ι → Occurrence K S (W.asSystem M.hμ M.Y)),
+          IsEmpty M.bIdx → IsEmpty ι →
+          AEC.General.IsTiedFreeMixed f.onX
+            (asTuple M.incl M.incl_arrow (seqJoint M.b t))
+            (asTuple N.incl N.incl_arrow
+              (seqJoint N.b (fun i => f.onY.mapOcc (t i))))
+            (Equiv.sumCongr f.markMap (Equiv.refl ι)) := by
+    classical
+    intro M N f _hMR _hNR hle ι t hB hι
+    haveI : IsEmpty (M.bIdx ⊕ ι) := ⟨fun s =>
+      match s with
+      | Sum.inl a => hB.elim a
+      | Sum.inr a => hι.elim a⟩
+    intro seq β Z Z0 hlong _hβτ hβ hmove
+    have hne : Nonempty seq.κIndex := by
+      refine Cardinal.mk_ne_zero_iff.mp ?_
+      exact ne_of_gt (lt_of_le_of_lt zero_le hlong)
+    obtain ⟨i0⟩ := hne
+    have hcard : #((M.bIdx ⊕ ι) ⊕ β) < M.μ := by
+      rw [Cardinal.mk_sum, Cardinal.lift_id, Cardinal.lift_id,
+        Cardinal.mk_eq_zero_iff.mpr ⟨fun a => IsEmpty.elim ‹_› a⟩, zero_add]
+      exact hβ
+    have hcardN : #((M.bIdx ⊕ ι) ⊕ β) < N.μ := lt_of_lt_of_le hcard hle
+    let q := asTuple M.incl M.incl_arrow (seqJoint M.b t)
+    let qB := asTuple N.incl N.incl_arrow (seqJoint N.b (fun i => f.onY.mapOcc (t i)))
+    let L0 : (M.bIdx ⊕ ι) ⊕ β → Occurrence K S (W.asSystem M.hμ M.X) :=
+      seqJoint (seq.family i0) Z0
+    let R0 : (M.bIdx ⊕ ι) ⊕ β → Occurrence K S (W.asSystem N.hμ N.X) :=
+      seqJoint (fun j =>
+        ⟨(seq.family i0 j).1, f.onX.onVertex (seq.family i0 j).1 (seq.family i0 j).2⟩) Z
+    have himgL : (fun s => (⟨(L0 s).1, M.incl.onVertex (L0 s).1 (L0 s).2⟩ :
+        Occurrence K S (W.asSystem M.hμ M.Y))) = typeJoint (p := q) Z0 := by
+      funext s
+      cases s with
+      | inl i => exact IsEmpty.elim ‹IsEmpty (M.bIdx ⊕ ι)› i
+      | inr _ => rfl
+    have himgR : (fun s => (⟨(R0 s).1, N.incl.onVertex (R0 s).1 (R0 s).2⟩ :
+        Occurrence K S (W.asSystem N.hμ N.Y))) =
+        AEC.General.infra_612_anchored (Equiv.sumCongr f.markMap (Equiv.refl ι))
+          N.incl qB.val Z := by
+      funext s
+      cases s with
+      | inl i => exact IsEmpty.elim ‹IsEmpty (M.bIdx ⊕ ι)› i
+      | inr _ => rfl
+    have d1 := W.diagram_preserved M.X M.Y M.incl M.incl_arrow L0 hcard hcard
+    have d3 := W.diagram_preserved N.X N.Y N.incl N.incl_arrow R0 hcardN hcardN
+    have d2 := hmove i0
+    have d12 := W.diagram_trans M.Y M.X N.X _ L0 R0 (W.diagram_symm M.X M.Y L0 _ d1) d2
+    have d123 := W.diagram_trans M.Y N.X N.Y _ R0 _ d12 d3
+    rw [himgL, himgR] at d123
+    exact d123
   obtain ⟨T, hE, hrest⟩ :=
     infra_82_mixed_preserve_lift_rest W P hpack harr hiso hTA R hR
   refine ⟨T, hE, ?_⟩

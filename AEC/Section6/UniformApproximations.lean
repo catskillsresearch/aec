@@ -1739,27 +1739,6 @@ noncomputable def infra_69_clusterCopy
   Classical.choose (Classical.choose_spec (Classical.choose_spec
     (infra_69_copyHex C hσ hκ hsup hfill κIndex hκI q)))
 
-theorem infra_69_clusterCopy_spec
-    {I J : Type u} [LinearOrder I] [LinearOrder J]
-    (C : ChartSupport I J) {σ κ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hκ : ℵ₀ ≤ κ)
-    (hsup : #C.support ≤ σ) (hfill : OrderFillsCuts (σ + κ) I)
-    (κIndex : Type u) (hκI : #κIndex ≤ κ) (q : C.Cluster) :
-    (∀ i y, (infra_69_clusterCopy C hσ hκ hsup hfill κIndex hκI q i y : I) ∈
-        infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q i) ∧
-    (∀ i, infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q i ⊆
-        C.slotCarrier (C.clusterRep q)) ∧
-    (∀ i, IsConvexRegion (infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q i)) ∧
-    (∀ i j, i ≠ j → Disjoint (infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q i)
-        (infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q j)) ∧
-    (∀ i y (a : C.anchorIdx),
-      (a.1 < infra_69_clusterCopy C hσ hκ hsup hfill κIndex hκI q i y ↔
-          C.old a.1 < C.clusterRep q) ∧
-      (infra_69_clusterCopy C hσ hκ hsup hfill κIndex hκI q i y < a.1 ↔
-          C.clusterRep q < C.old a.1)) := by
-  let hex := infra_69_copyHex C hσ hκ hsup hfill κIndex hκI q
-  rcases Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hex)) with
-    ⟨_, _, _, _, hmem, hslot, hconv, hdisj, hanchor⟩
-  exact ⟨hmem, hslot, hconv, hdisj, hanchor⟩
 
 /-- Package a family whose bad indices sit inside a finitary hit set of pairwise disjoint
 regions. `infra_69_hit_bound` makes each position exclude at most one index, and
@@ -1950,6 +1929,27 @@ theorem infra_69_support_copy_sequence
       ∀ (q : β → (P.E.obj I).carrier) (hj : #(p.idx ⊕ β) ≤ ρ),
         Q.Lifts P.E P.D p.host.mem incl d ρ hj q) :
     ∃ seq : ApproximationSequence p, seq.τ = τ ∧ #(seq.κIndex) = κ := by
+  have infra_69_clusterCopy_spec
+      {I J : Type u} [LinearOrder I] [LinearOrder J]
+      (C : ChartSupport I J) {σ κ : Cardinal.{u}} (hσ : ℵ₀ ≤ σ) (hκ : ℵ₀ ≤ κ)
+      (hsup : #C.support ≤ σ) (hfill : OrderFillsCuts (σ + κ) I)
+      (κIndex : Type u) (hκI : #κIndex ≤ κ) (q : C.Cluster) :
+      (∀ i y, (infra_69_clusterCopy C hσ hκ hsup hfill κIndex hκI q i y : I) ∈
+          infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q i) ∧
+      (∀ i, infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q i ⊆
+          C.slotCarrier (C.clusterRep q)) ∧
+      (∀ i, IsConvexRegion (infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q i)) ∧
+      (∀ i j, i ≠ j → Disjoint (infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q i)
+          (infra_69_clusterRegion C hσ hκ hsup hfill κIndex hκI q j)) ∧
+      (∀ i y (a : C.anchorIdx),
+        (a.1 < infra_69_clusterCopy C hσ hκ hsup hfill κIndex hκI q i y ↔
+            C.old a.1 < C.clusterRep q) ∧
+        (infra_69_clusterCopy C hσ hκ hsup hfill κIndex hκI q i y < a.1 ↔
+            C.clusterRep q < C.old a.1)) := by
+    let hex := infra_69_copyHex C hσ hκ hsup hfill κIndex hκI q
+    rcases Classical.choose_spec (Classical.choose_spec (Classical.choose_spec hex)) with
+      ⟨_, _, _, _, hmem, hslot, hconv, hdisj, hanchor⟩
+    exact ⟨hmem, hslot, hconv, hdisj, hanchor⟩
   classical
   let C : ChartSupport I Q.J := { old := Q.f, support := tupleSupport Q.z }
   have hsup : #C.support ≤ σ := by

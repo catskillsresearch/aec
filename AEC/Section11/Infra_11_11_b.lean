@@ -44,48 +44,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_11_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T)
-    (hT : Tail W.eligible T)
-    (hprod : FiniteFreshProduct K S W Gd T hT) :
-    ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
-      BoundedFreshHull K S W Gd T' hT' := by
-  obtain ⟨Cl⟩ := general_levelClosure W hpack T hTe
-  obtain ⟨T13, h13, H13⟩ := general_theorem_7_13_scheme W hpack T hTe Cl
-  refine ⟨T13, h13, ⟨fun μ h => hTe.1 (h13.1 h), h13.2.1⟩, ?_⟩
-  intro μ hμ X Y0 Y1 ι sf0 hf0 sf1 hf1 g0 g1 labs hlabs b0 b1
-    hcard hp0 hp1 hface0 hface1 hfr0 hfr1
-  have hμT : μ ∈ T := h13.1 hμ
-  have hPI0 := infra_11_11_fresh_pi K S W Gd T hT hprod μ hμT X Y0 sf0 hf0 g0
-    labs hlabs b0 hp0 hface0 hfr0
-  have hPI1 := infra_11_11_fresh_pi K S W Gd T hT hprod μ hμT X Y1 sf1 hf1 g1
-    labs hlabs b1 hp1 hface1 hfr1
-  obtain ⟨lo, hwf⟩ := exists_wellFoundedLT (α := ι)
-  letI : LinearOrder (freshList sf0 hf0 (Gd.F Y0) labs hlabs b0).δ := lo
-  haveI : WellFoundedLT (freshList sf0 hf0 (Gd.F Y0) labs hlabs b0).δ := hwf
-  have hcard' : #(Σ i, (freshList sf0 hf0 (Gd.F Y0) labs hlabs b0).indexAt i) < μ := by
-    show #(Σ _ : ι, PUnit.{u+1}) < μ
-    rw [Cardinal.mk_congr (Equiv.sigmaPUnit ι)]
-    exact hcard
-  obtain ⟨h1a, -, -, h3⟩ := H13 μ hμ (Tail.mem hT hμT) X
-    (freshList sf0 hf0 (Gd.F Y0) labs hlabs b0) hPI0 hcard'
-  refine ⟨?_, ?_⟩
-  · have hone : ∀ i : ι, SameGaloisType ((freshList sf0 hf0 (Gd.F Y0) labs hlabs b0).one i)
-        ((freshList sf1 hf1 (Gd.F Y1) labs hlabs b1).one ((Equiv.refl ι) i))
-        (Equiv.refl _) (Equiv.refl _) := fun i =>
-      infra_11_11_fresh_one K S W Gd μ (Tail.mem hT hμT) X Y0 Y1 sf0 hf0 sf1 hf1 g0 g1
-        (labs i) (hlabs i) (b0 i) (b1 i) hp0 hp1 hface0 hface1
-        (hfr0.comp (fun _ : PUnit.{u+1} => i) (fun _ _ _ => rfl))
-        (hfr1.comp (fun _ : PUnit.{u+1} => i) (fun _ _ _ => rfl))
-    obtain ⟨ρ, hρ, top, f1, f2, p1, p2, hc, hv⟩ :=
-      h1a (freshList sf1 hf1 (Gd.F Y1) labs hlabs b1) (Equiv.refl ι) (fun _ => Equiv.refl _) hPI1 hone
-    exact ⟨ρ, hρ, top, f1, f2, p1, p2, hc, fun i => hv ⟨i, PUnit.unit⟩⟩
-  · obtain ⟨Z, f, hf, c, hAll, hgal, -⟩ := h3
-    refine ⟨Z, f, hf, fun i => c ⟨i, PUnit.unit⟩,
-      infra_74_alldom_reindex f hf c (Equiv.sigmaPUnit ι).symm hAll, ?_⟩
-    obtain ⟨ρ, hρ, top, f1, f2, p1, p2, hc, hv⟩ := hgal
-    exact ⟨ρ, hρ, top, f1, f2, p1, p2, hc, fun i => hv ⟨i, PUnit.unit⟩⟩
 
 end
 end AEC
@@ -1302,46 +1260,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_11_pp_step (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
-    (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
-    (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
-    (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
-    (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
-    (hsf : W.permitted (X := X) (Y := Y) sf)
-    (geo : GeometricArrow K (Gd.G X) (Gd.G Y))
-    (k : ℕ) (labs : Fin (k + 1) → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
-    (b : ∀ i, ((Gd.G Y).vertex (labs i)).carrier)
-    (hpt : geo.IsPointed (Gd.P X) (Gd.P Y))
-    (hface : SchemeFacesAgree geo sf (Gd.F X) (Gd.F Y))
-    (hfr : JointlyFreshIndexed geo labs hlabs b)
-    (hprev : infra_11_11_ppChain K S W Gd X Y sf hsf k (fun i => labs i.castSucc)
-      (fun i => hlabs i.castSucc) (fun i => b i.castSucc)) :
-    infra_11_11_ppChain K S W Gd X Y sf hsf (k + 1) labs hlabs b := by
-  obtain ⟨Y', sf', hsf', geo', hpt', hface', c, hc, hprodc⟩ := hprev
-  have hinj1 : Function.Injective (fun _ : PUnit.{u+1} => Fin.last k) :=
-    fun _ _ _ => Subsingleton.elim _ _
-  obtain ⟨Y'', g, hg, geo'', hpt'', hface'', d, hd, hl⟩ :=
-    infra_11_11_pp_lift K S W hpack Gd hD hls0 T hT hfree hlift μ hμ X Y sf hsf geo hpt hface Y' sf' hsf'
-      geo' hpt' hface' (labs (Fin.last k)) (hlabs _) (b (Fin.last k))
-      (hfr.comp (fun _ : PUnit.{u+1} => Fin.last k) hinj1)
-  refine ⟨Y'', SystemArrow.comp sf' g, W.comp sf' g hsf' hg, geo'.compArrow geo'', fun t => ?_,
-    fun v => ?_, Fin.lastCases (motive := fun i => ((Gd.G Y'').vertex (labs i)).carrier) d
-      (fun i => geo''.onVertex (labs (Fin.castSucc i)) (c i)), ?_, ?_⟩
-  · rw [GeometricArrow.compArrow_onVertex, Language.Embedding.comp_assoc, hpt' t, hpt'' t]
-  · obtain ⟨h1', e1'⟩ := hface' v
-    obtain ⟨h2', e2'⟩ := hface'' v
-    refine ⟨h1'.trans h2', fun x => ?_⟩
-    show (Gd.F Y'').carrier v (g.onVertex v (sf'.onVertex v x)) = _
-    rw [e2', e1', GeometricArrow.onVertex_castCarrier, castCarrier_trans,
-      GeometricArrow.compArrow_onVertex]
-    rfl
-  · exact infra_11_11_pp_fresh_extend geo' geo'' (geo'.compArrow geo'')
-      (fun t => (GeometricArrow.compArrow_onVertex geo' geo'' t).symm) k labs hlabs c d hc hd
-  · exact infra_11_11_pp_prod_extend K S W Gd X Y Y' Y'' sf hsf sf' hsf' g hg geo'' hface'' k labs
-      hlabs b c d hprodc hl
 
 end
 end AEC
@@ -1460,6 +1378,46 @@ theorem infra_11_11_pp_chain (K : AbstractElementaryClass.{u}) (S : SystemShape.
       (b : ∀ i, ((Gd.G Y).vertex (labs i)).carrier),
       JointlyFreshIndexed geo labs hlabs b →
       infra_11_11_ppChain K S W Gd X Y sf hsf k labs hlabs b := by
+  have infra_11_11_pp_step (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+      (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+      (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
+      (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T)
+      (μ : Cardinal.{u}) (hμ : μ ∈ T) (X Y : W.Object μ (Tail.mem hT hμ))
+      (sf : SystemArrow K S (W.asSystem _ X) (W.asSystem _ Y))
+      (hsf : W.permitted (X := X) (Y := Y) sf)
+      (geo : GeometricArrow K (Gd.G X) (Gd.G Y))
+      (k : ℕ) (labs : Fin (k + 1) → Finset (Fin n)) (hlabs : ∀ i, labs i ∈ L)
+      (b : ∀ i, ((Gd.G Y).vertex (labs i)).carrier)
+      (hpt : geo.IsPointed (Gd.P X) (Gd.P Y))
+      (hface : SchemeFacesAgree geo sf (Gd.F X) (Gd.F Y))
+      (hfr : JointlyFreshIndexed geo labs hlabs b)
+      (hprev : infra_11_11_ppChain K S W Gd X Y sf hsf k (fun i => labs i.castSucc)
+        (fun i => hlabs i.castSucc) (fun i => b i.castSucc)) :
+      infra_11_11_ppChain K S W Gd X Y sf hsf (k + 1) labs hlabs b := by
+    obtain ⟨Y', sf', hsf', geo', hpt', hface', c, hc, hprodc⟩ := hprev
+    have hinj1 : Function.Injective (fun _ : PUnit.{u+1} => Fin.last k) :=
+      fun _ _ _ => Subsingleton.elim _ _
+    obtain ⟨Y'', g, hg, geo'', hpt'', hface'', d, hd, hl⟩ :=
+      infra_11_11_pp_lift K S W hpack Gd hD hls0 T hT hfree hlift μ hμ X Y sf hsf geo hpt hface Y' sf' hsf'
+        geo' hpt' hface' (labs (Fin.last k)) (hlabs _) (b (Fin.last k))
+        (hfr.comp (fun _ : PUnit.{u+1} => Fin.last k) hinj1)
+    refine ⟨Y'', SystemArrow.comp sf' g, W.comp sf' g hsf' hg, geo'.compArrow geo'', fun t => ?_,
+      fun v => ?_, Fin.lastCases (motive := fun i => ((Gd.G Y'').vertex (labs i)).carrier) d
+        (fun i => geo''.onVertex (labs (Fin.castSucc i)) (c i)), ?_, ?_⟩
+    · rw [GeometricArrow.compArrow_onVertex, Language.Embedding.comp_assoc, hpt' t, hpt'' t]
+    · obtain ⟨h1', e1'⟩ := hface' v
+      obtain ⟨h2', e2'⟩ := hface'' v
+      refine ⟨h1'.trans h2', fun x => ?_⟩
+      show (Gd.F Y'').carrier v (g.onVertex v (sf'.onVertex v x)) = _
+      rw [e2', e1', GeometricArrow.onVertex_castCarrier, castCarrier_trans,
+        GeometricArrow.compArrow_onVertex]
+      rfl
+    · exact infra_11_11_pp_fresh_extend geo' geo'' (geo'.compArrow geo'')
+        (fun t => (GeometricArrow.compArrow_onVertex geo' geo'' t).symm) k labs hlabs c d hc hd
+    · exact infra_11_11_pp_prod_extend K S W Gd X Y Y' Y'' sf hsf sf' hsf' g hg geo'' hface'' k labs
+        hlabs b c d hprodc hl
   intro k
   induction k with
   | zero =>
@@ -1494,20 +1452,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_11_free_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
-    (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
-    ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftFresh K S W Gd T hT := by
-  -- assembly (REPAIR OF STUB DECOMPOSITION, Dec 15): the coordinate of the free lift is
-  -- independent over cl(P(V_s) ∪ D_s(Y)) (infra_11_11_fl_indep, aec.tex 4650-4656), hence fresh
-  -- for some extension of the pieces (infra_11_11_fl_some_of_indep, aec.tex 4608, Lemma 11.4).
-  obtain ⟨T, hTe, hT, hind⟩ := infra_11_11_fl_indep K S W Gd hpack hD hls0 hT5
-  refine ⟨T, hTe, hT, ?_⟩
-  intro μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨hvt, hx, hncl⟩ :=
-    hind μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
-  exact ⟨hvt, infra_11_11_fl_some_of_indep K hD hls0 (Gd.P V) (Gd.P q.host) geoVQ h3 s hs _ hx hncl⟩
 
 end
 end AEC
@@ -1586,19 +1530,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_11_product (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
-    (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
-    {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
-    (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
-    (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
-    (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T) :
-    FiniteFreshProduct K S W Gd T hT := by
-  intro μ hμ X Y sf hsf geo k labs hlabs b hpt hface hfr
-  by_cases hk : k = 0
-  · exact infra_11_11_product_zero K S W Gd T hT μ hμ X Y sf hsf geo k hk labs hlabs b
-      hpt hface hfr
-  · exact infra_11_11_product_pos K S W hpack Gd hD hls0 T hT hfree hlift μ hμ X Y sf hsf geo k hk
-      labs hlabs b hpt hface hfr
 
 end
 end AEC
@@ -1633,6 +1564,75 @@ theorem infra_11_11_remaining (K : AbstractElementaryClass.{u}) (S : SystemShape
       FreeLiftFresh K S W Gd T hT ∧
       FiniteFreshProduct K S W Gd T hT ∧
       BoundedFreshHull K S W Gd T hT := by
+  have infra_11_11_dominated (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (T : Set Cardinal.{u}) (hTe : EligibleSubclass W.eligible T)
+      (hT : Tail W.eligible T)
+      (hprod : FiniteFreshProduct K S W Gd T hT) :
+      ∃ T', EligibleSubclass T T' ∧ ∃ hT' : Tail W.eligible T',
+        BoundedFreshHull K S W Gd T' hT' := by
+    obtain ⟨Cl⟩ := general_levelClosure W hpack T hTe
+    obtain ⟨T13, h13, H13⟩ := general_theorem_7_13_scheme W hpack T hTe Cl
+    refine ⟨T13, h13, ⟨fun μ h => hTe.1 (h13.1 h), h13.2.1⟩, ?_⟩
+    intro μ hμ X Y0 Y1 ι sf0 hf0 sf1 hf1 g0 g1 labs hlabs b0 b1
+      hcard hp0 hp1 hface0 hface1 hfr0 hfr1
+    have hμT : μ ∈ T := h13.1 hμ
+    have hPI0 := infra_11_11_fresh_pi K S W Gd T hT hprod μ hμT X Y0 sf0 hf0 g0
+      labs hlabs b0 hp0 hface0 hfr0
+    have hPI1 := infra_11_11_fresh_pi K S W Gd T hT hprod μ hμT X Y1 sf1 hf1 g1
+      labs hlabs b1 hp1 hface1 hfr1
+    obtain ⟨lo, hwf⟩ := exists_wellFoundedLT (α := ι)
+    letI : LinearOrder (freshList sf0 hf0 (Gd.F Y0) labs hlabs b0).δ := lo
+    haveI : WellFoundedLT (freshList sf0 hf0 (Gd.F Y0) labs hlabs b0).δ := hwf
+    have hcard' : #(Σ i, (freshList sf0 hf0 (Gd.F Y0) labs hlabs b0).indexAt i) < μ := by
+      show #(Σ _ : ι, PUnit.{u+1}) < μ
+      rw [Cardinal.mk_congr (Equiv.sigmaPUnit ι)]
+      exact hcard
+    obtain ⟨h1a, -, -, h3⟩ := H13 μ hμ (Tail.mem hT hμT) X
+      (freshList sf0 hf0 (Gd.F Y0) labs hlabs b0) hPI0 hcard'
+    refine ⟨?_, ?_⟩
+    · have hone : ∀ i : ι, SameGaloisType ((freshList sf0 hf0 (Gd.F Y0) labs hlabs b0).one i)
+          ((freshList sf1 hf1 (Gd.F Y1) labs hlabs b1).one ((Equiv.refl ι) i))
+          (Equiv.refl _) (Equiv.refl _) := fun i =>
+        infra_11_11_fresh_one K S W Gd μ (Tail.mem hT hμT) X Y0 Y1 sf0 hf0 sf1 hf1 g0 g1
+          (labs i) (hlabs i) (b0 i) (b1 i) hp0 hp1 hface0 hface1
+          (hfr0.comp (fun _ : PUnit.{u+1} => i) (fun _ _ _ => rfl))
+          (hfr1.comp (fun _ : PUnit.{u+1} => i) (fun _ _ _ => rfl))
+      obtain ⟨ρ, hρ, top, f1, f2, p1, p2, hc, hv⟩ :=
+        h1a (freshList sf1 hf1 (Gd.F Y1) labs hlabs b1) (Equiv.refl ι) (fun _ => Equiv.refl _) hPI1 hone
+      exact ⟨ρ, hρ, top, f1, f2, p1, p2, hc, fun i => hv ⟨i, PUnit.unit⟩⟩
+    · obtain ⟨Z, f, hf, c, hAll, hgal, -⟩ := h3
+      refine ⟨Z, f, hf, fun i => c ⟨i, PUnit.unit⟩,
+        infra_74_alldom_reindex f hf c (Equiv.sigmaPUnit ι).symm hAll, ?_⟩
+      obtain ⟨ρ, hρ, top, f1, f2, p1, p2, hc, hv⟩ := hgal
+      exact ⟨ρ, hρ, top, f1, f2, p1, p2, hc, fun i => hv ⟨i, PUnit.unit⟩⟩
+  have infra_11_11_free_lift (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L) (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+      (hT5 : ∃ T5 : Set Cardinal.{u}, EligibleSubclass W.eligible T5) :
+      ∃ T, EligibleSubclass W.eligible T ∧ ∃ hT : Tail W.eligible T, FreeLiftFresh K S W Gd T hT := by
+    -- assembly (REPAIR OF STUB DECOMPOSITION, Dec 15): the coordinate of the free lift is
+    -- independent over cl(P(V_s) ∪ D_s(Y)) (infra_11_11_fl_indep, aec.tex 4650-4656), hence fresh
+    -- for some extension of the pieces (infra_11_11_fl_some_of_indep, aec.tex 4608, Lemma 11.4).
+    obtain ⟨T, hTe, hT, hind⟩ := infra_11_11_fl_indep K S W Gd hpack hD hls0 hT5
+    refine ⟨T, hTe, hT, ?_⟩
+    intro μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
+    obtain ⟨hvt, hx, hncl⟩ :=
+      hind μ hμ X V f hf p q e ep s hs geoXV geoXP geoVQ hpν hqν h1 h2 h3 h4 h5 h6 h7 h8
+    exact ⟨hvt, infra_11_11_fl_some_of_indep K hD hls0 (Gd.P V) (Gd.P q.host) geoVQ h3 s hs _ hx hncl⟩
+  have infra_11_11_product (K : AbstractElementaryClass.{u}) (S : SystemShape.{u})
+      (W : WorkingScheme K S) (hpack : IsWorkingPackage W) [CategoricalUnbounded K] {n : ℕ}
+      {L : Set (Finset (Fin n))} {D : MinimalData K} (Gd : GLSchemeData W D n L)
+      (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0)
+      (T : Set Cardinal.{u}) (hT : Tail W.eligible T)
+      (hfree : FreeLiftFresh K S W Gd T hT) (hlift : TiedLiftLevels W T) :
+      FiniteFreshProduct K S W Gd T hT := by
+    intro μ hμ X Y sf hsf geo k labs hlabs b hpt hface hfr
+    by_cases hk : k = 0
+    · exact infra_11_11_product_zero K S W Gd T hT μ hμ X Y sf hsf geo k hk labs hlabs b
+        hpt hface hfr
+    · exact infra_11_11_product_pos K S W hpack Gd hD hls0 T hT hfree hlift μ hμ X Y sf hsf geo k hk
+        labs hlabs b hpt hface hfr
   obtain ⟨T0, hTe0, hT0, hfree0⟩ := infra_11_11_free_lift K S W hpack Gd hD hls0 hT5
   obtain ⟨T, hsub0, hlift⟩ := infra_11_11_pp_levels W hpack T0 hTe0
   have hTe : EligibleSubclass W.eligible T := EligibleSubclass.trans hsub0 hTe0

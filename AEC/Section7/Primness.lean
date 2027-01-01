@@ -47,15 +47,15 @@ theorem infra_75_tail (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : ℵ₀ 
 /-! ## Small lemmas -/
 
 
-theorem infra_75_add2_lt {μ a b : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (ha : a < μ) (hb : b < μ) :
-    a + b < μ :=
-  add_lt_of_lt hμ ha hb
 
 theorem infra_75_refl_coe {α : Type u} (x : α) : (Equiv.refl α) x = x := rfl
 
 
 theorem infra_75_sum_lt {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) {α β : Type u}
     (hα : #α < μ) (hβ : #β < μ) : #(α ⊕ β) < μ := by
+  have infra_75_add2_lt {μ a b : Cardinal.{u}} (hμ : ℵ₀ ≤ μ) (ha : a < μ) (hb : b < μ) :
+      a + b < μ :=
+    add_lt_of_lt hμ ha hb
   simp only [mk_sum, lift_id]
   exact infra_75_add2_lt hμ hα hβ
 
@@ -79,15 +79,6 @@ theorem infra_75_push_unit
       cases Subsingleton.elim v PUnit.unit
       rfl
 
-theorem infra_75_galois_symm
-    {S : SystemShape.{u}} {W : WorkingScheme K S}
-    {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
-    {t1 t2 : TupleOver K S W hμ base} {idx : Type u}
-    {e1 : t1.idx ≃ idx} {e2 : t2.idx ≃ idx}
-    (h : SameGaloisType t1 t2 e1 e2) :
-    SameGaloisType t2 t1 e2 e1 := by
-  rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
-  exact ⟨ρ, hρ, top, f2, f1, hf2, hf1, fun v => (hcomm v).symm, fun i => (hval i).symm⟩
 
 theorem infra_75_galois_image
     {P : SingleModelData K} {μ : Cardinal.{u}} {hμ : μ ∈ P.eligible}
@@ -518,127 +509,7 @@ theorem infra_75_place
 
 /-! ## Clause 1: the embedding -/
 
-theorem infra_75_tower_step
-    {P : SingleModelData K} {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    {X Y N : P.scheme.Object μ hμ}
-    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
-    (hincl : P.scheme.permitted (X := X) (Y := Y) incl)
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ N))
-    (hf : P.scheme.permitted (X := X) (Y := N) f)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
-    (b' : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ N))
-    (hGalB : SameGaloisType (asTuple incl hincl b) (asTuple f hf b')
-      (Equiv.refl bIdx) (Equiv.refl bIdx))
-    {M M' : Model K.τ}
-    (j : Language.Embedding K.τ M.carrier Y.model.carrier) (hj : K.Strong j)
-    (j' : Language.Embedding K.τ M'.carrier Y.model.carrier) (hj' : K.Strong j')
-    (hM : Model.card M < μ) (hM' : Model.card M' < μ)
-    (ι : M.carrier → M'.carrier) (hι : ∀ x, j' (ι x) = j x)
-    (hPrev : Language.Embedding K.τ M.carrier N.model.carrier)
-    (hγ : #(bIdx ⊕ M.carrier) < μ) (hb : #bIdx < μ)
-    (hGal : SameGaloisType
-      (asTuple incl hincl (seqJoint b (fun x => Y.occ (j x))))
-      (asTuple f hf (seqJoint b' (fun x => N.occ (hPrev x))))
-      (Equiv.refl (bIdx ⊕ M.carrier)) (Equiv.refl (bIdx ⊕ M.carrier)))
-    (hIso : IsRelativelyIsolated (uIdx := bIdx) (cIdx := M'.carrier)
-      (asTuple incl hincl (seqJoint b (fun x => Y.occ (j' x))))
-      (Equiv.refl (bIdx ⊕ M'.carrier))) :
-    ∃ h' : Language.Embedding K.τ M'.carrier N.model.carrier,
-      K.Strong h' ∧
-      SameGaloisType
-        (asTuple incl hincl (seqJoint b (fun x => Y.occ (j' x))))
-        (asTuple f hf (seqJoint b' (fun x => N.occ (h' x))))
-        (Equiv.refl (bIdx ⊕ M'.carrier)) (Equiv.refl (bIdx ⊕ M'.carrier)) ∧
-      ∀ x, h' (ι x) = hPrev x := by
-  classical
-  obtain ⟨s', hGalS, hover, A, ιA, ρA, hιA, hρA, hhit⟩ :=
-    infra_75_place hμ incl hincl f hf b b' (fun x => j x) (fun x => hPrev x)
-      (fun x => j' x) hγ (by simpa [Model.card] using hM') hGalB hGal hIso
-  have himg : ∀ x : M'.carrier, ∃ a, ιA a = j' x := by
-    intro x
-    obtain ⟨a, ha, _⟩ := hhit (Sum.inr x)
-    have hocc : (Y.occ (j' x)).2 = j' x := rfl
-    exact ⟨a, by simpa [seqJoint, hocc] using ha⟩
-  let h' := ρA.comp (factorEmbedding j' ιA himg)
-  have hh' : K.Strong h' :=
-    K.strong_trans _ _ (strong_factorEmbedding j' ιA hj' hιA himg) hρA
-  have hfun : ∀ x, h' x = s' x := by
-    intro x
-    obtain ⟨a, haι, haρ⟩ := hhit (Sum.inr x)
-    have hocc : (Y.occ (j' x)).2 = j' x := rfl
-    have hocc' : (N.occ (s' x)).2 = s' x := rfl
-    have haι' : ιA a = j' x := by simpa [seqJoint, hocc] using haι
-    have haρ' : ρA a = s' x := by simpa [seqJoint, hocc'] using haρ
-    have hfac := factorEmbedding_apply j' ιA himg x
-    have haeq : factorEmbedding j' ιA himg x = a := ιA.injective (hfac.trans haι'.symm)
-    have hs' : h' x = ρA (factorEmbedding j' ιA himg x) := rfl
-    exact hs'.trans ((congrArg ρA haeq).trans haρ')
-  refine ⟨h', hh', infra_75_galois_image incl hincl f hf b b' (fun x => j' x) s' h'
-      (fun x => (hfun x).symm) hGalS, ?_⟩
-  intro x
-  have harg : j' (ι x) = (seqJoint b (fun y => Y.occ (j y)) (Sum.inr x)).2 := by
-    have hocc : (Y.occ (j x)).2 = j x := rfl
-    simpa [seqJoint, hocc] using hι x
-  have hprev : (seqJoint b' (fun y => N.occ (hPrev y)) (Sum.inr x)).2 = hPrev x := by
-    have hocc : (N.occ (hPrev x)).2 = hPrev x := rfl
-    simp [seqJoint, hocc]
-    rfl
-  exact (hfun (ι x)).trans ((hover (ι x) (Sum.inr x) harg).trans hprev)
 
-theorem infra_75_stage0
-    {P : SingleModelData K} {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    {X Y N : P.scheme.Object μ hμ}
-    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
-    (hincl : P.scheme.permitted (X := X) (Y := Y) incl)
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ N))
-    (hf : P.scheme.permitted (X := X) (Y := N) f)
-    {bIdx : Type u}
-    (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
-    (b' : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ N))
-    (hGalB : SameGaloisType (asTuple incl hincl b) (asTuple f hf b')
-      (Equiv.refl bIdx) (Equiv.refl bIdx))
-    {M : Model K.τ}
-    (j : Language.Embedding K.τ M.carrier Y.model.carrier) (hj : K.Strong j)
-    (hM : Model.card M < μ) (hb : #bIdx < μ)
-    (hIso : IsRelativelyIsolated (uIdx := bIdx) (cIdx := M.carrier)
-      (asTuple incl hincl (seqJoint b (fun x => Y.occ (j x))))
-      (Equiv.refl (bIdx ⊕ M.carrier))) :
-    ∃ h : Language.Embedding K.τ M.carrier N.model.carrier,
-      K.Strong h ∧
-      SameGaloisType
-        (asTuple incl hincl (seqJoint b (fun x => Y.occ (j x))))
-        (asTuple f hf (seqJoint b' (fun x => N.occ (h x))))
-        (Equiv.refl (bIdx ⊕ M.carrier)) (Equiv.refl (bIdx ⊕ M.carrier)) := by
-  classical
-  have hγ : #(bIdx ⊕ PEmpty.{u + 1}) < μ := by
-    simp only [mk_sum, mk_pempty, lift_id, add_zero]; exact hb
-  have hPad := infra_75_galois_pad_empty incl hincl f hf b b' hGalB
-  obtain ⟨s', hGalS, _, A, ιA, ρA, hιA, hρA, hhit⟩ :=
-    infra_75_place hμ incl hincl f hf b b'
-      (fun e : PEmpty.{u + 1} => e.elim) (fun e : PEmpty.{u + 1} => e.elim)
-      (fun x => j x) hγ (by simpa [Model.card] using hM) hGalB hPad hIso
-  have himg : ∀ x : M.carrier, ∃ a, ιA a = j x := by
-    intro x
-    obtain ⟨a, ha, _⟩ := hhit (Sum.inr x)
-    have hocc : (Y.occ (j x)).2 = j x := rfl
-    exact ⟨a, by simpa [seqJoint, hocc] using ha⟩
-  let h := ρA.comp (factorEmbedding j ιA himg)
-  have hh : K.Strong h :=
-    K.strong_trans _ _ (strong_factorEmbedding j ιA hj hιA himg) hρA
-  have hfun : ∀ x, h x = s' x := by
-    intro x
-    obtain ⟨a, haι, haρ⟩ := hhit (Sum.inr x)
-    have hocc : (Y.occ (j x)).2 = j x := rfl
-    have hocc' : (N.occ (s' x)).2 = s' x := rfl
-    have haι' : ιA a = j x := by simpa [seqJoint, hocc] using haι
-    have haρ' : ρA a = s' x := by simpa [seqJoint, hocc'] using haρ
-    have hfac := factorEmbedding_apply j ιA himg x
-    have haeq : factorEmbedding j ιA himg x = a := ιA.injective (hfac.trans haι'.symm)
-    have hs' : h x = ρA (factorEmbedding j ιA himg x) := rfl
-    exact hs'.trans ((congrArg ρA haeq).trans haρ')
-  exact ⟨h, hh, infra_75_galois_image incl hincl f hf b b' (fun x => j x) s' h
-    (fun x => (hfun x).symm) hGalS⟩
 
 theorem infra_75_embed
     {P : SingleModelData K} {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
@@ -658,6 +529,126 @@ theorem infra_75_embed
       P.scheme.permitted (X := Y) (Y := N) g ∧
       SystemArrow.comp incl g = f ∧
       ∀ i, g.onVertex (b i).1 (b i).2 = (b' i).2 := by
+  have infra_75_tower_step
+      {P : SingleModelData K} {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
+      {X Y N : P.scheme.Object μ hμ}
+      (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
+      (hincl : P.scheme.permitted (X := X) (Y := Y) incl)
+      (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ N))
+      (hf : P.scheme.permitted (X := X) (Y := N) f)
+      {bIdx : Type u}
+      (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
+      (b' : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ N))
+      (hGalB : SameGaloisType (asTuple incl hincl b) (asTuple f hf b')
+        (Equiv.refl bIdx) (Equiv.refl bIdx))
+      {M M' : Model K.τ}
+      (j : Language.Embedding K.τ M.carrier Y.model.carrier) (hj : K.Strong j)
+      (j' : Language.Embedding K.τ M'.carrier Y.model.carrier) (hj' : K.Strong j')
+      (hM : Model.card M < μ) (hM' : Model.card M' < μ)
+      (ι : M.carrier → M'.carrier) (hι : ∀ x, j' (ι x) = j x)
+      (hPrev : Language.Embedding K.τ M.carrier N.model.carrier)
+      (hγ : #(bIdx ⊕ M.carrier) < μ) (hb : #bIdx < μ)
+      (hGal : SameGaloisType
+        (asTuple incl hincl (seqJoint b (fun x => Y.occ (j x))))
+        (asTuple f hf (seqJoint b' (fun x => N.occ (hPrev x))))
+        (Equiv.refl (bIdx ⊕ M.carrier)) (Equiv.refl (bIdx ⊕ M.carrier)))
+      (hIso : IsRelativelyIsolated (uIdx := bIdx) (cIdx := M'.carrier)
+        (asTuple incl hincl (seqJoint b (fun x => Y.occ (j' x))))
+        (Equiv.refl (bIdx ⊕ M'.carrier))) :
+      ∃ h' : Language.Embedding K.τ M'.carrier N.model.carrier,
+        K.Strong h' ∧
+        SameGaloisType
+          (asTuple incl hincl (seqJoint b (fun x => Y.occ (j' x))))
+          (asTuple f hf (seqJoint b' (fun x => N.occ (h' x))))
+          (Equiv.refl (bIdx ⊕ M'.carrier)) (Equiv.refl (bIdx ⊕ M'.carrier)) ∧
+        ∀ x, h' (ι x) = hPrev x := by
+    classical
+    obtain ⟨s', hGalS, hover, A, ιA, ρA, hιA, hρA, hhit⟩ :=
+      infra_75_place hμ incl hincl f hf b b' (fun x => j x) (fun x => hPrev x)
+        (fun x => j' x) hγ (by simpa [Model.card] using hM') hGalB hGal hIso
+    have himg : ∀ x : M'.carrier, ∃ a, ιA a = j' x := by
+      intro x
+      obtain ⟨a, ha, _⟩ := hhit (Sum.inr x)
+      have hocc : (Y.occ (j' x)).2 = j' x := rfl
+      exact ⟨a, by simpa [seqJoint, hocc] using ha⟩
+    let h' := ρA.comp (factorEmbedding j' ιA himg)
+    have hh' : K.Strong h' :=
+      K.strong_trans _ _ (strong_factorEmbedding j' ιA hj' hιA himg) hρA
+    have hfun : ∀ x, h' x = s' x := by
+      intro x
+      obtain ⟨a, haι, haρ⟩ := hhit (Sum.inr x)
+      have hocc : (Y.occ (j' x)).2 = j' x := rfl
+      have hocc' : (N.occ (s' x)).2 = s' x := rfl
+      have haι' : ιA a = j' x := by simpa [seqJoint, hocc] using haι
+      have haρ' : ρA a = s' x := by simpa [seqJoint, hocc'] using haρ
+      have hfac := factorEmbedding_apply j' ιA himg x
+      have haeq : factorEmbedding j' ιA himg x = a := ιA.injective (hfac.trans haι'.symm)
+      have hs' : h' x = ρA (factorEmbedding j' ιA himg x) := rfl
+      exact hs'.trans ((congrArg ρA haeq).trans haρ')
+    refine ⟨h', hh', infra_75_galois_image incl hincl f hf b b' (fun x => j' x) s' h'
+        (fun x => (hfun x).symm) hGalS, ?_⟩
+    intro x
+    have harg : j' (ι x) = (seqJoint b (fun y => Y.occ (j y)) (Sum.inr x)).2 := by
+      have hocc : (Y.occ (j x)).2 = j x := rfl
+      simpa [seqJoint, hocc] using hι x
+    have hprev : (seqJoint b' (fun y => N.occ (hPrev y)) (Sum.inr x)).2 = hPrev x := by
+      have hocc : (N.occ (hPrev x)).2 = hPrev x := rfl
+      simp [seqJoint, hocc]
+      rfl
+    exact (hfun (ι x)).trans ((hover (ι x) (Sum.inr x) harg).trans hprev)
+  have infra_75_stage0
+      {P : SingleModelData K} {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
+      {X Y N : P.scheme.Object μ hμ}
+      (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
+      (hincl : P.scheme.permitted (X := X) (Y := Y) incl)
+      (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ N))
+      (hf : P.scheme.permitted (X := X) (Y := N) f)
+      {bIdx : Type u}
+      (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
+      (b' : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ N))
+      (hGalB : SameGaloisType (asTuple incl hincl b) (asTuple f hf b')
+        (Equiv.refl bIdx) (Equiv.refl bIdx))
+      {M : Model K.τ}
+      (j : Language.Embedding K.τ M.carrier Y.model.carrier) (hj : K.Strong j)
+      (hM : Model.card M < μ) (hb : #bIdx < μ)
+      (hIso : IsRelativelyIsolated (uIdx := bIdx) (cIdx := M.carrier)
+        (asTuple incl hincl (seqJoint b (fun x => Y.occ (j x))))
+        (Equiv.refl (bIdx ⊕ M.carrier))) :
+      ∃ h : Language.Embedding K.τ M.carrier N.model.carrier,
+        K.Strong h ∧
+        SameGaloisType
+          (asTuple incl hincl (seqJoint b (fun x => Y.occ (j x))))
+          (asTuple f hf (seqJoint b' (fun x => N.occ (h x))))
+          (Equiv.refl (bIdx ⊕ M.carrier)) (Equiv.refl (bIdx ⊕ M.carrier)) := by
+    classical
+    have hγ : #(bIdx ⊕ PEmpty.{u + 1}) < μ := by
+      simp only [mk_sum, mk_pempty, lift_id, add_zero]; exact hb
+    have hPad := infra_75_galois_pad_empty incl hincl f hf b b' hGalB
+    obtain ⟨s', hGalS, _, A, ιA, ρA, hιA, hρA, hhit⟩ :=
+      infra_75_place hμ incl hincl f hf b b'
+        (fun e : PEmpty.{u + 1} => e.elim) (fun e : PEmpty.{u + 1} => e.elim)
+        (fun x => j x) hγ (by simpa [Model.card] using hM) hGalB hPad hIso
+    have himg : ∀ x : M.carrier, ∃ a, ιA a = j x := by
+      intro x
+      obtain ⟨a, ha, _⟩ := hhit (Sum.inr x)
+      have hocc : (Y.occ (j x)).2 = j x := rfl
+      exact ⟨a, by simpa [seqJoint, hocc] using ha⟩
+    let h := ρA.comp (factorEmbedding j ιA himg)
+    have hh : K.Strong h :=
+      K.strong_trans _ _ (strong_factorEmbedding j ιA hj hιA himg) hρA
+    have hfun : ∀ x, h x = s' x := by
+      intro x
+      obtain ⟨a, haι, haρ⟩ := hhit (Sum.inr x)
+      have hocc : (Y.occ (j x)).2 = j x := rfl
+      have hocc' : (N.occ (s' x)).2 = s' x := rfl
+      have haι' : ιA a = j x := by simpa [seqJoint, hocc] using haι
+      have haρ' : ρA a = s' x := by simpa [seqJoint, hocc'] using haρ
+      have hfac := factorEmbedding_apply j ιA himg x
+      have haeq : factorEmbedding j ιA himg x = a := ιA.injective (hfac.trans haι'.symm)
+      have hs' : h x = ρA (factorEmbedding j ιA himg x) := rfl
+      exact hs'.trans ((congrArg ρA haeq).trans haρ')
+    exact ⟨h, hh, infra_75_galois_image incl hincl f hf b b' (fun x => j x) s' h
+      (fun x => (hfun x).symm) hGalS⟩
   classical
   obtain ⟨M, j, hj, hMc, hmono, hcov, hd⟩ :=
     exists_strong_tower Y.mem (P.aleph0_le hμ) hμ.1.working.countableCof (P.ls_lt hμ)
@@ -749,60 +740,6 @@ theorem infra_75_embed
 
 /-! ## Clause 2: the structural isomorphism -/
 
-theorem infra_75_extend_list
-    {P : SingleModelData K} {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
-    {X Y N : P.scheme.Object μ hμ}
-    (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
-    (hincl : P.scheme.permitted (X := X) (Y := Y) incl)
-    (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ N))
-    (hf : P.scheme.permitted (X := X) (Y := N) f)
-    {bIdx γ δ : Type u}
-    (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
-    (b' : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ N))
-    (c : γ → Y.model.carrier) (c' : γ → N.model.carrier)
-    (s : δ → Y.model.carrier)
-    (hγ : #(bIdx ⊕ γ) < μ) (hδ : #δ < μ) (hb : #bIdx < μ)
-    (hGalB : SameGaloisType (asTuple incl hincl b) (asTuple f hf b')
-      (Equiv.refl bIdx) (Equiv.refl bIdx))
-    (hGal : SameGaloisType
-      (asTuple incl hincl (seqJoint b (fun j => Y.occ (c j))))
-      (asTuple f hf (seqJoint b' (fun j => N.occ (c' j))))
-      (Equiv.refl (bIdx ⊕ γ)) (Equiv.refl (bIdx ⊕ γ)))
-    (hIso : IsRelativelyIsolated (uIdx := bIdx) (cIdx := γ ⊕ δ)
-      (asTuple incl hincl (seqJoint b (fun t : γ ⊕ δ => Y.occ (Sum.elim c s t))))
-      (Equiv.refl (bIdx ⊕ (γ ⊕ δ)))) :
-    ∃ s' : (γ ⊕ δ) → N.model.carrier,
-      SameGaloisType
-        (asTuple incl hincl (seqJoint b (fun t : γ ⊕ δ => Y.occ (Sum.elim c s t))))
-        (asTuple f hf (seqJoint b' (fun t : γ ⊕ δ => N.occ (s' t))))
-        (Equiv.refl (bIdx ⊕ (γ ⊕ δ))) (Equiv.refl (bIdx ⊕ (γ ⊕ δ))) ∧
-      (∀ j, s' (Sum.inl j) = c' j) ∧
-      ∃ (A : Model K.τ)
-        (ιA : Language.Embedding K.τ A.carrier Y.model.carrier)
-        (ρA : Language.Embedding K.τ A.carrier N.model.carrier),
-        K.Strong ιA ∧ K.Strong ρA ∧
-        ∀ i : bIdx ⊕ (γ ⊕ δ), ∃ a,
-          ιA a = (seqJoint b (fun t => Y.occ (Sum.elim c s t)) i).2 ∧
-          ρA a = (seqJoint b' (fun t => N.occ (s' t)) i).2 := by
-  have hδ' : #(γ ⊕ δ) < μ := by
-    have hγ' : #γ < μ := by
-      have hinj : #γ ≤ #(bIdx ⊕ γ) :=
-        Cardinal.mk_le_of_injective (f := fun j : γ => Sum.inr j) (fun a b h => Sum.inr.inj h)
-      exact hinj.trans_lt hγ
-    exact infra_75_sum_lt (P.aleph0_le hμ) hγ' hδ
-  obtain ⟨s', hGalS, hover, A, ιA, ρA, hιA, hρA, hhit⟩ :=
-    infra_75_place hμ incl hincl f hf b b' c c' (fun t => Sum.elim c s t) hγ hδ' hGalB hGal hIso
-  refine ⟨s', hGalS, ?_, A, ιA, ρA, hιA, hρA, hhit⟩
-  intro j
-  have harg : Sum.elim c s (Sum.inl j) =
-      (seqJoint b (fun k => Y.occ (c k)) (Sum.inr j)).2 := by
-    have hocc : (Y.occ (c j)).2 = c j := rfl
-    simp [seqJoint, hocc, Sum.elim_inl]
-  have hprev : (seqJoint b' (fun k => N.occ (c' k)) (Sum.inr j)).2 = c' j := by
-    have hocc : (N.occ (c' j)).2 = c' j := rfl
-    simp [seqJoint, hocc]
-    rfl
-  exact (hover (Sum.inl j) (Sum.inr j) harg).trans hprev
 
 structure Infra75Enum (P : SingleModelData K) {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
     (X Y Y₂ : P.scheme.Object μ hμ)
@@ -857,6 +794,69 @@ theorem infra_75_baf_step
         (∀ k, ∃ i, st'.c₂ i = s₂ k) ∧
         (∀ k, ∃ i, st'.c i = incl.onVertex PUnit.unit (z k) ∧
           st'.c₂ i = incl₂.onVertex PUnit.unit (z k)) := by
+  have infra_75_galois_symm
+      {S : SystemShape.{u}} {W : WorkingScheme K S}
+      {μ : Cardinal.{u}} {hμ : μ ∈ W.eligible} {base : W.Object μ hμ}
+      {t1 t2 : TupleOver K S W hμ base} {idx : Type u}
+      {e1 : t1.idx ≃ idx} {e2 : t2.idx ≃ idx}
+      (h : SameGaloisType t1 t2 e1 e2) :
+      SameGaloisType t2 t1 e2 e1 := by
+    rcases h with ⟨ρ, hρ, top, f1, f2, hf1, hf2, hcomm, hval⟩
+    exact ⟨ρ, hρ, top, f2, f1, hf2, hf1, fun v => (hcomm v).symm, fun i => (hval i).symm⟩
+  have infra_75_extend_list
+      {P : SingleModelData K} {μ : Cardinal.{u}} (hμ : μ ∈ P.eligible)
+      {X Y N : P.scheme.Object μ hμ}
+      (incl : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ Y))
+      (hincl : P.scheme.permitted (X := X) (Y := Y) incl)
+      (f : SystemArrow K oneVertexShape (P.scheme.asSystem hμ X) (P.scheme.asSystem hμ N))
+      (hf : P.scheme.permitted (X := X) (Y := N) f)
+      {bIdx γ δ : Type u}
+      (b : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ Y))
+      (b' : bIdx → Occurrence K oneVertexShape (P.scheme.asSystem hμ N))
+      (c : γ → Y.model.carrier) (c' : γ → N.model.carrier)
+      (s : δ → Y.model.carrier)
+      (hγ : #(bIdx ⊕ γ) < μ) (hδ : #δ < μ) (hb : #bIdx < μ)
+      (hGalB : SameGaloisType (asTuple incl hincl b) (asTuple f hf b')
+        (Equiv.refl bIdx) (Equiv.refl bIdx))
+      (hGal : SameGaloisType
+        (asTuple incl hincl (seqJoint b (fun j => Y.occ (c j))))
+        (asTuple f hf (seqJoint b' (fun j => N.occ (c' j))))
+        (Equiv.refl (bIdx ⊕ γ)) (Equiv.refl (bIdx ⊕ γ)))
+      (hIso : IsRelativelyIsolated (uIdx := bIdx) (cIdx := γ ⊕ δ)
+        (asTuple incl hincl (seqJoint b (fun t : γ ⊕ δ => Y.occ (Sum.elim c s t))))
+        (Equiv.refl (bIdx ⊕ (γ ⊕ δ)))) :
+      ∃ s' : (γ ⊕ δ) → N.model.carrier,
+        SameGaloisType
+          (asTuple incl hincl (seqJoint b (fun t : γ ⊕ δ => Y.occ (Sum.elim c s t))))
+          (asTuple f hf (seqJoint b' (fun t : γ ⊕ δ => N.occ (s' t))))
+          (Equiv.refl (bIdx ⊕ (γ ⊕ δ))) (Equiv.refl (bIdx ⊕ (γ ⊕ δ))) ∧
+        (∀ j, s' (Sum.inl j) = c' j) ∧
+        ∃ (A : Model K.τ)
+          (ιA : Language.Embedding K.τ A.carrier Y.model.carrier)
+          (ρA : Language.Embedding K.τ A.carrier N.model.carrier),
+          K.Strong ιA ∧ K.Strong ρA ∧
+          ∀ i : bIdx ⊕ (γ ⊕ δ), ∃ a,
+            ιA a = (seqJoint b (fun t => Y.occ (Sum.elim c s t)) i).2 ∧
+            ρA a = (seqJoint b' (fun t => N.occ (s' t)) i).2 := by
+    have hδ' : #(γ ⊕ δ) < μ := by
+      have hγ' : #γ < μ := by
+        have hinj : #γ ≤ #(bIdx ⊕ γ) :=
+          Cardinal.mk_le_of_injective (f := fun j : γ => Sum.inr j) (fun a b h => Sum.inr.inj h)
+        exact hinj.trans_lt hγ
+      exact infra_75_sum_lt (P.aleph0_le hμ) hγ' hδ
+    obtain ⟨s', hGalS, hover, A, ιA, ρA, hιA, hρA, hhit⟩ :=
+      infra_75_place hμ incl hincl f hf b b' c c' (fun t => Sum.elim c s t) hγ hδ' hGalB hGal hIso
+    refine ⟨s', hGalS, ?_, A, ιA, ρA, hιA, hρA, hhit⟩
+    intro j
+    have harg : Sum.elim c s (Sum.inl j) =
+        (seqJoint b (fun k => Y.occ (c k)) (Sum.inr j)).2 := by
+      have hocc : (Y.occ (c j)).2 = c j := rfl
+      simp [seqJoint, hocc, Sum.elim_inl]
+    have hprev : (seqJoint b' (fun k => N.occ (c' k)) (Sum.inr j)).2 = c' j := by
+      have hocc : (N.occ (c' j)).2 = c' j := rfl
+      simp [seqJoint, hocc]
+      rfl
+    exact (hover (Sum.inl j) (Sum.inr j) harg).trans hprev
   classical
   have hγlt : #st.γ < μ := by
     have hinj : #st.γ ≤ #(bIdx ⊕ st.γ) :=

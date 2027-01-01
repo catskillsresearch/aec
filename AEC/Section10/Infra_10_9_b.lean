@@ -807,26 +807,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
-    ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
-      ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
-        K.Strong f → f.comp A.copy = B.copy →
-        Model.card A.M = lam → Model.card B.M = lam →
-        (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
-        ¬ Function.Surjective f →
-        ∃ (N M : PointedModel K D) (e : N.M.carrier ≃[K.τ] M.M.carrier),
-          K.Strong e.toEmbedding ∧ e.toEmbedding.comp N.copy = M.copy ∧
-          #{x | InPointSet D N.M N.copy x} ≤ lam ∧
-          lam < #{x | InPointSet D M.M M.copy x} := by
-  obtain ⟨lam, hlam, hls, hcol⟩ := infra_10_9_colimit K D hD hD0
-  refine ⟨lam, hlam, hls, ?_⟩
-  intro A B f hf hfc hA hB hP hns
-  obtain ⟨μ, hlamμ, hμ, N, hN, hNP⟩ := hcol A B f hf hfc hA hB hP hns
-  obtain ⟨M, g, hg, hgc, hM, hMP⟩ := infra_10_9_tower K D hD hD0 hlam hμ hlamμ N hN
-  obtain ⟨e, he, hec⟩ :=
-    infra_10_9_compare K D hμ.mem_eligible (hlam.trans hlamμ) N M hN hM g hg hgc
-  exact ⟨N, M, e, he, hec, hNP, hMP⟩
 
 end
 end AEC
@@ -860,6 +840,26 @@ theorem infra_10_9_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnbou
         Model.card A.M = lam → Model.card B.M = lam →
         (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
         Function.Surjective f := by
+  have infra_10_9_bad_pair (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) (hD0 : D.LamClosed) :
+      ∃ lam : Cardinal.{u}, D.lam0 < lam ∧ ls K ≤ lam ∧
+        ∀ (A B : PointedModel K D) (f : Language.Embedding K.τ A.M.carrier B.M.carrier),
+          K.Strong f → f.comp A.copy = B.copy →
+          Model.card A.M = lam → Model.card B.M = lam →
+          (∀ y, InPointSet D B.M B.copy y ↔ ∃ x, InPointSet D A.M A.copy x ∧ f x = y) →
+          ¬ Function.Surjective f →
+          ∃ (N M : PointedModel K D) (e : N.M.carrier ≃[K.τ] M.M.carrier),
+            K.Strong e.toEmbedding ∧ e.toEmbedding.comp N.copy = M.copy ∧
+            #{x | InPointSet D N.M N.copy x} ≤ lam ∧
+            lam < #{x | InPointSet D M.M M.copy x} := by
+    obtain ⟨lam, hlam, hls, hcol⟩ := infra_10_9_colimit K D hD hD0
+    refine ⟨lam, hlam, hls, ?_⟩
+    intro A B f hf hfc hA hB hP hns
+    obtain ⟨μ, hlamμ, hμ, N, hN, hNP⟩ := hcol A B f hf hfc hA hB hP hns
+    obtain ⟨M, g, hg, hgc, hM, hMP⟩ := infra_10_9_tower K D hD hD0 hlam hμ hlamμ N hN
+    obtain ⟨e, he, hec⟩ :=
+      infra_10_9_compare K D hμ.mem_eligible (hlam.trans hlamμ) N M hN hM g hg hgc
+    exact ⟨N, M, e, he, hec, hNP, hMP⟩
   obtain ⟨lam, hlam, hls, hbad⟩ := infra_10_9_bad_pair K D hD hD0
   refine ⟨lam, hlam, hls, fun A B f hf hcopy hA hB hP => ?_⟩
   by_contra hsurj

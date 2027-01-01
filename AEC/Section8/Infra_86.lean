@@ -606,26 +606,7 @@ noncomputable def infra_86_ordEmbed {μ ν : Cardinal.{u}} (h : μ ≤ ν) :
     (fun _ _ hxy => (Ordinal.ToType.mk (o := ν.ord)).strictMono
       ((Ordinal.ToType.mk (o := μ.ord)).symm.strictMono hxy))
 
-theorem infra_86_ordEmbed_refl (μ : Cardinal.{u}) :
-    infra_86_ordEmbed (le_refl μ) = (OrderIso.refl μ.ord.ToType).toOrderEmbedding := by
-  apply RelEmbedding.ext
-  intro x
-  change Ordinal.ToType.mk ⟨x.toOrd.1, _⟩ = x
-  have hx : (⟨x.toOrd.1, _⟩ : Set.Iio μ.ord) = x.toOrd := Subtype.ext rfl
-  rw [hx]
-  exact Ordinal.ToType.mk.apply_symm_apply x
 
-theorem infra_86_ordEmbed_trans {μ ν ρ : Cardinal.{u}} (hμν : μ ≤ ν) (hνρ : ν ≤ ρ) :
-    (infra_86_ordEmbed hμν).trans (infra_86_ordEmbed hνρ) =
-      infra_86_ordEmbed (hμν.trans hνρ) := by
-  apply RelEmbedding.ext
-  intro x
-  apply (Ordinal.ToType.mk (o := ρ.ord)).symm.injective
-  apply Subtype.ext
-  change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk
-    ⟨(Ordinal.ToType.mk.symm (Ordinal.ToType.mk ⟨x.toOrd.1, _⟩)).1, _⟩)).1 =
-      (Ordinal.ToType.mk.symm (Ordinal.ToType.mk ⟨x.toOrd.1, _⟩)).1
-  simp
 
 /-- The upward arrow acts as template substitution on both components. -/
 theorem Infra86Ready.canonicalPair_orderArrow
@@ -705,6 +686,17 @@ theorem Infra86Ready.canonicalArrow_comp
     (ready.canonicalArrow hR hW harr hiso hμ hρ (hμν.trans hνρ)).asDoubled =
       SystemArrow.comp (ready.canonicalArrow hR hW harr hiso hμ hν hμν).asDoubled
         (ready.canonicalArrow hR hW harr hiso hν hρ hνρ).asDoubled := by
+  have infra_86_ordEmbed_trans {μ ν ρ : Cardinal.{u}} (hμν : μ ≤ ν) (hνρ : ν ≤ ρ) :
+      (infra_86_ordEmbed hμν).trans (infra_86_ordEmbed hνρ) =
+        infra_86_ordEmbed (hμν.trans hνρ) := by
+    apply RelEmbedding.ext
+    intro x
+    apply (Ordinal.ToType.mk (o := ρ.ord)).symm.injective
+    apply Subtype.ext
+    change (Ordinal.ToType.mk.symm (Ordinal.ToType.mk
+      ⟨(Ordinal.ToType.mk.symm (Ordinal.ToType.mk ⟨x.toOrd.1, _⟩)).1, _⟩)).1 =
+        (Ordinal.ToType.mk.symm (Ordinal.ToType.mk ⟨x.toOrd.1, _⟩)).1
+    simp
   haveI : Nonempty μ.ord.ToType := ready.canonicalIndex_nonempty hR hμ
   haveI : Nonempty ν.ord.ToType := ready.canonicalIndex_nonempty hR hν
   haveI : Nonempty ρ.ord.ToType := ready.canonicalIndex_nonempty hR hρ
@@ -759,6 +751,14 @@ theorem Infra86Ready.canonicalArrow_refl
     {μ : Cardinal.{u}} (hμ : μ ∈ T) :
     (ready.canonicalArrow hR hW harr hiso hμ hμ (le_refl μ)).asDoubled =
       SystemArrow.refl (ready.canonicalPair hR hμ).asDoubled := by
+  have infra_86_ordEmbed_refl (μ : Cardinal.{u}) :
+      infra_86_ordEmbed (le_refl μ) = (OrderIso.refl μ.ord.ToType).toOrderEmbedding := by
+    apply RelEmbedding.ext
+    intro x
+    change Ordinal.ToType.mk ⟨x.toOrd.1, _⟩ = x
+    have hx : (⟨x.toOrd.1, _⟩ : Set.Iio μ.ord) = x.toOrd := Subtype.ext rfl
+    rw [hx]
+    exact Ordinal.ToType.mk.apply_symm_apply x
   haveI : Nonempty μ.ord.ToType := ready.canonicalIndex_nonempty hR hμ
   have hI : #μ.ord.ToType ∈ source.source.data.T := by
     rw [Cardinal.mk_ord_toType]; exact ready.template_levels hμ

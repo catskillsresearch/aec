@@ -25,27 +25,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_2_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (γ κ : Cardinal.{u})
-    (A : CardinalAssignment n L γ)
-    (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
-    (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
-    (hassign : ∀ s (hs : s ∈ L),
-      X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
-    (htop : Finset.univ ∈ L)
-    (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ) :
-    ∃ HX : ∀ s, s ∈ L → Set (X.vertex s).carrier,
-      (∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s) ∧
-      (∀ t, X.inP t = PointClosureOf (X.indep t)
-        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y}) ∧
-      PX.IsBasisPartition HX := by
-  refine ⟨X.piece, ?_, ?_, PX.piece_disjoint, PX.piece_indep⟩
-  · intro s hs
-    rw [X.piece_card]
-    exact (hassign s hs).1
-  · intro t
-    exact X.span t
 
 end
 end AEC
@@ -974,6 +953,27 @@ theorem infra_14_2_partitions (K : AbstractElementaryClass.{u}) [CategoricalUnbo
       PX.IsBasisPartition HX ∧ PY.IsBasisPartition HY ∧
       ∀ s (hs : s ∈ L) (ht : s ≠ Finset.univ),
         (h.onFace s ht).toEmbedding '' HX s hs = HY s hs := by
+  have infra_14_2_minus (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+      {L : Set (Finset (Fin n))} (γ κ : Cardinal.{u})
+      (A : CardinalAssignment n L γ)
+      (X Y : GeometricSystem K n L) (PX : X.IsPointed D) (PY : Y.IsPointed D)
+      (h : PrescribedBoundaryIso K X Y) (hpt : h.IsPointed PX PY)
+      (hassign : ∀ s (hs : s ∈ L),
+        X.pieceRank s hs = A.kappa s ∧ Y.pieceRank s hs = A.kappa s)
+      (htop : Finset.univ ∈ L)
+      (hmax : ∀ s, s ∈ L → A.kappa s ≤ κ) (hreach : ∃ s, s ∈ L ∧ A.kappa s = κ) :
+      ∃ HX : ∀ s, s ∈ L → Set (X.vertex s).carrier,
+        (∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s) ∧
+        (∀ t, X.inP t = PointClosureOf (X.indep t)
+          {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y}) ∧
+        PX.IsBasisPartition HX := by
+    refine ⟨X.piece, ?_, ?_, PX.piece_disjoint, PX.piece_indep⟩
+    · intro s hs
+      rw [X.piece_card]
+      exact (hassign s hs).1
+    · intro t
+      exact X.span t
   obtain ⟨HX, hcardX, hspanX, hbasX⟩ :=
     infra_14_2_minus K D hD γ κ A X Y PX PY h hpt hassign htop hmax hreach
   obtain ⟨HY, hcardY, hspanY, hbasY, hface⟩ :=
@@ -1026,96 +1026,6 @@ theorem su_card_sigma_countable {ι : Type} [Countable ι] {β : ι → Type u} 
   have h2 : iSup (fun j => #(S j)) ≤ χ := ciSup_le' h
   exact (mul_le_mul' h1 h2).trans (mul_eq_self hχ).le
 
-theorem infra_14_2_su_ls_closure (K : AbstractElementaryClass.{u}) {ι : Type} [Finite ι]
-    (M : ι → Model K.τ) (hM : ∀ j, K.Mem (M j)) (χ : Cardinal.{u}) (hχ : aleph0 ≤ χ)
-    (hls : ls K ≤ χ)
-    (R : (Σ j, (M j).carrier) → Set (Σ j, (M j).carrier)) (hR : ∀ x, (R x).Finite)
-    (seed : Set (Σ j, (M j).carrier)) (hseed : #seed ≤ χ) :
-    ∃ (U : ι → Model K.τ) (i : ∀ j, Language.Embedding K.τ (U j).carrier (M j).carrier),
-      (∀ j, K.Mem (U j)) ∧ (∀ j, K.Strong (i j)) ∧
-      (∀ x ∈ seed, ∃ y, i x.1 y = x.2) ∧
-      (∀ j y, ∀ x ∈ R ⟨j, i j y⟩, ∃ y', i x.1 y' = x.2) ∧
-      ∀ j, Model.card (U j) ≤ χ := by
-  classical
-  let E := Σ j, (M j).carrier
-  let slice : Set E → ∀ j, Set (M j).carrier := fun T j => {a | (⟨j, a⟩ : E) ∈ T}
-  have hH : ∀ (T : Set E) (j : ι), ∃ N : Model K.τ,
-      ∃ f : Language.Embedding K.τ N.carrier (M j).carrier,
-        K.Mem N ∧ K.Strong f ∧ (∀ a ∈ slice T j, ∃ n, f n = a) ∧
-          Model.card N ≤ #(slice T j) + ls K :=
-    fun T j => (isLSBound_ls K).2.2 (M j) (hM j) (slice T j)
-  let HN : Set E → ι → Model K.τ := fun T j => Classical.choose (hH T j)
-  let Hf : ∀ (T : Set E) (j : ι), Language.Embedding K.τ (HN T j).carrier (M j).carrier :=
-    fun T j => Classical.choose (Classical.choose_spec (hH T j))
-  have Hspec : ∀ T j, K.Mem (HN T j) ∧ K.Strong (Hf T j) ∧
-      (∀ a ∈ slice T j, ∃ n, Hf T j n = a) ∧ Model.card (HN T j) ≤ #(slice T j) + ls K :=
-    fun T j => Classical.choose_spec (Classical.choose_spec (hH T j))
-  let rng : Set E → Set E := fun T => {x | ∃ y, Hf T x.1 y = x.2}
-  let next : Set E → Set E := fun T => T ∪ rng T ∪ ⋃ z ∈ rng T, R z
-  let T : ℕ → Set E := fun k => Nat.rec seed (fun _ T' => next T') k
-  have hTsucc : ∀ k, T (k + 1) = next (T k) := fun k => rfl
-  have hslice : ∀ (T' : Set E) j, #(slice T' j) ≤ #T' := fun T' j =>
-    mk_le_of_injective (f := fun a : slice T' j => (⟨⟨j, a.1⟩, a.2⟩ : T'))
-      (fun a b hab => by
-        have := congrArg (fun x : T' => x.1) hab
-        exact Subtype.ext (eq_of_heq (Sigma.mk.inj this).2))
-  have hrng : ∀ T' : Set E, #T' ≤ χ → #(rng T') ≤ χ := by
-    intro T' hT'
-    have hr : ∀ j, #(Set.range (Hf T' j)) ≤ χ := fun j =>
-      mk_range_le.trans <| by
-        have := (Hspec T' j).2.2.2
-        simp only [Model.card] at this
-        exact this.trans ((add_le_add ((hslice T' j).trans hT') hls).trans (add_eq_self hχ).le)
-    refine (mk_le_of_surjective (f := fun p : Σ j, Set.range (Hf T' j) =>
-      (⟨⟨p.1, p.2.1⟩, p.2.2⟩ : rng T')) ?_).trans (su_card_sigma (fun j => Set.range (Hf T' j)) hχ hr)
-    rintro ⟨⟨j, a⟩, ha⟩
-    exact ⟨⟨j, a, ha⟩, rfl⟩
-  have hTc : ∀ k, #(↥(T k)) ≤ χ := by
-    intro k
-    induction k with
-    | zero => exact hseed
-    | succ k ih =>
-      rw [hTsucc]
-      refine su_card_union hχ (su_card_union hχ ih (hrng _ ih)) ?_
-      refine (mk_biUnion_le _ _).trans ?_
-      refine (mul_le_mul' (hrng _ ih) (ciSup_le' fun x => ?_)).trans (mul_eq_self hχ).le
-      exact ((lt_aleph0_iff_set_finite.2 (hR x.1)).le).trans hχ
-  have hmono : ∀ k j, Set.range (Hf (T k) j) ⊆ Set.range (Hf (T (k + 1)) j) := by
-    rintro k j _ ⟨y, rfl⟩
-    have hmem : (⟨j, Hf (T k) j y⟩ : E) ∈ T (k + 1) := by
-      rw [hTsucc]; exact Or.inl (Or.inr ⟨y, rfl⟩)
-    exact (Hspec (T (k + 1)) j).2.2.1 _ hmem
-  choose U i hUmem hiS hrange using fun j =>
-    infra_14_2_su_union K (M j) (hM j) (fun k => HN (T k) j) (fun k => Hf (T k) j)
-      (fun k => (Hspec (T k) j).2.1) (fun k => hmono k j)
-  have hin : ∀ k (x : E), x ∈ T k → ∃ y, i x.1 y = x.2 := by
-    intro k x hx
-    have h1 : x.2 ∈ Set.range (i x.1) := by
-      rw [hrange x.1]
-      exact Set.mem_iUnion.2 ⟨k, (Hspec (T k) x.1).2.2.1 x.2 hx⟩
-    exact h1
-  refine ⟨U, i, hUmem, hiS, fun x hx => hin 0 x hx, ?_, ?_⟩
-  · intro j y x hx
-    have hy : i j y ∈ Set.range (i j) := ⟨y, rfl⟩
-    rw [hrange j] at hy
-    obtain ⟨k, n, hn⟩ := Set.mem_iUnion.1 hy
-    refine hin (k + 1) x ?_
-    rw [hTsucc]
-    exact Or.inr (Set.mem_biUnion (x := ⟨j, i j y⟩) ⟨n, hn⟩ hx)
-  · intro j
-    have : Model.card (U j) = #(Set.range (i j)) := by
-      simp only [Model.card]; exact (mk_range_eq _ (i j).injective).symm
-    rw [this, hrange j]
-    refine (mk_le_of_surjective (f := fun p : Σ k, Set.range (Hf (T k) j) =>
-      (⟨p.2.1, Set.mem_iUnion.2 ⟨p.1, p.2.2⟩⟩ : ↥(⋃ k, Set.range (Hf (T k) j)))) ?_).trans
-      (su_card_sigma_countable (fun k => Set.range (Hf (T k) j)) hχ fun k => ?_)
-    · rintro ⟨a, ha⟩
-      obtain ⟨k, hk⟩ := Set.mem_iUnion.1 ha
-      exact ⟨⟨k, a, hk⟩, rfl⟩
-    · refine mk_range_le.trans ?_
-      have := (Hspec (T k) j).2.2.2
-      simp only [Model.card] at this
-      exact this.trans ((add_le_add ((hslice _ j).trans (hTc k)) hls).trans (add_eq_self hχ).le)
 
 end
 end AEC
@@ -1148,66 +1058,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_14_2_su_small (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
-    (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
-    {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
-    (A : CardinalAssignment n L γ)
-    (X : GeometricSystem K n L) (PX : X.IsPointed D)
-    (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
-    (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
-      ∀ Q : Set M.M.carrier,
-        (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
-        {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
-        #Q = Model.card M.M)
-    (hχ : γ ≤ χ) (hχκ : χ < κ)
-    (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
-    (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
-    (hcard : ∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s)
-    (hspanX : ∀ t, X.inP t = PointClosureOf (X.indep t)
-      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y})
-    (hbasX : PX.IsBasisPartition HX) :
-    ∀ t, Model.card (X.vertex t) < κ → Model.card (X.vertex t) ≤ χ := by
-  classical
-  intro t hlt
-  by_cases hγt : γ ≤ Model.card (X.vertex t)
-  swap
-  · exact (le_of_lt (not_le.1 hγt)).trans hχ
-  let Q : Set (X.vertex t).carrier :=
-    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y}
-  have hXmem : K.Mem (X.vertex t) := X.inK t
-  have hcardt : D.lam0 ≤ Model.card (X.vertex t) := hγ0.le.trans hγt
-  let PM : PointedModel K D := ⟨X.vertex t, PX.copy t, PX.copy_strong t, PX.copy_delta t⟩
-  have hQind : ∀ F : Set (X.vertex t).carrier, F.Finite → F ⊆ Q →
-      pointIndep D (X.vertex t) (PX.copy t) F := by
-    intro F hF hFQ
-    refine (infra_pm_indep_map K D hD (X.vertex t) (PX.copy t) hXmem (PX.copy_strong t) hcardt
-      hls0 (X.vertex Finset.univ) (PX.copy Finset.univ) (X.le (Finset.subset_univ t))
-      (X.inK _) (PX.copy_strong _) (X.le_strong _) (PX.copy_comm _) F).2 ?_
-    refine hbasX.2 _ (hF.image _) ?_
-    rintro _ ⟨y, hy, rfl⟩
-    obtain ⟨s, hs, hst, z, hz, rfl⟩ := hFQ hy
-    exact ⟨s, hs, z, hz, congrArg (fun e => e z) (X.le_trans hst (Finset.subset_univ t))⟩
-  have hind : X.indep t = pointIndep D (X.vertex t) (PX.copy t) :=
-    funext fun S => propext (PX.indep_eq t S)
-  have hspan : {x | InPointSet D (X.vertex t) (PX.copy t) x} =
-      PointClosureOf (pointIndep D (X.vertex t) (PX.copy t)) Q := by
-    rw [← PX.inP_eq t, hspanX t, hind]
-  have hQ : #Q = Model.card (X.vertex t) := hγbasis PM hXmem hγt Q hQind hspan
-  have hlow : ∀ s (hs : s ∈ L), s ⊆ t → A.kappa s ≤ χ := by
-    intro s hs hst
-    have h1 : #(HX s hs) ≤ #Q :=
-      mk_le_of_injective (f := fun z : HX s hs => (⟨X.le hst z, s, hs, hst, z, z.2, rfl⟩ : Q))
-        (fun a b hab => Subtype.ext ((X.le hst).injective (congrArg Subtype.val hab)))
-    have hk : A.kappa s < κ := by
-      rw [← hcard s hs]; exact (h1.trans hQ.le).trans_lt hlt
-    exact hsmall s hs hk
-  rw [← hQ]
-  refine (mk_le_of_surjective (f := fun p : Σ s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L},
-      HX s.1 s.2.2 => (⟨X.le p.1.2.1 p.2.1, p.1.1, p.1.2.2, p.1.2.1, p.2.1, p.2.2, rfl⟩ : Q))
-      ?_).trans (su_card_sigma (fun s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L} => HX s.1 s.2.2)
-      (hγ.trans hχ) fun s => (hcard s.1 s.2.2).le.trans (hlow s.1 s.2.2 s.2.1))
-  rintro ⟨_, s, hs, hst, z, hz, rfl⟩
-  exact ⟨⟨⟨s, hst, hs⟩, z, hz⟩, rfl⟩
 
 end
 end AEC
@@ -1330,6 +1180,156 @@ theorem infra_14_2_subcubes (K : AbstractElementaryClass.{u}) [CategoricalUnboun
               freshY ⊆ intoY.onVertex s '' UY.piece s hs ∧
               (∀ a ∈ freshX, ∀ b, oldX.onVertex s b ≠ a) ∧
               (∀ a ∈ freshY, ∀ b, oldY.onVertex s b ≠ a) := by
+  have infra_14_2_su_ls_closure (K : AbstractElementaryClass.{u}) {ι : Type} [Finite ι]
+      (M : ι → Model K.τ) (hM : ∀ j, K.Mem (M j)) (χ : Cardinal.{u}) (hχ : aleph0 ≤ χ)
+      (hls : ls K ≤ χ)
+      (R : (Σ j, (M j).carrier) → Set (Σ j, (M j).carrier)) (hR : ∀ x, (R x).Finite)
+      (seed : Set (Σ j, (M j).carrier)) (hseed : #seed ≤ χ) :
+      ∃ (U : ι → Model K.τ) (i : ∀ j, Language.Embedding K.τ (U j).carrier (M j).carrier),
+        (∀ j, K.Mem (U j)) ∧ (∀ j, K.Strong (i j)) ∧
+        (∀ x ∈ seed, ∃ y, i x.1 y = x.2) ∧
+        (∀ j y, ∀ x ∈ R ⟨j, i j y⟩, ∃ y', i x.1 y' = x.2) ∧
+        ∀ j, Model.card (U j) ≤ χ := by
+    classical
+    let E := Σ j, (M j).carrier
+    let slice : Set E → ∀ j, Set (M j).carrier := fun T j => {a | (⟨j, a⟩ : E) ∈ T}
+    have hH : ∀ (T : Set E) (j : ι), ∃ N : Model K.τ,
+        ∃ f : Language.Embedding K.τ N.carrier (M j).carrier,
+          K.Mem N ∧ K.Strong f ∧ (∀ a ∈ slice T j, ∃ n, f n = a) ∧
+            Model.card N ≤ #(slice T j) + ls K :=
+      fun T j => (isLSBound_ls K).2.2 (M j) (hM j) (slice T j)
+    let HN : Set E → ι → Model K.τ := fun T j => Classical.choose (hH T j)
+    let Hf : ∀ (T : Set E) (j : ι), Language.Embedding K.τ (HN T j).carrier (M j).carrier :=
+      fun T j => Classical.choose (Classical.choose_spec (hH T j))
+    have Hspec : ∀ T j, K.Mem (HN T j) ∧ K.Strong (Hf T j) ∧
+        (∀ a ∈ slice T j, ∃ n, Hf T j n = a) ∧ Model.card (HN T j) ≤ #(slice T j) + ls K :=
+      fun T j => Classical.choose_spec (Classical.choose_spec (hH T j))
+    let rng : Set E → Set E := fun T => {x | ∃ y, Hf T x.1 y = x.2}
+    let next : Set E → Set E := fun T => T ∪ rng T ∪ ⋃ z ∈ rng T, R z
+    let T : ℕ → Set E := fun k => Nat.rec seed (fun _ T' => next T') k
+    have hTsucc : ∀ k, T (k + 1) = next (T k) := fun k => rfl
+    have hslice : ∀ (T' : Set E) j, #(slice T' j) ≤ #T' := fun T' j =>
+      mk_le_of_injective (f := fun a : slice T' j => (⟨⟨j, a.1⟩, a.2⟩ : T'))
+        (fun a b hab => by
+          have := congrArg (fun x : T' => x.1) hab
+          exact Subtype.ext (eq_of_heq (Sigma.mk.inj this).2))
+    have hrng : ∀ T' : Set E, #T' ≤ χ → #(rng T') ≤ χ := by
+      intro T' hT'
+      have hr : ∀ j, #(Set.range (Hf T' j)) ≤ χ := fun j =>
+        mk_range_le.trans <| by
+          have := (Hspec T' j).2.2.2
+          simp only [Model.card] at this
+          exact this.trans ((add_le_add ((hslice T' j).trans hT') hls).trans (add_eq_self hχ).le)
+      refine (mk_le_of_surjective (f := fun p : Σ j, Set.range (Hf T' j) =>
+        (⟨⟨p.1, p.2.1⟩, p.2.2⟩ : rng T')) ?_).trans (su_card_sigma (fun j => Set.range (Hf T' j)) hχ hr)
+      rintro ⟨⟨j, a⟩, ha⟩
+      exact ⟨⟨j, a, ha⟩, rfl⟩
+    have hTc : ∀ k, #(↥(T k)) ≤ χ := by
+      intro k
+      induction k with
+      | zero => exact hseed
+      | succ k ih =>
+        rw [hTsucc]
+        refine su_card_union hχ (su_card_union hχ ih (hrng _ ih)) ?_
+        refine (mk_biUnion_le _ _).trans ?_
+        refine (mul_le_mul' (hrng _ ih) (ciSup_le' fun x => ?_)).trans (mul_eq_self hχ).le
+        exact ((lt_aleph0_iff_set_finite.2 (hR x.1)).le).trans hχ
+    have hmono : ∀ k j, Set.range (Hf (T k) j) ⊆ Set.range (Hf (T (k + 1)) j) := by
+      rintro k j _ ⟨y, rfl⟩
+      have hmem : (⟨j, Hf (T k) j y⟩ : E) ∈ T (k + 1) := by
+        rw [hTsucc]; exact Or.inl (Or.inr ⟨y, rfl⟩)
+      exact (Hspec (T (k + 1)) j).2.2.1 _ hmem
+    choose U i hUmem hiS hrange using fun j =>
+      infra_14_2_su_union K (M j) (hM j) (fun k => HN (T k) j) (fun k => Hf (T k) j)
+        (fun k => (Hspec (T k) j).2.1) (fun k => hmono k j)
+    have hin : ∀ k (x : E), x ∈ T k → ∃ y, i x.1 y = x.2 := by
+      intro k x hx
+      have h1 : x.2 ∈ Set.range (i x.1) := by
+        rw [hrange x.1]
+        exact Set.mem_iUnion.2 ⟨k, (Hspec (T k) x.1).2.2.1 x.2 hx⟩
+      exact h1
+    refine ⟨U, i, hUmem, hiS, fun x hx => hin 0 x hx, ?_, ?_⟩
+    · intro j y x hx
+      have hy : i j y ∈ Set.range (i j) := ⟨y, rfl⟩
+      rw [hrange j] at hy
+      obtain ⟨k, n, hn⟩ := Set.mem_iUnion.1 hy
+      refine hin (k + 1) x ?_
+      rw [hTsucc]
+      exact Or.inr (Set.mem_biUnion (x := ⟨j, i j y⟩) ⟨n, hn⟩ hx)
+    · intro j
+      have : Model.card (U j) = #(Set.range (i j)) := by
+        simp only [Model.card]; exact (mk_range_eq _ (i j).injective).symm
+      rw [this, hrange j]
+      refine (mk_le_of_surjective (f := fun p : Σ k, Set.range (Hf (T k) j) =>
+        (⟨p.2.1, Set.mem_iUnion.2 ⟨p.1, p.2.2⟩⟩ : ↥(⋃ k, Set.range (Hf (T k) j)))) ?_).trans
+        (su_card_sigma_countable (fun k => Set.range (Hf (T k) j)) hχ fun k => ?_)
+      · rintro ⟨a, ha⟩
+        obtain ⟨k, hk⟩ := Set.mem_iUnion.1 ha
+        exact ⟨⟨k, a, hk⟩, rfl⟩
+      · refine mk_range_le.trans ?_
+        have := (Hspec (T k) j).2.2.2
+        simp only [Model.card] at this
+        exact this.trans ((add_le_add ((hslice _ j).trans (hTc k)) hls).trans (add_eq_self hχ).le)
+  have infra_14_2_su_small (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K]
+      (D : MinimalData K) (hD : D.ProductAxioms) {n : ℕ}
+      {L : Set (Finset (Fin n))} (γ χ κ : Cardinal.{u})
+      (A : CardinalAssignment n L γ)
+      (X : GeometricSystem K n L) (PX : X.IsPointed D)
+      (hγ : aleph0 ≤ γ) (hls0 : ls K ≤ D.lam0) (hγ0 : D.lam0 < γ)
+      (hγbasis : ∀ M : PointedModel K D, K.Mem M.M → γ ≤ Model.card M.M →
+        ∀ Q : Set M.M.carrier,
+          (∀ F : Set M.M.carrier, F.Finite → F ⊆ Q → pointIndep D M.M M.copy F) →
+          {x | InPointSet D M.M M.copy x} = PointClosureOf (pointIndep D M.M M.copy) Q →
+          #Q = Model.card M.M)
+      (hχ : γ ≤ χ) (hχκ : χ < κ)
+      (hsmall : ∀ s, s ∈ L → A.kappa s < κ → A.kappa s ≤ χ)
+      (HX : ∀ s, s ∈ L → Set (X.vertex s).carrier)
+      (hcard : ∀ s (hs : s ∈ L), #(HX s hs) = A.kappa s)
+      (hspanX : ∀ t, X.inP t = PointClosureOf (X.indep t)
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y})
+      (hbasX : PX.IsBasisPartition HX) :
+      ∀ t, Model.card (X.vertex t) < κ → Model.card (X.vertex t) ≤ χ := by
+    classical
+    intro t hlt
+    by_cases hγt : γ ≤ Model.card (X.vertex t)
+    swap
+    · exact (le_of_lt (not_le.1 hγt)).trans hχ
+    let Q : Set (X.vertex t).carrier :=
+      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ HX s hs ∧ X.le hst z = y}
+    have hXmem : K.Mem (X.vertex t) := X.inK t
+    have hcardt : D.lam0 ≤ Model.card (X.vertex t) := hγ0.le.trans hγt
+    let PM : PointedModel K D := ⟨X.vertex t, PX.copy t, PX.copy_strong t, PX.copy_delta t⟩
+    have hQind : ∀ F : Set (X.vertex t).carrier, F.Finite → F ⊆ Q →
+        pointIndep D (X.vertex t) (PX.copy t) F := by
+      intro F hF hFQ
+      refine (infra_pm_indep_map K D hD (X.vertex t) (PX.copy t) hXmem (PX.copy_strong t) hcardt
+        hls0 (X.vertex Finset.univ) (PX.copy Finset.univ) (X.le (Finset.subset_univ t))
+        (X.inK _) (PX.copy_strong _) (X.le_strong _) (PX.copy_comm _) F).2 ?_
+      refine hbasX.2 _ (hF.image _) ?_
+      rintro _ ⟨y, hy, rfl⟩
+      obtain ⟨s, hs, hst, z, hz, rfl⟩ := hFQ hy
+      exact ⟨s, hs, z, hz, congrArg (fun e => e z) (X.le_trans hst (Finset.subset_univ t))⟩
+    have hind : X.indep t = pointIndep D (X.vertex t) (PX.copy t) :=
+      funext fun S => propext (PX.indep_eq t S)
+    have hspan : {x | InPointSet D (X.vertex t) (PX.copy t) x} =
+        PointClosureOf (pointIndep D (X.vertex t) (PX.copy t)) Q := by
+      rw [← PX.inP_eq t, hspanX t, hind]
+    have hQ : #Q = Model.card (X.vertex t) := hγbasis PM hXmem hγt Q hQind hspan
+    have hlow : ∀ s (hs : s ∈ L), s ⊆ t → A.kappa s ≤ χ := by
+      intro s hs hst
+      have h1 : #(HX s hs) ≤ #Q :=
+        mk_le_of_injective (f := fun z : HX s hs => (⟨X.le hst z, s, hs, hst, z, z.2, rfl⟩ : Q))
+          (fun a b hab => Subtype.ext ((X.le hst).injective (congrArg Subtype.val hab)))
+      have hk : A.kappa s < κ := by
+        rw [← hcard s hs]; exact (h1.trans hQ.le).trans_lt hlt
+      exact hsmall s hs hk
+    rw [← hQ]
+    refine (mk_le_of_surjective (f := fun p : Σ s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L},
+        HX s.1 s.2.2 => (⟨X.le p.1.2.1 p.2.1, p.1.1, p.1.2.2, p.1.2.1, p.2.1, p.2.2, rfl⟩ : Q))
+        ?_).trans (su_card_sigma (fun s : {s : Finset (Fin n) // s ⊆ t ∧ s ∈ L} => HX s.1 s.2.2)
+        (hγ.trans hχ) fun s => (hcard s.1 s.2.2).le.trans (hlow s.1 s.2.2 s.2.1))
+    rintro ⟨_, s, hs, hst, z, hz, rfl⟩
+    exact ⟨⟨⟨s, hst, hs⟩, z, hz⟩, rfl⟩
   classical
   have hχ0 : aleph0 ≤ χ := hγ.trans hχ
   have hlsχ : ls K ≤ χ := hls0.trans (hγ0.le.trans hχ)

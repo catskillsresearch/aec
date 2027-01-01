@@ -200,87 +200,6 @@ theorem CubeScheme.exact_step {K : AbstractElementaryClass.{u}} {n : ℕ} (C : C
   exact C.W.diagramEq_swap
     (C.W.diagramEq_of_common_extension J Kf Star toJ htoJ toK htoK _ _ hlen hlen hlen h6)
 
-theorem infra_9_8_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
-    (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
-    {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
-    ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
-      ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (hT.1 hμ))
-        (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
-        IsBoundaryIso h → h.PreservesMarks C →
-        ∃ e : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Kf),
-          C.W.IsStructIso (X := J) (Y := Kf) e ∧
-          ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
-            e.onVertex ⟨s⟩ x = h.onFace hs x := by
-  classical
-  cases n with
-  | zero =>
-      refine ⟨C.W.eligible, hC.eligible, ?_⟩
-      intro μ hμ J Kf h hh hmarks
-      have hμinf : ℵ₀ ≤ μ := (hC.working μ hμ).infinite
-      have hμpos : 0 < μ := aleph0_pos.trans_le hμinf
-      let xs : PEmpty.{u + 1} → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hμ J) :=
-        fun i => PEmpty.elim i
-      let ys : PEmpty.{u + 1} → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hμ Kf) :=
-        fun i => PEmpty.elim i
-      have hdiag : C.W.DiagramEq (X := J) (Y := Kf) xs ys :=
-        C.W.diagram_empty J Kf
-      have hα : #(PEmpty.{u + 1}) < μ := by simpa using hμpos
-      obtain ⟨e, he, _⟩ := (C.W.diagram_iso J Kf xs ys hα).mp hdiag
-      refine ⟨e, he, ?_⟩
-      intro s hs x
-      apply False.elim
-      apply hs
-      ext i
-      exact Fin.elim0 i
-  | succ n =>
-      obtain ⟨T₁, hT₁, H₁⟩ := infra_9_5_9_6_paired K hIter hC
-      obtain ⟨T₂, hT₂, H₂⟩ := infra_9_7_above K (n + 1) C hC hIter
-      obtain ⟨G, T₃, hT₃, hGle, H₃⟩ :=
-        designated_testing C.W hC.package hC.eligible {v | IsProper v.down}
-      obtain ⟨T₄, hT₄, H₄⟩ := exact_back_and_forth C.W hC.package hC.eligible
-      have hT : EligibleSubclass C.W.eligible (((T₁ ∩ T₂) ∩ T₃) ∩ T₄) :=
-        ((hT₁.inter hT₂).inter hT₃).inter hT₄
-      refine ⟨((T₁ ∩ T₂) ∩ T₃) ∩ T₄, hT, ?_⟩
-      intro μ hμT J Kf h hiso hm
-      have hμ : μ ∈ C.W.eligible := hT.1 hμT
-      obtain ⟨hjoint, hcompl⟩ := H₁ μ hμ hμT.1.1.1
-      obtain ⟨hμ0, hGμ, htest⟩ := H₃ μ hμ hμT.1.2
-      have hfix : C.FixingAt hμ := fun J α z σ hα hσ hσμ => H₂ μ hμT.1.1.2 J z σ hα hσ hσμ
-      -- the inverse boundary isomorphism
-      obtain ⟨g, hg⟩ := BoundaryMap.factor (C.boundaryMap (SystemArrow.refl (C.W.asSystem hμ Kf))) h
-        (fun {s} hs x => (hiso hs).2 x)
-      have hhg : ∀ {s : Set (Fin (n + 1))} (hs : IsProper s) x,
-          h.onFace hs (g.onFace hs x) = x := fun hs x => hg hs x
-      have hgh : ∀ {s : Set (Fin (n + 1))} (hs : IsProper s) x,
-          g.onFace hs (h.onFace hs x) = x := fun hs x => (h.onFace hs).injective (hhg hs _)
-      have hgiso : IsBoundaryIso g := fun {s} hs =>
-        ⟨(g.onFace hs).injective, fun y => ⟨h.onFace hs y, hgh hs y⟩⟩
-      have hgm : g.PreservesMarks C := hm.of_leftInverse hhg
-      have forth : ExactStepAt C.W J Kf
-          (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.1 x.2)
-          (fun x : BoundaryElt (C.faces hμ J) =>
-            C.boundaryOcc Kf x.1.1 (h.onFace x.1.2 x.2)) :=
-        C.exact_step hμ0 hGle hGμ htest hcompl hfix J Kf h hiso hm
-      have forth' : ExactStepAt C.W Kf J
-          (fun y : BoundaryElt (C.faces hμ Kf) => C.boundaryOcc Kf y.1.1 y.2)
-          (fun y : BoundaryElt (C.faces hμ Kf) =>
-            C.boundaryOcc J y.1.1 (g.onFace y.1.2 y.2)) :=
-        C.exact_step hμ0 hGle hGμ htest hcompl hfix Kf J g hgiso hgm
-      have back : ExactBackStepAt C.W J Kf
-          (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.1 x.2)
-          (fun x : BoundaryElt (C.faces hμ J) =>
-            C.boundaryOcc Kf x.1.1 (h.onFace x.1.2 x.2)) := forth'.back
-        (fun y : BoundaryElt (C.faces hμ Kf) =>
-          ⟨(⟨y.1, g.onFace y.1.2 y.2⟩ : BoundaryElt (C.faces hμ J)), rfl,
-            congrArg (C.boundaryOcc Kf y.1.1) (hhg y.1.2 y.2)⟩)
-        (fun x : BoundaryElt (C.faces hμ J) =>
-          ⟨(⟨x.1, h.onFace x.1.2 x.2⟩ : BoundaryElt (C.faces hμ Kf)),
-            congrArg (C.boundaryOcc J x.1.1) (hgh x.1.2 x.2), rfl⟩)
-      obtain ⟨e, he, hsurj, hext⟩ := H₄ μ hμ hμT.2 J Kf _ _ forth back
-        (fun u hβ => hjoint J Kf h hm (fun i => u i) hβ)
-      refine ⟨e, (hC.componentwiseIso J Kf e).2
-        ⟨he, fun v => ⟨(e.onVertex v).injective, hsurj v⟩⟩, fun s hs x => ?_⟩
-      exact eq_of_heq (Sigma.mk.inj_iff.mp (hext ⟨⟨s, hs⟩, x⟩)).2
 
 end
 end AEC
@@ -315,6 +234,87 @@ theorem infra_9_8_remaining (K : AbstractElementaryClass.{u}) [CategoricalUnboun
           C.W.IsStructIso (X := J) (Y := Kf) e ∧
           ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
             e.onVertex ⟨s⟩ x = h.onFace hs x := by
+  have infra_9_8_above (K : AbstractElementaryClass.{u}) [CategoricalUnbounded K] (n : ℕ) (C : CubeScheme K n)
+      (hC : C.IsMarked) {W : WorkingScheme K oneVertexShape} {r : StationaryPrescription K _ W}
+      {p : StationaryPrescription K _ C.W} (hIter : CubeScheme.IteratedIncrement W r n C p) :
+      ∃ T, ∃ hT : EligibleSubclass C.W.eligible T,
+        ∀ μ (hμ : μ ∈ T) (J Kf : C.W.Object μ (hT.1 hμ))
+          (h : BoundaryMap K (C.faces _ J) (C.faces _ Kf)),
+          IsBoundaryIso h → h.PreservesMarks C →
+          ∃ e : SystemArrow K (cubeShape.{u} n) (C.W.asSystem _ J) (C.W.asSystem _ Kf),
+            C.W.IsStructIso (X := J) (Y := Kf) e ∧
+            ∀ (s : Set (Fin n)) (hs : IsProper s) (x : ((C.faces _ J).obj s).carrier),
+              e.onVertex ⟨s⟩ x = h.onFace hs x := by
+    classical
+    cases n with
+    | zero =>
+        refine ⟨C.W.eligible, hC.eligible, ?_⟩
+        intro μ hμ J Kf h hh hmarks
+        have hμinf : ℵ₀ ≤ μ := (hC.working μ hμ).infinite
+        have hμpos : 0 < μ := aleph0_pos.trans_le hμinf
+        let xs : PEmpty.{u + 1} → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hμ J) :=
+          fun i => PEmpty.elim i
+        let ys : PEmpty.{u + 1} → Occurrence K (cubeShape.{u} 0) (C.W.asSystem hμ Kf) :=
+          fun i => PEmpty.elim i
+        have hdiag : C.W.DiagramEq (X := J) (Y := Kf) xs ys :=
+          C.W.diagram_empty J Kf
+        have hα : #(PEmpty.{u + 1}) < μ := by simpa using hμpos
+        obtain ⟨e, he, _⟩ := (C.W.diagram_iso J Kf xs ys hα).mp hdiag
+        refine ⟨e, he, ?_⟩
+        intro s hs x
+        apply False.elim
+        apply hs
+        ext i
+        exact Fin.elim0 i
+    | succ n =>
+        obtain ⟨T₁, hT₁, H₁⟩ := infra_9_5_9_6_paired K hIter hC
+        obtain ⟨T₂, hT₂, H₂⟩ := infra_9_7_above K (n + 1) C hC hIter
+        obtain ⟨G, T₃, hT₃, hGle, H₃⟩ :=
+          designated_testing C.W hC.package hC.eligible {v | IsProper v.down}
+        obtain ⟨T₄, hT₄, H₄⟩ := exact_back_and_forth C.W hC.package hC.eligible
+        have hT : EligibleSubclass C.W.eligible (((T₁ ∩ T₂) ∩ T₃) ∩ T₄) :=
+          ((hT₁.inter hT₂).inter hT₃).inter hT₄
+        refine ⟨((T₁ ∩ T₂) ∩ T₃) ∩ T₄, hT, ?_⟩
+        intro μ hμT J Kf h hiso hm
+        have hμ : μ ∈ C.W.eligible := hT.1 hμT
+        obtain ⟨hjoint, hcompl⟩ := H₁ μ hμ hμT.1.1.1
+        obtain ⟨hμ0, hGμ, htest⟩ := H₃ μ hμ hμT.1.2
+        have hfix : C.FixingAt hμ := fun J α z σ hα hσ hσμ => H₂ μ hμT.1.1.2 J z σ hα hσ hσμ
+        -- the inverse boundary isomorphism
+        obtain ⟨g, hg⟩ := BoundaryMap.factor (C.boundaryMap (SystemArrow.refl (C.W.asSystem hμ Kf))) h
+          (fun {s} hs x => (hiso hs).2 x)
+        have hhg : ∀ {s : Set (Fin (n + 1))} (hs : IsProper s) x,
+            h.onFace hs (g.onFace hs x) = x := fun hs x => hg hs x
+        have hgh : ∀ {s : Set (Fin (n + 1))} (hs : IsProper s) x,
+            g.onFace hs (h.onFace hs x) = x := fun hs x => (h.onFace hs).injective (hhg hs _)
+        have hgiso : IsBoundaryIso g := fun {s} hs =>
+          ⟨(g.onFace hs).injective, fun y => ⟨h.onFace hs y, hgh hs y⟩⟩
+        have hgm : g.PreservesMarks C := hm.of_leftInverse hhg
+        have forth : ExactStepAt C.W J Kf
+            (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.1 x.2)
+            (fun x : BoundaryElt (C.faces hμ J) =>
+              C.boundaryOcc Kf x.1.1 (h.onFace x.1.2 x.2)) :=
+          C.exact_step hμ0 hGle hGμ htest hcompl hfix J Kf h hiso hm
+        have forth' : ExactStepAt C.W Kf J
+            (fun y : BoundaryElt (C.faces hμ Kf) => C.boundaryOcc Kf y.1.1 y.2)
+            (fun y : BoundaryElt (C.faces hμ Kf) =>
+              C.boundaryOcc J y.1.1 (g.onFace y.1.2 y.2)) :=
+          C.exact_step hμ0 hGle hGμ htest hcompl hfix Kf J g hgiso hgm
+        have back : ExactBackStepAt C.W J Kf
+            (fun x : BoundaryElt (C.faces hμ J) => C.boundaryOcc J x.1.1 x.2)
+            (fun x : BoundaryElt (C.faces hμ J) =>
+              C.boundaryOcc Kf x.1.1 (h.onFace x.1.2 x.2)) := forth'.back
+          (fun y : BoundaryElt (C.faces hμ Kf) =>
+            ⟨(⟨y.1, g.onFace y.1.2 y.2⟩ : BoundaryElt (C.faces hμ J)), rfl,
+              congrArg (C.boundaryOcc Kf y.1.1) (hhg y.1.2 y.2)⟩)
+          (fun x : BoundaryElt (C.faces hμ J) =>
+            ⟨(⟨x.1, h.onFace x.1.2 x.2⟩ : BoundaryElt (C.faces hμ Kf)),
+              congrArg (C.boundaryOcc J x.1.1) (hgh x.1.2 x.2), rfl⟩)
+        obtain ⟨e, he, hsurj, hext⟩ := H₄ μ hμ hμT.2 J Kf _ _ forth back
+          (fun u hβ => hjoint J Kf h hm (fun i => u i) hβ)
+        refine ⟨e, (hC.componentwiseIso J Kf e).2
+          ⟨he, fun v => ⟨(e.onVertex v).injective, hsurj v⟩⟩, fun s hs x => ?_⟩
+        exact eq_of_heq (Sigma.mk.inj_iff.mp (hext ⟨⟨s, hs⟩, x⟩)).2
   exact infra_9_8_above K n C hC hIter
 
 end

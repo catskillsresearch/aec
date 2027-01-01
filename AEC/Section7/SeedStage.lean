@@ -141,10 +141,6 @@ def infra_78_anchorSet {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈
     (seq : ApproximationSequence p) : Set ν.ord.ToType :=
   Set.range (fun ik : seq.κIndex × p.idx => (seq.family ik.1 ik.2).2)
 
-theorem infra_78_anchorSet_card {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
-    {X : P.scheme.Object ν hν} {p : TupleOver K oneVertexShape P.scheme hν X}
-    (seq : ApproximationSequence p) : #(infra_78_anchorSet seq) < ν :=
-  Cardinal.mk_range_le.trans_lt seq.concat_bounded
 
 /-- The anchors pushed into `X_0` along `ι0` (the `X`-side seeds `ι(I_p)`). -/
 def infra_78_anchorImage {P : SingleModelData K} {ν κ : Cardinal.{u}} {hν : ν ∈ P.eligible}
@@ -202,6 +198,10 @@ theorem infra_78_seed_stage (P : SingleModelData K) (σ : Cardinal.{u}) (hσ : �
         ∃ y', (Sum.inr y' : κ.ord.ToType ⊕ κ.ord.ToType) ∈
           (infra_78_seedStage ρ hℓel X0 Y0 p0 hp0 id b0
             (infra_78_seedSet (infra_78_anchorImage ι0 seq) b0 y)).e.R := by
+  have infra_78_anchorSet_card {P : SingleModelData K} {ν : Cardinal.{u}} {hν : ν ∈ P.eligible}
+      {X : P.scheme.Object ν hν} {p : TupleOver K oneVertexShape P.scheme hν X}
+      (seq : ApproximationSequence p) : #(infra_78_anchorSet seq) < ν :=
+    Cardinal.mk_range_le.trans_lt seq.concat_bounded
   classical
   obtain ⟨X0, Y0, ι0, p0, hp0, b0, hD, hT⟩ :=
     infra_78_seed_lift P σ hσ hν hrec hσν hκ hrecκ hνκ X p hpν hidx

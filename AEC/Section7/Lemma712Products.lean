@@ -261,8 +261,6 @@ theorem infra_712_sg_congr_left {t1 t2 : TupleOver K oneVertexShape P.scheme hμ
     {f f' : t1.idx ≃ ι} {g : t2.idx ≃ ι} (h : SameGaloisType t1 t2 f g)
     (hf : ∀ x, f x = f' x) : SameGaloisType t1 t2 f' g := Equiv.ext hf ▸ h
 
-theorem infra_712_card_le_fin {α : Type u} [Finite α] (hμ : μ ∈ P.eligible) : #α ≤ μ :=
-  (Cardinal.lt_aleph0_of_finite _).le.trans (P.aleph0_le hμ)
 
 /-- **List products, last entry of an injective selection (proved, cycle 87).** -/
 theorem infra_712_products_L_snoc (h0 : μ ∈ recursionClosedLevels P ℵ₀)
@@ -270,6 +268,8 @@ theorem infra_712_products_L_snoc (h0 : μ ∈ recursionClosedLevels P ℵ₀)
     (n : ℕ) (ixs : Fin (n + 1) → L.δ) (hinj : Function.Injective ixs) :
     IsProductTied (L.one (ixs (Fin.last n))) (L.subConcat n (fun s => ixs s.castSucc))
       (L.consJoint (ixs (Fin.last n)) n (fun s => ixs s.castSucc)) (Equiv.refl _) := by
+  have infra_712_card_le_fin {α : Type u} [Finite α] (hμ : μ ∈ P.eligible) : #α ≤ μ :=
+    (Cardinal.lt_aleph0_of_finite _).le.trans (P.aleph0_le hμ)
   classical
   have hfe := L.finite_each
   have hfS : ∀ m (jx : Fin m → L.δ), Finite (Σ s, (L.one (jx s)).idx) := fun m jx =>

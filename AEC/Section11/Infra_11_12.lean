@@ -713,62 +713,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_cu_indep {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} {PU : U.IsPointed D}
-    {PY : Y.IsPointed D} (h : PointedSystemMap PU PY) (hU : U.LargeVertices D)
-    (Q : ∀ s, s ∈ L → Set (Y.vertex s).carrier) (hQ : Y.IsWitnessingPartition Q)
-    (P : ∀ s, s ∈ L → Set (U.vertex s).carrier)
-    (hPQ : ∀ s hs, h.onVertex s '' P s hs ⊆ Q s hs) :
-    (∀ s (hs : s ∈ L) t (ht : t ∈ L), s ≠ t →
-      Disjoint (U.le (Finset.subset_univ s) '' P s hs) (U.le (Finset.subset_univ t) '' P t ht)) ∧
-    (∀ F : Set (U.vertex Finset.univ).carrier, F.Finite →
-      F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ P s hs ∧ U.le (Finset.subset_univ s) z = y} →
-      U.indep Finset.univ F) := by
-  have hYL : Y.LargeVertices D := by
-    intro t
-    exact (hU t).trans (Cardinal.mk_le_of_injective (h.onVertex t).injective)
-  have hcomm : ∀ s (z : (U.vertex s).carrier),
-      h.onVertex Finset.univ (U.le (Finset.subset_univ s) z) =
-        Y.le (Finset.subset_univ s) (h.onVertex s z) := by
-    intro s z
-    simpa only [Language.Embedding.comp_apply] using
-      DFunLike.congr_fun (h.comm (Finset.subset_univ s)) z
-  constructor
-  · intro s hs t ht hne
-    refine Set.disjoint_left.2 ?_
-    rintro z ⟨a, ha, rfl⟩ ⟨b, hb, heq⟩
-    have haQ : h.onVertex s a ∈ Q s hs := hPQ s hs ⟨a, ha, rfl⟩
-    have hbQ : h.onVertex t b ∈ Q t ht := hPQ t ht ⟨b, hb, rfl⟩
-    have heqTop : Y.le (Finset.subset_univ s) (h.onVertex s a) =
-        Y.le (Finset.subset_univ t) (h.onVertex t b) := by
-      calc
-        Y.le (Finset.subset_univ s) (h.onVertex s a) =
-            h.onVertex Finset.univ (U.le (Finset.subset_univ s) a) :=
-          (hcomm s a).symm
-        _ = h.onVertex Finset.univ (U.le (Finset.subset_univ t) b) :=
-          congrArg (h.onVertex Finset.univ) heq.symm
-        _ = Y.le (Finset.subset_univ t) (h.onVertex t b) :=
-          hcomm t b
-    exact Set.disjoint_left.1 (hQ.1 s hs t ht hne)
-      ⟨h.onVertex s a, haQ, rfl⟩ ⟨h.onVertex t b, hbQ, heqTop.symm⟩
-  · intro F hF hFsub
-    have hImageSub :
-        h.onVertex Finset.univ '' F ⊆
-          {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ Q s hs ∧
-            Y.le (Finset.subset_univ s) z = y} := by
-      rintro _ ⟨x, hx, rfl⟩
-      obtain ⟨s, hs, z, hz, rfl⟩ := hFsub hx
-      refine ⟨s, hs, h.onVertex s z, hPQ s hs ⟨z, hz, rfl⟩, ?_⟩
-      exact (hcomm s z).symm
-    have hTargetIndep : Y.indep Finset.univ (h.onVertex Finset.univ '' F) :=
-      hQ.2.1 _ (hF.image (h.onVertex Finset.univ)) hImageSub
-    apply (PU.indep_eq Finset.univ F).2
-    exact (pointIndep_map_iff K D hD (U.vertex Finset.univ) (Y.vertex Finset.univ)
-      (PU.copy Finset.univ) (PY.copy Finset.univ) (h.onVertex Finset.univ)
-      (U.inK Finset.univ) (Y.inK Finset.univ) (PU.copy_strong Finset.univ)
-      (h.onVertex_strong Finset.univ) (h.pointed Finset.univ) (hU Finset.univ) hls0 F).2
-      ((PY.indep_eq Finset.univ _).1 hTargetIndep)
 
 end
 end AEC
@@ -797,29 +741,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_cu_reflect {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} {PU : U.IsPointed D}
-    {PY : Y.IsPointed D} (h : PointedSystemMap PU PY) (hU : U.LargeVertices D)
-    (hY : Y.LargeVertices D) (t : Finset (Fin n)) {B : Set (U.vertex t).carrier}
-    (hB : B ⊆ U.inP t) {z : (U.vertex t).carrier}
-    (hz : h.onVertex t z ∈ PointClosureOf (Y.indep t) (h.onVertex t '' B)) :
-    z ∈ PointClosureOf (U.indep t) B := by
-  have hBimage : h.onVertex t '' B ⊆ Y.inP t := by
-    rintro _ ⟨x, hx, rfl⟩
-    rw [PY.inP_eq t]
-    exact point_image K D hD (U.vertex t) (Y.vertex t) (PU.copy t) (PY.copy t)
-      (h.onVertex t) (U.inK t) (Y.inK t) (PU.copy_strong t) (h.onVertex_strong t)
-      (h.pointed t) (by simpa only [PU.inP_eq t, Set.mem_ofPred_eq] using hB hx)
-  have htarget :
-      h.onVertex t z ∈ (PY.mat hD hls0 hY t).closure (h.onVertex t '' B) := by
-    rw [← PY.pcl_eq hD hls0 hY t hBimage]
-    exact hz
-  have hsource : z ∈ (PU.mat hD hls0 hU t).closure B := by
-    rw [h.toEmb.mat_comap hD hls0 hU hY t, Matroid.comap_closure_eq]
-    exact htarget
-  rw [PU.pcl_eq hD hls0 hU t hB]
-  exact hsource
 
 end
 end AEC
@@ -848,84 +769,6 @@ set_option linter.unusedVariables false
 
 open FirstOrder Cardinal
 
-theorem infra_11_12_cu_span {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
-    {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
-    {L : Set (Finset (Fin n))} {U : GeometricSystem K n L} (PU : U.IsPointed D)
-    (hU : U.LargeVertices D) (P : ∀ s, s ∈ L → Set (U.vertex s).carrier)
-    (hP : ∀ s hs, P s hs ⊆ U.inP s)
-    (hcl : ∀ s (hs : s ∈ L) z, z ∈ U.piece s hs → z ∈ PointClosureOf (U.indep s)
-      {y | ∃ r, ∃ hr : r ∈ L, ∃ hrs : r ⊆ s, ∃ w, w ∈ P r hr ∧ U.le hrs w = y}) :
-    ∀ t, U.inP t = PointClosureOf (U.indep t)
-      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ P s hs ∧ U.le hst z = y} := by
-  have pointMap : ∀ {s t : Finset (Fin n)} (hst : s ⊆ t) {x : (U.vertex s).carrier},
-      x ∈ U.inP s → U.le hst x ∈ U.inP t := by
-    intro s t hst x hx
-    have hxPoint : InPointSet D (U.vertex s) (PU.copy s) x := by
-      simpa only [PU.inP_eq s, Set.mem_ofPred_eq] using hx
-    have hmap := point_image K D hD (U.vertex s) (U.vertex t) (PU.copy s) (PU.copy t)
-      (U.le hst) (U.inK s) (U.inK t) (PU.copy_strong s) (U.le_strong hst)
-      (PU.copy_comm hst) hxPoint
-    simpa only [PU.inP_eq t, Set.mem_ofPred_eq] using hmap
-  intro t
-  let newPieces : Set (U.vertex t).carrier :=
-    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ P s hs ∧ U.le hst z = y}
-  let oldPieces : Set (U.vertex t).carrier :=
-    {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ U.piece s hs ∧ U.le hst z = y}
-  have hNewPoint : newPieces ⊆ U.inP t := by
-    rintro y ⟨s, hs, hst, z, hz, rfl⟩
-    exact pointMap hst (hP s hs hz)
-  have hOldPoint : oldPieces ⊆ U.inP t := by
-    rintro y ⟨s, hs, hst, z, hz, rfl⟩
-    have hzClosure := hcl s hs z hz
-    have hzIndependent : U.indep s {z} := hzClosure.1
-    have hzPoint : InPointSet D (U.vertex s) (PU.copy s) z :=
-      (pointIndep_singleton_iff D hD (U.vertex s) (PU.copy s) (U.inK s) z).1
-        ((PU.indep_eq s {z}).1 hzIndependent)
-    have hzInP : z ∈ U.inP s := by
-      simpa only [PU.inP_eq s, Set.mem_ofPred_eq] using hzPoint
-    exact pointMap hst hzInP
-  have hSpanOld : U.inP t = (PU.mat hD hls0 hU t).closure oldPieces := by
-    calc
-      U.inP t = PointClosureOf (U.indep t) oldPieces := by
-        simpa only [oldPieces] using (PU.piece_witnessing.2.2 t)
-      _ = (PU.mat hD hls0 hU t).closure oldPieces :=
-        PU.pcl_eq hD hls0 hU t hOldPoint
-  have hOldToNew : oldPieces ⊆ (PU.mat hD hls0 hU t).closure newPieces := by
-    rintro y ⟨s, hs, hst, z, hz, rfl⟩
-    let localPieces : Set (U.vertex s).carrier :=
-      {x | ∃ r, ∃ hr : r ∈ L, ∃ hrs : r ⊆ s, ∃ w, w ∈ P r hr ∧ U.le hrs w = x}
-    have hLocalPoint : localPieces ⊆ U.inP s := by
-      rintro x ⟨r, hr, hrs, w, hw, rfl⟩
-      exact pointMap hrs (hP r hr hw)
-    have hzLocal : z ∈ (PU.mat hD hls0 hU s).closure localPieces := by
-      rw [← PU.pcl_eq hD hls0 hU s hLocalPoint]
-      exact hcl s hs z hz
-    have hMapClosure :
-        U.le hst '' (PU.mat hD hls0 hU s).closure localPieces ⊆
-          (PU.mat hD hls0 hU t).closure (U.le hst '' localPieces) := by
-      rw [PU.mat_le hD hls0 hU hst]
-      exact Matroid.image_closure_comap _ _ _
-    have hMapPieces : U.le hst '' localPieces ⊆ newPieces := by
-      rintro x ⟨w, hw, rfl⟩
-      obtain ⟨r, hr, hrs, v, hv, rfl⟩ := hw
-      exact ⟨r, hr, hrs.trans hst, v, hv, (U.le_le_apply hrs hst (hrs.trans hst) v).symm⟩
-    exact (PU.mat hD hls0 hU t).closure_subset_closure hMapPieces
-      (hMapClosure ⟨z, hzLocal, rfl⟩)
-  have hNewToOld : newPieces ⊆ (PU.mat hD hls0 hU t).closure oldPieces := by
-    intro y hy
-    rw [← hSpanOld]
-    exact hNewPoint hy
-  have hClosures :
-      (PU.mat hD hls0 hU t).closure oldPieces =
-        (PU.mat hD hls0 hU t).closure newPieces := by
-    apply le_antisymm
-    · exact (PU.mat hD hls0 hU t).closure_subset_closure_of_subset_closure hOldToNew
-    · exact (PU.mat hD hls0 hU t).closure_subset_closure_of_subset_closure hNewToOld
-  calc
-    U.inP t = (PU.mat hD hls0 hU t).closure oldPieces := hSpanOld
-    _ = (PU.mat hD hls0 hU t).closure newPieces := hClosures
-    _ = PointClosureOf (U.indep t) newPieces :=
-      (PU.pcl_eq hD hls0 hU t hNewPoint).symm
 
 end
 end AEC
@@ -1957,6 +1800,163 @@ theorem infra_11_12_ch_union (K : AbstractElementaryClass.{u}) (S : SystemShape.
         (∀ t x, ∃ x', h.onVertex t x' = (a 0).h.onVertex t x) ∧
         complementTotal extra ≤ κ ∧
         ∀ s hs, h.onVertex s '' extra s hs ⊆ Q s hs \ f.onVertex s '' (Gd.G X).piece s hs := by
+  have infra_11_12_cu_indep {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+      {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} {PU : U.IsPointed D}
+      {PY : Y.IsPointed D} (h : PointedSystemMap PU PY) (hU : U.LargeVertices D)
+      (Q : ∀ s, s ∈ L → Set (Y.vertex s).carrier) (hQ : Y.IsWitnessingPartition Q)
+      (P : ∀ s, s ∈ L → Set (U.vertex s).carrier)
+      (hPQ : ∀ s hs, h.onVertex s '' P s hs ⊆ Q s hs) :
+      (∀ s (hs : s ∈ L) t (ht : t ∈ L), s ≠ t →
+        Disjoint (U.le (Finset.subset_univ s) '' P s hs) (U.le (Finset.subset_univ t) '' P t ht)) ∧
+      (∀ F : Set (U.vertex Finset.univ).carrier, F.Finite →
+        F ⊆ {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ P s hs ∧ U.le (Finset.subset_univ s) z = y} →
+        U.indep Finset.univ F) := by
+    have hYL : Y.LargeVertices D := by
+      intro t
+      exact (hU t).trans (Cardinal.mk_le_of_injective (h.onVertex t).injective)
+    have hcomm : ∀ s (z : (U.vertex s).carrier),
+        h.onVertex Finset.univ (U.le (Finset.subset_univ s) z) =
+          Y.le (Finset.subset_univ s) (h.onVertex s z) := by
+      intro s z
+      simpa only [Language.Embedding.comp_apply] using
+        DFunLike.congr_fun (h.comm (Finset.subset_univ s)) z
+    constructor
+    · intro s hs t ht hne
+      refine Set.disjoint_left.2 ?_
+      rintro z ⟨a, ha, rfl⟩ ⟨b, hb, heq⟩
+      have haQ : h.onVertex s a ∈ Q s hs := hPQ s hs ⟨a, ha, rfl⟩
+      have hbQ : h.onVertex t b ∈ Q t ht := hPQ t ht ⟨b, hb, rfl⟩
+      have heqTop : Y.le (Finset.subset_univ s) (h.onVertex s a) =
+          Y.le (Finset.subset_univ t) (h.onVertex t b) := by
+        calc
+          Y.le (Finset.subset_univ s) (h.onVertex s a) =
+              h.onVertex Finset.univ (U.le (Finset.subset_univ s) a) :=
+            (hcomm s a).symm
+          _ = h.onVertex Finset.univ (U.le (Finset.subset_univ t) b) :=
+            congrArg (h.onVertex Finset.univ) heq.symm
+          _ = Y.le (Finset.subset_univ t) (h.onVertex t b) :=
+            hcomm t b
+      exact Set.disjoint_left.1 (hQ.1 s hs t ht hne)
+        ⟨h.onVertex s a, haQ, rfl⟩ ⟨h.onVertex t b, hbQ, heqTop.symm⟩
+    · intro F hF hFsub
+      have hImageSub :
+          h.onVertex Finset.univ '' F ⊆
+            {y | ∃ s, ∃ hs : s ∈ L, ∃ z, z ∈ Q s hs ∧
+              Y.le (Finset.subset_univ s) z = y} := by
+        rintro _ ⟨x, hx, rfl⟩
+        obtain ⟨s, hs, z, hz, rfl⟩ := hFsub hx
+        refine ⟨s, hs, h.onVertex s z, hPQ s hs ⟨z, hz, rfl⟩, ?_⟩
+        exact (hcomm s z).symm
+      have hTargetIndep : Y.indep Finset.univ (h.onVertex Finset.univ '' F) :=
+        hQ.2.1 _ (hF.image (h.onVertex Finset.univ)) hImageSub
+      apply (PU.indep_eq Finset.univ F).2
+      exact (pointIndep_map_iff K D hD (U.vertex Finset.univ) (Y.vertex Finset.univ)
+        (PU.copy Finset.univ) (PY.copy Finset.univ) (h.onVertex Finset.univ)
+        (U.inK Finset.univ) (Y.inK Finset.univ) (PU.copy_strong Finset.univ)
+        (h.onVertex_strong Finset.univ) (h.pointed Finset.univ) (hU Finset.univ) hls0 F).2
+        ((PY.indep_eq Finset.univ _).1 hTargetIndep)
+  have infra_11_12_cu_reflect {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+      {L : Set (Finset (Fin n))} {U Y : GeometricSystem K n L} {PU : U.IsPointed D}
+      {PY : Y.IsPointed D} (h : PointedSystemMap PU PY) (hU : U.LargeVertices D)
+      (hY : Y.LargeVertices D) (t : Finset (Fin n)) {B : Set (U.vertex t).carrier}
+      (hB : B ⊆ U.inP t) {z : (U.vertex t).carrier}
+      (hz : h.onVertex t z ∈ PointClosureOf (Y.indep t) (h.onVertex t '' B)) :
+      z ∈ PointClosureOf (U.indep t) B := by
+    have hBimage : h.onVertex t '' B ⊆ Y.inP t := by
+      rintro _ ⟨x, hx, rfl⟩
+      rw [PY.inP_eq t]
+      exact point_image K D hD (U.vertex t) (Y.vertex t) (PU.copy t) (PY.copy t)
+        (h.onVertex t) (U.inK t) (Y.inK t) (PU.copy_strong t) (h.onVertex_strong t)
+        (h.pointed t) (by simpa only [PU.inP_eq t, Set.mem_ofPred_eq] using hB hx)
+    have htarget :
+        h.onVertex t z ∈ (PY.mat hD hls0 hY t).closure (h.onVertex t '' B) := by
+      rw [← PY.pcl_eq hD hls0 hY t hBimage]
+      exact hz
+    have hsource : z ∈ (PU.mat hD hls0 hU t).closure B := by
+      rw [h.toEmb.mat_comap hD hls0 hU hY t, Matroid.comap_closure_eq]
+      exact htarget
+    rw [PU.pcl_eq hD hls0 hU t hB]
+    exact hsource
+  have infra_11_12_cu_span {K : AbstractElementaryClass.{u}} [CategoricalUnbounded K]
+      {D : MinimalData K} (hD : D.ProductAxioms) (hls0 : ls K ≤ D.lam0) {n : ℕ}
+      {L : Set (Finset (Fin n))} {U : GeometricSystem K n L} (PU : U.IsPointed D)
+      (hU : U.LargeVertices D) (P : ∀ s, s ∈ L → Set (U.vertex s).carrier)
+      (hP : ∀ s hs, P s hs ⊆ U.inP s)
+      (hcl : ∀ s (hs : s ∈ L) z, z ∈ U.piece s hs → z ∈ PointClosureOf (U.indep s)
+        {y | ∃ r, ∃ hr : r ∈ L, ∃ hrs : r ⊆ s, ∃ w, w ∈ P r hr ∧ U.le hrs w = y}) :
+      ∀ t, U.inP t = PointClosureOf (U.indep t)
+        {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ P s hs ∧ U.le hst z = y} := by
+    have pointMap : ∀ {s t : Finset (Fin n)} (hst : s ⊆ t) {x : (U.vertex s).carrier},
+        x ∈ U.inP s → U.le hst x ∈ U.inP t := by
+      intro s t hst x hx
+      have hxPoint : InPointSet D (U.vertex s) (PU.copy s) x := by
+        simpa only [PU.inP_eq s, Set.mem_ofPred_eq] using hx
+      have hmap := point_image K D hD (U.vertex s) (U.vertex t) (PU.copy s) (PU.copy t)
+        (U.le hst) (U.inK s) (U.inK t) (PU.copy_strong s) (U.le_strong hst)
+        (PU.copy_comm hst) hxPoint
+      simpa only [PU.inP_eq t, Set.mem_ofPred_eq] using hmap
+    intro t
+    let newPieces : Set (U.vertex t).carrier :=
+      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ P s hs ∧ U.le hst z = y}
+    let oldPieces : Set (U.vertex t).carrier :=
+      {y | ∃ s, ∃ hs : s ∈ L, ∃ hst : s ⊆ t, ∃ z, z ∈ U.piece s hs ∧ U.le hst z = y}
+    have hNewPoint : newPieces ⊆ U.inP t := by
+      rintro y ⟨s, hs, hst, z, hz, rfl⟩
+      exact pointMap hst (hP s hs hz)
+    have hOldPoint : oldPieces ⊆ U.inP t := by
+      rintro y ⟨s, hs, hst, z, hz, rfl⟩
+      have hzClosure := hcl s hs z hz
+      have hzIndependent : U.indep s {z} := hzClosure.1
+      have hzPoint : InPointSet D (U.vertex s) (PU.copy s) z :=
+        (pointIndep_singleton_iff D hD (U.vertex s) (PU.copy s) (U.inK s) z).1
+          ((PU.indep_eq s {z}).1 hzIndependent)
+      have hzInP : z ∈ U.inP s := by
+        simpa only [PU.inP_eq s, Set.mem_ofPred_eq] using hzPoint
+      exact pointMap hst hzInP
+    have hSpanOld : U.inP t = (PU.mat hD hls0 hU t).closure oldPieces := by
+      calc
+        U.inP t = PointClosureOf (U.indep t) oldPieces := by
+          simpa only [oldPieces] using (PU.piece_witnessing.2.2 t)
+        _ = (PU.mat hD hls0 hU t).closure oldPieces :=
+          PU.pcl_eq hD hls0 hU t hOldPoint
+    have hOldToNew : oldPieces ⊆ (PU.mat hD hls0 hU t).closure newPieces := by
+      rintro y ⟨s, hs, hst, z, hz, rfl⟩
+      let localPieces : Set (U.vertex s).carrier :=
+        {x | ∃ r, ∃ hr : r ∈ L, ∃ hrs : r ⊆ s, ∃ w, w ∈ P r hr ∧ U.le hrs w = x}
+      have hLocalPoint : localPieces ⊆ U.inP s := by
+        rintro x ⟨r, hr, hrs, w, hw, rfl⟩
+        exact pointMap hrs (hP r hr hw)
+      have hzLocal : z ∈ (PU.mat hD hls0 hU s).closure localPieces := by
+        rw [← PU.pcl_eq hD hls0 hU s hLocalPoint]
+        exact hcl s hs z hz
+      have hMapClosure :
+          U.le hst '' (PU.mat hD hls0 hU s).closure localPieces ⊆
+            (PU.mat hD hls0 hU t).closure (U.le hst '' localPieces) := by
+        rw [PU.mat_le hD hls0 hU hst]
+        exact Matroid.image_closure_comap _ _ _
+      have hMapPieces : U.le hst '' localPieces ⊆ newPieces := by
+        rintro x ⟨w, hw, rfl⟩
+        obtain ⟨r, hr, hrs, v, hv, rfl⟩ := hw
+        exact ⟨r, hr, hrs.trans hst, v, hv, (U.le_le_apply hrs hst (hrs.trans hst) v).symm⟩
+      exact (PU.mat hD hls0 hU t).closure_subset_closure hMapPieces
+        (hMapClosure ⟨z, hzLocal, rfl⟩)
+    have hNewToOld : newPieces ⊆ (PU.mat hD hls0 hU t).closure oldPieces := by
+      intro y hy
+      rw [← hSpanOld]
+      exact hNewPoint hy
+    have hClosures :
+        (PU.mat hD hls0 hU t).closure oldPieces =
+          (PU.mat hD hls0 hU t).closure newPieces := by
+      apply le_antisymm
+      · exact (PU.mat hD hls0 hU t).closure_subset_closure_of_subset_closure hOldToNew
+      · exact (PU.mat hD hls0 hU t).closure_subset_closure_of_subset_closure hNewToOld
+    calc
+      U.inP t = (PU.mat hD hls0 hU t).closure oldPieces := hSpanOld
+      _ = (PU.mat hD hls0 hU t).closure newPieces := hClosures
+      _ = PointClosureOf (U.indep t) newPieces :=
+        (PU.pcl_eq hD hls0 hU t hNewPoint).symm
   classical
   have hW : μ ∈ W.eligible := Tail.mem hT hμ
   -- the ω-chain of rounds and its union (aec.tex 4542 "In the union")

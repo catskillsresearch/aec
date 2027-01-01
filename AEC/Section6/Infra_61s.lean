@@ -143,83 +143,6 @@ theorem orbPosCode_cmp {I : Type u} [LinearOrder I] [WellFoundedLT I] (P : Set I
   · subst hzp
     rw [← hin h hp]
 
-theorem infra_61s_profile_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
-    {F : TermTemplate K S} (fs : F.FiniteSupport) {ι I : Type u} [LinearOrder I]
-    [WellFoundedLT I] [Nonempty I] (P : Set I)
-    (tx ty : ι → Σ v, SupportTerm (fs.Lab v) (fs.arity v) I)
-    (h : orbTermProfile fs P tx = orbTermProfile fs P ty) :
-    ∃ ρ : ↥(P ∪ orbTermPositions tx) ↪o I, (∀ p (hp : p ∈ P), ρ ⟨p, Or.inl hp⟩ = p) ∧
-      ∀ i a, ρ ⟨(tx i).2.pos a, Or.inr ⟨i, a, rfl⟩⟩ = orbPosN fs (ty i) a.val := by
-  classical
-  let X : ι × ℕ → I := fun q => orbPosN fs (tx q.1) q.2
-  let Y : ι × ℕ → I := fun q => orbPosN fs (ty q.1) q.2
-  simp only [orbTermProfile, Prod.mk.injEq] at h
-  obtain ⟨-, hc, ho⟩ := h
-  have hcode : ∀ q, orbPosCode P (X q) = orbPosCode P (Y q) := fun q => congrFun hc q
-  have hlt : ∀ q r, X q < X r ↔ Y q < Y r := fun q r =>
-    decide_eq_decide.mp (congrFun (congrFun ho q) r)
-  have heq : ∀ q r, X q = X r ↔ Y q = Y r := fun q r => by
-    constructor
-    · intro e
-      rcases lt_trichotomy (Y q) (Y r) with h1 | h1 | h1
-      · exact absurd ((hlt q r).2 h1) (by rw [e]; exact lt_irrefl _)
-      · exact h1
-      · exact absurd ((hlt r q).2 h1) (by rw [e]; exact lt_irrefl _)
-    · intro e
-      rcases lt_trichotomy (X q) (X r) with h1 | h1 | h1
-      · exact absurd ((hlt q r).1 h1) (by rw [e]; exact lt_irrefl _)
-      · exact h1
-      · exact absurd ((hlt r q).1 h1) (by rw [e]; exact lt_irrefl _)
-  have hpos : ∀ i (a : Fin (fs.arity (tx i).1 (tx i).2.label)), (tx i).2.pos a = X (i, a.val) :=
-    fun i a => by simp [X, orbPosN, a.isLt]
-  -- comparisons of a position with `P` are those of its partner
-  have hP : ∀ q, ∀ p ∈ P, (X q < p ↔ Y q < p) ∧ (X q = p ↔ Y q = p) := fun q p hp =>
-    ⟨⟨(orbPosCode_cmp P (hcode q) p hp).1, (orbPosCode_cmp P (hcode q).symm p hp).1⟩,
-      ⟨(orbPosCode_cmp P (hcode q) p hp).2, (orbPosCode_cmp P (hcode q).symm p hp).2⟩⟩
-  have hPgt : ∀ q, ∀ p ∈ P, (p < X q ↔ p < Y q) := fun q p hp => by
-    rw [← not_le, ← not_le, le_iff_lt_or_eq, le_iff_lt_or_eq, (hP q p hp).1, (hP q p hp).2]
-  have hfix : ∀ q, X q ∈ P → Y q = X q := fun q hq => ((hP q _ hq).2.1 rfl)
-  let U : Set I := P ∪ orbTermPositions tx
-  let g : U → I := fun u =>
-    if hu : ∃ q : ι × ℕ, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label ∧ X q = u.1 then
-      Y (Classical.choose hu) else u.1
-  have hg_pos : ∀ q, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label → ∀ (hu : X q ∈ U),
-      g ⟨X q, hu⟩ = Y q := by
-    intro q hq hu
-    have hex : ∃ q' : ι × ℕ, q'.2 < fs.arity (tx q'.1).1 (tx q'.1).2.label ∧ X q' = X q :=
-      ⟨q, hq, rfl⟩
-    simp only [g, hex, ↓reduceDIte]
-    exact (heq _ _).1 (Classical.choose_spec hex).2
-  have hg_P : ∀ p (hp : p ∈ P) (hu : p ∈ U), g ⟨p, hu⟩ = p := by
-    intro p hp hu
-    simp only [g]
-    split_ifs with hex
-    · have hs := Classical.choose_spec hex
-      rw [hfix _ (by rw [hs.2]; exact hp), hs.2]
-    · rfl
-  -- every element of `U` is a parameter position or a position of `tx`
-  have hcases : ∀ u : U, (u.1 ∈ P ∧ g u = u.1) ∨
-      ∃ q, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label ∧ u.1 = X q ∧ g u = Y q := by
-    rintro ⟨u, hu⟩
-    rcases hu with hp | ⟨i, a, rfl⟩
-    · exact Or.inl ⟨hp, hg_P u hp _⟩
-    · refine Or.inr ⟨(i, a.val), a.isLt, hpos i a, ?_⟩
-      have := hg_pos (i, a.val) a.isLt (by rw [← hpos i a]; exact Or.inr ⟨i, a, rfl⟩)
-      simpa only [← hpos i a] using this
-  have hmono : StrictMono g := by
-    intro u v huv
-    change u.1 < v.1 at huv
-    rcases hcases u with ⟨hu, gu⟩ | ⟨q, -, hu, gu⟩ <;>
-      rcases hcases v with ⟨hv, gv⟩ | ⟨r, -, hv, gv⟩ <;> rw [gu, gv]
-    · exact huv
-    · rw [hv] at huv; exact (hPgt r _ hu).1 huv
-    · rw [hu] at huv; exact (hP q _ hv).1.1 huv
-    · rw [hu, hv] at huv; exact (hlt q r).1 huv
-  refine ⟨OrderEmbedding.ofStrictMono g hmono, fun p hp => ?_, fun i a => ?_⟩
-  · exact hg_P p hp _
-  · simp only [OrderEmbedding.coe_ofStrictMono]
-    have := hg_pos (i, a.val) a.isLt (by rw [← hpos i a]; exact Or.inr ⟨i, a, rfl⟩)
-    simpa only [← hpos i a] using this
 
 end
 end AEC
@@ -275,6 +198,83 @@ theorem infra_61s_same_profile_diag {K : AbstractElementaryClass.{u}} {S : Syste
     (h : orbTermProfile Pd.fs (orbTermSupport tc) tx = orbTermProfile Pd.fs (orbTermSupport tc) ty) :
     W.DiagramEq (X := Pd.pres hμ I hI) (Y := Pd.pres hμ I hI)
       (orbTermList Pd hμ I hI (Sum.elim tx tc)) (orbTermList Pd hμ I hI (Sum.elim ty tc)) := by
+  have infra_61s_profile_embed {K : AbstractElementaryClass.{u}} {S : SystemShape.{u}}
+      {F : TermTemplate K S} (fs : F.FiniteSupport) {ι I : Type u} [LinearOrder I]
+      [WellFoundedLT I] [Nonempty I] (P : Set I)
+      (tx ty : ι → Σ v, SupportTerm (fs.Lab v) (fs.arity v) I)
+      (h : orbTermProfile fs P tx = orbTermProfile fs P ty) :
+      ∃ ρ : ↥(P ∪ orbTermPositions tx) ↪o I, (∀ p (hp : p ∈ P), ρ ⟨p, Or.inl hp⟩ = p) ∧
+        ∀ i a, ρ ⟨(tx i).2.pos a, Or.inr ⟨i, a, rfl⟩⟩ = orbPosN fs (ty i) a.val := by
+    classical
+    let X : ι × ℕ → I := fun q => orbPosN fs (tx q.1) q.2
+    let Y : ι × ℕ → I := fun q => orbPosN fs (ty q.1) q.2
+    simp only [orbTermProfile, Prod.mk.injEq] at h
+    obtain ⟨-, hc, ho⟩ := h
+    have hcode : ∀ q, orbPosCode P (X q) = orbPosCode P (Y q) := fun q => congrFun hc q
+    have hlt : ∀ q r, X q < X r ↔ Y q < Y r := fun q r =>
+      decide_eq_decide.mp (congrFun (congrFun ho q) r)
+    have heq : ∀ q r, X q = X r ↔ Y q = Y r := fun q r => by
+      constructor
+      · intro e
+        rcases lt_trichotomy (Y q) (Y r) with h1 | h1 | h1
+        · exact absurd ((hlt q r).2 h1) (by rw [e]; exact lt_irrefl _)
+        · exact h1
+        · exact absurd ((hlt r q).2 h1) (by rw [e]; exact lt_irrefl _)
+      · intro e
+        rcases lt_trichotomy (X q) (X r) with h1 | h1 | h1
+        · exact absurd ((hlt q r).1 h1) (by rw [e]; exact lt_irrefl _)
+        · exact h1
+        · exact absurd ((hlt r q).1 h1) (by rw [e]; exact lt_irrefl _)
+    have hpos : ∀ i (a : Fin (fs.arity (tx i).1 (tx i).2.label)), (tx i).2.pos a = X (i, a.val) :=
+      fun i a => by simp [X, orbPosN, a.isLt]
+    -- comparisons of a position with `P` are those of its partner
+    have hP : ∀ q, ∀ p ∈ P, (X q < p ↔ Y q < p) ∧ (X q = p ↔ Y q = p) := fun q p hp =>
+      ⟨⟨(orbPosCode_cmp P (hcode q) p hp).1, (orbPosCode_cmp P (hcode q).symm p hp).1⟩,
+        ⟨(orbPosCode_cmp P (hcode q) p hp).2, (orbPosCode_cmp P (hcode q).symm p hp).2⟩⟩
+    have hPgt : ∀ q, ∀ p ∈ P, (p < X q ↔ p < Y q) := fun q p hp => by
+      rw [← not_le, ← not_le, le_iff_lt_or_eq, le_iff_lt_or_eq, (hP q p hp).1, (hP q p hp).2]
+    have hfix : ∀ q, X q ∈ P → Y q = X q := fun q hq => ((hP q _ hq).2.1 rfl)
+    let U : Set I := P ∪ orbTermPositions tx
+    let g : U → I := fun u =>
+      if hu : ∃ q : ι × ℕ, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label ∧ X q = u.1 then
+        Y (Classical.choose hu) else u.1
+    have hg_pos : ∀ q, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label → ∀ (hu : X q ∈ U),
+        g ⟨X q, hu⟩ = Y q := by
+      intro q hq hu
+      have hex : ∃ q' : ι × ℕ, q'.2 < fs.arity (tx q'.1).1 (tx q'.1).2.label ∧ X q' = X q :=
+        ⟨q, hq, rfl⟩
+      simp only [g, hex, ↓reduceDIte]
+      exact (heq _ _).1 (Classical.choose_spec hex).2
+    have hg_P : ∀ p (hp : p ∈ P) (hu : p ∈ U), g ⟨p, hu⟩ = p := by
+      intro p hp hu
+      simp only [g]
+      split_ifs with hex
+      · have hs := Classical.choose_spec hex
+        rw [hfix _ (by rw [hs.2]; exact hp), hs.2]
+      · rfl
+    -- every element of `U` is a parameter position or a position of `tx`
+    have hcases : ∀ u : U, (u.1 ∈ P ∧ g u = u.1) ∨
+        ∃ q, q.2 < fs.arity (tx q.1).1 (tx q.1).2.label ∧ u.1 = X q ∧ g u = Y q := by
+      rintro ⟨u, hu⟩
+      rcases hu with hp | ⟨i, a, rfl⟩
+      · exact Or.inl ⟨hp, hg_P u hp _⟩
+      · refine Or.inr ⟨(i, a.val), a.isLt, hpos i a, ?_⟩
+        have := hg_pos (i, a.val) a.isLt (by rw [← hpos i a]; exact Or.inr ⟨i, a, rfl⟩)
+        simpa only [← hpos i a] using this
+    have hmono : StrictMono g := by
+      intro u v huv
+      change u.1 < v.1 at huv
+      rcases hcases u with ⟨hu, gu⟩ | ⟨q, -, hu, gu⟩ <;>
+        rcases hcases v with ⟨hv, gv⟩ | ⟨r, -, hv, gv⟩ <;> rw [gu, gv]
+      · exact huv
+      · rw [hv] at huv; exact (hPgt r _ hu).1 huv
+      · rw [hu] at huv; exact (hP q _ hv).1.1 huv
+      · rw [hu, hv] at huv; exact (hlt q r).1 huv
+    refine ⟨OrderEmbedding.ofStrictMono g hmono, fun p hp => ?_, fun i a => ?_⟩
+    · exact hg_P p hp _
+    · simp only [OrderEmbedding.coe_ofStrictMono]
+      have := hg_pos (i, a.val) a.isLt (by rw [← hpos i a]; exact Or.inr ⟨i, a, rfl⟩)
+      simpa only [← hpos i a] using this
   classical
   have hlab : ∀ i, (⟨(tx i).1, (tx i).2.label⟩ : Σ v, Pd.fs.Lab v) = ⟨(ty i).1, (ty i).2.label⟩ :=
     fun i => congrFun (congrArg Prod.fst h) i
