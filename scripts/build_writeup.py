@@ -1679,33 +1679,8 @@ def axioms_used():
 
 def abstract_tex(files) -> str:
     return (
-        r"This is a Lean~4 formalization of the September 24, 2026 OpenAI preprint "
-        r"\cite{OpenAI2026Eventual} proving Shelah's eventual categoricity conjecture for abstract "
-        r"elementary classes in ZFC alone. Given any abstract elementary class with a finitary vocabulary "
-        r"and L\"owenheim--Skolem--Tarski number at most an infinite cardinal $\lambda$, the main "
-        r"theorem (Theorem~1.2) establishes a uniform eventual categoricity threshold $\mu(\lambda) \ge \lambda$ "
-        r"such that categoricity in any single cardinal at or above $\mu(\lambda)$ implies categoricity "
-        r"in every cardinal at or above $\mu(\lambda)$; the equivalent qualitative form (Theorem~1.3) shows "
-        r"that categoricity in unboundedly many cardinals implies eventual categoricity. All numbered "
-        r"definitions, lemmas, propositions, claims, and theorems in the proof are mechanically verified "
-        r"in Lean~4 on top of Mathlib using only the three standard axioms of propositional extensionality, "
-        r"classical choice, and quotient soundness, with no remaining gaps." "\n\n"
-        r"In this third-pass branch, the formalization and this accompanying English writeup are aligned "
-        r"with the standard vocabulary and conventions of the abstract elementary classes literature---following "
-        r"Shelah, Baldwin, Grossberg, Grossberg--VanDieren, Boney, and Vasey---while keeping the mathematical "
-        r"content of both main theorems unchanged. Exact mathematical counterparts are renamed to conventional "
-        r"terms such as vocabulary, L\"owenheim--Skolem--Tarski number, eventual categoricity, "
-        r"Ehrenfeucht--Mostowski blueprints, Galois type representatives, minimal Galois type packages, "
-        r"and stabilized type diagrams (disambiguated from Galois stability). Every departure from the "
-        r"source preprint's wording, notation, or identifier conventions is tracked in a dedicated deviations "
-        r"ledger and glossary (Appendix~\ref{sec:glossary}), which also explicitly flags constructs where "
-        r"a standard literature notion---such as Shelah's Presentation Theorem, good $\lambda$-frames, "
-        r"tameness, limit models, or excellence---is close to but not identical with the preprint's construct, "
-        r"retaining the preprint's own notion wherever exact identity fails." "\n\n"
-        r"The separate statement-audit appendix (Appendix~\ref{sec:audit}), which records small-model "
-        r"counterexamples to over-general preliminary formalizations and documents refinements made during "
-        r"verification, is preserved and restated in the aligned vocabulary. OpenAI and the authors of the "
-        r"preprint did not participate in, review, or endorse this formalization."
+        "We present a Lean 4 formalization of the September 2026 OpenAI preprint proving Shelah's eventual categoricity conjecture for abstract elementary classes in ZFC. For every abstract elementary class with a finitary vocabulary and L\\\"owenheim--Skolem--Tarski number at most $\\lambda$, there is a threshold $\\mu(\\lambda)$ such that categoricity in one cardinal at or above $\\mu(\\lambda)$ implies categoricity in all of them. Equivalently, categoricity in unboundedly many cardinals implies eventual categoricity. The entire proof is machine-checked with only the standard axioms.\n\n"
+        "This version restates the formalization in the standard language of the field, following Shelah, Baldwin, Grossberg, VanDieren, Boney and Vasey. Where the preprint's constructs coincide exactly with Ehrenfeucht–Mostowski blueprints, Galois types, minimal types and eventual categoricity, they now carry those names. A ledger records every departure from the preprint's wording, together with the reason it preserves correctness. The ledger also identifies the constructs that come close to good frames, tameness, limit models, excellence and the Presentation Theorem without being identical to them. In those cases the preprint's own notion is kept. The statement-audit appendix is restated in the same vocabulary."
     )
 
 
