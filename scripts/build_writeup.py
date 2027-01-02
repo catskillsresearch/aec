@@ -1645,7 +1645,7 @@ def build_preamble() -> str:
 \affil[1]{Catskills Research Company}
 \affil[1]{\url{""" + REPO_URL + r"""}}
 \affil[1]{\texttt{lars.ericson@catskillsresearch.com}}
-\date{Version 1: December 19, 2026\\Version 2: December 31, 2026\\Version 3: January 1, 2027}
+\date{Version 1: December 19, 2026\\Version 2: January 1, 2027}
 """
     return pre.rstrip() + "\n" + extra
 

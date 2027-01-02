@@ -4,7 +4,8 @@ version: "v0.4"
 project:
   name: "Eventual categoricity for abstract elementary classes in Lean 4"
   description: >-
-    Version 2 (December 31, 2026) simplifies the library while preserving the
+    Version 2 (January 1, 2027) simplifies the library and aligns its terminology
+    with the abstract elementary classes literature while preserving the
     formalized results of version 1 (December 19, 2026). The AEC library has
     497 Lean files, 206,819 lines and 7,010 declarations. The separate AECAudit
     library, containing statement audits and counterexamples and not imported

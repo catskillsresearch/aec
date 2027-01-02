@@ -1,4 +1,4 @@
-# Abstract (Version 3 — AEC Literature Alignment)
+# Abstract (Version 2 — AEC Literature Alignment)
 
 We present a Lean 4 formalization of the September 2026 OpenAI preprint proving Shelah's eventual categoricity conjecture for abstract elementary classes in ZFC. For every abstract elementary class with a finitary vocabulary and Löwenheim–Skolem–Tarski number at most λ, there is a threshold μ(λ) such that categoricity in one cardinal at or above μ(λ) implies categoricity in all of them. Equivalently, categoricity in unboundedly many cardinals implies eventual categoricity. The entire proof is machine-checked with only the standard axioms.
 
